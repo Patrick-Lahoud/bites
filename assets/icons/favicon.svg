@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Bytelette">
+  <defs>
+    <linearGradient id="g" x1="0.1" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#ffd486" />
+      <stop offset="0.55" stop-color="#f8b648" />
+      <stop offset="1" stop-color="#e8952b" />
+    </linearGradient>
+    <mask id="m">
+      <rect x="5" y="7" width="52" height="51" rx="16" fill="#fff" />
+      <circle cx="54" cy="11" r="13" fill="#000" />
+    </mask>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="#17120e" />
+  <rect x="1.5" y="1.5" width="61" height="61" rx="13.5" fill="none" stroke="#3a2b1e" stroke-width="2" />
+  <g transform="translate(32 32) scale(0.86) translate(-32 -32)">
+    <g mask="url(#m)">
+      <rect x="5" y="7" width="52" height="51" rx="16" fill="url(#g)" stroke="#9a5610" stroke-width="2" />
+    </g>
+    <circle cx="22" cy="25" r="4.2" fill="#2a1804" />
+    <circle cx="35.5" cy="20.5" r="3.3" fill="#2a1804" />
+    <circle cx="22.5" cy="41" r="4" fill="#2a1804" />
+    <rect x="34.5" y="42" width="26" height="18" rx="9" fill="#55bd8c" stroke="#143d2c" stroke-width="1.8" />
+    <path d="M41.2 47.3l4 3.3-4 3.4" fill="none" stroke="#082016" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M49.6 53h5" fill="none" stroke="#082016" stroke-width="3" stroke-linecap="round" />
+  </g>
+</svg>
