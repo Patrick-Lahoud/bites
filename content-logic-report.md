@@ -248,3 +248,8 @@ Items below stay output-only because the current grader cannot check their logic
 | regress | 15 | Free-choice lesson: learner builds their own line dict, count and new x value. | A choice of fixed line and x. |
 | regress | 18 | Free-choice challenge: learner picks their own eight pairs, two candidate lines, new x and caution sentence. | A choice of fixed pairs, lines, x and sentence. |
 | regress | 40 | Free-choice exit ticket: learner makes their own clean rows, two loud rows and a new x outside the range. | A choice of fixed clean rows, loud rows and x. |
+| threshold | 5 | Free-choice lesson: learner makes their own row list and writes a sentence about low and high cut-offs. | A choice of fixed rows and sentence. |
+| threshold | 6 | Free-choice challenge: learner makes their own table of rows and chooses their own cut-off. | A choice of fixed rows and cut-off. |
+| threshold | 12 | Free-choice challenge: learner makes their own row list and writes a what-you-built line. | A choice of fixed rows and description. |
+| threshold | 24 | Free-choice challenge: learner makes their own beacon pairs, fits a line and chooses a cut-off. | A choice of fixed pairs and cut-off. |
+| threshold | 34 | Free-choice lesson: learner makes their own row list, picks two cut-offs and writes a sentence. | A choice of fixed rows, cut-offs and sentence. |

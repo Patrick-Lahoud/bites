@@ -1069,7 +1069,7 @@ export const THRESHOLD_ITEMS = [
     "expected": "cut-off: 5.0\naccuracy percent: 93.33%\nbalanced percent: 92.86%\nsaid yes when answer was no: 1\nsaid no when answer was yes: 0\ncut-off: 5.5\naccuracy percent: 93.33%\nbalanced percent: 93.75%\nsaid yes when answer was no: 0\nsaid no when answer was yes: 1\nbalanced improves: true",
     "hint": "Run the same counting loop for both cut-offs. Cut-off 5.5 has the same accuracy but a higher balanced accuracy than cut-off 5.0.",
     "require": {
-      "re": /^(?=[^]*print\s*\()(?=[^]*for cutoff in \[5\.0, 5\.5\]:)(?=[^]*balanced = \(tp \/ yes_total \+ tn \/ no_total\) \/ 2)(?=[^]*if guess and not passed:)(?=[^]*print\("balanced improves: True"\))/,
+      "re": /for cutoff in \[5\.0, 5\.5\]:[\s\S]*for hours, passed in ruler:[\s\S]*balanced = \(tp \/ yes_total \+ tn \/ no_total\) \/ 2[\s\S]*print\("balanced improves:/,
       "message": "Compare cut-offs 5.0 and 5.5 and show why the kept cut-off is better.",
       "safe": {
         "re": /^(?![^]*(?:\brequests\b|\burllib\b|\bsocket\b|\bsubprocess\b|\bshutil\b|\bos\.|\bsys\.|\btime\.|\bdatetime\b|date\.today|\.now\s*\(|\.today\s*\(|\btoday\b|\bnow\b|https?:\/\/|\bopen\s*\(|\binput\s*\(|\beval\s*\(|\bexec\s*\(|__file__|sys\.stdout\s*=|\bpandas\b|\bseaborn\b|\brandom\b|plt\.show|savefig\s*\((?!\s*buf\s*,\s*format\s*=\s*"png"\s*\))|(?:^|[^\w.])import\s+(?:random|os|sys|time|datetime|subprocess|shutil|socket|urllib|requests|pandas|seaborn|secrets)\b|(?:^|[^\w.])from\s+(?:random|os|sys|time|datetime|subprocess|shutil|socket|urllib|requests|pandas|seaborn|secrets)\b))/,

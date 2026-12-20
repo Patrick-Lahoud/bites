@@ -91396,6 +91396,1686 @@ export const LOGIC_CASES = {
     "label": "eight new pairs change mean and residual"
    }
   ]
+ },
+ "threshold:4": {
+  "cases": [
+   {
+    "set": {
+     "edge": [
+      [
+       1,
+       false
+      ],
+      [
+       2,
+       true
+      ],
+      [
+       3,
+       false
+      ],
+      [
+       4,
+       true
+      ],
+      [
+       5,
+       false
+      ],
+      [
+       6,
+       true
+      ],
+      [
+       7,
+       false
+      ],
+      [
+       8,
+       true
+      ]
+     ]
+    },
+    "expect": "right: 4 wrong: 4\naccuracy: 4 / 8 = 0.5\naccuracy percent: 50.0%\n",
+    "label": "eight new rows change right and wrong"
+   },
+   {
+    "set": {
+     "edge": [
+      [
+       2,
+       true
+      ],
+      [
+       2.5,
+       false
+      ],
+      [
+       3.5,
+       true
+      ],
+      [
+       4.5,
+       false
+      ],
+      [
+       5.5,
+       true
+      ],
+      [
+       6.5,
+       false
+      ],
+      [
+       7.5,
+       true
+      ],
+      [
+       8.5,
+       false
+      ]
+     ]
+    },
+    "expect": "right: 4 wrong: 4\naccuracy: 4 / 8 = 0.5\naccuracy percent: 50.0%\n",
+    "label": "other rows change accuracy"
+   }
+  ]
+ },
+ "threshold:13": {
+  "cases": [
+   {
+    "set": {
+     "hedge": [
+      [
+       1,
+       false
+      ],
+      [
+       2,
+       true
+      ],
+      [
+       3,
+       false
+      ],
+      [
+       4,
+       true
+      ],
+      [
+       5,
+       false
+      ],
+      [
+       6,
+       true
+      ],
+      [
+       7,
+       false
+      ],
+      [
+       8,
+       true
+      ]
+     ]
+    },
+    "expect": "real yes caught: 2 of 4 = 0.5\nreal no caught: 3 of 4 = 0.75\nbalanced accuracy: 0.62\nplain accuracy: 0.62\n",
+    "label": "new hedge changes balanced accuracy"
+   },
+   {
+    "set": {
+     "hedge": [
+      [
+       2,
+       true
+      ],
+      [
+       2.5,
+       false
+      ],
+      [
+       3.5,
+       true
+      ],
+      [
+       4.5,
+       false
+      ],
+      [
+       5.5,
+       true
+      ],
+      [
+       6.5,
+       false
+      ],
+      [
+       7.5,
+       true
+      ],
+      [
+       8.5,
+       false
+      ]
+     ]
+    },
+    "expect": "real yes caught: 2 of 4 = 0.5\nreal no caught: 2 of 4 = 0.5\nbalanced accuracy: 0.5\nplain accuracy: 0.5\n",
+    "label": "other hedge changes shares"
+   }
+  ]
+ },
+ "threshold:14": {
+  "cases": [
+   {
+    "set": {
+     "mark": [
+      [
+       1,
+       false
+      ],
+      [
+       2,
+       true
+      ],
+      [
+       3,
+       false
+      ],
+      [
+       4,
+       true
+      ],
+      [
+       5,
+       false
+      ],
+      [
+       6,
+       true
+      ],
+      [
+       7,
+       false
+      ],
+      [
+       8,
+       true
+      ]
+     ]
+    },
+    "expect": "real yes caught: 3 of 4 = 0.75\nreal no caught: 2 of 4 = 0.5\nbalanced accuracy: 0.62\nplain accuracy: 0.62\n",
+    "label": "new mark changes balanced accuracy"
+   },
+   {
+    "set": {
+     "mark": [
+      [
+       2,
+       true
+      ],
+      [
+       2.5,
+       false
+      ],
+      [
+       3.5,
+       true
+      ],
+      [
+       4.5,
+       false
+      ],
+      [
+       5.5,
+       true
+      ],
+      [
+       6.5,
+       false
+      ],
+      [
+       7.5,
+       true
+      ],
+      [
+       8.5,
+       false
+      ]
+     ]
+    },
+    "expect": "real yes caught: 3 of 4 = 0.75\nreal no caught: 1 of 4 = 0.25\nbalanced accuracy: 0.5\nplain accuracy: 0.5\n",
+    "label": "other mark changes shares"
+   }
+  ]
+ },
+ "threshold:15": {
+  "cases": [
+   {
+    "set": {
+     "level": [
+      [
+       1,
+       false
+      ],
+      [
+       2,
+       true
+      ],
+      [
+       3,
+       false
+      ],
+      [
+       4,
+       true
+      ],
+      [
+       5,
+       false
+      ],
+      [
+       6,
+       true
+      ],
+      [
+       7,
+       false
+      ],
+      [
+       8,
+       true
+      ]
+     ]
+    },
+    "expect": "real yes caught: 1 of 4 = 0.25\nreal no caught: 4 of 4 = 1.0\nbalanced accuracy: 0.62\nplain accuracy: 0.62\n",
+    "label": "new level changes balanced accuracy"
+   },
+   {
+    "set": {
+     "level": [
+      [
+       2,
+       true
+      ],
+      [
+       2.5,
+       false
+      ],
+      [
+       3.5,
+       true
+      ],
+      [
+       4.5,
+       false
+      ],
+      [
+       5.5,
+       true
+      ],
+      [
+       6.5,
+       false
+      ],
+      [
+       7.5,
+       true
+      ],
+      [
+       8.5,
+       false
+      ]
+     ]
+    },
+    "expect": "real yes caught: 1 of 4 = 0.25\nreal no caught: 3 of 4 = 0.75\nbalanced accuracy: 0.5\nplain accuracy: 0.5\n",
+    "label": "other level changes shares"
+   }
+  ]
+ },
+ "threshold:16": {
+  "cases": [
+   {
+    "set": {
+     "rate": [
+      [
+       1,
+       false
+      ],
+      [
+       2,
+       true
+      ],
+      [
+       3,
+       false
+      ],
+      [
+       4,
+       true
+      ],
+      [
+       5,
+       false
+      ],
+      [
+       6,
+       true
+      ],
+      [
+       7,
+       false
+      ],
+      [
+       8,
+       true
+      ]
+     ]
+    },
+    "expect": "cut-off: 0.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 0.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 1.0 accuracy: 62.5% balanced: 62.5%\ncut-off: 1.5 accuracy: 62.5% balanced: 62.5%\ncut-off: 2.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 2.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 3.0 accuracy: 62.5% balanced: 62.5%\ncut-off: 3.5 accuracy: 62.5% balanced: 62.5%\ncut-off: 4.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 4.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 5.0 accuracy: 62.5% balanced: 62.5%\ncut-off: 5.5 accuracy: 62.5% balanced: 62.5%\ncut-off: 6.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 6.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 7.0 accuracy: 62.5% balanced: 62.5%\ncut-off: 7.5 accuracy: 62.5% balanced: 62.5%\ncut-off: 8.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 8.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 9.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 9.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 10.0 accuracy: 50.0% balanced: 50.0%\nbest cut-off: 1.0 accuracy: 62.5% balanced: 62.5%\n",
+    "label": "new rate changes all cut-off lines"
+   },
+   {
+    "set": {
+     "rate": [
+      [
+       2,
+       true
+      ],
+      [
+       2.5,
+       false
+      ],
+      [
+       3.5,
+       true
+      ],
+      [
+       4.5,
+       false
+      ],
+      [
+       5.5,
+       true
+      ],
+      [
+       6.5,
+       false
+      ],
+      [
+       7.5,
+       true
+      ],
+      [
+       8.5,
+       false
+      ]
+     ]
+    },
+    "expect": "cut-off: 0.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 0.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 1.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 1.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 2.0 accuracy: 37.5% balanced: 37.5%\ncut-off: 2.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 3.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 3.5 accuracy: 37.5% balanced: 37.5%\ncut-off: 4.0 accuracy: 37.5% balanced: 37.5%\ncut-off: 4.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 5.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 5.5 accuracy: 37.5% balanced: 37.5%\ncut-off: 6.0 accuracy: 37.5% balanced: 37.5%\ncut-off: 6.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 7.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 7.5 accuracy: 37.5% balanced: 37.5%\ncut-off: 8.0 accuracy: 37.5% balanced: 37.5%\ncut-off: 8.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 9.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 9.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 10.0 accuracy: 50.0% balanced: 50.0%\nbest cut-off: 0.0 accuracy: 50.0% balanced: 50.0%\n",
+    "label": "other rate changes best cut-off"
+   }
+  ]
+ },
+ "threshold:17": {
+  "cases": [
+   {
+    "set": {
+     "dose": [
+      [
+       1,
+       false
+      ],
+      [
+       2,
+       true
+      ],
+      [
+       3,
+       false
+      ],
+      [
+       4,
+       true
+      ],
+      [
+       5,
+       false
+      ],
+      [
+       6,
+       true
+      ],
+      [
+       7,
+       false
+      ],
+      [
+       8,
+       true
+      ]
+     ]
+    },
+    "expect": "best accuracy cut-off: 1.0 accuracy: 62.5% balanced: 62.5%\nbest balanced cut-off: 1.0 accuracy: 62.5% balanced: 62.5%\n",
+    "label": "new dose changes both winners"
+   },
+   {
+    "set": {
+     "dose": [
+      [
+       2,
+       true
+      ],
+      [
+       2.5,
+       false
+      ],
+      [
+       3.5,
+       true
+      ],
+      [
+       4.5,
+       false
+      ],
+      [
+       5.5,
+       true
+      ],
+      [
+       6.5,
+       false
+      ],
+      [
+       7.5,
+       true
+      ],
+      [
+       8.5,
+       false
+      ]
+     ]
+    },
+    "expect": "best accuracy cut-off: 0.0 accuracy: 50.0% balanced: 50.0%\nbest balanced cut-off: 0.0 accuracy: 50.0% balanced: 50.0%\n",
+    "label": "other dose changes winner lines"
+   }
+  ]
+ },
+ "threshold:19": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      [
+       1,
+       10
+      ],
+      [
+       2,
+       14
+      ],
+      [
+       3,
+       18
+      ],
+      [
+       4,
+       22
+      ],
+      [
+       5,
+       26
+      ],
+      [
+       6,
+       30
+      ],
+      [
+       7,
+       34
+      ],
+      [
+       8,
+       38
+      ]
+     ]
+    },
+    "expect": "mean x: 4.5\nmean y: 24.0\nmean point: (4.5, 24.0)\nsum dx*dy: 168.0\nsum dx^2: 42.0\nslope: 4.0\nintercept: 6.0\nline: {'kind': 'line', 'slope': 4.0, 'intercept': 6.0, 'trained_on': 8}\n",
+    "label": "new rows change slope and intercept"
+   },
+   {
+    "set": {
+     "rows": [
+      [
+       1,
+       50
+      ],
+      [
+       2,
+       47
+      ],
+      [
+       3,
+       55
+      ],
+      [
+       4,
+       60
+      ],
+      [
+       5,
+       58
+      ],
+      [
+       6,
+       66
+      ],
+      [
+       7,
+       70
+      ],
+      [
+       8,
+       74
+      ]
+     ]
+    },
+    "expect": "mean x: 4.5\nmean y: 60.0\nmean point: (4.5, 60.0)\nsum dx*dy: 157.0\nsum dx^2: 42.0\nslope: 3.74\nintercept: 43.18\nline: {'kind': 'line', 'slope': 3.74, 'intercept': 43.18, 'trained_on': 8}\n",
+    "label": "other rows change sums and line"
+   }
+  ]
+ },
+ "threshold:21": {
+  "cases": [
+   {
+    "set": {
+     "rank": [
+      [
+       1,
+       false
+      ],
+      [
+       2,
+       true
+      ],
+      [
+       3,
+       false
+      ],
+      [
+       4,
+       true
+      ],
+      [
+       5,
+       false
+      ],
+      [
+       6,
+       true
+      ],
+      [
+       7,
+       false
+      ],
+      [
+       8,
+       true
+      ]
+     ]
+    },
+    "expect": "hours     passed\n1          False\n2           True\n3          False\n4           True\n5          False\n6           True\n7          False\n8           True\nproject rows: 8\n",
+    "label": "eight new rows change table and count"
+   },
+   {
+    "set": {
+     "rank": [
+      [
+       2,
+       true
+      ],
+      [
+       2.5,
+       false
+      ],
+      [
+       3.5,
+       true
+      ],
+      [
+       4.5,
+       false
+      ],
+      [
+       5.5,
+       true
+      ],
+      [
+       6.5,
+       false
+      ],
+      [
+       7.5,
+       true
+      ],
+      [
+       8.5,
+       false
+      ]
+     ]
+    },
+    "expect": "hours     passed\n2           True\n2.5        False\n3.5         True\n4.5        False\n5.5         True\n6.5        False\n7.5         True\n8.5        False\nproject rows: 8\n",
+    "label": "other rows change table"
+   }
+  ]
+ },
+ "threshold:22": {
+  "cases": [
+   {
+    "set": {
+     "sign": [
+      [
+       1,
+       false
+      ],
+      [
+       2,
+       true
+      ],
+      [
+       3,
+       false
+      ],
+      [
+       4,
+       true
+      ],
+      [
+       5,
+       false
+      ],
+      [
+       6,
+       true
+      ],
+      [
+       7,
+       false
+      ],
+      [
+       8,
+       true
+      ]
+     ]
+    },
+    "expect": "cut-off: 0.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 0.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 1.0 accuracy: 62.5% balanced: 62.5%\ncut-off: 1.5 accuracy: 62.5% balanced: 62.5%\ncut-off: 2.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 2.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 3.0 accuracy: 62.5% balanced: 62.5%\ncut-off: 3.5 accuracy: 62.5% balanced: 62.5%\ncut-off: 4.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 4.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 5.0 accuracy: 62.5% balanced: 62.5%\ncut-off: 5.5 accuracy: 62.5% balanced: 62.5%\ncut-off: 6.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 6.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 7.0 accuracy: 62.5% balanced: 62.5%\ncut-off: 7.5 accuracy: 62.5% balanced: 62.5%\ncut-off: 8.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 8.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 9.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 9.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 10.0 accuracy: 50.0% balanced: 50.0%\nbest cut-off: 1.0 accuracy: 62.5% balanced: 62.5%\n",
+    "label": "new rows change cut-off lines"
+   },
+   {
+    "set": {
+     "sign": [
+      [
+       2,
+       true
+      ],
+      [
+       2.5,
+       false
+      ],
+      [
+       3.5,
+       true
+      ],
+      [
+       4.5,
+       false
+      ],
+      [
+       5.5,
+       true
+      ],
+      [
+       6.5,
+       false
+      ],
+      [
+       7.5,
+       true
+      ],
+      [
+       8.5,
+       false
+      ]
+     ]
+    },
+    "expect": "cut-off: 0.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 0.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 1.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 1.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 2.0 accuracy: 37.5% balanced: 37.5%\ncut-off: 2.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 3.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 3.5 accuracy: 37.5% balanced: 37.5%\ncut-off: 4.0 accuracy: 37.5% balanced: 37.5%\ncut-off: 4.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 5.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 5.5 accuracy: 37.5% balanced: 37.5%\ncut-off: 6.0 accuracy: 37.5% balanced: 37.5%\ncut-off: 6.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 7.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 7.5 accuracy: 37.5% balanced: 37.5%\ncut-off: 8.0 accuracy: 37.5% balanced: 37.5%\ncut-off: 8.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 9.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 9.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 10.0 accuracy: 50.0% balanced: 50.0%\nbest cut-off: 0.0 accuracy: 50.0% balanced: 50.0%\n",
+    "label": "other rows change best cut-off"
+   }
+  ]
+ },
+ "threshold:23": {
+  "cases": [
+   {
+    "set": {
+     "flag": [
+      [
+       1,
+       false
+      ],
+      [
+       2,
+       true
+      ],
+      [
+       3,
+       false
+      ],
+      [
+       4,
+       true
+      ],
+      [
+       5,
+       false
+      ],
+      [
+       6,
+       true
+      ],
+      [
+       7,
+       false
+      ],
+      [
+       8,
+       true
+      ]
+     ]
+    },
+    "expect": "cut-off: 5.5\nsaid yes when answer was no: 1\nsaid no when answer was yes: 2\nright: 5 wrong: 3\naccuracy: 5 / 8 = 0.62\nbalanced accuracy: 0.62\n",
+    "label": "new rows change mistakes and balanced score"
+   },
+   {
+    "set": {
+     "flag": [
+      [
+       2,
+       true
+      ],
+      [
+       2.5,
+       false
+      ],
+      [
+       3.5,
+       true
+      ],
+      [
+       4.5,
+       false
+      ],
+      [
+       5.5,
+       true
+      ],
+      [
+       6.5,
+       false
+      ],
+      [
+       7.5,
+       true
+      ],
+      [
+       8.5,
+       false
+      ]
+     ]
+    },
+    "expect": "cut-off: 5.5\nsaid yes when answer was no: 2\nsaid no when answer was yes: 3\nright: 3 wrong: 5\naccuracy: 3 / 8 = 0.38\nbalanced accuracy: 0.38\n",
+    "label": "other rows change counts"
+   }
+  ]
+ },
+ "threshold:25": {
+  "cases": [
+   {
+    "set": {
+     "switch": [
+      [
+       1,
+       false
+      ],
+      [
+       2,
+       true
+      ],
+      [
+       3,
+       false
+      ],
+      [
+       4,
+       true
+      ],
+      [
+       5,
+       false
+      ],
+      [
+       6,
+       true
+      ],
+      [
+       7,
+       false
+      ],
+      [
+       8,
+       true
+      ]
+     ]
+    },
+    "expect": "hours     passed\n1          False\n2           True\n3          False\n4           True\n5          False\n6           True\n7          False\n8           True\nrows: 8\n",
+    "label": "eight new rows change table and count"
+   },
+   {
+    "set": {
+     "switch": [
+      [
+       2,
+       true
+      ],
+      [
+       2.5,
+       false
+      ],
+      [
+       3.5,
+       true
+      ],
+      [
+       4.5,
+       false
+      ],
+      [
+       5.5,
+       true
+      ],
+      [
+       6.5,
+       false
+      ],
+      [
+       7.5,
+       true
+      ],
+      [
+       8.5,
+       false
+      ]
+     ]
+    },
+    "expect": "hours     passed\n2           True\n2.5        False\n3.5         True\n4.5        False\n5.5         True\n6.5        False\n7.5         True\n8.5        False\nrows: 8\n",
+    "label": "other rows change table"
+   }
+  ]
+ },
+ "threshold:26": {
+  "cases": [
+   {
+    "set": {
+     "lever": [
+      [
+       1,
+       false
+      ],
+      [
+       2,
+       true
+      ],
+      [
+       3,
+       false
+      ],
+      [
+       4,
+       true
+      ],
+      [
+       5,
+       false
+      ],
+      [
+       6,
+       true
+      ],
+      [
+       7,
+       false
+      ],
+      [
+       8,
+       true
+      ]
+     ]
+    },
+    "expect": "cut-off: 0.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 0.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 1.0 accuracy: 62.5% balanced: 62.5%\ncut-off: 1.5 accuracy: 62.5% balanced: 62.5%\ncut-off: 2.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 2.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 3.0 accuracy: 62.5% balanced: 62.5%\ncut-off: 3.5 accuracy: 62.5% balanced: 62.5%\ncut-off: 4.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 4.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 5.0 accuracy: 62.5% balanced: 62.5%\ncut-off: 5.5 accuracy: 62.5% balanced: 62.5%\ncut-off: 6.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 6.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 7.0 accuracy: 62.5% balanced: 62.5%\ncut-off: 7.5 accuracy: 62.5% balanced: 62.5%\ncut-off: 8.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 8.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 9.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 9.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 10.0 accuracy: 50.0% balanced: 50.0%\nbest cut-off: 1.0 accuracy: 62.5% balanced: 62.5%\n",
+    "label": "new rows change cut-off lines"
+   },
+   {
+    "set": {
+     "lever": [
+      [
+       2,
+       true
+      ],
+      [
+       2.5,
+       false
+      ],
+      [
+       3.5,
+       true
+      ],
+      [
+       4.5,
+       false
+      ],
+      [
+       5.5,
+       true
+      ],
+      [
+       6.5,
+       false
+      ],
+      [
+       7.5,
+       true
+      ],
+      [
+       8.5,
+       false
+      ]
+     ]
+    },
+    "expect": "cut-off: 0.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 0.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 1.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 1.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 2.0 accuracy: 37.5% balanced: 37.5%\ncut-off: 2.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 3.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 3.5 accuracy: 37.5% balanced: 37.5%\ncut-off: 4.0 accuracy: 37.5% balanced: 37.5%\ncut-off: 4.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 5.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 5.5 accuracy: 37.5% balanced: 37.5%\ncut-off: 6.0 accuracy: 37.5% balanced: 37.5%\ncut-off: 6.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 7.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 7.5 accuracy: 37.5% balanced: 37.5%\ncut-off: 8.0 accuracy: 37.5% balanced: 37.5%\ncut-off: 8.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 9.0 accuracy: 50.0% balanced: 50.0%\ncut-off: 9.5 accuracy: 50.0% balanced: 50.0%\ncut-off: 10.0 accuracy: 50.0% balanced: 50.0%\nbest cut-off: 0.0 accuracy: 50.0% balanced: 50.0%\n",
+    "label": "other rows change best cut-off"
+   }
+  ]
+ },
+ "threshold:27": {
+  "cases": [
+   {
+    "set": {
+     "dial": [
+      [
+       1,
+       false
+      ],
+      [
+       2,
+       true
+      ],
+      [
+       3,
+       false
+      ],
+      [
+       4,
+       true
+      ],
+      [
+       5,
+       false
+      ],
+      [
+       6,
+       true
+      ],
+      [
+       7,
+       false
+      ],
+      [
+       8,
+       true
+      ]
+     ]
+    },
+    "expect": "cut-off: 5.5\nsaid yes when answer was no: 1\nsaid no when answer was yes: 2\nright: 5 wrong: 3\naccuracy: 5 / 8 = 0.62\nbalanced accuracy: 0.62\n",
+    "label": "new rows change mistakes and balanced score"
+   },
+   {
+    "set": {
+     "dial": [
+      [
+       2,
+       true
+      ],
+      [
+       2.5,
+       false
+      ],
+      [
+       3.5,
+       true
+      ],
+      [
+       4.5,
+       false
+      ],
+      [
+       5.5,
+       true
+      ],
+      [
+       6.5,
+       false
+      ],
+      [
+       7.5,
+       true
+      ],
+      [
+       8.5,
+       false
+      ]
+     ]
+    },
+    "expect": "cut-off: 5.5\nsaid yes when answer was no: 2\nsaid no when answer was yes: 3\nright: 3 wrong: 5\naccuracy: 3 / 8 = 0.38\nbalanced accuracy: 0.38\n",
+    "label": "other rows change counts"
+   }
+  ]
+ },
+ "threshold:29": {
+  "cases": [
+   {
+    "set": {
+     "knob": [
+      [
+       1,
+       false
+      ],
+      [
+       2,
+       true
+      ],
+      [
+       3,
+       false
+      ],
+      [
+       4,
+       true
+      ],
+      [
+       5,
+       false
+      ],
+      [
+       6,
+       true
+      ],
+      [
+       7,
+       false
+      ],
+      [
+       8,
+       true
+      ]
+     ]
+    },
+    "expect": "rows: 8\nbest cut-off: 1.0\naccuracy: 5 / 8 = 0.62\nbalanced accuracy: 0.62\nsaid yes when answer was no: 3\nsaid no when answer was yes: 0\n",
+    "label": "new rows change compact report"
+   },
+   {
+    "set": {
+     "knob": [
+      [
+       2,
+       true
+      ],
+      [
+       2.5,
+       false
+      ],
+      [
+       3.5,
+       true
+      ],
+      [
+       4.5,
+       false
+      ],
+      [
+       5.5,
+       true
+      ],
+      [
+       6.5,
+       false
+      ],
+      [
+       7.5,
+       true
+      ],
+      [
+       8.5,
+       false
+      ]
+     ]
+    },
+    "expect": "rows: 8\nbest cut-off: 0.0\naccuracy: 4 / 8 = 0.5\nbalanced accuracy: 0.5\nsaid yes when answer was no: 4\nsaid no when answer was yes: 0\n",
+    "label": "other rows change winner"
+   }
+  ]
+ },
+ "threshold:31": {
+  "cases": [
+   {
+    "set": {
+     "gauge": [
+      [
+       1,
+       false
+      ],
+      [
+       2,
+       true
+      ],
+      [
+       3,
+       false
+      ],
+      [
+       4,
+       true
+      ],
+      [
+       5,
+       false
+      ],
+      [
+       6,
+       true
+      ],
+      [
+       7,
+       false
+      ],
+      [
+       8,
+       true
+      ]
+     ]
+    },
+    "expect": "cut-off: 1 yes guesses: 7 right: 5 accuracy: 62.5%\ntoo low says yes to every row\n",
+    "label": "new rows change yes guesses and accuracy"
+   },
+   {
+    "set": {
+     "gauge": [
+      [
+       2,
+       true
+      ],
+      [
+       2.5,
+       false
+      ],
+      [
+       3.5,
+       true
+      ],
+      [
+       4.5,
+       false
+      ],
+      [
+       5.5,
+       true
+      ],
+      [
+       6.5,
+       false
+      ],
+      [
+       7.5,
+       true
+      ],
+      [
+       8.5,
+       false
+      ]
+     ]
+    },
+    "expect": "cut-off: 1 yes guesses: 8 right: 4 accuracy: 50.0%\ntoo low says yes to every row\n",
+    "label": "other rows change right count"
+   }
+  ]
+ },
+ "threshold:32": {
+  "cases": [
+   {
+    "set": {
+     "meter": [
+      [
+       1,
+       false
+      ],
+      [
+       2,
+       true
+      ],
+      [
+       3,
+       false
+      ],
+      [
+       4,
+       true
+      ],
+      [
+       5,
+       false
+      ],
+      [
+       6,
+       true
+      ],
+      [
+       7,
+       false
+      ],
+      [
+       8,
+       true
+      ]
+     ]
+    },
+    "expect": "cut-off: 8 yes guesses: 0 right: 4 accuracy: 50.0%\ntoo high says no to every row\n",
+    "label": "new rows change right count and accuracy"
+   },
+   {
+    "set": {
+     "meter": [
+      [
+       2,
+       true
+      ],
+      [
+       2.5,
+       false
+      ],
+      [
+       3.5,
+       true
+      ],
+      [
+       4.5,
+       false
+      ],
+      [
+       5.5,
+       true
+      ],
+      [
+       6.5,
+       false
+      ],
+      [
+       7.5,
+       true
+      ],
+      [
+       8.5,
+       false
+      ]
+     ]
+    },
+    "expect": "cut-off: 8 yes guesses: 1 right: 3 accuracy: 37.5%\ntoo high says no to every row\n",
+    "label": "other rows change accuracy"
+   }
+  ]
+ },
+ "threshold:33": {
+  "cases": [
+   {
+    "set": {
+     "scale": [
+      [
+       1,
+       false
+      ],
+      [
+       2,
+       true
+      ],
+      [
+       3,
+       false
+      ],
+      [
+       4,
+       true
+      ],
+      [
+       5,
+       false
+      ],
+      [
+       6,
+       true
+      ],
+      [
+       7,
+       false
+      ],
+      [
+       8,
+       true
+      ]
+     ]
+    },
+    "expect": "cut-off: 1.0 wrong: 3\naccuracy percent: 62.5%\n",
+    "label": "new rows change best cut-off and accuracy"
+   },
+   {
+    "set": {
+     "scale": [
+      [
+       2,
+       true
+      ],
+      [
+       2.5,
+       false
+      ],
+      [
+       3.5,
+       true
+      ],
+      [
+       4.5,
+       false
+      ],
+      [
+       5.5,
+       true
+      ],
+      [
+       6.5,
+       false
+      ],
+      [
+       7.5,
+       true
+      ],
+      [
+       8.5,
+       false
+      ]
+     ]
+    },
+    "expect": "cut-off: 0.0 wrong: 4\naccuracy percent: 50.0%\n",
+    "label": "other rows change fewest wrong"
+   }
+  ]
+ },
+ "threshold:35": {
+  "cases": [
+   {
+    "set": {
+     "ruler": [
+      [
+       1,
+       false
+      ],
+      [
+       2,
+       true
+      ],
+      [
+       3,
+       false
+      ],
+      [
+       4,
+       true
+      ],
+      [
+       5,
+       false
+      ],
+      [
+       6,
+       true
+      ],
+      [
+       7,
+       false
+      ],
+      [
+       8,
+       true
+      ]
+     ]
+    },
+    "expect": "cut-off: 5.0\naccuracy percent: 62.5%\nbalanced percent: 62.5%\nsaid yes when answer was no: 1\nsaid no when answer was yes: 2\ncut-off: 5.5\naccuracy percent: 62.5%\nbalanced percent: 62.5%\nsaid yes when answer was no: 1\nsaid no when answer was yes: 2\nbalanced improves: False\n",
+    "label": "new rows change both cut-off blocks"
+   },
+   {
+    "set": {
+     "ruler": [
+      [
+       2,
+       true
+      ],
+      [
+       2.5,
+       false
+      ],
+      [
+       3.5,
+       true
+      ],
+      [
+       4.5,
+       false
+      ],
+      [
+       5.5,
+       true
+      ],
+      [
+       6.5,
+       false
+      ],
+      [
+       7.5,
+       true
+      ],
+      [
+       8.5,
+       false
+      ]
+     ]
+    },
+    "expect": "cut-off: 5.0\naccuracy percent: 50.0%\nbalanced percent: 50.0%\nsaid yes when answer was no: 2\nsaid no when answer was yes: 2\ncut-off: 5.5\naccuracy percent: 37.5%\nbalanced percent: 37.5%\nsaid yes when answer was no: 2\nsaid no when answer was yes: 3\nbalanced improves: False\n",
+    "label": "other rows change balanced comparison"
+   }
+  ]
+ },
+ "threshold:37": {
+  "cases": [
+   {
+    "set": {
+     "bar": [
+      [
+       1,
+       false
+      ],
+      [
+       2,
+       true
+      ],
+      [
+       3,
+       false
+      ],
+      [
+       4,
+       true
+      ],
+      [
+       5,
+       false
+      ],
+      [
+       6,
+       true
+      ],
+      [
+       7,
+       false
+      ],
+      [
+       8,
+       true
+      ]
+     ]
+    },
+    "expect": "rows: 8\ncut-off: 1.0\naccuracy: 5 / 8 = 0.62\nbalanced accuracy: 0.62\nsaid yes when answer was no: 3\nsaid no when answer was yes: 0\n",
+    "label": "new rows change full report"
+   },
+   {
+    "set": {
+     "bar": [
+      [
+       2,
+       true
+      ],
+      [
+       2.5,
+       false
+      ],
+      [
+       3.5,
+       true
+      ],
+      [
+       4.5,
+       false
+      ],
+      [
+       5.5,
+       true
+      ],
+      [
+       6.5,
+       false
+      ],
+      [
+       7.5,
+       true
+      ],
+      [
+       8.5,
+       false
+      ]
+     ]
+    },
+    "expect": "rows: 8\ncut-off: 0.0\naccuracy: 4 / 8 = 0.5\nbalanced accuracy: 0.5\nsaid yes when answer was no: 4\nsaid no when answer was yes: 0\n",
+    "label": "other rows change best cut-off"
+   }
+  ]
+ },
+ "threshold:39": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      [
+       1,
+       false
+      ],
+      [
+       2,
+       true
+      ],
+      [
+       3,
+       false
+      ],
+      [
+       4,
+       true
+      ],
+      [
+       5,
+       false
+      ],
+      [
+       6,
+       true
+      ],
+      [
+       7,
+       false
+      ],
+      [
+       8,
+       true
+      ]
+     ]
+    },
+    "expect": "rows: 8\nbest cut-off: 1.0\naccuracy percent: 62.5%\nbalanced percent: 62.5%\nsaid yes when answer was no: 3\nsaid no when answer was yes: 0\nnew guesses: [True, True, True]\nbalanced above 0.5: True\nrows guessed: 3\nthe kept cut-off has the best balanced accuracy.\n",
+    "label": "new rows change final report"
+   },
+   {
+    "set": {
+     "rows": [
+      [
+       2,
+       true
+      ],
+      [
+       2.5,
+       false
+      ],
+      [
+       3.5,
+       true
+      ],
+      [
+       4.5,
+       false
+      ],
+      [
+       5.5,
+       true
+      ],
+      [
+       6.5,
+       false
+      ],
+      [
+       7.5,
+       true
+      ],
+      [
+       8.5,
+       false
+      ]
+     ]
+    },
+    "expect": "rows: 8\nbest cut-off: 0.0\naccuracy percent: 50.0%\nbalanced percent: 50.0%\nsaid yes when answer was no: 4\nsaid no when answer was yes: 0\nnew guesses: [True, True, True]\nbalanced above 0.5: False\nrows guessed: 3\nthe kept cut-off has the best balanced accuracy.\n",
+    "label": "other rows change best cut-off and guesses"
+   }
+  ]
  }
 };
 
