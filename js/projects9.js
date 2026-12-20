@@ -198,7 +198,7 @@ export const PROJECTS9_ITEMS = [
       "tip": "The second line has no date, so its date value is missing. The dict still has all three keys.",
       "output": "{'name': 'Ada', 'date': '2026-03-07', 'price': '12.50'}\n{'name': 'Ben', 'date': 'missing', 'price': '4.00'}\n"
     },
-    "task": "Write {{fn:pick}} like the lesson and run it on {{s:\"Order 305: Eva paid on 2027-01-09.\"}} and {{s:\"Order 306: Finn paid $8.25.\"}}. Build the fixed name, date and price dict for each line and print each one.\nRequired output: {{out:{'name': 'eva', 'date': '2027-01-09', 'price': 'missing'}\\n{'name': 'finn', 'date': 'missing', 'price': '8.25'} }}",
+    "task": "Set {{v:lines}} to {{s:\"Order 305: Eva paid on 2027-01-09.\"}} and {{s:\"Order 306: Finn paid $8.25.\"}}. Write {{fn:pick}} like the lesson and run it on {{v:lines}}. Build the fixed name, date and price dict for each line and print each one.\nRequired output: {{out:{'name': 'eva', 'date': '2027-01-09', 'price': 'missing'}\\n{'name': 'finn', 'date': 'missing', 'price': '8.25'} }}",
     "expected": "{'name': 'eva', 'date': '2027-01-09', 'price': 'missing'}\n{'name': 'finn', 'date': 'missing', 'price': '8.25'}",
     "hint": "The helper returns the word missing when the pattern finds nothing.",
     "require": {
@@ -227,7 +227,7 @@ export const PROJECTS9_ITEMS = [
       "tip": "Two records are complete and the middle one is missing its date, so missing is 1.",
       "output": "records: 3\n{'name': 'Ada', 'date': '2026-03-07', 'price': '12.50'}\n{'name': 'Ben', 'date': 'missing', 'price': '4.00'}\n{'name': 'Cy', 'date': '2026-05-01', 'price': '3.25'}\nmissing: 1\n"
     },
-    "task": "Write {{fn:extract}} with the nested {{fn:pick}} helper. Run it on {{s:\"Order 410: Gus paid $1.50 on 2027-06-07.\"}}, {{s:\"Order 411: Hana paid $5.25.\"}} and {{s:\"Order 412: Ivan paid $9.00 on 2027-06-09.\"}}. Print {{s:\"records:\"}} with the count, each record, and {{s:\"missing:\"}} with the count of records that have a missing field.\nRequired output: {{out:records: 3\\n{'name': 'gus', 'date': '2027-06-07', 'price': '1.50'}\\n{'name': 'hana', 'date': 'missing', 'price': '5.25'}\\n{'name': 'ivan', 'date': '2027-06-09', 'price': '9.00'}\\nmissing: 1}}",
+    "task": "Write {{fn:extract}} with the nested {{fn:pick}} helper. Set {{v:lines}} to {{s:\"Order 410: Gus paid $1.50 on 2027-06-07.\"}}, {{s:\"Order 411: Hana paid $5.25.\"}} and {{s:\"Order 412: Ivan paid $9.00 on 2027-06-09.\"}}. Run it on {{v:lines}}. Print {{s:\"records:\"}} with the count, each record, and {{s:\"missing:\"}} with the count of records that have a missing field.\nRequired output: {{out:records: 3\\n{'name': 'gus', 'date': '2027-06-07', 'price': '1.50'}\\n{'name': 'hana', 'date': 'missing', 'price': '5.25'}\\n{'name': 'ivan', 'date': '2027-06-09', 'price': '9.00'}\\nmissing: 1}}",
     "expected": "records: 3\n{'name': 'gus', 'date': '2027-06-07', 'price': '1.50'}\n{'name': 'hana', 'date': 'missing', 'price': '5.25'}\n{'name': 'ivan', 'date': '2027-06-09', 'price': '9.00'}\nmissing: 1",
     "hint": "Build the records with a list comprehension, then count records whose values include missing.",
     "require": {
@@ -398,7 +398,7 @@ export const PROJECTS9_ITEMS = [
       "tip": "The data folder holds the input files. The report will be written in root, outside the data folder.",
       "output": "files: ['a.csv', 'b.csv']\na.csv rows: 2\nb.csv rows: 1\n"
     },
-    "task": "In a fresh temporary folder, make a {{v:data}} folder with {{s:\"a.csv\"}} holding a header and one data row, and {{s:\"b.csv\"}} holding a header and three data rows. Print {{s:\"files:\"}} with the sorted csv names, then for each sorted csv file print its name and {{s:\"rows:\"}} with the data row count.\nRequired output: {{out:files: ['a.csv', 'b.csv']\\na.csv rows: 1\\nb.csv rows: 3}}",
+    "task": "Set {{v:files}} to a dict of file name and text: {{s:\"a.csv\"}} holds a header and one data row, and {{s:\"b.csv\"}} holds a header and three data rows. In a fresh temporary folder, make a {{v:data}} folder with the files in {{v:files}}. Print {{s:\"files:\"}} with the sorted csv names, then for each sorted csv file print its name and {{s:\"rows:\"}} with the data row count.\nRequired output: {{out:files: ['a.csv', 'b.csv']\\na.csv rows: 1\\nb.csv rows: 3}}",
     "expected": "files: ['a.csv', 'b.csv']\na.csv rows: 1\nb.csv rows: 3",
     "hint": "Write both files inside the data folder, then loop over sorted data.glob for the csv pattern.",
     "require": {
@@ -427,7 +427,7 @@ export const PROJECTS9_ITEMS = [
       "tip": "The total is per file. a.csv has 10 and b.csv has 30.",
       "output": "a.csv total: 10\nb.csv total: 30\n"
     },
-    "task": "In a fresh temporary folder, make a {{v:binder}} folder with {{s:\"a.csv\"}} amounts {{n:4}} and {{n:2}}, and {{s:\"b.csv\"}} amounts {{n:3}} and {{n:7}}. For each sorted csv file, total its amount column and print the file name and {{s:\"total:\"}} with that total.\nRequired output: {{out:a.csv total: 6\\nb.csv total: 10}}",
+    "task": "Set {{v:files}} to a dict of file name and text: {{s:\"a.csv\"}} with amounts {{n:4}} and {{n:2}}, and {{s:\"b.csv\"}} with amounts {{n:3}} and {{n:7}}. In a fresh temporary folder, make a {{v:binder}} folder with the files in {{v:files}}. For each sorted csv file, total its amount column and print the file name and {{s:\"total:\"}} with that total.\nRequired output: {{out:a.csv total: 6\\nb.csv total: 10}}",
     "expected": "a.csv total: 6\nb.csv total: 10",
     "hint": "Skip the header row and sum the integer second column for each file.",
     "require": {
@@ -456,7 +456,7 @@ export const PROJECTS9_ITEMS = [
       "tip": "The bad file is recorded, not hidden. The good files still get their totals.",
       "output": "totals: {'a.csv': 10, 'b.csv': 10}\nskipped: ['bad.csv']\n"
     },
-    "task": "In a fresh temporary folder, make a {{v:ticket}} folder with {{s:\"a.csv\"}} amounts {{n:1}} and {{n:4}}, {{s:\"bad.csv\"}} with amount {{s:\"nope\"}}, and {{s:\"b.csv\"}} amount {{n:8}}. Loop over sorted csv files and store good voucher in {{v:voucher}}; catch {{fn:ValueError}} and {{fn:IndexError}} and append the bad file name to {{v:skipped}}. Print {{s:\"totals:\"}}, {{v:voucher}} and {{s:\"skipped:\"}}, {{v:skipped}}.\nRequired output: {{out:totals: {'a.csv': 5, 'b.csv': 8}\\nskipped: ['bad.csv']}}",
+    "task": "Set {{v:files}} to a dict of file name and text: {{s:\"a.csv\"}} with amounts {{n:1}} and {{n:4}}, {{s:\"bad.csv\"}} with amount {{s:\"nope\"}}, and {{s:\"b.csv\"}} with amount {{n:8}}. In a fresh temporary folder, make a {{v:ticket}} folder with the files in {{v:files}}. Loop over sorted csv files and store good voucher in {{v:voucher}}; catch {{fn:ValueError}} and {{fn:IndexError}} and append the bad file name to {{v:skipped}}. Print {{s:\"totals:\"}}, {{v:voucher}} and {{s:\"skipped:\"}}, {{v:skipped}}.\nRequired output: {{out:totals: {'a.csv': 5, 'b.csv': 8}\\nskipped: ['bad.csv']}}",
     "expected": "totals: {'a.csv': 5, 'b.csv': 8}\nskipped: ['bad.csv']",
     "hint": "Wrap only the read and sum of one file in try, and catch both ValueError and IndexError.",
     "require": {
@@ -485,7 +485,7 @@ export const PROJECTS9_ITEMS = [
       "tip": "The report sits in root, not in data. The input folder stays clean.",
       "output": "report: report.csv\nfile,total\na.csv,10\nb.csv,10\nskipped,bad.csv\n"
     },
-    "task": "In a fresh temporary folder, make a {{v:docket}} folder with {{s:\"a.csv\"}} amounts {{n:1}} and {{n:4}}, {{s:\"bad.csv\"}} amount {{s:\"x\"}}, and {{s:\"b.csv\"}} amount {{n:8}}. Build {{v:receipt}} starting with {{s:\"file,total\"}} and collect bad names in {{v:skipped}}. Add good totals, add the skipped line, write {{s:\"report.csv\"}} in the root folder, and print {{s:\"report:\"}}, the report name and the report text without the outer newline.\nRequired output: {{out:report: report.csv\\nfile,total\\na.csv,5\\nb.csv,8\\nskipped,bad.csv}}",
+    "task": "Set {{v:files}} to a dict of file name and text: {{s:\"a.csv\"}} with amounts {{n:1}} and {{n:4}}, {{s:\"bad.csv\"}} with amount {{s:\"x\"}}, and {{s:\"b.csv\"}} with amount {{n:8}}. In a fresh temporary folder, make a {{v:docket}} folder with the files in {{v:files}}. Build {{v:receipt}} starting with {{s:\"file,total\"}} and collect bad names in {{v:skipped}}. Add good totals, add the skipped line, write {{s:\"report.csv\"}} in the root folder, and print {{s:\"report:\"}}, the report name and the report text without the outer newline.\nRequired output: {{out:report: report.csv\\nfile,total\\na.csv,5\\nb.csv,8\\nskipped,bad.csv}}",
     "expected": "report: report.csv\nfile,total\na.csv,5\nb.csv,8\nskipped,bad.csv",
     "hint": "Write the joined receipt with a final newline, then read the file back and strip the outer whitespace for printing.",
     "require": {
@@ -526,7 +526,7 @@ export const PROJECTS9_ITEMS = [
       "tip": "The first item is the script name. The count subtracts one so only the real arguments remain.",
       "output": "args: ['data', '3']\ncount: 2\n"
     },
-    "task": "Set {{v:sys.argv}} to {{s:\"[\\\"run.py\\\", \\\"input.csv\\\", \\\"7\\\"]\"}}. Print {{s:\"args:\"}} and the argument slice after the script name, and print {{s:\"count:\"}} with the number of real arguments.\nRequired output: {{out:args: ['input.csv', '7']\\ncount: 2}}",
+    "task": "Set {{v:args_list}} to {{s:\"[\\\"run.py\\\", \\\"input.csv\\\", \\\"7\\\"]\"}} and set {{v:sys.argv}} to {{v:args_list}}. Print {{s:\"args:\"}} and the argument slice after the script name, and print {{s:\"count:\"}} with the number of real arguments.\nRequired output: {{out:args: ['input.csv', '7']\\ncount: 2}}",
     "expected": "args: ['input.csv', '7']\ncount: 2",
     "hint": "The first item is the script name, so slice from index one and subtract one from the length.",
     "require": {
@@ -555,7 +555,7 @@ export const PROJECTS9_ITEMS = [
       "tip": "The good run prints the name and count, then exit code 0. The try block catches SystemExit so the worker keeps running.",
       "output": "name: data\ncount: 3\nexit code: 0\n"
     },
-    "task": "Write {{fn:main}} that checks for exactly two arguments, reads {{v:name}} and an integer count, prints {{s:\"name:\"}} and the name and {{s:\"count:\"}} and the count, then returns {{n:0}}. Set {{v:sys.argv}} to {{s:\"[\\\"checker.py\\\", \\\"sales.csv\\\", \\\"4\\\"]\"}}, call {{fn:sys.exit}} with {{fn:main}} of the argument slice inside a try, and catch {{fn:SystemExit}} to print {{s:\"exit code:\"}} and the code.\nRequired output: {{out:name: sales.csv\\ncount: 4\\nexit code: 0}}",
+    "task": "Write {{fn:main}} that checks for exactly two arguments, reads {{v:name}} and an integer count, prints {{s:\"name:\"}} and the name and {{s:\"count:\"}} and the count, then returns {{n:0}}. Set {{v:args_list}} to {{s:\"[\\\"checker.py\\\", \\\"sales.csv\\\", \\\"4\\\"]\"}} and set {{v:sys.argv}} to {{v:args_list}}, call {{fn:sys.exit}} with {{fn:main}} of the argument slice inside a try, and catch {{fn:SystemExit}} to print {{s:\"exit code:\"}} and the code.\nRequired output: {{out:name: sales.csv\\ncount: 4\\nexit code: 0}}",
     "expected": "name: sales.csv\ncount: 4\nexit code: 0",
     "hint": "Pass sys.argv without the script name to main, and catch SystemExit so the worker stays alive.",
     "require": {
@@ -584,7 +584,7 @@ export const PROJECTS9_ITEMS = [
       "tip": "One argument is not enough, so the checker prints the usage line and exit code 1. It does not try to read the missing argument.",
       "output": "usage: check.py <name> <count>\nexit code: 1\n"
     },
-    "task": "Use the same {{fn:main}} helper from the lesson. Set {{v:sys.argv}} to {{s:\"[\\\"checker.py\\\", \\\"a\\\", \\\"b\\\", \\\"c\\\"]\"}} with too many arguments, call {{fn:sys.exit}} with {{fn:main}} of the argument slice inside a try, catch {{fn:SystemExit}}, and print {{s:\"exit code:\"}} and the code. The helper prints {{s:\"usage: checker.py <name> <count>\"}} and returns {{n:1}} when the count is wrong.\nRequired output: {{out:usage: checker.py <name> <count>\\nexit code: 1}}",
+    "task": "Use the same {{fn:main}} helper from the lesson. Set {{v:args_list}} to {{s:\"[\\\"checker.py\\\", \\\"a\\\", \\\"b\\\", \\\"c\\\"]\"}} and set {{v:sys.argv}} to {{v:args_list}} with too many arguments, call {{fn:sys.exit}} with {{fn:main}} of the argument slice inside a try, catch {{fn:SystemExit}}, and print {{s:\"exit code:\"}} and the code. The helper prints {{s:\"usage: checker.py <name> <count>\"}} and returns {{n:1}} when the count is wrong.\nRequired output: {{out:usage: checker.py <name> <count>\\nexit code: 1}}",
     "expected": "usage: checker.py <name> <count>\nexit code: 1",
     "hint": "Return one for a wrong argument count so the shell sees a failed run.",
     "require": {
@@ -613,7 +613,7 @@ export const PROJECTS9_ITEMS = [
       "tip": "The good run exits 0 with count 3. The bad run prints a helpful error and exits 1. The worker stays alive because SystemExit is caught.",
       "output": "name: data\ncount: 3\nexit code: 0\nerror: count must be a whole number\nexit code: 1\n"
     },
-    "task": "Write {{fn:main}} that checks for two arguments, prints a usage line and returns {{n:1}} on a wrong count, and converts the count with {{fn:int}} inside a try. For a bad number catch {{fn:ValueError}}, print {{s:\"error: count must be a whole number\"}} and return {{n:1}}. Loop over the fixed lists {{s:\"[\\\"checker.py\\\", \\\"sales.csv\\\", \\\"6\\\"]\"}} and {{s:\"[\\\"checker.py\\\", \\\"sales.csv\\\", \\\"six\\\"]\"}}, set {{v:sys.argv}}, call {{fn:sys.exit}} with {{fn:main}} of the argument slice in a try, catch {{fn:SystemExit}}, and print {{s:\"exit code:\"}} and the code. Print {{s:\"name:\"}} and the name and {{s:\"count:\"}} and the count for a good run.\nRequired output: {{out:name: sales.csv\\ncount: 6\\nexit code: 0\\nerror: count must be a whole number\\nexit code: 1}}",
+    "task": "Write {{fn:main}} that checks for two arguments, prints a usage line and returns {{n:1}} on a wrong count, and converts the count with {{fn:int}} inside a try. For a bad number catch {{fn:ValueError}}, print {{s:\"error: count must be a whole number\"}} and return {{n:1}}. Set {{v:runs}} to the lists {{s:\"[\\\"checker.py\\\", \\\"sales.csv\\\", \\\"6\\\"]\"}} and {{s:\"[\\\"checker.py\\\", \\\"sales.csv\\\", \\\"six\\\"]\"}}. Loop over {{v:runs}}, set {{v:sys.argv}}, call {{fn:sys.exit}} with {{fn:main}} of the argument slice in a try, catch {{fn:SystemExit}}, and print {{s:\"exit code:\"}} and the code. Print {{s:\"name:\"}} and the name and {{s:\"count:\"}} and the count for a good run.\nRequired output: {{out:name: sales.csv\\ncount: 6\\nexit code: 0\\nerror: count must be a whole number\\nexit code: 1}}",
     "expected": "name: sales.csv\ncount: 6\nexit code: 0\nerror: count must be a whole number\nexit code: 1",
     "hint": "Catch ValueError around the int call only, then return one with a helpful message.",
     "require": {

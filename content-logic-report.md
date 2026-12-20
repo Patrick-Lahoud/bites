@@ -118,3 +118,8 @@ Items below stay output-only because the current grader cannot check their logic
 | manyfiles | 30 | Free-choice challenge: the learner writes their own ledger CSV files, amounts and bad file. No input is fixed. | A choice of fixed ledger files and amounts. |
 | manyfiles | 36 | Free-choice challenge: the learner picks their own source files, line counts and new name for the archive. No input is fixed. | A choice of fixed source files and new name. |
 | manyfiles | 40 | Free-choice exit ticket: the learner writes their own inbox CSV files, amounts and report. No input is fixed. | A choice of fixed inbox files and amounts. |
+| projects9 | 9 | Free-choice challenge: the learner writes their own CSV memo text, names, amounts, dates and prices. No input is fixed. | A choice of fixed memo CSV text. |
+| projects9 | 14 | Free-choice challenge: the learner picks their own shop menu, wallet and cart. No input is fixed. | A choice of fixed menu, wallet and cart. |
+| projects9 | 24 | Free-choice challenge: the learner picks their own script name, folder name, CSV files and amounts. No input is fixed. | A choice of fixed folder files and amounts. |
+| projects9 | 25 | Free-choice lesson: the learner makes their own list of three name and value pairs. No input is fixed. | A choice of fixed name and value pairs. |
+| projects9 | 29 | Free-choice challenge: the learner picks their own note rows, names, amounts and count argument. No input is fixed. | A choice of fixed pipeline rows. |

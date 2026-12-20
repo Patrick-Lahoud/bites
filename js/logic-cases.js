@@ -77069,6 +77069,635 @@ export const LOGIC_CASES = {
     "label": "no bad file changes report"
    }
   ]
+ },
+ "projects9:1": {
+  "cases": [
+   {
+    "set": {
+     "ledger": "a,b\\n1,2\\n3,4\\n"
+    },
+    "expect": "rows: 1\n['a', 'b\\\\n1', '2\\\\n3', '4\\\\n']\n",
+    "label": "three rows with different cells"
+   },
+   {
+    "set": {
+     "ledger": "name,count\\npear,2\\n"
+    },
+    "expect": "rows: 1\n['name', 'count\\\\npear', '2\\\\n']\n",
+    "label": "two rows only"
+   }
+  ]
+ },
+ "projects9:2": {
+  "cases": [
+   {
+    "set": {
+     "folio": "item, price\\n Axe , 9 \\n Rake , 4 \\n"
+    },
+    "expect": "header: ['item', 'price\\\\n Axe', '9 \\\\n Rake', '4 \\\\n']\nclean: []\n",
+    "label": "new tools and amounts"
+   },
+   {
+    "set": {
+     "folio": "part, cost\\n Nut , 1 \\n Bolt , 2 \\n Washer , 3 \\n"
+    },
+    "expect": "header: ['part', 'cost\\\\n Nut', '1 \\\\n Bolt', '2 \\\\n Washer', '3 \\\\n']\nclean: []\n",
+    "label": "three rows with new header"
+   }
+  ]
+ },
+ "projects9:3": {
+  "cases": [
+   {
+    "set": {
+     "roster": "name,price\\n A , 2 \\n short \\n B , 5 \\n"
+    },
+    "expect": "clean: []\ndropped: 0\n",
+    "label": "one bad amount and two clean"
+   },
+   {
+    "set": {
+     "roster": "name,price\\n X , 1 \\n Y , bad \\n Z , 3 \\n short \\n"
+    },
+    "expect": "clean: []\ndropped: 0\n",
+    "label": "more drops change counts"
+   }
+  ]
+ },
+ "projects9:4": {
+  "cases": [
+   {
+    "set": {
+     "journal": "item,qty\\n Pen , 2 \\n Pad , 5 \\n short \\n Bad , x \\n"
+    },
+    "expect": "item qty\nrows: 0 dropped: 0 total: 0\nall valid: False\n",
+    "label": "new amounts and order"
+   },
+   {
+    "set": {
+     "journal": "item,qty\\n Pen , 1 \\n Pad , 2 \\n Cap , 3 \\n short \\n"
+    },
+    "expect": "item qty\nrows: 0 dropped: 0 total: 0\nall valid: False\n",
+    "label": "three clean rows and one drop"
+   }
+  ]
+ },
+ "projects9:5": {
+  "cases": [
+   {
+    "set": {
+     "digest": "Order 700: Nora paid $12.50 on 2028-01-09."
+    },
+    "expect": "date: 2028-01-09\nprice: 12.50\nname: Nora\n",
+    "label": "new order, price and date"
+   },
+   {
+    "set": {
+     "digest": "Order 42: Otto paid $3.05 on 2026-11-30."
+    },
+    "expect": "date: 2026-11-30\nprice: 3.05\nname: Otto\n",
+    "label": "another digest line"
+   }
+  ]
+ },
+ "projects9:6": {
+  "cases": [
+   {
+    "set": {
+     "bulletin": "Order 71: Rosa paid $1.25 on 2028-02-02."
+    },
+    "expect": "fields: {'name': 'Rosa', 'date': '2028-02-02', 'price': '1.25'}\n",
+    "label": "new fixed line fields"
+   },
+   {
+    "set": {
+     "bulletin": "Order 900: Sam paid $20.00 on 2026-10-10."
+    },
+    "expect": "fields: {'name': 'Sam', 'date': '2026-10-10', 'price': '20.00'}\n",
+    "label": "another line"
+   }
+  ]
+ },
+ "projects9:7": {
+  "cases": [
+   {
+    "set": {
+     "lines": [
+      "Order 9: Ivy paid $2.50.",
+      "Order 10: Max paid $7.00 on 2028-03-04."
+     ]
+    },
+    "expect": "{'name': 'Ivy', 'date': 'missing', 'price': '2.50'}\n{'name': 'Max', 'date': '2028-03-04', 'price': '7.00'}\n",
+    "label": "swapped missing fields in new lines"
+   },
+   {
+    "set": {
+     "lines": [
+      "Order 11: Ada paid $1.00 on 2027-05-06.",
+      "Order 12: Bo paid on 2027-05-07."
+     ]
+    },
+    "expect": "{'name': 'Ada', 'date': '2027-05-06', 'price': '1.00'}\n{'name': 'Bo', 'date': '2027-05-07', 'price': 'missing'}\n",
+    "label": "two new lines with one missing price"
+   }
+  ]
+ },
+ "projects9:8": {
+  "cases": [
+   {
+    "set": {
+     "lines": [
+      "Order 1: Ana paid $3.00 on 2027-01-01.",
+      "Order 2: Ben paid $4.00."
+     ]
+    },
+    "expect": "records: 2\n{'name': 'Ana', 'date': '2027-01-01', 'price': '3.00'}\n{'name': 'Ben', 'date': 'missing', 'price': '4.00'}\nmissing: 1\n",
+    "label": "two records with one missing"
+   },
+   {
+    "set": {
+     "lines": [
+      "Order 3: Cam paid $5.00.",
+      "Order 4: Dee paid $6.00 on 2027-02-02.",
+      "Order 5: Eli paid on 2027-03-03."
+     ]
+    },
+    "expect": "records: 3\n{'name': 'Cam', 'date': 'missing', 'price': '5.00'}\n{'name': 'Dee', 'date': '2027-02-02', 'price': '6.00'}\n{'name': 'Eli', 'date': '2027-03-03', 'price': 'missing'}\nmissing: 2\n",
+    "label": "three records with two missing parts"
+   }
+  ]
+ },
+ "projects9:10": {
+  "cases": [
+   {
+    "set": {
+     "prices": [
+      "2.50",
+      "4.50",
+      "1.50"
+     ]
+    },
+    "expect": "cents: [250, 450, 150]\nsum: 850\n",
+    "label": "three lesson prices"
+   },
+   {
+    "set": {
+     "prices": [
+      "10.05",
+      "0.95"
+     ]
+    },
+    "expect": "cents: [1005, 95]\nsum: 1100\n",
+    "label": "two new prices"
+   }
+  ]
+ },
+ "projects9:11": {
+  "cases": [
+   {
+    "set": {
+     "menu": {
+      "leek": "1.25",
+      "fennel": "2.00",
+      "bake": "3.50"
+     },
+     "notice": [
+      [
+       "bake",
+       1
+      ],
+      [
+       "leek",
+       2
+      ]
+     ]
+    },
+    "expect": "lines: [('bake', 1, 350), ('leek', 2, 250)]\nsubtotal cents: 600\nformatted: 6.00\n",
+    "label": "new menu and order"
+   },
+   {
+    "set": {
+     "menu": {
+      "tea": "1.50",
+      "bake": "3.00"
+     },
+     "notice": [
+      [
+       "tea",
+       3
+      ],
+      [
+       "bake",
+       1
+      ]
+     ]
+    },
+    "expect": "lines: [('tea', 3, 450), ('bake', 1, 300)]\nsubtotal cents: 750\nformatted: 7.50\n",
+    "label": "two new lines and total"
+   }
+  ]
+ },
+ "projects9:12": {
+  "cases": [
+   {
+    "set": {
+     "menu": {
+      "cabbage": "5.00",
+      "bake": "2.50"
+     },
+     "packet": [
+      [
+       "cabbage",
+       2
+      ],
+      [
+       "bake",
+       1
+      ]
+     ]
+    },
+    "expect": "subtotal cents: 1250\ntax cents: 100\ntotal cents: 1350\ntotal: 13.50\n",
+    "label": "new menu and quantities"
+   },
+   {
+    "set": {
+     "menu": {
+      "beet": "2.50",
+      "tea": "1.50"
+     },
+     "packet": [
+      [
+       "beet",
+       2
+      ],
+      [
+       "tea",
+       1
+      ]
+     ]
+    },
+    "expect": "subtotal cents: 650\ntax cents: 52\ntotal cents: 702\ntotal: 7.02\n",
+    "label": "lesson style packet"
+   }
+  ]
+ },
+ "projects9:15": {
+  "cases": [
+   {
+    "set": {
+     "files": {
+      "a.csv": "name,amount\nx,1\ny,2\n",
+      "b.csv": "name,amount\nz,1\n"
+     }
+    },
+    "expect": "files: ['a.csv', 'b.csv']\na.csv rows: 2\nb.csv rows: 1\n",
+    "label": "a has two rows and b has one"
+   },
+   {
+    "set": {
+     "files": {
+      "first.csv": "name,amount\nx,1\n",
+      "second.csv": "name,amount\ny,1\nz,2\n"
+     }
+    },
+    "expect": "files: ['first.csv', 'second.csv']\nfirst.csv rows: 1\nsecond.csv rows: 2\n",
+    "label": "new file names and counts"
+   }
+  ]
+ },
+ "projects9:16": {
+  "cases": [
+   {
+    "set": {
+     "files": {
+      "a.csv": "name,amount\nx,10\ny,5\n",
+      "b.csv": "name,amount\nz,1\nw,2\n"
+     }
+    },
+    "expect": "a.csv total: 15\nb.csv total: 3\n",
+    "label": "new totals with same names"
+   },
+   {
+    "set": {
+     "files": {
+      "one.csv": "name,amount\nx,6\n",
+      "two.csv": "name,amount\ny,8\n"
+     }
+    },
+    "expect": "one.csv total: 6\ntwo.csv total: 8\n",
+    "label": "new file names and totals"
+   }
+  ]
+ },
+ "projects9:17": {
+  "cases": [
+   {
+    "set": {
+     "files": {
+      "a.csv": "name,amount\nx,2\ny,3\n",
+      "bad.csv": "name,amount\nbad,x\n",
+      "b.csv": "name,amount\nz,5\n"
+     }
+    },
+    "expect": "totals: {'a.csv': 5, 'b.csv': 5}\nskipped: ['bad.csv']\n",
+    "label": "new good totals with bad file"
+   },
+   {
+    "set": {
+     "files": {
+      "one.csv": "name,amount\nx,4\n",
+      "two.csv": "name,amount\ny,6\n"
+     }
+    },
+    "expect": "totals: {'one.csv': 4, 'two.csv': 6}\nskipped: []\n",
+    "label": "no bad file changes output"
+   }
+  ]
+ },
+ "projects9:18": {
+  "cases": [
+   {
+    "set": {
+     "files": {
+      "a.csv": "name,amount\nx,5\ny,6\n",
+      "bad.csv": "name,amount\nbad,x\n",
+      "b.csv": "name,amount\nz,2\n"
+     }
+    },
+    "expect": "report: report.csv\nfile,total\na.csv,11\nb.csv,2\nskipped,bad.csv\n",
+    "label": "new totals and skipped line"
+   },
+   {
+    "set": {
+     "files": {
+      "one.csv": "name,amount\nx,3\n",
+      "two.csv": "name,amount\ny,4\n"
+     }
+    },
+    "expect": "report: report.csv\nfile,total\none.csv,3\ntwo.csv,4\nskipped,\n",
+    "label": "all good files change report"
+   }
+  ]
+ },
+ "projects9:20": {
+  "cases": [
+   {
+    "set": {
+     "args_list": [
+      "check.py",
+      "data",
+      "3"
+     ]
+    },
+    "expect": "args: ['data', '3']\ncount: 2\n",
+    "label": "different program and two arguments"
+   },
+   {
+    "set": {
+     "args_list": [
+      "tool.py",
+      "one",
+      "two",
+      "three"
+     ]
+    },
+    "expect": "args: ['one', 'two', 'three']\ncount: 3\n",
+    "label": "four items changes count"
+   }
+  ]
+ },
+ "projects9:21": {
+  "cases": [
+   {
+    "set": {
+     "args_list": [
+      "checker.py",
+      "orders.csv",
+      "9"
+     ]
+    },
+    "expect": "name: orders.csv\ncount: 9\nexit code: 0\n",
+    "label": "good run with new values"
+   },
+   {
+    "set": {
+     "args_list": [
+      "checker.py",
+      "sales.csv"
+     ]
+    },
+    "expect": "usage: checker.py <name> <count>\nexit code: 1\n",
+    "label": "wrong count shows usage and exit one"
+   }
+  ]
+ },
+ "projects9:22": {
+  "cases": [
+   {
+    "set": {
+     "args_list": [
+      "tool.py",
+      "a",
+      "b",
+      "c"
+     ]
+    },
+    "expect": "usage: tool.py <name> <count>\nexit code: 1\n",
+    "label": "new program name in usage line"
+   },
+   {
+    "set": {
+     "args_list": [
+      "checker.py",
+      "data",
+      "3"
+     ]
+    },
+    "expect": "name: data\ncount: 3\nexit code: 0\n",
+    "label": "good run with two arguments"
+   }
+  ]
+ },
+ "projects9:23": {
+  "cases": [
+   {
+    "set": {
+     "runs": [
+      [
+       "checker.py",
+       "data.csv",
+       "8"
+      ],
+      [
+       "checker.py",
+       "data.csv",
+       "two"
+      ]
+     ]
+    },
+    "expect": "name: data.csv\ncount: 8\nexit code: 0\nerror: count must be a whole number\nexit code: 1\n",
+    "label": "new good and bad numeric arguments"
+   },
+   {
+    "set": {
+     "runs": [
+      [
+       "checker.py",
+       "x.csv",
+       "3"
+      ]
+     ]
+    },
+    "expect": "name: x.csv\ncount: 3\nexit code: 0\n",
+    "label": "one good run only"
+   }
+  ]
+ },
+ "projects9:26": {
+  "cases": [
+   {
+    "set": {
+     "folder": [
+      [
+       " B ",
+       5
+      ],
+      [
+       "x",
+       1
+      ],
+      [
+       "bad",
+       0
+      ],
+      [
+       " A ",
+       2
+      ]
+     ]
+    },
+    "expect": "first: ['a:2', 'b:5', 'x:1']\nsecond: ['a:2', 'b:5', 'x:1']\nmatch: True\n",
+    "label": "new rows change formatted output"
+   },
+   {
+    "set": {
+     "folder": [
+      [
+       "z",
+       2
+      ],
+      [
+       "m",
+       3
+      ],
+      [
+       "skip",
+       -1
+      ]
+     ]
+    },
+    "expect": "first: ['m:3', 'z:2']\nsecond: ['m:3', 'z:2']\nmatch: True\n",
+    "label": "negative value dropped"
+   }
+  ]
+ },
+ "projects9:27": {
+  "cases": [
+   {
+    "set": {
+     "rows_a": [
+      [
+       " k ",
+       4
+      ],
+      [
+       "b",
+       2
+      ],
+      [
+       "k",
+       1
+      ]
+     ],
+     "rows_b": [
+      [
+       "k",
+       1
+      ],
+      [
+       " k ",
+       4
+      ],
+      [
+       "b",
+       2
+      ]
+     ]
+    },
+    "expect": "first: ['b:2', 'k:5']\nsecond: ['b:2', 'k:5']\nsame: True\n",
+    "label": "new rows in both orders stay equal"
+   },
+   {
+    "set": {
+     "rows_a": [
+      [
+       " x ",
+       1
+      ],
+      [
+       "a",
+       2
+      ]
+     ]
+    },
+    "expect": "first: ['a:2', 'x:1']\nsecond: ['a:5', 'm:3']\nsame: False\n",
+    "label": "different rows_a makes same false"
+   }
+  ]
+ },
+ "projects9:28": {
+  "cases": [
+   {
+    "set": {
+     "page": [
+      [
+       " Y ",
+       4
+      ],
+      [
+       "b",
+       1
+      ],
+      [
+       "drop",
+       0
+      ],
+      [
+       " C ",
+       2
+      ]
+     ]
+    },
+    "expect": "kept: 3 of 4\nfirst: ['b:1', 'c:2', 'y:4']\nsecond: ['b:1', 'c:2', 'y:4']\nmatch: True\nsorted: True\n",
+    "label": "new page rows and kept count"
+   },
+   {
+    "set": {
+     "page": [
+      [
+       "a",
+       3
+      ],
+      [
+       " b ",
+       2
+      ]
+     ]
+    },
+    "expect": "kept: 2 of 2\nfirst: ['a:3', 'b:2']\nsecond: ['a:3', 'b:2']\nmatch: True\nsorted: True\n",
+    "label": "two kept rows out of two"
+   }
+  ]
  }
 };
 
