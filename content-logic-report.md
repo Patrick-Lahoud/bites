@@ -278,3 +278,4 @@ Items below stay output-only because the current grader cannot check their logic
 | text-regex | 32 | Free-choice challenge: learner writes their own shopping line with at least three prices. | A choice of fixed shopping line. |
 | text-regex | 36 | Free-choice challenge: learner sets their own receipt line with a price and date. | A choice of fixed receipt line. |
 | text-regex | 40 | Free-choice challenge: learner sets their own receipt line with a price and reference. | A choice of fixed receipt line. |
+| recursion | 8 | Free-choice lesson: learner writes one printed line naming a job for a loop and a job for recursion. | A choice of fixed sentence. |
