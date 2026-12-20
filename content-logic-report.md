@@ -288,3 +288,10 @@ Items below stay output-only because the current grader cannot check their logic
 | classes | 30 | Free-choice challenge: learner picks their own four runner names and distances. | A choice of fixed runner rows. |
 | classes | 36 | Free-choice challenge: learner picks their own item word for the shared-list bug check. | A choice of fixed item word. |
 | classes | 40 | Free-choice exit ticket: learner picks their own cash, items and pack test values. | A choice of fixed wallet values. |
+| projects-four | 5 | Free-choice challenge: learner writes their own noisy contact text with three people. | A choice of fixed contact text. |
+| projects-four | 10 | Free-choice challenge: learner sets their own JSON order feed with items and optional fields. | A choice of fixed JSON feed. |
+| projects-four | 15 | Free-choice challenge: learner picks their own cells to play Minesweeper-lite on the board. | A choice of fixed cell picks. |
+| projects-four | 20 | Free-choice challenge: learner sets their own price-check feed with rows to skip. | A choice of fixed feed rows. |
+| projects-four | 21 | Free-choice challenge: learner picks their own values for the one-row dataclass. | A choice of fixed row values. |
+| projects-four | 25 | Free-choice challenge: learner picks their own sale rows across categories and their own price cut. | A choice of fixed sale rows and cut. |
+| projects-four | 30 | Free-choice challenge: learner supplies their own cases to test the five helpers. | A choice of fixed helper test cases. |
