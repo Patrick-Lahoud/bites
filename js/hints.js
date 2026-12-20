@@ -371,7 +371,7 @@ export const HINTS_ITEMS = [
     "expected": "local 8080\ntrue",
     "hint": "In the class body write host: str and port: int with no values. Set them on s, then print(s.host, s.port) and Settings.__annotations__[\"port\"] is int.",
     "require": {
-      "re": /class\s+Settings\s*:[\s\S]*host\s*:\s*str[\s\S]*port\s*:\s*int[\s\S]*s\s*=\s*Settings\s*\(\s*\)[\s\S]*s\.host\s*=\s*["']local["'][\s\S]*s\.port\s*=\s*8080[\s\S]*print\s*\(\s*s\.host\s*,\s*s\.port\s*\)/,
+      "re": /class\s+Settings\s*:[\s\S]*host\s*:\s*str[\s\S]*port\s*:\s*int[\s\S]*s\s*=\s*Settings\s*\(\s*\)[\s\S]*s\.host\s*=\s*["']local["'][\s\S]*s\.port\s*=\s*8080[\s\S]*print\s*\(\s*s\.host\s*,\s*s\.port\s*\)(?=[\s\S]*(?:__annotations__|get_type_hints)\s*(?:\(|\[))/,
       "message": "Define class Settings with str and int field hints, set both on an instance and print values and field hint check."
     }
   },

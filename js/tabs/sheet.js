@@ -1,7 +1,8 @@
 // Reference sheet drawer. Loaded only when the sheet opens.
 
-import { CATEGORIES, loadCategory, loadUnitMeta } from "../course-meta.js?v=204";
-import { state, activeCat, findCat, openCats, isDone, isActiveItem, esc, isMounted, trapModal } from "../app.js?v=204";
+import { CATEGORIES, loadCategory, loadUnitMeta } from "../course-meta.js?v=205";
+import { playSound } from "../sound.js?v=205";
+import { state, activeCat, findCat, openCats, isDone, isActiveItem, esc, isMounted, trapModal } from "../app.js?v=205";
 
 const drawer = document.getElementById("drawer");
 const drawerBody = document.getElementById("drawer-body");
@@ -48,7 +49,21 @@ function renderSheet() {
   // Lessons add a reference entry. A project unit may also give its challenges
   // and exit ticket a reference entry, so every item has one. The lesson the
   // learner is working on shows its entry during the task, before it is done.
-  const items = cat.items.filter((it) => it.ref && (isDone(cat.id, it.id) || isActiveItem(cat.id, it.id)));
+  // Newest first (B-062): the item being worked on sits at the top, then the
+  // most recently finished item, then older ones, so a new entry lands at the
+  // top of its tab instead of the bottom.
+  const doneAt = new Map((state.completed || []).map((key, i) => [key, i]));
+  const items = cat.items
+    .filter((it) => it.ref && (isDone(cat.id, it.id) || isActiveItem(cat.id, it.id)))
+    .sort((a, b) => {
+      const aCurrent = !isDone(cat.id, a.id) && isActiveItem(cat.id, a.id);
+      const bCurrent = !isDone(cat.id, b.id) && isActiveItem(cat.id, b.id);
+      if (aCurrent !== bCurrent) return aCurrent ? -1 : 1;
+      const aAt = doneAt.has(`${cat.id}:${a.id}`) ? doneAt.get(`${cat.id}:${a.id}`) : -1;
+      const bAt = doneAt.has(`${cat.id}:${b.id}`) ? doneAt.get(`${cat.id}:${b.id}`) : -1;
+      if (aAt !== bAt) return bAt - aAt;
+      return b.id - a.id;
+    });
 
   const body = items.length
     ? `<ul class="sheet-list">${items
@@ -80,6 +95,7 @@ function renderSheet() {
   async function switchTab(id, focusAfter) {
     const target = findCat(id);
     if (!target) return;
+    const changed = sheetTab !== id;
     sheetTab = id;
     const seq = ++sheetSeq;
     if (!target.loaded) {
@@ -93,6 +109,7 @@ function renderSheet() {
       if (seq !== sheetSeq || drawer.hidden) return;
     }
     renderSheet();
+    if (changed) playSound("nav");
     if (focusAfter) focusSheetTab([...drawerBody.querySelectorAll(".sheet-tab")].find((tab) => tab.dataset.tab === sheetTab));
   }
 
@@ -161,6 +178,7 @@ function showDrawer() {
   if (sheetTrap) sheetTrap.release();
   sheetTrap = trapModal(drawer);
   document.getElementById("drawer-close").focus();
+  playSound("open");
 }
 
 export async function openSheet() {
@@ -203,6 +221,7 @@ export function closeSheet() {
   if (drawer.hidden) return;
   drawer.hidden = true;
   scrim.hidden = true;
+  playSound("close");
   const opener = sheetOpener;
   sheetOpener = null;
   if (opener && opener.isConnected && typeof opener.focus === "function") opener.focus();

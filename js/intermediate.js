@@ -11,22 +11,18 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "There are two kinds of division. / gives the exact answer. // gives only the whole part.",
-      "steps": [
-        "Use // for the whole part: 7 // 2 gives 3.",
-        "Use / for the exact answer: 7 / 2 gives 3.5.",
-        "The .0 is gone with //."
-      ],
+      "steps": ["Use // for the whole part: 7 // 2 gives 3.", "Use / for the exact answer: 7 / 2 gives 3.5.", "The .0 is gone with //."],
       "code": "print('turnips  exact  whole')\nfor n in [7, 9, 12]:\n    print(f'{n:>5}  {n / 2:>5}  {n // 2:>5}')",
       "output": "turnips  exact  whole\n    7    3.5      3\n    9    4.5      4\n   12    6.0      6",
       "tip": "Think of potatoes: 7 into 2 bags gives 3 whole in each, and one over."
     },
-    "task": "Share {{n:17}} marbles equally into {{n:4}} bags. Print the whole number of marbles in each bag using //. Exact output: {{out:4}}.",
+    "task": "Set {{v:marbles}} to {{n:17}} and {{v:bags}} to {{n:4}}. Share the marbles equally into bags and print the whole number in each bag using //. Exact output: {{out:4}}.",
     "expected": "4",
     "require": {
-      "re": /\/\//,
-      "message": "Use // to get the whole number."
+      "re": /marbles\s*\/\/\s*bags/,
+      "message": "Use marbles // bags to get the whole number."
     },
-    "hint": "Use print(17 // 4)."
+    "hint": "Use print(marbles // bags)."
   },
   {
     "id": 2,
@@ -40,22 +36,18 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "After the whole sharing, some may be left over. % gives only that leftover.",
-      "steps": [
-        "7 % 2 gives 1. Two goes into seven three times, with one left.",
-        "When it divides exactly, % gives 0.",
-        "It is the partner of //."
-      ],
+      "steps": ["7 % 2 gives 1. Two goes into seven three times, with one left.", "When it divides exactly, % gives 0.", "It is the partner of //."],
       "code": "print('leeks  pairs  left')\nfor n in [7, 8, 10]:\n    print(f'{n:>5}  {n // 2:>5}  {n % 2:>4}')",
       "output": "leeks  pairs  left\n    7      3     1\n    8      4     0\n   10      5     0",
       "tip": "// and % answer two questions: how many whole times, and what is left."
     },
-    "task": "A box of {{n:50}} pencils is packed in groups of {{n:6}}. Print how many pencils are left over using %. Exact output: {{out:2}}.",
+    "task": "Set {{v:pencils}} to {{n:50}} and {{v:per_group}} to {{n:6}}. Print how many pencils are left over when they are packed in groups of per_group, using %. Exact output: {{out:2}}.",
     "expected": "2",
     "require": {
-      "re": /%/,
-      "message": "Use % to get the leftover."
+      "re": /pencils\s*%\s*per_group/,
+      "message": "Use pencils % per_group to get the leftover."
     },
-    "hint": "Use print(50 % 6)."
+    "hint": "Use print(pencils % per_group)."
   },
   {
     "id": 3,
@@ -69,22 +61,18 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "Python has an order. Multiply and divide come before add and subtract. Brackets win over both.",
-      "steps": [
-        "2 + 3 * 4 is 14, because 3 * 4 happens first.",
-        "(2 + 3) * 4 is 20, because the brackets happen first.",
-        "When in doubt, add brackets. They cost nothing."
-      ],
+      "steps": ["2 + 3 * 4 is 14, because 3 * 4 happens first.", "(2 + 3) * 4 is 20, because the brackets happen first.", "When in doubt, add brackets. They cost nothing."],
       "code": "pairs = [(2, 3, 4), (4, 6, 2)]\nprint('a  b  plain  brackets')\nfor vise, plane, saw in pairs:\n    plain = vise + plane * saw\n    bracketed = (vise + plane) * saw\n    print(f'{vise}  {plane}  {plain:>5}  {bracketed:>8}')",
       "output": "a  b  plain  brackets\n2  3     14        20\n4  6     16        20",
       "tip": "Brackets are free. Use them to make the order clear to you and to Python."
     },
-    "task": "Put {{n:8}} + {{n:7}} inside brackets, multiply that sum by {{n:3}}, and print the result. Exact output: {{out:45}}.",
+    "task": "Set {{v:left}} to {{n:8}}, {{v:right}} to {{n:7}} and {{v:times}} to {{n:3}}. Put left + right inside brackets, multiply that sum by times, and print the result. Exact output: {{out:45}}.",
     "expected": "45",
     "require": {
-      "re": /\(\s*8\s*\+\s*7\s*\)/,
-      "message": "Put 8 + 7 inside brackets."
+      "re": /\(\s*left\s*\+\s*right\s*\)\s*\*\s*times/,
+      "message": "Put left + right inside brackets, then multiply by times."
     },
-    "hint": "Use print((8 + 7) * 3)."
+    "hint": "Use print((left + right) * times)."
   },
   {
     "id": 4,
@@ -98,11 +86,7 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "You can repeat text with *. Put the text first, then the number.",
-      "steps": [
-        "Use * between text and a number.",
-        "print(\"ha\" * 3) shows hahaha.",
-        "A line of dashes is easy: \"-\" * 20"
-      ],
+      "steps": ["Use * between text and a number.", "print(\"ha\" * 3) shows hahaha.", "A line of dashes is easy: \"-\" * 20"],
       "code": "print('-' * 20)\nfor trowel, n in [('ha', 3), ('leek', 2)]:\n    print(f'{trowel:<6}{trowel * n}')\nprint('-' * 20)",
       "output": "--------------------\nha    hahaha\nleek  mashmash\n--------------------",
       "tip": "This is quick for lines, borders and simple patterns."
@@ -110,8 +94,8 @@ export const INTERMEDIATE_ITEMS = [
     "task": "Use {{fn:print}} to make a line of {{n:12}} equals signs with *, then print one short sentence about your favourite food.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*\bprint\s*\()(?=[\s\S]*\*\s*12\b)/,
-      "message": "Use print() and * with 12 to repeat the equals sign."
+      "re": /(?=[\s\S]*print\s*\(\s*["']=["']\s*\*\s*12\s*\))(?=[\s\S]*print\s*\([^)]*\)[\s\S]*print\s*\()/,
+      "message": "Print \"=\" * 12, then print a sentence of your own."
     },
     "hint": "Use print(\"=\" * 12), then print(\"I love lasagne!\") with a sentence of your own.",
     "open": true
@@ -124,8 +108,8 @@ export const INTERMEDIATE_ITEMS = [
     "task": "Pick your own whole numbers for {{v:candles}} and {{v:per_box}}. Print how many full boxes you get with // after {{s:\"full:\"}}, print the spare candles with % after {{s:\"spare:\"}}, and print a bar of {{n:16}} equals signs using *. Finish with the total of the full boxes and spares after {{s:\"total:\"}}. Choose your own numbers.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*\bcandles\s*=\s*\d+)(?=[\s\S]*\bper_box\s*=\s*\d+)(?=[\s\S]*\/\/)(?=[\s\S]*%)(?=[\s\S]*\*)/,
-      "message": "Set candles and per_box, then use //, %, * and print the labels."
+      "re": /(?=[\s\S]*\bcandles\s*=\s*\d+)(?=[\s\S]*\bper_box\s*=\s*\d+)(?=[\s\S]*candles\s*\/\/\s*per_box)(?=[\s\S]*candles\s*%\s*per_box)(?=[\s\S]*\*\s*16)(?=[\s\S]*full:)(?=[\s\S]*spare:)(?=[\s\S]*total:)(?=[\s\S]*print\s*\()/,
+      "message": "Set candles and per_box, then print full: with candles // per_box, spare: with candles % per_box, a bar of 16 equals signs, and total:."
     },
     "open": true
   },
@@ -141,22 +125,18 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "round() can keep a few decimal places. Give it the number, then how many places you want.",
-      "steps": [
-        "round(3.14159, 2) gives 3.14.",
-        "The second value counts the digits after the dot.",
-        "With no second value it goes to the nearest whole number."
-      ],
+      "steps": ["round(3.14159, 2) gives 3.14.", "The second value counts the digits after the dot.", "With no second value it goes to the nearest whole number."],
       "code": "prices = [3.14159, 2.71828, 9.999]\nprint('raw    2dp   0dp')\nfor hose in prices:\n    print(f'{hose:<8}{round(hose, 2):<6}{round(hose)}')",
       "output": "raw    2dp   0dp\n3.14159 3.14  3\n2.71828 2.72  3\n9.999   10.0  10",
       "tip": "Two places is usual for money. It is the same round() you know, with one more value."
     },
-    "task": "Print {{n:5.6789}} rounded to {{n:2}} decimal places with {{fn:round}}. Exact output: {{out:5.68}}.",
+    "task": "Set {{v:price}} to {{n:5.6789}} and {{v:places}} to {{n:2}}. Print price rounded to places decimal places with round. Exact output: {{out:5.68}}.",
     "expected": "5.68",
     "require": {
-      "re": /round\s*\([^)]*,\s*2\s*\)/,
-      "message": "Give round() the number, then 2."
+      "re": /round\s*\(\s*price\s*,\s*places\s*\)/,
+      "message": "Give round() the price, then the number of places."
     },
-    "hint": "Use print(round(5.6789, 2))."
+    "hint": "Use print(round(price, places))."
   },
   {
     "id": 7,
@@ -170,11 +150,7 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "in asks one question: is this value inside? The answer is True or False, so an if can use it.",
-      "steps": [
-        "\"fennel\" in beets is True when the list holds fennel.",
-        "Use not in for the opposite.",
-        "It works on text too: \"ash\" in \"beet\" is True."
-      ],
+      "steps": ["\"fennel\" in beets is True when the list holds fennel.", "Use not in for the opposite.", "It works on text too: \"ash\" in \"beet\" is True."],
       "code": "beets = ['beet', 'fennel']\nfor crate in ['fennel', 'baked', 'beet', 'chips']:\n    print(f'{crate:<7}{crate in beets}')\nprint('ash in beet:', 'ash' in 'beet')\nprint('baked not in beets:', 'baked' not in beets)",
       "output": "fennel  True\nbaked  False\nbeet   True\nchips  False\nash in beet: True\nbaked not in beets: True",
       "tip": "in looks inside for you. You do not need to loop by hand."
@@ -182,8 +158,8 @@ export const INTERMEDIATE_ITEMS = [
     "task": "Make a list named {{v:veg}} holding {{s:\"peas\"}}, {{s:\"corn\"}} and {{s:\"beans\"}}. Print whether {{s:\"corn\"}} is in the list. Exact output: {{out:true}}.",
     "expected": "true",
     "require": {
-      "re": /\bin\b/,
-      "message": "Use in to check the list."
+      "re": /(?=[\s\S]*\bveg\s*=\s*\[)(?=[\s\S]*["']corn["']\s+in\s+veg)/,
+      "message": "Make veg, then print whether \"corn\" is in veg."
     },
     "hint": "Make veg, then print(\"corn\" in veg)."
   },
@@ -199,22 +175,18 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "Two small questions about text: does it start with this, and does it end with that?",
-      "steps": [
-        "startswith() checks the beginning.",
-        "endswith() checks the end.",
-        "Both give True or False."
-      ],
+      "steps": ["startswith() checks the beginning.", "endswith() checks the end.", "Both give True or False."],
       "code": "files = ['sweetcorn.txt', 'turnip.py', 'cabbage.txt', 'pot.png']\nfor ladder in files:\n    start = ladder.startswith('pot')\n    end = ladder.endswith('.txt')\n    print(f'{ladder:<12}{str(start):<6}{end}')",
       "output": "sweetcorn.txt  True  True\nturnip.py     False False\ncabbage.txt   False True\npot.png     True  False",
       "tip": "Useful for file names and for checking a prefix."
     },
-    "task": "Print whether {{s:\"toast\"}} ends with {{s:\"ast\"}} using the {{fn:endswith}} method. Exact output: {{out:true}}.",
+    "task": "Set {{v:word}} to {{s:\"toast\"}} and {{v:ending}} to {{s:\"ast\"}}. Print whether word ends with ending using the endswith method. Exact output: {{out:true}}.",
     "expected": "true",
     "require": {
-      "re": /\.endswith\s*\(/,
-      "message": "Use endswith() for this check."
+      "re": /word\s*\.\s*endswith\s*\(\s*ending\s*\)/,
+      "message": "Use word.endswith(ending) for this check."
     },
-    "hint": "Use print(\"toast\".endswith(\"ast\"))."
+    "hint": "Use print(word.endswith(ending))."
   },
   {
     "id": 9,
@@ -228,11 +200,7 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "print() can take more than one value. A comma adds a space between them.",
-      "steps": [
-        "print(\"carrot\", \"pumpkin\") shows carrot pumpkin.",
-        "sep=\"-\" puts a dash between the values instead.",
-        "end=\"\" stops the move to a new line."
-      ],
+      "steps": ["print(\"carrot\", \"pumpkin\") shows carrot pumpkin.", "sep=\"-\" puts a dash between the values instead.", "end=\"\" stops the move to a new line."],
       "code": "print('turnip', 'size', sep=' | ')\nprint('-' * 14)\nfor anvil, awl in [('carrot', 'big'), ('peas', 'small')]:\n    print(anvil, awl, sep=' | ')\nprint('total: ', end='')\nprint(2)",
       "output": "turnip | size\n--------------\ncarrot | big\npeas | small\ntotal: 2",
       "tip": "One print() with commas is often cleaner than joining text by hand."
@@ -240,8 +208,8 @@ export const INTERMEDIATE_ITEMS = [
     "task": "Print {{s:\"salt\"}}, {{s:\"pepper\"}} and {{s:\"oil\"}} on one line, separated by {{s:\" | \"}} using the sep keyword. Exact output: {{out:salt | pepper | oil}}.",
     "expected": "salt | pepper | oil",
     "require": {
-      "re": /sep\s*=\s*["']\s*\|\s*["']/,
-      "message": "Use sep to put a bar between the words."
+      "re": /(?=[\s\S]*print\s*\([^)]*["']salt["'][^)]*["']pepper["'][^)]*["']oil["'][^)]*sep\s*=\s*["']\s*\|\s*["']\s*\))/,
+      "message": "Print \"salt\", \"pepper\" and \"oil\" with sep=\" | \" between them."
     },
     "hint": "Use print(\"salt\", \"pepper\", \"oil\", sep=\" | \")."
   },
@@ -257,22 +225,18 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "A slice can take a step. Write [start:stop:step] and leave a gap where you like.",
-      "steps": [
-        "text[::2] takes every second letter.",
-        "text[1::2] starts at the second letter.",
-        "A minus step walks backwards."
-      ],
+      "steps": ["text[::2] takes every second letter.", "text[1::2] starts at the second letter.", "A minus step walks backwards."],
       "code": "word = 'artichoke'\nprint(word)\nfor step in [1, 2, 3]:\n    print(step, word[::step], sep=': ')\nprint('back:', word[::-1])",
       "output": "artichoke\n1: artichoke\n2: ptt\n3: pa\nback: otatop",
       "tip": "The step is optional. With no step, you get every letter in turn."
     },
-    "task": "Print every third letter of the word {{s:\"tomato\"}} using a slice with a step of {{n:3}}. Exact output: {{out:ta}}.",
+    "task": "Set {{v:word}} to {{s:\"tomato\"}}. Print every third letter of word using a slice with a step of 3. Exact output: {{out:ta}}.",
     "expected": "ta",
     "require": {
-      "re": /\[\s*::\s*3\s*\]/,
-      "message": "Use a step of 3: [::3]"
+      "re": /word\s*\[\s*::\s*3\s*\]/,
+      "message": "Use a step of 3: word[::3]"
     },
-    "hint": "The letters at positions 0 and 3 of tomato are t and a."
+    "hint": "Print word[::3]. The letters at positions 0 and 3 of tomato are t and a."
   },
   {
     "id": 11,
@@ -282,8 +246,8 @@ export const INTERMEDIATE_ITEMS = [
     "task": "Make a list called {{v:tins}} with two words of your choice. Pick your own decimal number and print it rounded to {{n:2}} places after {{s:\"rounded:\"}}. Print whether a word you choose is in {{v:tins}} after {{s:\"found:\"}}. Pick your own word and print every second letter starting from the first after {{s:\"letters:\"}}. Use your own choices.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*\btins\s*=\s*\[)(?=[\s\S]*round\s*\([^)]*,\s*2\s*\))(?=[\s\S]*\bin\s+tins)(?=[\s\S]*\[\s*::\s*2\s*\])/,
-      "message": "Use round(value, 2), test a word in tins with in, and a slice with step 2."
+      "re": /(?=[\s\S]*\btins\s*=\s*\[)(?=[\s\S]*round\s*\([^)]*,\s*2\s*\))(?=[\s\S]*\bin\s+tins)(?=[\s\S]*\[\s*::\s*2\s*\])(?=[\s\S]*rounded:)(?=[\s\S]*found:)(?=[\s\S]*letters:)(?=[\s\S]*print\s*\()/,
+      "message": "Use round(value, 2), test a word in tins with in, a slice with step 2, and print the rounded:, found: and letters: labels."
     },
     "open": true
   },
@@ -299,22 +263,18 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "count() tells you how many times something appears.",
-      "steps": [
-        "On text it counts letters or pieces of text.",
-        "On a list it counts equal items.",
-        "It gives 0 when there is none."
-      ],
+      "steps": ["On text it counts letters or pieces of text.", "On a list it counts equal items.", "It gives 0 when there is none."],
       "code": "gimlet = 'cassava'\nprint('word:', gimlet)\nfor letter in 'opta':\n    print(letter, gimlet.count(letter), sep=': ')\ncarrots = ['parsnip', 'parsnip', 'shallot']\nprint('parsnip x', carrots.count('parsnip'))",
       "output": "word: cassava\no: 2\np: 1\nt: 2\na: 1\nparsnip x 2",
       "tip": "count() never fails. It gives 0 instead of an error."
     },
-    "task": "Print how many times the letter {{s:\"s\"}} appears in {{s:\"mississippi\"}} using the {{fn:count}} method. Exact output: {{out:4}}.",
+    "task": "Set {{v:word}} to {{s:\"mississippi\"}} and {{v:letter}} to {{s:\"s\"}}. Print how many times letter appears in word using the count method. Exact output: {{out:4}}.",
     "expected": "4",
     "require": {
-      "re": /\.count\s*\(/,
-      "message": "Use count() to count the letters."
+      "re": /word\s*\.\s*count\s*\(\s*letter\s*\)/,
+      "message": "Use word.count(letter) to count the letters."
     },
-    "hint": "Use print(\"mississippi\".count(\"s\"))."
+    "hint": "Use print(word.count(letter))."
   },
   {
     "id": 13,
@@ -323,27 +283,23 @@ export const INTERMEDIATE_ITEMS = [
     "ref": {
       "title": "find()",
       "text": "Gives the position where text first appears. It gives -1 when the text is missing.",
-      "code": "print(\"plantain\".find(\"tat\"))",
+      "code": "print(\"potato\".find(\"tat\"))",
       "line": "Gives the position where text first appears"
     },
     "lesson": {
       "lead": "find() gives the position of a piece of text. Counting starts at 0.",
-      "steps": [
-        "\"plantain\".find(\"tat\") gives 2.",
-        "When the text is missing it gives -1.",
-        "It finds the first one only."
-      ],
-      "code": "hoist = 'plantain'\nfor piece in ['tat', 'pot', 'zzz']:\n    print(f'find({piece}) -> {hoist.find(piece)}')",
+      "steps": ["\"potato\".find(\"tat\") gives 2.", "When the text is missing it gives -1.", "It finds the first one only."],
+      "code": "hoist = 'potato'\nfor piece in ['tat', 'pot', 'zzz']:\n    print(f'find({piece}) -> {hoist.find(piece)}')",
       "output": "find(tat) -> 2\nfind(pot) -> 0\nfind(zzz) -> -1",
       "tip": "Check for -1 before you use the number."
     },
-    "task": "Print the position where {{s:\"tato\"}} first appears in {{s:\"plantain\"}} using the {{fn:find}} method. Exact output: {{out:2}}.",
+    "task": "Set {{v:word}} to \"potato\" and {{v:piece}} to \"tato\". Print the position where piece first appears in word using find. Exact output: {{out:2}}.",
     "expected": "2",
     "require": {
-      "re": /\.find\s*\(/,
-      "message": "Use find() to get the position."
+      "re": /word\s*\.\s*find\s*\(\s*piece\s*\)/,
+      "message": "Use word.find(piece) to get the position."
     },
-    "hint": "Use print(\"plantain\".find(\"tato\"))."
+    "hint": "Use print(word.find(piece))."
   },
   {
     "id": 14,
@@ -357,20 +313,16 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "sorted() can go the other way. Add reverse=True.",
-      "steps": [
-        "reverse=True is a keyword. The capital T matters.",
-        "It works for numbers and for text.",
-        "The old list stays the same. sorted() gives a new one."
-      ],
+      "steps": ["reverse=True is a keyword. The capital T matters.", "It works for numbers and for text.", "The old list stays the same. sorted() gives a new one."],
       "code": "scores = [3, 1, 2]\nprint('start:', scores)\nfor place in range(1, 4):\n    chock = sorted(scores, reverse=True)[:place]\n    print(place, chock)",
       "output": "start: [3, 1, 2]\n1 [3]\n2 [3, 2]\n3 [3, 2, 1]",
       "tip": "reverse=True is a value, so it goes inside the brackets."
     },
-    "task": "Make {{v:hammer}} hold the numbers {{n:4}}, {{n:9}}, {{n:2}} and {{n:7}}. Print it sorted from largest to smallest using {{fn:sorted}} with reverse set to true. Exact output: {{out:[9, 7, 4, 2]}}.",
+    "task": "Make {{v:hammer}} hold the numbers 4, 9, 2 and 7. Print it sorted from largest to smallest using sorted with reverse set to true. Exact output: {{out:[9, 7, 4, 2]}}.",
     "expected": "[9, 7, 4, 2]",
     "require": {
-      "re": /reverse\s*=\s*True/,
-      "message": "Use reverse=True to sort from big to small."
+      "re": /(?=[\s\S]*\bhammer\s*=\s*\[)(?=[\s\S]*sorted\s*\(\s*hammer\s*,\s*reverse\s*=\s*True\s*\))/,
+      "message": "Use sorted(hammer, reverse=True) to sort from big to small."
     },
     "hint": "Use print(sorted(hammer, reverse=True))."
   },
@@ -386,22 +338,18 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "You can sort by something else. Give key= a function, such as len.",
-      "steps": [
-        "key=len sorts by how long each item is.",
-        "The function runs on each item and gives a number.",
-        "sorted() keeps the old list."
-      ],
+      "steps": ["key=len sorts by how long each item is.", "The function runs on each item and gives a number.", "sorted() keeps the old list."],
       "code": "words = ['pepper', 'celery', 'bake']\nprint('sorted by length:')\nfor stake in sorted(words, key=len):\n    print(f'{stake:<6}{len(stake)}')",
       "output": "sorted by length:\ncelery  4\nbake  4\npepper 5",
       "tip": "key= is the same idea as reverse=: a keyword value in the brackets."
     },
-    "task": "Print the list of words [{{s:\"tomato\"}}, {{s:\"fig\"}}, {{s:\"bean\"}}] sorted from shortest to longest with {{fn:sorted}} and key set to {{fn:len}}. Exact output: {{out:['fig', 'bean', 'tomato']}}.",
+    "task": "Make {{v:words}} hold the list [\"tomato\", \"fig\", \"bean\"]. Print it sorted from shortest to longest with sorted and key set to len. Exact output: {{out:['fig', 'bean', 'tomato']}}.",
     "expected": "['fig', 'bean', 'tomato']",
     "require": {
-      "re": /key\s*=\s*len\b/,
-      "message": "Use key=len to sort by length."
+      "re": /(?=[\s\S]*\bwords\s*=\s*\[)(?=[\s\S]*sorted\s*\(\s*words\s*,\s*key\s*=\s*len\s*\))/,
+      "message": "Use sorted(words, key=len) to sort by length."
     },
-    "hint": "Use print(sorted([\"tomato\", \"fig\", \"bean\"], key=len))."
+    "hint": "Use print(sorted(words, key=len))."
   },
   {
     "id": 16,
@@ -415,11 +363,7 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "A tuple is a small group of values that cannot change. It uses round brackets.",
-      "steps": [
-        "Make one with (3, 5).",
-        "Read an item by position: point[0].",
-        "You cannot append or remove."
-      ],
+      "steps": ["Make one with (3, 5).", "Read an item by position: point[0].", "You cannot append or remove."],
       "code": "point = (3, 5)\nprint('x:', point[0], 'y:', point[1])\nfor my_chisel, my_spanner in [(0, 1), point]:\n    print(f'x={my_chisel} y={my_spanner} total={my_chisel + my_spanner}')",
       "output": "x: 3 y: 5\nx=0 y=1 total=1\nx=3 y=5 total=8",
       "tip": "Use a tuple when the values belong together and should not change."
@@ -427,8 +371,8 @@ export const INTERMEDIATE_ITEMS = [
     "task": "Make a tuple called {{v:point}} holding {{n:7}} and {{n:2}}. Print the first value. Exact output: {{out:7}}.",
     "expected": "7",
     "require": {
-      "re": /\(\s*7\s*,\s*2\s*\)/,
-      "message": "Make a tuple: (7, 2)"
+      "re": /(?=[\s\S]*\bpoint\s*=\s*\(\s*\d+\s*,\s*\d+\s*\))(?=[\s\S]*point\s*\[\s*0\s*\])/,
+      "message": "Make the tuple point = (7, 2), then print point[0]."
     },
     "hint": "Make point = (7, 2), then print(point[0])."
   },
@@ -440,8 +384,8 @@ export const INTERMEDIATE_ITEMS = [
     "task": "Pick your own word and a letter to count in it. Print how many times that letter appears with {{fn:count}} after {{s:\"count:\"}}. Pick another letter and print where it first appears with {{fn:find}} after {{s:\"first:\"}}. Make a tuple called {{v:prices}} with four whole numbers of your choice and print it sorted from largest to smallest after {{s:\"sorted:\"}}. Use your own word and numbers.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*\.count\s*\()(?=[\s\S]*\.find\s*\()(?=[\s\S]*\bprices\s*=\s*\()(?=[\s\S]*sorted\s*\([^)]*reverse\s*=\s*True)/,
-      "message": "Use .count(), .find(), and sorted(prices, reverse=True)."
+      "re": /(?=[\s\S]*\.count\s*\()(?=[\s\S]*\.find\s*\()(?=[\s\S]*\bprices\s*=\s*\()(?=[\s\S]*sorted\s*\([^)]*reverse\s*=\s*True)(?=[\s\S]*count:)(?=[\s\S]*first:)(?=[\s\S]*sorted:)(?=[\s\S]*print\s*\()/,
+      "message": "Use .count(), .find(), sorted(prices, reverse=True) and print the count:, first: and sorted: labels."
     },
     "open": true
   },
@@ -457,22 +401,18 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "A set keeps each value once. It does not keep the order.",
-      "steps": [
-        "set(list) drops the duplicates.",
-        "len(set(...)) counts the different values.",
-        "It shows with curly brackets, but it is not a dictionary."
-      ],
+      "steps": ["set(list) drops the duplicates.", "len(set(...)) counts the different values.", "It shows with curly brackets, but it is not a dictionary."],
       "code": "parsnips = ['squash', 'squash', 'tomato', 'bake', 'tomato']\nprint('list:', len(parsnips))\nprint('set: ', len(set(parsnips)))\nfor my_clamp in sorted(set(parsnips)):\n    print('-', my_clamp)",
       "output": "list: 5\nset:  3\n- bake\n- squash\n- tomato",
       "tip": "A set answers one question well: how many different values are there?"
     },
-    "task": "Print how many different values are in the list [{{s:\"a\"}}, {{s:\"b\"}}, {{s:\"a\"}}, {{s:\"c\"}}, {{s:\"b\"}}] using {{fn:set}} and {{fn:len}}. Exact output: {{out:3}}.",
+    "task": "Set {{v:items}} to [\"a\", \"b\", \"a\", \"c\", \"b\"]. Print how many different values are in the list using set and len. Exact output: {{out:3}}.",
     "expected": "3",
     "require": {
-      "re": /set\s*\(/,
-      "message": "Use set() to drop the duplicates."
+      "re": /(?=[\s\S]*\bitems\s*=\s*\[)(?=[\s\S]*\bset\s*\(\s*items\s*\))(?=[\s\S]*len\s*\()/,
+      "message": "Use set(items) to drop the duplicates, then len()."
     },
-    "hint": "Use print(len(set([\"a\", \"b\", \"a\", \"c\", \"b\"])))."
+    "hint": "Set items to [\"a\", \"b\", \"a\", \"c\", \"b\"], then print(len(set(items)))."
   },
   {
     "id": 19,
@@ -486,22 +426,18 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "A dictionary value can be a whole list. Take the key, then use the list methods you know.",
-      "steps": [
-        "Make it: menu = {\"roots\": [\"fennel\"]}",
-        "Add: menu[\"roots\"].append(\"aubergine\")",
-        "print(menu) shows the whole thing."
-      ],
+      "steps": ["Make it: menu = {\"roots\": [\"fennel\"]}", "Add: menu[\"roots\"].append(\"aubergine\")", "print(menu) shows the whole thing."],
       "code": "menu = {'roots': ['fennel']}\nmenu['roots'].append('aubergine')\nprint('roots:', ', '.join(menu['roots']))\nfor dish in menu['roots']:\n    print('-', dish)",
       "output": "roots: fennel, aubergine\n- fennel\n- aubergine",
       "tip": "The key gives you the list. After that it is an ordinary list."
     },
-    "task": "Make a dictionary called {{v:menu}} with the key {{s:\"roots\"}} holding the list [{{s:\"fennel\"}}]. Add {{s:\"aubergine\"}} to that list with {{fn:append}}, then print the list. Exact output: {{out:['fennel', 'aubergine']}}.",
+    "task": "Make a dictionary called {{v:menu}} with the key {{s:\"roots\"}} holding the list [\"fennel\"]. Set {{v:extra}} to {{s:\"aubergine\"}}. Add extra to that list with append, then print the list. Exact output: {{out:['fennel', 'aubergine']}}.",
     "expected": "['fennel', 'aubergine']",
     "require": {
-      "re": /\.append\s*\(/,
-      "message": "Use append() on the list inside the dictionary."
+      "re": /(?=[\s\S]*\bmenu\s*=\s*\{[\s\S]*["']roots["'])(?=[\s\S]*\.append\s*\(\s*extra\s*\))(?=[\s\S]*print\s*\([^)]*menu\s*\[\s*["']roots["']\s*\]\s*\))/,
+      "message": "Use .append(extra) on the list inside menu and print menu[\"roots\"]."
     },
-    "hint": "Use menu[\"roots\"].append(\"aubergine\"), then print(menu[\"roots\"])."
+    "hint": "Set extra = \"aubergine\", use menu[\"roots\"].append(extra), then print(menu[\"roots\"])."
   },
   {
     "id": 20,
@@ -515,20 +451,16 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "A plain loop over a dictionary gives the keys. items() gives key and value together.",
-      "steps": [
-        "Write for key, value in leek.items():",
-        "Two names, separated by a comma.",
-        "Each turn gives one key and its value."
-      ],
+      "steps": ["Write for key, value in leek.items():", "Two names, separated by a comma.", "Each turn gives one key and its value."],
       "code": "leek = {'size': 'big', 'cooked': True, 'kind': 'courgette'}\nfor key, value in leek.items():\n    print(f'{key:<8}{value}')",
       "output": "size    big\ncooked  True\nkind    courgette",
       "tip": "With items() you do not need to look the value up again."
     },
-    "task": "Make a dictionary called {{v:leek}} with {{s:\"size\"}} set to {{s:\"big\"}}. Loop over it with {{fn:items}} and print each key and value with a colon and a space between them. Exact output: {{out:size: big}}.",
+    "task": "Make a dictionary called {{v:leek}} with {{s:\"size\"}} set to {{s:\"big\"}}. Loop over it with items and print each key and value with a colon and a space between them. Exact output: {{out:size: big}}.",
     "expected": "size: big",
     "require": {
-      "re": /\.items\s*\(\s*\)/,
-      "message": "Use .items() in the loop."
+      "re": /(?=[\s\S]*\bleek\s*=\s*\{)(?=[\s\S]*for\s+\w+\s*,\s*\w+\s+in\s+leek\s*\.\s*items\s*\(\s*\)\s*:)(?=[\s\S]*print\s*\()/,
+      "message": "Use for key, value in leek.items(): and print each pair."
     },
     "hint": "Use for key, value in leek.items(): print(key, value, sep=\": \")."
   },
@@ -544,22 +476,18 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "range() takes a third value: the step between numbers.",
-      "steps": [
-        "range(0, 6, 2) counts 0, 2 and 4.",
-        "The stop value is never included.",
-        "range(5, 0, -1) counts down."
-      ],
+      "steps": ["range(0, 6, 2) counts 0, 2 and 4.", "The stop value is never included.", "range(5, 0, -1) counts down."],
       "code": "my_plane = [(0, 6, 2), (5, 0, -1)]\nprint('start  stop  step  result')\nfor a, my_ruler, my_trowel in my_plane:\n    print(f'{a:>5}  {my_ruler:>4}  {my_trowel:>4}  {list(range(a, my_ruler, my_trowel))}')",
       "output": "start  stop  step  result\n    0     6     2  [0, 2, 4]\n    5     0    -1  [5, 4, 3, 2, 1]",
       "tip": "A step of 2 is every other number."
     },
-    "task": "Print the even numbers from {{n:2}} up to but not including {{n:12}} using {{fn:range}} with a step of {{n:2}}. Exact output: {{out:2\\n4\\n6\\n8\\n10}}.",
+    "task": "Set {{v:start}} to {{n:2}}, {{v:stop}} to {{n:12}} and {{v:step}} to {{n:2}}. Print the numbers from start up to but not including stop using range with a step of step. Exact output: {{out:2\n4\n6\n8\n10}}.",
     "expected": "2\n4\n6\n8\n10",
     "require": {
-      "re": /range\s*\(\s*2\s*,\s*12\s*,\s*2\s*\)/,
-      "message": "Use range(2, 12, 2)."
+      "re": /(?=[\s\S]*\brange\s*\(\s*start\s*,\s*stop\s*,\s*step\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Use range(start, stop, step) and print each number."
     },
-    "hint": "Use for n in range(2, 12, 2): print(n)."
+    "hint": "Set start = 2, stop = 12 and step = 2, then use for n in range(start, stop, step): print(n)."
   },
   {
     "id": 22,
@@ -573,22 +501,18 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "Sometimes you want the count while you loop. enumerate() gives it.",
-      "steps": [
-        "Write for i, item in enumerate(items, 1):",
-        "i is the number, item is the value.",
-        "The 1 makes the count start at one instead of zero."
-      ],
+      "steps": ["Write for i, item in enumerate(items, 1):", "i is the number, item is the value.", "The 1 makes the count start at one instead of zero."],
       "code": "celery = ['kale', 'broccoli', 'bake']\nprint('to do:')\nfor i, beet in enumerate(celery, 1):\n    print(f'{i}. {beet}')\nprint(len(celery), 'jobs')",
       "output": "to do:\n1. kale\n2. broccoli\n3. bake\n3 jobs",
       "tip": "You do not need a counter variable. enumerate() keeps it."
     },
-    "task": "Loop over [{{s:\"kale\"}}, {{s:\"broccoli\"}}, {{s:\"bake\"}}] with {{fn:enumerate}} starting at {{n:1}}. Print each number and word with a dash and spaces between them. Exact output: {{out:1 - kale\\n2 - broccoli\\n3 - bake}}.",
+    "task": "Make {{v:words}} hold [\"kale\", \"broccoli\", \"bake\"]. Loop over it with enumerate starting at 1. Print each number and word with a dash and spaces between them. Exact output: {{out:1 - kale\n2 - broccoli\n3 - bake}}.",
     "expected": "1 - kale\n2 - broccoli\n3 - bake",
     "require": {
-      "re": /enumerate\s*\([^)]*,\s*1\s*\)/,
-      "message": "Use enumerate() with start 1."
+      "re": /(?=[\s\S]*\bwords\s*=\s*\[)(?=[\s\S]*enumerate\s*\(\s*words\s*,\s*1\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Use enumerate(words, 1) and print the number and word."
     },
-    "hint": "Use for i, word in enumerate([...], 1): print(i, word, sep=\" - \")."
+    "hint": "Set words, then use for i, word in enumerate(words, 1): print(i, word, sep=\" - \")."
   },
   {
     "id": 23,
@@ -598,8 +522,8 @@ export const INTERMEDIATE_ITEMS = [
     "task": "Make a dictionary called {{v:crates}} with two group names of your choice. Each group holds a list of at least two words. Loop over {{v:crates}} with {{fn:items}}. Print each group name, then print its words numbered from {{n:1}} with {{fn:enumerate}} as a number, a dot, a space and the word. Use your own groups and words.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*\bcrates\s*=\s*\{)(?=[\s\S]*\.items\s*\(\s*\))(?=[\s\S]*enumerate\s*\()/,
-      "message": "Make crates a dictionary and loop with .items() and enumerate()."
+      "re": /(?=[\s\S]*\bcrates\s*=\s*\{)(?=[\s\S]*\.items\s*\(\s*\))(?=[\s\S]*enumerate\s*\([^)]*,\s*1\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Make crates a dictionary, loop with .items(), and number each word with enumerate(..., 1)."
     },
     "open": true
   },
@@ -615,22 +539,18 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "zip() pairs the items of two lists. It stops at the shorter list.",
-      "steps": [
-        "Write for a, b in zip(first, second):",
-        "Each turn gives one item from each list.",
-        "It stops when the shorter list ends."
-      ],
+      "steps": ["Write for a, b in zip(first, second):", "Each turn gives one item from each list.", "It stops when the shorter list ends."],
       "code": "my_hose = [1, 2, 3]\nwords = ['chard', 'spinach', 'bake']\nprint('qty item')\nfor n, my_bucket in zip(my_hose, words):\n    print(f'{n:>3} {my_bucket:<6}', '#' * n)",
       "output": "qty item\n  1 chard   #\n  2 spinach  ##\n  3 bake   ###",
       "tip": "zip() saves you from using a position number by hand."
     },
-    "task": "Pair the words [{{s:\"chard\"}}, {{s:\"spinach\"}}] with the numbers [{{n:2}}, {{n:5}}] using {{fn:zip}}. Print each word and number with a colon and a space between them. Exact output: {{out:chard: 2\\nspinach: 5}}.",
+    "task": "Set {{v:words}} to [\"chard\", \"spinach\"] and {{v:nums}} to [2, 5]. Pair the words with the numbers using zip. Print each word and number with a colon and a space between them. Exact output: {{out:chard: 2\nspinach: 5}}.",
     "expected": "chard: 2\nspinach: 5",
     "require": {
-      "re": /zip\s*\(/,
-      "message": "Use zip() for the two lists."
+      "re": /(?=[\s\S]*\bzip\s*\(\s*words\s*,\s*nums\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Use zip(words, nums) and print each pair."
     },
-    "hint": "Use for word, size in zip(words, nums): print(word, size, sep=\": \")."
+    "hint": "Set words and nums, then use for word, size in zip(words, nums): print(word, size, sep=\": \")."
   },
   {
     "id": 25,
@@ -644,22 +564,18 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "Some lines fail. try and except let your program handle that and carry on.",
-      "steps": [
-        "Put the risky line inside try:",
-        "Put your plan inside except ValueError:",
-        "Only one of the two blocks runs."
-      ],
+      "steps": ["Put the risky line inside try:", "Put your plan inside except ValueError:", "Only one of the two blocks runs."],
       "code": "for my_barrel in ['12', 'carrot', '7']:\n    try:\n        print(my_barrel, '->', int(my_barrel) * 2)\n    except ValueError:\n        print(my_barrel, '-> not a number')",
       "output": "12 -> 24\ncarrot -> not a number\n7 -> 14",
       "tip": "Without try, an error stops the whole program. With it, you choose what happens next."
     },
-    "task": "Try to convert {{s:\"forty\"}} with {{fn:int}}. Catch {{fn:ValueError}} and print this message instead: {{out:not a number}}.",
+    "task": "Set {{v:raw}} to {{s:\"forty\"}}. Try to convert raw with int. If it is a number, print the number. If ValueError happens, print this message instead: {{out:not a number}}. Exact output: {{out:not a number}}.",
     "expected": "not a number",
     "require": {
-      "re": /try\s*:[\s\S]*except/,
-      "message": "Use try: and except ValueError:"
+      "re": /(?=[\s\S]*\btry\s*:)(?=[\s\S]*\bexcept\s+ValueError\s*:)(?=[\s\S]*\bint\s*\(\s*raw\s*\))/,
+      "message": "Put int(raw) inside try: and print the fallback inside except ValueError:."
     },
-    "hint": "Put print(int(\"forty\")) inside try and print(\"not a number\") inside except ValueError."
+    "hint": "Set raw = \"forty\", put number = int(raw) and print(number) inside try, and print(\"not a number\") inside except ValueError."
   },
   {
     "id": 26,
@@ -673,22 +589,18 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "Python keeps extra maths in a box called math. Import it, then use it.",
-      "steps": [
-        "Write import math at the top.",
-        "Then write math. and the tool name.",
-        "math.ceil() rounds up. math.sqrt() gives a square root."
-      ],
+      "steps": ["Write import math at the top.", "Then write math. and the tool name.", "math.ceil() rounds up. math.sqrt() gives a square root."],
       "code": "import math\nprint('r  area  ceil')\nfor my_ladder in [1, 2, 3]:\n    area = math.pi * my_ladder * my_ladder\n    print(f'{my_ladder}  {round(area, 2):<6}{math.ceil(area)}')\nprint('sqrt 9:', math.sqrt(9))",
       "output": "r  area  ceil\n1  3.14  4\n2  12.57 13\n3  28.27 29\nsqrt 9: 3.0",
       "tip": "The dot joins the box to the tool: math.ceil."
     },
-    "task": "Import {{v:math}} and print {{n:7.2}} rounded up with {{fn:math.ceil}} and the square root of {{n:81}} with {{fn:math.sqrt}}. Exact output: {{out:8\\n9.0}}.",
+    "task": "Import math. Set {{v:value}} to {{n:7.2}} and {{v:root}} to {{n:81}}. Print value rounded up with math.ceil and the square root of root with math.sqrt. Exact output: {{out:8\n9.0}}.",
     "expected": "8\n9.0",
     "require": {
-      "re": /import\s+math/,
-      "message": "Start with import math."
+      "re": /(?=[\s\S]*import\s+math)(?=[\s\S]*math\s*\.\s*ceil\s*\(\s*value\s*\))(?=[\s\S]*math\s*\.\s*sqrt\s*\(\s*root\s*\))/,
+      "message": "Use import math, math.ceil(value) and math.sqrt(root)."
     },
-    "hint": "Start with import math, then print(math.ceil(7.2)) and print(math.sqrt(81))."
+    "hint": "Start with import math, then print(math.ceil(value)) and print(math.sqrt(root))."
   },
   {
     "id": 27,
@@ -702,11 +614,7 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "Functions can take more than two values. Just add more names.",
-      "steps": [
-        "def total(a, b, c): lists three names.",
-        "return gives the answer back.",
-        "Call it with three values: total(1, 2, 3)."
-      ],
+      "steps": ["def total(a, b, c): lists three names.", "return gives the answer back.", "Call it with three values: total(1, 2, 3)."],
       "code": "def total(a, b, c):\n    return a + b + c\n\nfor a, b, c in [(1, 2, 3), (4, 5, 6), (10, 20, 30)]:\n    print(f'{a} + {b} + {c} = {total(a, b, c)}')",
       "output": "1 + 2 + 3 = 6\n4 + 5 + 6 = 15\n10 + 20 + 30 = 60",
       "tip": "The order of the values follows the order of the names."
@@ -731,11 +639,7 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "When you call a function you can name the values. Then the order does not matter.",
-      "steps": [
-        "Write the name, then =, then the value.",
-        "Named values can come in any order.",
-        "The names must match the def."
-      ],
+      "steps": ["Write the name, then =, then the value.", "Named values can come in any order.", "The names must match the def."],
       "code": "def gap(a, b):\n    return a - b\n\nprint('gap(9, 2) =', gap(9, 2))\nprint('gap(b=2, a=9) =', gap(b=2, a=9))\nprint('same answer, any order')",
       "output": "gap(9, 2) = 7\ngap(b=2, a=9) = 7\nsame answer, any order",
       "tip": "Names make a call easier to read, mostly with three or more values."
@@ -773,11 +677,7 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "A function can build a list and hand it back.",
-      "steps": [
-        "Start with an empty list: out = []",
-        "Append to it inside a loop.",
-        "Return the list after the loop, outside it."
-      ],
+      "steps": ["Start with an empty list: out = []", "Append to it inside a loop.", "Return the list after the loop, outside it."],
       "code": "def squares(n):\n    out = []\n    for my_anvil in range(1, n + 1):\n        out.append(my_anvil * my_anvil)\n    return out\n\nprint(squares(3))\nfor n in squares(5):\n    print(f'{n:>3}', '#' * n)",
       "output": "[1, 4, 9]\n  1 #\n  4 ####\n  9 #########\n 16 ################\n 25 #########################",
       "tip": "Watch the indent. The return must not be inside the loop."
@@ -802,11 +702,7 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "A function can add a key to a dictionary you give it. The change stays.",
-      "steps": [
-        "def add_size(parsnip, size): sets parsnip[\"size\"] = size.",
-        "Call it with the dictionary and the value.",
-        "No return is needed, because the dictionary itself changes."
-      ],
+      "steps": ["def add_size(parsnip, size): sets parsnip[\"size\"] = size.", "Call it with the dictionary and the value.", "No return is needed, because the dictionary itself changes."],
       "code": "def add_size(parsnip, size):\n    parsnip['size'] = size\n\nparsnip = {'name': 'leek'}\nadd_size(parsnip, 'big')\nfor key, value in parsnip.items():\n    print(key, '=', value)",
       "output": "name = leek\nsize = big",
       "tip": "Lists and dictionaries can change like this. Text and numbers cannot."
@@ -831,11 +727,7 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "Before you turn text into a number, ask if it is a number.",
-      "steps": [
-        "\"42\".isdigit() is True.",
-        "\"4 2\".isdigit() is False, because of the space.",
-        "\"4.2\".isdigit() is False, because of the dot."
-      ],
+      "steps": ["\"42\".isdigit() is True.", "\"4 2\".isdigit() is False, because of the space.", "\"4.2\".isdigit() is False, because of the dot."],
       "code": "for answer in ['42', '4.2', 'celery', '7']:\n    if answer.isdigit():\n        print(answer, '->', int(answer) + 1)\n    else:\n        print(answer, '-> not a number')",
       "output": "42 -> 43\n4.2 -> not a number\ncelery -> not a number\n7 -> 8",
       "tip": "isdigit() checks first, so int() cannot fail."
@@ -860,22 +752,18 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "Fixed width makes a table. Inside an f-string, add :<8 or :>8 after the value.",
-      "steps": [
-        ":<8 makes the value 8 wide, with spaces on the right.",
-        ":>8 puts the spaces on the left.",
-        "Short values then line up under each other."
-      ],
+      "steps": [":<8 makes the value 8 wide, with spaces on the right.", ":>8 puts the spaces on the left.", "Short values then line up under each other."],
       "code": "my_auger = 'squash'\nsize = 'size'\nprint(f'{my_auger:<8}{size:>6}')\nfor my_auger, size in [('beet', 4), ('fennel', 8)]:\n    print(f'{my_auger:<8}{size:>6}', '#' * size)",
       "output": "squash      size\nbeet         4 ####\nfennel        8 ########",
       "tip": "Two or three columns are enough. More become hard to read."
     },
-    "task": "Print two lines with f-strings. Put {{s:\"squash\"}} left-aligned in width {{n:8}} and {{s:\"size\"}} right-aligned in width {{n:6}}. On the second line, put {{s:\"beet\"}} left-aligned in width {{n:8}} and {{s:\"big\"}} right-aligned in width {{n:6}}. Exact output: {{out:squash size\\nbeet big}}.",
+    "task": "Make {{v:rows}} hold the pair {{s:\"squash\"}} with {{s:\"size\"}}, then {{s:\"beet\"}} with {{s:\"big\"}}. Loop over the pairs and print a line with an f-string: first word left-aligned in width 8 and second word right-aligned in width 6. Exact output: {{out:squash size\nbeet big}}.",
     "expected": "squash size\nbeet big",
     "require": {
-      "re": /:\s*[<>]\s*\d/,
-      "message": "Use :<8 and :>6 inside the f-strings."
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*for\s+\w+\s*,\s*\w+\s+in\s+rows\s*:)(?=[\s\S]*:\s*<\s*8)(?=[\s\S]*:\s*>\s*6)/,
+      "message": "Loop over rows and use :<8 for the first word and :>6 for the second."
     },
-    "hint": "Use print(f\"{'squash':<8}{'size':>6}\") and print(f\"{'beet':<8}{'big':>6}\")."
+    "hint": "Set rows = [(\"squash\", \"size\"), (\"beet\", \"big\")], then for a, b in rows: print(f\"{a:<8}{b:>6}\")."
   },
   {
     "id": 34,
@@ -885,8 +773,8 @@ export const INTERMEDIATE_ITEMS = [
     "task": "Write {{fn:add_stock}} that takes a dictionary {{v:stock}}, a key {{v:label}} and some text {{v:amount}}. If {{fn:isdigit}} is true for amount, convert it with {{fn:int}} and store the number in stock under label. Start with {{v:stock}} holding {{s:\"item\"}} set to {{s:\"tea\"}}. Pick your own key and number text, and your own bad key and text. Call {{fn:add_stock}} with the good pair, then with the bad pair. Print the stored number after {{s:\"stored:\"}} and whether the bad key is in stock after {{s:\"bad:\"}}. Use your own values.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*def\s+add_stock\s*\()(?=[\s\S]*\.isdigit\s*\(\s*\))(?=[\s\S]*int\s*\()/,
-      "message": "Use isdigit() and int() inside add_stock, then print the stored number and whether the bad key is in stock."
+      "re": /(?=[\s\S]*def\s+add_stock\s*\()(?=[\s\S]*\.isdigit\s*\(\s*\))(?=[\s\S]*int\s*\()(?=[\s\S]*stored:)(?=[\s\S]*bad:)(?=[\s\S]*print\s*\()/,
+      "message": "Use isdigit() and int() inside add_stock, call it with a good and a bad pair, and print the stored: and bad: lines."
     },
     "open": true
   },
@@ -902,22 +790,18 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "One line of text often holds several fields. split() gives a list; unpack it into names.",
-      "steps": [
-        "\"turnip,big\".split(\",\") gives [\"turnip\", \"big\"].",
-        "Two names on the left take the two values.",
-        "The count must match, or you get an error."
-      ],
+      "steps": ["\"turnip,big\".split(\",\") gives [\"turnip\", \"big\"].", "Two names on the left take the two values.", "The count must match, or you get an error."],
       "code": "for line in ['turnip,big', 'cabbage,crisp']:\n    my_crowbar, my_hoist = line.split(',')\n    print(f'{my_crowbar:<6}{my_hoist}')",
       "output": "turnip  big\ncabbage crisp",
       "tip": "This is the usual way to read one line of data."
     },
-    "task": "Split the text {{s:\"cabbage,crisp\"}} on the comma into {{v:wrench}} and {{v:feel}}, then print them in the sentence cabbage is crisp using an f-string. Exact output: {{out:cabbage is crisp}}.",
+    "task": "Set {{v:text}} to {{s:\"cabbage,crisp\"}}. Split text on the comma into {{v:wrench}} and {{v:feel}}, then print them in a sentence with an f-string: the first part, the word is, and the second part. Exact output: {{out:cabbage is crisp}}.",
     "expected": "cabbage is crisp",
     "require": {
-      "re": /\.split\s*\(\s*["'],["']\s*\)/,
-      "message": "Split on the comma: .split(\",\")"
+      "re": /(?=[\s\S]*\bwrench\s*,\s*feel\s*=\s*text\s*\.\s*split\s*\(\s*["'],["']\s*\))(?=[\s\S]*f["'][^"']*\{[^}]*\}[^"']*\{[^}]*\}[^"']*["'])(?=[\s\S]*print\s*\()/,
+      "message": "Split text on the comma into wrench and feel, then print an f-string that uses both parts."
     },
-    "hint": "Use wrench, feel = \"cabbage,crisp\".split(\",\"), then print(f\"{wrench} is {feel}\")."
+    "hint": "Set text = \"cabbage,crisp\", then wrench, feel = text.split(\",\"), then print(f\"{wrench} is {feel}\")."
   },
   {
     "id": 36,
@@ -931,22 +815,18 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "join() is the opposite of split(). You call it on the separator.",
-      "steps": [
-        "Write the separator as text: \", \"",
-        "Then .join(the_list).",
-        "Every item in the list must be text."
-      ],
+      "steps": ["Write the separator as text: \", \"", "Then .join(the_list).", "Every item in the list must be text."],
       "code": "squashes = ['carrot', 'pumpkin', 'bake']\nprint(' and '.join(squashes))\nprint('-'.join(squashes))\nprint(''.join(['po', 'ta', 'to']))",
       "output": "carrot and pumpkin and bake\ncarrot-pumpkin-bake\nbutternut",
       "tip": "An empty separator glues the words: \"\".join(squashes)"
     },
-    "task": "Join the list [{{s:\"carrot\"}}, {{s:\"pumpkin\"}}, {{s:\"bake\"}}] with {{s:\" / \"}} using {{fn:join}} and print the result. Exact output: {{out:carrot / pumpkin / bake}}.",
+    "task": "Make {{v:words}} hold [\"carrot\", \"pumpkin\", \"bake\"]. Set {{v:sep}} to \" / \". Join the list with sep using join and print the result. Exact output: {{out:carrot / pumpkin / bake}}.",
     "expected": "carrot / pumpkin / bake",
     "require": {
-      "re": /\.join\s*\(/,
-      "message": "Use .join() with the separator."
+      "re": /(?=[\s\S]*\bwords\s*=\s*\[)(?=[\s\S]*\bsep\s*=\s*["'][^"']*["'])(?=[\s\S]*sep\s*\.\s*join\s*\(\s*words\s*\))/,
+      "message": "Use sep.join(words) with the separator."
     },
-    "hint": "Use print(\" / \".join([\"carrot\", \"pumpkin\", \"bake\"]))."
+    "hint": "Set words and sep = \" / \", then print(sep.join(words))."
   },
   {
     "id": 37,
@@ -960,11 +840,7 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "You can chain calls. Each one works on the answer of the one before.",
-      "steps": [
-        "\"  Parsnip  \".strip() gives \"Parsnip\".",
-        "Then .lower() makes it parsnip.",
-        "Left to right, with no extra brackets."
-      ],
+      "steps": ["\"  Parsnip  \".strip() gives \"Parsnip\".", "Then .lower() makes it parsnip.", "Left to right, with no extra brackets."],
       "code": "my_chock = ['  Parsnip  ', 'Shallot', ' bake ']\nfor my_stake in my_chock:\n    clean = my_stake.strip().lower()\n    print(f'[{my_stake}] -> {clean}')",
       "output": "[  Parsnip  ] -> parsnip\n[Shallot] -> shallot\n[ bake ] -> bake",
       "tip": "Two calls are easy to read. With three or more, use a variable between."
@@ -972,8 +848,8 @@ export const INTERMEDIATE_ITEMS = [
     "task": "Choose your own word with extra spaces and capital letters, such as {{s:\"  Shallot  \"}}. Print it cleaned and lowercase in one chained line using {{fn:strip}} then {{fn:lower}}.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*\bprint\s*\()(?=[\s\S]*\.strip\s*\(\s*\)\.lower\s*\(\s*\))/,
-      "message": "Use print() and chain strip() then lower()."
+      "re": /(?=[\s\S]*print\s*\([^)]*\.strip\s*\(\s*\)\.lower\s*\(\s*\))/,
+      "message": "Print the word with strip() then lower() chained inside print()."
     },
     "hint": "Use print(\"  Shallot  \".strip().lower()) with your own word.",
     "open": true
@@ -990,22 +866,18 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "split() with no argument cuts text into words, on any number of spaces.",
-      "steps": [
-        "\"a  b\".split() gives [\"a\", \"b\"].",
-        "Extra spaces disappear.",
-        "len() then counts the words."
-      ],
+      "steps": ["\"a  b\".split() gives [\"a\", \"b\"].", "Extra spaces disappear.", "len() then counts the words."],
       "code": "main_chisel = ['celery and pepper', 'one small step', '  many   spaces  ']\nfor main_spanner in main_chisel:\n    words = main_spanner.split()\n    print(len(words), 'words:', ' '.join(words))",
       "output": "3 words: celery and pepper\n3 words: one small step\n2 words: many spaces",
       "tip": "With a separator, split keeps empty pieces. With none, it tidies the spaces."
     },
-    "task": "Print how many words are in the sentence {{s:\"one small careful step\"}} using {{fn:split}} with no argument and {{fn:len}}. Exact output: {{out:4}}.",
+    "task": "Set {{v:sentence}} to \"one small careful step\". Print how many words are in the sentence using split with no argument and len. Exact output: {{out:4}}.",
     "expected": "4",
     "require": {
-      "re": /\.split\s*\(\s*\)/,
-      "message": "Use split() with nothing inside the brackets."
+      "re": /(?=[\s\S]*\bsentence\s*=\s*["'])(?=[\s\S]*sentence\s*\.\s*split\s*\(\s*\))(?=[\s\S]*len\s*\()/,
+      "message": "Use sentence.split() with nothing inside, then len()."
     },
-    "hint": "Use print(len(\"one small careful step\".split()))."
+    "hint": "Use print(len(sentence.split()))."
   },
   {
     "id": 39,
@@ -1019,20 +891,16 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "A dictionary is a good place for a tally. get() gives 0 the first time.",
-      "steps": [
-        "Start with an empty dictionary.",
-        "Each turn, get the old count, or 0, then add one.",
-        "Store it back under the same key."
-      ],
+      "steps": ["Start with an empty dictionary.", "Each turn, get the old count, or 0, then add one.", "Store it back under the same key."],
       "code": "main_wrench = {}\nfor word in 'squash tomato squash bake squash'.split():\n    main_wrench[word] = main_wrench.get(word, 0) + 1\nfor word in sorted(main_wrench):\n    print(f'{word:<6}{main_wrench[word]}')",
       "output": "bake  1\nsquash  3\ntomato 1",
       "tip": "The same line works for any number of words."
     },
-    "task": "Count the words in the list [{{s:\"a\"}}, {{s:\"b\"}}, {{s:\"a\"}}, {{s:\"a\"}}] with a dictionary and {{fn:get}}. Print the count for {{s:\"a\"}} and the count for {{s:\"b\"}}. Exact output: {{out:3\\n1}}.",
+    "task": "Set {{v:words}} to [\"a\", \"b\", \"a\", \"a\"]. Count the words with a dictionary and get. Print the count for {{s:\"a\"}} and the count for {{s:\"b\"}}. Exact output: {{out:3\n1}}.",
     "expected": "3\n1",
     "require": {
-      "re": /\.get\s*\(/,
-      "message": "Use .get(word, 0) and then add one."
+      "re": /(?=[\s\S]*\bwords\s*=\s*\[)(?=[\s\S]*\.get\s*\(\s*\w+\s*,\s*0\s*\)\s*\+\s*1)(?=[\s\S]*print\s*\([^)]*\[\s*["']a["']\s*\])(?=[\s\S]*print\s*\([^)]*\[\s*["']b["']\s*\])/,
+      "message": "Use counts[word] = counts.get(word, 0) + 1 in a loop, then print counts[\"a\"] and counts[\"b\"]."
     },
     "hint": "Use counts[word] = counts.get(word, 0) + 1 in a loop, then print counts[\"a\"] and counts[\"b\"]."
   },
@@ -1044,8 +912,8 @@ export const INTERMEDIATE_ITEMS = [
     "task": "Make your own list called {{v:lines}} with at least four lines in the form {{s:\"name,size\"}}. One line must have a size that is not a number. Use at least one name twice. Split each line on the comma and convert each size with {{fn:int}} inside a try block. Skip any bad row with {{fn:continue}}, and store double as size times {{n:2}}. Print each good row with {{fn:enumerate}} starting at {{n:1}} as number, name and double separated by spaces. Then print the total of the doubles after {{s:\"total\"}} and the number of different names after {{s:\"names\"}}. Pick your own names, sizes and one bad row.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*\blines\s*=\s*\[)(?=[\s\S]*try\s*:)(?=[\s\S]*enumerate\s*\()(?=[\s\S]*set\s*\()(?=[\s\S]*int\s*\()/,
-      "message": "Use int() inside try, skip bad rows with continue, then enumerate() and set() for the report."
+      "re": /(?=[\s\S]*\blines\s*=\s*\[)(?=[\s\S]*try\s*:)(?=[\s\S]*except\s+ValueError\s*:)(?=[\s\S]*\bcontinue\b)(?=[\s\S]*\bint\s*\()(?=[\s\S]*enumerate\s*\([^)]*,\s*1\s*\))(?=[\s\S]*\bset\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Use int() inside try, skip bad rows with continue, then enumerate(..., 1) and set() for the report."
     },
     "open": true
   }

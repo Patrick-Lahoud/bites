@@ -1,8 +1,3 @@
-// Projects: six small programs, built one step at a time.
-// Same shape as the other categories: 24 lessons, a challenge after each of
-// the first five programs, and the exit ticket last. Every lesson adds one
-// reference sheet item.
-
 export const PROJECTS_ITEMS = [
   {
     "id": 1,
@@ -16,11 +11,7 @@ export const PROJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "This is the first program: a tip splitter. Begin with the bill and add a tip.",
-      "steps": [
-        "Set bill to the amount.",
-        "The tip is bill times the rate: 0.1 for 10 percent.",
-        "Add them and print with two decimals."
-      ],
+      "steps": ["Set bill to the amount.", "The tip is bill times the rate: 0.1 for 10 percent.", "Add them and print with two decimals."],
       "code": "bill = 40\ntip = bill * 0.1\ntotal = bill + tip\nprint(\"+----------------------+\")\nprint(f\"| bill {bill:>15.2f} |\")\nprint(f\"| tip  {tip:>15.2f} |\")\nprint(f\"| total{total:>15.2f} |\")\nprint(\"+----------------------+\")",
       "output": "+----------------------+\n| bill           40.00 |\n| tip             4.00 |\n| total          44.00 |\n+----------------------+",
       "tip": "Each step of a program prints something. Then you can see it work before you add more."
@@ -45,11 +36,7 @@ export const PROJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "Now split the total. One division, one print line.",
-      "steps": [
-        "Set the number of people.",
-        "Divide the total by that number.",
-        "Print the share with two decimals."
-      ],
+      "steps": ["Set the number of people.", "Divide the total by that number.", "Print the share with two decimals."],
       "code": "total = 44\npeople = 4\neach = total / people\nprint(f\"total   {total:>6.2f}\")\nprint(f\"people  {people:>6}\")\nprint(f\"each    {each:>6.2f}\")",
       "output": "total    44.00\npeople       4\neach     11.00",
       "tip": "The variable each is a new value. The total stays as it was."
@@ -74,11 +61,7 @@ export const PROJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "A share of 33.333333 is hard to read. round() cuts it to two decimals.",
-      "steps": [
-        "Divide the money.",
-        "Put the result inside round(value, 2).",
-        "Print the rounded number, or format it."
-      ],
+      "steps": ["Divide the money.", "Put the result inside round(value, 2).", "Print the rounded number, or format it."],
       "code": "each = 100 / 3\nprint(f\"raw    {each:.6f}\")\nprint(f\"round  {round(each, 2)}\")\nprint(f\"money  {round(each, 2):.2f}\")",
       "output": "raw    33.333333\nround  33.33\nmoney  33.33",
       "tip": "round() gives a number. The f-string turns it into money text."
@@ -103,11 +86,7 @@ export const PROJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "The program is nearly done. One line tells the whole story.",
-      "steps": [
-        "Write the words with gaps in an f-string.",
-        "Put the count and the money in the gaps.",
-        "Print it."
-      ],
+      "steps": ["Write the words with gaps in an f-string.", "Put the count and the money in the gaps.", "Print it."],
       "code": "people = 4\neach = 11.0\ntotal = people * each\nprint(f\"{people} people pay {each:.2f} each\")\nprint(f\"that is {total:.2f} in all\")",
       "output": "4 people pay 11.00 each\nthat is 44.00 in all",
       "tip": "Read the line as a sentence. If it sounds odd, change the words around the gaps."
@@ -115,8 +94,8 @@ export const PROJECTS_ITEMS = [
     "task": "Print one friendly line that tells how many people are paying and how much each pays, with the money shown to two decimals. Choose any group and any total. Example: {{out:4 people pay 11.00 each}}.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*print\s*\()(?=[\s\S]*\bf\s*["'])(?=[\s\S]*:\s*\.2f)/,
-      "message": "Use print with an f-string and format the money with :.2f."
+      "re": /(?=[\s\S]*print\s*\(\s*f["'])(?=[\s\S]*:\s*\.2f)(?=[\s\S]*\bpeople\b)(?=[\s\S]*\bpay\b)(?=[\s\S]*\beach\b)/,
+      "message": "Print an f-string that names people, pay and each, and format the money with :.2f."
     },
     "hint": "Make an f-string with a people variable and an each variable, format each with :.2f, then print the sentence.",
     "open": true
@@ -129,8 +108,8 @@ export const PROJECTS_ITEMS = [
     "task": "Pick your own {{v:bill}} amount, a tip {{v:rate}} and a number of people. Print the total with the tip added to two decimals after {{s:\"total\"}}, then print the total rounded to the nearest whole number with {{fn:round}} after {{s:\"rounded\"}}, then print each person's share to two decimals with {{fn:round}} after {{s:\"each\"}}. Use your own numbers.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*\.2f)(?=[\s\S]*round\s*\()/,
-      "message": "Format money with :.2f and round the total and the share with round()."
+      "re": /(?=[\s\S]*\.2f)(?=[\s\S]*round\s*\([^)]*\)[\s\S]*round\s*\()(?=[\s\S]*total)(?=[\s\S]*rounded)(?=[\s\S]*each)(?=[\s\S]*print\s*\()/,
+      "message": "Format money with :.2f, use round() for the total and the share, and print the total, rounded and each labels."
     },
     "open": true
   },
@@ -146,11 +125,7 @@ export const PROJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "Program 2 is a word report. First, turn the text into a list of words and count them.",
-      "steps": [
-        "Put the text in a variable.",
-        "Split it into words.",
-        "Count the list with len()."
-      ],
+      "steps": ["Put the text in a variable.", "Split it into words.", "Count the list with len()."],
       "code": "text = \"leek fennel leek\"\nwords = text.split()\nprint(f\"text: {text}\")\nprint(f\"words: {len(words)}\")\nfor word in words:\n    print(f\"  - {word}\")",
       "output": "text: leek fennel leek\nwords: 3\n  - leek\n  - fennel\n  - leek",
       "tip": "Keep the list in a variable. The next steps need it."
@@ -175,11 +150,7 @@ export const PROJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "A word report needs the count for each word. A dictionary holds them.",
-      "steps": [
-        "Start with counts = {}.",
-        "For each word, get the old count, default 0.",
-        "Add 1 and put it back."
-      ],
+      "steps": ["Start with counts = {}.", "For each word, get the old count, default 0.", "Add 1 and put it back."],
       "code": "words = [\"beet\", \"cabbage\", \"beet\"]\ncounts = {}\nfor word in words:\n    counts[word] = counts.get(word, 0) + 1\nfor word in counts:\n    print(f\"{word:<8}{'#' * counts[word]}\")",
       "output": "beet    ##\ncabbage   #",
       "tip": "get(word, 0) gives 0 the first time, so the first count is 1."
@@ -204,11 +175,7 @@ export const PROJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "A report needs the biggest words first. Sort the keys by their count.",
-      "steps": [
-        "Write a small function that returns the count of a word.",
-        "Sort the keys with key= and reverse=True.",
-        "Take the first three with a slice."
-      ],
+      "steps": ["Write a small function that returns the count of a word.", "Sort the keys with key= and reverse=True.", "Take the first three with a slice."],
       "code": "counts = {\"turnip\": 3, \"pumpkin\": 2, \"bake\": 1}\ndef count_of(word):\n    return counts[word]\ntop = sorted(counts, key=count_of, reverse=True)[:3]\nfor tip, word in enumerate(top, 1):\n    print(f\"{tip}. {word:<8}{counts[word]:>2}\")",
       "output": "1. turnip     3\n2. pumpkin    2\n3. bake     1",
       "tip": "sorted() gives the keys, not the counts. The function says which value to sort by."
@@ -233,22 +200,18 @@ export const PROJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "The last step of the report is the table. Two widths and one print line per word.",
-      "steps": [
-        "Loop over the words and their counts.",
-        "Print the name left in 8.",
-        "Print the count right in 3."
-      ],
+      "steps": ["Loop over the words and their counts.", "Print the name left in 8.", "Print the count right in 3."],
       "code": "stack = [(\"carrot\", 3), (\"shallot\", 2)]\nqueue = 0\nprint(f\"{'word':<8}{'n':>3}\")\nfor word, count in stack:\n    print(f\"{word:<8}{count:>3}\")\n    queue = queue + count\nprint(f\"{'total':<8}{queue:>3}\")",
       "output": "word      n\ncarrot      3\nshallot     2\ntotal     5",
       "tip": "A tuple in the list holds a word and its count. The loop unpacks both."
     },
-    "task": "Loop over the pairs {{s:\"bake\"}} with {{n:4}}, then {{s:\"heat\"}} with {{n:2}}. Print each name left-aligned in width {{n:8}} and count right-aligned in width {{n:3}}. Required output: {{out:bake 4\\nheat 2}}.",
+    "task": "Make {{v:pairs}} hold the pairs {{s:\"bake\"}} with {{n:4}}, then {{s:\"heat\"}} with {{n:2}}. Loop over pairs and print each name left-aligned in width {{n:8}} and count right-aligned in width {{n:3}}. Required output: {{out:bake 4\nheat 2}}.",
     "expected": "bake 4\nheat 2",
     "require": {
-      "re": /(?=[\s\S]*:\s*<\s*8)(?=[\s\S]*:\s*>\s*3)/,
-      "message": "Use :<8 for the name and :>3 for the count."
+      "re": /(?=[\s\S]*\bpairs\s*=\s*\[)(?=[\s\S]*for\s+\w+\s*,\s*\w+\s+in\s+pairs\s*:)(?=[\s\S]*:\s*<\s*8)(?=[\s\S]*:\s*>\s*3)/,
+      "message": "Loop over pairs and use :<8 for the name and :>3 for the count."
     },
-    "hint": "Loop over the pairs and print f\"{word:<8}{count:>3}\"; the grader ignores extra spaces."
+    "hint": "Set pairs = [(\"bake\", 4), (\"heat\", 2)], then for word, count in pairs: print(f\"{word:<8}{count:>3}\"); the grader ignores extra spaces."
   },
   {
     "id": 10,
@@ -258,8 +221,8 @@ export const PROJECTS_ITEMS = [
     "task": "Choose your own sentence of at least six words with some words repeated. Count the words with a dictionary. Print how many different words there are after {{s:\"unique\"}}, then print the top three words by count, one per line, with each word left-aligned in width {{n:9}} and its count right-aligned in width {{n:3}}. Use your own sentence.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*\.split\s*\(\s*\))(?=[\s\S]*\.get\s*\()(?=[\s\S]*sorted\s*\()(?=[\s\S]*:\s*<\s*9)/,
-      "message": "Split the text, count with .get(), sort the keys by count and pad with format widths."
+      "re": /(?=[\s\S]*\.split\s*\(\s*\))(?=[\s\S]*\.get\s*\()(?=[\s\S]*sorted\s*\([^)]*key\s*=)(?=[\s\S]*:\s*<\s*9)(?=[\s\S]*:\s*>\s*3)(?=[\s\S]*unique)(?=[\s\S]*print\s*\()/,
+      "message": "Split the text, count with .get(), sort the keys by count, print unique and pad with :<9 and :>3."
     },
     "open": true
   },
@@ -275,11 +238,7 @@ export const PROJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "Program 3 is a pantry. Start with a class that holds a list of items.",
-      "steps": [
-        "Make the class with items = [] in __init__.",
-        "Add a method add(self, name) that appends.",
-        "Read the list with one.items."
-      ],
+      "steps": ["Make the class with items = [] in __init__.", "Add a method add(self, name) that appends.", "Read the list with one.items."],
       "code": "class Pantry:\n    def __init__(self):\n        self.items = []\n    def add(self, name):\n        self.items.append(name)\n\none = Pantry()\none.add(\"parsnip\")\none.add(\"pepper\")\nprint(one.items)\nprint(f\"pantry holds {len(one.items)} items\")",
       "output": "['parsnip', 'pepper']\npantry holds 2 items",
       "tip": "The class is the program now. Each step adds one method."
@@ -304,11 +263,7 @@ export const PROJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "The pantry can count itself. One method, one return.",
-      "steps": [
-        "Add a method count(self).",
-        "Return len(self.items).",
-        "Print the answer."
-      ],
+      "steps": ["Add a method count(self).", "Return len(self.items).", "Print the answer."],
       "code": "class Pantry:\n    def __init__(self):\n        self.items = []\n    def add(self, price):\n        self.items.append(price)\n    def count(self):\n        return len(self.items)\n\none = Pantry()\none.add(\"celery\")\none.add(\"tomato\")\nprint(\"pantry:\")\nfor tag in one.items:\n    print(f\"  - {tag}\")\nprint(f\"stock: {one.count()}\")",
       "output": "pantry:\n  - celery\n  - tomato\nstock: 2",
       "tip": "The count is always the current list, not a saved number."
@@ -333,11 +288,7 @@ export const PROJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "Stock goes out as well as in. A method with a check does it safely.",
-      "steps": [
-        "Add a method take(self, name).",
-        "Check name in self.items first.",
-        "Remove it only when it is there."
-      ],
+      "steps": ["Add a method take(self, name).", "Check name in self.items first.", "Remove it only when it is there."],
       "code": "class Pantry:\n    def __init__(self):\n        self.items = [\"squash\", \"aubergine\"]\n    def take(self, name):\n        if name in self.items:\n            self.items.remove(name)\n\none = Pantry()\none.take(\"aubergine\")\none.take(\"soup\")\nprint(one.items)\nprint(f\"left: {len(one.items)}\")",
       "output": "['squash']\nleft: 1",
       "tip": "remove() on a name that is not there stops the program. The if prevents that."
@@ -362,11 +313,7 @@ export const PROJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "A report needs numbers next to the names, and a total at the end.",
-      "steps": [
-        "Loop over the positions of the list.",
-        "Print the position plus 1, then the name.",
-        "Print the total count on the last line."
-      ],
+      "steps": ["Loop over the positions of the list.", "Print the position plus 1, then the name.", "Print the total count on the last line."],
       "code": "class Pantry:\n    def __init__(self):\n        self.items = [\"fennel\", \"courgette\"]\n    def report(self):\n        print(\"+-- pantry --+\")\n        for i in range(len(self.items)):\n            print(f\"{i + 1}. {self.items[i]}\")\n        print(f\"total {len(self.items)}\")\n\none = Pantry()\none.report()",
       "output": "+-- pantry --+\n1. fennel\n2. courgette\ntotal 2",
       "tip": "i starts at 0, so print i + 1 for a human number."
@@ -374,8 +321,8 @@ export const PROJECTS_ITEMS = [
     "task": "Start {{fn:Pantry}} with {{s:\"heat\"}}, {{s:\"bake\"}} and {{s:\"fennel\"}}. Add a {{fn:report}} method that prints one numbered line per item, then the total. Required output: {{out:1. heat\\n2. bake\\n3. fennel\\ntotal 3}}.",
     "expected": "1. heat\n2. bake\n3. fennel\ntotal 3",
     "require": {
-      "re": /len\s*\(\s*self\.items\s*\)/,
-      "message": "Use len(self.items) for the total."
+      "re": /(?=[\s\S]*class\s+Pantry\s*:)(?=[\s\S]*def\s+report\s*\(\s*self\s*\))(?=[\s\S]*len\s*\(\s*self\.items\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Add class Pantry with report(self) that prints a numbered line per item and the total with len(self.items)."
     },
     "hint": "Inside report, loop over range(len(self.items)) and print f\"{i + 1}. {self.items[i]}\", then print the total with len(self.items)."
   },
@@ -387,8 +334,8 @@ export const PROJECTS_ITEMS = [
     "task": "Build a class {{fn:Pantry}} with {{v:items}}, and methods {{fn:add}}, {{fn:take}} and {{fn:count}}. {{fn:take}} removes a name only when it is in the list. Pick at least three starting items of your own, add one more, take one existing item and try to take a missing item. Print the list, then the count, then print each item in capitals on its own line. Use your own items.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*class\s+Pantry)(?=[\s\S]*def\s+add\s*\()(?=[\s\S]*def\s+take\s*\()(?=[\s\S]*def\s+count\s*\()/,
-      "message": "Give Pantry add, take and count methods, then print the list, count and capitals."
+      "re": /(?=[\s\S]*class\s+Pantry\s*:)(?=[\s\S]*def\s+add\s*\(\s*self\s*,\s*\w+\s*\))(?=[\s\S]*def\s+take\s*\(\s*self\s*,\s*\w+\s*\))(?=[\s\S]*def\s+count\s*\(\s*self\s*\))(?=[\s\S]*\bif\s+\w+\s+in\s+self\.items\s*:)(?=[\s\S]*\.remove\s*\()(?=[\s\S]*len\s*\(\s*self\.items\s*\))(?=[\s\S]*\.upper\s*\(\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Give Pantry add, take (only removes a name in self.items) and count (len(self.items)), then print the list, count and capitals."
     },
     "open": true
   },
@@ -404,11 +351,7 @@ export const PROJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "Program 4 is Castle of Doors, a small text adventure. Start with rooms as objects that hold a name and a dictionary of doors.",
-      "steps": [
-        "Make a class Room with name and doors.",
-        "Make the hall and the kitchen.",
-        "Read a door with hall.doors[\"east\"]."
-      ],
+      "steps": ["Make a class Room with name and doors.", "Make the hall and the kitchen.", "Read a door with hall.doors[\"east\"]."],
       "code": "class Room:\n    def __init__(self, name, doors):\n        self.name = name\n        self.doors = doors\n\nhall = Room(\"hall\", {\"door\": \"garden\"})\nprint(\"[hall] --door--> [garden]\")\nprint(f\"you are in the {hall.name}\")\nprint(f\"the door leads to the {hall.doors['door']}\")",
       "output": "[hall] --door--> [garden]\nyou are in the hall\nthe door leads to the garden",
       "tip": "doors is a dictionary. The key is the door name and the value is the room it leads to."
@@ -416,8 +359,8 @@ export const PROJECTS_ITEMS = [
     "task": "Make a class {{fn:Room}} that stores {{v:name}} and {{v:doors}}. Create a room called {{s:\"kitchen\"}} with doors {{s:\"west\"}} leading to {{s:\"hall\"}} and {{s:\"south\"}} leading to {{s:\"cellar\"}}. Print its name and where {{s:\"south\"}} leads. Output: {{out:kitchen\\ncellar}}.",
     "expected": "kitchen\ncellar",
     "require": {
-      "re": /class\s+Room/,
-      "message": "Start with class Room:"
+      "re": /(?=[\s\S]*class\s+Room\s*:)(?=[\s\S]*def\s+__init__\s*\(\s*self\s*,\s*name\s*,\s*doors\s*\))(?=[\s\S]*self\.name\s*=\s*name)(?=[\s\S]*self\.doors\s*=\s*doors)(?=[\s\S]*print\s*\()/,
+      "message": "Make Room store name and doors in __init__, then print the name and the south door."
     },
     "hint": "Make Room with __init__(self, name, doors), then print the kitchen name and the room its south door leads to."
   },
@@ -433,11 +376,7 @@ export const PROJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "One function does the moving. It reads a room's doors and returns the next room name.",
-      "steps": [
-        "Write move(room, exit_name).",
-        "Return room.doors[exit_name].",
-        "Print the answer."
-      ],
+      "steps": ["Write move(room, exit_name).", "Return room.doors[exit_name].", "Print the answer."],
       "code": "class Room:\n    def __init__(self, name, doors):\n        self.name = name\n        self.doors = doors\n\ndef move(room, exit_name):\n    return room.doors[exit_name]\n\nhall = Room(\"hall\", {\"door\": \"garden\"})\nprint(f\"start: {hall.name}\")\nprint(f\"take the door, reach: {move(hall, 'door')}\")",
       "output": "start: hall\ntake the door, reach: garden",
       "tip": "The function works on any room object. The game calls it once for each move."
@@ -445,8 +384,8 @@ export const PROJECTS_ITEMS = [
     "task": "Make {{fn:Room}} and a {{fn:move}} function that takes {{v:room}} and {{v:exit_name}} and returns where a door leads. Create a room called {{s:\"cellar\"}} with {{s:\"east\"}} leading to {{s:\"vault\"}}. Print {{fn:move}} for {{v:cellar}} and {{s:\"east\"}}. Output: {{out:vault}}.",
     "expected": "vault",
     "require": {
-      "re": /def\s+move\s*\(/,
-      "message": "Write def move(room, exit_name)."
+      "re": /(?=[\s\S]*class\s+Room\s*:)(?=[\s\S]*def\s+__init__\s*\(\s*self\s*,\s*name\s*,\s*doors\s*\))(?=[\s\S]*def\s+move\s*\(\s*room\s*,\s*exit_name\s*\))(?=[\s\S]*return\s+room\s*\.\s*doors\s*(?:\[|\.get\s*\())/,
+      "message": "Write class Room and def move(room, exit_name) that returns the room a door leads to."
     },
     "hint": "move returns the door from room.doors; call it with the cellar room and the east door, then print the result."
   },
@@ -462,11 +401,7 @@ export const PROJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "The castle game is a loop over fixed moves. Each turn takes one step and prints it.",
-      "steps": [
-        "Keep the current room in where.",
-        "Loop over the list of exits.",
-        "Take the next room and print it."
-      ],
+      "steps": ["Keep the current room in where.", "Loop over the list of exits.", "Take the next room and print it."],
       "code": "rooms = {\"hall\": {\"door\": \"garden\"}, \"garden\": {\"gate\": \"shed\"}}\nwhere = \"hall\"\npath = where\nfor exit_name in [\"door\", \"gate\"]:\n    where = rooms[where][exit_name]\n    path = path + \" > \" + where\n    print(f\"now in {where}\")\nprint(path)",
       "output": "now in garden\nnow in shed\nhall > garden > shed",
       "tip": "The room names are keys too. where is both the answer and the next key."
@@ -491,11 +426,7 @@ export const PROJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "Put the pieces together to make Castle of Doors. Change moves at the top and run it to play: each move prints a line, and the gold in the vault wins the game.",
-      "steps": [
-        "Pick the moves list at the top.",
-        "Loop over the moves: take a real exit and print a story line, or print a no-way line for a blocked exit.",
-        "Check if the current room has gold, then print the win or try-again line."
-      ],
+      "steps": ["Pick the moves list at the top.", "Loop over the moves: take a real exit and print a story line, or print a no-way line for a blocked exit.", "Check if the current room has gold, then print the win or try-again line."],
       "code": "moves = [\"east\", \"south\", \"east\"]\n\nclass Room:\n    def __init__(self, name, doors, gold=False):\n        self.name = name\n        self.doors = doors\n        self.gold = gold\n\n\ndef move(room, exit_name):\n    return room.doors[exit_name]\n\n\nrooms = {\n    \"hall\": Room(\"hall\", {\"east\": \"kitchen\", \"north\": \"library\"}),\n    \"library\": Room(\"library\", {\"south\": \"hall\"}),\n    \"kitchen\": Room(\"kitchen\", {\"west\": \"hall\", \"south\": \"cellar\"}),\n    \"cellar\": Room(\"cellar\", {\"north\": \"kitchen\", \"east\": \"vault\"}),\n    \"vault\": Room(\"vault\", {}, gold=True),\n}\n\nplace = \"hall\"\nfor exit_name in moves:\n    room = rooms[place]\n    if exit_name in room.doors:\n        place = move(room, exit_name)\n        print(f\"you walk through the {exit_name} to the {place}\")\n    else:\n        print(f\"no way {exit_name} from the {place}\")\nif rooms[place].gold:\n    print(f\"gold! you win in {len(moves)} moves\")\nelse:\n    print(f\"still in the {place}. try again\")",
       "output": "you walk through the east to the kitchen\nyou walk through the south to the cellar\nyou walk through the east to the vault\ngold! you win in 3 moves",
       "tip": "Change moves and run again to take another path. The same moves always give the same story."
@@ -503,8 +434,8 @@ export const PROJECTS_ITEMS = [
     "task": "Build Castle of Doors with {{fn:Room}} and {{fn:move}}, and rooms {{s:\"hall\"}}, {{s:\"library\"}}, {{s:\"kitchen\"}}, {{s:\"cellar\"}} and {{s:\"vault\"}} where {{s:\"vault\"}} has gold. Start in {{s:\"hall\"}} and loop over {{v:moves}} = {{s:\"east\"}}, {{s:\"east\"}}, {{s:\"south\"}}, {{s:\"east\"}}. Print a story line for each real move and a no-way line for a blocked exit, then print a win line when the room has gold. Required output: {{out:you walk through the east to the kitchen\\nno way east from the kitchen\\nyou walk through the south to the cellar\\nyou walk through the east to the vault\\ngold! you win in 4 moves}}.",
     "expected": "you walk through the east to the kitchen\nno way east from the kitchen\nyou walk through the south to the cellar\nyou walk through the east to the vault\ngold! you win in 4 moves",
     "require": {
-      "re": /(?=[\s\S]*class\s+Room)(?=[\s\S]*def\s+move\s*\()(?=[\s\S]*\bin\s+moves\b)(?=[\s\S]*print\s*\()/,
-      "message": "Define Room and move, loop over moves, and print each step and result."
+      "re": /(?=[\s\S]*class\s+Room)(?=[\s\S]*def\s+move\s*\(\s*room\s*,\s*exit_name\s*\))(?=[\s\S]*for\s+\w+\s+in\s+moves\s*:)(?=[\s\S]*if\s+\w+\s+in\s+\w+\.doors\s*:)(?=[\s\S]*else\s*:)(?=[\s\S]*\.gold)(?=[\s\S]*print\s*\()/,
+      "message": "Define Room and move, loop over moves, check each door with if/else, and check gold before printing the result."
     },
     "hint": "Use the game from the demo, change moves to east, east, south, east, and keep the blocked exit and gold checks."
   },
@@ -516,8 +447,8 @@ export const PROJECTS_ITEMS = [
     "task": "Build a room game with {{fn:Room}} and {{fn:move}}. Add at least three rooms with doors that lead to each other, put a bell in the last room, and let the player start in the first room. Loop over {{v:moves}}, print a line for each real move and a no-way line for a blocked door, then end with a win line or a try-again line. Choose your own rooms, exits, moves and story lines. Change {{v:moves}} and press Run to play again.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*class\s+Room)(?=[\s\S]*def\s+move\s*\()(?=[\s\S]*for\s+\w+\s+in\s+moves)(?=[\s\S]*print\s*\()/,
-      "message": "Define Room and move, loop over moves, and print each step and result."
+      "re": /(?=[\s\S]*class\s+Room)(?=[\s\S]*def\s+move\s*\(\s*room\s*,\s*exit_name\s*\))(?=[\s\S]*for\s+\w+\s+in\s+moves\s*:)(?=[\s\S]*\.doors)(?=[\s\S]*print\s*\()/,
+      "message": "Define Room and move, loop over moves, check the doors, and print each step and result."
     },
     "open": true
   },
@@ -533,11 +464,7 @@ export const PROJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "Program 5 is a library. It needs two classes: a book and a library.",
-      "steps": [
-        "Make Book with title and taken = False.",
-        "Make Library with books = [].",
-        "Add a book and print its title."
-      ],
+      "steps": ["Make Book with title and taken = False.", "Make Library with books = [].", "Add a book and print its title."],
       "code": "class Book:\n    def __init__(self, title):\n        self.title = title\n        self.taken = False\n\nclass Library:\n    def __init__(self):\n        self.books = []\n    def add(self, title):\n        self.books.append(Book(title))\n\none = Library()\none.add(\"kale\")\nprint(\"+-- library --+\")\nfor book in one.books:\n    print(f\"| {book.title:<11} |\")\nprint(\"+-------------+\")",
       "output": "+-- library --+\n| kale        |\n+-------------+",
       "tip": "Library builds a Book. The caller only passes the title."
@@ -562,11 +489,7 @@ export const PROJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "A book has two states: on the shelf, or taken. Two methods change the flag.",
-      "steps": [
-        "Loop over the books and find the title.",
-        "borrow sets taken = True.",
-        "give_back sets taken = False."
-      ],
+      "steps": ["Loop over the books and find the title.", "borrow sets taken = True.", "give_back sets taken = False."],
       "code": "class Book:\n    def __init__(self, title):\n        self.title = title\n        self.taken = False\nclass Library:\n    def __init__(self):\n        self.books = [Book(\"chard\")]\n    def borrow(self, title):\n        for book in self.books:\n            if book.title == title:\n                book.taken = True\n    def give_back(self, title):\n        for book in self.books:\n            book.taken = False\none = Library()\none.borrow(\"chard\")\nprint(\"taken:\", one.books[0].taken)\none.give_back(\"chard\")\nprint(\"taken:\", one.books[0].taken)",
       "output": "taken: True\ntaken: False",
       "tip": "The methods change the book object. The list stays the same."
@@ -591,11 +514,7 @@ export const PROJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "A library refuses a book that is already out. One check and one raise.",
-      "steps": [
-        "In borrow, check book.taken first.",
-        "Raise ValueError with a clear message.",
-        "Catch it at the call and print a short line."
-      ],
+      "steps": ["In borrow, check book.taken first.", "Raise ValueError with a clear message.", "Catch it at the call and print a short line."],
       "code": "class Book:\n    def __init__(self, title):\n        self.title = title\n        self.taken = False\nclass Library:\n    def __init__(self):\n        self.books = [Book(\"leek\")]\n    def borrow(self, title):\n        for book in self.books:\n            if book.title == title:\n                if book.taken:\n                    raise ValueError(\"already taken\")\n                book.taken = True\none = Library()\none.borrow(\"leek\")\ntry:\n    one.borrow(\"leek\")\nexcept ValueError as my_kiosk:\n    print(\"refused:\", my_kiosk)\nprint(\"still taken:\", one.books[0].taken)",
       "output": "refused: already taken\nstill taken: True",
       "tip": "The raise stops the method before it changes the flag."
@@ -620,20 +539,16 @@ export const PROJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "A save file is text. Turn the books into dictionaries and let json write them.",
-      "steps": [
-        "Build a list of book dictionaries.",
-        "json.dumps gives the text.",
-        "json.loads turns the text back into a list."
-      ],
+      "steps": ["Build a list of book dictionaries.", "json.dumps gives the text.", "json.loads turns the text back into a list."],
       "code": "import json\n\nmy_counter = [{\"title\": \"beet\", \"taken\": True}]\ntext = json.dumps(my_counter)\nprint(text)\nprint(f\"saved {len(text)} characters\")\nback = json.loads(text)\nprint(f\"back: {back[0]['title']}, taken {back[0]['taken']}\")",
       "output": "[{\"title\": \"beet\", \"taken\": true}]\nsaved 34 characters\nback: beet, taken True",
       "tip": "True becomes true in json text. loads turns it back into True."
     },
-    "task": "Make a list with one dictionary for the book {{s:\"fennel\"}}, with {{s:\"taken\"}} set to False. Save it with {{fn:json.dumps}}, print the text, load it back with {{fn:json.loads}}, and print the title. Required output: {{out:[{\"title\": \"fennel\", \"taken\": false}]\\nfennel}}.",
+    "task": "Make {{v:rows}} hold a list with one dictionary for the book {{s:\"fennel\"}}, with {{s:\"taken\"}} set to False. Save rows with {{fn:json.dumps}}, print the text, load it back with {{fn:json.loads}}, and print the title. Required output: {{out:[{\"title\": \"fennel\", \"taken\": false}]\nfennel}}.",
     "expected": "[{\"title\": \"fennel\", \"taken\": false}]\nfennel",
     "require": {
-      "re": /json\.loads/,
-      "message": "Read the text back with json.loads."
+      "re": /(?=[\s\S]*import\s+json)(?=[\s\S]*json\s*\.\s*dumps\s*\()(?=[\s\S]*json\s*\.\s*loads\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Use import json, json.dumps(rows), print the text, json.loads(text), and print the loaded title."
     },
     "hint": "rows = [{\"title\": \"fennel\", \"taken\": False}], text = json.dumps(rows), print text, then print json.loads(text)[0][\"title\"]."
   },
@@ -645,8 +560,8 @@ export const PROJECTS_ITEMS = [
     "task": "Make a {{fn:Library}} with three book titles of your choice. Borrow one title and print a line with the title and {{s:\"out\"}}. Try to borrow the same title again inside try and except {{fn:ValueError}} and print the title with {{s:\"already out\"}}. Give the title back with {{fn:give_back}}, borrow it again, and print the title with {{s:\"out again\"}}. Pick your own titles.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*class\s+Library)(?=[\s\S]*raise\s+ValueError)(?=[\s\S]*def\s+give_back\s*\()(?=[\s\S]*except\s+ValueError)/,
-      "message": "Build Library with borrow and give_back, raise ValueError for a taken book, and catch it with try and except."
+      "re": /(?=[\s\S]*class\s+Library\s*:)(?=[\s\S]*def\s+borrow\s*\(\s*self\s*,\s*\w+\s*\))(?=[\s\S]*def\s+give_back\s*\(\s*self\s*,\s*\w+\s*\))(?=[\s\S]*raise\s+ValueError)(?=[\s\S]*except\s+ValueError)(?=[\s\S]*already out)(?=[\s\S]*out again)(?=[\s\S]*print\s*\()/,
+      "message": "Build Library with borrow and give_back, raise ValueError when a title is already out, catch it with try/except, and print already out and out again."
     },
     "open": true
   },
@@ -662,22 +577,18 @@ export const PROJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "Program 6 is a bug hunt. One bug at a time. The first is a number in quotes.",
-      "steps": [
-        "Read the last traceback line: int and str.",
-        "Find the sum in the loop.",
-        "Turn the text into a number with int()."
-      ],
+      "steps": ["Read the last traceback line: int and str.", "Find the sum in the loop.", "Turn the text into a number with int()."],
       "code": "import textwrap\n\nmy_shelf = [\"4\", \"8\"]\ntry:\n    my_pantry = 0\n    for my_larder in my_shelf:\n        my_pantry = my_pantry + my_larder\n    print(my_pantry)\nexcept TypeError as my_order:\n    for line in textwrap.wrap(f\"{type(my_order).__name__}: {my_order}\", 34):\n        print(line)\n    my_pantry = 0\n    for my_larder in my_shelf:\n        my_pantry = my_pantry + int(my_larder)\n    print(f\"fixed: {my_pantry}\")",
       "output": "TypeError: unsupported operand\ntype(s) for +: 'int' and 'str'\nfixed: 12",
       "tip": "The fix is one function call, not a rewrite."
     },
-    "task": "The program above stops with a {{fn:TypeError}} on line {{n:4}}. Repair that line so the program prints {{out:12}}.",
+    "task": "The program above stops with a {{fn:TypeError}} because it adds text sizes. Repair it with {{v:shelf}} holding [\"4\", \"8\"]: loop over the texts in shelf, add {{fn:int}} of each size to total, and print the total. Exact output: {{out:12}}.",
     "expected": "12",
     "require": {
-      "re": /int\s*\(/,
-      "message": "Turn the text into a number with int()."
+      "re": /(?=[\s\S]*\bshelf\s*=\s*\[)(?=[\s\S]*for\s+\w+\s+in\s+shelf\s*:)(?=[\s\S]*total\s*(?:\+=\s*int\s*\(\s*\w+\s*\)|=\s*total\s*\+\s*int\s*\(\s*\w+\s*\)))(?=[\s\S]*print\s*\()/,
+      "message": "Loop over shelf and add int(size) to total, then print the total."
     },
-    "hint": "Change the loop line to total = total + int(size)."
+    "hint": "Set shelf = [\"4\", \"8\"], loop over shelf and use total = total + int(size), then print(total)."
   },
   {
     "id": 27,
@@ -691,22 +602,18 @@ export const PROJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "The total prints twice. The print is inside the loop, so it runs on every turn.",
-      "steps": [
-        "Count the lines the program prints.",
-        "Look at the indent of the print line.",
-        "Move the print out, level with for."
-      ],
+      "steps": ["Count the lines the program prints.", "Look at the indent of the print line.", "Move the print out, level with for."],
       "code": "my_purse = [{\"size\": 3}, {\"size\": 5}]\ntotal = 0\nfor my_queue in my_purse:\n    total = total + my_queue[\"size\"]\n    print(f\"inside loop: {total}\")\nprint(f\"after loop: {total}\")",
       "output": "inside loop: 3\ninside loop: 8\nafter loop: 8",
       "tip": "The program runs. The output is wrong. That is still a bug."
     },
-    "task": "The program above prints a total on every loop turn. Move the {{fn:print}} outside the loop so it prints the final total once: {{out:8}}.",
+    "task": "The program above prints a total on every loop turn. Make {{v:records}} hold [{\"size\": 3}, {\"size\": 5}], add each row's \"size\" to total in a loop, and print the final total once after the loop. Exact output: {{out:8}}.",
     "expected": "8",
     "require": {
-      "re": /for[^\n]*\n(\s+)total = total \+ row\["size"\]\nprint\(/,
-      "message": "Move the print out of the loop, level with for."
+      "re": /(?=[\s\S]*\brecords\s*=\s*\[)(?=[\s\S]*for\s+\w+\s+in\s+records\s*:)(?=[\s\S]*total\s*(?:\+=\s*\w+\s*\[\s*["']size["']\s*\]|=\s*total\s*\+\s*\w+\s*\[\s*["']size["']\s*\]))(?=[\s\S]*\nprint\s*\()/,
+      "message": "Move print(total) outside the loop, level with for."
     },
-    "hint": "Move print(total) out of the loop and line it up with for."
+    "hint": "Set records = [{\"size\": 3}, {\"size\": 5}], add row[\"size\"] to total in the loop, and put print(total) outside the loop."
   },
   {
     "id": 28,
@@ -720,22 +627,18 @@ export const PROJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "The third bug is a key with one letter too many. Python says which key it could not find.",
-      "steps": [
-        "Read the key in the last traceback line.",
-        "Compare it with the keys in the dictionary.",
-        "Use the exact key."
-      ],
+      "steps": ["Read the key in the last traceback line.", "Compare it with the keys in the dictionary.", "Use the exact key."],
       "code": "my_tag = {\"name\": \"turnip\", \"score\": 7}\ntry:\n    print(my_tag[\"scores\"])\nexcept KeyError as my_page:\n    print(f\"KeyError: {my_page}\")\n    print(f\"fixed: {my_tag['score']}\")",
       "output": "KeyError: 'scores'\nfixed: 7",
       "tip": "Keys are exact. score and scores are different keys."
     },
-    "task": "The program above stops with a {{fn:KeyError}}. Use the key {{s:\"score\"}} that exists so the program prints {{out:7}}.",
+    "task": "The program above stops with a {{fn:KeyError}}. Make {{v:row}} hold {\"name\": \"turnip\", \"score\": 7}. Print row[\"score\"] so the program prints {{out:7}}. Exact output: {{out:7}}.",
     "expected": "7",
     "require": {
-      "re": /row\[\s*["']score["']\s*\]/,
+      "re": /(?=[\s\S]*\brow\s*=\s*\{)(?=[\s\S]*row\s*\[\s*["']score["']\s*\])(?=[\s\S]*print\s*\()/,
       "message": "Use the key \"score\" with no s at the end."
     },
-    "hint": "Use the key score in print(row[\"score\"])."
+    "hint": "Set row = {\"name\": \"turnip\", \"score\": 7}, then print(row[\"score\"])."
   },
   {
     "id": 29,
@@ -749,22 +652,18 @@ export const PROJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "The last bug is a method with no self. Python still passes the object in, and the count is wrong.",
-      "steps": [
-        "Read the message: takes 1 positional argument but 2 were given.",
-        "Look at the method line.",
-        "Put self first in the brackets."
-      ],
+      "steps": ["Read the message: takes 1 positional argument but 2 were given.", "Look at the method line.", "Put self first in the brackets."],
       "code": "import textwrap\n\nclass Broken:\n    def add(count):\n        return count + 1\n\nclass Counter:\n    def add(self, count):\n        return count + 1\n\ntry:\n    print(Broken().add(1))\nexcept TypeError as my_bundle:\n    for line in textwrap.wrap(f\"{type(my_bundle).__name__}: {my_bundle}\", 34):\n        print(line)\n    print(\"fix: def add(self, count)\")\nprint(f\"fixed: {Counter().add(1)}\")",
       "output": "TypeError: Broken.add() takes 1\npositional argument but 2 were\ngiven\nfix: def add(self, count)\nfixed: 2",
       "tip": "The error is at the call, but the fix is in the method line."
     },
-    "task": "The program above stops with a {{fn:TypeError}}. Put {{v:self}} first in the {{fn:add}} method so the program prints {{out:2}}.",
+    "task": "The program above stops with a {{fn:TypeError}} because add is missing {{v:self}}. Write class {{v:Counter}} with {{fn:add}} taking {{v:self}} and {{v:count}} that returns count + 1. Print {{v:Counter}}().add({{n:1}}) to show {{out:2}}.",
     "expected": "2",
     "require": {
-      "re": /def\s+add\s*\(\s*self\s*,\s*\w+\s*\)/,
+      "re": /(?=[\s\S]*class\s+Counter\s*:)(?=[\s\S]*def\s+add\s*\(\s*self\s*,\s*count\s*\))(?=[\s\S]*return\s+(?:count\s*\+\s*1|1\s*\+\s*count))(?=[\s\S]*print\s*\()/,
       "message": "Put self first: def add(self, count)."
     },
-    "hint": "Change def add(count): to def add(self, count):"
+    "hint": "Write class Counter with def add(self, count): return count + 1, then print(Counter().add(1))."
   },
   {
     "id": 30,
@@ -774,8 +673,8 @@ export const PROJECTS_ITEMS = [
     "task": "Build a market stall checkout. Pick your own bill and tip percent and print the total to two decimals after {{s:\"total\"}}. Build a {{fn:Pantry}} with {{fn:add}}, {{fn:take}} and {{fn:count}} methods: pick two starting items of your own, add one more, then call {{fn:take}} with a missing item inside try and except {{fn:ValueError}}. Have {{fn:take}} raise {{fn:ValueError}} with the name and {{s:\" not found\"}} when the name is missing. Print the error message, then print the word stall and the pantry count. Finally choose your own short sentence and count its words with a dictionary using {{fn:get}}; print a label, a word you choose from the sentence, and its count. Use your own values and words.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*class\s+Pantry)(?=[\s\S]*except\s+ValueError)(?=[\s\S]*\.get\s*\()(?=[\s\S]*:\s*\.2f)/,
-      "message": "Combine a tip, a Pantry with try/except, and a word count with .get()."
+      "re": /(?=[\s\S]*class\s+Pantry\s*:)(?=[\s\S]*def\s+add\s*\(\s*self\s*,\s*\w+\s*\))(?=[\s\S]*def\s+take\s*\(\s*self\s*,\s*\w+\s*\))(?=[\s\S]*def\s+count\s*\(\s*self\s*\))(?=[\s\S]*raise\s+ValueError\s*\([^)]*not found)(?=[\s\S]*except\s+ValueError)(?=[\s\S]*\.get\s*\(\s*\w+\s*,\s*0\s*\)\s*\+\s*1)(?=[\s\S]*:\s*\.2f)(?=[\s\S]*print\s*\()/,
+      "message": "Combine a tip with :.2f, a Pantry with add, take, count and raise ValueError(\"... not found\"), try/except, and a word count with .get()."
     },
     "open": true
   }

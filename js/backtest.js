@@ -202,7 +202,7 @@ export const BACKTEST_ITEMS = [
     "expected": "train mean: 22.0\noverall mean: 23.0\nleaked test score: 1.0\nthe test rows helped choose the overall mean",
     "hint": "The overall mean uses all rows, including the test check, so the test score is leaked.",
     "require": {
-      "re": /train_mean\s*=\s*sum\s*\(\s*row\[1\]\s+for\s+row\s+in\s+train\s*\)[\s\S]*overall_mean\s*=\s*sum\s*\(\s*row\[1\]\s+for\s+row\s+in\s+check\s*\)[\s\S]*leaked test score:[\s\S]*the test check helped choose the overall mean/,
+      "re": /train_mean\s*=\s*sum\s*\(\s*row\[1\]\s+for\s+row\s+in\s+train\s*\)[\s\S]*overall_mean\s*=\s*sum\s*\(\s*row\[1\]\s+for\s+row\s+in\s+check\s*\)[\s\S]*leaked test score:[\s\S]*the test rows helped choose the overall mean/,
       "message": "Use the overall mean as the cut, score the test check and print the leaked score with the warning line.",
       "safe": {
         "re": /^(?![^]*(?:\brequests\b|\burllib\b|\bsocket\b|\bsubprocess\b|\bshutil\b|\bos\.|\bsys\.|\btime\.|\bdatetime\b|date\.today|\.now\s*\(|\.today\s*\(|\btoday\b|\bnow\b|https?:\/\/|\bopen\s*\(|\binput\s*\(|\beval\s*\(|\bexec\s*\(|__file__|sys\.stdout\s*=|\bpandas\b|\bseaborn\b|\brandom\b|plt\.show|savefig\s*\((?!\s*buf\s*,\s*format\s*=\s*"png"\s*\))|(?:^|[^\w.])import\s+(?:random|os|sys|time|datetime|subprocess|shutil|socket|urllib|requests|pandas|seaborn|secrets)\b|(?:^|[^\w.])from\s+(?:random|os|sys|time|datetime|subprocess|shutil|socket|urllib|requests|pandas|seaborn|secrets)\b))/,

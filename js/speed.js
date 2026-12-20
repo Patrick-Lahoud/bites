@@ -683,11 +683,11 @@ export const SPEED_ITEMS = [
       "tip": "Twelve rows with chunks of five make three chunks: five, five and two rows. The score sum is the same as reading the whole file, but the peak table is smaller.",
       "output": "chunks: 3 rows: 12\nscore sum: 156\nwhole file rows: 12 smaller peak: True\n chunks  rows_per_chunk\n      3               5\nnumpy total: 168"
     },
-    "task": "Make CSV text with header {{s:\"id,score\"}} and rows for ids {{n:1}} through {{n:24}}, where score is the id times {{n:3}}. Read it in chunks of {{n:8}} rows using {{fn:pd.read_csv}}, counting chunks, rows and the score total. Read the whole file once too. Print the chunk count and row count, the score sum, the whole file row count, whether chunks keep a smaller peak, a chunk table and the NumPy total of chunk row counts. Required output:\n{{out:chunks: 3 rows: 24\\nscore sum: 900\\nwhole rows: 24 smaller peak: true\\nchunks rows_per_chunk\\n3 8\\nnumpy total: 24}}",
+    "task": "Set {{v:row_count}} to {{n:24}}, {{v:multiplier}} to {{n:3}} and {{v:chunk_size}} to {{n:8}}. Make CSV text with header {{s:\"id,score\"}} and rows for ids {{n:1}} through {{v:row_count}}, where score is the id times {{v:multiplier}}. Read it in chunks of {{v:chunk_size}} rows using {{fn:pd.read_csv}}, counting chunks, rows and the score total. Read the whole file once too. Print the chunk count and row count, the score sum, the whole file row count, whether chunks keep a smaller peak, a chunk table and the NumPy total of chunk row counts. Required output:\n{{out:chunks: 3 rows: 24\\nscore sum: 900\\nwhole rows: 24 smaller peak: true\\nchunks rows_per_chunk\\n3 8\\nnumpy total: 24}}",
     "expected": "chunks: 3 rows: 24\nscore sum: 900\nwhole rows: 24 smaller peak: true\nchunks rows_per_chunk\n3 8\nnumpy total: 24",
     "hint": "The loop runs three times because 24 rows split into chunks of 8. Add each chunk's length and score sum as you go.",
     "require": {
-      "re": /(?=[\s\S]*chunksize=8)(?=[\s\S]*for chunk in pd\.read_csv)(?=[\s\S]*total_score \+= int\(chunk\["score"\]\.sum\(\)\))/,
+      "re": /(?=[\s\S]*row_count\s*=\s*\d+)(?=[\s\S]*multiplier\s*=\s*\d+)(?=[\s\S]*chunk_size\s*=\s*\d+)(?=[\s\S]*chunksize\s*=\s*chunk_size)(?=[\s\S]*for chunk in pd\.read_csv)(?=[\s\S]*total_score \+= int\(chunk\["score"\]\.sum\(\)\))/,
       "message": "Read CSV text in chunks of 8 with pd.read_csv, sum the scores and count rows."
     }
   },

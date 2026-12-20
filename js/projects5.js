@@ -54,12 +54,12 @@ export const PROJ5_ITEMS = [
       "tip": "The total is the same as summing one full column, but the code only keeps one chunk at a time. Eight rows add up to 21.5.",
       "output": "chunks: 3\nrows: 8\ntotal: 21.5"
     },
-    "task": "On the seven-row CSV from lesson {{n:1}}, use chunks of {{n:2}}. Add the amount column and count rows across the chunks, then print the chunk count, row count and total: {{out:chunks: 4\\nrows: 7\\ntotal: 20.5}}",
+    "task": "Store the seven-row CSV from lesson {{n:1}} in {{v:csv_text}} and use chunks of {{n:2}} with {{fn:read_chunks}}. Add the amount column and count rows across the chunks, then print the chunk count, row count and total: {{out:chunks: 4\\nrows: 7\\ntotal: 20.5}}",
     "expected": "chunks: 4\nrows: 7\ntotal: 20.5",
     "hint": "Start total at 0.0 and rows at 0. Inside the chunk loop add chunk[\"amount\"].sum() and len(chunk).",
     "require": {
-      "re": /def\s+read_chunks\s*\(/,
-      "message": "Sum the amount column and count rows inside the chunk loop."
+      "re": /^(?=[\s\S]*csv_text\s*=)(?=[\s\S]*def\s+read_chunks\s*\()(?=[\s\S]*chunksize\s*=)(?=[\s\S]*\.sum\s*\(\s*\))(?=[\s\S]*print\s*\(\s*["']total:["'])/,
+      "message": "Sum the amount column over every chunk and count the rows."
     }
   },
   {
@@ -156,12 +156,12 @@ export const PROJ5_ITEMS = [
       "tip": "There are 8 rows and 3 missing cells: two sizes and one price. The price column is object because of the dollar signs, so no mean or model can use it yet.",
       "output": "rows: 8\nmissing total: 3\nprice type: object\n item category  size price\ndamson    fruit   2.0 $4.00\n greengage    fruit   3.0 $3.50\n  tea    drink   NaN $6.00\njuice    drink   4.0 $8.00"
     },
-    "task": "Read a dirty CSV with rows {{s:\"damson,fruit,2,$5.00\"}}, {{s:\"tea,drink,,$4.00\"}}, {{s:\"juice,drink,4,$7.00\"}}, {{s:\"nuts,snack,5,\"}}, {{s:\"chips,snack,,$3.50\"}} and {{s:\"cherry,fruit,1,$2.50\"}}. Print the row count, total missing cells, price column type and the table without the index: {{out:rows: 6\\nmissing total: 3\\nprice type: object\\nitem category size price\\ndamson fruit 2.0 $5.00\\ntea drink nan $4.00\\njuice drink 4.0 $7.00\\nnuts snack 5.0 nan\\nchips snack nan $3.50\\ncherry fruit 1.0 $2.50}}",
+    "task": "Store a dirty CSV in {{v:raw_text}} with rows {{s:\"damson,fruit,2,$5.00\"}}, {{s:\"tea,drink,,$4.00\"}}, {{s:\"juice,drink,4,$7.00\"}}, {{s:\"nuts,snack,5,\"}}, {{s:\"chips,snack,,$3.50\"}} and {{s:\"cherry,fruit,1,$2.50\"}}. Print the row count, total missing cells, price column type and the table without the index: {{out:rows: 6\\nmissing total: 3\\nprice type: object\\nitem category size price\\ndamson fruit 2.0 $5.00\\ntea drink nan $4.00\\njuice drink 4.0 $7.00\\nnuts snack 5.0 nan\\nchips snack nan $3.50\\ncherry fruit 1.0 $2.50}}",
     "expected": "rows: 6\nmissing total: 3\nprice type: object\nitem category size price\ndamson fruit 2.0 $5.00\ntea drink nan $4.00\njuice drink 4.0 $7.00\nnuts snack 5.0 nan\nchips snack nan $3.50\ncherry fruit 1.0 $2.50",
     "hint": "Read the CSV with io.StringIO and pd.read_csv. Use isna().sum().sum() for all missing cells, then print the table with to_string(index=False).",
     "require": {
-      "re": /read_csv\s*\(/,
-      "message": "Read the dirty CSV, then print rows, missing total, price type and the table."
+      "re": /^(?=[\s\S]*raw_text\s*=)(?=[\s\S]*read_csv\s*\()(?=[\s\S]*isna\s*\(\s*\)\.sum\s*\(\s*\)\.sum\s*\(\s*\))(?=[\s\S]*to_string\s*\(\s*index\s*=\s*False\s*\))/,
+      "message": "Read the dirty CSV from raw_text, then print rows, missing total, price type and the table."
     }
   },
   {
@@ -186,12 +186,12 @@ export const PROJ5_ITEMS = [
       "tip": "The nuts row had no price, so it is dropped. The two missing sizes become 2.0, the median of the sizes left. No missing cells remain and price is numeric.",
       "output": "rows: 7\nmissing total: 0\nprice numeric: True\n item category  size  price\ngreengage    fruit   2.0    4.0\n loquat    fruit   3.0    3.5\n  tea    drink   2.0    6.0\njuice    drink   4.0    8.0\nchips    snack   2.0    3.0\n damson    fruit   1.0    2.0\nwater    drink   2.0    2.5"
     },
-    "task": "On the dirty CSV from the previous lesson, remove the dollar signs, convert price to numbers, drop rows with no price, fill missing sizes with the median and fill missing categories with {{s:\"unknown\"}}. Print the row count, missing total, numeric price check and clean table without the index: {{out:rows: 5\\nmissing total: 0\\nprice numeric: true\\nitem category size price\\ngreengage fruit 2.0 5.0\\ntea drink 2.0 4.0\\njuice drink 4.0 7.0\\nchips snack 2.0 3.5\\ndamson fruit 1.0 2.5}}",
-    "expected": "rows: 5\nmissing total: 0\nprice numeric: true\nitem category size price\ngreengage fruit 2.0 5.0\ntea drink 2.0 4.0\njuice drink 4.0 7.0\nchips snack 2.0 3.5\ndamson fruit 1.0 2.5",
+    "task": "Store the dirty CSV from lesson 6 in {{v:raw_text}} with rows {{s:\"damson,fruit,2,$5.00\"}}, {{s:\"tea,drink,,$4.00\"}}, {{s:\"juice,drink,4,$7.00\"}}, {{s:\"nuts,snack,5,\"}}, {{s:\"chips,snack,,$3.50\"}} and {{s:\"cherry,fruit,1,$2.50\"}}. Remove the dollar signs, convert price to numbers, drop rows with no price, fill missing sizes with the median and fill missing categories with {{s:\"unknown\"}}. Print the row count, missing total, numeric price check and clean table without the index: {{out:rows: 5\\nmissing total: 0\\nprice numeric: true\\nitem category size price\\ndamson fruit 2.0 5.0\\ntea drink 2.0 4.0\\njuice drink 4.0 7.0\\nchips snack 2.0 3.5\\ncherry fruit 1.0 2.5}}",
+    "expected": "rows: 5\nmissing total: 0\nprice numeric: true\nitem category size price\ndamson fruit 2.0 5.0\ntea drink 2.0 4.0\njuice drink 4.0 7.0\nchips snack 2.0 3.5\ncherry fruit 1.0 2.5",
     "hint": "Remove the dollar sign, use pd.to_numeric with errors=\"coerce\", drop rows with a missing price, fill size with its median and category with \"unknown\".",
     "require": {
-      "re": /to_numeric\s*\(/,
-      "message": "Clean the price column, drop missing prices, fill missing sizes and categories, then print the checks."
+      "re": /^(?=[\s\S]*raw_text\s*=)(?=[\s\S]*str\.replace\s*\(\s*["']\$["'])(?=[\s\S]*to_numeric\s*\()(?=[\s\S]*dropna\s*\(\s*subset\s*=\s*\[\s*["']price["']\s*\]\s*\))(?=[\s\S]*\.median\s*\(\s*\))(?=[\s\S]*fillna\s*\(\s*["']unknown["']\s*\))/,
+      "message": "Clean the price column from raw_text, drop missing prices, fill missing sizes and categories, then print the checks."
     }
   },
   {
@@ -288,12 +288,12 @@ export const PROJ5_ITEMS = [
       "tip": "The line is fitted only on the 11 train rows. On the 5 test rows it misses by 3.17 on average, because one straight line struggles with the jump from low prices to high prices.",
       "output": "train rows: 11\ntest rows: 5\nflat slope: 1.2295\nflat intercept: 6.1713\nflat test MAE: 3.17"
     },
-    "task": "Prepare a CSV with {{n:16}} rows, sizes {{n:1}} to {{n:16}} and prices {{s:\"[7, 10, 8, 11, 9, 12, 8, 10, 23, 26, 21, 25, 22, 27, 20, 24]\"}}. Split with seed {{n:7}}, fit a flat line on the train rows and score it with mean absolute error on the test rows. Print the row counts, slope, intercept and test error: {{out:train rows: 11\\ntest rows: 5\\nflat slope: 1.2295\\nflat intercept: 5.1713\\nflat test mae: 3.17}}",
+    "task": "Build {{v:csv_text}} from {{n:16}} rows with sizes {{n:1}} to {{n:16}} and {{v:prices}} = {{s:\"[7, 10, 8, 11, 9, 12, 8, 10, 23, 26, 21, 25, 22, 27, 20, 24]\"}}. Split with seed {{n:7}}, fit a flat line on the train rows and score it with mean absolute error on the test rows. Print the row counts, slope, intercept and test error: {{out:train rows: 11\\ntest rows: 5\\nflat slope: 1.2295\\nflat intercept: 5.1713\\nflat test mae: 3.17}}",
     "expected": "train rows: 11\ntest rows: 5\nflat slope: 1.2295\nflat intercept: 5.1713\nflat test mae: 3.17",
     "hint": "Convert the price strings to numbers, split with default_rng(7).permutation and keep 70 percent for train. Fit the straight line on train only and score it on test.",
     "require": {
-      "re": /(?=[\s\S]*def\s+prepare_model\s*\()(?=[\s\S]*abs\s*\()/,
-      "message": "Prepare and split the rows, fit the flat line on train, and print the slope, intercept and test error."
+      "re": /^(?=[\s\S]*prices\s*=\s*\[)(?=[\s\S]*csv_text\s*=)(?=[\s\S]*def\s+prepare_model\s*\()(?=[\s\S]*abs\s*\()/,
+      "message": "Prepare and split the rows from csv_text, fit the flat line on train, and print the slope, intercept and test error."
     }
   },
   {
@@ -317,12 +317,12 @@ export const PROJ5_ITEMS = [
       "tip": "The train mean is 16.45, so the baseline guesses 16.45 for every test row and misses by 7.51 on average. The flat line is much better at 3.17.",
       "output": "flat test MAE: 3.17\nbaseline mean: 16.45\nbaseline test MAE: 7.51"
     },
-    "task": "On the same split from lesson {{n:11}}, compute the mean train price and use it as the baseline guess for every test row. Print the flat test error, baseline mean and baseline test error: {{out:flat test mae: 3.17\\nbaseline mean: 15.45\\nbaseline test mae: 7.51}}",
+    "task": "Use the same CSV as lesson {{n:11}} in {{v:csv_text}} with {{v:prices}} = {{s:\"[7, 10, 8, 11, 9, 12, 8, 10, 23, 26, 21, 25, 22, 27, 20, 24]\"}}, split it with seed {{n:7}}, compute the mean train price and use it as the baseline guess for every test row. Print the flat test error, baseline mean and baseline test error: {{out:flat test mae: 3.17\\nbaseline mean: 15.45\\nbaseline test mae: 7.51}}",
     "expected": "flat test mae: 3.17\nbaseline mean: 15.45\nbaseline test mae: 7.51",
     "hint": "Compute y_train.mean() and compare that same guess with every test price using absolute error.",
     "require": {
-      "re": /(?=[\s\S]*\.mean\s*\()(?=[\s\S]*abs\s*\()/,
-      "message": "Score the mean baseline on the same test rows, then print the flat score, baseline mean and baseline score."
+      "re": /^(?=[\s\S]*prices\s*=\s*\[)(?=[\s\S]*csv_text\s*=)(?=[\s\S]*\.mean\s*\(\s*\))(?=[\s\S]*abs\s*\()/,
+      "message": "Prepare and split the rows from csv_text, score the flat line and the mean baseline on the same test rows."
     }
   },
   {
@@ -346,11 +346,11 @@ export const PROJ5_ITEMS = [
       "tip": "One split at size 8.5 separates low prices from high prices. The tree misses train by 1.55 and test by 2.0, better than the flat line.",
       "output": "train rows: 11\ntest rows: 5\ntree root threshold: 8.5\ntree train MAE: 1.55\ntree test MAE: 2.0"
     },
-    "task": "On the CSV from lesson {{n:11}}, write {{fn:sse}}, {{fn:best_split}}, {{fn:build_tree}} and {{fn:predict_tree}}. Fit a tree of depth {{n:1}} on the train rows and print the split counts, root threshold and train and test errors: {{out:train rows: 11\\ntest rows: 5\\ntree root threshold: 8.5\\ntree train mae: 1.55\\ntree test mae: 2.0}}",
+    "task": "Use {{v:csv_text}} from {{v:prices}} = {{s:\"[7, 10, 8, 11, 9, 12, 8, 10, 23, 26, 21, 25, 22, 27, 20, 24]\"}} (sizes {{n:1}} to {{n:16}}), and write {{fn:sse}}, {{fn:best_split}}, {{fn:build_tree}} and {{fn:predict_tree}}. Fit a tree of depth {{n:1}} on the train rows and print the split counts, root threshold and train and test errors: {{out:train rows: 11\\ntest rows: 5\\ntree root threshold: 8.5\\ntree train mae: 1.55\\ntree test mae: 2.0}}",
     "expected": "train rows: 11\ntest rows: 5\ntree root threshold: 8.5\ntree train mae: 1.55\ntree test mae: 2.0",
     "hint": "A leaf returns the mean price. An internal node stores threshold, left and right. Walk a value down the tree using value <= threshold.",
     "require": {
-      "re": /(?=[\s\S]*def\s+build_tree\s*\()(?=[\s\S]*def\s+predict_tree\s*\()/,
+      "re": /^(?=[\s\S]*prices\s*=\s*\[)(?=[\s\S]*csv_text\s*=)(?=[\s\S]*def\s+build_tree\s*\()(?=[\s\S]*def\s+predict_tree\s*\()/,
       "message": "Write the split and tree helpers, fit depth 1 on train, and print the threshold and both errors."
     }
   },
@@ -375,11 +375,11 @@ export const PROJ5_ITEMS = [
       "tip": "On the same test rows the tree is best at 2.0, the flat line is 3.17 and the mean baseline is worst at 7.51. The worst label makes that clear.",
       "output": "flat test MAE: 3.17\ntree test MAE: 2.0\nbaseline test MAE: 7.51\nbest: tree\nworst: baseline"
     },
-    "task": "On the same test rows from lesson {{n:11}}, score the flat line, depth {{n:1}} tree and mean baseline. Print all three test errors and the best and worst model names: {{out:flat test mae: 3.17\\ntree test mae: 2.0\\nbaseline test mae: 7.51\\nbest: tree\\nworst: baseline}}",
+    "task": "Use the same CSV as lesson {{n:11}} in {{v:csv_text}} with {{v:prices}} = {{s:\"[7, 10, 8, 11, 9, 12, 8, 10, 23, 26, 21, 25, 22, 27, 20, 24]\"}}. Score the flat line, depth {{n:1}} tree and mean baseline on the test rows. Print all three test errors and the best and worst model names: {{out:flat test mae: 3.17\\ntree test mae: 2.0\\nbaseline test mae: 7.51\\nbest: tree\\nworst: baseline}}",
     "expected": "flat test mae: 3.17\ntree test mae: 2.0\nbaseline test mae: 7.51\nbest: tree\nworst: baseline",
     "hint": "Put the three errors in a scores dict and use min(scores, key=scores.get) and max(scores, key=scores.get).",
     "require": {
-      "re": /(?=[\s\S]*min\s*\(\s*scores)(?=[\s\S]*max\s*\(\s*scores)/,
+      "re": /^(?=[\s\S]*prices\s*=\s*\[)(?=[\s\S]*csv_text\s*=)(?=[\s\S]*min\s*\(\s*scores)(?=[\s\S]*max\s*\(\s*scores)/,
       "message": "Score flat, tree and baseline on the same test rows, print all three and name the best and worst."
     }
   },
@@ -388,10 +388,10 @@ export const PROJ5_ITEMS = [
     "kind": "challenge",
     "title": "three models fresh split",
     "intro": "Score a flat line, a small tree and a mean baseline on a fresh test split.",
-    "task": "Use a CSV with sizes {{n:1}} to {{n:14}} and prices {{s:\"[10, 13, 11, 14, 12, 15, 11, 13, 29, 32, 27, 31, 28, 30]\"}}. Prepare and split it with seed {{n:5}}, fit a flat line and a depth {{n:1}} tree on train, then score both and the mean baseline on test rows. Print the three test errors, the worst model and closing line: {{out:flat test mae: 4.23\\ntree test mae: 5.0\\nbaseline test mae: 8.27\\nworst: baseline\\nwhat you built: a flat line, a tree and a mean baseline scored on one fresh test split.}}",
+    "task": "Build {{v:csv_text}} from sizes {{n:1}} to {{n:14}} and {{v:prices}} = {{s:\"[10, 13, 11, 14, 12, 15, 11, 13, 29, 32, 27, 31, 28, 30]\"}}. Prepare and split it with seed {{n:5}}, fit a flat line and a depth {{n:1}} tree on train, then score both and the mean baseline on test rows. Print the three test errors, the worst model and closing line: {{out:flat test mae: 4.23\\ntree test mae: 5.0\\nbaseline test mae: 8.27\\nworst: baseline\\nwhat you built: a flat line, a tree and a mean baseline scored on one fresh test split.}}",
     "expected": "flat test mae: 4.23\ntree test mae: 5.0\nbaseline test mae: 8.27\nworst: baseline\nwhat you built: a flat line, a tree and a mean baseline scored on one fresh test split.",
     "require": {
-      "re": /(?=[\s\S]*def\s+build_tree\s*\()(?=[\s\S]*def\s+predict_tree\s*\()(?=[\s\S]*default_rng\s*\()(?=[\s\S]*["']worst:["'])(?=[\s\S]*what you built)/,
+      "re": /^(?=[\s\S]*prices\s*=\s*\[)(?=[\s\S]*def\s+build_tree\s*\()(?=[\s\S]*def\s+predict_tree\s*\()(?=[\s\S]*default_rng\s*\()(?=[\s\S]*["']worst:["'])(?=[\s\S]*what you built)/,
       "message": "Prepare rows with seed 5, fit the flat line, tree and baseline, print the three test errors, the worst and the closing line."
     }
   },
@@ -420,6 +420,10 @@ export const PROJ5_ITEMS = [
     "expected": "",
     "hint": "Make a dict with question, yes and no, then print each value on its own line.",
     "intro": "Choose your own question and two branch answers, then print the tree.",
+    "require": {
+      "re": /(?=[\s\S]*["\']question["\']\s*:)(?=[\s\S]*["\']yes["\']\s*:)(?=[\s\S]*["\']no["\']\s*:)(?=[\s\S]*print\s*\()/,
+      "message": "Build a tree dict with question, yes and no keys and print the question and both branches."
+    },
     "open": true
   },
   {
@@ -477,6 +481,10 @@ export const PROJ5_ITEMS = [
     "expected": "",
     "hint": "Make a dict with question, yes and no, pick yes or no, then print the question, the answer and the leaf.",
     "intro": "Choose your own question and leaf answers, follow your answers and print the guess.",
+    "require": {
+      "re": /(?=[\s\S]*["\']question["\']\s*:)(?=[\s\S]*["\']yes["\']\s*:)(?=[\s\S]*["\']no["\']\s*:)(?=[\s\S]*print\s*\()/,
+      "message": "Build a tree dict with question, yes and no keys, follow your answer and print the question, answer and guess."
+    },
     "open": true
   },
   {
@@ -572,11 +580,11 @@ export const PROJ5_ITEMS = [
       "tip": "The saved file loads with version 1 and all its scaling numbers. The door scales row 3.5, walks the tree to its left leaf, and returns 10.17 dollars.",
       "output": "saved projects5_model.json\nloaded version: 1\nrow 3.5: (10.17, 'dollars')"
     },
-    "task": "Using the bundle from lesson {{n:21}}, save it as JSON to {{s:\"projects5_task.json\"}}, load it back and wrap it in a {{fn:ModelDoor}} class with {{fn:predict_row}}. Print the saved message, loaded version and the prediction for size {{n:4.0}}: {{out:saved projects5_task.json\\nloaded version: 1\\nrow 4.0: (9.17, 'dollars')}}",
+    "task": "Using {{fn:pack_bundle}} from lesson {{n:21}}, save the bundle as JSON to {{s:\"projects5_task.json\"}}, load it back and wrap it in a {{fn:ModelDoor}} class with {{fn:predict_row}}. Print the saved message, loaded version and the prediction for size {{n:4.0}}: {{out:saved projects5_task.json\\nloaded version: 1\\nrow 4.0: (9.17, 'dollars')}}",
     "expected": "saved projects5_task.json\nloaded version: 1\nrow 4.0: (9.17, 'dollars')",
     "hint": "Use json.dump and json.load. ModelDoor.predict_row checks the size, scales it with the bundle numbers, walks the tree and returns the answer with its unit.",
     "require": {
-      "re": /(?=[\s\S]*json\.dump\s*\()(?=[\s\S]*json\.load\s*\()(?=[\s\S]*class\s+ModelDoor)/,
+      "re": /^(?=[\s\S]*def\s+pack_bundle\s*\()(?=[\s\S]*json\.dump\s*\()(?=[\s\S]*json\.load\s*\()(?=[\s\S]*class\s+ModelDoor)/,
       "message": "Save and load the task bundle, wrap it in ModelDoor with its checks, and predict row 4.0."
     }
   },
@@ -631,11 +639,11 @@ export const PROJ5_ITEMS = [
       "tip": "The JSON file reads back with version 1, 3 rows answered, mean answer 19.39 and gap 2.0. Any program can now read the report without running the model again.",
       "output": "saved projects5_report.json\nreport read back: {'model_version': 1, 'rows_answered': 3, 'mean_answer': 19.39, 'error_gap': 2.0}\njson gap: 2.0"
     },
-    "task": "Using the predictions from lesson {{n:23}}, build a report dictionary with model version, {{n:3}} rows answered, the mean answer and the error gap. Save it to {{s:\"projects5_task_report.json\"}}, load it back and print the saved message, the dictionary and its error gap: {{out:saved projects5_task_report.json\\nreport read back: {'model_version': 1, 'rows_answered': 3, 'mean_answer': 18.39, 'error_gap': 2.0}\\njson gap: 2.0}}",
+    "task": "Using {{fn:ModelDoor}} and the predictions from lesson {{n:23}}, build a report dictionary with model version, {{n:3}} rows answered, the mean answer and the error gap. Save it to {{s:\"projects5_task_report.json\"}}, load it back and print the saved message, the dictionary and its error gap: {{out:saved projects5_task_report.json\\nreport read back: {'model_version': 1, 'rows_answered': 3, 'mean_answer': 18.39, 'error_gap': 2.0}\\njson gap: 2.0}}",
     "expected": "saved projects5_task_report.json\nreport read back: {'model_version': 1, 'rows_answered': 3, 'mean_answer': 18.39, 'error_gap': 2.0}\njson gap: 2.0",
     "hint": "Put model_version, rows_answered, mean_answer and error_gap in a dict. Save with json.dump, read with json.load, and print the gap.",
     "require": {
-      "re": /(?=[\s\S]*json\.dump\s*\()(?=[\s\S]*json\.load\s*\()(?=[\s\S]*error_gap)/,
+      "re": /^(?=[\s\S]*class\s+ModelDoor)(?=[\s\S]*json\.dump\s*\()(?=[\s\S]*json\.load\s*\()(?=[\s\S]*error_gap)/,
       "message": "Predict the rows, build the report dict, write it to JSON, read it back and print its gap."
     }
   },
@@ -644,10 +652,10 @@ export const PROJ5_ITEMS = [
     "kind": "challenge",
     "title": "saved model with refusal",
     "intro": "Pack a version 2 bundle, open the safe door and write a small JSON report.",
-    "task": "Use a CSV with sizes {{n:1}} to {{n:12}} and prices {{s:\"[5, 8, 7, 9, 6, 8, 19, 22, 18, 21, 17, 20]\"}}. Pack a version {{n:2}} bundle dated {{s:\"2027-01-09\"}}, print its version, scaling mean and test error, save it to {{s:\"pf_models.json\"}} and load it. Predict sizes {{n:2.0}}, {{n:6.0}} and {{n:9.0}} with {{fn:ModelDoor}}, print each answer and the mean answer. Catch size {{n:40.0}} with a {{fn:ValueError}} and print the refusal. Save a JSON report with {{n:3}} rows, print its row count and the closing line: {{out:version: 2\\nscaling mean: 5.875\\ntest error: 1.0\\nsize 2.0 answer: 7.0 dollars\\nsize 6.0 answer: 7.0 dollars\\nsize 9.0 answer: 19.0 dollars\\nmean answer: 11.0\\nrefused: size 40.0 is above the largest size the model saw (11.0), so the answer would be a guess\\nreport rows: 3\\nwhat you built: a saved bundle, one safe door, three answers, one clear refusal and a json report.}}",
+    "task": "Build {{v:csv_text}} from sizes {{n:1}} to {{n:12}} and {{v:prices}} = {{s:\"[5, 8, 7, 9, 6, 8, 19, 22, 18, 21, 17, 20]\"}}. Pack a version {{n:2}} bundle dated {{s:\"2027-01-09\"}}, print its version, scaling mean and test error, save it to {{s:\"pf_models.json\"}} and load it. Predict sizes {{n:2.0}}, {{n:6.0}} and {{n:9.0}} with {{fn:ModelDoor}}, print each answer and the mean answer. Catch size {{n:40.0}} with a {{fn:ValueError}} and print the refusal. Save a JSON report with {{n:3}} rows, print its row count and the closing line: {{out:version: 2\\nscaling mean: 5.875\\ntest error: 1.0\\nsize 2.0 answer: 7.0 dollars\\nsize 6.0 answer: 7.0 dollars\\nsize 9.0 answer: 19.0 dollars\\nmean answer: 11.0\\nrefused: size 40.0 is above the largest size the model saw (11.0), so the answer would be a guess\\nreport rows: 3\\nwhat you built: a saved bundle, one safe door, three answers, one clear refusal and a json report.}}",
     "expected": "version: 2\nscaling mean: 5.875\ntest error: 1.0\nsize 2.0 answer: 7.0 dollars\nsize 6.0 answer: 7.0 dollars\nsize 9.0 answer: 19.0 dollars\nmean answer: 11.0\nrefused: size 40.0 is above the largest size the model saw (11.0), so the answer would be a guess\nreport rows: 3\nwhat you built: a saved bundle, one safe door, three answers, one clear refusal and a json report.",
     "require": {
-      "re": /(?=[\s\S]*def\s+pack_bundle\s*\()(?=[\s\S]*class\s+ModelDoor)(?=[\s\S]*json\.load\s*\()(?=[\s\S]*what you built)/,
+      "re": /^(?=[\s\S]*prices\s*=\s*\[)(?=[\s\S]*csv_text\s*=)(?=[\s\S]*def\s+pack_bundle\s*\()(?=[\s\S]*class\s+ModelDoor)(?=[\s\S]*json\.load\s*\()(?=[\s\S]*what you built)/,
       "message": "Build and save the bundle, predict three rows through the door, catch one refusal, write and read the report, then print the closing line."
     }
   },
@@ -707,7 +715,7 @@ export const PROJ5_ITEMS = [
     "expected": "saved projects5_task_v2.json\nnew version: 2\nversion 1 sample mae: 0.0\nversion 2 sample mae: 1.0\nkeep version: 1",
     "hint": "Make newer by adding 1 to every price, pack version 2, then compare sample MAE for the old and new bundles on the same four sample rows.",
     "require": {
-      "re": /(?=[\s\S]*pack_bundle\s*\()(?=[\s\S]*json\.load\s*\()(?=[\s\S]*sample_mae|abs\s*\()/,
+      "re": /^(?=[\s\S]*def\s+pack_bundle\s*\()(?=[\s\S]*json\.load\s*\()(?=[\s\S]*def\s+sample_mae\s*\()(?=[\s\S]*abs\s*\()/,
       "message": "Build and save version 2, score both versions on the same sample rows, and print both errors and the kept version."
     }
   },
@@ -777,10 +785,10 @@ export const PROJ5_ITEMS = [
     "kind": "exit",
     "title": "five fresh project checks",
     "intro": "Run a small version of all five projects on fresh tables and CSV rows.",
-    "task": "Use a CSV with items a to l, sizes {{n:1}} to {{n:12}} and prices {{s:\"[6, 9, 8, 10, 7, 9, 20, 23, 19, 22, 18, 21]\"}}. P1: read chunks of {{n:5}} with {{fn:read_chunks}}; print chunk count and total price. P2: clean rows {{s:\"mug,kitchen,2,$5.00\"}}, {{s:\"plate,kitchen,,$6.50\"}}, {{s:\"cup,,4,$3.00\"}}, {{s:\"bowl,kitchen,3,\"}}, {{s:\"glass,table,,$4.25\"}} and {{s:\"jug,table,1,$9.00\"}} with {{fn:prepare}} and seed {{n:4}}; print train and test counts. P3: fit a flat line, depth {{n:1}} tree and mean baseline on the first CSV with seed {{n:7}}; print test errors. P4: play the pet tree game with answers {{s:\"yes\"}} and {{s:\"no\"}}; print the guess. P5: pack a version {{n:1}} bundle, save to {{s:\"pf_exit.json\"}}, predict size {{n:3.0}} with {{fn:ModelDoor}}, catch size {{n:50.0}} and print refused: too big. Print a pass line per project and all five projects pass: {{out:p1 chunks: 3 total: 172.0\\np2 train: 3 test: 2\\np3 flat: 2.7 tree: 1.0 baseline: 6.5\\np4 guess: cat\\np5 row 3.0: 8.0 dollars\\np5 refused: too big\\np1: pass\\np2: pass\\np3: pass\\np4: pass\\np5: pass\\nall five projects pass}}",
+    "task": "Build {{v:csv_text}} from items a to l, sizes {{n:1}} to {{n:12}} and {{v:prices}} = {{s:\"[6, 9, 8, 10, 7, 9, 20, 23, 19, 22, 18, 21]\"}}. P1: read chunks of {{n:5}} with {{fn:read_chunks}}; print chunk count and total price. P2: clean rows {{s:\"mug,kitchen,2,$5.00\"}}, {{s:\"plate,kitchen,,$6.50\"}}, {{s:\"cup,,4,$3.00\"}}, {{s:\"bowl,kitchen,3,\"}}, {{s:\"glass,table,,$4.25\"}} and {{s:\"jug,table,1,$9.00\"}} with {{fn:prepare}} and seed {{n:4}}; print train and test counts. P3: fit a flat line, depth {{n:1}} tree and mean baseline on the first CSV with seed {{n:7}}; print test errors. P4: play the pet tree game with answers {{s:\"yes\"}} and {{s:\"no\"}}; print the guess. P5: pack a version {{n:1}} bundle, save to {{s:\"pf_exit.json\"}}, predict size {{n:3.0}} with {{fn:ModelDoor}}, catch size {{n:50.0}} and print refused: too big. Print a pass line per project and all five projects pass: {{out:p1 chunks: 3 total: 172.0\\np2 train: 3 test: 2\\np3 flat: 2.7 tree: 1.0 baseline: 6.5\\np4 guess: cat\\np5 row 3.0: 8.0 dollars\\np5 refused: too big\\np1: pass\\np2: pass\\np3: pass\\np4: pass\\np5: pass\\nall five projects pass}}",
     "expected": "p1 chunks: 3 total: 172.0\np2 train: 3 test: 2\np3 flat: 2.7 tree: 1.0 baseline: 6.5\np4 guess: cat\np5 row 3.0: 8.0 dollars\np5 refused: too big\np1: pass\np2: pass\np3: pass\np4: pass\np5: pass\nall five projects pass",
     "require": {
-      "re": /(?=[\s\S]*def\s+read_chunks\s*\()(?=[\s\S]*def\s+prepare\s*\()(?=[\s\S]*def\s+pack_bundle\s*\()(?=[\s\S]*class\s+ModelDoor)(?=[\s\S]*all five projects pass)/,
+      "re": /^(?=[\s\S]*prices\s*=\s*\[)(?=[\s\S]*csv_text\s*=)(?=[\s\S]*def\s+read_chunks\s*\()(?=[\s\S]*def\s+prepare\s*\()(?=[\s\S]*def\s+pack_bundle\s*\()(?=[\s\S]*class\s+ModelDoor)(?=[\s\S]*all five projects pass)/,
       "message": "Use the helpers for all five projects, play the pet tree game, print each summary, then five pass lines and all five projects pass."
     }
   }

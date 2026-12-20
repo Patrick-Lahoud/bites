@@ -1,13 +1,13 @@
 // Byte for Byte: a standalone daily Python coding game.
 // One date-seeded task, local-first history, and the signed-in daily_scores table.
 
-import { runNicheByte } from "./python.js?v=204";
-import { ENGINE_PY } from "./niche-byte-engine.js?v=204";
-import { TASKS, taskForDate, taskForKey } from "./niche-byte-tasks.js?v=204";
-import { api, getToken, isSignedIn, sessionUser } from "./auth.js?v=204";
-import { brandMarkSvg } from "./brand.js?v=204";
-import { reduceMotion, burst, countUp } from "./motion.js?v=204";
-import { playSound, primeSound } from "./sound.js?v=204";
+import { runNicheByte } from "./python.js?v=205";
+import { ENGINE_PY } from "./niche-byte-engine.js?v=205";
+import { TASKS, taskForDate, taskForKey } from "./niche-byte-tasks.js?v=205";
+import { api, getToken, isSignedIn, sessionUser } from "./auth.js?v=205";
+import { brandMarkSvg } from "./brand.js?v=205";
+import { reduceMotion, burst, countUp } from "./motion.js?v=205";
+import { playSound, primeSound } from "./sound.js?v=205";
 
 const PENDING_KEY = "bytelette.daily.pending.v1";
 const TABLE = "/rest/v1/daily_scores";
@@ -643,6 +643,7 @@ export function renderDaily(host, { getDaily, saveDailyRecord, mergeDailyRecords
       if (document.documentElement.classList.contains("kbd-open") && codeBox) codeBox.blur();
       const code = codeBox ? codeBox.value : "";
       if (!code.trim()) {
+        playSound("wrong");
         if (feedback) {
           feedback.hidden = false;
           feedback.textContent = "Write your function first.";
@@ -656,6 +657,7 @@ export function renderDaily(host, { getDaily, saveDailyRecord, mergeDailyRecords
       }
       submitting = true;
       primeSound();
+      playSound("guess");
       if (submit) {
         submit.disabled = true;
         submit.textContent = "Checking…";
@@ -691,7 +693,12 @@ export function renderDaily(host, { getDaily, saveDailyRecord, mergeDailyRecords
         cloudState = isSignedIn() ? "saving" : "guest";
         celebrate = true;
         paint();
+        playSound("correct");
         playSound("daily");
+        // The score box and bar chart reveal just after the result paints.
+        window.setTimeout(() => {
+          if (alive) playSound("score");
+        }, 320);
         if (isSignedIn()) {
           pushDailyScore(record)
             .then((ok) => {
@@ -706,6 +713,7 @@ export function renderDaily(host, { getDaily, saveDailyRecord, mergeDailyRecords
         return;
       }
 
+      playSound("wrong");
       if (feedback) {
         const prefix = result && result.status === "rejected" ? "Not accepted. " : "";
         feedback.hidden = false;

@@ -114,11 +114,11 @@ export const SCRIPTS_ITEMS = [
       "tip": "The program name is always at index 0. Slice from index 1 to get only the arguments.",
       "output": "program: count.py\nargs: ['alpha', 'beta', 'gamma']\ncount: 3\n"
     },
-    "task": "Set {{v:sys.argv}} to a list with the program name {{s:\"parse.py\"}} and the values {{s:\"crimson\"}}, {{s:\"green\"}}, and {{s:\"indigo\"}}. Print the program name at index {{n:0}}, the arguments from index {{n:1}}, and the argument count from the list length minus {{n:1}}. Show this output: {{out:program: parse.py\\nargs: ['crimson', 'green', 'indigo']\\ncount: 3}}.",
+    "task": "Set {{v:args}} to the list with the program name {{s:\"parse.py\"}} and the values {{s:\"crimson\"}}, {{s:\"green\"}}, and {{s:\"indigo\"}}, and set {{v:sys.argv}} to {{v:args}}. Print the program name at index {{n:0}}, the arguments from index {{n:1}}, and the argument count from the list length minus {{n:1}}. Show this output: {{out:program: parse.py\\nargs: ['crimson', 'green', 'indigo']\\ncount: 3}}.",
     "expected": "program: parse.py\nargs: ['crimson', 'green', 'indigo']\ncount: 3",
     "hint": "argv is a list of strings. Index zero is the program name, and a slice from index one holds the arguments.",
     "require": {
-      "re": /^(?=[\s\S]*import sys)(?=[\s\S]*sys\.argv\s*=\s*\[["']parse\.py["'],\s*["']crimson["'],\s*["']green["'],\s*["']indigo["']\])(?=[\s\S]*sys\.argv\[0\])(?=[\s\S]*sys\.argv\[1:\])(?=[\s\S]*len\s*\(sys\.argv\)\s*-\s*1)/,
+      "re": /^(?=[\s\S]*import\s+sys)(?=[\s\S]*\bargs\s*=\s*\[["']parse\.py["'],\s*["']crimson["'],\s*["']green["'],\s*["']indigo["']\])(?=[\s\S]*sys\.argv\s*=\s*args)(?=[\s\S]*sys\.argv\[0\])(?=[\s\S]*sys\.argv\[1:\])(?=[\s\S]*len\s*\(\s*sys\.argv\s*\)\s*-\s*1)/,
       "message": "Set sys.argv to the fixed list, then print the program name, the argument slice and the argument count."
     }
   },
@@ -143,11 +143,11 @@ export const SCRIPTS_ITEMS = [
       "tip": "len(sys.argv) includes the program name. Subtract one when the report asks for the number of arguments.",
       "output": "name: check.py\ntotal items: 3\narguments: 2\nlast: two\n"
     },
-    "task": "Set {{v:sys.argv}} to a list with the program name {{s:\"quiz.py\"}} and the words {{s:\"math\"}}, {{s:\"sci\"}}, and {{s:\"art\"}}. Print the program name, the total number of list items, the number of arguments, and the last argument. Show this output: {{out:name: quiz.py\\ntotal items: 4\\narguments: 3\\nlast: art}}.",
+    "task": "Set {{v:args}} to the list with the program name {{s:\"quiz.py\"}} and the words {{s:\"math\"}}, {{s:\"sci\"}}, and {{s:\"art\"}}, and set {{v:sys.argv}} to {{v:args}}. Print the program name, the total number of list items, the number of arguments, and the last argument. Show this output: {{out:name: quiz.py\\ntotal items: 4\\narguments: 3\\nlast: art}}.",
     "expected": "name: quiz.py\ntotal items: 4\narguments: 3\nlast: art",
     "hint": "A negative index reads from the end. The last word on the command line is at index minus one.",
     "require": {
-      "re": /^(?=[\s\S]*sys\.argv\s*=\s*\[["']quiz\.py["'],\s*["']math["'],\s*["']sci["'],\s*["']art["']\])(?=[\s\S]*len\s*\(sys\.argv\))(?=[\s\S]*len\s*\(sys\.argv\)\s*-\s*1)(?=[\s\S]*sys\.argv\[-1\])/,
+      "re": /^(?=[\s\S]*\bargs\s*=\s*\[["']quiz\.py["'],\s*["']math["'],\s*["']sci["'],\s*["']art["']\])(?=[\s\S]*sys\.argv\s*=\s*args)(?=[\s\S]*len\s*\(\s*sys\.argv\s*\))(?=[\s\S]*len\s*\(\s*sys\.argv\s*\)\s*-\s*1)(?=[\s\S]*sys\.argv\[-1\])/,
       "message": "Set sys.argv to the fixed list and print its name, length, argument count and last item."
     }
   },
@@ -185,11 +185,11 @@ export const SCRIPTS_ITEMS = [
       "tip": "If an argument may be missing or may not be a number, check it before int. A failed int stops the script.",
       "output": "values: [10, 20, 30]\ntotal: 60\ncount: 3\n"
     },
-    "task": "Set {{v:sys.argv}} to a list with the program name {{s:\"stats.py\"}} and the values {{s:\"5\"}}, {{s:\"10\"}}, {{s:\"15\"}}, and {{s:\"20\"}}. Convert the arguments from index {{n:1}} to integers in {{v:values}}, then print the values, their total, and their count. Show this output: {{out:values: [5, 10, 15, 20]\\ntotal: 50\\ncount: 4}}.",
+    "task": "Set {{v:args}} to the list with the program name {{s:\"stats.py\"}} and the values {{s:\"5\"}}, {{s:\"10\"}}, {{s:\"15\"}}, and {{s:\"20\"}}, and set {{v:sys.argv}} to {{v:args}}. Convert the arguments from index {{n:1}} to integers in {{v:values}}, then print the values, their total, and their count. Show this output: {{out:values: [5, 10, 15, 20]\\ntotal: 50\\ncount: 4}}.",
     "expected": "values: [5, 10, 15, 20]\ntotal: 50\ncount: 4",
     "hint": "The slice skips the program name. A list comprehension converts each remaining string to an integer.",
     "require": {
-      "re": /^(?=[\s\S]*sys\.argv\s*=\s*\[["']stats\.py["'],\s*["']5["'],\s*["']10["'],\s*["']15["'],\s*["']20["']\])(?=[\s\S]*int\s*\(arg\))(?=[\s\S]*sum\s*\(values\))(?=[\s\S]*len\s*\(values\))/,
+      "re": /^(?=[\s\S]*import\s+sys)(?=[\s\S]*\bargs\s*=\s*\[["']stats\.py["'],\s*["']5["'],\s*["']10["'],\s*["']15["'],\s*["']20["']\])(?=[\s\S]*sys\.argv\s*=\s*args)(?=[\s\S]*int\s*\(\s*arg\s*\))(?=[\s\S]*sum\s*\(\s*values\s*\))(?=[\s\S]*len\s*\(\s*values\s*\))/,
       "message": "Set sys.argv to the fixed list, convert the arguments to integers, and print the values, total and count."
     }
   },
@@ -343,11 +343,11 @@ export const SCRIPTS_ITEMS = [
       "tip": "The for loop reads one line at a time. strip removes the newline and any extra spaces at the ends.",
       "output": "lines: ['scarlet', 'teal', 'green']\ncount: 3\n"
     },
-    "task": "Set {{v:sys.stdin}} to {{fn:io.StringIO}} of {{s:\"north\\neast\\n\\nwest\\nsouth\\n\"}}. Read the non-empty stripped lines into {{v:lines}}, then print the lines and the line count. Show this output: {{out:lines: ['north', 'east', 'west', 'south']\\ncount: 4}}.",
+    "task": "Set {{v:text}} to {{s:\"north\\neast\\n\\nwest\\nsouth\\n\"}}. Set {{v:sys.stdin}} to {{fn:io.StringIO}} of {{v:text}}. Read the non-empty stripped lines into {{v:lines}}, then print the lines and the line count. Show this output: {{out:lines: ['north', 'east', 'west', 'south']\\ncount: 4}}.",
     "expected": "lines: ['north', 'east', 'west', 'south']\ncount: 4",
     "hint": "A fixed StringIO keeps the demo repeatable. In a real script the same loop reads from a pipe or a file.",
     "require": {
-      "re": /^(?=[\s\S]*import io)(?=[\s\S]*import sys)(?=[\s\S]*sys\.stdin\s*=\s*io\.StringIO\s*\(["']north\\neast\\n\\nwest\\nsouth\\n["']\))(?=[\s\S]*\.strip\s*\(\))(?=[\s\S]*print\s*\(["']lines:["'])/,
+      "re": /^(?=[\s\S]*import io)(?=[\s\S]*import sys)(?=[\s\S]*\btext\s*=\s*["']north\\neast\\n\\nwest\\nsouth\\n["'])(?=[\s\S]*sys\.stdin\s*=\s*io\.StringIO\s*\(\s*text\s*\))(?=[\s\S]*\.strip\s*\(\))(?=[\s\S]*print\s*\(["']lines:["'])/,
       "message": "Set sys.stdin to the fixed StringIO, read non-empty stripped lines, and print the lines and count."
     }
   },
@@ -372,11 +372,11 @@ export const SCRIPTS_ITEMS = [
       "tip": "The conversion is safe only when every line is a number. Check or catch the bad line before you use int in a real script.",
       "output": "numbers: [10, 20, 30]\ntotal: 60\ncount: 3\n"
     },
-    "task": "Set {{v:sys.stdin}} to {{fn:io.StringIO}} of {{s:\"4\\n8\\n12\\n16\\n\"}}. Convert the non-empty lines to integers in {{v:numbers}}, then print the numbers, their total, and their count. Show this output: {{out:numbers: [4, 8, 12, 16]\\ntotal: 40\\ncount: 4}}.",
+    "task": "Set {{v:text}} to {{s:\"4\\n8\\n12\\n16\\n\"}}. Set {{v:sys.stdin}} to {{fn:io.StringIO}} of {{v:text}}. Convert the non-empty lines to integers in {{v:numbers}}, then print the numbers, their total, and their count. Show this output: {{out:numbers: [4, 8, 12, 16]\\ntotal: 40\\ncount: 4}}.",
     "expected": "numbers: [4, 8, 12, 16]\ntotal: 40\ncount: 4",
     "hint": "The line still has its newline when int sees it. int accepts surrounding whitespace, so the conversion works without strip.",
     "require": {
-      "re": /^(?=[\s\S]*import io)(?=[\s\S]*import sys)(?=[\s\S]*sys\.stdin\s*=\s*io\.StringIO\s*\(["']4\\n8\\n12\\n16\\n["']\))(?=[\s\S]*int\s*\(line\))(?=[\s\S]*sum\s*\(numbers\))/,
+      "re": /^(?=[\s\S]*import io)(?=[\s\S]*import sys)(?=[\s\S]*\btext\s*=\s*["']4\\n8\\n12\\n16\\n["'])(?=[\s\S]*sys\.stdin\s*=\s*io\.StringIO\s*\(\s*text\s*\))(?=[\s\S]*int\s*\(\s*line\s*\))(?=[\s\S]*sum\s*\(\s*numbers\s*\))/,
       "message": "Set sys.stdin to the fixed number lines, convert non-empty lines to integers, and print numbers, total and count."
     }
   },
@@ -401,11 +401,11 @@ export const SCRIPTS_ITEMS = [
       "tip": "A filter should report both sides. The kept list is the result; the skipped count shows how much data did not pass.",
       "output": "kept: [4, 6]\nskipped: 2\ntotal: 10\n"
     },
-    "task": "Set {{v:sys.stdin}} to {{fn:io.StringIO}} of {{s:\"add:5\\nskip\\nadd:9\\nstop\\n\"}}. Loop over the lines, skip empty lines, keep the number after {{s:\"add:\"}} in {{v:kept}}, and count other lines in {{v:skipped}}. Print the kept list, the skipped count, and the kept total. Show this output: {{out:kept: [5, 9]\\nskipped: 2\\ntotal: 14}}.",
+    "task": "Set {{v:raw}} to {{s:\"add:5\\nskip\\nadd:9\\nstop\\n\"}}. Set {{v:sys.stdin}} to {{fn:io.StringIO}} of {{v:raw}}. Loop over the lines, skip empty lines, keep the number after {{s:\"add:\"}} in {{v:kept}}, and count other lines in {{v:skipped}}. Print the kept list, the skipped count, and the kept total. Show this output: {{out:kept: [5, 9]\\nskipped: 2\\ntotal: 14}}.",
     "expected": "kept: [5, 9]\nskipped: 2\ntotal: 14",
     "hint": "Check the prefix before you split. A line that does not start with add should not reach the number parser.",
     "require": {
-      "re": /^(?=[\s\S]*sys\.stdin\s*=\s*io\.StringIO\s*\(["']add:5\\nskip\\nadd:9\\nstop\\n["']\))(?=[\s\S]*for\s+line\s+in\s+sys\.stdin)(?=[\s\S]*startswith\s*\(["']add:["']\))(?=[\s\S]*int\s*\(text\.split\s*\(["']:["']\)\[1\]\))(?=[\s\S]*skipped\s*\+=\s*1)(?=[\s\S]*sum\s*\(kept\))/,
+      "re": /^(?=[\s\S]*\braw\s*=\s*["']add:5\\nskip\\nadd:9\\nstop\\n["'])(?=[\s\S]*sys\.stdin\s*=\s*io\.StringIO\s*\(\s*raw\s*\))(?=[\s\S]*for\s+line\s+in\s+sys\.stdin)(?=[\s\S]*startswith\s*\(["']add:["']\))(?=[\s\S]*int\s*\(\s*text\s*\.split\s*\(["']:["']\)\[1\]\s*\))(?=[\s\S]*skipped\s*\+=\s*1)(?=[\s\S]*sum\s*\(\s*kept\s*\))/,
       "message": "Read the fixed stdin lines, keep numbers after the add prefix, count other lines as skipped, and print kept, skipped and total."
     }
   },
@@ -501,11 +501,11 @@ export const SCRIPTS_ITEMS = [
       "tip": "The parser reads sys.argv by default. Pass a fixed list in a demo so the result does not depend on the shell.",
       "output": "word: alpha\n"
     },
-    "task": "Create an {{fn:argparse.ArgumentParser}} with prog {{s:\"tag.py\"}}, add the positional argument {{s:\"tag\"}}, parse the list {{s:\"urgent\"}}, and print the tag value from {{v:args.tag}}. Show this output: {{out:tag: urgent}}.",
+    "task": "Create an {{fn:argparse.ArgumentParser}} with prog {{s:\"tag.py\"}}, add the positional argument {{s:\"tag\"}}, set {{v:cli}} to the list {{s:\"urgent\"}}, parse {{v:cli}}, and print the tag value from {{v:args.tag}}. Show this output: {{out:tag: urgent}}.",
     "expected": "tag: urgent",
     "hint": "The attribute name comes from the argument name. A positional called tag becomes args.tag.",
     "require": {
-      "re": /^(?=[\s\S]*argparse\.ArgumentParser\s*\(prog\s*=\s*["']tag\.py["']\))(?=[\s\S]*add_argument\s*\(["']tag["']\))(?=[\s\S]*parse_args\s*\(\[["']urgent["']\]\))(?=[\s\S]*args\.tag)/,
+      "re": /^(?=[\s\S]*argparse\.ArgumentParser\s*\(\s*prog\s*=\s*["']tag\.py["']\s*\))(?=[\s\S]*add_argument\s*\(["']tag["']\s*\))(?=[\s\S]*\bcli\s*=\s*\[["']urgent["']\])(?=[\s\S]*parse_args\s*\(\s*cli\s*\))(?=[\s\S]*args\.tag)/,
       "message": "Create the parser with prog tag.py, add the positional tag argument, parse urgent, and print the result."
     }
   },
@@ -530,11 +530,11 @@ export const SCRIPTS_ITEMS = [
       "tip": "A store_true flag needs no value after it. It is either present or absent.",
       "output": "name: report\ndry: True\n"
     },
-    "task": "Create an {{fn:argparse.ArgumentParser}} with prog {{s:\"send.py\"}}, add the positional argument {{s:\"target\"}} and the optional flag {{s:\"--quiet\"}} with action {{s:\"store_true\"}}. Parse {{s:\"inbox\"}} and {{s:\"--quiet\"}} and print the target and the quiet boolean. Show this output: {{out:target: inbox\\nquiet: true}}.",
+    "task": "Create an {{fn:argparse.ArgumentParser}} with prog {{s:\"send.py\"}}, add the positional argument {{s:\"target\"}} and the optional flag {{s:\"--quiet\"}} with action {{s:\"store_true\"}}. Set {{v:cli}} to the list {{s:\"inbox\"}} and {{s:\"--quiet\"}}, parse {{v:cli}}, and print the target and the quiet boolean. Show this output: {{out:target: inbox\\nquiet: true}}.",
     "expected": "target: inbox\nquiet: true",
     "hint": "The flag name loses its hyphens in the result. The quiet flag becomes args.quiet.",
     "require": {
-      "re": /^(?=[\s\S]*ArgumentParser\s*\(prog\s*=\s*["']send\.py["']\))(?=[\s\S]*add_argument\s*\(["']target["']\))(?=[\s\S]*add_argument\s*\(["']--quiet["'],\s*action\s*=\s*["']store_true["']\))(?=[\s\S]*parse_args\s*\(\[["']inbox["'],\s*["']--quiet["']\]\))(?=[\s\S]*args\.quiet)/,
+      "re": /^(?=[\s\S]*argparse\.ArgumentParser\s*\(\s*prog\s*=\s*["']send\.py["']\s*\))(?=[\s\S]*add_argument\s*\(["']target["']\s*\))(?=[\s\S]*add_argument\s*\(["']--quiet["']\s*,\s*action\s*=\s*["']store_true["']\s*\))(?=[\s\S]*\bcli\s*=\s*\[["']inbox["']\s*,\s*["']--quiet["']\])(?=[\s\S]*parse_args\s*\(\s*cli\s*\))(?=[\s\S]*args\.quiet)/,
       "message": "Create the parser, add the positional and store_true flag, parse the fixed list, and print target and quiet."
     }
   },
@@ -590,11 +590,11 @@ export const SCRIPTS_ITEMS = [
       "tip": "The type check happens during parsing. Your main code can trust that the value is an integer.",
       "output": "repeat: 3\ntype: int\ntext: hellohellohello\n"
     },
-    "task": "Create an {{fn:argparse.ArgumentParser}} with prog {{s:\"chant.py\"}}, add the positional argument {{s:\"word\"}}, and add the optional {{s:\"--times\"}} with type {{fn:int}} and default {{n:1}}. Parse {{s:\"go\"}}, {{s:\"--times\"}}, and {{s:\"4\"}}. Print the times value, the type name of that value, and the word repeated that many times. Show this output: {{out:times: 4\\ntype: int\\ntext: gogogogo}}.",
+    "task": "Create an {{fn:argparse.ArgumentParser}} with prog {{s:\"chant.py\"}}, add the positional argument {{s:\"word\"}}, and add the optional {{s:\"--times\"}} with type {{fn:int}} and default {{n:1}}. Set {{v:cli}} to the list {{s:\"go\"}}, {{s:\"--times\"}}, and {{s:\"4\"}}, parse {{v:cli}}, and print the times value, the type name of that value, and the word repeated that many times. Show this output: {{out:times: 4\\ntype: int\\ntext: gogogogo}}.",
     "expected": "times: 4\ntype: int\ntext: gogogogo",
     "hint": "The type name is int, not string. The parser converts the text before it gives you the value.",
     "require": {
-      "re": /^(?=[\s\S]*ArgumentParser\s*\(prog\s*=\s*["']chant\.py["']\))(?=[\s\S]*add_argument\s*\(["']word["']\))(?=[\s\S]*add_argument\s*\(["']--times["'],\s*type\s*=\s*int,\s*default\s*=\s*1\))(?=[\s\S]*parse_args\s*\(\[["']go["'],\s*["']--times["'],\s*["']4["']\]\))(?=[\s\S]*type\s*\(args\.times\)\.__name__)(?=[\s\S]*args\.word\s*\*\s*args\.times)/,
+      "re": /^(?=[\s\S]*argparse\.ArgumentParser\s*\(\s*prog\s*=\s*["']chant\.py["']\s*\))(?=[\s\S]*add_argument\s*\(["']word["']\s*\))(?=[\s\S]*add_argument\s*\(["']--times["']\s*,\s*type\s*=\s*int\s*,\s*default\s*=\s*1\s*\))(?=[\s\S]*\bcli\s*=\s*\[["']go["']\s*,\s*["']--times["']\s*,\s*["']4["']\])(?=[\s\S]*parse_args\s*\(\s*cli\s*\))(?=[\s\S]*type\s*\(\s*args\.times\s*\)\.__name__)(?=[\s\S]*args\.word\s*\*\s*args\.times)/,
       "message": "Add a typed times option with a default, parse the fixed list, and print the count, type name and repeated word."
     }
   },
@@ -720,8 +720,8 @@ export const SCRIPTS_ITEMS = [
       "tip": "Measure first, then print. ljust adds spaces on the right so the next column starts at the same place.",
       "output": "widths: [4, 3]\nitem qty\ntea  2  \nmug  10 \n"
     },
-    "task": "Set {{v:rows}} to a list holding the rows with {{s:\"fruit\"}} and {{s:\"count\"}}, {{s:\"apricot\"}} and {{s:\"3\"}}, and {{s:\"quince\"}} and {{s:\"12\"}}. Compute the column widths with the maximum length in each of the two columns, print the widths, then print the header and each data row with {{fn:str.ljust}} for both columns. Show this output: {{out:widths: [5, 5]\\nfruit count\\napricot 3\\nquince 12}}.",
-    "expected": "widths: [5, 5]\nfruit count\napricot 3\nquince 12",
+    "task": "Set {{v:rows}} to a list holding the rows with {{s:\"fruit\"}} and {{s:\"count\"}}, {{s:\"apricot\"}} and {{s:\"3\"}}, and {{s:\"quince\"}} and {{s:\"12\"}}. Compute the column widths with the maximum length in each of the two columns, print the widths, then print the header and each data row with {{fn:str.ljust}} for both columns. Show this output: {{out:widths: [7, 5]\\nfruit count\\napricot 3\\nquince 12}}.",
+    "expected": "widths: [7, 5]\nfruit count\napricot 3\nquince 12",
     "hint": "The width list has one number per column. Use the same width for the header and every data row.",
     "require": {
       "re": /^(?=[\s\S]*rows\s*=\s*\[\[["']fruit["'],\s*["']count["']\],\s*\[["']apricot["'],\s*["']3["']\],\s*\[["']quince["'],\s*["']12["']\]\])(?=[\s\S]*max\s*\(len\s*\(row\[i\]\))(?=[\s\S]*ljust\s*\(widths\[0\]\))(?=[\s\S]*ljust\s*\(widths\[1\]\))/,
@@ -749,8 +749,8 @@ export const SCRIPTS_ITEMS = [
       "tip": "The separator width includes the two spaces and the bar. A fixed separator makes the table easy to scan.",
       "output": "item | qty\n----------\ntea  |   2\nmug  |  10\n"
     },
-    "task": "Set {{v:rows}} to a list holding the rows with {{s:\"fruit\"}} and {{s:\"count\"}}, {{s:\"nectarine\"}} and {{s:\"3\"}}, and {{s:\"apricot\"}} and {{s:\"12\"}}. Compute widths, print the header with the first column left aligned by {{fn:str.ljust}} and the second right aligned by {{fn:str.rjust}} around a vertical bar, print a separator of hyphens with length the two widths plus {{n:3}}, then print each data row the same way. Show this output: {{out:fruit | count\\n-------------\\nnectarine | 3\\napricot | 12}}.",
-    "expected": "fruit | count\n-------------\nnectarine | 3\napricot | 12",
+    "task": "Set {{v:rows}} to a list holding the rows with {{s:\"fruit\"}} and {{s:\"count\"}}, {{s:\"nectarine\"}} and {{s:\"3\"}}, and {{s:\"apricot\"}} and {{s:\"12\"}}. Compute widths, print the header with the first column left aligned by {{fn:str.ljust}} and the second right aligned by {{fn:str.rjust}} around a vertical bar, print a separator of hyphens with length the two widths plus {{n:3}}, then print each data row the same way. Show this output: {{out:fruit | count\\n-----------------\\nnectarine | 3\\napricot | 12}}.",
+    "expected": "fruit | count\n-----------------\nnectarine | 3\napricot | 12",
     "hint": "Right alignment makes numbers easy to compare by place value. Left alignment keeps names easy to read.",
     "require": {
       "re": /^(?=[\s\S]*rows\s*=\s*\[\[["']fruit["'],\s*["']count["']\],\s*\[["']nectarine["'],\s*["']3["']\],\s*\[["']apricot["'],\s*["']12["']\]\])(?=[\s\S]*ljust\s*\(widths\[0\]\))(?=[\s\S]*rjust\s*\(widths\[1\]\))(?=[\s\S]*widths\[0\]\s*\+\s*widths\[1\]\s*\+\s*3)/,
@@ -1011,8 +1011,8 @@ export const SCRIPTS_ITEMS = [
     "expected": "open rows: 2\nall rows: 3",
     "hint": "The function returns a value. main decides what to print. That split makes the core easy to test.",
     "require": {
-      "re": /^(?=[\s\S]*def count_ok\s*\(utility\):[\s\S]*row\s*==\s*["']open["'])(?=[\s\S]*def main\s*\(\):[\s\S]*print\s*\(["']open utility:["'],\s*count_ok\s*\(\[["']open["'],\s*["']closed["'],\s*["']open["']\]\)\))(?=[\s\S]*print\s*\(["']all utility: 3["']\))(?=[\s\S]*if\s+__name__\s*==\s*["']__main__["']\s*:[\s\S]*main\s*\(\))/,
-      "message": "Define count_ok to count open utility, define main with the fixed prints, and call main inside the main guard."
+      "re": /^(?=[\s\S]*def count_ok\s*\(utility\):[\s\S]*row\s*==\s*["']open["'])(?=[\s\S]*def main\s*\(\):[\s\S]*print\s*\(["']open rows:["']\s*,\s*count_ok\s*\(\[["']open["']\s*,\s*["']closed["']\s*,\s*["']open["']\]\)\))(?=[\s\S]*print\s*\(["']all rows: 3["']\))(?=[\s\S]*if\s+__name__\s*==\s*["']__main__["']\s*:[\s\S]*main\s*\(\s*\))/,
+      "message": "Define count_ok to count open rows, define main with the fixed prints, and call main inside the main guard."
     }
   },
   {

@@ -307,6 +307,10 @@ export const SPLITS_ITEMS = [
     "task": "Choose your own lists of actual labels in {{v:actual}} and predicted labels in {{v:pred}}, with the same number of items. Loop over both lists together, count the matching pairs, and print {{s:\"accuracy:\"}} with the matching count divided by the total and rounded to {{n:2}} decimals. Use your own labels and print a sensible report.",
     "expected": "",
     "hint": "Write actual and pred with your own labels, loop with zip(actual, pred), count matches, then print accuracy with round(hits / len(actual), 2).",
+    "require": {
+      "re": /(?=[\s\S]*\bactual\s*=\s*\[)(?=[\s\S]*\bpred\s*=\s*\[)(?=[\s\S]*zip\s*\(\s*(?:actual\s*,\s*pred|pred\s*,\s*actual)\s*\))(?=[\s\S]*round\s*\([^)]*\/[^)]*,\s*2\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Use actual and pred lists, loop over zip(actual, pred), count matches and print accuracy rounded to 2 decimals."
+    },
     "intro": "Choose your own labels and predictions, then print the accuracy.",
     "open": true
   },
@@ -737,7 +741,7 @@ export const SPLITS_ITEMS = [
     "expected": "",
     "hint": "Create a separate list named test_rows, print its length, then print the two fixed counts.",
     "require": {
-      "re": /^(?=[^]*print\s*\()(?=[^]*test_rows)(?=[^]*test rows:)/,
+      "re": /^(?=[^]*test_rows\s*=\s*\[)(?=[^]*len\s*\(\s*test_rows\s*\))(?=[^]*test rows:)(?=[^]*used for tuning:)(?=[^]*final checks allowed:)/,
       "message": "Keep the test rows in a separate list and show they are not used for tuning.",
       "safe": {
         "re": /^(?![^]*(?:\brequests\b|\burllib\b|\bsocket\b|\bsubprocess\b|\btime\.|\bdatetime\b|date\.today|\.now\s*\(|\.today\s*\(|\btoday\b|\bnow\b|https?:\/\/|\bopen\s*\(|\binput\s*\(|\beval\s*\(|\bexec\s*\(|sys\.stdout\s*=|\bpandas\b|random\.(?!Random\(7\))|plt\.show))/,
@@ -886,7 +890,7 @@ export const SPLITS_ITEMS = [
     "task": "Pick your own three model names and give each a validation score in {{v:val_scores}} and a test score in {{v:test_scores}} (scores between {{n:0}} and {{n:1}}). Choose the model with the lowest validation score into {{v:chosen}}. Print {{s:\"chosen:\"}}, {{s:\"test untouched while choosing:\"}} with {{s:\"True\"}}, {{s:\"final test score:\"}} with the test score of your chosen model, and a {{s:\"what you built:\"}} line.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*min\s*\()(?=[\s\S]*chosen:)(?=[\s\S]*test untouched while choosing:)(?=[\s\S]*final test score:)(?=[\s\S]*print\s*\()/,
+      "re": /(?=[\s\S]*\bval_scores\s*=)(?=[\s\S]*\btest_scores\s*=)(?=[\s\S]*\bchosen\s*=)(?=[\s\S]*min\s*\()(?=[\s\S]*chosen:)(?=[\s\S]*test untouched while choosing:)(?=[\s\S]*final test score:)(?=[\s\S]*print\s*\()/,
       "message": "Pick the lowest validation score with min(), report the chosen model, the untouched-test flag and its test score."
     },
     "open": true
@@ -978,11 +982,11 @@ export const SPLITS_ITEMS = [
       "tip": "The rule gets 5 of the 6 test rows right. It misses one pass row at 3.5 hours, so accuracy is 0.83. That beats the 0.5 baseline.",
       "output": "threshold: 5.0\npredictions: ['fail', 'fail', 'fail', 'pass', 'fail', 'pass']\naccuracy: 0.83\n"
     },
-    "task": "Using the project test rows, predict {{s:\"pass\"}} when hours are at least {{n:5.0}} and {{s:\"fail\"}} otherwise. Score the rule against the test labels and print {{s:\"threshold:\"}} with {{n:5.0}}, {{s:\"predictions:\"}} and {{s:\"accuracy:\"}} rounded to {{n:2}} decimals. Print these lines: {{out:threshold: 5.0\\npredictions: ['fail', 'fail', 'fail', 'pass', 'fail', 'pass']\\naccuracy: 0.83}}.",
+    "task": "Set {{v:rows}} to the 24 project rows from the lesson, split with seed {{n:7}} into 18 train and 6 test rows, and use the test rows. Predict {{s:\"pass\"}} when hours are at least {{n:5.0}} and {{s:\"fail\"}} otherwise. Score the rule against the test labels and print {{s:\"threshold:\"}} with {{n:5.0}}, {{s:\"predictions:\"}} and {{s:\"accuracy:\"}} rounded to {{n:2}} decimals. Print these lines: {{out:threshold: 5.0\\npredictions: ['fail', 'fail', 'fail', 'pass', 'fail', 'pass']\\naccuracy: 0.83}}.",
     "expected": "threshold: 5.0\npredictions: ['fail', 'fail', 'fail', 'pass', 'fail', 'pass']\naccuracy: 0.83",
     "hint": "Build predictions with a conditional expression over test_rows, then count matches against test_labels.",
     "require": {
-      "re": /^(?=[^]*print\s*\()(?=[^]*hours >= 5\.0)(?=[^]*threshold:)(?=[^]*accuracy:)(?=[^]*predictions:)/,
+      "re": /^(?=[^]*print\s*\()(?=[^]*rows = \[)(?=[^]*Random\(7\))(?=[^]*hours >= 5\.0)(?=[^]*threshold:)(?=[^]*accuracy:)(?=[^]*predictions:)/,
       "message": "Build the threshold rule and score it on the test rows.",
       "safe": {
         "re": /^(?![^]*(?:\brequests\b|\burllib\b|\bsocket\b|\bsubprocess\b|\btime\.|\bdatetime\b|date\.today|\.now\s*\(|\.today\s*\(|\btoday\b|\bnow\b|https?:\/\/|\bopen\s*\(|\binput\s*\(|\beval\s*\(|\bexec\s*\(|sys\.stdout\s*=|\bpandas\b|random\.(?!Random\(7\))|plt\.show))/,
@@ -1123,11 +1127,11 @@ export const SPLITS_ITEMS = [
       "tip": "The rule wins on test accuracy, 0.83 to 0.5. The matrices show why: the baseline has false positives, while the rule has one false negative and none false positive.",
       "output": "baseline accuracy: 0.5 matrix: {'tp': 3, 'fp': 3, 'tn': 0, 'fn': 0}\nrule accuracy: 0.83 matrix: {'tp': 2, 'fp': 0, 'tn': 3, 'fn': 1}\nwinner: threshold rule\n"
     },
-    "task": "Use the project {{n:24}}-row split, majority baseline and threshold rule for {{n:5.0}} hours. Write {{fn:confusion}} with four counts and compute both accuracies rounded to {{n:2}} decimals and both matrices. Print {{s:\"baseline accuracy:\"}} with its accuracy and matrix on one line, {{s:\"rule accuracy:\"}} with its accuracy and matrix on one line, and {{s:\"winner:\"}} with {{s:\"threshold rule\"}} if the rule has higher accuracy else {{s:\"baseline\"}}. Print these lines: {{out:baseline accuracy: 0.5 matrix: {'tp': 3, 'fp': 3, 'tn': 0, 'fn': 0}\\nrule accuracy: 0.83 matrix: {'tp': 2, 'fp': 0, 'tn': 3, 'fn': 1}\\nwinner: threshold rule}}.",
+    "task": "Set {{v:rows}} to the 24 project rows from the lesson and split with seed {{n:7}} into 18 train and 6 test rows. Use the majority baseline and the threshold rule for {{n:5.0}} hours. Write {{fn:confusion}} with four counts and compute both accuracies rounded to {{n:2}} decimals and both matrices. Print {{s:\"baseline accuracy:\"}} with its accuracy and matrix on one line, {{s:\"rule accuracy:\"}} with its accuracy and matrix on one line, and {{s:\"winner:\"}} with {{s:\"threshold rule\"}} if the rule has higher accuracy else {{s:\"baseline\"}}. Print these lines: {{out:baseline accuracy: 0.5 matrix: {'tp': 3, 'fp': 3, 'tn': 0, 'fn': 0}\\nrule accuracy: 0.83 matrix: {'tp': 2, 'fp': 0, 'tn': 3, 'fn': 1}\\nwinner: threshold rule}}.",
     "expected": "baseline accuracy: 0.5 matrix: {'tp': 3, 'fp': 3, 'tn': 0, 'fn': 0}\nrule accuracy: 0.83 matrix: {'tp': 2, 'fp': 0, 'tn': 3, 'fn': 1}\nwinner: threshold rule",
     "hint": "Reuse the split, majority, rule predictions and confusion helper, then print the two model lines and the winner.",
     "require": {
-      "re": /^(?=[^]*print\s*\()(?=[^]*baseline accuracy:)(?=[^]*rule accuracy:)(?=[^]*winner:)/,
+      "re": /^(?=[^]*print\s*\()(?=[^]*rows = \[)(?=[^]*Random\(7\))(?=[^]*def confusion\()(?=[^]*baseline accuracy:)(?=[^]*rule accuracy:)(?=[^]*winner:)/,
       "message": "Print the short comparison lines for both models.",
       "safe": {
         "re": /^(?![^]*(?:\brequests\b|\burllib\b|\bsocket\b|\bsubprocess\b|\btime\.|\bdatetime\b|date\.today|\.now\s*\(|\.today\s*\(|\btoday\b|\bnow\b|https?:\/\/|\bopen\s*\(|\binput\s*\(|\beval\s*\(|\bexec\s*\(|sys\.stdout\s*=|\bpandas\b|random\.(?!Random\(7\))|plt\.show))/,

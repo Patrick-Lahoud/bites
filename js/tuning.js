@@ -2,7 +2,6 @@
 // hand-aligned tables, threshold grids with round, short and long lists, tie rules,
 // held-out checks, warnings about tiny samples, charts, nested grids, test-set
 // inflation and a 20-row tuning project with a bar chart of score per k.
-// 33 lessons, six challenges and the exit last. All tables are fixed.
 
 export const TUNING_ITEMS = [
   {
@@ -213,11 +212,11 @@ export const TUNING_ITEMS = [
       "tip": "range(11) gives 0 to 10, so the grid runs from 0.0 to 1.0 and has 11 values. round(i * 0.1, 1) keeps one decimal place, so every value is clean.",
       "output": "thresholds: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]\ncount: 11\nlast: 1.0\n"
     },
-    "task": "Build {{v:thresholds}} with a loop over {{v:i}} from {{n:0}} to {{n:10}} that appends {{fn:round}} of {{v:i}} times {{n:0.1}}, rounded to {{n:1}} place. Print the first value, the last value and the count: {{out:first: 0.0\\nlast: 1.0\\ncount: 11}}",
+    "task": "Set {{v:size}} to {{n:10}}. Build {{v:thresholds}} with a loop over {{v:i}} from {{n:0}} to {{v:size}} that appends round of {{v:i}} times {{n:0.1}}, rounded to {{n:1}} place. Print the first value, the last value and the count:\n{{out:first: 0.0\nlast: 1.0\ncount: 11}}",
     "expected": "first: 0.0\nlast: 1.0\ncount: 11",
-    "hint": "Start with thresholds = [], append round(i * 0.1, 1) for i in range(11), then print thresholds[0], thresholds[-1] and len(thresholds).",
+    "hint": "Set size = 10, start thresholds = [], append round(i * 0.1, 1) for i in range(size + 1), then print thresholds[0], thresholds[-1] and len(thresholds).",
     "require": {
-      "re": /range\s*\(\s*11\s*\)[\s\S]*append\s*\(\s*round\s*\([\s\S]*len\s*\(\s*thresholds\s*\)/,
+      "re": /size\s*=\s*10[\s\S]*range\s*\(\s*size \+ 1\s*\)[\s\S]*append\s*\(\s*round\s*\([\s\S]*len\s*\(\s*thresholds\s*\)/,
       "message": "Build the 0.0 to 1.0 grid in steps of 0.1 with range(11) and round(), then print its first value, last value and count."
     }
   },
@@ -928,11 +927,11 @@ export const TUNING_ITEMS = [
       "tip": "range(1, 12) gives 1 to 11, so the list has 11 values. The last value is 11 and 11 in ks is True. The same list is ready for both the 20-row search and the 5-row test search.",
       "output": "first: 1\nlast: 11\ncount: 11\nhas 11: True\n"
     },
-    "task": "Set {{v:ks}} = {{fn:list}}({{fn:range}}({{n:1}}, {{n:13}})). Print the first value, the last value, the count and whether {{n:12}} is in the list: {{out:first: 1\\nlast: 12\\ncount: 12\\nhas 12: true}}",
+    "task": "Set {{v:size}} to {{n:12}} and set {{v:ks}} = list(range({{n:1}}, {{v:size}} + {{n:1}})). Print the first value, the last value, the count and whether {{n:12}} is in the list:\n{{out:first: 1\nlast: 12\ncount: 12\nhas 12: true}}",
     "expected": "first: 1\nlast: 12\ncount: 12\nhas 12: true",
-    "hint": "range(1, 13) stops before 13, so the list runs from 1 to 12. Print ks[0], ks[-1], len(ks) and 12 in ks.",
+    "hint": "Set size = 12 and ks = list(range(1, size + 1)). Print ks[0], ks[-1], len(ks) and 12 in ks.",
     "require": {
-      "re": /list\s*\(\s*range\s*\(\s*1\s*,\s*13\s*\)\s*\)[\s\S]*print/,
+      "re": /size\s*=\s*12[\s\S]*list\s*\(\s*range\s*\(\s*1\s*,\s*size \+ 1\s*\)\s*\)[\s\S]*print/,
       "message": "Build the k range from 1 to 12 and print its first value, last value, count and whether 12 is present."
     }
   },

@@ -24,11 +24,11 @@ export const TREES_ITEMS = [
       "tip": "The rule guesses 10 for the first three rows and 24 for the last three. The gaps are 2, 1, 1, 4, 0 and 4, so the hand rule MAE is 12 / 6 = 2.0. A human can read this rule out loud.",
       "output": " size  price  guess  gap\n    1    8.0   10.0  2.0\n    2    9.0   10.0  1.0\n    3   11.0   10.0  1.0\n    4   20.0   24.0  4.0\n    5   24.0   24.0  0.0\n    6   28.0   24.0  4.0\nhand rule MAE: 2.0\nrule: if size > 3 guess 24 else 10"
     },
-    "task": "Make a {{n:6}}-row table with size {{n:1}} to {{n:6}} and price {{n:6.0}}, {{n:8.0}}, {{n:10.0}}, {{n:18.0}}, {{n:22.0}}, {{n:26.0}}. Add {{v:guess}} with {{fn:np.where}} at {{v:size}} > {{n:3}}: {{n:21.0}} above and {{n:9.0}} otherwise. Add {{v:gap}} as the absolute difference between {{v:price}} and {{v:guess}}. Print the table, the mean gap rounded to {{n:2}} decimals, and the rule line. {{out:size price guess gap\\n1 6.0 9.0 3.0\\n2 8.0 9.0 1.0\\n3 10.0 9.0 1.0\\n4 18.0 21.0 3.0\\n5 22.0 21.0 1.0\\n6 26.0 21.0 5.0\\nhand rule mae: 2.33\\nrule: if size > 3 guess 21 else 9}}",
+    "task": "Set {{v:size}} to the six numbers {{n:1}} to {{n:6}} and {{v:price}} to {{n:6.0}}, {{n:8.0}}, {{n:10.0}}, {{n:18.0}}, {{n:22.0}}, {{n:26.0}}. Make the {{n:6}}-row table {{v:df}} with {{v:size}} and {{v:price}}. Add {{v:guess}} with {{fn:np.where}} at {{v:size}} > {{n:3}}: {{n:21.0}} above and {{n:9.0}} otherwise. Add {{v:gap}} as the absolute difference between {{v:price}} and {{v:guess}}. Print the table, the mean gap rounded to {{n:2}} decimals, and the rule line. {{out:size price guess gap\\n1 6.0 9.0 3.0\\n2 8.0 9.0 1.0\\n3 10.0 9.0 1.0\\n4 18.0 21.0 3.0\\n5 22.0 21.0 1.0\\n6 26.0 21.0 5.0\\nhand rule mae: 2.33\\nrule: if size > 3 guess 21 else 9}}",
     "expected": "size price guess gap\n1 6.0 9.0 3.0\n2 8.0 9.0 1.0\n3 10.0 9.0 1.0\n4 18.0 21.0 3.0\n5 22.0 21.0 1.0\n6 26.0 21.0 5.0\nhand rule mae: 2.33\nrule: if size > 3 guess 21 else 9",
     "hint": "The gaps are 3, 1, 1, 3, 1 and 5, so the mean gap is 2.33. Print the rule line with the two guess values.",
     "require": {
-      "re": /np\.where[\s\S]*\.abs\s*\(\)/,
+      "re": /(?=[\s\S]*\bsize\s*=)(?=[\s\S]*\bprice\s*=)(?=[\s\S]*np\.where)(?=[\s\S]*\.abs\s*\(\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Use np.where for the guess and .abs() for the gap."
     }
   },
@@ -718,6 +718,10 @@ export const TREES_ITEMS = [
     "task": "Pick a true value of your choice and five small errors that add up to zero. Set {{v:truth}} to your value, build a list of the five errors, and make predictions by adding each error to {{v:truth}}. Print the errors, the single tree's mean absolute miss, the mean error and the averaged prediction. Any sensible choice is accepted.",
     "expected": "",
     "hint": "Pick errors that cancel, like 4, -4, 2, -2 and 0. Add each to your true value and print the averages.",
+    "require": {
+      "re": /(?=[\s\S]*\btruth\s*=)(?=[\s\S]*\berrors\s*=\s*\[)(?=[\s\S]*(?:\.mean\s*\(|mean\s*\(|sum\s*\())(?=[\s\S]*print\s*\()/,
+      "message": "Set truth and a list of five errors, then print their mean absolute miss, mean error and averaged prediction."
+    },
     "intro": "Choose your own true value and five errors that cancel out, then average the predictions.",
     "open": true
   },
@@ -817,7 +821,7 @@ export const TREES_ITEMS = [
     "expected": "depth val test\n1 5.89 8.12\n2 7.91 6.16\n3 4.74 7.44\n4 4.74 7.35\n5 4.74 7.35\n6 4.74 7.35\n7 4.74 7.35\n8 4.74 7.35\nbug: best test depth 2 test rmse: 6.16\nfix: validation picks depth 3 honest test rmse: 7.44",
     "hint": "Store each depth's validation and test score. Picking the best test score is the bug; the validation score is the honest guide.",
     "require": {
-      "re": /(?=[\s\S]*def\s+best_split)(?=[\s\S]*build_tree)(?=[\s\S]*validate|validation)(?=[\s\S]*test)/,
+      "re": /(?=[\s\S]*def\s+best_split)(?=[\s\S]*build_tree)(?=[\s\S]*validat(?:e|ion))(?=[\s\S]*test)/,
       "message": "Score each depth on validation and test rows and compare the two picks."
     }
   },

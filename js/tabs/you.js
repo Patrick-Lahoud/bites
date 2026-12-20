@@ -1,8 +1,8 @@
 // The You (account) tab. Loaded only when the account screen opens.
 
-import { CATEGORIES } from "../course-meta.js?v=204";
-import { currentAccount, signOut } from "../auth.js?v=204";
-import { playSound, primeSound } from "../sound.js?v=204";
+import { CATEGORIES } from "../course-meta.js?v=205";
+import { currentAccount, signOut } from "../auth.js?v=205";
+import { playSound, primeSound } from "../sound.js?v=205";
 import {
   view,
   state,
@@ -14,7 +14,7 @@ import {
   setActive,
   isCurrent,
   esc
-} from "../app.js?v=204";
+} from "../app.js?v=205";
 
 // Seven small bars, one per day.
 function weekRow() {
@@ -85,13 +85,18 @@ export async function render(hash, token) {
   if (soundToggle) {
     soundToggle.addEventListener("click", () => {
       const next = soundToggle.getAttribute("aria-checked") !== "true";
+      // Turning sound off still gives one last soft click before the switch
+      // shuts the audio off; turning it on confirms with a rounded switch tone.
+      if (!next) {
+        primeSound();
+        playSound("tap");
+      }
       soundToggle.setAttribute("aria-checked", next ? "true" : "false");
       state.prefs = { sound: next, updatedAt: Date.now() };
       saveState();
-      // A short confirming tap when the learner turns sound on.
       if (next) {
         primeSound();
-        playSound("tap");
+        playSound("switch");
       }
     });
   }
@@ -99,6 +104,8 @@ export async function render(hash, token) {
   const out = document.getElementById("account-out");
   if (out) {
     out.addEventListener("click", () => {
+      primeSound();
+      playSound("close");
       signOut();
       location.hash = "#/";
     });

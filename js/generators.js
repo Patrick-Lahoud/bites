@@ -2,6 +2,7 @@
 // 33 lessons, a challenge after each of the first six blocks, and the exit ticket last.
 // Every lesson adds one item to the Generators and Big Data reference tab.
 
+
 export const GEN_ITEMS = [
   {
     "id": 1,
@@ -24,11 +25,11 @@ export const GEN_ITEMS = [
       "tip": "The entire list exists before the next line runs. For small data that is fine; for big data it is the cost.",
       "output": "[0, 1, 4, 9, 16, 25]\nlen: 6\nbuilt all at once"
     },
-    "task": "Make an empty list called {{v:cubes}}. Loop over {{v:n}} in {{fn:range}} of {{n:5}} and append n cubed to {{v:cubes}}. Print {{v:cubes}}, print {{s:\"len:\"}} with its length, and print {{s:\"built first\"}}.\nThe output is:\n{{out:[0, 1, 8, 27, 64]\\nlen: 5\\nbuilt first}}",
+    "task": "Make an empty list called {{v:cubes}}. Set {{v:count}} to {{n:5}}. Loop over {{v:n}} in {{fn:range}} of {{v:count}} and append n cubed to {{v:cubes}}. Print {{v:cubes}}, print {{s:\"len:\"}} with its length, and print {{s:\"built first\"}}.\nThe output is:\n{{out:[0, 1, 8, 27, 64]\\nlen: 5\\nbuilt first}}",
     "expected": "[0, 1, 8, 27, 64]\nlen: 5\nbuilt first",
     "hint": "Start with cubes = [] and append n ** 3 inside the loop. Print the list, len(cubes) and the built first line.",
     "require": {
-      "re": /(?=[\s\S]*cubes = \[\])(?=[\s\S]*for n in range\(5\):)(?=[\s\S]*cubes\.append\(n \*\* 3\))(?=[\s\S]*"len:")(?=[\s\S]*"built first")/,
+      "re": /cubes = \[\][\s\S]*count\s*=\s*5[\s\S]*for n in range\(count\):[\s\S]*cubes\.append\(n \*\* 3\)[\s\S]*"len:"[\s\S]*"built first"/,
       "message": "Build the cubes list in a loop, then print the list, its length and the built first line."
     }
   },
@@ -338,11 +339,11 @@ export const GEN_ITEMS = [
       "tip": "The file object gives one line at a time. Only the matching lines are counted and printed.",
       "output": "tea at noon\ntea and cake\ntea lines: 2"
     },
-    "task": "Write {{s:\"mint tea\\n green soup\\nmint cake\\n water\\n\"}} to the file {{s:\"gen_task.txt\"}}. Read it back line by line, strip each line, count the lines containing {{s:\"mint\"}}, print each matching line, then print {{s:\"mint lines:\"}} with the count.\nThe output is:\n{{out:mint tea\\nmint cake\\nmint lines: 2}}",
+    "task": "Set {{v:text}} to {{s:\"mint tea\\n green soup\\nmint cake\\n water\\n\"}} and write {{v:text}} to the file {{s:\"gen_task.txt\"}}. Read it back line by line, strip each line, count the lines containing {{s:\"mint\"}}, print each matching line, then print {{s:\"mint lines:\"}} with the count.\nThe output is:\n{{out:mint tea\\nmint cake\\nmint lines: 2}}",
     "expected": "mint tea\nmint cake\nmint lines: 2",
-    "hint": "Read line by line with for line in f. strip removes the newline and outer spaces. The word mint appears in mint tea and mint cake, so the count is 2.",
+    "hint": "Set text to the four lines first. Read line by line with for line in f. strip removes the newline and outer spaces. Print and count every line that contains mint.",
     "require": {
-      "re": /(?=[\s\S]*with open\("gen_task\.txt", "w"\) as f:)(?=[\s\S]*with open\("gen_task\.txt", "r"\) as f:)(?=[\s\S]*for line in f:)(?=[\s\S]*line = line\.strip\(\))(?=[\s\S]*if "mint" in line:)(?=[\s\S]*count = count \+ 1)(?=[\s\S]*print\(line\))(?=[\s\S]*"mint lines:")/,
+      "re": /text\s*=\s*["'][\s\S]*with open\("gen_task\.txt", "w"\) as f:[\s\S]*with open\("gen_task\.txt", "r"\) as f:[\s\S]*for line in f:[\s\S]*line = line\.strip\(\)[\s\S]*if "mint" in line:[\s\S]*count = count \+ 1[\s\S]*print\(line\)[\s\S]*"mint lines:"/,
       "message": "Write the sample file, read it line by line, then count and print lines containing mint."
     }
   },
@@ -425,11 +426,11 @@ export const GEN_ITEMS = [
       "tip": "The generator yields one number at a time. sum adds it and asks for the next one.",
       "output": "generator sum: 500000500000\nno list was built"
     },
-    "task": "Set {{v:total_gen}} to the sum of the odd numbers from {{n:1}} through {{n:1000000}} using {{fn:sum}} with a generator expression. Print {{s:\"generator sum:\"}} with {{v:total_gen}} and print {{s:\"one at a time\"}}.\nThe output is:\n{{out:generator sum: 250000000000\\none at a time}}",
+    "task": "Set {{v:limit}} to {{n:1000000}} and set {{v:total_gen}} to the sum of the odd numbers from {{n:1}} through {{v:limit}} using {{fn:sum}} with a generator expression. Print {{s:\"generator sum:\"}} with {{v:total_gen}} and print {{s:\"one at a time\"}}.\nThe output is:\n{{out:generator sum: 250000000000\\none at a time}}",
     "expected": "generator sum: 250000000000\none at a time",
-    "hint": "Put n for n in range(1, 1_000_001) if n % 2 == 1 inside sum(). No list of a million numbers is built.",
+    "hint": "Set limit = 1000000. Put n for n in range(1, limit + 1) if n % 2 == 1 inside sum(). No list of a million numbers is built.",
     "require": {
-      "re": /(?=[\s\S]*sum\(n for n in range\(1, 1_000_001\) if n % 2 == 1\))(?=[\s\S]*"generator sum:")(?=[\s\S]*"one at a time")/,
+      "re": /limit\s*=\s*1_?000_?000[\s\S]*sum\(n for n in range\(1, limit \+ 1\) if n % 2 == 1\)[\s\S]*"generator sum:"[\s\S]*"one at a time"/,
       "message": "Use sum with a generator expression for the odd numbers, then print the answer and the one at a time line."
     }
   },
@@ -900,11 +901,11 @@ export const GEN_ITEMS = [
       "tip": "10,000 rows is safe for a lesson. A real data file can have millions of rows, and the list would grow with every row.",
       "output": "list rows: 10000\nlist sum: 50005000\nstand-in: a huge file would hold every row at once"
     },
-    "task": "Write the numbers {{n:1}} through {{n:4000}} to {{s:\"gen_big_task.txt\"}}, one per line. Open it in read mode, build {{v:all_lines}} as a list of stripped lines, print {{s:\"list rows:\"}} with the list length, print {{s:\"list sum:\"}} with the sum of its numbers, and print {{s:\"loaded all\"}}.\nThe output is:\n{{out:list rows: 4000\\nlist sum: 8002000\\nloaded all}}",
+    "task": "Set {{v:count}} to {{n:4000}} and write the numbers {{n:1}} through {{v:count}} to {{s:\"gen_big_task.txt\"}}, one per line. Open it in read mode, build {{v:all_lines}} as a list of stripped lines, print {{s:\"list rows:\"}} with the list length, print {{s:\"list sum:\"}} with the sum of its numbers, and print {{s:\"loaded all\"}}.\nThe output is:\n{{out:list rows: 4000\\nlist sum: 8002000\\nloaded all}}",
     "expected": "list rows: 4000\nlist sum: 8002000\nloaded all",
-    "hint": "This is the bug: all_lines grows with the whole file. For 4,000 rows it is safe, but a huge file would hold every row in memory at once.",
+    "hint": "Set count = 4000, then write range(1, count + 1) one per line. This is the bug: all_lines grows with the whole file. For 4,000 rows it is safe, but a huge file would hold every row in memory at once.",
     "require": {
-      "re": /(?=[\s\S]*with open\("gen_big_task\.txt", "w"\) as f:)(?=[\s\S]*for n in range\(1, 4001\):)(?=[\s\S]*f\.write\(str\(n\) \+ "\\n"\))(?=[\s\S]*with open\("gen_big_task\.txt", "r"\) as f:)(?=[\s\S]*all_lines = \[line\.strip\(\) for line in f\])(?=[\s\S]*"list rows:", len\(all_lines\))(?=[\s\S]*"list sum:", sum\(int\(x\) for x in all_lines\))(?=[\s\S]*"loaded all")/,
+      "re": /count\s*=\s*4000[\s\S]*with open\("gen_big_task\.txt", "w"\) as f:[\s\S]*for n in range\(1, count \+ 1\):[\s\S]*f\.write\(str\(n\) \+ "\\n"\)[\s\S]*with open\("gen_big_task\.txt", "r"\) as f:[\s\S]*all_lines = \[line\.strip\(\) for line in f\][\s\S]*"list rows:", len\(all_lines\)[\s\S]*"list sum:", sum\(int\(x\) for x in all_lines\)[\s\S]*"loaded all"/,
       "message": "Write the numbered file, load every line into one list, print its length and sum, and print loaded all."
     }
   },
@@ -929,11 +930,11 @@ export const GEN_ITEMS = [
       "tip": "Each pass opens the file and streams the numbers again. No list of all the rows is made.",
       "output": "count: 10000\ntotal: 50005000\none line at a time"
     },
-    "task": "Write the numbers {{n:1}} through {{n:300}} to {{s:\"gen_stream_task.txt\"}}, one per line. Write a generator {{fn:read_numbers}} that opens a path and yields each line as a whole number. Print {{s:\"count:\"}} with the number of values from one pass, print {{s:\"total:\"}} with the sum from a second pass, and print {{s:\"one line at a time\"}}.\nThe output is:\n{{out:count: 300\\ntotal: 45150\\none line at a time}}",
+    "task": "Set {{v:count}} to {{n:300}} and write the numbers {{n:1}} through {{v:count}} to {{s:\"gen_stream_task.txt\"}}, one per line. Write a generator {{fn:read_numbers}} that opens a path and yields each line as a whole number. Print {{s:\"count:\"}} with the number of values from one pass, print {{s:\"total:\"}} with the sum from a second pass, and print {{s:\"one line at a time\"}}.\nThe output is:\n{{out:count: 300\\ntotal: 45150\\none line at a time}}",
     "expected": "count: 300\ntotal: 45150\none line at a time",
-    "hint": "In read_numbers, open the path and yield int(line.strip()) for each line. Use sum(1 for _ in read_numbers(path)) for the count and sum(read_numbers(path)) for the total.",
+    "hint": "Set count = 300, then write range(1, count + 1). In read_numbers, open the path and yield int(line.strip()) for each line. Use sum(1 for _ in read_numbers(path)) for the count and sum(read_numbers(path)) for the total.",
     "require": {
-      "re": /(?=[\s\S]*with open\("gen_stream_task\.txt", "w"\) as f:)(?=[\s\S]*for n in range\(1, 301\):)(?=[\s\S]*f\.write\(str\(n\) \+ "\\n"\))(?=[\s\S]*def read_numbers\(path\):)(?=[\s\S]*with open\(path, "r"\) as f:)(?=[\s\S]*for line in f:)(?=[\s\S]*yield int\(line\.strip\(\)\))(?=[\s\S]*sum\(1 for _ in read_numbers\("gen_stream_task\.txt"\)\))(?=[\s\S]*sum\(read_numbers\("gen_stream_task\.txt"\)\))(?=[\s\S]*"count:")(?=[\s\S]*"total:")(?=[\s\S]*"one line at a time")/,
+      "re": /count\s*=\s*300[\s\S]*with open\("gen_stream_task\.txt", "w"\) as f:[\s\S]*for n in range\(1, count \+ 1\):[\s\S]*f\.write\(str\(n\) \+ "\\n"\)[\s\S]*def read_numbers\(path\):[\s\S]*with open\(path, "r"\) as f:[\s\S]*for line in f:[\s\S]*yield int\(line\.strip\(\)\)[\s\S]*sum\(1 for _ in read_numbers\("gen_stream_task\.txt"\)\)[\s\S]*sum\(read_numbers\("gen_stream_task\.txt"\)\)[\s\S]*"count:"[\s\S]*"total:"[\s\S]*"one line at a time"/,
       "message": "Write the file, define the generator reader, then print the count, total and one-line-at-a-time line using separate passes."
     }
   },

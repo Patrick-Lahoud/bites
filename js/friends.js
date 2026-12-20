@@ -2,16 +2,17 @@
 // shared weekly quests. Every number comes from real weekly finishes.
 // Calls happen only when the page opens or after an action finishes.
 
-import { api, getToken, isSignedIn, sessionUser, rememberNextPage } from "./auth.js?v=204";
-import { syncMyWeeklyXp } from "./weekly-sync.js?v=204";
-import { reduceMotion } from "./motion.js?v=204";
+import { api, getToken, isSignedIn, sessionUser, rememberNextPage } from "./auth.js?v=205";
+import { playSound, primeSound } from "./sound.js?v=205";
+import { syncMyWeeklyXp } from "./weekly-sync.js?v=205";
+import { reduceMotion } from "./motion.js?v=205";
 import {
   latestActivityIso,
   previousWeekStartKey,
   weekRangeLabel,
   weekStartKey,
   weeklySummary
-} from "./weekly.js?v=204";
+} from "./weekly.js?v=205";
 
 const R = {
   profiles: "/rest/v1/profiles",
@@ -942,8 +943,10 @@ export function renderFriends(host, context = {}) {
   }
 
   async function saveUsername(value, msgEl, formEl, onboarding = false) {
+    primeSound();
     const clean = String(value || "").trim();
     if (!/^[A-Za-z0-9_]{3,20}$/.test(clean)) {
+      playSound("wrong");
       showMsg(msgEl, "Use 3 to 20 letters, numbers or underscores.", "bad");
       return;
     }
@@ -952,12 +955,14 @@ export function renderFriends(host, context = {}) {
     const token = await getToken();
     if (!token) {
       if (submit) submit.disabled = false;
+      playSound("wrong");
       showMsg(msgEl, "Your session ended. Sign in again to save your profile.", "bad");
       return;
     }
     const res = await rpc("save_friend_profile", { p_username: clean }, token);
     if (submit) submit.disabled = false;
     if (!res.ok) {
+      playSound("wrong");
       showMsg(
         msgEl,
         res.offline ? "You are offline. Try again when you reconnect." : "Could not save your profile right now. Try again in a moment.",
@@ -967,22 +972,27 @@ export function renderFriends(host, context = {}) {
     }
     const row = firstRow(res.json);
     if (row.status === "taken") {
+      playSound("wrong");
       showMsg(msgEl, "That username is already taken. Try another one.", "bad");
       return;
     }
     if (row.status === "invalid") {
+      playSound("wrong");
       showMsg(msgEl, "Use 3 to 20 letters, numbers or underscores.", "bad");
       return;
     }
     if (row.status === "not_signed_in") {
+      playSound("wrong");
       showMsg(msgEl, "Your session ended. Sign in again to save your profile.", "bad");
       return;
     }
     if (row.status !== "saved") {
+      playSound("wrong");
       showMsg(msgEl, "Could not save that username. Try again.", "bad");
       return;
     }
 
+    playSound("friend");
     const savedUsername = row.username || clean;
     const savedCode = row.friend_code || "";
     if (onboarding || !model || !model.profile) {
@@ -1002,8 +1012,10 @@ export function renderFriends(host, context = {}) {
 
   async function submitAddFriend(inputEl, msgEl, formEl) {
     if (addBusy) return;
+    primeSound();
     const query = String(inputEl.value || "").trim();
     if (!query) {
+      playSound("wrong");
       showMsg(msgEl, "Type a username or friend code first.", "bad");
       inputEl.focus();
       return;
@@ -1017,6 +1029,7 @@ export function renderFriends(host, context = {}) {
     if (submit) submit.disabled = false;
 
     if (!res.ok) {
+      playSound("wrong");
       const text = res.offline
         ? "You are offline. Try again when you reconnect."
         : res.status === 401
@@ -1030,34 +1043,42 @@ export function renderFriends(host, context = {}) {
     const status = row.status || "";
 
     if (status === "sent") {
+      playSound("friend");
       inputEl.value = "";
       await loadDashboard({ notice: { text: `Friend request sent to ${name}.`, tone: "good" } });
       return;
     }
     if (status === "already_sent") {
+      playSound("friend");
       showMsg(msgEl, `You already sent ${name} a request.`, "info");
       return;
     }
     if (status === "incoming") {
+      playSound("friend");
       await loadDashboard({ notice: { text: `${name} already sent you a request. Accept it below.`, tone: "info" } });
       return;
     }
     if (status === "already_friends") {
+      playSound("friend");
       showMsg(msgEl, `You and ${name} are already friends.`, "info");
       return;
     }
     if (status === "self") {
+      playSound("wrong");
       showMsg(msgEl, "That is your own username. Ask a friend for their name or code.", "bad");
       return;
     }
     if (status === "not_found") {
+      playSound("wrong");
       showMsg(msgEl, "We could not find that username or friend code. Check it and try again.", "bad");
       return;
     }
     if (status === "not_signed_in") {
+      playSound("wrong");
       showMsg(msgEl, "Your session ended. Sign in again to add friends.", "bad");
       return;
     }
+    playSound("wrong");
     showMsg(msgEl, "Could not send that request. Try again.", "bad");
   }
 
@@ -1072,12 +1093,14 @@ export function renderFriends(host, context = {}) {
 
   async function handleRespond(requestId, accept, name, button) {
     if (actionBusy) return;
+    primeSound();
     actionBusy = true;
     if (button) button.disabled = true;
     const token = await getToken();
     const res = token ? await rpc("respond_friend_request", { p_request_id: requestId, p_accept: !!accept }, token) : { ok: false, status: 401, json: null };
     actionBusy = false;
     if (!res.ok) {
+      playSound("wrong");
       if (button) button.disabled = false;
       await finishWithNotice(
         res.offline
@@ -1092,6 +1115,8 @@ export function renderFriends(host, context = {}) {
     const row = firstRow(res.json);
     const status = row.status || "";
     const target = row.friend_username ? `@${row.friend_username}` : name ? `@${name}` : "That person";
+    if (status === "accepted") playSound("friend");
+    else if (status === "declined" || status === "missing") playSound("close");
     if (status === "accepted" || status === "declined" || status === "missing") {
       let text;
       if (status === "missing") text = "That request was already handled.";
@@ -1099,8 +1124,10 @@ export function renderFriends(host, context = {}) {
       else text = `Declined ${target}'s request.`;
       await loadDashboard({ notice: { text, tone: status === "accepted" ? "good" : "info" } });
     } else if (status === "not_signed_in") {
+      playSound("wrong");
       await finishWithNotice("Your session ended. Sign in again.", "bad");
     } else {
+      playSound("wrong");
       if (button) button.disabled = false;
       await finishWithNotice("Could not update that request. Please try again.", "bad");
     }
@@ -1108,6 +1135,7 @@ export function renderFriends(host, context = {}) {
 
   async function handleCancel(requestId, name, button) {
     if (actionBusy) return;
+    primeSound();
     actionBusy = true;
     if (button) button.disabled = true;
     const token = await getToken();
@@ -1120,6 +1148,7 @@ export function renderFriends(host, context = {}) {
       : { ok: false, offline: false };
     actionBusy = false;
     if (!res.ok) {
+      playSound("wrong");
       if (button) button.disabled = false;
       await finishWithNotice(
         res.offline ? "You are offline. Try again when you reconnect." : "Could not cancel that request. Please try again.",
@@ -1127,6 +1156,7 @@ export function renderFriends(host, context = {}) {
       );
       return;
     }
+    playSound("close");
     await loadDashboard({
       notice: { text: `Canceled the request to @${name || "your friend"}.`, tone: "info" }
     });
@@ -1148,6 +1178,7 @@ export function renderFriends(host, context = {}) {
       button.classList.add("is-confirming");
       return;
     }
+    primeSound();
     actionBusy = true;
     button.disabled = true;
     const token = await getToken();
@@ -1160,6 +1191,7 @@ export function renderFriends(host, context = {}) {
       : { ok: false, offline: false };
     actionBusy = false;
     if (!res.ok) {
+      playSound("wrong");
       button.disabled = false;
       delete button.dataset.confirm;
       button.textContent = "Remove";
@@ -1170,6 +1202,7 @@ export function renderFriends(host, context = {}) {
       );
       return;
     }
+    playSound("close");
     await loadDashboard({
       notice: { text: `Removed @${name || "friend"} from your friends.`, tone: "info" }
     });
@@ -1182,7 +1215,9 @@ export function renderFriends(host, context = {}) {
 
     const tabButtons = Array.from(host.querySelectorAll("button[data-fm-tab]"));
     const selectTab = (id, moveFocus = false) => {
+      const changed = mobileTab !== id;
       mobileTab = id;
+      if (changed) playSound("nav");
       const screen = host.querySelector(".friends-screen");
       if (screen) screen.dataset.fmTab = mobileTab;
       tabButtons.forEach((other) => {
@@ -1213,7 +1248,9 @@ export function renderFriends(host, context = {}) {
     const copyBtn = host.querySelector("#copy-code");
     if (copyBtn) {
       copyBtn.addEventListener("click", async () => {
+        primeSound();
         const ok = await copyText(p.friendCode);
+        playSound(ok ? "friend" : "wrong");
         copyBtn.textContent = ok ? "Code copied" : "Could not copy";
       });
     }
@@ -1224,6 +1261,7 @@ export function renderFriends(host, context = {}) {
     const usernameMsg = host.querySelector("#username-msg");
     if (editBtn && usernameForm && usernameInput) {
       editBtn.addEventListener("click", () => {
+        playSound("open");
         usernameForm.hidden = false;
         editBtn.setAttribute("aria-expanded", "true");
         if (usernameMsg) {
@@ -1237,6 +1275,7 @@ export function renderFriends(host, context = {}) {
       const cancel = host.querySelector("#username-cancel");
       if (cancel) {
         cancel.addEventListener("click", () => {
+          playSound("close");
           usernameForm.hidden = true;
           editBtn.setAttribute("aria-expanded", "false");
           if (usernameMsg) usernameMsg.hidden = true;

@@ -129,7 +129,7 @@ export const ANONYMISE_ITEMS = [
     "expected": "",
     "hint": "Encode your text with .encode(\"utf-8\") before hashing. Take hexdigest()[:8] for the short id.",
     "require": {
-      "re": /(?=[\s\S]*hashlib)(?=[\s\S]*sha256)(?=[\s\S]*hexdigest\s*\(\s*\))/,
+      "re": /(?=[\s\S]*\bmine\s*=)(?=[\s\S]*hashlib)(?=[\s\S]*sha256)(?=[\s\S]*hexdigest\s*\(\s*\))(?=[\s\S]*\[\s*:\s*8\s*\])(?=[\s\S]*print\s*\()/,
       "message": "Use hashlib.sha256 on the encoded text, take hexdigest()[:8] and print the short id with its length."
     },
     "intro": "Hash your own email text and print the first eight characters of its digest.",
@@ -516,7 +516,7 @@ export const ANONYMISE_ITEMS = [
     "expected": "",
     "hint": "Write short rule sentences in a list, for example about keys and raw values. Use a for loop to print each one.",
     "require": {
-      "re": /^(?=[^]*print\s*\()/,
+      "re": /^(?=[^]*rules\s*=\s*\[)(?=[^]*len\s*\(\s*rules\s*\))(?=[^]*for\s+\w+\s+in\s+rules\s*:\s*print\s*\()/,
       "message": "Print a plain list of privacy rules with one dash-led line per rule.",
       "safe": {
         "re": /^(?![^]*(?:\brequests\b|\burllib\b|\bsocket\b|\bsubprocess\b|\bshutil\b|\bos\.|\bsys\.|\btime\.|\bdatetime\b|date\.today|\.now\s*\(|\.today\s*\(|\btoday\b|\bnow\b|https?:\/\/|\bopen\s*\(|\binput\s*\(|\beval\s*\(|\bexec\s*\(|sys\.stdout\s*=|\bpandas\b|\bmatplotlib\b|\bplt\.|\brandom\.(?!Random\b)|\bfrom\s+random\s+import\b|(?:^|[^.\w])shuffle\s*\(|\bimport\s+secrets\b))/,
@@ -836,11 +836,11 @@ export const ANONYMISE_ITEMS = [
       "tip": "North has 5 rows and is visible. South with 3 and East with 1 are hidden, so hidden groups is 2. The report shows only {'North': 5}. The hidden groups have no number in the report, so nobody in them can be picked out.",
       "output": "counts: {'North': 5, 'South': 3, 'East': 1}\nvisible totals: {'North': 5}\nhidden groups: 2\n"
     },
-    "task": "Use twelve safe public rows with ids {{v:r1000001}} to {{v:r1000012}}: five North rows, three West rows, one East row and three South rows. Count rows per city, build {{v:visible}} with only totals of {{n:5}} or more, and count hidden groups. Print all city counts, the visible totals and the hidden group count. {{out:counts: {'north': 5, 'west': 3, 'east': 1, 'south': 3}\\nvisible totals: {'north': 5}\\nhidden groups: 3}}",
+    "task": "Set {{v:public_rows}} to twelve safe public rows with ids {{v:r1000001}} to {{v:r1000012}}: five North rows, three West rows, one East row and three South rows, each a dict with id and city. Count rows per city, build {{v:visible}} with only totals of {{n:5}} or more, and count hidden groups. Print all city counts, the visible totals and the hidden group count. {{out:counts: {'north': 5, 'west': 3, 'east': 1, 'south': 3}\\nvisible totals: {'north': 5}\\nhidden groups: 3}}",
     "expected": "counts: {'north': 5, 'west': 3, 'east': 1, 'south': 3}\nvisible totals: {'north': 5}\nhidden groups: 3",
     "hint": "Count all cities first, then keep only counts that are at least 5. A city with 4 or fewer rows adds 1 to hidden.",
     "require": {
-      "re": /^(?=[^]*print\()(?=[^]*counts = \{\})(?=[^]*counts\[city\] = counts\.get\(city, 0\) \+ 1)(?=[^]*if count >= 5:)(?=[^]*visible\[city\] = count)(?=[^]*hidden \+= 1)(?=[^]*print\("hidden groups:", hidden\))/,
+      "re": /^(?=[^]*print\()(?=[^]*public_rows = \[)(?=[^]*counts = \{\})(?=[^]*counts\[city\] = counts\.get\(city, 0\) \+ 1)(?=[^]*if (?:counts\[city\]|count) >= 5:)(?=[^]*visible\[city\] = (?:counts\[city\]|count))(?=[^]*hidden \+= 1)(?=[^]*print\("hidden groups:", hidden\))/,
       "message": "Count public rows per city, show only totals of five or more and count hidden groups.",
       "safe": {
         "re": /^(?![^]*(?:\brequests\b|\burllib\b|\bsocket\b|\bsubprocess\b|\bshutil\b|\bos\.|\bsys\.|\btime\.|\bdatetime\b|date\.today|\.now\s*\(|\.today\s*\(|\btoday\b|\bnow\b|https?:\/\/|\bopen\s*\(|\binput\s*\(|\beval\s*\(|\bexec\s*\(|sys\.stdout\s*=|\bpandas\b|\bmatplotlib\b|\bplt\.|\brandom\.(?!Random\b)|\bfrom\s+random\s+import\b|(?:^|[^.\w])shuffle\s*\(|\bimport\s+secrets\b))/,
@@ -1047,11 +1047,11 @@ export const ANONYMISE_ITEMS = [
       "tip": "The three lines are public rows: 10, visible city totals: {'North': 6} and hidden groups: 2. South and West have no numbers in the report. The lines contain only totals, so no person can be picked out.",
       "output": "public rows: 10\nvisible city totals: {'North': 6}\nhidden groups: 2\n"
     },
-    "task": "Use ten safe public rows with ids {{v:s2000001}} to {{v:s2000010}}: six East rows, two West rows and two North rows. Count rows per city, keep {{v:visible}} for groups of {{n:5}} or more and count hidden groups. Build three lines for the public row count, the visible city totals and the hidden group count, then print each line. {{out:public rows: 10\\nvisible city totals: {'east': 6}\\nhidden groups: 2}}",
+    "task": "Set {{v:public_rows}} to ten safe public rows with ids {{v:s2000001}} to {{v:s2000010}}: six East rows, two West rows and two North rows, each a dict with id and city. Count rows per city, keep {{v:visible}} for groups of {{n:5}} or more and count hidden groups. Build three lines for the public row count, the visible city totals and the hidden group count, then print each line. {{out:public rows: 10\\nvisible city totals: {'east': 6}\\nhidden groups: 2}}",
     "expected": "public rows: 10\nvisible city totals: {'east': 6}\nhidden groups: 2",
     "hint": "East stays visible with 6 rows while West and North are hidden. Build the lines as f-strings and print them in a for loop.",
     "require": {
-      "re": /^(?=[^]*print\()(?=[^]*public_rows = \[\])(?=[^]*if count >= 5:)(?=[^]*f"public rows: \{len\(public_rows\)\}")(?=[^]*f"visible city totals: \{visible\}")(?=[^]*for line in lines:)/,
+      "re": /^(?=[^]*print\()(?=[^]*public_rows = \[)(?=[^]*if (?:counts\[city\]|count) >= 5:)(?=[^]*f"public rows: \{len\(public_rows\)\}")(?=[^]*f"visible city totals: \{visible\}")(?=[^]*for line in lines:)/,
       "message": "Build and print clean report lines with the row total, visible city totals and hidden group count.",
       "safe": {
         "re": /^(?![^]*(?:\brequests\b|\burllib\b|\bsocket\b|\bsubprocess\b|\bshutil\b|\bos\.|\bsys\.|\btime\.|\bdatetime\b|date\.today|\.now\s*\(|\.today\s*\(|\btoday\b|\bnow\b|https?:\/\/|\bopen\s*\(|\binput\s*\(|\beval\s*\(|\bexec\s*\(|sys\.stdout\s*=|\bpandas\b|\bmatplotlib\b|\bplt\.|\brandom\.(?!Random\b)|\bfrom\s+random\s+import\b|(?:^|[^.\w])shuffle\s*\(|\bimport\s+secrets\b))/,

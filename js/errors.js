@@ -182,10 +182,10 @@ export const ERRORS_ITEMS = [
       "output": "IndentationError line 2\nfix -> no spaces at the start\n3",
       "tip": "An editor that shows spaces helps. Two spaces and four spaces do not mix in one block."
     },
-    "task": "Set {{v:total}} to {{n:0}}. Loop over the numbers {{n:2}}, {{n:4}} and {{n:6}}. Add each number to {{v:total}} inside the loop, then print the total after the loop with no extra indent: {{out:12}}.",
+    "task": "Set {{v:nums}} to the list {{n:2}}, {{n:4}} and {{n:6}}. Set {{v:total}} to {{n:0}}. Loop over {{v:nums}}. Add each number to {{v:total}} inside the loop, then print the total after the loop with no extra indent: {{out:12}}.",
     "expected": "12",
     "require": {
-      "re": /for\s+\w+\s+in\s+\[\s*2\s*,\s*4\s*,\s*6\s*\]\s*:/,
+      "re": /(?=[\s\S]*\bnums\s*=\s*\[\s*2\s*,\s*4\s*,\s*6\s*\])(?=[\s\S]*for\s+\w+\s+in\s+nums\s*:)(?=[\s\S]*(?:total\s*=\s*total\s*\+|total\s*\+=))(?=[\s\S]*print\s*\(\s*total\s*\))/,
       "message": "Loop over the list with for size in [2, 4, 6]:"
     },
     "hint": "Keep total = total + size indented in the loop, then put print(total) at the left edge."
@@ -214,7 +214,7 @@ export const ERRORS_ITEMS = [
     "task": "Write a function called {{fn:ready}} that returns {{s:\"go\"}}. Indent the return line with four spaces, then print the call as {{out:go}}.",
     "expected": "go",
     "require": {
-      "re": /def\s+ready\s*\(\s*\)\s*:\s*\n\s{4}return\s+["']go["']/,
+      "re": /(?=[\s\S]*\bdef\s+ready\s*\(\s*\)\s*:\s*\n\s{4}return\s+["']go["'])(?=[\s\S]*print\s*\(\s*ready\s*\(\s*\)\s*\))/,
       "message": "Use four spaces before return."
     },
     "hint": "def ready(): then four spaces, return \"go\", then print(ready())."
@@ -256,7 +256,7 @@ export const ERRORS_ITEMS = [
     "task": "Make a list called {{v:crates}} with at least four positive whole numbers of your choice. Set {{v:stock}} to {{n:0}}. Loop over {{v:crates}}: add each crate to {{v:stock}} and print the running stock after the label {{s:\"stock:\"}}, one line per crate. After the loop print {{s:\"crates:\"}} with {{fn:len}} of {{v:crates}}. Pick your own numbers.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*for\s+\w+\s+in\s+crates\s*:)(?=[\s\S]*(?:stock\s*\+=|stock\s*=\s*stock\s*\+))(?=[\s\S]*len\s*\(\s*crates\s*\))/,
+      "re": /(?=[\s\S]*for\s+\w+\s+in\s+crates\s*:)(?=[\s\S]*(?:stock\s*\+=|stock\s*=\s*stock\s*\+))(?=[\s\S]*len\s*\(\s*crates\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Loop over crates, add each crate to stock with +=, then print len(crates)."
     },
     "open": true
@@ -385,7 +385,7 @@ export const ERRORS_ITEMS = [
     "task": "Set {{v:raw}} to a text of your choice with spaces around a whole number, like {{s:\" 14 \"}}. Remove the spaces with {{fn:strip}}, convert it with {{fn:int}}, add {{n:6}} and print the result after the label {{s:\"total:\"}}. Set {{v:line}} to your own pair of a word and a number joined by a comma, like {{s:\"tile,9\"}}. Unpack it at the comma into {{v:item}} and {{v:amount}}. Print {{v:item}} and {{v:amount}} on one line, then print {{v:item}} with its length. Pick your own word and number.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*\.strip\s*\(\s*\))(?=[\s\S]*\bint\s*\()(?=[\s\S]*\.split\s*\(\s*["'],["']\s*\))/,
+      "re": /(?=[\s\S]*\.strip\s*\(\s*\))(?=[\s\S]*\bint\s*\()(?=[\s\S]*\.split\s*\(\s*["'],["']\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Use strip() before int(), and split the pair at the comma."
     },
     "open": true
@@ -443,7 +443,7 @@ export const ERRORS_ITEMS = [
     "task": "Set {{v:leeks}} to a list with {{s:\"fennel\"}} and {{s:\"shallot\"}}. Print the slice from position {{n:1}} to the end, then print the length of the slice from position {{n:5}} to the end. Required output: {{out:['shallot']\\n0}}.",
     "expected": "['shallot']\n0",
     "require": {
-      "re": /(?=[\s\S]*\[\s*1\s*:\s*\])(?=[\s\S]*\[\s*5\s*:\s*\])/,
+      "re": /(?=[\s\S]*\bleeks\s*=\s*\[)(?=[\s\S]*\[\s*1\s*:\s*\])(?=[\s\S]*\[\s*5\s*:\s*\])(?=[\s\S]*print\s*\()/,
       "message": "Use the slice leeks[1:] and then leeks[5:]."
     },
     "hint": "Print leeks[1:] then print(len(leeks[5:]))."
@@ -514,7 +514,7 @@ export const ERRORS_ITEMS = [
     "task": "Make a list {{v:tins}} with at least four words of your choice. Print the last tin using {{fn:len}} minus one. Print a safe slice from position {{n:6}} to the end. Set {{v:record}} to a dictionary with {{s:\"label\"}} set to your own label word. Print the value of the missing key {{s:\"weight\"}} with {{fn:get}} and default {{n:-1}}, then print {{s:\"label:\"}} with the label. Pick your own words.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*len\s*\(\s*tins\s*\))(?=[\s\S]*\.get\s*\()/,
+      "re": /(?=[\s\S]*len\s*\(\s*tins\s*\))(?=[\s\S]*\.get\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Use tins[len(tins) - 1] for the last tin and get() with a default for the missing key."
     },
     "open": true
@@ -643,7 +643,7 @@ export const ERRORS_ITEMS = [
     "task": "Set {{v:marks}} to an empty list. If {{v:marks}} has items, print {{s:\"average:\"}} with the sum divided by the length; otherwise print {{s:\"no marks\"}}. Make {{v:jars}} a list with at least three words of your choice. Print the last jar using {{fn:len}} minus one, then print how many jars there are after the label {{s:\"jars:\"}}. Pick your own jar names.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*if\s+(?:not\s+)?marks\s*:)(?=[\s\S]*len\s*\(\s*jars\s*\))/,
+      "re": /(?=[\s\S]*if\s+(?:not\s+)?marks\s*:)(?=[\s\S]*len\s*\(\s*jars\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Test the empty list with if marks:, then use len(jars) for the last jar and the count."
     },
     "open": true
@@ -672,7 +672,7 @@ export const ERRORS_ITEMS = [
     "task": "Try to open {{s:\"notes.txt\"}}. When the file is not there, print {{out:no notes file}}.",
     "expected": "no notes file",
     "require": {
-      "re": /except\s+FileNotFoundError/,
+      "re": /(?=[\s\S]*open\s*\(\s*["']notes\.txt["']\s*\))(?=[\s\S]*except\s+FileNotFoundError)(?=[\s\S]*print\s*\()/,
       "message": "Catch the error with except FileNotFoundError."
     },
     "hint": "try: handle = open(\"notes.txt\") except FileNotFoundError: print(\"no notes file\")."
@@ -698,13 +698,13 @@ export const ERRORS_ITEMS = [
       "output": "ModuleNotFoundError: jsn\nfix -> {\"name\": \"leek\"}",
       "tip": "The message says No module named 'jsn'. The name in quotes is the one it looked for."
     },
-    "task": "Import json and print the result of {{fn:json.dumps}} on a dictionary with {{s:\"name\"}} set to {{s:\"courgette\"}} as {{out:{\"name\": \"courgette\"} }}.",
+    "task": "Make a dictionary called {{v:record}} with {{s:\"name\"}} set to {{s:\"courgette\"}}. Import {{fn:json}} and print the result of {{fn:json.dumps}} on {{v:record}} as {{out:{\"name\": \"courgette\"} }}.",
     "expected": "{\"name\": \"courgette\"}",
     "require": {
-      "re": /import\s+json/,
+      "re": /(?=[\s\S]*\brecord\s*=\s*\{[^}]*["']name["']\s*:\s*["']courgette["'])(?=[\s\S]*import\s+json)(?=[\s\S]*json\.dumps\s*\(\s*record\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Start with import json."
     },
-    "hint": "Use import json, then print(json.dumps({\"name\": \"courgette\"}))."
+    "hint": "Write record = {\"name\": \"courgette\"}, import json, then print(json.dumps(record))."
   },
   {
     "id": 28,
@@ -772,7 +772,7 @@ export const ERRORS_ITEMS = [
     "task": "Set {{v:scores}} to a list with at least two whole numbers as texts and one bad text of your choice, like {{s:\"18\"}}, {{s:\"n/a\"}} and {{s:\"24\"}}. Loop over {{v:scores}} and try to add {{fn:int}} of each mark to {{v:total}}. On {{fn:ValueError}} print {{s:\"skip\"}} and the mark. After the loop print {{s:\"total:\"}} with {{v:total}}. Then import {{v:json}} and print {{fn:json.dumps}} of a dictionary with {{s:\"team\"}} set to your own team word and {{s:\"total\"}} set to {{v:total}}. Pick your own team and numbers.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*except\s+ValueError)(?=[\s\S]*import\s+json)(?=[\s\S]*json\.dumps\s*\()/,
+      "re": /(?=[\s\S]*except\s+ValueError)(?=[\s\S]*import\s+json)(?=[\s\S]*json\.dumps\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Catch ValueError around int(), then import json and use json.dumps."
     },
     "open": true
@@ -830,7 +830,7 @@ export const ERRORS_ITEMS = [
     "task": "Set {{v:stumble}} to None. Convert it with {{fn:int}} inside a try block. Catch {{fn:ValueError}} and {{fn:TypeError}} together in one except block, set {{v:tumble}} to {{n:9}}, then print {{v:tumble}} as {{out:9}}.",
     "expected": "9",
     "require": {
-      "re": /except\s*\(\s*ValueError\s*,\s*TypeError\s*\)/,
+      "re": /(?=[\s\S]*\bstumble\s*=\s*None)(?=[\s\S]*try\s*:)(?=[\s\S]*int\s*\(\s*stumble\s*\))(?=[\s\S]*except\s*\(\s*ValueError\s*,\s*TypeError\s*\))(?=[\s\S]*tumble\s*=\s*9)(?=[\s\S]*print\s*\(\s*tumble\s*\))/,
       "message": "Put both names in one tuple: except (ValueError, TypeError):"
     },
     "hint": "Use except (ValueError, TypeError): with tumble = 9, then print(tumble)."
@@ -888,7 +888,7 @@ export const ERRORS_ITEMS = [
     "task": "Set {{v:dent}} to {{s:\"oops\"}}. Try converting it with {{fn:int}}; on {{fn:ValueError}} set {{v:scar}} to {{n:0}}. Add a finally block that prints {{out:finished}}.",
     "expected": "finished",
     "require": {
-      "re": /finally\s*:/,
+      "re": /(?=[\s\S]*\bdent\s*=\s*["']oops["'])(?=[\s\S]*try\s*:)(?=[\s\S]*int\s*\(\s*dent\s*\))(?=[\s\S]*except\s+ValueError)(?=[\s\S]*scar\s*=\s*0)(?=[\s\S]*finally\s*:\s*\n\s*print\s*\(\s*["']finished["']\s*\))/,
       "message": "Add the finally block."
     },
     "hint": "Add finally: print(\"finished\") after the except block."
@@ -901,7 +901,7 @@ export const ERRORS_ITEMS = [
     "task": "Set {{v:entry}} to {{fn:None}}. Try converting it with {{fn:int}}; catch {{fn:ValueError}} and {{fn:TypeError}} together in one except block and print {{s:\"not a number\"}}. Set {{v:entry}} to a whole number as text of your choice, like {{s:\"7\"}}. In a second try, convert it and print {{s:\"ready\"}} with the number inside an else block. Add a finally block to the second try that prints {{s:\"check done\"}}. Pick your own number.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*except\s*\(\s*ValueError\s*,\s*TypeError\s*\))(?=[\s\S]*else\s*:)(?=[\s\S]*finally\s*:)/,
+      "re": /(?=[\s\S]*except\s*\(\s*ValueError\s*,\s*TypeError\s*\))(?=[\s\S]*else\s*:)(?=[\s\S]*finally\s*:)(?=[\s\S]*print\s*\()/,
       "message": "Catch ValueError and TypeError together, then use else and finally blocks."
     },
     "open": true
@@ -1019,6 +1019,10 @@ export const ERRORS_ITEMS = [
     "expected": "",
     "hint": "Write answer = \"12\" using your own number text, print answer and type(answer).__name__, then convert it with int and print the number and its type name.",
     "intro": "Pick your own number text and show its type before and after conversion.",
+    "require": {
+      "re": /(?=[\s\S]*\banswer\s*=\s*["'])(?=[\s\S]*type\s*\(\s*answer\s*\)\s*\.__name__)(?=[\s\S]*int\s*\(\s*answer\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Store your number text in answer, print its type, then convert it and print again."
+    },
     "open": true
   },
   {
@@ -1029,7 +1033,7 @@ export const ERRORS_ITEMS = [
     "task": "Use a list {{v:lines}} with at least two good item lines like {{s:\"soap,5\"}} and two bad lines: one with a non-number count and one with no comma. Start {{v:total}} at {{n:0}}. Loop over {{v:lines}}: try to split each line at the comma into {{v:item}} and {{v:qty}} and convert {{v:qty}} with {{fn:int}}; add each good {{v:qty}} to {{v:total}}, and on {{fn:ValueError}} print {{s:\"bad line:\"}} with the line. After the loop print {{s:\"total:\"}} with {{v:total}}. Then set {{v:box}} to a dictionary with {{s:\"item\"}} set to your own item word. Try to read {{s:\"qty\"}} from {{v:box}}; on {{fn:KeyError}} print {{s:\"missing qty\"}}, and in a finally block print {{s:\"audit done\"}}. Finally use an {{fn:assert}} that {{v:total}} is above {{n:0}} with a message of your choice and print {{s:\"checked\"}}. Pick your own items and numbers.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*except\s+ValueError)(?=[\s\S]*except\s+KeyError)(?=[\s\S]*finally\s*:)(?=[\s\S]*assert\s+total\s*(?:>\s*0|>=\s*1))/,
+      "re": /(?=[\s\S]*except\s+ValueError)(?=[\s\S]*except\s+KeyError)(?=[\s\S]*finally\s*:)(?=[\s\S]*assert\s+total\s*(?:>\s*0|>=\s*1))(?=[\s\S]*print\s*\()/,
       "message": "Catch ValueError for bad lines, catch KeyError with finally, then assert that total is above zero."
     },
     "open": true

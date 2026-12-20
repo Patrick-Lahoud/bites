@@ -573,8 +573,8 @@ export const CATEGORIES = [
 ];
 
 const LOADERS = {
-  "basics": () => import("./basics.js?v=204").then((m) => m.BASICS_ITEMS),
-  "intermediate": () => import("./intermediate.js?v=204").then((m) => m.INTERMEDIATE_ITEMS),
+  "basics": () => import("./basics.js?v=205").then((m) => m.BASICS_ITEMS),
+  "intermediate": () => import("./intermediate.js?v=205").then((m) => m.INTERMEDIATE_ITEMS),
   "data": () => import("./data.js?v=160").then((m) => m.DATA_ITEMS),
   "objects": () => import("./objects.js?v=160").then((m) => m.OBJECTS_ITEMS),
   "practice": () => import("./practice.js?v=160").then((m) => m.PRACTICE_ITEMS),
@@ -690,7 +690,7 @@ export function loadUnitMeta(id) {
   }
   let job = META_PENDING.get(id);
   if (!job) {
-    job = import(`./unit-meta/${id}.js?v=204`)
+    job = import(`./unit-meta/${id}.js?v=205`)
       .then((mod) => {
         const meta = normalizeMeta(id, mod && mod.META);
         cat.meta = meta;

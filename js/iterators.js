@@ -55,11 +55,11 @@ export const ITERATORS_ITEMS = [
       "tip": "An iterator signals the end with StopIteration. Catch that error to stop cleanly.",
       "output": "value: x\nstopped: StopIteration\n call        result\n    1             x\n    2 StopIteration\nnumpy: [1, 0]"
     },
-    "task": "Make {{v:it}} with {{fn:iter}} over the list [{{n:7}}, {{n:8}}]. Print both values with {{fn:next}}, then call {{fn:next}} once more inside a try block, catch {{fn:StopIteration}} as {{v:stream}}, and print the error type name. Show {{out:7\\n8\\nstopiteration}}.",
+    "task": "Set {{v:values}} to [{{n:7}}, {{n:8}}]. Make {{v:it}} with {{fn:iter}} over {{v:values}}. Print both values with {{fn:next}}, then call {{fn:next}} once more inside a try block, catch {{fn:StopIteration}} as {{v:stream}}, and print the error type name. Show {{out:7\\n8\\nstopiteration}}.",
     "expected": "7\n8\nstopiteration",
     "hint": "Put the third next(it) call inside try and catch StopIteration as stream.",
     "require": {
-      "re": /except\s+StopIteration/,
+      "re": /(?=[\s\S]*\bvalues\b)(?=[\s\S]*iter\s*\(\s*values\s*\))(?=[\s\S]*except\s+StopIteration)/,
       "message": "Catch StopIteration after the iterator runs out."
     }
   },
@@ -84,11 +84,11 @@ export const ITERATORS_ITEMS = [
       "tip": "A for loop is a polite while loop around next(). It stops when next() raises StopIteration.",
       "output": "for loop: [2, 4, 6]\nby hand: [2, 4, 6]\nsame: True\n step  value\n    1      2\n    2      4\n    3      6\nnumpy: [2, 4, 6]"
     },
-    "task": "Collect the values [{{n:2}}, {{n:5}}, {{n:8}}] into {{v:trickle}} with a for loop and into {{v:flow}} with {{fn:iter}} and a while loop. Stop the while loop by catching {{fn:StopIteration}}, then print both lists and whether they are equal. Show {{out:[2, 5, 8]\\n[2, 5, 8]\\ntrue}}.",
+    "task": "Set {{v:values}} to [{{n:2}}, {{n:5}}, {{n:8}}]. Collect {{v:values}} into {{v:trickle}} with a for loop and into {{v:flow}} with {{fn:iter}} and a while loop. Stop the while loop by catching {{fn:StopIteration}}, then print both lists and whether they are equal. Show {{out:[2, 5, 8]\\n[2, 5, 8]\\ntrue}}.",
     "expected": "[2, 5, 8]\n[2, 5, 8]\ntrue",
     "hint": "Use next(it) inside try and break when StopIteration is raised.",
     "require": {
-      "re": /while\s+True[\s\S]*next\s*\(\s*it\s*\)[\s\S]*except\s+StopIteration/,
+      "re": /(?=[\s\S]*\bvalues\b)(?=[\s\S]*for\s+\w+\s+in\s+values)(?=[\s\S]*while\s+True)(?=[\s\S]*next\s*\(\s*it\s*\))(?=[\s\S]*except\s+StopIteration)/,
       "message": "Read all values by hand with while True, next(it) and except StopIteration."
     }
   },
@@ -117,7 +117,7 @@ export const ITERATORS_ITEMS = [
     "expected": "true\nfalse",
     "hint": "Compare with is. An iterator returns itself, while a list makes a new iterator.",
     "require": {
-      "re": /iter\s*\(\s*it\s*\)\s+is\s+it/,
+      "re": /(?=[\s\S]*iter\s*\(\s*it\s*\)\s+is\s+it)(?=[\s\S]*iter\s*\(\s*items\s*\)\s+is\s+it|\iter\s*\(\s*\w+\s*\)\s+is\s+it)/,
       "message": "Compare iter(it) with it using is."
     }
   },
@@ -273,6 +273,10 @@ export const ITERATORS_ITEMS = [
     },
     "task": "Choose at least three words of your own as a list {{v:items}}. Turn the list into a lazy {{fn:enumerate}} with a start number you choose. Take the first pair with {{fn:next}} and print it. Loop over the same iterator and print each remaining position with its word. Finish with one sentence of your own about your list.",
     "expected": "",
+    "require": {
+      "re": /(?=[\s\S]*enumerate\s*\()(?=[\s\S]*next\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Use enumerate and next, then print each position and word."
+    },
     "hint": "Take one pair with next(it), then use a for loop over the same iterator to get the rest.",
     "intro": "Build lazy enumerate pairs from your own list of things and print them one by one.",
     "open": true
@@ -298,11 +302,11 @@ export const ITERATORS_ITEMS = [
       "tip": "zip takes one item from each side. When the shorter side ends, the whole zip ends.",
       "output": "first: ('pen', 2.5)\nis iterator: True\nnext pair: ('book', 8.0)\nstopped: StopIteration\npairs: [('pen', 2.5), ('book', 8.0)]\nname  price\n pen    2.5\nbook    8.0\nnumpy: [3, 2]"
     },
-    "task": "Set {{v:pairs}} to {{fn:zip}} of [{{s:\"a\"}}, {{s:\"b\"}}, {{s:\"c\"}}] and [{{n:1}}, {{n:2}}]. Print the first pair with {{fn:next}}, then print the rest with {{fn:list}} of {{v:pairs}}, and print the third letter from the longer list. Show {{out:('a', 1)\\n[('b', 2)]\\nc}}.",
+    "task": "Set {{v:letters}} to [{{s:\"a\"}}, {{s:\"b\"}}, {{s:\"c\"}}] and {{v:numbers}} to [{{n:1}}, {{n:2}}]. Set {{v:pairs}} to {{fn:zip}} of {{v:letters}} and {{v:numbers}}. Print the first pair with {{fn:next}}, then print the rest with {{fn:list}} of {{v:pairs}}, and print the third letter from the longer list. Show {{out:('a', 1)\\n[('b', 2)]\\nc}}.",
     "expected": "('a', 1)\n[('b', 2)]\nc",
     "hint": "zip stops when the shorter list ends, so only two pairs come out.",
     "require": {
-      "re": /zip\s*\([\s\S]*next\s*\(\s*pairs\s*\)/,
+      "re": /(?=[\s\S]*\bletters\b)(?=[\s\S]*\bnumbers\b)(?=[\s\S]*zip\s*\(\s*letters\s*,\s*numbers\s*\))(?=[\s\S]*next\s*\(\s*pairs\s*\))/,
       "message": "Use zip, take one pair with next, then list the remaining pairs."
     }
   },
@@ -340,11 +344,11 @@ export const ITERATORS_ITEMS = [
       "tip": "StringIO keeps its text in memory. readline() takes the first line with its newline, and read() takes the rest.",
       "output": "type: StringIO\nfirst line: 'alpha\\n'\nrest: 'beta\\ngamma\\n'\nclosed: False\n      part  length\nfirst line       6\n      rest      11\nnumpy: [6, 11]"
     },
-    "task": "Make {{v:beat}} with {{fn:io.StringIO}} over the text {{s:\"sun\\nmoon\\n\"}}. Read one line with {{fn:readline}} into {{v:tick}} and the rest with {{fn:read}} into {{v:rest}}. Print the stripped tick line, whether {{v:tick}} ends with a newline, the stripped rest, and whether {{v:beat}} is closed before you call {{fn:close}}. Show {{out:sun\\ntrue\\nmoon\\nfalse}}.",
+    "task": "Set {{v:text}} to {{s:\"sun\\nmoon\\n\"}}. Make {{v:beat}} with {{fn:io.StringIO}} over {{v:text}}. Read one line with {{fn:readline}} into {{v:tick}} and the rest with {{fn:read}} into {{v:rest}}. Print the stripped tick line, whether {{v:tick}} ends with a newline, the stripped rest, and whether {{v:beat}} is closed before you call {{fn:close}}. Show {{out:sun\\ntrue\\nmoon\\nfalse}}.",
     "expected": "sun\ntrue\nmoon\nfalse",
     "hint": "Use beat.readline(), then beat.read(), and check beat.closed before beat.close().",
     "require": {
-      "re": /io\.StringIO[\s\S]*readline\s*\([\s\S]*read\s*\(/,
+      "re": /(?=[\s\S]*\btext\b)(?=[\s\S]*io\.StringIO\s*\(\s*text\s*\))(?=[\s\S]*readline\s*\([^)]*\)[\s\S]*read\s*\()(?=[\s\S]*close\s*\(\s*\))/,
       "message": "Use io.StringIO, readline() and read()."
     }
   },
@@ -369,11 +373,11 @@ export const ITERATORS_ITEMS = [
       "tip": "next(f) reads one line and stops with StopIteration after the last line, just like any other iterator.",
       "output": "first: 'alpha\\n'\nsecond: 'beta\\n'\nstopped: StopIteration\nis iterator: True\n line  length\n    1       6\n    2       5\nnumpy: [5, 4]"
     },
-    "task": "Make {{v:chime}} with {{fn:io.StringIO}} over {{s:\"one\\ntwo\\n\"}}. Print the stripped first line with {{fn:next}}, then the stripped second line with {{fn:next}}. Call {{fn:next}} again in a try block and catch {{fn:StopIteration}} as {{v:bell}}; print the error type name. Show {{out:one\\ntwo\\nstopiteration}}.",
+    "task": "Set {{v:text}} to {{s:\"one\\ntwo\\n\"}}. Make {{v:chime}} with {{fn:io.StringIO}} over {{v:text}}. Print the stripped first line with {{fn:next}}, then the stripped second line with {{fn:next}}. Call {{fn:next}} again in a try block and catch {{fn:StopIteration}} as {{v:bell}}; print the error type name. Show {{out:one\\ntwo\\nstopiteration}}.",
     "expected": "one\ntwo\nstopiteration",
     "hint": "A StringIO object is its own line iterator, so next(chime) gives one line.",
     "require": {
-      "re": /next\s*\(\s*chime\s*\)[\s\S]*except\s+StopIteration/,
+      "re": /(?=[\s\S]*\btext\b)(?=[\s\S]*io\.StringIO\s*\(\s*text\s*\))(?=[\s\S]*next\s*\(\s*chime\s*\)[\s\S]*except\s+StopIteration)/,
       "message": "Read lines with next(chime) and catch StopIteration at the end."
     }
   },
@@ -398,11 +402,11 @@ export const ITERATORS_ITEMS = [
       "tip": "The for loop handles next() and StopIteration for you. After the loop, the file-like object has no lines left.",
       "output": "lines: ['pen 2', 'book 8', 'bag 4']\ncount: 3\nempty after pass: True\n  line  length\n pen 2       5\nbook 8       6\n bag 4       5\nnumpy: [5, 6, 5]"
     },
-    "task": "Make {{v:whistle}} with {{fn:io.StringIO}} over {{s:\"rust\\ngreen\\n\"}}. Loop over {{v:whistle}} line by line and print each stripped line with its line number starting at {{n:1}}. Show {{out:1 rust\\n2 green}}.",
+    "task": "Set {{v:text}} to {{s:\"rust\\ngreen\\n\"}}. Make {{v:whistle}} with {{fn:io.StringIO}} over {{v:text}}. Loop over {{v:whistle}} line by line and print each stripped line with its line number starting at {{n:1}}. Show {{out:1 rust\\n2 green}}.",
     "expected": "1 rust\n2 green",
     "hint": "Use enumerate(whistle, start=1) and strip each line.",
     "require": {
-      "re": /for\s+\w+\s*,\s*\w+\s+in\s+enumerate\s*\(\s*whistle/,
+      "re": /(?=[\s\S]*\btext\b)(?=[\s\S]*io\.StringIO\s*\(\s*text\s*\))(?=[\s\S]*for\s+\w+\s*,\s*\w+\s+in\s+enumerate\s*\(\s*whistle\s*,\s*start\s*=\s*1\s*\))/,
       "message": "Loop over whistle with enumerate and start at 1."
     }
   },
@@ -456,11 +460,11 @@ export const ITERATORS_ITEMS = [
       "tip": "The with block closes the StringIO for you. A closed StringIO refuses to read.",
       "output": "text length: 8\nclosed: True\nread after close: ValueError\n      check value\ntext length     8\n     closed  True\nnumpy: [8, 1]"
     },
-    "task": "Make {{v:f}} with {{fn:io.StringIO}} over {{s:\"hi\"}}. Use {{v:f}} in a with block and print what {{fn:read}} returns. After the block, print whether {{v:f}} is closed, then try {{fn:read}} in a try block, catch {{fn:ValueError}} and print its type name. Show {{out:hi\\ntrue\\nvalueerror}}.",
+    "task": "Set {{v:text}} to {{s:\"hi\"}}. Make {{v:f}} with {{fn:io.StringIO}} over {{v:text}}. Use {{v:f}} in a with block and print what {{fn:read}} returns. After the block, print whether {{v:f}} is closed, then try {{fn:read}} in a try block, catch {{fn:ValueError}} and print its type name. Show {{out:hi\\ntrue\\nvalueerror}}.",
     "expected": "hi\ntrue\nvalueerror",
     "hint": "The with block closes f for you. Catch ValueError when reading after close.",
     "require": {
-      "re": /with\s+f[\s\S]*except\s+ValueError/,
+      "re": /(?=[\s\S]*\btext\b)(?=[\s\S]*io\.StringIO\s*\(\s*text\s*\))(?=[\s\S]*with\s+f\b[\s\S]*closed[\s\S]*except\s+ValueError)/,
       "message": "Use with on the StringIO, then catch ValueError after it closes."
     }
   },
@@ -527,11 +531,11 @@ export const ITERATORS_ITEMS = [
       "tip": "When the block raises an error, __exit__ sees its type in exc_type. Returning False passes the error on.",
       "output": "value: inside\nexit error: ValueError\ncaught: ValueError\nclean value: inside\nexit error: none\n  run  caught\nerror    True\nclean   False\nnumpy: [1, 0]"
     },
-    "task": "Write a context manager whose {{fn:__exit__}} receives the error details, prints the error type name when an error reaches it, and returns False. Use it around a block that raises {{fn:ValueError}}, catch {{fn:ValueError}} as {{v:melody}} outside, and print the caught type name. Show {{out:valueerror\\nvalueerror}}.",
+    "task": "Write a context manager class {{v:Guard}} whose {{fn:__exit__}} receives the error details, prints the error type name when an error reaches it, and returns False. Use it around a block that raises {{fn:ValueError}}, catch {{fn:ValueError}} as {{v:melody}} outside, and print the caught type name. Show {{out:valueerror\\nvalueerror}}.",
     "expected": "valueerror\nvalueerror",
     "hint": "Return False from __exit__ so the error continues to the outer except.",
     "require": {
-      "re": /def\s+__exit__\s*\(\s*self\s*,\s*exc_type\s*,\s*exc\s*,\s*tb\s*\)[\s\S]*return\s+False/,
+      "re": /(?=[\s\S]*class\s+Guard)(?=[\s\S]*def\s+__exit__\s*\(\s*self\s*,\s*exc_type\s*,\s*exc\s*,\s*tb\s*\))(?=[\s\S]*return\s+False)(?=[\s\S]*except\s+ValueError)/,
       "message": "Give __exit__ the three error arguments and return False."
     }
   },
@@ -618,7 +622,7 @@ export const ITERATORS_ITEMS = [
     "expected": "['start', 'work', 'end', 'caught']",
     "hint": "The end entry is added before the error reaches the outer except.",
     "require": {
-      "re": /def\s+__exit__[\s\S]*log\.append\s*\(\s*"end"\s*\)[\s\S]*return\s+False/,
+      "re": /(?=[\s\S]*class\s+Step)(?=[\s\S]*def\s+__enter__)(?=[\s\S]*def\s+__exit__[\s\S]*log\.append\s*\(\s*"end"\s*\)[\s\S]*return\s+False)/,
       "message": "Append end in __exit__ and return False so the error is caught outside."
     }
   },
@@ -777,7 +781,7 @@ export const ITERATORS_ITEMS = [
     "expected": "enter outer\nenter inner\nbody\nexit inner\nexit outer",
     "hint": "Managers enter left to right and exit right to left.",
     "require": {
-      "re": /with\s+outer\s*\(\s*\)\s*,\s*inner\s*\(\s*\):/,
+      "re": /(?=[\s\S]*@contextmanager[\s\S]*def\s+outer\s*\([\s\S]*def\s+inner\s*\()(?=[\s\S]*with\s+outer\s*\(\s*\)\s*,\s*inner\s*\(\s*\)\s*:)/,
       "message": "Use both managers on one with line separated by a comma."
     }
   },
@@ -819,7 +823,7 @@ export const ITERATORS_ITEMS = [
     "expected": "pen 2\nbook",
     "hint": "DictReader is an iterator, so next gives the first row dict and a for loop gets the rest.",
     "require": {
-      "re": /csv\.DictReader[\s\S]*next\s*\(\s*reader\s*\)[\s\S]*for\s+\w+\s+in\s+reader/,
+      "re": /(?=[\s\S]*\brhythm\b)(?=[\s\S]*csv\.DictReader\s*\(\s*io\.StringIO\s*\(\s*rhythm\s*\))(?=[\s\S]*next\s*\(\s*reader\s*\)[\s\S]*for\s+\w+\s+in\s+reader)/,
       "message": "Use csv.DictReader, take one row with next, then loop over the remaining rows."
     }
   },
@@ -848,7 +852,7 @@ export const ITERATORS_ITEMS = [
     "expected": "['a', '1']\n['b', '2']\nstopiteration",
     "hint": "csv.reader gives each row as a list of chain values.",
     "require": {
-      "re": /csv\.reader[\s\S]*next\s*\(\s*reader\s*\)[\s\S]*except\s+StopIteration/,
+      "re": /(?=[\s\S]*\bchain\b)(?=[\s\S]*csv\.reader\s*\(\s*io\.StringIO\s*\(\s*chain\s*\))(?=[\s\S]*next\s*\(\s*reader\s*\)[\s\S]*except\s+StopIteration)/,
       "message": "Use csv.reader, take rows with next, and catch StopIteration."
     }
   },
@@ -902,11 +906,11 @@ export const ITERATORS_ITEMS = [
       "tip": "The generator expression keeps no full result list. Each next() call computes the next value on demand.",
       "output": "first: 1\nsecond: 4\nrest: [9, 16]\nall: [1, 4, 9, 16]\ntotal: 30\n number  square\n      1       1\n      2       4\n      3       9\n      4      16\nnumpy: [1, 4, 9, 16]"
     },
-    "task": "Make the generator expression {{v:gen}} that squares each number in [{{n:1}}, {{n:2}}, {{n:3}}, {{n:4}}]. Print the first value with {{fn:next}}, then print the rest with {{fn:list}} of {{v:gen}}, and print whether {{fn:iter}} over {{v:gen}} is {{v:gen}}. Show {{out:1\\n[4, 9, 16]\\ntrue}}.",
+    "task": "Set {{v:numbers}} to [{{n:1}}, {{n:2}}, {{n:3}}, {{n:4}}]. Make the generator expression {{v:gen}} that squares each number in {{v:numbers}}. Print the first value with {{fn:next}}, then print the rest with {{fn:list}} of {{v:gen}}, and print whether {{fn:iter}} over {{v:gen}} is {{v:gen}}. Show {{out:1\\n[4, 9, 16]\\ntrue}}.",
     "expected": "1\n[4, 9, 16]\ntrue",
     "hint": "A generator expression is already an iterator; next consumes one value.",
     "require": {
-      "re": /gen\s*=\s*\([^)]*for\s+\w+\s+in/,
+      "re": /(?=[\s\S]*\bnumbers\b)(?=[\s\S]*gen\s*=\s*\(\s*[^)]*for\s+\w+\s+in\s+numbers\s*\))/,
       "message": "Use a generator expression with for ... in ... and consume it with next and list."
     }
   },
@@ -1034,11 +1038,11 @@ export const ITERATORS_ITEMS = [
       "tip": "The picture is written into a BytesIO buffer, not a disk file. Closing the figure clears it from pyplot before the next item.",
       "output": "summary: {'rows': 3, 'value': 26.0, 'top': 'bag'}\nsaved figure: True\nclosed: True\nlog: ['start chart', 'end chart']\nitem  value\n pen    6.0\nbook    8.0\n bag   12.0\nnumpy max: 12.0"
     },
-    "task": "Make a csv table from {{s:\"item,value\\ntea,3\\njam,5\\nsoap,2\\n\"}} and read rows with {{fn:csv.DictReader}}. Pair each item name with its integer value using {{fn:zip}} and print the pairs. Draw a bar chart with {{fn:ax.bar}}, save it to a {{fn:io.BytesIO}} buffer with {{fn:fig.savefig}}, then close the figure. Print whether the buffer has data and whether the figure is closed. Wrap the chart in a {{fn:contextlib.contextmanager}} section that logs {{s:\"start chart\"}} and {{s:\"end chart\"}} around it, and print the log. Show {{out:[('tea', 3), ('jam', 5), ('soap', 2)]\\nsaved: true\\nclosed: true\\n['start chart', 'end chart']}}.",
+    "task": "Set {{v:csv_text}} to {{s:\"item,value\\ntea,3\\njam,5\\nsoap,2\\n\"}}. Make a csv table from {{v:csv_text}} and read rows with {{fn:csv.DictReader}}. Pair each item name with its integer value using {{fn:zip}} and print the pairs. Draw a bar chart with {{fn:ax.bar}}, save it to a {{fn:io.BytesIO}} buffer with {{fn:fig.savefig}}, then close the figure. Print whether the buffer has data and whether the figure is closed. Wrap the chart in a {{fn:contextlib.contextmanager}} section that logs {{s:\"start chart\"}} and {{s:\"end chart\"}} around it, and print the log. Show {{out:[('tea', 3), ('jam', 5), ('soap', 2)]\\nsaved: true\\nclosed: true\\n['start chart', 'end chart']}}.",
     "expected": "[('tea', 3), ('jam', 5), ('soap', 2)]\nsaved: true\nclosed: true\n['start chart', 'end chart']",
     "hint": "Save the figure to BytesIO with format png, then close it and print the two checks.",
     "require": {
-      "re": /csv\.DictReader[\s\S]*zip[\s\S]*savefig[\s\S]*plt\.close/,
+      "re": /(?=[\s\S]*\bcsv_text\b)(?=[\s\S]*csv\.DictReader[\s\S]*zip[\s\S]*savefig[\s\S]*plt\.close)/,
       "message": "Read csv rows, zip the pairs, draw and save the bar figure to BytesIO, then close it inside the section."
     }
   },

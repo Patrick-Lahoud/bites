@@ -27,10 +27,10 @@ export const FILES_ITEMS = [
       "output": "note.txt saved\nread back: leek",
       "tip": "The text stays in the file after the program stops. A variable does not."
     },
-    "task": "Write {{s:\"fennel\"}} into {{s:\"note.txt\"}} and read it back. Print the text: {{out:fennel}}.",
+    "task": "Set {{v:word}} to {{s:\"fennel\"}}. Write {{v:word}} into {{s:\"note.txt\"}} and read it back. Print the text: {{out:fennel}}.",
     "expected": "fennel",
     "require": {
-      "re": /open\s*\(/,
+      "re": /(?=[\s\S]*open\s*\(\s*["']note\.txt["']\s*,\s*["']w["'])(?=[\s\S]*\.write\s*\(\s*word\s*\))(?=[\s\S]*open\s*\(\s*["']note\.txt["']\s*\)[\s\S]*\.read\s*\()/,
       "message": "Open the file by its name, for example open(\"note.txt\", \"w\")."
     },
     "hint": "with open(\"note.txt\", \"w\") as f: f.write(\"fennel\"), then print(open(\"note.txt\").read())"
@@ -85,10 +85,10 @@ export const FILES_ITEMS = [
       "output": "file closed\nread back: beet",
       "tip": "Text may stay in memory until close() runs. close() is the last step of the job."
     },
-    "task": "Open {{s:\"menu.txt\"}} in write mode with {{fn:open}}, write {{s:\"soup\"}}, and close it with {{fn:close}}. Print the file at the end: {{out:soup}}.",
+    "task": "Set {{v:word}} to {{s:\"soup\"}}. Open {{s:\"menu.txt\"}} in write mode with {{fn:open}}, write {{v:word}}, and close it with {{fn:close}}. Print the file at the end: {{out:soup}}.",
     "expected": "soup",
     "require": {
-      "re": /\.close\s*\(\s*\)/,
+      "re": /(?=[\s\S]*open\s*\(\s*["']menu\.txt["']\s*,\s*["']w["'])(?=[\s\S]*\.write\s*\(\s*word\s*\))(?=[\s\S]*\.close\s*\(\s*\))(?=[\s\S]*open\s*\(\s*["']menu\.txt["']\s*(?:,\s*["']r["'])?\s*\)[\s\S]*\.read\s*\()/,
       "message": "Close the file with f.close()."
     },
     "hint": "f = open(\"menu.txt\", \"w\"); f.write(\"soup\"); f.close(); print(open(\"menu.txt\").read())"
@@ -114,10 +114,10 @@ export const FILES_ITEMS = [
       "output": "turnip\ncabbage",
       "tip": "The indented lines are inside the block. The file closes when the block ends."
     },
-    "task": "Use a with block to write {{s:\"beans\"}} into {{s:\"lunch.txt\"}}, then print the file: {{out:beans}}.",
+    "task": "Set {{v:word}} to {{s:\"beans\"}}. Use a with block to write {{v:word}} into {{s:\"lunch.txt\"}}, then print the file: {{out:beans}}.",
     "expected": "beans",
     "require": {
-      "re": /with\s+open/,
+      "re": /(?=[\s\S]*with\s+open\s*\(\s*["']lunch\.txt["']\s*,\s*["']w["']\s*\))(?=[\s\S]*\.write\s*\(\s*word\s*\))(?=[\s\S]*open\s*\(\s*["']lunch\.txt["']\s*\)[\s\S]*\.read\s*\()/,
       "message": "Start the file work with with open(...) as f:"
     },
     "hint": "with open(\"lunch.txt\", \"w\") as f: f.write(\"beans\"), then print(open(\"lunch.txt\").read())"
@@ -130,7 +130,7 @@ export const FILES_ITEMS = [
     "task": "Use one with block to write two lines of your choice to {{s:\"ticket.txt\"}}, like a gate line and a seat line. Read the file and print both lines. Pick your own two short lines.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*with\s+open\s*\()(?=[\s\S]*["']w["'])(?=[\s\S]*\.write\s*\()/,
+      "re": /(?=[\s\S]*with\s+open\s*\()(?=[\s\S]*["']w["'])(?=[\s\S]*\.write\s*\()(?=[\s\S]*\.read\s*\(\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Write both lines inside one with open(...) block in write mode."
     },
     "open": true
@@ -156,10 +156,10 @@ export const FILES_ITEMS = [
       "output": "11 characters\ncarrot\npumpkin",
       "tip": "read() keeps the newlines. print() adds one more at the end."
     },
-    "task": "Make {{s:\"colors.txt\"}} with {{s:\"crimson\"}}, a newline, then {{s:\"indigo\"}}. Read the whole file with {{fn:read}} and print it: {{out:crimson\\nindigo}}.",
+    "task": "Set {{v:text}} to the two lines {{s:\"crimson\"}} and {{s:\"indigo\"}} with a newline between them. Make {{s:\"colors.txt\"}} with the text {{v:text}}. Read the whole file with {{fn:read}} and print it: {{out:crimson\\nindigo}}.",
     "expected": "crimson\nindigo",
     "require": {
-      "re": /\.read\s*\(\s*\)/,
+      "re": /(?=[\s\S]*\.write\s*\(\s*text\s*\))(?=[\s\S]*\.read\s*\(\s*\))/,
       "message": "Call read() on the open file."
     },
     "hint": "Write \"crimson\\nindigo\" to the file, then print(open(\"colors.txt\").read())."
@@ -185,10 +185,10 @@ export const FILES_ITEMS = [
       "output": "1 parsnip\n2 shallot",
       "tip": "print() adds a newline of its own. end=\"\" stops it, because the line already has one."
     },
-    "task": "Make {{s:\"plan.txt\"}} with {{s:\"read\"}}, a newline, then {{s:\"code\"}}. Loop over its lines and print each one with no extra blank line: {{out:read\\ncode}}.",
+    "task": "Set {{v:text}} to the two lines {{s:\"read\"}} and {{s:\"code\"}} with a newline between them. Make {{s:\"plan.txt\"}} with the text {{v:text}}. Loop over its lines and print each one with no extra blank line: {{out:read\\ncode}}.",
     "expected": "read\ncode",
     "require": {
-      "re": /for\s+\w+\s+in\s+\w+\s*:/,
+      "re": /(?=[\s\S]*\.write\s*\(\s*text\s*\))(?=[\s\S]*for\s+\w+\s+in\s+[\s\S]*print\s*\()/,
       "message": "Loop over the open file: for line in f:"
     },
     "hint": "Open the file and loop with for line in f: print(line, end=\"\")."
@@ -214,10 +214,10 @@ export const FILES_ITEMS = [
       "output": "raw  'celery\\n'\ntrim celery\nraw  'pepper\\n'\ntrim pepper",
       "tip": "Without strip, line is \"celery\\n\" and the compare fails."
     },
-    "task": "Make {{s:\"jobs.txt\"}} with {{s:\"wash\"}} and {{s:\"dry\"}} on separate lines. Loop over it, use {{fn:strip}} on each line, and print each line in capitals with no blank line: {{out:wash\\ndry}}.",
+    "task": "Set {{v:jobs}} to the list holding {{s:\"wash\"}} and {{s:\"dry\"}}. Make {{s:\"jobs.txt\"}} with the jobs on separate lines. Loop over it, use {{fn:strip}} on each line, and print each line in capitals with no blank line: {{out:wash\\ndry}}.",
     "expected": "wash\ndry",
     "require": {
-      "re": /strip\s*\(\s*\)/,
+      "re": /(?=[\s\S]*\bjobs\b)(?=[\s\S]*\.write\s*\()(?=[\s\S]*for\s+\w+\s+in\s+\w+\s*:)(?=[\s\S]*\.strip\s*\(\s*\))/,
       "message": "Trim the newline with line.strip()."
     },
     "hint": "In the loop use print(line.strip().upper())."
@@ -243,10 +243,10 @@ export const FILES_ITEMS = [
       "output": "2 lines\nfirst: squash\nlast : tomato",
       "tip": "Each item still has its newline. strip() cleans one item."
     },
-    "task": "Make {{s:\"names.txt\"}} with {{s:\"squash\"}}, {{s:\"tomato\"}} and {{s:\"bake\"}} on separate lines. Read it with {{fn:readlines}}, print the count, then print the last line with {{fn:strip}}: {{out:3\\nbake}}.",
+    "task": "Set {{v:names}} to the list holding {{s:\"squash\"}}, {{s:\"tomato\"}} and {{s:\"bake\"}}. Make {{s:\"names.txt\"}} with the names on separate lines. Read it with {{fn:readlines}}, print the count, then print the last line with {{fn:strip}}: {{out:3\\nbake}}.",
     "expected": "3\nbake",
     "require": {
-      "re": /readlines\s*\(\s*\)/,
+      "re": /(?=[\s\S]*\bnames\b)(?=[\s\S]*\.readlines\s*\(\s*\))(?=[\s\S]*len\s*\()(?=[\s\S]*\.strip\s*\(\s*\))/,
       "message": "Call readlines() to get the list of lines."
     },
     "hint": "lines = open(\"names.txt\").readlines(), then print(len(lines)) and print(lines[-1].strip())."
@@ -259,7 +259,7 @@ export const FILES_ITEMS = [
     "task": "Write {{s:\"trips.txt\"}} with three lines of your own. Each line must be a name word and a whole number, like {{s:\"nia 4\"}}. Read them with {{fn:readlines}}, print the line count, then add all three numbers with {{fn:int}} and print the total after {{s:\"total\"}}. Pick your own names and numbers.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*\.readlines\s*\(\s*\))(?=[\s\S]*\bint\s*\()/,
+      "re": /(?=[\s\S]*open\s*\([^)]*["']trips\.txt["'])(?=[\s\S]*\.readlines\s*\(\s*\))(?=[\s\S]*\bint\s*\()/,
       "message": "Use readlines() to read all three lines, then add the numbers with int()."
     },
     "open": true
@@ -314,10 +314,10 @@ export const FILES_ITEMS = [
       "output": "before: kale\nafter : courgette",
       "tip": "Use \"a\" when you want to keep the old text."
     },
-    "task": "Write {{s:\"old\"}} into {{s:\"memo.txt\"}} with mode {{s:\"w\"}}. Open it again with mode {{s:\"w\"}}, write {{s:\"new\"}}, and print the file: {{out:new}}.",
+    "task": "Set {{v:first}} to {{s:\"old\"}} and {{v:second}} to {{s:\"new\"}}. Write {{v:first}} into {{s:\"memo.txt\"}} with mode {{s:\"w\"}}. Open it again with mode {{s:\"w\"}}, write {{v:second}}, and print the file: {{out:new}}.",
     "expected": "new",
     "require": {
-      "re": /open\s*\([^)]*["']w["']/,
+      "re": /(?=[\s\S]*\bfirst\b)(?=[\s\S]*\bsecond\b)(?=[\s\S]*open\s*\(\s*["']memo\.txt["']\s*,\s*["']w["'][\s\S]*open\s*\(\s*["']memo\.txt["']\s*,\s*["']w["'])(?=[\s\S]*\.read\s*\(\s*\))/,
       "message": "Use the mode \"w\" in open()."
     },
     "hint": "Use with open(\"memo.txt\", \"w\") twice; the second write replaces the first."
@@ -343,10 +343,10 @@ export const FILES_ITEMS = [
       "output": "start\nchard\nbroccoli",
       "tip": "With \"a\" the file is made if it is missing. With \"w\" it is emptied."
     },
-    "task": "Make {{s:\"log.txt\"}} with {{s:\"day one\"}} and a newline using mode {{s:\"w\"}}. Add {{s:\"day two\"}} and a newline with mode {{s:\"a\"}}, then print the file: {{out:day one\\nday two}}.",
+    "task": "Set {{v:first}} to {{s:\"day one\"}} and {{v:second}} to {{s:\"day two\"}}. Make {{s:\"log.txt\"}} with {{v:first}} and a newline using mode {{s:\"w\"}}. Add {{v:second}} and a newline with mode {{s:\"a\"}}, then print the file: {{out:day one\\nday two}}.",
     "expected": "day one\nday two",
     "require": {
-      "re": /["']a["']/,
+      "re": /(?=[\s\S]*\bfirst\b)(?=[\s\S]*\bsecond\b)(?=[\s\S]*["']a["'])(?=[\s\S]*\.read\s*\(\s*\))/,
       "message": "Use the mode \"a\" for the second write."
     },
     "hint": "First with \"w\" write \"day one\\n\"; then with \"a\" write \"day two\\n\". Print the whole file."
@@ -372,10 +372,10 @@ export const FILES_ITEMS = [
       "output": "w: leek\na: leek\nspinach\nr: leek\nspinach",
       "tip": "\"b\" after the letter means bytes: \"rb\", \"wb\". Plain text needs no b."
     },
-    "task": "Write {{s:\"quince\"}} into {{s:\"fruit.txt\"}} using mode {{s:\"w\"}}. Then open it with mode {{s:\"r\"}}, read it, and print it: {{out:quince}}.",
+    "task": "Set {{v:word}} to {{s:\"quince\"}}. Write {{v:word}} into {{s:\"fruit.txt\"}} using mode {{s:\"w\"}}. Then open it with mode {{s:\"r\"}}, read it, and print it: {{out:quince}}.",
     "expected": "quince",
     "require": {
-      "re": /open\s*\([^)]*["']r["']/,
+      "re": /(?=[\s\S]*\bword\b)(?=[\s\S]*open\s*\(\s*["']fruit\.txt["']\s*,\s*["']w["'])(?=[\s\S]*open\s*\(\s*["']fruit\.txt["']\s*,\s*["']r["'])/,
       "message": "Open the second time with the mode \"r\"."
     },
     "hint": "Write the word first; then with open(\"fruit.txt\", \"r\") as f: print(f.read())."
@@ -388,7 +388,7 @@ export const FILES_ITEMS = [
     "task": "Write your own draft word and a newline to {{s:\"notes.txt\"}} with mode {{s:\"w\"}}. Then open it with mode {{s:\"a\"}} and add your own final word and a newline. Read both lines with {{fn:readlines}} and print each line after {{s:\"> \"}}. Pick your own two words.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*["']w["'])(?=[\s\S]*["']a["'])(?=[\s\S]*readlines\s*\(\s*\))/,
+      "re": /(?=[\s\S]*open\s*\([^)]*["']w["'])(?=[\s\S]*open\s*\([^)]*["']a["'])(?=[\s\S]*readlines\s*\(\s*\))/,
       "message": "Open with mode \"w\" first, then mode \"a\", and read the lines with readlines()."
     },
     "open": true
@@ -414,10 +414,10 @@ export const FILES_ITEMS = [
       "output": "missing.txt: no file yet\nnow: made it",
       "tip": "open() raises the error at once, before any read."
     },
-    "task": "Try to read {{s:\"ghost.txt\"}} with {{fn:open}}. Catch {{v:FileNotFoundError}} and print {{s:\"missing note\"}}: {{out:missing note}}.",
+    "task": "Set {{v:path}} to {{s:\"ghost.txt\"}} and {{v:message}} to {{s:\"missing note\"}}. Try to read {{v:path}} with {{fn:open}}. Catch {{v:FileNotFoundError}} and print {{v:message}}: {{out:missing note}}.",
     "expected": "missing note",
     "require": {
-      "re": /except\s+FileNotFoundError/,
+      "re": /(?=[\s\S]*try\s*:)(?=[\s\S]*except\s+FileNotFoundError)(?=[\s\S]*print\s*\(\s*message\s*\))/,
       "message": "Catch the error with except FileNotFoundError:"
     },
     "hint": "Use try: open(\"ghost.txt\") and except FileNotFoundError: print(\"missing note\")."
@@ -443,10 +443,10 @@ export const FILES_ITEMS = [
       "output": "path: notes/day.txt\nbeet\nfennel",
       "tip": "os.path.join puts the right slash between the parts on any computer."
     },
-    "task": "Import {{v:os}}. Make the folder {{s:\"logs\"}}, build the path to {{s:\"logs/app.txt\"}} with {{fn:os.path.join}}, and write {{s:\"started\"}} into it. Print the path, then print the text: {{out:logs/app.txt\\nstarted}}.",
+    "task": "Set {{v:folder}} to {{s:\"logs\"}}, {{v:filename}} to {{s:\"app.txt\"}} and {{v:text}} to {{s:\"started\"}}. Import {{v:os}}. Make the folder, build the path with {{fn:os.path.join}} from {{v:folder}} and {{v:filename}}, and write {{v:text}} into it. Print the path, then print the text: {{out:logs/app.txt\\nstarted}}.",
     "expected": "logs/app.txt\nstarted",
     "require": {
-      "re": /os\.path\.join/,
+      "re": /(?=[\s\S]*import\s+os\b)(?=[\s\S]*os\.path\.join\s*\(\s*folder\s*,\s*filename\s*\))(?=[\s\S]*\.write\s*\(\s*text\s*\))/,
       "message": "Build the path with os.path.join."
     },
     "hint": "os.makedirs(\"logs\", exist_ok=True), path = os.path.join(\"logs\", \"app.txt\"), then write and print."
@@ -472,10 +472,10 @@ export const FILES_ITEMS = [
       "output": "turnip   3\ncabbage  5\ntotal 8",
       "tip": "Reading it back finds mistakes in the text you wrote."
     },
-    "task": "Write {{s:\"rust 4\"}} and {{s:\"cobalt 6\"}} on separate lines in {{s:\"pairs.txt\"}}. Read the file, cut the text into lines with {{fn:splitlines}}, and print the list: {{out:['rust 4', 'cobalt 6']}}.",
+    "task": "Set {{v:text}} to the two lines {{s:\"rust 4\"}} and {{s:\"cobalt 6\"}} with a newline between them. Write {{v:text}} to {{s:\"pairs.txt\"}}. Read the file, cut the text into lines with {{fn:splitlines}}, and print the list: {{out:['rust 4', 'cobalt 6']}}.",
     "expected": "['rust 4', 'cobalt 6']",
     "require": {
-      "re": /splitlines|\.split\s*\(/,
+      "re": /(?=[\s\S]*\.write\s*\(\s*text\s*\))(?=[\s\S]*\.splitlines\s*\(\s*\))/,
       "message": "Cut the text into lines with splitlines()."
     },
     "hint": "Write both lines first, then print(open(\"pairs.txt\").read().splitlines())."
@@ -501,10 +501,10 @@ export const FILES_ITEMS = [
       "output": "3 lines\n1 carrot\n2 pumpkin\n3 chips",
       "tip": "An empty file has no lines. One line with a newline counts as one."
     },
-    "task": "{{s:\"t.txt\"}} holds {{s:\"claret\"}}, {{s:\"navy\"}}, {{s:\"green\"}} and {{s:\"gold\"}} on separate lines. Read it, count the lines with {{fn:len}}, and print the count: {{out:4}}.",
+    "task": "Set {{v:colors}} to the list holding {{s:\"claret\"}}, {{s:\"navy\"}}, {{s:\"green\"}} and {{s:\"gold\"}}. Write the colors on separate lines to {{s:\"t.txt\"}}. Read it, count the lines with {{fn:len}}, and print the count: {{out:4}}.",
     "expected": "4",
     "require": {
-      "re": /len\s*\(/,
+      "re": /(?=[\s\S]*\bcolors\b)(?=[\s\S]*\.write\s*\()(?=[\s\S]*len\s*\()(?=[\s\S]*(?:\.splitlines|\.readlines)\s*\(\s*\))/,
       "message": "Count the list of lines with len()."
     },
     "hint": "Write the file, then print(len(open(\"t.txt\").read().splitlines()))."
@@ -545,6 +545,10 @@ export const FILES_ITEMS = [
     },
     "task": "Write your own two short lines of words to {{s:\"words.txt\"}}. Read the file, split the text into words with {{fn:split}}, and print the word count with a short label of your choice.",
     "expected": "",
+    "require": {
+      "re": /(?=[\s\S]*open\s*\([^)]*["']words\.txt["'])(?=[\s\S]*\.write\s*\()(?=[\s\S]*\.read\s*\(\s*\))(?=[\s\S]*\.split\s*\(\s*\))(?=[\s\S]*len\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Write two lines to words.txt, read them back, split the text and print the word count."
+    },
     "hint": "Pick any words you like. Write two lines, then print len(text.split()).",
     "intro": "Put your own words in a file and count them.",
     "open": true
@@ -573,7 +577,7 @@ export const FILES_ITEMS = [
     "task": "Write a few foods you like to {{s:\"foods.txt\"}}, one per line, using a loop. Print the file at the end.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*with\s+open\s*\()(?=[\s\S]*for\s+\w+\s+in\s+\w+\s*:)(?=[\s\S]*print\s*\()/,
+      "re": /(?=[\s\S]*with\s+open\s*\()(?=[\s\S]*\.write\s*\()(?=[\s\S]*for\s+\w+\s+in\s+\w+\s*:)(?=[\s\S]*print\s*\()/,
       "message": "Use a with open(...) block and a for loop, then print the file."
     },
     "hint": "Make a list of foods, loop over it, write each with a newline inside with open(\"foods.txt\", \"w\") as f:, then print the file.",
@@ -629,10 +633,10 @@ export const FILES_ITEMS = [
       "output": "3 names\n- fennel\n- aubergine\n- chips",
       "tip": "The list comes back in the same order it was written."
     },
-    "task": "Write {{s:\"one\"}} and {{s:\"two\"}} on separate lines to {{s:\"steps.txt\"}}, then read the file with {{fn:splitlines}} and print the list: {{out:['one', 'two']}}.",
+    "task": "Set {{v:steps}} to the list holding {{s:\"one\"}} and {{s:\"two\"}}. Write them on separate lines to {{s:\"steps.txt\"}}, then read the file with {{fn:splitlines}} and print the list: {{out:['one', 'two']}}.",
     "expected": "['one', 'two']",
     "require": {
-      "re": /splitlines\s*\(\s*\)/,
+      "re": /(?=[\s\S]*\bsteps\b)(?=[\s\S]*\.splitlines\s*\(\s*\))/,
       "message": "Read the list with splitlines()."
     },
     "hint": "Write both lines first, then print(open(\"steps.txt\").read().splitlines())."
@@ -645,7 +649,7 @@ export const FILES_ITEMS = [
     "task": "Make a list called {{v:trees}} with at least three words of your choice. Join them with newlines using {{fn:join}}, write the text to {{s:\"trees.txt\"}}, read it back into a list with {{fn:splitlines}}, and print the count then the first name after the label {{s:\"first:\"}}. Pick your own tree names.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*\.join\s*\()(?=[\s\S]*splitlines\s*\(\s*\))/,
+      "re": /(?=[\s\S]*\btrees\b)(?=[\s\S]*\.join\s*\()(?=[\s\S]*open\s*\([^)]*["']w["'])(?=[\s\S]*\.write\s*\()(?=[\s\S]*splitlines\s*\(\s*\))/,
       "message": "Use join with newlines and splitlines() to read the names back."
     },
     "open": true
@@ -671,10 +675,10 @@ export const FILES_ITEMS = [
       "output": "kale   3\ncourgette  5",
       "tip": "The first line often holds the field names."
     },
-    "task": "Make {{s:\"prices.csv\"}} with two rows: {{s:\"tea,2\"}} and {{s:\"cake,5\"}}. Loop over the lines, split each on the comma with {{fn:split}}, and print the name and price: {{out:tea 2\\ncake 5}}.",
+    "task": "Set {{v:rows}} to the list holding {{s:\"tea,2\"}} and {{s:\"cake,5\"}}. Make {{s:\"prices.csv\"}} with the rows on separate lines. Loop over the lines, split each on the comma with {{fn:split}}, and print the name and price: {{out:tea 2\\ncake 5}}.",
     "expected": "tea 2\ncake 5",
     "require": {
-      "re": /split\s*\(\s*["'],["']\s*\)/,
+      "re": /(?=[\s\S]*\brows\b)(?=[\s\S]*for\s+\w+\s+in\s+[^\n]*:)(?=[\s\S]*\.split\s*\(\s*["'],["']\s*\))/,
       "message": "Split each line on the comma with split(\",\")."
     },
     "hint": "Write both CSV lines, then for line in open(\"prices.csv\"): name, price = line.strip().split(\",\"); print(name, price)."
@@ -700,10 +704,10 @@ export const FILES_ITEMS = [
       "output": "name    size\nchard     3\nbroccoli    5\ntotal 8",
       "tip": "The fields arrive as text. Use int(row[1]) for a number."
     },
-    "task": "{{s:\"prices.csv\"}} has {{s:\"tea,2\"}} and {{s:\"cake,5\"}}. Read it with {{fn:csv.reader}} and print each row as a list: {{out:['tea', '2']\\n['cake', '5']}}.",
+    "task": "Set {{v:rows}} to the CSV rows {{s:\"tea,2\"}} and {{s:\"cake,5\"}}. Make {{s:\"prices.csv\"}} with those rows. Read it with {{fn:csv.reader}} and print each row as a list: {{out:['tea', '2']\\n['cake', '5']}}.",
     "expected": "['tea', '2']\n['cake', '5']",
     "require": {
-      "re": /csv\.reader\s*\(/,
+      "re": /(?=[\s\S]*\brows\b)(?=[\s\S]*csv\.reader\s*\()/,
       "message": "Read the rows with csv.reader(f)."
     },
     "hint": "Create the file, import csv, then for row in csv.reader(f): print(row)."
@@ -729,10 +733,10 @@ export const FILES_ITEMS = [
       "output": "file says:\nname,size\nleek,3\nspinach,5",
       "tip": "newline=\"\" stops an extra blank line on some computers."
     },
-    "task": "Create {{s:\"prices.csv\"}} with {{fn:csv.writer}}, writing the rows {{s:\"tea\"}} with {{n:2}} and {{s:\"cake\"}} with {{n:5}}. Print the file: {{out:tea,2\\ncake,5}}.",
+    "task": "Set {{v:rows}} to the rows {{s:\"tea\"}} with {{n:2}} and {{s:\"cake\"}} with {{n:5}}. Create {{s:\"prices.csv\"}} with {{fn:csv.writer}}, writing {{v:rows}}. Print the file: {{out:tea,2\\ncake,5}}.",
     "expected": "tea,2\ncake,5",
     "require": {
-      "re": /writerow\s*\(/,
+      "re": /(?=[\s\S]*\brows\b)(?=[\s\S]*csv\.writer\s*\()(?=[\s\S]*\.writerow\s*\()/,
       "message": "Write each row with writer.writerow([...])."
     },
     "hint": "Open the file with newline=\"\", make writer = csv.writer(f), then writer.writerow([\"tea\", 2]) and writer.writerow([\"cake\", 5]). Print the file with strip()."
@@ -758,10 +762,10 @@ export const FILES_ITEMS = [
       "output": "beet = 3 turnips\nfennel = 5 turnips",
       "tip": "The values are still text. Convert a value when you need a number."
     },
-    "task": "{{s:\"prices.csv\"}} has a header row {{s:\"name,price\"}}, then {{s:\"tea,2\"}} and {{s:\"cake,5\"}}. Read it with {{fn:csv.DictReader}} and print only each name: {{out:tea\\ncake}}.",
+    "task": "Set {{v:rows}} to the rows {{s:\"tea\"}} with {{n:2}} and {{s:\"cake\"}} with {{n:5}}. Make {{s:\"prices.csv\"}} with a header row {{s:\"name,price\"}}, then write {{v:rows}}. Read it with {{fn:csv.DictReader}} and print only each name: {{out:tea\\ncake}}.",
     "expected": "tea\ncake",
     "require": {
-      "re": /DictReader/,
+      "re": /(?=[\s\S]*\brows\b)(?=[\s\S]*DictReader)/,
       "message": "Read the rows with csv.DictReader(f)."
     },
     "hint": "Create the file, import csv, then for row in csv.DictReader(f): print(row[\"name\"])."
@@ -858,10 +862,10 @@ export const FILES_ITEMS = [
       "output": "2 carrots\n- parsnip\n- cabbage",
       "tip": "json keeps the types: a number stays a number, true becomes True."
     },
-    "task": "{{s:\"fruit.json\"}} holds three names: {{s:\"peach\"}}, {{s:\"quince\"}} and {{s:\"fig\"}}. Load it with {{fn:json.load}} and print each name: {{out:peach\\nquince\\nfig}}.",
+    "task": "Set {{v:names}} to the list holding {{s:\"peach\"}}, {{s:\"quince\"}} and {{s:\"fig\"}}. Write it as JSON to {{s:\"fruit.json\"}}. Load it with {{fn:json.load}} and print each name: {{out:peach\\nquince\\nfig}}.",
     "expected": "peach\nquince\nfig",
     "require": {
-      "re": /json\.load\s*\(/,
+      "re": /(?=[\s\S]*\bnames\b)(?=[\s\S]*json\.dump\s*\()(?=[\s\S]*json\.load\s*\()/,
       "message": "Read the list with json.load."
     },
     "hint": "Write the JSON list first, load it with names = json.load(open(\"fruit.json\")), then loop and print each name."
@@ -958,10 +962,10 @@ export const FILES_ITEMS = [
       "output": "3 names\n1 squash\n2 shallot\n3 chips",
       "tip": "If the file holds bad json, json.load raises JSONDecodeError."
     },
-    "task": "{{s:\"tools.json\"}} holds three tool names: {{s:\"hammer\"}}, {{s:\"saw\"}} and {{s:\"drill\"}}. Load it with {{fn:json.load}}, print the count, then print the last name: {{out:3\\ndrill}}.",
+    "task": "Set {{v:tools}} to the list holding {{s:\"hammer\"}}, {{s:\"saw\"}} and {{s:\"drill\"}}. Write it as JSON to {{s:\"tools.json\"}}. Load it with {{fn:json.load}}, print the count, then print the last name: {{out:3\\ndrill}}.",
     "expected": "3\ndrill",
     "require": {
-      "re": /json\.load\s*\(/,
+      "re": /(?=[\s\S]*\btools\b)(?=[\s\S]*json\.dump\s*\()(?=[\s\S]*json\.load\s*\()/,
       "message": "Load the list with json.load."
     },
     "hint": "Write the JSON list first, then tools = json.load(open(\"tools.json\")); print(len(tools)); print(tools[-1])."
@@ -987,10 +991,10 @@ export const FILES_ITEMS = [
       "output": "now: ['fennel', 'pepper']",
       "tip": "The second dump replaces the file, which is what you want: one list, one file."
     },
-    "task": "{{s:\"tools.json\"}} holds the list with just {{s:\"hammer\"}}. Load it, append {{s:\"file\"}}, write it back with {{fn:json.dump}}, and print the file: {{out:[\"hammer\", \"file\"]}}.",
+    "task": "Set {{v:tools}} to the list holding {{s:\"hammer\"}} and {{v:extra}} to {{s:\"file\"}}. Write {{v:tools}} as JSON to {{s:\"tools.json\"}}, load it, append {{v:extra}}, write it back with {{fn:json.dump}}, and print the file: {{out:[\"hammer\", \"file\"]}}.",
     "expected": "[\"hammer\", \"file\"]",
     "require": {
-      "re": /append\s*\(/,
+      "re": /(?=[\s\S]*\btools\b)(?=[\s\S]*\bextra\b)(?=[\s\S]*\.append\s*\(\s*extra\s*\))(?=[\s\S]*json\.dump\s*\()/,
       "message": "Add the name with tools.append(...)."
     },
     "hint": "tools = json.load(open(\"tools.json\")); tools.append(\"file\"); dump it back, then print the file."

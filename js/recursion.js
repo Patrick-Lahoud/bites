@@ -505,7 +505,7 @@ export const REC_ITEMS = [
     "expected": "limit: 1000\nleave room for calls",
     "hint": "Write import sys, then print(\"limit:\", sys.getrecursionlimit()) and print(\"leave room for calls\").",
     "require": {
-      "re": /(?=[\s\S]*import\s+sys)(?=[\s\S]*getrecursionlimit)(?=[\s\S]*"limit:")(?=[\s\S]*leave room for calls)/,
+      "re": /(?=[\s\S]*import\s+sys)(?=[\s\S]*print\s*\(\s*["']limit:["']\s*,\s*sys\.getrecursionlimit\s*\(\s*\)\s*\))(?=[\s\S]*print\s*\(\s*["']leave room for calls["']\s*\))/,
       "message": "Import sys, print the recursion limit, then print the caution line."
     }
   },

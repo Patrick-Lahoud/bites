@@ -1,7 +1,3 @@
-// Objects: classes, one small step at a time.
-// Same shape as the other categories: 33 lessons, a challenge every 4 or 5
-// lessons, and the exit ticket last. Every lesson adds one reference sheet item.
-
 export const OBJECTS_ITEMS = [
   {
     "id": 1,
@@ -15,11 +11,7 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "A class is a plan. It groups its own code in one place. Making the plan does not make a thing.",
-      "steps": [
-        "Write class, then a name with a capital letter, then a colon.",
-        "Indent the body by 4 spaces.",
-        "pass means the body is empty for now."
-      ],
+      "steps": ["Write class, then a name with a capital letter, then a colon.", "Indent the body by 4 spaces.", "pass means the body is empty for now."],
       "code": "class Turnip:\n    pass\n\n\nclass Basket:\n    pass\n\n\nprint(\"two plans ready\")",
       "output": "two plans ready",
       "tip": "The name of a class starts with a capital letter. It is a habit python people share."
@@ -27,8 +19,8 @@ export const OBJECTS_ITEMS = [
     "task": "Make an empty class called {{v:Jar}} with {{v:pass}}, then print {{out:jar plan}}.",
     "expected": "jar plan",
     "require": {
-      "re": /class\s+Jar\s*:/,
-      "message": "Write class Jar: with an indented pass."
+      "re": /(?=[\s\S]*class\s+Jar\s*:\s*\n\s*pass)(?=[\s\S]*print\s*\(\s*["']jar plan["']\s*\))/,
+      "message": "Write class Jar: with an indented pass, then print jar plan."
     },
     "hint": "Write class Jar: then an indented pass. Put the print at the left edge."
   },
@@ -44,11 +36,7 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "Calling a class makes an object. The class is the plan. The object is the thing.",
-      "steps": [
-        "Write the class name and empty brackets.",
-        "Save the object in a variable.",
-        "type() shows which class made it."
-      ],
+      "steps": ["Write the class name and empty brackets.", "Save the object in a variable.", "type() shows which class made it."],
       "code": "class Leek:\n    pass\n\n\none = Leek()\ntwo = Leek()\nprint(type(one))\nprint(\"two objects\")",
       "output": "<class '__main__.Leek'>\ntwo objects",
       "tip": "You can make many objects from one class. Each call gives a new one."
@@ -56,8 +44,8 @@ export const OBJECTS_ITEMS = [
     "task": "Make a class {{v:Basket}} with {{v:pass}}. Make one object in a variable called {{v:kettle}} and print {{fn:type}} of it to show {{out:<class '__main__.basket'>}}.",
     "expected": "<class '__main__.basket'>",
     "require": {
-      "re": /kettle\s*=\s*Basket\s*\(\s*\)/,
-      "message": "Make the object with kettle = Basket()."
+      "re": /(?=[\s\S]*class\s+Basket\s*:\s*\n\s*pass)(?=[\s\S]*\bkettle\s*=\s*Basket\s*\(\s*\))(?=[\s\S]*print\s*\(\s*type\s*\(\s*kettle\s*\)\s*\))/,
+      "message": "Make class Basket with pass, set kettle = Basket(), then print(type(kettle))."
     },
     "hint": "Write kettle = Basket(), then print(type(kettle))."
   },
@@ -73,11 +61,7 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "A method is a job that belongs to the object. You write it like a function inside the class, and self comes first.",
-      "steps": [
-        "Write def and the method name inside the class.",
-        "Put self first in the brackets.",
-        "Call it on an object: one.hello()"
-      ],
+      "steps": ["Write def and the method name inside the class.", "Put self first in the brackets.", "Call it on an object: one.hello()"],
       "code": "class Beet:\n    def hello(self):\n        print(\"hi beet\")\n\n    def bye(self):\n        print(\"bye beet\")\n\n\none = Beet()\none.hello()\none.bye()",
       "output": "hi beet\nbye beet",
       "tip": "self means this object. Python fills it in for you when you call the method."
@@ -102,11 +86,7 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "__init__ is the setup method. It runs once, when the object is made. Inside it, self.size = 3 gives the object an attribute.",
-      "steps": [
-        "Write def __init__(self): inside the class.",
-        "Indent the attribute line by 8 spaces.",
-        "Write self.size = 3 to store the value on the object."
-      ],
+      "steps": ["Write def __init__(self): inside the class.", "Indent the attribute line by 8 spaces.", "Write self.size = 3 to store the value on the object."],
       "code": "class Carrot:\n    def __init__(self):\n        self.size = 3\n\n\none = Carrot()\ntwo = Carrot()\nprint(f\"one {one.size}\")\nprint(f\"two {two.size}\")",
       "output": "one 3\ntwo 3",
       "tip": "self.size makes the value part of the object. A plain size = 3 would be a lost local name."
@@ -127,8 +107,8 @@ export const OBJECTS_ITEMS = [
     "task": "Make a class {{v:Kettle}} whose {{fn:__init__}} sets {{v:self.cups}} to a whole number you choose. Add a method {{fn:report}} that takes {{v:self}} and uses {{fn:print}} to show {{s:\"kettle holds\"}} and the stored value on one line. Make one kettle and call {{fn:report}} on it. Pick your own number.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*class\s+Kettle\s*:)(?=[\s\S]*self\.cups\s*=\s*\d+)(?=[\s\S]*def\s+report\s*\(\s*self\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Set self.cups to your number in __init__ and add report(self) that prints the line."
+      "re": /(?=[\s\S]*class\s+Kettle\s*:)(?=[\s\S]*def\s+__init__\s*\(\s*self\s*(?:,\s*\w+\s*=\s*\d+)?\s*\))(?=[\s\S]*self\.cups\s*=\s*\d+)(?=[\s\S]*def\s+report\s*\(\s*self\s*\))(?=[\s\S]*print\s*\([^)]*kettle holds)(?=[\s\S]*\.report\s*\(\s*\))/,
+      "message": "Set self.cups in __init__, add report(self) that prints \"kettle holds\" with self.cups, and call report()."
     },
     "open": true
   },
@@ -144,11 +124,7 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "You can give the setup method a value. Write a name after self, then pass a value in the brackets: Parsnip(5).",
-      "steps": [
-        "Write def __init__(self, size):",
-        "Set self.size = size inside it.",
-        "Make the object with a value: Parsnip(5)"
-      ],
+      "steps": ["Write def __init__(self, size):", "Set self.size = size inside it.", "Make the object with a value: Parsnip(5)"],
       "code": "class Parsnip:\n    def __init__(self, size):\n        self.size = size\n\n\nfor size in (2, 4, 6):\n    one = Parsnip(size)\n    print(f\"parsnip {one.size}\")",
       "output": "parsnip 2\nparsnip 4\nparsnip 6",
       "tip": "The name after self is a normal argument. The value you pass in arrives there."
@@ -173,11 +149,7 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "A method can read the attributes of its own object with self.",
-      "steps": [
-        "Write a method with self first.",
-        "Read the value with self.size.",
-        "Print it or use it in the method."
-      ],
+      "steps": ["Write a method with self first.", "Read the value with self.size.", "Print it or use it in the method."],
       "code": "class Celery:\n    def __init__(self, size):\n        self.size = size\n\n    def show(self):\n        print(f\"size {self.size}\")\n\n\nfor size in (3, 4, 5):\n    Celery(size).show()",
       "output": "size 3\nsize 4\nsize 5",
       "tip": "self.size works in every method. The value lives on the object, not in the method."
@@ -202,11 +174,7 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "A method can change the object. Assign to self.size and the new value stays.",
-      "steps": [
-        "Read the old value with self.size.",
-        "Add to it and assign it back.",
-        "Call the method, then read the attribute again."
-      ],
+      "steps": ["Read the old value with self.size.", "Add to it and assign it back.", "Call the method, then read the attribute again."],
       "code": "class Squash:\n    def __init__(self, size):\n        self.size = size\n\n    def grow(self):\n        self.size = self.size + 1\n\n\none = Squash(3)\nfor step in range(3):\n    one.grow()\n    print(one.size)",
       "output": "4\n5\n6",
       "tip": "The change stays on the object. Call grow() twice and the size goes up twice."
@@ -231,11 +199,7 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "A method can hand a value back with return. You use the answer where you called it.",
-      "steps": [
-        "Write return and the value inside the method.",
-        "Call the method with a dot.",
-        "Save or print the answer."
-      ],
+      "steps": ["Write return and the value inside the method.", "Call the method with a dot.", "Save or print the answer."],
       "code": "class Fennel:\n    def __init__(self, size):\n        self.size = size\n\n    def twice(self):\n        return self.size * 2\n\n\nfor size in (2, 4, 6):\n    one = Fennel(size)\n    print(f\"{size} -> {one.twice()}\")",
       "output": "2 -> 4\n4 -> 8\n6 -> 12",
       "tip": "return hands a value back. print only shows it. Pick one for each job."
@@ -256,8 +220,8 @@ export const OBJECTS_ITEMS = [
     "task": "Make a class {{v:Parcel}} that takes {{v:grams}} in {{fn:__init__}} and stores it. Add {{fn:stamp}} that adds {{n:3}} to the stored grams. Add {{fn:postage}} that returns the stored grams times {{n:5}}. Pick your own starting grams and call {{fn:stamp}} at least twice. Print {{fn:postage}} after {{s:\"postage:\"}}. Use your own numbers.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*class\s+Parcel\s*:)(?=[\s\S]*self\.grams\s*=\s*grams)(?=[\s\S]*def\s+stamp\s*\(\s*self\s*\))(?=[\s\S]*def\s+postage\s*\(\s*self\s*\))(?=[\s\S]*return\s+self\.grams\s*\*)/,
-      "message": "Add stamp(self) that adds 3 and postage(self) that returns self.grams times 5."
+      "re": /(?=[\s\S]*class\s+Parcel\s*:)(?=[\s\S]*def\s+__init__\s*\(\s*self\s*,\s*grams\s*\))(?=[\s\S]*self\.grams\s*=\s*grams)(?=[\s\S]*def\s+stamp\s*\(\s*self\s*\))(?=[\s\S]*self\.grams\s*(?:\+=\s*3|=\s*self\.grams\s*\+\s*3|=\s*3\s*\+\s*self\.grams))(?=[\s\S]*def\s+postage\s*\(\s*self\s*\))(?=[\s\S]*return\s+(?:self\.grams\s*\*\s*5|5\s*\*\s*self\.grams))(?=[\s\S]*postage:)(?=[\s\S]*print\s*\()/,
+      "message": "Store grams, add 3 in stamp(self), return grams * 5 in postage(self), call stamp at least twice, and print postage: with postage()."
     },
     "open": true
   },
@@ -273,11 +237,7 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "One class can make many objects. Each object keeps its own values.",
-      "steps": [
-        "Make two objects from the same class.",
-        "Change one attribute on one object.",
-        "Read both. They are different."
-      ],
+      "steps": ["Make two objects from the same class.", "Change one attribute on one object.", "Read both. They are different."],
       "code": "class Kale:\n    def __init__(self, size):\n        self.size = size\n\n    def grow(self):\n        self.size = self.size + 1\n\n\na = Kale(3)\nflask = Kale(9)\na.grow()\nprint(f\"a {a.size}\")\nprint(f\"b {flask.size}\")",
       "output": "a 4\nb 9",
       "tip": "The class is one plan. Every object has its own copy of the attributes."
@@ -302,11 +262,7 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "An argument can have a default. Then the object works with a value or without one.",
-      "steps": [
-        "Write = 3 after the argument name.",
-        "Chard() uses 3.",
-        "Chard(9) uses 9."
-      ],
+      "steps": ["Write = 3 after the argument name.", "Chard() uses 3.", "Chard(9) uses 9."],
       "code": "class Chard:\n    def __init__(self, size=3):\n        self.size = size\n\n\na = Chard()\nmortar = Chard(9)\nprint(f\"default {a.size}\")\nprint(f\"given {mortar.size}\")",
       "output": "default 3\ngiven 9",
       "tip": "Default values keep the simple call short."
@@ -331,11 +287,7 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "An object can hold many values. Set each one in __init__ and read each one with self.",
-      "steps": [
-        "Put two names after self.",
-        "Set self.name and self.size on separate lines.",
-        "Pass the values in the same order as the names."
-      ],
+      "steps": ["Put two names after self.", "Set self.name and self.size on separate lines.", "Pass the values in the same order as the names."],
       "code": "class Turnip:\n    def __init__(self, name, size):\n        self.name = name\n        self.size = size\n\n    def line(self):\n        print(f\"{self.name}: {self.size}\")\n\n\nleek = Turnip(\"leek\", 3)\nfennel = Turnip(\"fennel\", 5)\nleek.line()\nfennel.line()",
       "output": "leek: 3\nfennel: 5",
       "tip": "The order of the values must match the order of the names."
@@ -360,11 +312,7 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "You have built records as dictionaries. An object can hold the same record. The class names the fields in one place.",
-      "steps": [
-        "The dictionary used keys: row[\"name\"].",
-        "The object uses attributes: one.name.",
-        "The class writes the field names once, in __init__."
-      ],
+      "steps": ["The dictionary used keys: row[\"name\"].", "The object uses attributes: one.name.", "The class writes the field names once, in __init__."],
       "code": "class Leek:\n    def __init__(self, name, size):\n        self.name = name\n        self.size = size\n\n\nrow = {\"name\": \"beet\", \"size\": 3}\none = Leek(\"beet\", 3)\nprint(row[\"name\"], row[\"size\"])\nprint(one.name, one.size)",
       "output": "beet 3\nbeet 3",
       "tip": "Objects and dictionaries hold the same data. Objects also bring their own methods."
@@ -372,8 +320,8 @@ export const OBJECTS_ITEMS = [
     "task": "Make a class {{v:Snack}} with {{v:name}} and {{v:grams}} stored in {{fn:__init__}}. Make one snack for your favourite food and print its name.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*class\s+Snack\s*:)(?=[\s\S]*print\s*\()/,
-      "message": "Make class Snack and print the snack name."
+      "re": /(?=[\s\S]*class\s+Snack\s*:)(?=[\s\S]*def\s+__init__\s*\(\s*self\s*,\s*name\s*,\s*grams\s*\))(?=[\s\S]*self\.name\s*=\s*name)(?=[\s\S]*self\.grams\s*=\s*grams)(?=[\s\S]*print\s*\()/,
+      "message": "Store name and grams in __init__, make a snack, and print its name."
     },
     "hint": "Write class Snack: with def __init__(self, name, grams): self.name = name and self.grams = grams. Then print(one.name).",
     "open": true
@@ -390,11 +338,7 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "A method is not the only way to change an attribute. You can assign to it from outside with a dot.",
-      "steps": [
-        "Write the object name, a dot, the attribute.",
-        "Assign a new value with =.",
-        "Read it back to check."
-      ],
+      "steps": ["Write the object name, a dot, the attribute.", "Assign a new value with =.", "Read it back to check."],
       "code": "class Beet:\n    def __init__(self, size):\n        self.size = size\n\n\none = Beet(3)\nprint(\"before\", one.size)\none.size = 9\nprint(\"after\", one.size)",
       "output": "before 3\nafter 9",
       "tip": "This works, but a method is safer when the value must pass a check."
@@ -415,8 +359,8 @@ export const OBJECTS_ITEMS = [
     "task": "Make a class {{v:Banner}} whose {{fn:__init__}} takes {{v:text}} and a {{v:width}} with a default whole number of your choice. Make {{v:short}} from a word you choose alone, and {{v:long}} from a second word with a width you choose. Change {{v:long.width}} from outside to a new number. Print two lines, each with the text and width. Use your own words and numbers.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*class\s+Banner\s*:)(?=[\s\S]*def\s+__init__\s*\(\s*self\s*,\s*\w+\s*,\s*\w+\s*=\s*\d+\s*\))(?=[\s\S]*\.width\s*=\s*\d+)/,
-      "message": "Give width a default number in __init__ and set long.width from outside."
+      "re": /(?=[\s\S]*class\s+Banner\s*:)(?=[\s\S]*def\s+__init__\s*\(\s*self\s*,\s*text\s*,\s*width\s*=\s*\d+\s*\))(?=[\s\S]*self\.text\s*=\s*text)(?=[\s\S]*self\.width\s*=\s*width)(?=[\s\S]*\.width\s*=\s*\d+)(?=[\s\S]*print\s*\()/,
+      "message": "Give width a default number in __init__, store text and width, and change a banner width from outside."
     },
     "open": true
   },
@@ -432,11 +376,7 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "One method can call another. Write self.other() inside the first method.",
-      "steps": [
-        "Write self, a dot, the other method name.",
-        "Add its brackets.",
-        "The answer comes back like any return value."
-      ],
+      "steps": ["Write self, a dot, the other method name.", "Add its brackets.", "The answer comes back like any return value."],
       "code": "class Carrot:\n    def __init__(self, size):\n        self.size = size\n\n    def twice(self):\n        return self.size * 2\n\n    def show(self):\n        print(f\"twice {self.twice()}\")\n\n\nfor size in (3, 4):\n    Carrot(size).show()",
       "output": "twice 6\ntwice 8",
       "tip": "self.twice() runs the other method on the same object. It reads the same attributes."
@@ -461,11 +401,7 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "A method can take a value, just like a function. Put the name after self, then pass the value in the call.",
-      "steps": [
-        "Write the name after self: def grow(self, by):",
-        "Use by inside the method.",
-        "Pass a value in the call: one.grow(2)"
-      ],
+      "steps": ["Write the name after self: def grow(self, by):", "Use by inside the method.", "Pass a value in the call: one.grow(2)"],
       "code": "class Parsnip:\n    def __init__(self, size):\n        self.size = size\n\n    def grow(self, by):\n        self.size = self.size + by\n\n\none = Parsnip(1)\nfor by in (1, 2, 3):\n    one.grow(by)\n    print(f\"+{by} -> {one.size}\")",
       "output": "+1 -> 2\n+2 -> 4\n+3 -> 7",
       "tip": "self is always first. Your own values come after it."
@@ -490,11 +426,7 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "Objects are values too. You can keep them in a list, like numbers or dictionaries.",
-      "steps": [
-        "Put objects inside square brackets.",
-        "Get one with its position.",
-        "Read an attribute with a dot."
-      ],
+      "steps": ["Put objects inside square brackets.", "Get one with its position.", "Read an attribute with a dot."],
       "code": "class Celery:\n    def __init__(self, name, size):\n        self.name = name\n        self.size = size\n\n\nturnips = [Celery(\"turnip\", 3), Celery(\"cabbage\", 5)]\nprint(turnips[0].name, turnips[0].size)\nprint(turnips[1].name, turnips[1].size)",
       "output": "turnip 3\ncabbage 5",
       "tip": "turnips[1].name reads the name of the second object."
@@ -519,11 +451,7 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "A for loop works on a list of objects. Each turn gives you one object.",
-      "steps": [
-        "Write for one in leeks:",
-        "Inside the loop, read attributes with a dot.",
-        "Print one value per line."
-      ],
+      "steps": ["Write for one in leeks:", "Inside the loop, read attributes with a dot.", "Print one value per line."],
       "code": "class Squash:\n    def __init__(self, name, size):\n        self.name = name\n        self.size = size\n\n\nleeks = [Squash(\"carrot\", 3), Squash(\"pumpkin\", 5)]\nfor one in leeks:\n    print(f\"{one.name:6} {'#' * one.size}\")",
       "output": "carrot   ###\npumpkin  #####",
       "tip": "The loop name holds the whole object, not a number."
@@ -548,11 +476,7 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "sorted() sorts objects with key=. Give it a small function that returns the one value to sort by.",
-      "steps": [
-        "Write a function that takes an object and returns a value.",
-        "Pass it with key=size_of.",
-        "The list comes back in order."
-      ],
+      "steps": ["Write a function that takes an object and returns a value.", "Pass it with key=size_of.", "The list comes back in order."],
       "code": "class Fennel:\n    def __init__(self, name, size):\n        self.name = name\n        self.size = size\n\n\ndef size_of(one):\n    return one.size\n\n\nbeets = [Fennel(\"shallot\", 5), Fennel(\"parsnip\", 3), Fennel(\"new\", 4)]\nprint(\"before\")\nfor one in beets:\n    print(f\" {one.name} {one.size}\")\nprint(\"sorted\")\nfor one in sorted(beets, key=size_of):\n    print(f\" {one.name} {one.size}\")",
       "output": "before\n shallot 5\n parsnip 3\n new 4\nsorted\n parsnip 3\n new 4\n shallot 5",
       "tip": "key= says which value to look at. sorted() does the rest."
@@ -573,8 +497,8 @@ export const OBJECTS_ITEMS = [
     "task": "Make a class {{v:Runner}} with {{v:name}} and {{v:laps}} stored in {{fn:__init__}}. Add {{fn:add}} taking {{v:self}} and {{v:extra}} that adds {{v:extra}} to laps. Pick your own three runner names and lap counts. Call {{fn:add}} on one runner with extra laps of your choice, sort all runners by laps with {{fn:sorted}} and a key function, then print each name and laps. Use your own names and numbers.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*class\s+Runner\s*:)(?=[\s\S]*def\s+add\s*\(\s*self\s*,\s*\w+\s*\))(?=[\s\S]*sorted\s*\([^)]*key\s*=)/,
-      "message": "Add add(self, extra) and sort the runners with a key function."
+      "re": /(?=[\s\S]*class\s+Runner\s*:)(?=[\s\S]*def\s+__init__\s*\(\s*self\s*,\s*name\s*,\s*laps\s*\))(?=[\s\S]*self\.name\s*=\s*name)(?=[\s\S]*self\.laps\s*=\s*laps)(?=[\s\S]*def\s+add\s*\(\s*self\s*,\s*\w+\s*\))(?=[\s\S]*self\.laps\s*(?:\+=\s*\w+|=\s*self\.laps\s*\+\s*\w+))(?=[\s\S]*sorted\s*\([^)]*key\s*=)/,
+      "message": "Store name and laps, add extra to laps in add(self, extra), and sort the runners with sorted(..., key=...)."
     },
     "open": true
   },
@@ -590,11 +514,7 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "By default, print shows a strange line with an address. A __str__ method replaces it with your own text.",
-      "steps": [
-        "Write def __str__(self): inside the class.",
-        "Return the text you want.",
-        "print(one) now shows that text."
-      ],
+      "steps": ["Write def __str__(self): inside the class.", "Return the text you want.", "print(one) now shows that text."],
       "code": "class Kale:\n    def __init__(self, size):\n        self.size = size\n\n    def __str__(self):\n        return f\"Kale {self.size}\"\n\n\nfor size in (3, 4, 5):\n    print(Kale(size))",
       "output": "Kale 3\nKale 4\nKale 5",
       "tip": "The default line looks like <__main__.Kale object at 0x...>. __str__ fixes that."
@@ -619,11 +539,7 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "Classes are usually kept at the top of a file, above the code that uses them. A docstring under the class line describes the class in one line.",
-      "steps": [
-        "Put the class first, with a blank line after it.",
-        "Add a short text in triple quotes as the first line of the body.",
-        "Read it later with Chard.__doc__."
-      ],
+      "steps": ["Put the class first, with a blank line after it.", "Add a short text in triple quotes as the first line of the body.", "Read it later with Chard.__doc__."],
       "code": "class Chard:\n    \"\"\"One sweetcorn.\"\"\"\n\n    def __init__(self, size):\n        self.size = size\n\n\nprint(Chard.__doc__)\nprint(Chard(4).size)",
       "output": "One sweetcorn.\n4",
       "tip": "The docstring sits inside the class, so it is indented 4 spaces."
@@ -631,8 +547,8 @@ export const OBJECTS_ITEMS = [
     "task": "Make a class {{v:Rock}} with the docstring {{s:\"A solid plan.\"}} as its first line. Print {{v:Rock.__doc__}} to show {{out:a solid plan.}}.",
     "expected": "a solid plan.",
     "require": {
-      "re": /"""\s*A solid plan\.\s*"""/,
-      "message": "Put \"\"\"A solid plan.\"\"\" as the first line inside the class."
+      "re": /(?=[\s\S]*class\s+Rock\s*:[\s\S]*"""\s*A solid plan\.\s*""")(?=[\s\S]*print\s*\(\s*Rock\s*\.\s*__doc__\s*\))/,
+      "message": "Put \"\"\"A solid plan.\"\"\" as the first line inside Rock, then print(Rock.__doc__)."
     },
     "hint": "Put the triple-quoted line first inside Rock, then print(Rock.__doc__)."
   },
@@ -648,11 +564,7 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "An object can hold a list. Set an empty list in __init__, then add to it with a method.",
-      "steps": [
-        "Set self.items = [] in __init__.",
-        "Add a method that appends a value.",
-        "Read the list with one.items."
-      ],
+      "steps": ["Set self.items = [] in __init__.", "Add a method that appends a value.", "Read the list with one.items."],
       "code": "class Pantry:\n    def __init__(self):\n        self.items = []\n\n    def add(self, my_carton):\n        self.items.append(my_carton)\n\n\none = Pantry()\none.add(\"celery\")\none.add(\"pepper\")\none.add(\"new\")\nprint(one.items)\nprint(len(one.items))",
       "output": "['celery', 'pepper', 'new']\n3",
       "tip": "Each object gets its own list. A second Pantry starts empty."
@@ -677,11 +589,7 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "A method can measure the list it holds. Use len() inside the method and return the answer.",
-      "steps": [
-        "Write a method with self first.",
-        "Use len(self.items) inside it.",
-        "Return the number."
-      ],
+      "steps": ["Write a method with self first.", "Use len(self.items) inside it.", "Return the number."],
       "code": "class Pantry:\n    def __init__(self):\n        self.items = []\n\n    def add(self, name):\n        self.items.append(name)\n\n    def count(self):\n        return len(self.items)\n\n\none = Pantry()\nfor name in (\"squash\", \"tomato\", \"new\"):\n    one.add(name)\n    print(f\"{name}: {one.count()}\")",
       "output": "squash: 1\ntomato: 2\nnew: 3",
       "tip": "len() counts the list at the moment you call the method."
@@ -706,11 +614,7 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "A method can answer a question. Return the test itself, and the answer is True or False.",
-      "steps": [
-        "Write the test after return: name in self.items",
-        "Call the method in print or in an if.",
-        "The answer is a boolean."
-      ],
+      "steps": ["Write the test after return: name in self.items", "Call the method in print or in an if.", "The answer is a boolean."],
       "code": "class Pantry:\n    def __init__(self):\n        self.items = [\"fennel\", \"aubergine\"]\n\n    def has(self, name):\n        return name in self.items\n\n\none = Pantry()\nfor name in (\"fennel\", \"chips\", \"aubergine\"):\n    print(f\"{name} {one.has(name)}\")",
       "output": "fennel True\nchips False\naubergine True",
       "tip": "You can use the answer in an if: if one.has(\"fennel\"):"
@@ -748,11 +652,7 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "Data lessons started with lines like kale,3. A class can take the whole line and split it in __init__.",
-      "steps": [
-        "Take the line as the argument.",
-        "Split it inside __init__.",
-        "Save each field as an attribute, with int() for numbers."
-      ],
+      "steps": ["Take the line as the argument.", "Split it inside __init__.", "Save each field as an attribute, with int() for numbers."],
       "code": "class Turnip:\n    def __init__(self, line):\n        name, size = line.split(\",\")\n        self.name = name\n        self.size = int(size)\n\n\nfor line in (\"kale,3\", \"courgette,5\"):\n    one = Turnip(line)\n    print(f\"{one.name} {one.size}\")",
       "output": "kale 3\ncourgette 5",
       "tip": "The split and int() work exactly as they did in the Data lessons."
@@ -777,11 +677,7 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "A class can refuse a bad value. Check it in __init__ and raise an error. try/except at the call keeps the program running.",
-      "steps": [
-        "Write a test at the top of __init__.",
-        "Raise ValueError with a short message.",
-        "Catch it with try/except where you make the object."
-      ],
+      "steps": ["Write a test at the top of __init__.", "Raise ValueError with a short message.", "Catch it with try/except where you make the object."],
       "code": "class Leek:\n    def __init__(self, size):\n        if size < 0:\n            raise ValueError(\"size must be 0 or more\")\n        self.size = size\n\n\nfor size in (3, -1):\n    try:\n        print(Leek(size).size)\n    except ValueError:\n        print(\"bad size\")",
       "output": "3\nbad size",
       "tip": "raise stops the setup. The object is never made."
@@ -806,11 +702,7 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "A class can keep a count for all its objects. Write the number on the class, then add 1 in __init__.",
-      "steps": [
-        "Write made = 0 inside the class, outside any method.",
-        "In __init__, add 1 with Beet.made = Beet.made + 1.",
-        "Read it as Beet.made."
-      ],
+      "steps": ["Write made = 0 inside the class, outside any method.", "In __init__, add 1 with Beet.made = Beet.made + 1.", "Read it as Beet.made."],
       "code": "class Beet:\n    made = 0\n\n    def __init__(self, size):\n        self.size = size\n        Beet.made = Beet.made + 1\n\n\nfor size in (3, 5, 7):\n    Beet(size)\n    print(f\"made {Beet.made}\")",
       "output": "made 1\nmade 2\nmade 3",
       "tip": "Beet.made belongs to the class. A plain made = 0 inside a method would not."
@@ -835,11 +727,7 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "Programs often use two classes together. One object can hold another object as an attribute.",
-      "steps": [
-        "Make the small class first.",
-        "Pass an object of it to the second class.",
-        "Read it with self.carrot.name."
-      ],
+      "steps": ["Make the small class first.", "Pass an object of it to the second class.", "Read it with self.carrot.name."],
       "code": "class Carrot:\n    def __init__(self, name, size):\n        self.name = name\n        self.size = size\n\n\nclass Basket:\n    def __init__(self, carrot):\n        self.carrot = carrot\n\n    def line(self):\n        print(f\"{self.carrot.name} {self.carrot.size}\")\n\n\nbasket = Basket(Carrot(\"chard\", 3))\nbasket.line()\nBasket(Carrot(\"broccoli\", 5)).line()",
       "output": "chard 3\nbroccoli 5",
       "tip": "self.carrot is an object. A dot after it reads its attributes."
@@ -847,8 +735,8 @@ export const OBJECTS_ITEMS = [
     "task": "Make a class {{v:Author}} that stores {{v:name}}. Make a class {{v:Book}} that takes an author object and {{v:title}}, and add {{fn:line}} to print the author name, the word wrote and the title. Make a book with author {{s:\"ada\"}} and title {{s:\"notes\"}}, then call {{fn:line}} to show {{out:ada wrote notes}}.",
     "expected": "ada wrote notes",
     "require": {
-      "re": /(?=[\s\S]*class\s+Book\s*:)(?=[\s\S]*self\.author\.name)/,
-      "message": "Add class Book and read the author name with self.author.name."
+      "re": /(?=[\s\S]*class\s+Author\s*:)(?=[\s\S]*self\.name\s*=\s*name)(?=[\s\S]*class\s+Book\s*:)(?=[\s\S]*def\s+line\s*\(\s*self\s*\))(?=[\s\S]*self\.author\.name)(?=[\s\S]*self\.title)/,
+      "message": "Add class Book with line(self) that prints self.author.name and self.title."
     },
     "hint": "In line write print(f\"{self.author.name} wrote {self.title}\"). Call Book(Author(\"ada\"), \"notes\").line()."
   },
@@ -864,11 +752,7 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "Data lessons ended with summary dictionaries. An object can build one for you.",
-      "steps": [
-        "Write a method that returns a dictionary.",
-        "Use self.attributes as the values.",
-        "json.dumps can write the result."
-      ],
+      "steps": ["Write a method that returns a dictionary.", "Use self.attributes as the values.", "json.dumps can write the result."],
       "code": "import json\n\n\nclass Parsnip:\n    def __init__(self, name, size):\n        self.name = name\n        self.size = size\n\n    def summary(self):\n        return {\"name\": self.name, \"size\": self.size}\n\n\nfor name, size in ((\"leek\", 3), (\"spinach\", 5)):\n    print(json.dumps(Parsnip(name, size).summary()))",
       "output": "{\"name\": \"leek\", \"size\": 3}\n{\"name\": \"spinach\", \"size\": 5}",
       "tip": "The keys and values come straight from the object."
@@ -889,8 +773,8 @@ export const OBJECTS_ITEMS = [
     "task": "Make a class {{v:Tool}} with a class value {{v:made}} of {{n:0}}. Its {{fn:__init__}} takes a line with a name and a whole number separated by a comma, splits it into {{v:label}} and {{v:stock}}, changes stock with {{fn:int}}, adds {{n:1}} to the class {{v:made}}, and raises {{fn:ValueError}} if stock is less than {{n:0}}. Add {{fn:summary}} returning a dictionary with both fields. Pick your own tool name and stock number. Make one tool from your line, print {{fn:json.dumps}} of its summary, then print {{v:Tool.made}}. Use your own values.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*class\s+Tool\s*:)(?=[\s\S]*\.split\s*\(\s*["'],["']\s*\))(?=[\s\S]*int\s*\()(?=[\s\S]*raise\s+ValueError)(?=[\s\S]*json\.dumps)/,
-      "message": "Build Tool with split, int, the ValueError check, summary and json.dumps."
+      "re": /(?=[\s\S]*class\s+Tool\s*:)(?=[\s\S]*\bmade\s*=\s*0)(?=[\s\S]*def\s+__init__\s*\(\s*self\s*,\s*\w+\s*\))(?=[\s\S]*\.split\s*\(\s*["'],["']\s*\))(?=[\s\S]*int\s*\()(?=[\s\S]*raise\s+ValueError)(?=[\s\S]*made\s*(?:\+=\s*1|=\s*[\w.]*made\s*\+\s*1))(?=[\s\S]*def\s+summary\s*\(\s*self\s*\))(?=[\s\S]*json\s*\.\s*dumps)/,
+      "message": "Build Tool with split, int, the ValueError check, made + 1, summary() and json.dumps."
     },
     "open": true
   },
@@ -906,20 +790,16 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "Python has ready-made classes. Counter counts how often each item appears.",
-      "steps": [
-        "Write from collections import Counter.",
-        "Pass a list to Counter().",
-        "most_common(1) gives the top item and its count."
-      ],
+      "steps": ["Write from collections import Counter.", "Pass a list to Counter().", "most_common(1) gives the top item and its count."],
       "code": "from collections import Counter\n\nvotes = Counter([\"fennel\", \"beet\", \"fennel\", \"chips\", \"fennel\"])\nfor main_kettle, count in votes.most_common():\n    print(f\"{main_kettle:6} {'#' * count} {count}\")",
       "output": "fennel  ### 3\nbeet   # 1\nchips  # 1",
       "tip": "You could count with a dictionary and a loop. Counter does that work for you."
     },
-    "task": "Use {{fn:Counter}} from the {{v:collections}} module on the list with {{s:\"apricot\"}}, {{s:\"quince\"}}, {{s:\"apricot\"}}, {{s:\"apricot\"}} and {{s:\"quince\"}}. Print the top item with {{fn:most_common}} and {{n:1}} as {{out:[('apricot', 3)]}}.",
+    "task": "Set {{v:words}} to [\"apricot\", \"quince\", \"apricot\", \"apricot\", \"quince\"]. Use {{fn:Counter}} from the {{v:collections}} module on words. Print the top item with {{fn:most_common}} and {{n:1}}. Exact output: {{out:[('apricot', 3)]}}.",
     "expected": "[('apricot', 3)]",
     "require": {
-      "re": /(?=[\s\S]*from\s+collections\s+import\s+Counter)(?=[\s\S]*most_common\s*\(\s*1\s*\))/,
-      "message": "Import Counter and print counts.most_common(1)."
+      "re": /(?=[\s\S]*\bwords\s*=\s*\[)(?=[\s\S]*from\s+collections\s+import\s+Counter)(?=[\s\S]*Counter\s*\(\s*words\s*\))(?=[\s\S]*most_common\s*\(\s*1\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Import Counter, count words with Counter(words), and print most_common(1)."
     },
     "hint": "Write from collections import Counter, counts = Counter(words), then print(counts.most_common(1))."
   },
@@ -935,11 +815,7 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "A method can filter its own rows. Make an empty list, add the matching rows, and return the list.",
-      "steps": [
-        "Make an empty list inside the method.",
-        "Loop over self.rows with an if.",
-        "Append what passes, then return the list."
-      ],
+      "steps": ["Make an empty list inside the method.", "Loop over self.rows with an if.", "Append what passes, then return the list."],
       "code": "class Pantry:\n    def __init__(self):\n        self.rows = []\n\n    def add(self, name, main_skillet):\n        self.rows.append({\"name\": name, \"size\": main_skillet})\n\n    def big(self):\n        keep = []\n        for main_ladle in self.rows:\n            if main_ladle[\"size\"] > 3:\n                keep.append(main_ladle[\"name\"])\n        return keep\n\none = Pantry()\none.add(\"turnip\", 3)\none.add(\"cabbage\", 5)\nprint(one.big())",
       "output": "['cabbage']",
       "tip": "The filter is the same one you wrote in the Data lessons. It now lives in a class."
@@ -964,11 +840,7 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "max() with key= finds the row with the biggest value, not the biggest text.",
-      "steps": [
-        "Write a function that returns the value to compare.",
-        "Pass it with key=size_of.",
-        "Read the field you want from the answer."
-      ],
+      "steps": ["Write a function that returns the value to compare.", "Pass it with key=size_of.", "Read the field you want from the answer."],
       "code": "def size_of(row):\n    return row[\"size\"]\n\nclass Pantry:\n    def __init__(self):\n        self.rows = []\n\n    def add(self, name, main_peeler):\n        self.rows.append({\"name\": name, \"size\": main_peeler})\n\n    def biggest(self):\n        return max(self.rows, key=size_of)[\"name\"]\n\none = Pantry()\none.add(\"carrot\", 3)\none.add(\"pumpkin\", 5)\nprint(one.biggest())",
       "output": "pumpkin",
       "tip": "max() gives one row. Add [\"name\"] at the end to take the field you need."
@@ -993,11 +865,7 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "Two objects can hold the same values and still be two objects. Compare their attributes, not the objects.",
-      "steps": [
-        "Read one attribute from each object.",
-        "Compare them with ==.",
-        "The answer is True or False."
-      ],
+      "steps": ["Read one attribute from each object.", "Compare them with ==.", "The answer is True or False."],
       "code": "class Celery:\n    def __init__(self, size):\n        self.size = size\n\n\na = Celery(3)\nb = Celery(3)\nmain_saucepan = Celery(5)\nprint(a.size == b.size)\nprint(a == b)\nprint(a.size == main_saucepan.size)",
       "output": "True\nFalse\nFalse",
       "tip": "a == b is False because they are not the same object. a.size == b.size is True."
@@ -1022,11 +890,7 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "You can build your own small tool: a class that keeps rows, adds them up and prints one report line.",
-      "steps": [
-        "Keep the rows in self.rows.",
-        "Add a method that walks the rows and returns the total.",
-        "Print it in another method with self.total()."
-      ],
+      "steps": ["Keep the rows in self.rows.", "Add a method that walks the rows and returns the total.", "Print it in another method with self.total()."],
       "code": "class Squash:\n    def __init__(self, name, size):\n        self.name = name\n        self.size = size\nclass Pantry:\n    def __init__(self):\n        self.rows = []\n    def add(self, squash):\n        self.rows.append(squash)\n    def total(self):\n        total = 0\n        for main_tureen in self.rows:\n            total = total + main_tureen.size\n        return total\npantry = Pantry()\npantry.add(Squash(\"parsnip\", 3))\npantry.add(Squash(\"shallot\", 5))\nprint(\"total\", pantry.total())",
       "output": "total 8",
       "tip": "All the pieces are yours now: a class, a list of records, a loop, return and an f-string."
@@ -1034,8 +898,8 @@ export const OBJECTS_ITEMS = [
     "task": "Make a class {{v:Budget}} with {{v:self.rows}} as an empty list, an {{fn:add}} method for a name and cost, a {{fn:total}} method that adds the costs, and a {{fn:line}} method that prints the word total and the total. Add two items of your own and print the line.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*class\s+Budget\s*:)(?=[\s\S]*def\s+add\s*\(\s*self\s*,\s*\w+\s*,\s*\w+\s*\))(?=[\s\S]*def\s+total\s*\(\s*self\s*\))(?=[\s\S]*def\s+line\s*\(\s*self\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Build class Budget with add, total and line, then print the line."
+      "re": /(?=[\s\S]*class\s+Budget\s*:)(?=[\s\S]*self\.rows\s*=\s*\[\s*\])(?=[\s\S]*def\s+add\s*\(\s*self\s*,\s*\w+\s*,\s*\w+\s*\))(?=[\s\S]*self\.rows\s*\.\s*append\s*\()(?=[\s\S]*def\s+total\s*\(\s*self\s*\))(?=[\s\S]*def\s+line\s*\(\s*self\s*\))(?=[\s\S]*self\.total\s*\(\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Keep rows as an empty list, append in add, sum costs in total, and print total with self.total() in line."
     },
     "hint": "Keep rows as dictionaries, sum the costs in total, and have line print f\"total {self.total()}\".",
     "open": true
@@ -1048,8 +912,8 @@ export const OBJECTS_ITEMS = [
     "task": "Make two classes. {{v:Part}} takes a line with a name and a whole number separated by a comma, splits it into {{v:name}} and {{v:count}}, changes the count with {{fn:int}}, raises {{fn:ValueError}} when the count is less than {{n:0}}, and counts each part made in a class value {{v:made}}. {{v:Kit}} keeps {{v:self.parts}} as an empty list, has {{fn:add}} to make a Part from a line and append it, {{fn:total}} that adds all counts, {{fn:biggest}} that returns the name with the largest count, and {{fn:__str__}} that returns the word kit and the total. Add three lines of your own. Print the kit, then the biggest name, then the number of parts made. Use your own names and numbers.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*class\s+Part\s*:)(?=[\s\S]*class\s+Kit\s*:)(?=[\s\S]*split\s*\(\s*["'],["']\s*\))(?=[\s\S]*raise\s+ValueError)(?=[\s\S]*def\s+biggest\s*\(\s*self\s*\))(?=[\s\S]*def\s+__str__\s*\(\s*self\s*\))(?=[\s\S]*made)/,
-      "message": "Build both classes with parsing, the ValueError check, a class count, add, total, biggest and __str__."
+      "re": /(?=[\s\S]*class\s+Part\s*:)(?=[\s\S]*class\s+Kit\s*:)(?=[\s\S]*self\.parts\s*=\s*\[\s*\])(?=[\s\S]*\.split\s*\(\s*["'],["']\s*\))(?=[\s\S]*int\s*\()(?=[\s\S]*raise\s+ValueError)(?=[\s\S]*made\s*(?:\+=\s*1|=\s*[\w.]*made\s*\+\s*1))(?=[\s\S]*def\s+add\s*\(\s*self\s*,\s*\w+\s*\))(?=[\s\S]*def\s+total\s*\(\s*self\s*\))(?=[\s\S]*def\s+biggest\s*\(\s*self\s*\))(?=[\s\S]*def\s+__str__\s*\(\s*self\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Build Part with split, int, the ValueError check and made + 1, then Kit with parts, add, total, biggest, __str__ and print the results."
     },
     "open": true
   }

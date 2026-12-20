@@ -112,7 +112,7 @@ export const BASICS_ITEMS = [
     "task": "Make a variable called {{v:leek}} with your favourite food as text, then print {{v:leek}} with {{fn:print}}.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*\bleek\s*=\s*["'][^"']+["'])(?=[\s\S]*print\s*\()/,
+      "re": /(?=[\s\S]*\bleek\s*=\s*["'][^"']+["'])(?=[\s\S]*print\s*\(\s*leek\s*\))/,
       "message": "Store some text in leek with quotes, then print the name without quotes."
     },
     "hint": "For example, write leek = \"creamy\" and then print(leek).",
@@ -126,7 +126,7 @@ export const BASICS_ITEMS = [
     "task": "Make a variable called {{v:lantern}} with a word of your choice as text, such as {{s:\"amber\"}}. Print {{v:lantern}}. Then change {{v:lantern}} to a different word and print it again. Above each print, add a comment line that starts with # and says what the line does. Pick your own two words.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*\blantern\s*=\s*["'][^"']+["'][\s\S]*\blantern\s*=\s*["'][^"']+["'])(?=[\s\S]*#\s*\S+)(?=[\s\S]*print\s*\()/,
+      "re": /(?=(?:[\s\S]*\blantern\s*=\s*["'][^"']+["']){2})(?=(?:[\s\S]*print\s*\(\s*lantern\s*\)){2})(?=[\s\S]*#\s*\S+)/,
       "message": "Set lantern to a word, reassign it to a different word, add # comments and print both."
     },
     "open": true
@@ -184,7 +184,7 @@ export const BASICS_ITEMS = [
     "task": "Print {{out:beet fennel}} by joining {{s:\"beet\"}} and {{s:\"fennel\"}} with + and a space string {{s:\" \"}}.",
     "expected": "beet fennel",
     "require": {
-      "re": /\+/,
+      "re": /(?=[\s\S]*print\s*\([^)]*(?:["']beet["']\s*\+|["']beet\s+["']\s*\+)[^)]*["']fennel["']\s*\))(?=[\s\S]*["']\s["'])/,
       "message": "Join the words with + and add a space string between them."
     },
     "hint": "Write print(\"beet\" + \" \" + \"fennel\")."
@@ -342,7 +342,7 @@ export const BASICS_ITEMS = [
     "task": "Use a for loop with {{fn:range}} to print {{out:2\\n3\\n4\\n5}}.",
     "expected": "2\n3\n4\n5",
     "require": {
-      "re": /for\s+\w+\s+in\s+range\s*\(/,
+      "re": /for\s+(\w+)\s+in\s+range\s*\(\s*2\s*,\s*6\s*\)\s*:\s*\n\s+print\s*\(\s*\1\s*\)/,
       "message": "Use a for loop with range(2, 6) and print the loop name."
     },
     "hint": "Write for n in range(2, 6): print(n). The last number is not included."
@@ -371,7 +371,7 @@ export const BASICS_ITEMS = [
     "task": "Print {{out:tick\\ntick\\ntick\\ntick}} with a while loop that runs {{n:4}} times.",
     "expected": "tick\ntick\ntick\ntick",
     "require": {
-      "re": /while\s+/,
+      "re": /(?=[\s\S]*while\s+\w+\s*<\s*4\s*:)(?=[\s\S]*print\s*\(\s*["']tick["']\s*\))(?=[\s\S]*(?:\w+\s*\+=\s*1|\w+\s*=\s*\w+\s*\+\s*1))/,
       "message": "Use a while loop and change the counter inside it."
     },
     "hint": "Start count at 1, loop while count < 5, print(\"tick\") and add 1 to count each turn."
@@ -500,7 +500,7 @@ export const BASICS_ITEMS = [
     "task": "Print the answer to whether {{n:10}} is more than {{n:4}} with {{fn:print}} to show {{out:true}}.",
     "expected": "true",
     "require": {
-      "re": /10\s*>\s*4/,
+      "re": /print\s*\([^)]*\b10\s*>\s*4\b[^)]*\)/,
       "message": "Write the comparison 10 > 4 inside print()."
     },
     "hint": "Write print(10 > 4)."
@@ -558,7 +558,7 @@ export const BASICS_ITEMS = [
     "task": "Make a list called {{v:carrots}} with {{s:\"parsnip\"}}, {{s:\"pumpkin\"}} and {{s:\"baked\"}}. Print how many items it has with {{fn:len}} to show {{out:3}}.",
     "expected": "3",
     "require": {
-      "re": /len\s*\(/,
+      "re": /(?=[\s\S]*\bcarrots\s*=\s*\[)(?=[\s\S]*len\s*\(\s*carrots\s*\))/,
       "message": "Use len() to count the items in carrots."
     },
     "hint": "Write carrots = [\"parsnip\", \"pumpkin\", \"baked\"], then print(len(carrots))."
@@ -587,7 +587,7 @@ export const BASICS_ITEMS = [
     "task": "Print the word {{s:\"Shallot\"}} in small letters with {{fn:lower}} to show {{out:shallot}}.",
     "expected": "shallot",
     "require": {
-      "re": /\.lower\s*\(\s*\)/,
+      "re": /print\s*\(\s*["']Shallot["']\s*\.lower\s*\(\s*\)\s*\)/,
       "message": "Use .lower() after the text."
     },
     "hint": "Write print(\"Shallot\".lower())."
@@ -600,7 +600,7 @@ export const BASICS_ITEMS = [
     "task": "Choose your own word and store it in {{v:label}}. If the length of {{v:label}} with {{fn:len}} is more than {{n:8}}, print {{s:\"long word\"}}. Otherwise, if the length is more than {{n:5}}, print {{v:label}} in small letters with {{fn:lower}}. Otherwise print {{s:\"short word\"}}. Use your own word.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*\blabel\s*=\s*["'][^"']+["'])(?=[\s\S]*len\s*\([^)]*label)(?=[\s\S]*\.lower\s*\(\s*\))(?=[\s\S]*\belif\b)/,
+      "re": /(?=[\s\S]*\blabel\s*=\s*["'][^"']+["'])(?=[\s\S]*len\s*\([^)]*label)(?=[\s\S]*\.lower\s*\(\s*\))(?=[\s\S]*\belif\b)(?=[\s\S]*print\s*\()/,
       "message": "Set label to a word, test len(label) with if and elif, and use .lower() in the middle branch."
     },
     "open": true
@@ -629,7 +629,7 @@ export const BASICS_ITEMS = [
     "task": "Make a list called {{v:parsnips}} with {{s:\"celery\"}}. Add {{s:\"pepper\"}} with {{fn:append}}, then print the list to show {{out:['celery', 'pepper']}}.",
     "expected": "['celery', 'pepper']",
     "require": {
-      "re": /\.append\s*\(/,
+      "re": /(?=[\s\S]*\bparsnips\s*=\s*\[)(?=[\s\S]*\bparsnips\.append\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Use .append() to add the second word."
     },
     "hint": "Write parsnips = [\"celery\"], then parsnips.append(\"pepper\"), then print(parsnips)."
@@ -658,7 +658,7 @@ export const BASICS_ITEMS = [
     "task": "Make a dictionary called {{v:carrot}} with the key {{s:\"name\"}} and the value {{s:\"squash\"}}. Print the value for {{s:\"name\"}} to show {{out:squash}}.",
     "expected": "squash",
     "require": {
-      "re": /\{\s*["']name["']\s*:/,
+      "re": /(?=[\s\S]*\bcarrot\s*=\s*\{[^}]*["']name["']\s*)(?=[\s\S]*print\s*\(\s*carrot\s*(?:\[\s*["']name["']\s*\]|\.get\s*\(\s*["']name["']\s*\)))/,
       "message": "Start the dictionary with {\"name\": ...}."
     },
     "hint": "Write carrot = {\"name\": \"squash\"}, then print(carrot[\"name\"])."
@@ -787,7 +787,7 @@ export const BASICS_ITEMS = [
     "task": "Make a list called {{v:celery}} with {{s:\"kale\"}}, {{s:\"tomato\"}} and {{s:\"baked\"}}. Print the second-to-last item with a negative index to show {{out:tomato}}.",
     "expected": "tomato",
     "require": {
-      "re": /\[\s*-\d+\s*\]/,
+      "re": /(?=[\s\S]*\bcelery\s*=\s*\[)(?=[\s\S]*print\s*\(\s*celery\s*\[)/,
       "message": "Use a minus number in the brackets, like celery[-2]."
     },
     "hint": "The second-to-last item is celery[-2]. Write print(celery[-2])."
@@ -816,7 +816,7 @@ export const BASICS_ITEMS = [
     "task": "Make a list called {{v:squashes}} with {{n:1}}, {{n:2}}, {{n:3}} and {{n:4}}. Print the last two items with a slice to show {{out:[3, 4]}}.",
     "expected": "[3, 4]",
     "require": {
-      "re": /\[\s*\d*\s*:\s*\d*\s*\]/,
+      "re": /(?=[\s\S]*\bsquashes\s*=\s*\[)(?=[\s\S]*print\s*\(\s*squashes\s*\[)/,
       "message": "Use a slice with a colon, like squashes[2:]."
     },
     "hint": "Write squashes = [1, 2, 3, 4], then print(squashes[2:])."
@@ -845,7 +845,7 @@ export const BASICS_ITEMS = [
     "task": "Make a list called {{v:fennels}} with {{s:\"chard\"}} and {{s:\"aubergine\"}}. Take out {{s:\"chard\"}} with {{fn:remove}}, then take the last item with {{fn:pop}} and print it to show {{out:aubergine}}.",
     "expected": "aubergine",
     "require": {
-      "re": /(?=[\s\S]*\.remove\s*\([^)]*\))(?=[\s\S]*\.pop\s*\(\s*\))/,
+      "re": /(?=[\s\S]*\bfennels\s*=\s*\[)(?=[\s\S]*\bfennels\.remove\s*\([^)]*\))(?=[\s\S]*\bfennels\.pop\s*\(\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Use .remove() on chard and .pop() to take the last item."
     },
     "hint": "Write fennels = [\"chard\", \"aubergine\"], then fennels.remove(\"chard\"), then print(fennels.pop())."
@@ -874,7 +874,7 @@ export const BASICS_ITEMS = [
     "task": "Make a list called {{v:temps}} with {{n:9}}, {{n:4}} and {{n:7}}. Print the list in order with {{fn:sorted}} to show {{out:[4, 7, 9]}}.",
     "expected": "[4, 7, 9]",
     "require": {
-      "re": /sorted\s*\(/,
+      "re": /(?=[\s\S]*\btemps\s*=\s*\[)(?=[\s\S]*sorted\s*\(\s*temps\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Use sorted() to put the list in order."
     },
     "hint": "Write temps = [9, 4, 7], then print(sorted(temps))."
@@ -903,7 +903,7 @@ export const BASICS_ITEMS = [
     "task": "Make a list called {{v:a}} with {{s:\"leek\"}}. Copy it into {{v:lentil}} with a full slice. Add {{s:\"courgette\"}} to {{v:lentil}}, then print {{v:a}} to show {{out:['leek']}}.",
     "expected": "['leek']",
     "require": {
-      "re": /\[\s*:\s*\]/,
+      "re": /(?=[\s\S]*\ba\s*=\s*\[)(?=[\s\S]*=\s*a\s*\[\s*:\s*\])(?=[\s\S]*\.append\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Copy the list with a full slice: lentil = a[:]."
     },
     "hint": "Write a = [\"leek\"], lentil = a[:], lentil.append(\"courgette\"), then print(a)."
@@ -916,7 +916,7 @@ export const BASICS_ITEMS = [
     "task": "Make a list called {{v:herbs}} with four different words of your choice. Copy it into {{v:garnish}} with a full slice. Take one word out of {{v:garnish}} with {{fn:remove}}, then print the sorted copy with {{fn:sorted}}. Pick your own four words.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*\bherbs\s*=\s*\[)(?=[\s\S]*=\s*herbs\s*\[\s*:\s*\])(?=[\s\S]*\.remove\s*\()(?=[\s\S]*sorted\s*\()/,
+      "re": /(?=[\s\S]*\bherbs\s*=\s*\[)(?=[\s\S]*=\s*herbs\s*\[\s*:\s*\])(?=[\s\S]*\.remove\s*\(\s*[^)]+\))(?=[\s\S]*print\s*\(\s*sorted\s*\([^)]*\)\s*\))/,
       "message": "Make herbs a list, copy it with [:], remove one item and print sorted(garnish)."
     },
     "open": true
@@ -945,7 +945,7 @@ export const BASICS_ITEMS = [
     "task": "Make a list called {{v:barley}} with the inner lists {{n:1}}, {{n:2}} and {{n:3}}, {{n:4}}. Print the last item in the second inner list to show {{out:4}}.",
     "expected": "4",
     "require": {
-      "re": /\[\s*\[/,
+      "re": /(?=[\s\S]*\bbarley\s*=\s*\[)(?=[\s\S]*print\s*\(\s*barley\s*\[\s*1\s*\]\s*\[)/,
       "message": "Put the inner lists inside the outer list."
     },
     "hint": "Write barley = [[1, 2], [3, 4]], then print(barley[1][1])."
@@ -974,7 +974,7 @@ export const BASICS_ITEMS = [
     "task": "Split the text {{s:\"beet broccoli baked\"}} into words with {{fn:split}} and print the list to show {{out:['beet', 'broccoli', 'baked']}}.",
     "expected": "['beet', 'broccoli', 'baked']",
     "require": {
-      "re": /\.split\s*\(/,
+      "re": /print\s*\(\s*["']beet broccoli baked["']\s*\.split\s*\(\s*\)\s*\)/,
       "message": "Use .split() on the text."
     },
     "hint": "Write print(\"beet broccoli baked\".split())."
@@ -1003,7 +1003,7 @@ export const BASICS_ITEMS = [
     "task": "Print the text {{s:\"  spinach  \"}} with {{fn:strip}} to remove the outer spaces and show {{out:spinach}}.",
     "expected": "spinach",
     "require": {
-      "re": /\.strip\s*\(\s*\)/,
+      "re": /print\s*\(\s*["'] spinach ["']\s*\.strip\s*\(\s*\)\s*\)/,
       "message": "Use .strip() on the text."
     },
     "hint": "Write print(\"  spinach  \".strip())."
@@ -1032,7 +1032,7 @@ export const BASICS_ITEMS = [
     "task": "Print {{s:\"carrot carrot\"}} with every {{s:\"carrot\"}} changed to {{s:\"fennel\"}} using {{fn:replace}} to show {{out:fennel fennel}}.",
     "expected": "fennel fennel",
     "require": {
-      "re": /\.replace\s*\(/,
+      "re": /print\s*\(\s*["']carrot carrot["']\s*\.replace\s*\(\s*["']carrot["']\s*,\s*["']fennel["']\s*\)\s*\)/,
       "message": "Use .replace() with the old word and the new word."
     },
     "hint": "Write print(\"carrot carrot\".replace(\"carrot\", \"fennel\"))."
@@ -1074,7 +1074,7 @@ export const BASICS_ITEMS = [
     "task": "Choose your own short text with extra spaces at the ends and two items separated by a comma and a space. Store it in {{v:dinner}}. Clean the outer spaces with {{fn:strip}}, replace one word with another using {{fn:replace}}, then split on {{s:\", \"}} with {{fn:split}} and print the list. Use your own words.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*\bdinner\s*=\s*["'])(?=[\s\S]*\.strip\s*\(\s*\))(?=[\s\S]*\.replace\s*\([^)]*\))(?=[\s\S]*\.split\s*\()/,
+      "re": /(?=[\s\S]*\bdinner\s*=\s*["'])(?=[\s\S]*\.strip\s*\(\s*\))(?=[\s\S]*\.replace\s*\([^)]*\))(?=[\s\S]*\.split\s*\(\s*["']\s*,\s*["']\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Set dinner to your text, then use .strip(), .replace() and .split()."
     },
     "open": true
@@ -1103,7 +1103,7 @@ export const BASICS_ITEMS = [
     "task": "Use {{fn:round}} on {{n:6.4}} to print the nearest whole number: {{out:6}}.",
     "expected": "6",
     "require": {
-      "re": /round\s*\(/,
+      "re": /print\s*\([^)]*round\s*\(\s*6\.4\s*\)[^)]*\)/,
       "message": "Use round() on the number."
     },
     "hint": "Write print(round(6.4))."
@@ -1190,7 +1190,7 @@ export const BASICS_ITEMS = [
     "task": "Make a list called {{v:kales}} with {{s:\"parsnip\"}}. Print its type with {{fn:type}} to show {{out:<class 'list'>}}.",
     "expected": "<class 'list'>",
     "require": {
-      "re": /type\s*\(/,
+      "re": /(?=[\s\S]*\bkales\s*=\s*\[)(?=[\s\S]*print\s*\(\s*type\s*\(\s*kales\s*\)\s*\))/,
       "message": "Use type() on the list."
     },
     "hint": "Write kales = [\"parsnip\"], then print(type(kales))."
@@ -1216,13 +1216,13 @@ export const BASICS_ITEMS = [
       "output": "3.5\n7 chards",
       "tip": "7 + \" chards\" fails. str(7) + \" chards\" works."
     },
-    "task": "Turn the text {{s:\"2.5\"}} into a number with {{fn:float}}, add {{n:1}}, and print the answer to show {{out:3.5}}.",
+    "task": "Turn the text {{s:\"2.5\"}} into a number with {{fn:float}}, save it in {{v:price}}, add {{n:1}}, and print the answer to show {{out:3.5}}.",
     "expected": "3.5",
     "require": {
-      "re": /float\s*\(/,
+      "re": /(?=[\s\S]*\bprice\s*=\s*float\s*\(\s*["\']2\.5["\']\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Use float() to turn the text into a number."
     },
-    "hint": "Write print(float(\"2.5\") + 1)."
+    "hint": "Write price = float(\"2.5\"), then print(price + 1)."
   },
   {
     "id": 47,
@@ -1290,7 +1290,7 @@ export const BASICS_ITEMS = [
     "task": "Print the answer to whether {{n:5}} is more than {{n:3}} and {{n:2}} is more than {{n:1}} to show {{out:true}}.",
     "expected": "true",
     "require": {
-      "re": /\band\b/,
+      "re": /print\s*\((?=[^)]*\band\b)(?=[^)]*5\s*>\s*3)(?=[^)]*2\s*>\s*1)[^)]*\)/,
       "message": "Join the two tests with and."
     },
     "hint": "Write print(5 > 3 and 2 > 1)."
@@ -1316,13 +1316,13 @@ export const BASICS_ITEMS = [
       "output": "6",
       "tip": "The total must start at 0, outside the loop."
     },
-    "task": "Start a running total at {{n:0}}. Add the numbers {{n:2}}, {{n:4}} and {{n:6}} with a for loop, then print the total to show {{out:12}}.",
+    "task": "Make a list called {{v:nums}} with {{n:2}}, {{n:4}} and {{n:6}}. Start a running total at {{n:0}}. Add each number to the total with a for loop, then print the total to show {{out:12}}.",
     "expected": "12",
     "require": {
-      "re": /total\s*=\s*total\s*\+/,
+      "re": /(?=[\s\S]*\bnums\s*=\s*\[\s*2\s*,\s*4\s*,\s*6\s*\])(?=[\s\S]*for\s+\w+\s+in\s+nums\s*:)(?=[\s\S]*(?:total\s*=\s*total\s*\+|total\s*\+=))(?=[\s\S]*print\s*\(\s*total\s*\))/,
       "message": "Update the total inside the loop with total = total + n."
     },
-    "hint": "Write total = 0, then for n in [2, 4, 6]: total = total + n, then print(total)."
+    "hint": "Write nums = [2, 4, 6] and total = 0, then for n in nums: total = total + n, then print(total)."
   },
   {
     "id": 51,
@@ -1345,10 +1345,10 @@ export const BASICS_ITEMS = [
       "output": "1",
       "tip": "break leaves the loop. The rest of the loop is skipped."
     },
-    "task": "Loop over the list {{s:\"celery\"}}, {{s:\"stop\"}} and {{s:\"cabbage\"}}. Stop with break at {{s:\"stop\"}} and print the items before it: {{out:celery}}.",
+    "task": "Make a list called {{v:items}} with {{s:\"celery\"}}, {{s:\"stop\"}} and {{s:\"cabbage\"}}. Loop over {{v:items}}. Stop with break at {{s:\"stop\"}} and print each item before it: {{out:celery}}.",
     "expected": "celery",
     "require": {
-      "re": /\bbreak\b/,
+      "re": /(?=[\s\S]*\bitems\s*=\s*\[)(?=[\s\S]*for\s+\w+\s+in\s+items\s*:)(?=[\s\S]*if\s+[^:\n]*:\s*(?:\n\s*)?break)(?=[\s\S]*print\s*\()/,
       "message": "Use break to stop the loop at the stop item."
     },
     "hint": "Write for item in [\"celery\", \"stop\", \"cabbage\"]: if item == \"stop\": break, then print(item)."
@@ -1374,10 +1374,10 @@ export const BASICS_ITEMS = [
       "output": "1\n3",
       "tip": "break stops the loop. continue skips one turn."
     },
-    "task": "Loop over the list {{s:\"squash\"}}, {{s:\"pumpkin\"}} and {{s:\"baked\"}}. Skip {{s:\"pumpkin\"}} with continue and print the other items: {{out:squash\\nbaked}}.",
+    "task": "Make a list called {{v:items}} with {{s:\"squash\"}}, {{s:\"pumpkin\"}} and {{s:\"baked\"}}. Loop over {{v:items}}. Skip {{s:\"pumpkin\"}} with continue and print the other items: {{out:squash\\nbaked}}.",
     "expected": "squash\nbaked",
     "require": {
-      "re": /\bcontinue\b/,
+      "re": /(?=[\s\S]*\bitems\s*=\s*\[)(?=[\s\S]*for\s+\w+\s+in\s+items\s*:)(?=[\s\S]*if\s+[^:\n]*:\s*(?:\n\s*)?continue)(?=[\s\S]*print\s*\()/,
       "message": "Use continue to skip the pumpkin item."
     },
     "hint": "Write for item in [\"squash\", \"pumpkin\", \"baked\"]: if item == \"pumpkin\": continue, then print(item)."
@@ -1390,7 +1390,7 @@ export const BASICS_ITEMS = [
     "task": "Pick your own start and end for {{fn:range}}, one number to skip with {{fn:continue}}, and one number to stop at with {{fn:break}}. Loop over the numbers, skip your skip number, stop at your stop number, and add each number you keep to a running {{v:total}} that starts at {{n:0}}. Print {{v:total}} after the label {{s:\"total:\"}}. Choose your own numbers.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*range\s*\()(?=[\s\S]*\bcontinue\b)(?=[\s\S]*\bbreak\b)(?=[\s\S]*(?:total\s*=\s*total\s*\+|total\s*\+=))/,
+      "re": /(?=[\s\S]*range\s*\()(?=[\s\S]*\bcontinue\b)(?=[\s\S]*\bbreak\b)(?=[\s\S]*(?:total\s*=\s*total\s*\+|total\s*\+=))(?=[\s\S]*print\s*\()/,
       "message": "Use range, continue, break and a running total in the loop."
     },
     "open": true
@@ -1419,7 +1419,7 @@ export const BASICS_ITEMS = [
     "task": "Print the numbers {{n:5}}, {{n:6}} and {{n:7}} with {{fn:range}} and a for loop: {{out:5\\n6\\n7}}.",
     "expected": "5\n6\n7",
     "require": {
-      "re": /range\s*\(\s*5\s*,\s*8\s*\)/,
+      "re": /for\s+(\w+)\s+in\s+range\s*\(\s*5\s*,\s*8\s*\)\s*:\s*\n\s+print\s*\(\s*\1\s*\)/,
       "message": "Use range(5, 8) to get 5, 6 and 7."
     },
     "hint": "Write for n in range(5, 8): print(n)."
@@ -1448,7 +1448,7 @@ export const BASICS_ITEMS = [
     "task": "Make a dictionary called {{v:parsnip}} with {{s:\"size\"}} set to {{s:\"big\"}} and {{s:\"cooked\"}} set to False. Print its keys as a list to show {{out:['size', 'cooked']}}.",
     "expected": "['size', 'cooked']",
     "require": {
-      "re": /\.keys\s*\(/,
+      "re": /(?=[\s\S]*\bparsnip\s*=\s*\{)(?=[\s\S]*(?:\.keys\s*\(\s*\)|list\s*\(\s*parsnip\s*\)))(?=[\s\S]*print\s*\()/,
       "message": "Use .keys() and wrap the result in list()."
     },
     "hint": "Write parsnip = {\"size\": \"big\", \"cooked\": False}, then print(list(parsnip.keys()))."
@@ -1477,7 +1477,7 @@ export const BASICS_ITEMS = [
     "task": "Make a dictionary called {{v:celery}} with {{s:\"size\"}} set to {{s:\"big\"}}. Print the value for {{s:\"colour\"}} with {{fn:get}} and the fallback {{s:\"unknown\"}} to show {{out:unknown}}.",
     "expected": "unknown",
     "require": {
-      "re": /\.get\s*\(/,
+      "re": /(?=[\s\S]*\bcelery\s*=\s*\{)(?=[\s\S]*\.get\s*\(\s*["']colour["']\s*,\s*["']unknown["']\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Use .get() with a fallback value for the missing key."
     },
     "hint": "Write celery = {\"size\": \"big\"}, then print(celery.get(\"colour\", \"unknown\"))."
@@ -1506,7 +1506,7 @@ export const BASICS_ITEMS = [
     "task": "Make a dictionary called {{v:squash}} with {{s:\"size\"}} set to {{s:\"big\"}} and {{s:\"colour\"}} set to {{s:\"gold\"}}. Loop over {{v:squash}} and print each key and value to show {{out:size big\\ncolour gold}}.",
     "expected": "size big\ncolour gold",
     "require": {
-      "re": /for\s+\w+\s+in\s+squash\s*:/,
+      "re": /(?=[\s\S]*\bsquash\s*=\s*\{)(?=[\s\S]*for\s+\w+(?:\s*,\s*\w+)?\s+in\s+squash(?:\.items\s*\(\s*\))?\s*:)(?=[\s\S]*print\s*\()/,
       "message": "Loop over the dictionary with for key in squash:."
     },
     "hint": "Write squash = {\"size\": \"big\", \"colour\": \"gold\"}, then for key in squash: print(key, squash[key])."
@@ -1519,7 +1519,7 @@ export const BASICS_ITEMS = [
     "task": "Make a dictionary called {{v:basket}} with at least two keys and word values of your choice. Loop over {{v:basket}} and print each key and its value on its own line. Then print the value for a key that is not in the basket with {{fn:get}} and a fallback word of your choice. Finally print how many keys are in {{v:basket}} with {{fn:len}} after the label {{s:\"keys:\"}}. Pick your own keys and values.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*\bbasket\s*=\s*\{)(?=[\s\S]*for\s+\w+\s+in\s+basket\s*:)(?=[\s\S]*\.get\s*\()(?=[\s\S]*len\s*\(\s*basket\s*\))/,
+      "re": /(?=[\s\S]*\bbasket\s*=\s*\{)(?=[\s\S]*for\s+\w+\s+in\s+basket\s*:)(?=[\s\S]*\.get\s*\()(?=[\s\S]*len\s*\(\s*basket\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Make basket a dictionary, loop over it, use .get() with a fallback, and print len(basket)."
     },
     "open": true
@@ -1606,7 +1606,7 @@ export const BASICS_ITEMS = [
     "task": "Make a list called {{v:leeks}} with two dictionaries: one with {{s:\"name\"}} set to {{s:\"chard\"}}, and one with {{s:\"name\"}} set to {{s:\"pepper\"}}. Loop over {{v:leeks}} and print each name to show {{out:chard\\npepper}}.",
     "expected": "chard\npepper",
     "require": {
-      "re": /(?=[\s\S]*\[\s*\{)(?=[\s\S]*for\s+\w+\s+in\s+leeks\s*:)/,
+      "re": /(?=[\s\S]*\bleeks\s*=\s*\[)(?=[\s\S]*for\s+\w+\s+in\s+leeks\s*:)(?=[\s\S]*print\s*\()/,
       "message": "Put the dictionaries in a list and loop over leeks."
     },
     "hint": "Write leeks = [{\"name\": \"chard\"}, {\"name\": \"pepper\"}], then for turnip in leeks: print(turnip[\"name\"])."

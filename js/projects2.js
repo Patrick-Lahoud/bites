@@ -28,11 +28,11 @@ export const PROJECTS2_ITEMS = [
       "output": "7",
       "tip": "The file holds plain text. split() breaks it at spaces and new lines, so every word becomes one item in a list."
     },
-    "task": "Write {{s:\"notes.txt\"}} with the line {{s:\"one two three four\"}}, read it back, and print the word count with {{fn:len}} and {{fn:text.split}}. Output: {{out:4}}.",
+    "task": "Write {{s:\"notes.txt\"}} with the line stored in {{v:line}} ({{s:\"one two three four\"}}), read it back, and print the word count with {{fn:len}} and {{fn:text.split}}. Output: {{out:4}}.",
     "expected": "4",
     "require": {
-      "re": /(?=[\s\S]*notes\.txt[\s\S]*read\s*\()(?=[\s\S]*\.split\s*\()/,
-      "message": "Write notes.txt, read it back and count the words with split()."
+      "re": /(?=[\s\S]*\bline\s*=\s*["\'][^"\']+["\'])(?=[\s\S]*notes\.txt[\s\S]*read\s*\()(?=[\s\S]*\.split\s*\(\s*\))/,
+      "message": "Set line, write notes.txt, read it back and count the words with split()."
     },
     "hint": "Write notes.txt with that line, read it with open(), then print(len(text.split()))."
   },
@@ -57,11 +57,11 @@ export const PROJECTS2_ITEMS = [
       "output": "[('leek', 3), ('fennel', 2)]",
       "tip": "most_common gives tuples: the word first and its count second. A word not in the text has count 0."
     },
-    "task": "Count the words in {{s:\"pea pea bean corn pea\"}} with {{fn:Counter}}. Print the count for {{s:\"pea\"}}, then print {{fn:counts.most_common}} for {{n:1}}. Output: {{out:3\n[('pea', 3)]}}.",
+    "task": "Set {{v:text}} to {{s:\"pea pea bean corn pea\"}}. Count the words with {{fn:Counter}}. Print the count for {{s:\"pea\"}}, then print {{fn:counts.most_common}} for {{n:1}}. Output: {{out:3\n[('pea', 3)]}}.",
     "expected": "3\n[('pea', 3)]",
     "require": {
-      "re": /Counter\s*\(/,
-      "message": "Count the words with Counter(text.split())."
+      "re": /(?=[\s\S]*\btext\s*=\s*["\'][^"\']+["\'])(?=[\s\S]*Counter\s*\()(?=[\s\S]*most_common\s*\(\s*1\s*\))/,
+      "message": "Set text, count the words with Counter and print counts[\"pea\"] and most_common(1)."
     },
     "hint": "Import Counter, make counts = Counter(text.split()), then print(counts[\"pea\"]) and print(counts.most_common(1))."
   },
@@ -86,11 +86,11 @@ export const PROJECTS2_ITEMS = [
       "output": "word      count\nbeet          3\ncabbage         2\nbake          1\napricot          1\nquince          1\nsoup          1\nrice          1\nbean          1\ncorn          1\npea           1",
       "tip": "most_common(10) stops after ten rows, even when the story has more different words."
     },
-    "task": "Count the words in {{s:\"sun sun moon star sun moon\"}} with {{fn:Counter}}. Print a header with {{v:ledger}} left in {{n:10}} and {{v:invoice}} right in {{n:5}}, then print the top {{n:3}} rows with {{fn:counts.most_common}}. Output: {{out:word count\nsun 3\nmoon 2\nstar 1}}.",
+    "task": "Set {{v:text}} to {{s:\"sun sun moon star sun moon\"}}. Count the words with {{fn:Counter}}. Print a header with {{v:ledger}} left in {{n:10}} and {{v:invoice}} right in {{n:5}}, then print the top {{n:3}} rows with {{fn:counts.most_common}}. Output: {{out:word count\nsun 3\nmoon 2\nstar 1}}.",
     "expected": "word count\nsun 3\nmoon 2\nstar 1",
     "require": {
-      "re": /(?=[\s\S]*:<10)(?=[\s\S]*:>5)(?=[\s\S]*most_common\s*\(\s*3\s*\))/,
-      "message": "Use the two f-string widths and most_common(3)."
+      "re": /(?=[\s\S]*\btext\s*=\s*["\'][^"\']+["\'])(?=[\s\S]*Counter\s*\()(?=[\s\S]*:<10)(?=[\s\S]*:>5)(?=[\s\S]*most_common\s*\(\s*3\s*\))/,
+      "message": "Set text, count the words with Counter, use the two f-string widths and most_common(3)."
     },
     "hint": "Print the width header, then loop over counts.most_common(3) and print f\"{ledger:<10}{invoice:>5}\"."
   },
@@ -158,11 +158,11 @@ export const PROJECTS2_ITEMS = [
       "output": "          day category  amount\n0  2026-12-01     food    12.5\n1  2026-12-01   travel     4.0\n2  2026-12-02     food     6.0\n3  2026-12-03     food     8.5\ntotal 31.0",
       "tip": "Every spend is one row. The amount column is numbers, so Pandas can add it in one call."
     },
-    "task": "Make {{v:docket}} with column {{s:\"category\"}} holding {{s:\"food\"}}, {{s:\"travel\"}}, {{s:\"food\"}} and column {{s:\"amount\"}} holding {{n:5.5}}, {{n:2}}, {{n:4.5}}. Print {{v:docket}}, then print {{s:\"total\"}} and the sum of the {{s:\"amount\"}} column. Output: {{out:category amount\n0 food 5.5\n1 travel 2.0\n2 food 4.5\ntotal 12.0}}.",
+    "task": "Make {{v:docket}} with {{fn:pd.DataFrame}} from {{v:data}} with column {{s:\"category\"}} holding {{s:\"food\"}}, {{s:\"travel\"}}, {{s:\"food\"}} and column {{s:\"amount\"}} holding {{n:5.5}}, {{n:2.0}}, {{n:4.5}}. Print {{v:docket}}, then print {{s:\"total\"}} and the sum of the {{s:\"amount\"}} column. Output: {{out:category amount\n0 food 5.5\n1 travel 2.0\n2 food 4.5\ntotal 12.0}}.",
     "expected": "category amount\n0 food 5.5\n1 travel 2.0\n2 food 4.5\ntotal 12.0",
     "require": {
-      "re": /(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*\.sum\s*\()/,
-      "message": "Make the table with pd.DataFrame and add the amount column with .sum()."
+      "re": /(?=[\s\S]*\bdata\s*=\s*\{)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*\.sum\s*\(\s*\))/,
+      "message": "Store the columns in data, make docket with pd.DataFrame and add the amount column with .sum()."
     },
     "hint": "Make the table with pd.DataFrame, print it, then print(\"total\", docket[\"amount\"].sum())."
   },
@@ -187,11 +187,11 @@ export const PROJECTS2_ITEMS = [
       "output": "category\nfood      27.0\ntravel     4.0\nName: amount, dtype: float64",
       "tip": "The answer is a Series. The category names sit down the left and each total sits next to its name."
     },
-    "task": "Make {{v:roster}} with column {{s:\"category\"}} holding {{s:\"books\"}}, {{s:\"food\"}}, {{s:\"books\"}} and column {{s:\"amount\"}} holding {{n:4}}, {{n:6}}, {{n:2}}. Print the sum of {{s:\"amount\"}} grouped by {{s:\"category\"}}. Output: {{out:category\nbooks 6.0\nfood 6.0\nname: amount, dtype: float64}}.",
+    "task": "Make {{v:roster}} with {{fn:pd.DataFrame}} from {{v:data}} with column {{s:\"category\"}} holding {{s:\"books\"}}, {{s:\"food\"}}, {{s:\"books\"}} and column {{s:\"amount\"}} holding {{n:4.0}}, {{n:6.0}}, {{n:2.0}}. Print the sum of {{s:\"amount\"}} grouped by {{s:\"category\"}}. Output: {{out:category\nbooks 6.0\nfood 6.0\nname: amount, dtype: float64}}.",
     "expected": "category\nbooks 6.0\nfood 6.0\nname: amount, dtype: float64",
     "require": {
-      "re": /groupby\s*\(/,
-      "message": "Group the rows with roster.groupby(\"category\")[\"amount\"].sum()."
+      "re": /(?=[\s\S]*\bdata\s*=\s*\{)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*groupby\s*\(\s*["\']category["\']\s*\))/,
+      "message": "Store the columns in data, make the table with pd.DataFrame and group by category."
     },
     "hint": "Print roster.groupby(\"category\")[\"amount\"].sum()."
   },
@@ -216,11 +216,11 @@ export const PROJECTS2_ITEMS = [
       "output": "day\n2026-12-01    16.5\nName: amount, dtype: float64",
       "tip": "head(1) keeps the day label with the amount, so the answer says which day it was."
     },
-    "task": "Make {{v:booking}} with column {{s:\"day\"}} holding {{s:\"d1\"}}, {{s:\"d1\"}}, {{s:\"d2\"}} and column {{s:\"amount\"}} holding {{n:5}}, {{n:3}}, {{n:9}}. Group by {{s:\"day\"}}, sum {{s:\"amount\"}}, sort the totals from biggest to smallest with {{fn:sort_values}}, and print the top row with {{fn:head}} for {{n:1}}. Output: {{out:day\nd2 9.0\nname: amount, dtype: float64}}.",
+    "task": "Make {{v:booking}} with {{fn:pd.DataFrame}} from {{v:data}} with column {{s:\"day\"}} holding {{s:\"d1\"}}, {{s:\"d1\"}}, {{s:\"d2\"}} and column {{s:\"amount\"}} holding {{n:5.0}}, {{n:3.0}}, {{n:9.0}}. Group by {{s:\"day\"}}, sum {{s:\"amount\"}}, sort the totals from biggest to smallest with {{fn:sort_values}}, and print the top row with {{fn:head}} for {{n:1}}. Output: {{out:day\nd2 9.0\nname: amount, dtype: float64}}.",
     "expected": "day\nd2 9.0\nname: amount, dtype: float64",
     "require": {
-      "re": /(?=[\s\S]*sort_values\s*\()(?=[\s\S]*head\s*\(\s*1\s*\))/,
-      "message": "Sort the daily totals with sort_values and keep one row with head(1)."
+      "re": /(?=[\s\S]*\bdata\s*=\s*\{)(?=[\s\S]*groupby\s*\(\s*["\']day["\']\s*\))(?=[\s\S]*sort_values\s*\()(?=[\s\S]*head\s*\(\s*1\s*\))/,
+      "message": "Store the columns in data, group by day, sum, sort with sort_values and keep one row with head(1)."
     },
     "hint": "Make daily totals with groupby(\"day\")[\"amount\"].sum(), then print(daily.sort_values(ascending=False).head(1))."
   },
@@ -245,11 +245,11 @@ export const PROJECTS2_ITEMS = [
       "output": "SPENDING REPORT\ntotal 46.0\nby category:\ncategory\nbooks     15.0\nfood      27.0\ntravel     4.0\nName: amount, dtype: float64\nbiggest day:\nday\n2026-12-03    23.5\nName: amount, dtype: float64",
       "tip": "The report is still only a few lines. Change the rows and run it again to see a new report."
     },
-    "task": "Make {{v:ticket}} with column {{s:\"day\"}} holding {{s:\"d1\"}}, {{s:\"d2\"}}, {{s:\"d2\"}}, {{s:\"category\"}} holding {{s:\"food\"}}, {{s:\"travel\"}}, {{s:\"food\"}} and {{s:\"amount\"}} holding {{n:6}}, {{n:4}}, {{n:8}}. Print {{s:\"SPENDING REPORT\"}}, then {{s:\"total\"}} with the amount sum, then {{s:\"by category:\"}} with the category sums, then {{s:\"biggest day:\"}} with the daily totals sorted from biggest to smallest and limited with {{fn:head}} for {{n:1}}. Output: {{out:spending report\ntotal 18.0\nby category:\ncategory\nfood 14.0\ntravel 4.0\nname: amount, dtype: float64\nbiggest day:\nday\nd2 12.0\nname: amount, dtype: float64}}.",
+    "task": "Make {{v:ticket}} with {{fn:pd.DataFrame}} from {{v:data}} with column {{s:\"day\"}} holding {{s:\"d1\"}}, {{s:\"d2\"}}, {{s:\"d2\"}}, {{s:\"category\"}} holding {{s:\"food\"}}, {{s:\"travel\"}}, {{s:\"food\"}} and {{s:\"amount\"}} holding {{n:6.0}}, {{n:4.0}}, {{n:8.0}}. Print {{s:\"SPENDING REPORT\"}}, then {{s:\"total\"}} with the amount sum, then {{s:\"by category:\"}} with the category sums, then {{s:\"biggest day:\"}} with the daily totals sorted from biggest to smallest and limited with {{fn:head}} for {{n:1}}. Output: {{out:spending report\ntotal 18.0\nby category:\ncategory\nfood 14.0\ntravel 4.0\nname: amount, dtype: float64\nbiggest day:\nday\nd2 12.0\nname: amount, dtype: float64}}.",
     "expected": "spending report\ntotal 18.0\nby category:\ncategory\nfood 14.0\ntravel 4.0\nname: amount, dtype: float64\nbiggest day:\nday\nd2 12.0\nname: amount, dtype: float64",
     "require": {
-      "re": /(?=[\s\S]*groupby\s*\()(?=[\s\S]*sort_values\s*\()/,
-      "message": "Use groupby for the totals and sort_values for the biggest day."
+      "re": /(?=[\s\S]*\bdata\s*=\s*\{)(?=[\s\S]*groupby\s*\()(?=[\s\S]*sort_values\s*\()(?=[\s\S]*head\s*\(\s*1\s*\))/,
+      "message": "Store the columns in data, then report with groupby, sort_values and head(1)."
     },
     "hint": "Print the heading and total, then ticket.groupby(\"category\")[\"amount\"].sum(), then daily totals sorted with sort_values(ascending=False).head(1)."
   },
@@ -290,8 +290,8 @@ export const PROJECTS2_ITEMS = [
     "task": "Make {{v:scores}} with {{fn:np.array}} holding {{n:55}}, {{n:65}}, {{n:75}}, {{n:85}}, {{n:95}}. Print {{v:scores}}, then {{v:scores.shape}}, then {{fn:scores.mean}} followed by empty brackets. Output: {{out:[55 65 75 85 95]\n(5,)\n75.0}}.",
     "expected": "[55 65 75 85 95]\n(5,)\n75.0",
     "require": {
-      "re": /np\.array\s*\(/,
-      "message": "Make the array with np.array([...])."
+      "re": /(?=[\s\S]*\bscores\s*=\s*np\.array\s*\([^)]*\))(?=[\s\S]*scores\.shape)(?=[\s\S]*scores\.mean\s*\(\s*\))/,
+      "message": "Make scores with np.array([...]) and print the array, scores.shape and scores.mean()."
     },
     "hint": "Make scores = np.array([55, 65, 75, 85, 95]), then print scores, scores.shape and scores.mean()."
   },
@@ -319,8 +319,8 @@ export const PROJECTS2_ITEMS = [
     "task": "Make {{v:scores}} with {{fn:np.array}} holding {{n:40}}, {{n:60}}, {{n:80}}, {{n:100}}. Print the mean with {{fn:scores.mean}}, then print {{fn:round}} of the spread from {{fn:scores.std}} to {{n:2}} decimal places. Output: {{out:70.0\n22.36}}.",
     "expected": "70.0\n22.36",
     "require": {
-      "re": /\.std\s*\(/,
-      "message": "Use scores.std() for the spread."
+      "re": /(?=[\s\S]*\bscores\s*=\s*np\.array\s*\([^)]*\))(?=[\s\S]*scores\.mean\s*\(\s*\))(?=[\s\S]*scores\.std\s*\(\s*\))(?=[\s\S]*round\s*\()/,
+      "message": "Make scores with np.array([...]) and print scores.mean() and round(scores.std(), 2)."
     },
     "hint": "Print scores.mean(), then print(round(scores.std(), 2))."
   },
@@ -348,8 +348,8 @@ export const PROJECTS2_ITEMS = [
     "task": "Make {{v:scores}} with {{fn:np.array}} holding {{n:50}}, {{n:70}}, {{n:90}}. Set {{v:mean}} to {{fn:scores.mean}} and {{v:std}} to {{fn:scores.std}}. Make {{v:z}} from {{v:scores}} minus {{v:mean}}, divided by {{v:std}}, and print each value with {{fn:round}} to {{n:2}} decimal places. Output: {{out:-1.22\n0.0\n1.22}}.",
     "expected": "-1.22\n0.0\n1.22",
     "require": {
-      "re": /\/\s*std\b/,
-      "message": "Divide by std with (scores - mean) / std."
+      "re": /(?=[\s\S]*\bscores\s*=\s*np\.array\s*\([^)]*\))(?=[\s\S]*scores\.mean\s*\(\s*\))(?=[\s\S]*scores\.std\s*\(\s*\))(?=[\s\S]*\/\s*std\b)(?=[\s\S]*round\s*\()/,
+      "message": "Use scores.mean(), scores.std() and divide by std with (scores - mean) / std."
     },
     "hint": "Set mean and std first, compute z = (scores - mean) / std, then loop over z and print(round(value, 2))."
   },
@@ -416,11 +416,11 @@ export const PROJECTS2_ITEMS = [
       "output": "          day  temp\n0  2026-01-01   4.5\n1  2026-01-02   6.0\n2  2026-02-01   3.5",
       "tip": "The first line gives the column names. Pandas reads temp as numbers because the values are numbers."
     },
-    "task": "Write {{s:\"weather.csv\"}} with the header {{s:\"day,temp\"}} and the rows {{s:\"d1,8\"}}, {{s:\"d2,12\"}} and {{s:\"d3,10\"}}. Read it with {{fn:pd.read_csv}} and print the table. Output: {{out:day temp\n0 d1 8\n1 d2 12\n2 d3 10}}.",
+    "task": "Set {{v:text}} to the CSV text with the header {{s:\"day,temp\"}} and the rows {{s:\"d1,8\"}}, {{s:\"d2,12\"}} and {{s:\"d3,10\"}}. Write it to {{s:\"weather.csv\"}}, read it with {{fn:pd.read_csv}} and print the table. Output: {{out:day temp\n0 d1 8\n1 d2 12\n2 d3 10}}.",
     "expected": "day temp\n0 d1 8\n1 d2 12\n2 d3 10",
     "require": {
-      "re": /read_csv\s*\(/,
-      "message": "Read the file with pd.read_csv(\"weather.csv\")."
+      "re": /(?=[\s\S]*\btext\s*=\s*["\'][^"\']+["\'])(?=[\s\S]*read_csv\s*\(\s*["\']weather\.csv["\']\s*\))/,
+      "message": "Set text, write weather.csv, and read it with pd.read_csv(\"weather.csv\")."
     },
     "hint": "Write the header and rows to weather.csv, then print(pd.read_csv(\"weather.csv\"))."
   },
@@ -445,11 +445,11 @@ export const PROJECTS2_ITEMS = [
       "output": "          day  temp    month\n0  2026-01-01   4.5  2026-01\n1  2026-01-15   6.0  2026-01\n2  2026-02-03   3.5  2026-02",
       "tip": "Now every row has its month. groupby(\"month\") can use it to make the monthly report."
     },
-    "task": "Write a function {{fn:month_of}} that returns the first {{n:7}} characters of {{v:day}}. Make {{v:parcel}} with {{s:\"day\"}} holding {{s:\"2026-05-04\"}}, {{s:\"2026-05-18\"}}, {{s:\"2026-06-02\"}} and {{s:\"temp\"}} holding {{n:6}}, {{n:8}}, {{n:10}}. Add the {{s:\"month\"}} column by mapping {{fn:month_of}} over the {{s:\"day\"}} column, then print {{v:parcel}}. Output: {{out:day temp month\n0 2026-05-04 6.0 2026-05\n1 2026-05-18 8.0 2026-05\n2 2026-06-02 10.0 2026-06}}.",
+    "task": "Write a function {{fn:month_of}} that returns the first {{n:7}} characters of {{v:day}}. Make {{v:parcel}} with {{fn:pd.DataFrame}} from {{v:data}} with {{s:\"day\"}} holding {{s:\"2026-05-04\"}}, {{s:\"2026-05-18\"}}, {{s:\"2026-06-02\"}} and {{s:\"temp\"}} holding {{n:6.0}}, {{n:8.0}}, {{n:10.0}}. Add the {{s:\"month\"}} column by mapping {{fn:month_of}} over the {{s:\"day\"}} column, then print {{v:parcel}}. Output: {{out:day temp month\n0 2026-05-04 6.0 2026-05\n1 2026-05-18 8.0 2026-05\n2 2026-06-02 10.0 2026-06}}.",
     "expected": "day temp month\n0 2026-05-04 6.0 2026-05\n1 2026-05-18 8.0 2026-05\n2 2026-06-02 10.0 2026-06",
     "require": {
-      "re": /\.map\s*\(/,
-      "message": "Make the month column with parcel[\"day\"].map(month_of)."
+      "re": /(?=[\s\S]*def\s+month_of\s*\(\s*\w+\s*\))(?=[\s\S]*\bdata\s*=\s*\{)(?=[\s\S]*\.map\s*\([^)]*month_of)/,
+      "message": "Define month_of(day), store the columns in data, then make parcel and use parcel[\"day\"].map(month_of)."
     },
     "hint": "Define month_of(day) to return day[:7], set parcel[\"month\"] = parcel[\"day\"].map(month_of), then print(parcel)."
   },
@@ -474,11 +474,11 @@ export const PROJECTS2_ITEMS = [
       "output": "missing:\nday     0\ntemp    1\ndtype: int64\nfilled:\n          day  temp\n0  2026-01-01   4.0\n1  2026-01-02   6.0\n2  2026-01-03   8.0",
       "tip": "fillna returns a new column. Put it back into df[\"temp\"] so the table has the filled values."
     },
-    "task": "Make {{v:batch}} with column {{s:\"temp\"}} holding {{n:4}}, {{v:np.nan}} and {{n:10}}. Print the missing count for each column with {{fn:df.isna}} and {{fn:sum}}. Fill the missing temperature with the column mean using {{fn:fillna}}, then print the column as a list with {{fn:tolist}}. Output: {{out:temp 1\ndtype: int64\n[4.0, 7.0, 10.0]}}.",
+    "task": "Make {{v:temps}} holding {{n:4}}, {{v:np.nan}} and {{n:10}} and make {{v:batch}} with column {{s:\"temp\"}} from {{v:temps}} using {{fn:pd.DataFrame}}. Print the missing count for each column with {{fn:df.isna}} and {{fn:sum}}. Fill the missing temperature with the column mean using {{fn:fillna}}, then print the column as a list with {{fn:tolist}}. Output: {{out:temp 1\ndtype: int64\n[4.0, 7.0, 10.0]}}.",
     "expected": "temp 1\ndtype: int64\n[4.0, 7.0, 10.0]",
     "require": {
-      "re": /fillna\s*\(/,
-      "message": "Fill the gap with batch[\"temp\"].fillna(batch[\"temp\"].mean())."
+      "re": /(?=[\s\S]*\btemps\s*=\s*\[)(?=[\s\S]*isna\s*\(\s*\)\.sum\s*\(\s*\))(?=[\s\S]*fillna\s*\([^)]*\.mean\s*\(\s*\)\s*\))(?=[\s\S]*\.tolist\s*\(\s*\))/,
+      "message": "Store the values in temps, print isna().sum(), fill with fillna(batch[\"temp\"].mean()) and print tolist()."
     },
     "hint": "Print batch.isna().sum(), then set batch[\"temp\"] = batch[\"temp\"].fillna(batch[\"temp\"].mean()), then print(batch[\"temp\"].tolist())."
   },
@@ -503,11 +503,11 @@ export const PROJECTS2_ITEMS = [
       "output": "WEATHER REPORT\nmonthly means:\nmonth\n2026-01    5.066667\n2026-02    5.333333\nName: temp, dtype: float64\nhottest day:\n          day  temp    month\n5  2026-02-21   9.0  2026-02\ncoldest day:\n          day  temp    month\n3  2026-02-02   2.0  2026-02",
       "tip": "The missing value became the mean temperature, so it does not leave a gap in the monthly mean."
     },
-    "task": "Write {{s:\"weather.csv\"}} with the header {{s:\"day,temp\"}} and rows {{s:\"2026-01-05,2\"}}, {{s:\"2026-01-15,\"}}, {{s:\"2026-02-02,8\"}} and {{s:\"2026-02-12,12\"}}. Read it, add a {{s:\"month\"}} column from the first {{n:7}} characters of each day with {{fn:month_of}}, and fill missing temperatures with the column mean. Print {{s:\"monthly means:\"}} with the monthly temperature means, then {{s:\"hottest day:\"}} with the row sorted by temperature from hottest to coldest limited with {{fn:head}} for {{n:1}}, then {{s:\"coldest day:\"}} with the row sorted from coldest to hottest limited with {{fn:head}} for {{n:1}}. Output: {{out:monthly means:\nmonth\n2026-01 4.666667\n2026-02 10.000000\nname: temp, dtype: float64\nhottest day:\nday temp month\n3 2026-02-12 12.0 2026-02\ncoldest day:\nday temp month\n0 2026-01-05 2.0 2026-01}}.",
+    "task": "Set {{v:text}} to the CSV text with the header {{s:\"day,temp\"}} and rows {{s:\"2026-01-05,2\"}}, {{s:\"2026-01-15,\"}}, {{s:\"2026-02-02,8\"}} and {{s:\"2026-02-12,12\"}}. Write it to {{s:\"weather.csv\"}}, read it, add a {{s:\"month\"}} column from the first {{n:7}} characters of each day with {{fn:month_of}}, and fill missing temperatures with the column mean. Print {{s:\"monthly means:\"}} with the monthly temperature means, then {{s:\"hottest day:\"}} with the row sorted by temperature from hottest to coldest limited with {{fn:head}} for {{n:1}}, then {{s:\"coldest day:\"}} with the row sorted from coldest to hottest limited with {{fn:head}} for {{n:1}}. Output: {{out:monthly means:\nmonth\n2026-01 4.666667\n2026-02 10.000000\nname: temp, dtype: float64\nhottest day:\nday temp month\n3 2026-02-12 12.0 2026-02\ncoldest day:\nday temp month\n0 2026-01-05 2.0 2026-01}}.",
     "expected": "monthly means:\nmonth\n2026-01 4.666667\n2026-02 10.000000\nname: temp, dtype: float64\nhottest day:\nday temp month\n3 2026-02-12 12.0 2026-02\ncoldest day:\nday temp month\n0 2026-01-05 2.0 2026-01",
     "require": {
-      "re": /(?=[\s\S]*month_of)(?=[\s\S]*fillna\s*\()(?=[\s\S]*groupby\s*\()(?=[\s\S]*sort_values\s*\()/,
-      "message": "Use month_of, fillna, groupby and sort_values."
+      "re": /(?=[\s\S]*\btext\s*=\s*["\'][^"\']+["\'])(?=[\s\S]*month_of)(?=[\s\S]*fillna\s*\()(?=[\s\S]*groupby\s*\()(?=[\s\S]*sort_values\s*\()(?=[\s\S]*head\s*\(\s*1\s*\))/,
+      "message": "Set text, write and read weather.csv, then use month_of, fillna, groupby, sort_values and head(1)."
     },
     "hint": "Read the CSV, add df[\"month\"] with map(month_of), fillna with the temp mean, print the groupby month means, then the two sorted head(1) rows with their headings."
   },
@@ -545,11 +545,11 @@ export const PROJECTS2_ITEMS = [
       "output": "[6 4 5 6 4 5 6 2 1 2]",
       "tip": "The upper number 7 is not included. That makes the six possible faces 1, 2, 3, 4, 5 and 6."
     },
-    "task": "Make {{v:rng}} with {{fn:np.random.default_rng}} using seed {{n:4}}. Roll {{n:8}} whole numbers from {{n:1}} to {{n:6}} with {{fn:rng.integers}} and print the array. Output: {{out:[5 6 6 4 6 6 6 1]}}.",
+    "task": "Set {{v:seed}} to {{n:4}} and make {{v:rng}} with {{fn:np.random.default_rng}} using {{v:seed}}. Roll {{n:8}} whole numbers from {{n:1}} to {{n:6}} with {{fn:rng.integers}} and print the array. Output: {{out:[5 6 6 4 6 6 6 1]}}.",
     "expected": "[5 6 6 4 6 6 6 1]",
     "require": {
-      "re": /default_rng\s*\(\s*4\s*\)/,
-      "message": "Use default_rng(4)."
+      "re": /(?=[\s\S]*\bseed\s*=\s*\d+)(?=[\s\S]*default_rng\s*\(\s*seed\s*\))(?=[\s\S]*integers\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Set seed, make rng with default_rng(seed) and print rng.integers(1, 7, 8)."
     },
     "hint": "Make rng = np.random.default_rng(4), then print(rng.integers(1, 7, 8))."
   },
@@ -577,8 +577,8 @@ export const PROJECTS2_ITEMS = [
     "task": "Set {{v:bundle}} to {{n:1200}} and {{v:expected}} to {{v:bundle}} divided by {{n:6}}. Print {{fn:round}} of {{v:expected}} to {{n:1}} decimal place. Output: {{out:200.0}}.",
     "expected": "200.0",
     "require": {
-      "re": /\s*6/,
-      "message": "Divide bundle by 6."
+      "re": /(?=[\s\S]*\bbundle\s*=\s*\d+)(?=[\s\S]*bundle\s*\/\s*6)(?=[\s\S]*round\s*\()/,
+      "message": "Set bundle, divide bundle by 6 and print round(expected, 1)."
     },
     "hint": "Set bundle = 1200, expected = bundle / 6, then print(round(expected, 1))."
   },
@@ -603,11 +603,11 @@ export const PROJECTS2_ITEMS = [
       "output": "face 1: 157\nface 6: 180",
       "tip": "Each face has its own mask. The masks do not change the rolls array."
     },
-    "task": "Make {{v:rng}} with {{fn:np.random.default_rng}} using seed {{n:8}} and roll {{n:30}} times from {{n:1}} to {{n:6}} into {{v:rolls}}. Print the count for face {{n:2}} and then the count for face {{n:5}} using masks and {{fn:sum}}. Output: {{out:8\\n3}}.",
+    "task": "Set {{v:seed}} to {{n:8}} and make {{v:rng}} with {{fn:np.random.default_rng}} using {{v:seed}}. Roll {{n:30}} times from {{n:1}} to {{n:6}} into {{v:rolls}}. Print the count for face {{n:2}} and then the count for face {{n:5}} using masks and {{fn:sum}}. Output: {{out:8\n3}}.",
     "expected": "8\n3",
     "require": {
-      "re": /(?=[\s\S]*default_rng\s*\(\s*8\s*\))(?=[\s\S]*\(rolls\s*==\s*[25]\)\.sum\s*\()/,
-      "message": "Use default_rng(8) and count the two faces with masks."
+      "re": /(?=[\s\S]*\bseed\s*=\s*\d+)(?=[\s\S]*default_rng\s*\(\s*seed\s*\))(?=[\s\S]*rolls\s*==\s*[25]\s*\)\.sum\s*\()/,
+      "message": "Set seed, use default_rng(seed) and count faces 2 and 5 with masks and .sum()."
     },
     "hint": "Roll the dice with rng.integers(1, 7, 30), then print((rolls == 2).sum()) and print((rolls == 5).sum())."
   },
@@ -635,8 +635,8 @@ export const PROJECTS2_ITEMS = [
     "task": "Build Dice Duel. Set {{v:seed}} to {{n:11}} and {{v:keep}} to a list of five booleans: False, True, False, True, False. Roll five dice with {{fn:rng.integers}}, reroll the dice not kept with {{fn:np.where}}, then roll five CPU dice. Print your dice and total, the CPU dice and total, and the result. Required output: {{out:your dice: [4, 1, 1, 3, 1] total: 10\\ncpu dice: [3, 6, 4, 1, 4] total: 18\\ncpu wins!}}.",
     "expected": "your dice: [4, 1, 1, 3, 1] total: 10\ncpu dice: [3, 6, 4, 1, 4] total: 18\ncpu wins!",
     "require": {
-      "re": /(?=[\s\S]*(?:seed\s*=\s*11|default_rng\s*\(\s*11\s*\)))(?=[\s\S]*np\.where\s*\()(?=[\s\S]*print\s*\()/,
-      "message": "Use seed 11, reroll with np.where, and print the dice, totals and result."
+      "re": /(?=[\s\S]*\bseed\s*=\s*\d+)(?=[\s\S]*\bkeep\s*=\s*\[)(?=[\s\S]*np\.where\s*\()(?=[\s\S]*default_rng\s*\(\s*seed\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Set seed and keep, use default_rng(seed), reroll with np.where, and print the dice, totals and result."
     },
     "hint": "Start with seed = 11 and keep = [False, True, False, True, False], roll five dice, reroll with np.where, roll five CPU dice and print the result."
   },
@@ -674,11 +674,11 @@ export const PROJECTS2_ITEMS = [
       "output": "    item shop  qty\n0  quince    a    2\n1   nectarine    b    3\n2  quince    b    4\n3   apricot    a    1\n  shop   town\n0    a  Bristol\n1    b   Ely",
       "tip": "The shop column is the key. Both tables use the same name for it so merge can match the rows."
     },
-    "task": "Make {{v:orders}} from {{s:\"item\"}} {{s:\"turnip\"}}, {{s:\"pumpkin\"}}, {{s:\"turnip\"}}, {{s:\"shop\"}} {{s:\"a\"}}, {{s:\"b\"}}, {{s:\"a\"}} and {{s:\"qty\"}} {{n:2}}, {{n:1}}, {{n:3}}. Make {{v:shops}} from {{s:\"shop\"}} {{s:\"a\"}}, {{s:\"b\"}} and {{s:\"town\"}} {{s:\"Bristol\"}}, {{s:\"Ely\"}}. Print {{v:orders}}, then {{v:shops}}. Output: {{out:item shop qty\n0 turnip a 2\n1 pumpkin b 1\n2 turnip a 3\nshop town\n0 a Bristol\n1 b Ely}}.",
+    "task": "Make {{v:orders}} with {{fn:pd.DataFrame}} from {{v:order_data}} with {{s:\"item\"}} {{s:\"turnip\"}}, {{s:\"pumpkin\"}}, {{s:\"turnip\"}}, {{s:\"shop\"}} {{s:\"a\"}}, {{s:\"b\"}}, {{s:\"a\"}} and {{s:\"qty\"}} {{n:2}}, {{n:1}}, {{n:3}}. Make {{v:shops}} with {{fn:pd.DataFrame}} from {{v:shop_data}} with {{s:\"shop\"}} {{s:\"a\"}}, {{s:\"b\"}} and {{s:\"town\"}} {{s:\"Bristol\"}}, {{s:\"Ely\"}}. Print {{v:orders}}, then {{v:shops}}. Output: {{out:item shop qty\n0 turnip a 2\n1 pumpkin b 1\n2 turnip a 3\nshop town\n0 a Bristol\n1 b Ely}}.",
     "expected": "item shop qty\n0 turnip a 2\n1 pumpkin b 1\n2 turnip a 3\nshop town\n0 a Bristol\n1 b Ely",
     "require": {
-      "re": /pd\.DataFrame\s*\(/,
-      "message": "Make both tables with pd.DataFrame."
+      "re": /(?=[\s\S]*\border_data\s*=\s*\{)(?=[\s\S]*\bshop_data\s*=\s*\{)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Store the columns in order_data and shop_data, make both tables with pd.DataFrame, then print each table."
     },
     "hint": "Make both tables with pd.DataFrame, then print each table."
   },
@@ -703,11 +703,11 @@ export const PROJECTS2_ITEMS = [
       "output": "    item shop  qty   town\n0  apricot    a    2  Norwich\n1   peach    b    3   Wells\n2  apricot    b    4   Wells\n3   nectarine    a    1  Norwich",
       "tip": "The shared shop column appears once. The town column comes from the shops table."
     },
-    "task": "Make {{v:orders}} from {{s:\"item\"}} {{s:\"nectarine\"}}, {{s:\"peach\"}}, {{s:\"nectarine\"}}, {{s:\"shop\"}} {{s:\"b\"}}, {{s:\"a\"}}, {{s:\"b\"}} and {{s:\"qty\"}} {{n:4}}, {{n:2}}, {{n:1}}. Make {{v:shops}} from {{s:\"shop\"}} {{s:\"a\"}}, {{s:\"b\"}} and {{s:\"town\"}} {{s:\"Norwich\"}}, {{s:\"Wells\"}}. Print the result of merging {{v:orders}} with {{v:shops}} on {{s:\"shop\"}} using {{fn:orders.merge}}. Output: {{out:item shop qty town\n0 nectarine b 4 Wells\n1 peach a 2 Norwich\n2 nectarine b 1 Wells}}.",
+    "task": "Make {{v:orders}} with {{fn:pd.DataFrame}} from {{v:order_data}} with {{s:\"item\"}} {{s:\"nectarine\"}}, {{s:\"peach\"}}, {{s:\"nectarine\"}}, {{s:\"shop\"}} {{s:\"b\"}}, {{s:\"a\"}}, {{s:\"b\"}} and {{s:\"qty\"}} {{n:4}}, {{n:2}}, {{n:1}}. Make {{v:shops}} with {{fn:pd.DataFrame}} from {{v:shop_data}} with {{s:\"shop\"}} {{s:\"a\"}}, {{s:\"b\"}} and {{s:\"town\"}} {{s:\"Norwich\"}}, {{s:\"Wells\"}}. Print the result of merging {{v:orders}} with {{v:shops}} on {{s:\"shop\"}} using {{fn:orders.merge}}. Output: {{out:item shop qty town\n0 nectarine b 4 Wells\n1 peach a 2 Norwich\n2 nectarine b 1 Wells}}.",
     "expected": "item shop qty town\n0 nectarine b 4 Wells\n1 peach a 2 Norwich\n2 nectarine b 1 Wells",
     "require": {
-      "re": /merge\s*\(/,
-      "message": "Join the tables with orders.merge(shops, on=\"shop\")."
+      "re": /(?=[\s\S]*\border_data\s*=\s*\{)(?=[\s\S]*\bshop_data\s*=\s*\{)(?=[\s\S]*merge\s*\(\s*shops\s*,\s*on\s*=\s*["\']shop["\']\s*\))/,
+      "message": "Store the columns in order_data and shop_data, make both tables and join with orders.merge(shops, on=\"shop\")."
     },
     "hint": "Make both tables, then print(orders.merge(shops, on=\"shop\"))."
   },
@@ -732,11 +732,11 @@ export const PROJECTS2_ITEMS = [
       "output": "       sum  count\ntown             \nExeter    3      2\nRipon     7      2",
       "tip": "Each summary name becomes a column. The town names stay down the left."
     },
-    "task": "Make {{v:orders}} from {{s:\"item\"}} {{s:\"carrot\"}}, {{s:\"shallot\"}}, {{s:\"carrot\"}}, {{s:\"cherry\"}}, {{s:\"shop\"}} {{s:\"a\"}}, {{s:\"b\"}}, {{s:\"a\"}}, {{s:\"b\"}} and {{s:\"qty\"}} {{n:5}}, {{n:2}}, {{n:3}}, {{n:4}}. Make {{v:shops}} from {{s:\"shop\"}} {{s:\"a\"}}, {{s:\"b\"}} and {{s:\"town\"}} {{s:\"Exeter\"}}, {{s:\"Ripon\"}}. Merge on {{s:\"shop\"}}, group {{v:qty}} by {{s:\"town\"}} using {{fn:groupby}}, and print the sum and count with {{fn:agg}}. Output: {{out:sum count\ntown\nExeter 8 2\nRipon 6 2}}.",
+    "task": "Make {{v:orders}} with {{fn:pd.DataFrame}} from {{v:order_data}} with {{s:\"item\"}} {{s:\"carrot\"}}, {{s:\"shallot\"}}, {{s:\"carrot\"}}, {{s:\"cherry\"}}, {{s:\"shop\"}} {{s:\"a\"}}, {{s:\"b\"}}, {{s:\"a\"}}, {{s:\"b\"}} and {{s:\"qty\"}} {{n:5}}, {{n:2}}, {{n:3}}, {{n:4}}. Make {{v:shops}} with {{fn:pd.DataFrame}} from {{v:shop_data}} with {{s:\"shop\"}} {{s:\"a\"}}, {{s:\"b\"}} and {{s:\"town\"}} {{s:\"Exeter\"}}, {{s:\"Ripon\"}}. Merge on {{s:\"shop\"}}, group {{v:qty}} by {{s:\"town\"}} using {{fn:groupby}}, and print the sum and count with {{fn:agg}}. Output: {{out:sum count\ntown\nExeter 8 2\nRipon 6 2}}.",
     "expected": "sum count\ntown\nExeter 8 2\nRipon 6 2",
     "require": {
-      "re": /(?=[\s\S]*merge\s*\()(?=[\s\S]*\.agg\s*\()/,
-      "message": "Merge the tables, then ask for both summaries with .agg([\"sum\", \"count\"])."
+      "re": /(?=[\s\S]*\border_data\s*=\s*\{)(?=[\s\S]*\bshop_data\s*=\s*\{)(?=[\s\S]*merge\s*\()(?=[\s\S]*groupby\s*\(\s*["\']town["\']\s*\))(?=[\s\S]*\.agg\s*\()/,
+      "message": "Store the columns in order_data and shop_data, merge the tables, then ask for both summaries with .agg([\"sum\", \"count\"])."
     },
     "hint": "After the merge, print(joined.groupby(\"town\")[\"qty\"].agg([\"sum\", \"count\"]))."
   },
@@ -761,11 +761,11 @@ export const PROJECTS2_ITEMS = [
       "output": "JOINED ORDERS\n    item shop  qty   town\n0  peach    a    2  Durham\n1   damson    b    3   Truro\n2  peach    b    4   Truro\n3   cherry    a    1  Durham\nSUMMARY\n       sum  count\ntown             \nDurham    3      2\nTruro     7      2\nSAVED summary.csv\ntown,sum,count\nDurham,3,2\nTruro,7,2",
       "tip": "to_csv saves the table as text with commas. The town column is there because it is the group name."
     },
-    "task": "Make {{v:orders}} from {{s:\"item\"}} {{s:\"parsnip\"}}, {{s:\"pepper\"}}, {{s:\"parsnip\"}}, {{s:\"damson\"}}, {{s:\"shop\"}} {{s:\"a\"}}, {{s:\"b\"}}, {{s:\"a\"}}, {{s:\"b\"}} and {{s:\"qty\"}} {{n:2}}, {{n:4}}, {{n:3}}, {{n:1}}. Make {{v:shops}} from {{s:\"shop\"}} {{s:\"a\"}}, {{s:\"b\"}} and {{s:\"town\"}} {{s:\"Durham\"}}, {{s:\"Truro\"}}. Merge on {{s:\"shop\"}}, group {{v:qty}} by {{s:\"town\"}} and print the sum and count with {{fn:agg}}. Save the summary to {{s:\"report.csv\"}} with {{fn:to_csv}}, then open {{s:\"report.csv\"}} and print its text. Output: {{out:sum count\ntown\nDurham 5 2\nTruro 5 2\ntown,sum,count\nDurham,5,2\nTruro,5,2}}.",
+    "task": "Make {{v:orders}} with {{fn:pd.DataFrame}} from {{v:order_data}} with {{s:\"item\"}} {{s:\"parsnip\"}}, {{s:\"pepper\"}}, {{s:\"parsnip\"}}, {{s:\"damson\"}}, {{s:\"shop\"}} {{s:\"a\"}}, {{s:\"b\"}}, {{s:\"a\"}}, {{s:\"b\"}} and {{s:\"qty\"}} {{n:2}}, {{n:4}}, {{n:3}}, {{n:1}}. Make {{v:shops}} with {{fn:pd.DataFrame}} from {{v:shop_data}} with {{s:\"shop\"}} {{s:\"a\"}}, {{s:\"b\"}} and {{s:\"town\"}} {{s:\"Durham\"}}, {{s:\"Truro\"}}. Merge on {{s:\"shop\"}}, group {{v:qty}} by {{s:\"town\"}} and print the sum and count with {{fn:agg}}. Save the summary to {{s:\"report.csv\"}} with {{fn:to_csv}}, then open {{s:\"report.csv\"}} and print its text. Output: {{out:sum count\ntown\nDurham 5 2\nTruro 5 2\ntown,sum,count\nDurham,5,2\nTruro,5,2}}.",
     "expected": "sum count\ntown\nDurham 5 2\nTruro 5 2\ntown,sum,count\nDurham,5,2\nTruro,5,2",
     "require": {
-      "re": /(?=[\s\S]*groupby\s*\()(?=[\s\S]*to_csv\s*\()/,
-      "message": "Make the summary, then save it with summary.to_csv(\"report.csv\")."
+      "re": /(?=[\s\S]*\border_data\s*=\s*\{)(?=[\s\S]*\bshop_data\s*=\s*\{)(?=[\s\S]*groupby\s*\(\s*["\']town["\']\s*\))(?=[\s\S]*\.agg\s*\()(?=[\s\S]*to_csv\s*\(\s*["\']report\.csv["\']\s*\))/,
+      "message": "Store the columns in order_data and shop_data, make the summary with groupby and agg, then save it with summary.to_csv(\"report.csv\")."
     },
     "hint": "Print the town summary from groupby and agg, call summary.to_csv(\"report.csv\"), then open report.csv and print f.read().strip()."
   },
@@ -774,11 +774,11 @@ export const PROJECTS2_ITEMS = [
     "kind": "exit",
     "title": "pantry report with duel and towns",
     "intro": "One final program: word counts, spending, a curve, a weather gap, Dice Duel and a town summary saved to CSV.",
-    "task": "Build the final report from all projects. Print the top word with {{fn:Counter}} for {{s:\"oats rice oats oats rice millet\"}}, the amount total for categories travel, food, travel with amounts {{n:6.0}}, {{n:3.0}}, {{n:5.0}}, and the pass count for {{fn:np.array}} scores {{n:55}}, {{n:71}}, {{n:86}} plus {{n:5}} with a pass line of {{n:80}}. Write {{s:\"weather.csv\"}} (header {{s:\"day,temp\"}}, rows {{s:\"2026-07-01,5\"}}, {{s:\"2026-07-02,\"}}, {{s:\"2026-08-01,11\"}}), read it, fill the gap with the column mean and print the rounded mean temperature. Play Dice Duel with seed {{n:9}} and keep mask True, False, True, False, True, then print the result line with both totals. Merge orders (item oats, rice, oats; shop n, s, s; qty {{n:3}}, {{n:2}}, {{n:1}}) with shops (shop n, s; town Derby, Hull) on {{s:\"shop\"}}, print the town summary with sum and count, save it to {{s:\"totals.csv\"}} with {{fn:to_csv}} and print {{s:\"saved totals.csv\"}}. Show: {{out:top: [('oats', 3)]\\ntotal: 14.0\\npassed: 1\\nmean temp: 8.0\\nduel: cpu wins 19 to 29\\nsum count\\ntown\\nDerby 3 1\\nHull 3 2\\nsaved totals.csv}}.",
+    "task": "Build the final report from all projects. Print the top word with {{fn:Counter}} for {{v:words}} = {{s:\"oats rice oats oats rice millet\"}}, the amount total for categories travel, food, travel with amounts {{n:6.0}}, {{n:3.0}}, {{n:5.0}}, and the pass count for {{fn:np.array}} scores {{n:55}}, {{n:71}}, {{n:86}} plus {{n:5}} with a pass line of {{n:80}}. Write {{s:\"weather.csv\"}} (header {{s:\"day,temp\"}}, rows {{s:\"2026-07-01,5\"}}, {{s:\"2026-07-02,\"}}, {{s:\"2026-08-01,11\"}}, stored in {{v:weather_text}}), read it, fill the gap with the column mean and print the rounded mean temperature. Play Dice Duel with {{v:duel_seed}} = {{n:9}} and keep mask True, False, True, False, True, then print the result line with both totals. Merge orders (item oats, rice, oats; shop n, s, s; qty {{n:3}}, {{n:2}}, {{n:1}}) with shops (shop n, s; town Derby, Hull) on {{s:\"shop\"}}, print the town summary with sum and count, save it to {{s:\"totals.csv\"}} with {{fn:to_csv}} and print {{s:\"saved totals.csv\"}}. Show: {{out:top: [('oats', 3)]\ntotal: 14.0\npassed: 1\nmean temp: 8.0\nduel: cpu wins 19 to 29\nsum count\ntown\nDerby 3 1\nHull 3 2\nsaved totals.csv}}.",
     "expected": "top: [('oats', 3)]\ntotal: 14.0\npassed: 1\nmean temp: 8.0\nduel: cpu wins 19 to 29\nsum count\ntown\nDerby 3 1\nHull 3 2\nsaved totals.csv",
     "require": {
-      "re": /(?=[\s\S]*Counter\s*\()(?=[\s\S]*default_rng\s*\(\s*9\s*\))(?=[\s\S]*np\.where\s*\()(?=[\s\S]*read_csv\s*\()(?=[\s\S]*fillna\s*\()(?=[\s\S]*merge\s*\()(?=[\s\S]*to_csv\s*\()/,
-      "message": "Use Counter, Dice Duel with default_rng(9) and np.where, read_csv with fillna, merge and to_csv."
+      "re": /(?=[\s\S]*\bwords\s*=\s*["\'][^"\']+["\'])(?=[\s\S]*Counter\s*\()(?=[\s\S]*\bweather_text\s*=\s*["\'][^"\']+["\'])(?=[\s\S]*\bduel_seed\s*=\s*\d+)(?=[\s\S]*np\.where\s*\()(?=[\s\S]*read_csv\s*\()(?=[\s\S]*fillna\s*\()(?=[\s\S]*merge\s*\()(?=[\s\S]*to_csv\s*\()/,
+      "message": "Use words for Counter, weather_text for the CSV, duel_seed for Dice Duel with np.where, read_csv with fillna, merge and to_csv."
     }
   }
 ];

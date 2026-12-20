@@ -157,8 +157,8 @@ export const DATACLASSES_ITEMS = [
     "task": "Define @{{fn:dataclass}} class {{fn:Song}} with {{v:title}} of type {{fn:str}}, {{v:artist}} of type {{fn:str}}, and {{v:seconds}} of type {{fn:int}} with default {{n:180}}. Make {{v:s1}} from a title and artist you pick, and {{v:s2}} from the same title and artist with a different number of seconds you pick. Print both records and whether they are equal. Pick your own song details.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*@dataclass[\s\S]*class\s+Song)(?=[\s\S]*seconds\s*:\s*int\s*=\s*180)(?=[\s\S]*print\s*\()/,
-      "message": "Give seconds a default of 180, make two songs with your own title, artist and seconds, and print both records and their equality."
+      "re": /(?=[\s\S]*@dataclass[\s\S]*class\s+Song)(?=[\s\S]*title\s*:\s*str)(?=[\s\S]*artist\s*:\s*str)(?=[\s\S]*seconds\s*:\s*int\s*=\s*180)(?=[\s\S]*==)(?=[\s\S]*print\s*\()/,
+      "message": "Give Song title, artist and seconds (default 180), make two songs, compare them and print.",
     },
     "open": true
   },
@@ -216,8 +216,8 @@ export const DATACLASSES_ITEMS = [
     "expected": "",
     "hint": "Write @dataclass above class Snack, then print an instance such as Snack(\"crisps\", 9).",
     "require": {
-      "re": /(?=[\s\S]*@dataclass)(?=[\s\S]*print\s*\()/,
-      "message": "Make the dataclass for your snack and print the instance."
+      "re": /(?=[\s\S]*@dataclass)(?=[\s\S]*class\s+Snack)(?=[\s\S]*ledger\s*:\s*str)(?=[\s\S]*rating\s*:\s*int)(?=[\s\S]*Snack\s*\([^)]*\))(?=[\s\S]*print\s*\()/,
+      "message": "Make a Snack dataclass with ledger: str and rating: int, create an instance and print it.",
     },
     "open": true
   },
@@ -271,12 +271,12 @@ export const DATACLASSES_ITEMS = [
       "tip": "The default list is created once, so c1.items and c2.items are the same object and both show pen. Python's dataclass raises ValueError for a plain list default.",
       "output": "c1: ['pen']\nc2: ['pen']\nshared list: True\ndataclass blocks plain list: ValueError\ncart  items\n  c1      1\n  c2      1\nnumpy: [1, 1]"
     },
-    "task": "Show that a dataclass refuses a plain list default. Inside a try block, define @{{fn:dataclass}} class {{fn:Bad}} with field {{v:folio}} of type {{fn:list}} and a plain empty list as its default. Catch {{fn:ValueError}} and print {{s:\"list defaults are refused\"}}:\n{{out:list defaults are refused}}",
+    "task": "Show that a dataclass refuses a plain list default. Inside a try block, define @{{fn:dataclass}} class {{fn:Bad}} with field {{v:folio}} of type {{fn:list}} and a plain empty list as its default. Catch {{fn:ValueError}} and print {{s:\"list defaults are refused\"}}:\n{{out:list defaults are refused}}\\nLeave no Bad class behind in globals().",
     "expected": "list defaults are refused",
     "hint": "Write folio: list = [] on class Bad inside try. Building the class raises ValueError, so no instance is made.",
     "require": {
-      "re": /ValueError/,
-      "message": "Try to define a dataclass with a plain empty list default and catch ValueError."
+      "re": /(?=[\s\S]*try\s*:)(?=[\s\S]*@dataclass)(?=[\s\S]*class\s+Bad)(?=[\s\S]*folio\s*:\s*list\s*=\s*\[\s*\])(?=[\s\S]*except\s+ValueError)(?=[\s\S]*list defaults are refused)/,
+      "message": "Inside try, define dataclass Bad with folio: list = [], catch ValueError and print \"list defaults are refused\".",
     }
   },
   {
@@ -316,8 +316,8 @@ export const DATACLASSES_ITEMS = [
     "task": "Define @{{fn:dataclass}} class {{fn:Team}} with {{v:name}} of type {{fn:str}} and {{v:members}} as a list from {{fn:field}} with {{fn:default_factory}} set to {{fn:list}}. Make {{v:t1}} for a team name you pick and {{v:t2}} for another name you pick, add a member name you pick to {{v:t1.members}}, then print {{v:t1}}, {{v:t2}} and whether {{v:t1.members}} is {{v:t2.members}}. Pick your own names.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*@dataclass[\s\S]*class\s+Team)(?=[\s\S]*default_factory\s*=\s*list)(?=[\s\S]*print\s*\()/,
-      "message": "Use a default factory for members and print both teams and the identity check."
+      "re": /(?=[\s\S]*@dataclass[\s\S]*class\s+Team)(?=[\s\S]*name\s*:\s*str)(?=[\s\S]*members\s*:\s*list[^=\n]*=\s*field\s*\(\s*default_factory\s*=\s*list\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Give Team a default factory for members with field(default_factory=list), then print and compare the two lists.",
     },
     "open": true
   },
@@ -433,8 +433,8 @@ export const DATACLASSES_ITEMS = [
     "expected": "",
     "hint": "Write @dataclass class Item with name: str and price: float, then t = astuple(Item('jam', 3.25)) and print it.",
     "require": {
-      "re": /astuple\s*\(/,
-      "message": "Convert your own record with astuple() and print your answer."
+      "re": /(?=[\s\S]*@dataclass[\s\S]*class\s+Item)(?=[\s\S]*name\s*:\s*str)(?=[\s\S]*price\s*:\s*float)(?=[\s\S]*astuple\s*\([^)]*\))(?=[\s\S]*print\s*\()/,
+      "message": "Define dataclass Item with name: str and price: float, then use astuple() and print.",
     },
     "intro": "Free choice. Make your own item record and show it as a tuple.",
     "open": true
@@ -476,8 +476,8 @@ export const DATACLASSES_ITEMS = [
     "task": "Import {{fn:dataclass}}, {{fn:asdict}} and {{fn:astuple}} from dataclasses and {{fn:json}}. Define @{{fn:dataclass}} class {{fn:Shelf}} with fields {{v:code}} of type {{fn:str}}, {{v:slots}} of type {{fn:int}} and {{v:active}} of type {{fn:bool}} set to True. Make {{v:s1}} from a code and slot count you pick, {{v:s2}} with the same values, and {{v:s3}} from another code, another slot count and False. Print whether s1 equals s2, whether s1 equals s3, the dict from {{fn:asdict}}({{v:s1}}), the tuple from {{fn:astuple}}({{v:s3}}), and {{fn:json.dumps}} of a list holding both dicts with sorted keys. Pick your own codes and numbers.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*@dataclass[\s\S]*class\s+Shelf)(?=[\s\S]*\bcode\b)(?=[\s\S]*\bslots\b)(?=[\s\S]*\bactive\b)(?=[\s\S]*asdict\s*\()(?=[\s\S]*astuple\s*\()(?=[\s\S]*json\.dumps\s*\()(?=[\s\S]*sort_keys\s*=\s*True)/,
-      "message": "Define dataclass Shelf, compare records, and use asdict, astuple and json.dumps with sort_keys."
+      "re": /(?=[\s\S]*@dataclass[\s\S]*class\s+Shelf)(?=[\s\S]*code\s*:\s*str)(?=[\s\S]*slots\s*:\s*int)(?=[\s\S]*active\s*:\s*bool\s*=\s*True)(?=[\s\S]*asdict\s*\([^)]*\))(?=[\s\S]*astuple\s*\([^)]*\))(?=[\s\S]*json\.dumps\s*\([\s\S]*sort_keys\s*=\s*True)/,
+      "message": "Define dataclass Shelf with active default True, compare records, and use asdict, astuple and json.dumps with sort_keys.",
     },
     "open": true
   },
@@ -634,8 +634,8 @@ export const DATACLASSES_ITEMS = [
     "task": "Define @{{fn:dataclass}} class {{fn:Ticket}} with {{v:title}} of type {{fn:str}}, {{v:price}} of type {{fn:float}} with default {{n:10.0}}, and {{v:qty}} of type {{fn:int}} with default {{n:1}}. Make {{v:rows}} as a list of two dicts: one with a title you pick and a price you pick; one with another title you pick and a qty you pick. Build Ticket records from the rows using double star, then print each record. Pick your own titles, prices and quantities.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*@dataclass[\s\S]*class\s+Ticket)(?=[\s\S]*price\s*:\s*float\s*=\s*10\.0)(?=[\s\S]*qty\s*:\s*int\s*=\s*1)(?=[\s\S]*\*\*\w+)/,
-      "message": "Give price and qty defaults and build every ticket from a row dict with **row."
+      "re": /(?=[\s\S]*@dataclass[\s\S]*class\s+Ticket)(?=[\s\S]*title\s*:\s*str)(?=[\s\S]*price\s*:\s*float\s*=\s*10\.0)(?=[\s\S]*qty\s*:\s*int\s*=\s*1)(?=[\s\S]*\*\*\w+)/,
+      "message": "Give Ticket a title, price default 10.0 and qty default 1, and build each record from a row dict with **row.",
     },
     "open": true
   },
@@ -689,12 +689,12 @@ export const DATACLASSES_ITEMS = [
       "tip": "DictReader uses the first line as keys. Each later line becomes a dict with string values, and fieldnames keeps the header names.",
       "output": "fields: ['name', 'price']\nfirst: {'name': 'pen', 'price': '2.5'}\nrows: [{'name': 'pen', 'price': '2.5'}, {'name': 'book', 'price': '8.0'}, {'name': 'bag', 'price': '12.0'}]\ncount: 3\nname price\n pen   2.5\nbook   8.0\n bag  12.0\nnumpy: [3, 4, 3]"
     },
-    "task": "Read CSV text with header {{s:\"name,size\"}} and rows {{s:\"turnip,3\"}} and {{s:\"cabbage,5\"}} using {{fn:csv.DictReader}} and {{fn:io.StringIO}}. Loop over the rows and print each {{s:\"name\"}} and {{s:\"size\"}}:\n{{out:turnip 3\\ncabbage 5}}",
+    "task": "Set {{v:csv_text}} to CSV text with header {{s:\"name,size\"}} and rows {{s:\"turnip,3\"}} and {{s:\"cabbage,5\"}}. Read it with {{fn:csv.DictReader}} and {{fn:io.StringIO}}. Loop over the rows and print each {{s:\"name\"}} and {{s:\"size\"}}:\n{{out:turnip 3\ncabbage 5}}",
     "expected": "turnip 3\ncabbage 5",
-    "hint": "Pass io.StringIO(text) to csv.DictReader. Each row is a dict, so use row[\"name\"] and row[\"size\"].",
+    "hint": "Set csv_text = \"name,size\\nturnip,3\\ncabbage,5\", read it with csv.DictReader(io.StringIO(csv_text)), then print(row[\"name\"], row[\"size\"]) for each row.",
     "require": {
-      "re": /(?=[\s\S]*DictReader)(?=[\s\S]*StringIO)/,
-      "message": "Use csv.DictReader on an io.StringIO stream and print name and size for each row."
+      "re": /(?=[\s\S]*\bcsv_text\s*=)(?=[\s\S]*DictReader)(?=[\s\S]*StringIO)(?=[\s\S]*print\s*\()/,
+      "message": "Set csv_text, read it with csv.DictReader(io.StringIO(csv_text)), and print name and size for each row.",
     }
   },
   {
@@ -718,12 +718,12 @@ export const DATACLASSES_ITEMS = [
       "tip": "Each row dict feeds one Record. float() and int() turn the text numbers into real numbers before the record stores them.",
       "output": "records: 3\nfirst: Record(name='pen', price=2.5, qty=4)\nprice type: float qty type: int\nname  price  qty\n pen    2.5    4\nbook    8.0    2\n bag   12.0    1\nnumpy: [4, 2, 1]"
     },
-    "task": "Define @{{fn:dataclass}} class {{fn:Item}} with fields {{v:name}} of type {{fn:str}} and {{v:qty}} of type {{fn:int}}. Read CSV text with header {{s:\"name,qty\"}} and rows {{s:\"carrot,3\"}} and {{s:\"pumpkin,5\"}} using {{fn:csv.DictReader}} and {{fn:io.StringIO}}, convert each {{s:\"qty\"}} with {{fn:int}}, and print each {{fn:Item}}:\n{{out:item(name='carrot', qty=3)\\nitem(name='pumpkin', qty=5)}}",
+    "task": "Set {{v:text}} to CSV text with header {{s:\"name,qty\"}} and rows {{s:\"carrot,3\"}} and {{s:\"pumpkin,5\"}}. Define @{{fn:dataclass}} class {{fn:Item}} with fields {{v:name}} of type {{fn:str}} and {{v:qty}} of type {{fn:int}}. Read {{v:text}} with {{fn:csv.DictReader}} and {{fn:io.StringIO}}, convert each {{s:\"qty\"}} with {{fn:int}}, and print each {{fn:Item}}:\n{{out:item(name='carrot', qty=3)\nitem(name='pumpkin', qty=5)}}",
     "expected": "item(name='carrot', qty=3)\nitem(name='pumpkin', qty=5)",
-    "hint": "Build Item(name=row[\"name\"], qty=int(row[\"qty\"])) for each row and print it.",
+    "hint": "Set text = \"name,qty\\ncarrot,3\\npumpkin,5\", then build Item(name=row[\"name\"], qty=int(row[\"qty\"])) for each row and print it.",
     "require": {
-      "re": /int\s*\(/,
-      "message": "Parse the CSV rows into Item records, converting qty with int."
+      "re": /(?=[\s\S]*\btext\s*=)(?=[\s\S]*@dataclass[\s\S]*class\s+Item)(?=[\s\S]*name\s*:\s*str)(?=[\s\S]*qty\s*:\s*int)(?=[\s\S]*DictReader)(?=[\s\S]*int\s*\()/,
+      "message": "Set text, define dataclass Item, parse the rows with csv.DictReader(io.StringIO(text)) and int(), and print each Item.",
     }
   },
   {
@@ -747,12 +747,12 @@ export const DATACLASSES_ITEMS = [
       "tip": "The filter keeps records whose price is 5.0 or more: book, bag and lamp. pen is dropped because 2.5 is below 5.0.",
       "output": "all: 4 kept: 3\nkept names: ['book', 'bag', 'lamp']\ndropped names: ['pen']\nname  price  qty\nbook    8.0    2\n bag   12.0    1\nlamp   15.0    3\nnumpy: [2, 1, 3]"
     },
-    "task": "Define @{{fn:dataclass}} class {{fn:Product}} with fields {{v:name}} of type {{fn:str}} and {{v:price}} of type {{fn:float}}. Build records for pen at {{n:1.5}}, book at {{n:8.0}} and bag at {{n:4.0}}. Use a list comprehension with a condition to keep only records whose price is at least {{n:4.0}}, then print each kept name:\n{{out:book\\nbag}}",
+    "task": "Set {{v:rows}} to a list of pairs: {{s:\"pen\"}} at {{n:1.5}}, {{s:\"book\"}} at {{n:8.0}} and {{s:\"bag\"}} at {{n:4.0}}. Define @{{fn:dataclass}} class {{fn:Product}} with fields {{v:name}} of type {{fn:str}} and {{v:price}} of type {{fn:float}}. Build {{v:products}} from {{v:rows}} with a list comprehension. Use a list comprehension with a condition to keep only records whose price is at least {{n:4.0}}, then print each kept name:\n{{out:book\nbag}}",
     "expected": "book\nbag",
-    "hint": "Keep records with [p for p in products if p.price >= 4.0], then print p.name for each kept record.",
+    "hint": "Build products = [Product(name, price) for name, price in rows], keep [p for p in products if p.price >= 4.0], then print p.name for each kept record.",
     "require": {
-      "re": /if\s+.*price/,
-      "message": "Filter the records with a list comprehension condition on price."
+      "re": /(?=[\s\S]*@dataclass[\s\S]*class\s+Product)(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*name\s*:\s*str)(?=[\s\S]*price\s*:\s*float)(?=[\s\S]*\[\s*\w+\s+for\s+\w+\s+in\s+\w+\s+if[^\]]*price\s*>=\s*4\.0\s*\])(?=[\s\S]*print\s*\()/,
+      "message": "Define dataclass Product, build products from rows, filter with a comprehension using price >= 4.0, and print the kept names.",
     }
   },
   {
@@ -792,8 +792,8 @@ export const DATACLASSES_ITEMS = [
     "task": "Define @{{fn:dataclass}} class {{fn:Sale}} with fields {{v:item}} of type {{fn:str}} and {{v:qty}} of type {{fn:int}}. Make records for two items you pick with two quantities you pick. Turn them into a pandas DataFrame using {{fn:pd.DataFrame}} and {{fn:asdict}}, print the table with {{fn:to_string}} and no index, then print the total qty with the {{s:\"qty\"}} column's {{fn:sum}} method. Pick your own items and quantities.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*@dataclass[\s\S]*class\s+Sale)(?=[\s\S]*pd\.DataFrame)(?=[\s\S]*asdict)/,
-      "message": "Turn the records into a DataFrame with asdict, print the table, and print the qty sum."
+      "re": /(?=[\s\S]*@dataclass[\s\S]*class\s+Sale)(?=[\s\S]*item\s*:\s*str)(?=[\s\S]*qty\s*:\s*int)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*asdict\s*\([^)]*\))(?=[\s\S]*to_string\s*\(\s*index\s*=\s*False\s*\))(?=[\s\S]*\.sum\s*\(\s*\))/,
+      "message": "Define dataclass Sale, turn the records into a DataFrame with asdict, print the table with to_string(index=False), and print the qty sum.",
     },
     "open": true
   },
@@ -950,8 +950,8 @@ export const DATACLASSES_ITEMS = [
     "task": "Define @{{fn:dataclass}} class {{fn:Order}} with fields {{v:item}} of type {{fn:str}}, {{v:qty}} of type {{fn:int}} with default {{n:1}}, and {{v:tags}} as a list from {{fn:field}} with {{fn:default_factory}} set to {{fn:list}}. Make a list with one item you pick at a quantity you pick, then two more orders with two item names you pick and the default quantity. Sort the list by item, then by qty from high to low, print one line per record with item and qty separated by a space, then print a summary dict with keys {{s:\"count\"}} and {{s:\"total\"}}. Pick your own items and quantities.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*@dataclass[\s\S]*class\s+Order)(?=[\s\S]*default_factory\s*=\s*list)(?=[\s\S]*sorted\s*\()/,
-      "message": "Give qty and tags defaults, sort the orders with a tuple key, and print the summary dict."
+      "re": /(?=[\s\S]*@dataclass[\s\S]*class\s+Order)(?=[\s\S]*item\s*:\s*str)(?=[\s\S]*qty\s*:\s*int\s*=\s*1)(?=[\s\S]*default_factory\s*=\s*list)(?=[\s\S]*sorted\s*\()/,
+      "message": "Give Order qty default 1 and tags default factory list, sort the orders with a tuple key, and print the summary.",
     },
     "open": true
   },
@@ -976,12 +976,12 @@ export const DATACLASSES_ITEMS = [
       "tip": "Four csv rows become four Record objects. Filtering keeps three, sorting puts lamp first, and the summary dict reports 3 rows, 6 items, value 73.0 and top lamp.",
       "output": "records: 4 kept: 3\nraw names: ['pen', 'book', 'bag', 'lamp']\nordered names: ['lamp', 'bag', 'book']\nsummary: {'rows': 3, 'quantity': 6, 'value': 73.0, 'top': 'lamp'}\nsummary json: {\"quantity\": 6, \"rows\": 3, \"top\": \"lamp\", \"value\": 73.0}\nname   kind  price  qty\nlamp office   15.0    3\n bag travel   12.0    1\nbook  study    8.0    2\nnumpy value: 73.0"
     },
-    "task": "Build an end job for CSV records. Define @{{fn:dataclass}} class {{fn:Record}} with fields {{v:name}} of type {{fn:str}}, {{v:qty}} of type {{fn:int}} and {{v:price}} of type {{fn:float}}. Read CSV text with header {{s:\"name,qty,price\"}} and rows {{s:\"kale,2,1.5\"}}, {{s:\"aubergine,1,3.0\"}} and {{s:\"kale,4,0.5\"}} using {{fn:csv.DictReader}} and {{fn:io.StringIO}}; convert qty with {{fn:int}} and price with {{fn:float}}. Keep only records with qty at least {{n:2}}, sort them by {{v:name}}, and print each kept {{fn:Record}}:\n{{out:record(name='kale', qty=2, price=1.5)\\nrecord(name='kale', qty=4, price=0.5)}}",
-    "expected": "record(name='kale', qty=2, price=1.5)\nrecord(name='kale', qty=4, price=0.5)",
-    "hint": "Build Record(name=row[\"name\"], qty=int(row[\"qty\"]), price=float(row[\"price\"])) for each row, then filter and sort.",
+    "task": "Set {{v:csv_text}} to CSV text with header {{s:\"name,qty,price\"}} and rows {{s:\"kale,2,1.5\"}}, {{s:\"aubergine,1,3.0\"}} and {{s:\"kale,4,0.5\"}}. Define @{{fn:dataclass}} class {{fn:Record}} with fields {{v:name}} of type {{fn:str}}, {{v:qty}} of type {{fn:int}} and {{v:price}} of type {{fn:float}}. Read {{v:csv_text}} with {{fn:csv.DictReader}} and {{fn:io.StringIO}}; convert {{s:\"qty\"}} with {{fn:int}} and {{s:\"price\"}} with {{fn:float}}. Keep only records with qty at least {{n:2}}, sort them by name, and print each kept {{fn:Record}}:\n{{out:record(name='kale', qty=2, price=1.5)\nrecord(name='kale', qty=4, price=0.5)}}",
+    "expected": "Record(name='kale', qty=2, price=1.5)\nRecord(name='kale', qty=4, price=0.5)",
+    "hint": "Build Record(name=row[\"name\"], qty=int(row[\"qty\"]), price=float(row[\"price\"])) for each row, then filter qty >= 2, sort by name and print.",
     "require": {
-      "re": /(?=[\s\S]*DictReader)(?=[\s\S]*int\s*\()(?=[\s\S]*float\s*\()/,
-      "message": "Parse CSV rows into Record records, convert numbers, filter qty >= 2, sort by name and print them."
+      "re": /(?=[\s\S]*\bcsv_text\s*=)(?=[\s\S]*@dataclass[\s\S]*class\s+Record)(?=[\s\S]*DictReader)(?=[\s\S]*int\s*\()(?=[\s\S]*float\s*\()(?=[\s\S]*qty\s*>=\s*2)(?=[\s\S]*sorted\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Set csv_text, define dataclass Record, parse CSV rows into records, filter qty >= 2, sort by name and print them.",
     }
   },
   {
@@ -1005,12 +1005,12 @@ export const DATACLASSES_ITEMS = [
       "tip": "The summary json has sorted keys and the records json is a list of three objects. json.loads gives back plain dicts with the same names and order.",
       "output": "summary: {'rows': 3, 'quantity': 6, 'value': 73.0, 'top': 'lamp'}\nsummary json: {\"quantity\": 6, \"rows\": 3, \"top\": \"lamp\", \"value\": 73.0}\nrecords json: [{\"name\": \"lamp\", \"price\": 15.0, \"qty\": 3}, {\"name\": \"bag\", \"price\": 12.0, \"qty\": 1}, {\"name\": \"book\", \"price\": 8.0, \"qty\": 2}]\nloaded names: ['lamp', 'bag', 'book'] count: 3\nfirst tuple: ('lamp', 15.0, 3)\nname  price  qty\nlamp   15.0    3\n bag   12.0    1\nbook    8.0    2\nnumpy total: 73.0"
     },
-    "task": "Define @{{fn:dataclass}} class {{fn:Record}} with fields {{v:name}} of type {{fn:str}}, {{v:qty}} of type {{fn:int}} and {{v:price}} of type {{fn:float}}. Read the three CSV rows with header {{s:\"name,qty,price\"}} and rows {{s:\"kale,2,1.5\"}}, {{s:\"aubergine,1,3.0\"}} and {{s:\"kale,4,0.5\"}}, convert the numbers, keep rows with qty at least {{n:2}}, and sort by {{v:name}}. Build a summary dict with {{s:\"count\"}} equal to the number of kept records, {{s:\"total\"}} equal to their total qty, and {{s:\"rows\"}} equal to a list of {{fn:asdict}} records. Print {{fn:json.dumps}} of the summary with sorted keys:\n{{out:{\"count\": 2, \"rows\": [{\"name\": \"kale\", \"price\": 1.5, \"qty\": 2}, {\"name\": \"kale\", \"price\": 0.5, \"qty\": 4}], \"total\": 6} }}",
+    "task": "Set {{v:csv_text}} to CSV text with header {{s:\"name,qty,price\"}} and rows {{s:\"kale,2,1.5\"}}, {{s:\"aubergine,1,3.0\"}} and {{s:\"kale,4,0.5\"}}. Define @{{fn:dataclass}} class {{fn:Record}} with fields {{v:name}} of type {{fn:str}}, {{v:qty}} of type {{fn:int}} and {{v:price}} of type {{fn:float}}. Read {{v:csv_text}} with {{fn:csv.DictReader}} and {{fn:io.StringIO}}, convert the numbers, keep rows with qty at least {{n:2}}, and sort by name. Build a summary dict with {{s:\"count\"}} equal to the number of kept records, {{s:\"total\"}} equal to their total qty, and {{s:\"rows\"}} equal to a list of {{fn:asdict}} records. Print {{fn:json.dumps}} of the summary with sorted keys:\n{{out:{\"count\": 2, \"rows\": [{\"name\": \"kale\", \"price\": 1.5, \"qty\": 2}, {\"name\": \"kale\", \"price\": 0.5, \"qty\": 4}], \"total\": 6} }}",
     "expected": "{\"count\": 2, \"rows\": [{\"name\": \"kale\", \"price\": 1.5, \"qty\": 2}, {\"name\": \"kale\", \"price\": 0.5, \"qty\": 4}], \"total\": 6}",
-    "hint": "Use json.dumps(summary, sort_keys=True). asdict keeps the row dicts plain so json can write them.",
+    "hint": "Set csv_text, build Record rows, then summary = {\"count\": len(kept), \"total\": sum(r.qty for r in kept), \"rows\": [asdict(r) for r in kept]} and print(json.dumps(summary, sort_keys=True)).",
     "require": {
-      "re": /(?=[\s\S]*json\.dumps\s*\()(?=[\s\S]*asdict\s*\()(?=[\s\S]*sort_keys\s*=\s*True)/,
-      "message": "Build the count, total and asdict rows summary and print it with json.dumps and sorted keys."
+      "re": /(?=[\s\S]*\bcsv_text\s*=)(?=[\s\S]*@dataclass[\s\S]*class\s+Record)(?=[\s\S]*DictReader)(?=[\s\S]*json\.dumps\s*\([\s\S]*sort_keys\s*=\s*True)(?=[\s\S]*asdict\s*\([^)]*\))(?=[\s\S]*qty\s*>=\s*2)/,
+      "message": "Set csv_text, define dataclass Record, parse and keep qty >= 2, build the count/total/asdict rows summary and print it with json.dumps and sorted keys.",
     }
   },
   {
@@ -1034,12 +1034,12 @@ export const DATACLASSES_ITEMS = [
       "tip": "The bars are lamp 45.0, bag 12.0 and book 16.0. The figure is saved as png bytes in memory and closed, and the summary dict still reports the same three records and value 73.0.",
       "output": "summary: {'rows': 3, 'quantity': 6, 'value': 73.0, 'top': 'lamp'}\nsaved figure: True\nclosed: True\nname  price  qty\nlamp   15.0    3\n bag   12.0    1\nbook    8.0    2\nnumpy max: 45.0"
     },
-    "task": "Define @{{fn:dataclass}} class {{fn:Record}} with fields {{v:my_stub}} of type {{fn:str}}, {{v:qty}} of type {{fn:int}} and {{v:price}} of type {{fn:float}}. Read the same CSV rows, keep rows with qty at least {{n:2}}, and sort by my_stub. Build labels from the names and values from price times qty. Draw one bar per kept record with {{fn:plt.bar}}, save the figure as PNG to an in-memory {{fn:BytesIO}} buffer, close the figure, then print the number of bars, the total value and whether the buffer has bytes:\n{{out:bars: 2\\ntotal: 5.0\\nsaved: true}}",
+    "task": "Set {{v:csv_text}} to CSV text with header {{s:\"name,qty,price\"}} and rows {{s:\"kale,2,1.5\"}}, {{s:\"aubergine,1,3.0\"}} and {{s:\"kale,4,0.5\"}}. Define @{{fn:dataclass}} class {{fn:Record}} with fields {{v:name}} of type {{fn:str}}, {{v:qty}} of type {{fn:int}} and {{v:price}} of type {{fn:float}}. Read {{v:csv_text}} with {{fn:csv.DictReader}} and {{fn:io.StringIO}}, keep rows with qty at least {{n:2}}, and sort by name. Build labels from the names and values from price times qty. Draw one bar per kept record with {{fn:plt.bar}}, save the figure as PNG to an in-memory {{fn:BytesIO}} buffer, close the figure, then print the number of bars, the total value and whether the buffer has bytes:\n{{out:bars: 2\ntotal: 5.0\nsaved: true}}",
     "expected": "bars: 2\ntotal: 5.0\nsaved: true",
-    "hint": "Use buf = io.BytesIO(), fig.savefig(buf, format=\"png\"), then print(len(labels)), print(sum(values)) and print(buf.tell() > 0).",
+    "hint": "Set csv_text, build Record rows, then buf = io.BytesIO(), fig.savefig(buf, format=\"png\"), and print(len(labels)), print(sum(values)) and print(buf.tell() > 0).",
     "require": {
-      "re": /(?=[\s\S]*plt\.bar)(?=[\s\S]*BytesIO)/,
-      "message": "Draw the kept records with plt.bar, save the figure to a BytesIO PNG buffer, and print bars, total value and saved."
+      "re": /(?=[\s\S]*\bcsv_text\s*=)(?=[\s\S]*@dataclass[\s\S]*class\s+Record)(?=[\s\S]*DictReader)(?=[\s\S]*qty\s*>=\s*2)(?=[\s\S]*plt\.bar)(?=[\s\S]*BytesIO)/,
+      "message": "Set csv_text, build Record rows, draw the kept records with plt.bar, save the figure to a BytesIO PNG buffer, and print bars, total value and saved.",
     }
   },
   {
@@ -1050,8 +1050,8 @@ export const DATACLASSES_ITEMS = [
     "task": "Build a final records program. Define a frozen @{{fn:dataclass}} class {{fn:Record}} with fields {{v:name}} of type {{fn:str}}, {{v:qty}} of type {{fn:int}} and {{v:price}} of type {{fn:float}}. Read CSV text with header {{s:\"name,qty,price\"}} and three rows you write (two items with quantity at least {{n:2}}, one row with quantity {{n:1}}) using {{fn:csv.DictReader}} and {{fn:io.StringIO}}; convert qty with {{fn:int}} and price with {{fn:float}}, keep rows with qty at least {{n:2}}, and sort them by name. Use {{fn:replace}} to make a copy of the first kept record with qty set to a new number you pick. Print the kept records, the replaced record, the tuple from {{fn:astuple}} of the first kept record, and a JSON summary with {{s:\"count\"}}, {{s:\"total\"}} qty and {{s:\"rows\"}} from {{fn:asdict}}, using {{fn:json.dumps}} with sorted keys. Pick your own items, quantities and prices.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*frozen\s*=\s*True)(?=[\s\S]*csv\.DictReader)(?=[\s\S]*io\.StringIO)(?=[\s\S]*replace\s*\()(?=[\s\S]*astuple\s*\()(?=[\s\S]*asdict\s*\()(?=[\s\S]*json\.dumps\s*\()/,
-      "message": "Use a frozen Record, CSV parsing, replace, astuple, asdict and a sorted-key JSON summary."
+      "re": /(?=[\s\S]*frozen\s*=\s*True)(?=[\s\S]*@dataclass[\s\S]*class\s+Record)(?=[\s\S]*name\s*:\s*str)(?=[\s\S]*qty\s*:\s*int)(?=[\s\S]*price\s*:\s*float)(?=[\s\S]*csv\.DictReader)(?=[\s\S]*io\.StringIO)(?=[\s\S]*replace\s*\([^)]*\))(?=[\s\S]*astuple\s*\([^)]*\))(?=[\s\S]*asdict\s*\([^)]*\))(?=[\s\S]*json\.dumps\s*\([\s\S]*sort_keys\s*=\s*True)/,
+      "message": "Use a frozen Record, CSV parsing with DictReader and StringIO, replace, astuple, asdict and a sorted-key JSON summary.",
     },
     "open": true
   }

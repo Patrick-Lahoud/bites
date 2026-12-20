@@ -2,6 +2,7 @@
 // records, JSON lines, settings, paths, models, errors, big files, chunks and a five-step end.
 // 33 lessons, six challenges and the exit ticket last. Every lesson adds one reference item.
 
+
 export const FILESJSON_ITEMS = [
   {
     "id": 1,
@@ -53,11 +54,11 @@ export const FILESJSON_ITEMS = [
       "tip": "read() returns the full text including newline marks. A loop over readline() stops when the empty string arrives, which means the end of the stream.",
       "output": "whole: 'row1\\nrow2\\nrow3\\n'\nwhole chars: 15\nlines: ['row1', 'row2', 'row3']\nline count: 3\nsame: True\nframe: (3, 1)\nnumpy: 3"
     },
-    "task": "Write {{s:\"crimson\\nindigo\\n\"}} into a {{fn:io.StringIO}} stream. Read the whole stream once into {{v:whole}} and print how many newline marks it holds. Seek back to the start and read the lines one at a time with {{fn:readline}} into a list. Print that list, then print its length.\nThe output is:\n{{out:2\n['crimson', 'indigo']\n2}}",
+    "task": "Set {{v:text}} to {{s:\"crimson\\nindigo\\n\"}}. Write {{v:text}} into a {{fn:io.StringIO}} stream. Read the whole stream once into {{v:whole}} and print how many newline marks it holds. Seek back to the start and read the lines one at a time with {{fn:readline}} into a list. Print that list, then print its length.\\nThe output is:\\n{{out:2\\n['crimson', 'indigo']\\n2}}",
     "expected": "2\n['crimson', 'indigo']\n2",
-    "hint": "Read once with stream.read() and count \"\\n\". Then stream.seek(0) and loop with line = stream.readline() until line is empty, adding line.strip() to a list.",
+    "hint": "Set text = \"crimson\\nindigo\\n\". Read once with stream.read() and count \"\\n\". Then stream.seek(0) and loop with line = stream.readline() until line is empty, adding line.strip() to a list.",
     "require": {
-      "re": /StringIO[\s\S]*\.read\s*\(\s*\)[\s\S]*\.seek\s*\(\s*0\s*\)[\s\S]*\.readline\s*\(\s*\)[\s\S]*print\s*\(/,
+      "re": /text\s*=\s*["'][\s\S]*StringIO[\s\S]*\.read\s*\(\s*\)[\s\S]*\.seek\s*\(\s*0\s*\)[\s\S]*\.readline\s*\(\s*\)[\s\S]*print\s*\(/,
       "message": "Use StringIO, read the whole stream, count newlines, seek back and read with readline into a list."
     }
   },
@@ -140,11 +141,11 @@ export const FILESJSON_ITEMS = [
       "tip": "write() adds at the current position. seek(0, io.SEEK_END) puts the position at the end, so the next write appends. A real file opened in append mode does the same move for you.",
       "output": "after write: 'row1\\nrow2\\n'\nafter append: 'row1\\nrow2\\nrow3\\n'\nline count: 3\nlast: row3\nframe: (3, 1)\nnumpy: 3"
     },
-    "task": "Make a {{fn:io.StringIO}} stream. Write {{s:\"first\\n\"}} and {{s:\"second\\n\"}} into it. Print the list of lines in the stream. Move to the end with {{fn:seek}} using {{v:io.SEEK_END}} and write {{s:\"third\\n\"}}. Print the list of lines again, then print the line count.\nThe output is:\n{{out:['first', 'second']\n['first', 'second', 'third']\n3}}",
+    "task": "Set {{v:first}} to {{s:\"first\\n\"}}, {{v:second}} to {{s:\"second\\n\"}} and {{v:third}} to {{s:\"third\\n\"}}. Make a {{fn:io.StringIO}} stream. Write {{v:first}} and {{v:second}} into it. Print the list of lines in the stream. Move to the end with {{fn:seek}} using {{v:io.SEEK_END}} and write {{v:third}}. Print the list of lines again, then print the line count.\\nThe output is:\\n{{out:['first', 'second']\\n['first', 'second', 'third']\\n3}}",
     "expected": "['first', 'second']\n['first', 'second', 'third']\n3",
-    "hint": "Use stream.getvalue().splitlines() to print the lines. Call stream.seek(0, io.SEEK_END) before writing the third line.",
+    "hint": "Set first, second and third to the three texts. Use stream.getvalue().splitlines() to print the lines. Call stream.seek(0, io.SEEK_END) before writing the third line.",
     "require": {
-      "re": /StringIO[\s\S]*\.write\s*\([\s\S]*seek\s*\(\s*0\s*,\s*io\.SEEK_END\s*\)[\s\S]*\.write\s*\([\s\S]*splitlines\s*\(\s*\)/,
+      "re": /first\s*=\s*["'][\s\S]*second\s*=\s*["'][\s\S]*third\s*=\s*["'][\s\S]*StringIO[\s\S]*\.write\s*\([\s\S]*seek\s*\(\s*0\s*,\s*io\.SEEK_END\s*\)[\s\S]*\.write\s*\([\s\S]*splitlines\s*\(\s*\)/,
       "message": "Write and append lines in a StringIO stream, printing the lines after each stage and the final count."
     }
   },
@@ -298,11 +299,11 @@ export const FILESJSON_ITEMS = [
       "tip": "writerow takes a list and writes one line. The header becomes the first line, so reading it back with csv.reader gives a clean table again.",
       "output": "text: 'name,score\\nAda,0.8\\nBob,0.6\\n'\nrows: [['name', 'score'], ['Ada', '0.8'], ['Bob', '0.6']]\nline count: 3\nframe: [{'name': 'Ada', 'score': '0.8'}, {'name': 'Bob', 'score': '0.6'}]\nnumpy: [0.8, 0.6]"
     },
-    "task": "Make an {{fn:io.StringIO}} stream and a {{fn:csv.writer}}. Set {{v:lineterminator}} to one newline character so each row ends with a newline. Write the header {{s:\"id,score\"}}, then rows with {{n:1}} and {{n:0.5}}, then {{n:2}} and {{n:0.75}}. Print the lines of the written text as a list, then print how many lines there are.\nThe output is:\n{{out:['id,score', '1,0.5', '2,0.75']\n3}}",
+    "task": "Set {{v:rows}} to [[{{n:1}}, {{n:0.5}}], [{{n:2}}, {{n:0.75}}]]. Make an {{fn:io.StringIO}} stream and a {{fn:csv.writer}}. Set {{v:lineterminator}} to one newline character so each row ends with a newline. Write the header {{s:\"id,score\"}}, then each row in {{v:rows}}. Print the lines of the written text as a list, then print how many lines there are.\\nThe output is:\\n{{out:['id,score', '1,0.5', '2,0.75']\\n3}}",
     "expected": "['id,score', '1,0.5', '2,0.75']\n3",
-    "hint": "Make writer = csv.writer(stream, lineterminator=\"\\n\") and use writer.writerow for each row. read stream.getvalue().splitlines().",
+    "hint": "Set rows = [[1, 0.5], [2, 0.75]]. Make writer = csv.writer(stream, lineterminator=\"\\n\"), write the header then each row, and read stream.getvalue().splitlines().",
     "require": {
-      "re": /csv\.writer\s*\([\s\S]*lineterminator\s*=\s*["']\\n["'][\s\S]*writerow\s*\([\s\S]*getvalue\s*\(\s*\)\.splitlines\s*\(\s*\)/,
+      "re": /rows\s*=\s*\[[\s\S]*csv\.writer\s*\([\s\S]*lineterminator\s*=\s*["']\\n["'][\s\S]*writerow\s*\([\s\S]*getvalue\s*\(\s*\)\.splitlines\s*\(\s*\)/,
       "message": "Write CSV rows to StringIO with csv.writer and newline line endings, then print the lines and count."
     }
   },
@@ -684,11 +685,11 @@ export const FILESJSON_ITEMS = [
       "tip": "with_suffix replaces .csv with .json and keeps the parent folder. The slash operator joins a folder path and a file name without string concatenation.",
       "output": "name: features.csv\nsuffix: .csv\nstem: features\nparent: /data/ml\nparts: ('/', 'data', 'ml', 'features.csv')\njson path: /data/ml/features.json\njoined: /data/ml/rows.json\nis absolute: True\n                  path\n /data/ml/features.csv\n/data/ml/features.json\nnumpy: 4"
     },
-    "task": "Import {{fn:PurePosixPath}} from {{v:pathlib}}. Set {{v:path}} to a pure path for {{s:\"/home/data/report.csv\"}}. Print its name, its suffix, its stem, and the name of the path with suffix {{s:\".json\"}}. Build a new path from its parent folder joined with {{s:\"archive\"}} and {{s:\"old.csv\"}} and print it.\nThe output is:\n{{out:report.csv\n.csv\nreport\nreport.json\n/home/data/archive/old.csv}}",
+    "task": "Import {{fn:PurePosixPath}} from {{v:pathlib}}. Set {{v:path_text}} to {{s:\"/home/data/report.csv\"}} and {{v:path}} to {{fn:PurePosixPath}} of {{v:path_text}}. Print its name, its suffix, its stem, and the name of the path with suffix {{s:\".json\"}}. Build a new path from its parent folder joined with {{s:\"archive\"}} and {{s:\"old.csv\"}} and print it.\\nThe output is:\\n{{out:report.csv\\n.csv\\nreport\\nreport.json\\n/home/data/archive/old.csv}}",
     "expected": "report.csv\n.csv\nreport\nreport.json\n/home/data/archive/old.csv",
-    "hint": "Use path.name, path.suffix, path.stem and path.with_suffix(\".json\").name. Join with path.parent / \"archive\" / \"old.csv\".",
+    "hint": "Set path_text = \"/home/data/report.csv\" and path = PurePosixPath(path_text). Use path.name, path.suffix, path.stem and path.with_suffix(\".json\").name. Join with path.parent / \"archive\" / \"old.csv\".",
     "require": {
-      "re": /PurePosixPath\s*\([\s\S]*\.name[\s\S]*\.suffix[\s\S]*\.stem[\s\S]*with_suffix\s*\(\s*["']\.json["']\s*\)[\s\S]*parent\s*\/[\s\S]*\/\s*["']old\.csv["']/,
+      "re": /path_text\s*=\s*["'][\s\S]*PurePosixPath\s*\([\s\S]*\.name[\s\S]*\.suffix[\s\S]*\.stem[\s\S]*with_suffix\s*\(\s*["']\.json["']\s*\)[\s\S]*parent\s*\/[\s\S]*\/\s*["']old\.csv["']/,
       "message": "Inspect a pure path with pathlib, change its suffix and join folders with the slash operator."
     }
   },
@@ -813,11 +814,11 @@ export const FILESJSON_ITEMS = [
       "tip": "The whole read works for this small stand-in, but all text and all records sit in memory together. A real large file can be streamed one line at a time instead.",
       "output": "lines: 120\nchars: 2410\nfirst i: 0 last i: 119\nwhole loaded: True\nx sum: 540.0\nframe shape: (120, 2)\nlarge: True"
     },
-    "task": "Import {{v:json}} and {{v:io}}. Build {{n:50}} dicts: dict number {{v:i}}, from {{n:1}} up to and including {{n:50}}, has {{s:\"i\"}} set to {{v:i}} and {{s:\"v\"}} set to {{v:i}} times {{n:2}}. Join their JSON text with newlines into a {{fn:io.StringIO}} stream. Read the whole stream at once with {{fn:read}} into {{v:whole}} and parse every line with {{fn:json.loads}} into {{v:parsed}}. Print the number of records, the first and last i values separated by a space, and the sum of the v values.\nThe output is:\n{{out:50\n1 50\n2550}}",
+    "task": "Import {{v:json}} and {{v:io}}. Set {{v:count}} to {{n:50}} and {{v:factor}} to {{n:2}}. Build {{v:count}} dicts: dict number {{v:i}}, from {{n:1}} up to and including {{v:count}}, has {{s:\"i\"}} set to {{v:i}} and {{s:\"v\"}} set to {{v:i}} times {{v:factor}}. Join their JSON text with newlines into a {{fn:io.StringIO}} stream. Read the whole stream at once with {{fn:read}} into {{v:whole}} and parse every line with {{fn:json.loads}} into {{v:parsed}}. Print the number of records, the first and last i values separated by a space, and the sum of the v values.\\nThe output is:\\n{{out:50\\n1 50\\n2550}}",
     "expected": "50\n1 50\n2550",
-    "hint": "Build the records with a range from 1 to 51. stream.read() gives the whole text; split lines and parse each. The v sum is twice the sum from 1 to 50, which is 2550.",
+    "hint": "Set count = 50 and factor = 2. Build the records with range(1, count + 1). stream.read() gives the whole text; split lines and parse each. Sum i * factor over all records.",
     "require": {
-      "re": /range\s*\(\s*1\s*,\s*51\s*\)[\s\S]*StringIO[\s\S]*\.read\s*\(\s*\)[\s\S]*json\.loads\s*\([\s\S]*sum\s*\(/,
+      "re": /count\s*=\s*50[\s\S]*factor\s*=\s*2[\s\S]*range\s*\(\s*1\s*,\s*count\s*\+\s*1\s*\)[\s\S]*StringIO[\s\S]*\.read\s*\(\s*\)[\s\S]*json\.loads\s*\([\s\S]*sum\s*\(/,
       "message": "Build fifty JSON lines, read the whole stream at once, parse every line and print the count, ends and v sum."
     }
   },
@@ -842,11 +843,11 @@ export const FILESJSON_ITEMS = [
       "tip": "The full batches are 10, 10 and the last batch is 5. The total is 25 records, and no batch ever holds more than 10 records at a time.",
       "output": "chunks: [10, 10, 5]\nchunk count: 3 max batch: 10\nrows: 25 last batch: 5\nnumpy: 25\n chunk\n    10\n    10\n     5\nx sum: 50"
     },
-    "task": "Import {{v:json}} and {{v:io}}. Build {{n:35}} JSON lines: dict number {{v:i}}, from {{n:1}} up to and including {{n:35}}, holds {{s:\"i\"}} set to {{v:i}}. Put them in a {{fn:io.StringIO}} stream. Read with {{fn:readline}} and collect records into batches of {{n:10}}, then record each batch size and clear the batch. Print the list of batch sizes, the total number of rows, the size of the last batch, and the sum of every i value.\nThe output is:\n{{out:[10, 10, 10, 5]\n35\n5\n630}}",
+    "task": "Import {{v:json}} and {{v:io}}. Set {{v:count}} to {{n:35}} and {{v:size}} to {{n:10}}. Build {{v:count}} JSON lines: dict number {{v:i}}, from {{n:1}} up to and including {{v:count}}, holds {{s:\"i\"}} set to {{v:i}}. Put them in a {{fn:io.StringIO}} stream. Read with {{fn:readline}} and collect records into batches of {{v:size}}, then record each batch size and clear the batch. Print the list of batch sizes, the total number of rows, the size of the last batch, and the sum of every i value.\\nThe output is:\\n{{out:[10, 10, 10, 5]\\n35\\n5\\n630}}",
     "expected": "[10, 10, 10, 5]\n35\n5\n630",
-    "hint": "Loop with line = stream.readline() until it is empty. Append parsed records to a batch; when len(batch) == 10 add the size, keep the last size and reset the batch. Handle the leftover batch after the loop.",
+    "hint": "Set count = 35 and size = 10. Loop with line = stream.readline() until it is empty. Append parsed records to a batch; when len(batch) == size add the size, keep the last size and reset the batch. Handle the leftover batch after the loop.",
     "require": {
-      "re": /\.readline\s*\(\s*\)[\s\S]*len\s*\(\s*batch\s*\)\s*==\s*10[\s\S]*batch\s*=\s*\[\s*\][\s\S]*if\s+batch[\s\S]*print\s*\(/,
+      "re": /count\s*=\s*35[\s\S]*size\s*=\s*10[\s\S]*\.readline\s*\(\s*\)[\s\S]*len\s*\(\s*batch\s*\)\s*==\s*size[\s\S]*batch\s*=\s*\[\s*\][\s\S]*if\s+batch[\s\S]*print\s*\(/,
       "message": "Read 35 JSON lines with readline, collect batches of 10, and print batch sizes, total, last size and i sum."
     }
   },

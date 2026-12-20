@@ -28,8 +28,8 @@ export const ML2_ITEMS = [
     "expected": "",
     "hint": "For example, use grams 100, 150, 200 and pieces 2, 3, 4, stack them into X, and print its shape.",
     "require": {
-      "re": /(?=[\s\S]*np\.column_stack\s*\()(?=[\s\S]*print\s*\()/,
-      "message": "Stack the two features with np.column_stack() and print the shape."
+      "re": /(?=[\s\S]*np\.array\s*\()(?=[\s\S]*np\.column_stack\s*\()(?=[\s\S]*X\.shape)(?=[\s\S]*print\s*\()/,
+      "message": "Make two feature arrays with np.array, stack them with np.column_stack into X, and print its shape.",
     },
     "task": "Choose two features about your favourite snack, for example grams and pieces. Make two arrays with {{fn:np.array}}, one for each feature, stack them side by side with {{fn:np.column_stack}} into {{v:X}}, and print {{s:\"shape:\"}} and {{v:X.shape}}. Any two sensible features are accepted.",
     "open": true
@@ -158,8 +158,8 @@ export const ML2_ITEMS = [
     "task": "Pick your own four crate counts, stop counts and charges for {{v:crates}}, {{v:stops}} and {{v:charge}} with {{fn:np.array}}. Make {{v:X}} = {{fn:np.column_stack}}([{{v:crates}}, {{v:stops}}]), pick initial {{v:weights}} = {{fn:np.array}} and {{v:bias}}, and pick a learning rate. Predict with {{v:X}} @ {{v:weights}} + {{v:bias}}, then compute the mean squared error before the step. Take one gradient step for both weights and the bias with your learning rate, predict again and compute the new error. Print the first predictions rounded to {{n:2}} places, the error before, the error after and whether the error fell.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*@\s*weights)(?=[\s\S]*\.mean\s*\(\s*\))(?=[\s\S]*X\.T\s*@)/,
-      "message": "Predict with X @ weights + bias, compute the mean error and the gradient with X.T @ miss."
+      "re": /(?=[\s\S]*np\.column_stack\s*\()(?=[\s\S]*@\s*weights)(?=[\s\S]*\.mean\s*\(|np\.mean\s*\()(?=[\s\S]*X\.T\s*@)(?=[\s\S]*print\s*\()/,
+      "message": "Stack the features, predict with X @ weights + bias, compute the mean error and the gradient with X.T @ miss, and print.",
     },
     "open": true
   },
@@ -316,8 +316,8 @@ export const ML2_ITEMS = [
     "task": "Pick your own four x and y values for {{v:x}} and {{v:y}} with {{fn:np.array}}. Define {{fn:run}} taking a learning rate and a step count: start weight and bias at {{n:0.0}}, run gradient descent with both gradients, and return the final mean squared error. Pick two learning rates and step counts and print the error for each rounded to {{n:4}} places. Next pick your own three distances, rooms and prices for {{v:distance}}, {{v:rooms}}, {{v:price}} with {{fn:np.array}}, form {{v:X}} = {{fn:np.column_stack}}([{{v:distance}}, {{v:rooms}}]), with zero weights and zero bias. Compute the gradients from the miss and print both rounded to {{n:1}} places after {{s:\"gradient distance:\"}} and {{s:\"gradient rooms:\"}}.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*def\s+run\s*\()(?=[\s\S]*X\.T\s*@)/,
-      "message": "Define run with the descent loop and get the two gradients with X.T @ miss."
+      "re": /(?=[\s\S]*def\s+run\s*\()(?=[\s\S]*X\.T\s*@)(?=[\s\S]*print\s*\()/,
+      "message": "Define run with the gradient descent loop, get the gradients with X.T @ miss, and print the errors and gradients.",
     },
     "open": true
   },
@@ -462,8 +462,8 @@ export const ML2_ITEMS = [
     "expected": "validation 1: 0.83\nvalidation 3: 0.83\nvalidation 7: 0.83\nchosen k: 1\ntest accuracy: 0.67",
     "hint": "Split the rows into train, validation and test, define predict_k, score k = 1, 3 and 7 on validation, choose the best, and score it on test.",
     "require": {
-      "re": /(?=[\s\S]*np\.argsort\s*\()(?=[\s\S]*axis\s*=\s*1)/,
-      "message": "Use np.argsort() along axis=1 for nearest neighbours."
+      "re": /(?=[\s\S]*default_rng\s*\(\s*2\s*\))(?=[\s\S]*def\s+predict_k\s*\()(?=[\s\S]*np\.argsort\s*\([^)]*axis\s*=\s*1)(?=[\s\S]*print\s*\()/,
+      "message": "Make the seed 2 split, define predict_k with np.argsort along axis 1 and a majority vote, and print the validation scores, chosen k and test accuracy.",
     }
   },
   {
@@ -474,8 +474,8 @@ export const ML2_ITEMS = [
     "task": "Pick your own ten rows with two features, {{v:distance}} and {{v:rooms}}, both with {{fn:np.array}}. Scale both columns with a {{fn:scale}} function: subtract the mean, then divide by the standard deviation. Print the scaled means and spreads rounded to {{n:2}} places. Pick a seed, set {{v:rng}} = {{fn:np.random.default_rng}}, shuffle ten row numbers with {{fn:rng.permutation}} into {{v:order}}, then cut {{v:train_idx}}, {{v:val_idx}} and {{v:test_idx}} as {{n:5}}, {{n:2}} and {{n:3}} rows. Print the order as a list, the row counts, whether every row is used once and the first scaled row pair rounded to {{n:2}} places.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*\.std\s*\(\s*\))(?=[\s\S]*rng\.permutation\s*\()/,
-      "message": "Scale with the mean and .std(), and shuffle with rng.permutation()."
+      "re": /(?=[\s\S]*\.std\s*\(\s*\))(?=[\s\S]*\.mean\s*\(|np\.mean\s*\()(?=[\s\S]*default_rng\s*\()(?=[\s\S]*rng\.permutation\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Scale with the mean and .std(), shuffle with rng.permutation(), cut train/val/test, and print.",
     },
     "open": true
   },
@@ -562,8 +562,8 @@ export const ML2_ITEMS = [
     "expected": "k=1: 0.83\nk=3: 0.92\nk=7: 0.91\nk=7 steadier: true",
     "hint": "Make the noisy data with seed 5, score loads = 1, 3 and 7 on the test rows, and print the three scores and the check.",
     "require": {
-      "re": /(?=[\s\S]*np\.argsort\s*\()(?=[\s\S]*axis\s*=\s*1)/,
-      "message": "Use np.argsort() along axis=1 for the nearest neighbours."
+      "re": /(?=[\s\S]*default_rng\s*\(\s*5\s*\))(?=[\s\S]*np\.argsort\s*\([^)]*axis\s*=\s*1)(?=[\s\S]*(?:bincount|np\.unique|\[\s*:\s*,\s*:\s*3\s*\]))(?=[\s\S]*print\s*\()/,
+      "message": "Make the seed 5 data, use np.argsort() along axis 1 and a majority vote for each query, and print the scores and check.",
     }
   },
   {
@@ -632,8 +632,8 @@ export const ML2_ITEMS = [
     "task": "Pick your own nine training points {{v:x_train}} and labels from {{s:\"fox\"}}, {{s:\"owl\"}} and {{s:\"bat\"}} in {{v:y_train}}, and three test points {{v:test_x}} with {{fn:np.array}}. For each test point, take the three closest training rows with {{fn:np.argsort}}, let their labels vote and keep the label with the most votes. Print the predictions. Pick your own three true labels in {{v:test_y}} and labels bat, fox and owl. Build the confusion table by hand with {{fn:pd.DataFrame}} and print it. Print the right count and accuracy rounded to {{n:2}} places.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*np\.argsort\s*\()(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*np\.unique\s*\()/,
-      "message": "Use np.argsort() for the neighbours, np.unique() for the vote count and pd.DataFrame() for the table."
+      "re": /(?=[\s\S]*np\.argsort\s*\()(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*np\.unique\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Use np.argsort() for the neighbours, np.unique() for the vote count, pd.DataFrame() for the table, and print.",
     },
     "open": true
   },
@@ -790,8 +790,8 @@ export const ML2_ITEMS = [
     "task": "Pick your own counts {{v:tp}}, {{v:fp}}, {{v:fn}} and {{v:tn}}. Compute precision and recall and print both rounded to {{n:2}} places. Pick your own model weights and bias and make {{v:model}} = a dictionary with keys {{s:\"weights\"}} and {{s:\"bias\"}}. Save it to a JSON file you name with {{fn:json.dump}}, load it back with {{fn:json.load}}, turn the weights into an array and predict {{v:X_new}} = {{fn:np.array}} with two rows you choose using {{v:X_new}} @ {{v:weights}} + {{v:bias}}. Print the saved weights and the predictions as a list.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*json\.dump\s*\()(?=[\s\S]*json\.load\s*\()(?=[\s\S]*@\s*weights)/,
-      "message": "Save and load the dict with json.dump() and json.load(), then predict with @."
+      "re": /(?=[\s\S]*json\.dump\s*\()(?=[\s\S]*json\.load\s*\()(?=[\s\S]*@\s*weights)(?=[\s\S]*print\s*\()/,
+      "message": "Save and load the dict with json.dump() and json.load(), predict with @, and print.",
     },
     "open": true
   },
@@ -820,8 +820,8 @@ export const ML2_ITEMS = [
     "expected": "rows: 10\ncolumns: ['hours', 'attendance', 'passed']\nfeatures: hours, attendance; label: passed\nx shape: (10, 2)\nhours attendance passed\n1.0 55.0 0\n1.5 60.0 0\n2.0 90.0 1",
     "hint": "Write the ten rows from the three arrays, read the CSV with Pandas, make X and y, and print the summary and first three rows.",
     "require": {
-      "re": /pd\.read_csv\s*\(\s*"study\.csv"/,
-      "message": "Read the table with pd.read_csv(\"study.csv\")."
+      "re": /(?=[\s\S]*study\.csv[\s\S]*pd\.read_csv\s*\(\s*["']study\.csv["']\s*\))(?=[\s\S]*X\s*=)(?=[\s\S]*y\s*=)(?=[\s\S]*\.shape)(?=[\s\S]*print\s*\()/,
+      "message": "Write study.csv, read it with pd.read_csv, build X and y, and print the row count, columns, feature line, X shape and first three rows.",
     }
   },
   {
@@ -849,8 +849,8 @@ export const ML2_ITEMS = [
     "expected": "order: [8 0 7 1 3 6 2 4 5 9]\ntrain rows: 6\nvalidation rows: 2\ntest rows: 2\nall rows used once: true",
     "hint": "Write and read the ten-row table, shuffle with seed 7, cut six / two / two rows, and print the counts and used-once check.",
     "require": {
-      "re": /rng\.permutation\s*\(/,
-      "message": "Shuffle the rows with rng.permutation()."
+      "re": /(?=[\s\S]*study\.csv[\s\S]*pd\.read_csv\s*\(\s*["']study\.csv["']\s*\))(?=[\s\S]*default_rng\s*\(\s*7\s*\))(?=[\s\S]*permutation\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Write and read study.csv, seed rng = np.random.default_rng(7), shuffle with rng.permutation, cut the three splits, and print.",
     }
   },
   {
@@ -907,8 +907,8 @@ export const ML2_ITEMS = [
     "expected": "chosen k: 3\ntest accuracy: 1.0\nbaseline accuracy: 0.5\nbeats baseline: true\nmeaning: hours and attendance help predict passing",
     "hint": "Use the same study table and split, pick the best k on validation, score test, build the most-common baseline, and print the five lines.",
     "require": {
-      "re": /(?=[\s\S]*np\.unique\s*\()(?=[\s\S]*base_acc)/,
-      "message": "Use np.unique() to find the most common training label for the baseline."
+      "re": /(?=[\s\S]*study\.csv[\s\S]*pd\.read_csv\s*\(\s*["']study\.csv["']\s*\))(?=[\s\S]*default_rng\s*\(\s*7\s*\))(?=[\s\S]*def\s+knn_predict\s*\()(?=[\s\S]*np\.argsort\s*\()(?=[\s\S]*np\.unique\s*\()(?=[\s\S]*base_acc)(?=[\s\S]*print\s*\()/,
+      "message": "Read study.csv, split with seed 7, define knn_predict, tune k, compare with the np.unique most-common baseline in base_acc, and print.",
     }
   },
   {
@@ -936,8 +936,8 @@ export const ML2_ITEMS = [
     "expected": "saved k: 3\nfeatures: ['hours', 'attendance']\nprediction for [7.5, 88]: 1\npredicts pass: true",
     "hint": "Fit the study model, save k and the training rows in study-model.json, load the dict, predict the new learner, and print the four lines.",
     "require": {
-      "re": /(?=[\s\S]*json\.dump\s*\()(?=[\s\S]*json\.load\s*\()/,
-      "message": "Save the dict with json.dump() and load it with json.load()."
+      "re": /(?=[\s\S]*study\.csv[\s\S]*pd\.read_csv\s*\(\s*["']study\.csv["']\s*\))(?=[\s\S]*default_rng\s*\(\s*7\s*\))(?=[\s\S]*json\.dump\s*\()(?=[\s\S]*json\.load\s*\()(?=[\s\S]*study-model\.json)(?=[\s\S]*print\s*\()/,
+      "message": "Read study.csv, split and tune with seed 7, save the dict with json.dump to study-model.json, load it with json.load, predict the new learner and print.",
     }
   },
   {
@@ -948,8 +948,8 @@ export const ML2_ITEMS = [
     "task": "Write your own route table of ten rows in {{s:\"routes.csv\"}} with columns minutes, stops and on_time. Pick your own data for the rows, with on_time as {{n:1}} for on time and {{n:0}} for late. Read it with {{fn:pd.read_csv}} and split it three ways with a seed you pick into {{n:6}} train, {{n:2}} validation and {{n:2}} test rows. Tune {{v:k}} over {{n:1}} and {{n:3}} on validation, then build the final training set from the train and validation rows together. Score the test rows with the chosen k and compare with the most common-label baseline from the final training labels. Print the chosen k, final training row count, test accuracy, baseline accuracy and whether the model beats the baseline.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*pd\.read_csv\s*\()(?=[\s\S]*np\.argsort\s*\()(?=[\s\S]*rng\.permutation\s*\()/,
-      "message": "Use pd.read_csv(), rng.permutation() and np.argsort() in the route project."
+      "re": /(?=[\s\S]*pd\.read_csv\s*\(\s*["']routes\.csv["']\s*\))(?=[\s\S]*np\.argsort\s*\()(?=[\s\S]*rng\.permutation\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Write and read routes.csv, split with rng.permutation, score with np.argsort, and print.",
     },
     "open": true
   },
@@ -1035,8 +1035,8 @@ export const ML2_ITEMS = [
     "expected": "",
     "hint": "For example, print what you would most like a model to guess, such as the price of a flat or the weather.",
     "require": {
-      "re": /print\s*\(/,
-      "message": "Use print() to show your sentence."
+      "re": /print\s*\(\s*["'][^"']+["']\s*\)|print\s*\(\s*f?["'][^"']+["']/,
+      "message": "Use print() to show your sentence.",
     },
     "task": "Print one short sentence about your favourite thing a model can predict, using {{fn:print}}. Any sensible sentence is accepted.",
     "open": true
@@ -1048,8 +1048,8 @@ export const ML2_ITEMS = [
     "task": "Build your own pocket model check-in. Pick your own {{v:size}}, {{v:age}} and {{v:price}} arrays for three rows. Pick weights and a bias for the prediction X @ weights + bias, where X stacks size and age, and print the mean squared error to {{n:2}} places. Scale age with its mean and standard deviation and print the scaled mean and spread to {{n:2}} places. Pick your own training points {{v:x_train}} and two labels from {{s:\"ash\"}} and {{s:\"elm\"}} in {{v:y_train}}, and a new point {{v:x_new}}. Sort distances with {{fn:np.argsort}}, let the three closest labels vote and print the prediction. Pick your own tp, fp and fn counts and print precision and recall to {{n:2}} places. Save a dict with {{s:\"weights\"}} and {{s:\"bias\"}} to a JSON file you name with {{fn:json.dump}}, load it with {{fn:json.load}}, predict {{v:X_new}} = {{fn:np.array}} with one row you choose using {{v:X_new}} @ {{v:weights}} + {{v:bias}}, print the prediction, then print {{s:\"unit 17 complete\"}}.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*@\s*weights)(?=[\s\S]*np\.argsort\s*\()(?=[\s\S]*json\.load\s*\()(?=[\s\S]*json\.dump\s*\()/,
-      "message": "Use @ for predictions, np.argsort() for neighbours and json.dump() with json.load() for the saved model."
+      "re": /(?=[\s\S]*@\s*weights)(?=[\s\S]*np\.argsort\s*\()(?=[\s\S]*json\.load\s*\()(?=[\s\S]*json\.dump\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Use @ for predictions, np.argsort() for neighbours and json.dump() with json.load() for the saved model, and print.",
     },
     "intro": "One pocket project: pick your own numbers for predictions, scaling, kNN voting, precision, recall and a saved model.",
     "open": true

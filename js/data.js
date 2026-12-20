@@ -20,10 +20,10 @@ export const DATA_ITEMS = [
       "output": "dish   size\nleek      3\nfennel     5\nbake      4",
       "tip": "The split gives a list of two pieces. Two names on the left take them."
     },
-    "task": "Loop over the lines {{s:\"leek,3\"}}, {{s:\"fennel,5\"}} and {{s:\"bake,2\"}}. Split each line on the comma with {{fn:split}} and print the name and size with a space between them. Exact output: {{out:leek 3\\nfennel 5\\nbake 2}}.",
+    "task": "Loop over the lines in {{v:lines}}: {{s:\"leek,3\"}}, {{s:\"fennel,5\"}} and {{s:\"bake,2\"}}. Split each line on the comma with {{fn:split}} and print the name and size with a space between them. Exact output: {{out:leek 3\\nfennel 5\\nbake 2}}.",
     "expected": "leek 3\nfennel 5\nbake 2",
     "require": {
-      "re": /\.split\s*\(\s*["'],["']\s*\)/,
+      "re": /(?=[\s\S]*\blines\s*=\s*\[)(?=[\s\S]*\bfor\b[\s\S]*\bin\s+lines)(?=[\s\S]*\.split\s*\(\s*["'],["']\s*\))/,
       "message": "Split each line on the comma with line.split(\",\")."
     },
     "hint": "Use name, size = line.split(\",\") inside the loop, then print(name, size)."
@@ -49,10 +49,10 @@ export const DATA_ITEMS = [
       "output": "dish   size\nbeet      3\ncabbage     5",
       "tip": "strip() removes spaces at both ends. It does not touch the middle."
     },
-    "task": "Split the line {{s:\"bake, 7\"}} on the comma, remove the spaces from both fields with {{fn:strip}}, and print the fields with a space between them. Exact output: {{out:bake 7}}.",
+    "task": "Set {{v:line}} to {{s:\"bake, 7\"}}. Split {{v:line}} on the comma, remove the spaces from both fields with {{fn:strip}}, and print the fields with a space between them. Exact output: {{out:bake 7}}.",
     "expected": "bake 7",
     "require": {
-      "re": /\.strip\s*\(\s*\)/,
+      "re": /(?=[\s\S]*\bline\s*=\s*["'])(?=[\s\S]*\.split\s*\(\s*["'],["']\s*\))(?=[\s\S]*\.strip\s*\(\s*\)[\s\S]*\.strip\s*\(\s*\))/,
       "message": "Use strip() on both fields."
     },
     "hint": "Use name, size = line.split(\",\"), then print(name.strip(), size.strip())."
@@ -78,10 +78,10 @@ export const DATA_ITEMS = [
       "output": "dish   size\nturnip      3\npumpkin     5\nbake      4",
       "tip": "A slice gives a new list. The old list is not changed."
     },
-    "task": "The lines are {{s:\"name,size\"}}, {{s:\"turnip,3\"}} and {{s:\"bake,4\"}}. Skip the header with a slice and print the remaining lines. Exact output: {{out:turnip,3\\nbake,4}}.",
+    "task": "Set {{v:lines}} to {{s:\"name,size\"}}, {{s:\"turnip,3\"}} and {{s:\"bake,4\"}}. Skip the header with a slice and print the remaining lines. Exact output: {{out:turnip,3\\nbake,4}}.",
     "expected": "turnip,3\nbake,4",
     "require": {
-      "re": /\[\s*1\s*:\s*\]/,
+      "re": /(?=[\s\S]*\blines\s*=\s*\[)(?=[\s\S]*\blines\s*\[\s*1\s*:\s*\])/,
       "message": "Use lines[1:] to skip the header."
     },
     "hint": "Loop over lines[1:] and print each line."
@@ -107,10 +107,10 @@ export const DATA_ITEMS = [
       "output": "carrot      3\nshallot     5\nbake      4\n3 rows, 2 skipped",
       "tip": "Without the test, split gives one empty field and the unpack fails."
     },
-    "task": "Loop over the lines {{s:\"carrot,3\"}}, {{s:\"\"}}, {{s:\"bake,4\"}} and {{s:\"\"}}. Skip blank lines with {{fn:strip}} and continue, and print the lines that remain. Exact output: {{out:carrot,3\\nbake,4}}.",
+    "task": "Set {{v:lines}} to {{s:\"carrot,3\"}}, {{s:\"\"}}, {{s:\"bake,4\"}} and {{s:\"\"}}. Loop over {{v:lines}}. Skip blank lines with {{fn:strip}} and {{fn:continue}}, and print the lines that remain. Exact output: {{out:carrot,3\\nbake,4}}.",
     "expected": "carrot,3\nbake,4",
     "require": {
-      "re": /continue/,
+      "re": /(?=[\s\S]*\blines\s*=\s*\[)(?=[\s\S]*\.strip\s*\(\s*\))(?=[\s\S]*\bcontinue\b)(?=[\s\S]*\bfor\b[\s\S]*\bin\s+lines)/,
       "message": "Use continue to skip the blank line."
     },
     "hint": "Use if not line.strip(): continue inside the loop, then print(line)."
@@ -120,10 +120,10 @@ export const DATA_ITEMS = [
     "kind": "challenge",
     "title": "shelf labels from messy lines",
     "intro": "A twist on splitting lines: skip a header, skip blanks and clean both fields.",
-    "task": "Process the lines {{s:\"item,count\"}}, {{s:\"pencil, 12\"}}, {{s:\"\"}}, {{s:\"eraser, 7\"}}, {{s:\"  \"}} and {{s:\"ruler, 4\"}}. Skip the header with a slice, skip blank lines with {{fn:continue}}, strip both fields with {{fn:strip}}, and print each label and count with a space between them. Exact output: {{out:pencil 12\\neraser 7\\nruler 4}}.",
+    "task": "Process the lines in {{v:lines}}: {{s:\"item,count\"}}, {{s:\"pencil, 12\"}}, {{s:\"\"}}, {{s:\"eraser, 7\"}}, {{s:\" \"}} and {{s:\"ruler, 4\"}}. Skip the header with a slice, skip blank lines with {{fn:continue}}, strip both fields with {{fn:strip}}, and print each label and count with a space between them. Exact output: {{out:pencil 12\\neraser 7\\nruler 4}}.",
     "expected": "pencil 12\neraser 7\nruler 4",
     "require": {
-      "re": /(?=[\s\S]*\[\s*1\s*:\s*\])(?=[\s\S]*continue)(?=[\s\S]*\.strip\s*\()/,
+      "re": /(?=[\s\S]*\blines\s*=\s*\[)(?=[\s\S]*\[\s*1\s*:\s*\])(?=[\s\S]*\bcontinue\b)(?=[\s\S]*\.strip\s*\(\s*\)[\s\S]*\.strip\s*\(\s*\))/,
       "message": "Skip the header with [1:], skip blank lines with continue, and strip() both fields."
     }
   },
@@ -148,10 +148,10 @@ export const DATA_ITEMS = [
       "output": "parsnip     3\npepper    5\ntotal    8",
       "tip": "Decide early: keep the field as text, or store the number."
     },
-    "task": "A record {{v:ledger}} has the key {{s:\"size\"}} holding the text {{s:\"8\"}}. Print {{fn:int}} of that field plus {{n:5}}. Exact output: {{out:13}}.",
+    "task": "Set {{v:ledger}} to a record with the key {{s:\"size\"}} holding the text {{s:\"8\"}}. Print int of that field plus 5. Exact output: {{out:13}}.",
     "expected": "13",
     "require": {
-      "re": /int\s*\(/,
+      "re": /(?=[\s\S]*\bledger\s*=\s*\{)(?=[\s\S]*\bint\s*\(\s*ledger\s*\[\s*["']size["']\s*\]\s*\))(?=[\s\S]*(?:\+\s*5|5\s*\+))/,
       "message": "Use int() before the addition."
     },
     "hint": "Use print(int(ledger[\"size\"]) + 5)."
@@ -177,10 +177,10 @@ export const DATA_ITEMS = [
       "output": "celery     3\ntomato    5\nbake     4\n3 records",
       "tip": "Now a field is read by name, not by position."
     },
-    "task": "Build a list called {{v:invoice}} of dictionaries from the lines {{s:\"celery,3\"}}, {{s:\"tomato,5\"}} and {{s:\"bake,2\"}}. Each dictionary needs keys {{s:\"name\"}} and {{s:\"size\"}}. Print the name in the last row. Exact output: {{out:bake}}.",
+    "task": "Build a list called {{v:invoice}} of dictionaries from the lines in {{v:lines}}: {{s:\"celery,3\"}}, {{s:\"tomato,5\"}} and {{s:\"bake,2\"}}. Each dictionary needs keys {{s:\"name\"}} and {{s:\"size\"}}. Print the name in the last row. Exact output: {{out:bake}}.",
     "expected": "bake",
     "require": {
-      "re": /\.append\s*\(\s*\{/,
+      "re": /(?=[\s\S]*\blines\s*=\s*\[)(?=[\s\S]*\binvoice\s*=\s*\[\s*\])(?=[\s\S]*\.append\s*\(\s*\{)(?=[\s\S]*["']name["']\s*:)(?=[\s\S]*["']size["']\s*:)/,
       "message": "Append a dictionary for each line."
     },
     "hint": "Append {\"name\": name, \"size\": size} for each line, then print(invoice[-1][\"name\"])."
@@ -206,10 +206,10 @@ export const DATA_ITEMS = [
       "output": "dish   each pair\nsquash      3    6\naubergine     5   10",
       "tip": "A new key is fine. A dictionary can grow."
     },
-    "task": "A record {{v:receipt}} has {{s:\"name\"}} set to {{s:\"squash\"}} and {{s:\"size\"}} set to {{n:6}}. Store size times {{n:4}} under the key {{s:\"double\"}}, then print the new value. Exact output: {{out:24}}.",
+    "task": "Set {{v:receipt}} to a record with {{s:\"name\"}} set to {{s:\"squash\"}} and {{s:\"size\"}} set to {{n:6}}. Store size times 4 under the key {{s:\"double\"}}, then print the new value. Exact output: {{out:24}}.",
     "expected": "24",
     "require": {
-      "re": /\[\s*["']double["']\s*\]\s*=/,
+      "re": /(?=[\s\S]*\breceipt\s*=\s*\{)(?=[\s\S]*receipt\s*\[\s*["']double["']\s*\]\s*=)(?=[\s\S]*(?:\*\s*4|4\s*\*))/,
       "message": "Store the answer in receipt[\"double\"]."
     },
     "hint": "Use receipt[\"double\"] = receipt[\"size\"] * 4, then print(receipt[\"double\"])."
@@ -235,10 +235,10 @@ export const DATA_ITEMS = [
       "output": "found courgette = 5\nchecked 2 rows",
       "tip": "Only the first match is found. Use a filter to collect them all."
     },
-    "task": "Rows hold dictionaries for {{s:\"fennel\"}} with size {{n:3}}, {{s:\"courgette\"}} with size {{n:5}} and {{s:\"bake\"}} with size {{n:4}}. Loop over rows, stop with break at the record whose name is {{s:\"bake\"}}, and print its size. Exact output: {{out:4}}.",
+    "task": "Set {{v:rows}} to dictionaries for {{s:\"fennel\"}} with size {{n:3}}, {{s:\"courgette\"}} with size {{n:5}} and {{s:\"bake\"}} with size {{n:4}}. Loop over {{v:rows}}, stop with {{fn:break}} at the record whose name is {{s:\"bake\"}}, and print its size. Exact output: {{out:4}}.",
     "expected": "4",
     "require": {
-      "re": /break/,
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*\bfor\b[\s\S]*\bin\s+rows)(?=[\s\S]*\bbreak\b)(?=[\s\S]*\[["']name["']\]\s*==\s*["']bake["'])(?=[\s\S]*\[["']size["']\])/,
       "message": "Stop the loop with break after the match."
     },
     "hint": "Use for row in rows: if row[\"name\"] == \"bake\": print(row[\"size\"]); break."
@@ -277,10 +277,10 @@ export const DATA_ITEMS = [
       "output": "kale has 3 tags\n- soft\n- warm\n- cheap",
       "tip": "The list works like any other list once you have it."
     },
-    "task": "A record {{v:ticket}} has a list under the key {{s:\"tags\"}} holding {{s:\"soft\"}}, {{s:\"warm\"}} and {{s:\"fresh\"}}. Print the third item in that list. Exact output: {{out:fresh}}.",
+    "task": "Set {{v:ticket}} to a record with a list under the key {{s:\"tags\"}} holding {{s:\"soft\"}}, {{s:\"warm\"}} and {{s:\"fresh\"}}. Print the third item in that list. Exact output: {{out:fresh}}.",
     "expected": "fresh",
     "require": {
-      "re": /\[\s*["']tags["']\s*\]\s*\[\s*2\s*\]/,
+      "re": /(?=[\s\S]*\bticket\s*=\s*\{)(?=[\s\S]*\[["']tags["']\])(?=[\s\S]*\[\s*2\s*\])/,
       "message": "Use two brackets: ticket[\"tags\"][2]"
     },
     "hint": "Use print(ticket[\"tags\"][2])."
@@ -306,10 +306,10 @@ export const DATA_ITEMS = [
       "output": "chard    3 ###\nbroccoli   1 #\nbake    1 #\nmost: chard",
       "tip": "key= is the function that decides the winner."
     },
-    "task": "The dictionary {{v:shipment}} maps {{s:\"chard\"}} to {{n:2}}, {{s:\"broccoli\"}} to {{n:5}} and {{s:\"bake\"}} to {{n:3}}. Print the key with the largest value using {{fn:max}} with {{fn:counts.get}} as its key function. Exact output: {{out:broccoli}}.",
+    "task": "Set {{v:shipment}} to a dictionary mapping {{s:\"chard\"}} to {{n:2}}, {{s:\"broccoli\"}} to {{n:5}} and {{s:\"bake\"}} to {{n:3}}. Print the key with the largest value using {{fn:max}} with shipment.get as its key function. Exact output: {{out:broccoli}}.",
     "expected": "broccoli",
     "require": {
-      "re": /key\s*=\s*\w+\.get/,
+      "re": /(?=[\s\S]*\bshipment\s*=\s*\{)(?=[\s\S]*\bmax\s*\(\s*shipment\s*,\s*key\s*=\s*(?:shipment\.get|lambda\b[\s\S]*?shipment\s*\[))/,
       "message": "Use key=shipment.get."
     },
     "hint": "Use print(max(shipment, key=shipment.get))."
@@ -335,10 +335,10 @@ export const DATA_ITEMS = [
       "output": "as text: ['10', '100', '9']\nas ints: [9, 10, 100]\nbiggest: 100",
       "tip": "If a column holds numbers, make them numbers when you read the data."
     },
-    "task": "The list {{v:parcel}} holds the text values {{s:\"10\"}}, {{s:\"2\"}} and {{s:\"9\"}}. Convert each one with {{fn:int}} into a new list, then print that list sorted from smallest to largest. Exact output: {{out:[2, 9, 10]}}.",
+    "task": "Set {{v:parcel}} to the text values {{s:\"10\"}}, {{s:\"2\"}} and {{s:\"9\"}}. Convert each one with {{fn:int}} into a new list, then print that list sorted from smallest to largest. Exact output: {{out:[2, 9, 10]}}.",
     "expected": "[2, 9, 10]",
     "require": {
-      "re": /int\s*\(/,
+      "re": /(?=[\s\S]*\bparcel\s*=\s*\[)(?=[\s\S]*\bint\s*\([^)]*\))(?=[\s\S]*\bsorted\s*\()/,
       "message": "Convert each text value with int() before sorting."
     },
     "hint": "Build a new list with int(s) in a loop, then print(sorted(nums))."
@@ -364,10 +364,10 @@ export const DATA_ITEMS = [
       "output": "dish   size\nleek      3\nbake      4\nspinach     5",
       "tip": "The function runs on each record. sorted() only reads the answer."
     },
-    "task": "Rows hold dictionaries: {{s:\"spinach\"}} with size {{n:7}}, {{s:\"leek\"}} with size {{n:3}} and {{s:\"bake\"}} with size {{n:5}}. Define a small function that returns a row size, sort rows by it with {{fn:sorted}} and key, and print each name. Exact output: {{out:leek\\nbake\\nspinach}}.",
+    "task": "Set {{v:rows}} to dictionaries: {{s:\"spinach\"}} with size {{n:7}}, {{s:\"leek\"}} with size {{n:3}} and {{s:\"bake\"}} with size {{n:5}}. Define a small function that returns a row size, sort {{v:rows}} by it with {{fn:sorted}} and {{v:key}}, and print each name. Exact output: {{out:leek\\nbake\\nspinach}}.",
     "expected": "leek\nbake\nspinach",
     "require": {
-      "re": /key\s*=\s*\w+/,
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*\bdef\s+\w+\s*\(\s*\w+\s*\)\s*:[\s\S]*?\breturn\b[^\n]*\[["']size["']\])(?=[\s\S]*sorted\s*\(\s*rows\s*,\s*key\s*=)/,
       "message": "Use key= with your function."
     },
     "hint": "Define size_of(row) returning row[\"size\"], loop over sorted(rows, key=size_of), and print row[\"name\"]."
@@ -393,10 +393,10 @@ export const DATA_ITEMS = [
       "output": "smallest: beet 3\nbiggest:  fennel 5\nrange:    2",
       "tip": "The record comes back whole, so you can show any field."
     },
-    "task": "Rows hold dictionaries: {{s:\"beet\"}} with size {{n:4}}, {{s:\"fennel\"}} with size {{n:9}} and {{s:\"bake\"}} with size {{n:2}}. Print the name of the row with the largest size using {{fn:max}} and a key function. Exact output: {{out:fennel}}.",
+    "task": "Set {{v:rows}} to dictionaries: {{s:\"beet\"}} with size {{n:4}}, {{s:\"fennel\"}} with size {{n:9}} and {{s:\"bake\"}} with size {{n:2}}. Print the name of the row with the largest size using {{fn:max}} and a key function. Exact output: {{out:fennel}}.",
     "expected": "fennel",
     "require": {
-      "re": /max\s*\([^)]*key\s*=/,
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*\bmax\s*\(\s*rows\s*,\s*key\s*=)(?=[\s\S]*\[["']name["']\])/,
       "message": "Use max() with key=."
     },
     "hint": "Define size_of(row) returning row[\"size\"], then print(max(rows, key=size_of)[\"name\"])."
@@ -435,10 +435,10 @@ export const DATA_ITEMS = [
       "output": "1. stew    6\n2. cabbage   5\n3. bake    4",
       "tip": "A slice never fails when the list is shorter. You just get fewer."
     },
-    "task": "Rows hold dictionaries: {{s:\"turnip\"}} with size {{n:4}}, {{s:\"cabbage\"}} with size {{n:9}}, {{s:\"bake\"}} with size {{n:7}} and {{s:\"pea\"}} with size {{n:2}}. Sort them by size from largest to smallest and print the names of the top three using a slice. Exact output: {{out:cabbage\\nbake\\nturnip}}.",
+    "task": "Set {{v:rows}} to dictionaries: {{s:\"turnip\"}} with size {{n:4}}, {{s:\"cabbage\"}} with size {{n:9}}, {{s:\"bake\"}} with size {{n:7}} and {{s:\"pea\"}} with size {{n:2}}. Sort them by size from largest to smallest and print the names of the top three using a slice. Exact output: {{out:cabbage\\nbake\\nturnip}}.",
     "expected": "cabbage\nbake\nturnip",
     "require": {
-      "re": /\[\s*:\s*3\s*\]/,
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*sorted\s*\(\s*rows\s*,\s*key\s*=[\s\S]*?reverse\s*=\s*True\s*\))(?=[\s\S]*\[\s*:\s*3\s*\])/,
       "message": "Slice the first three with [:3]."
     },
     "hint": "Loop over sorted(rows, key=size_of, reverse=True)[:3] and print each name."
@@ -464,10 +464,10 @@ export const DATA_ITEMS = [
       "output": "2 of 3 rows are big\npumpkin    5\nbake     4",
       "tip": "The old list stays as it was. The filter makes a new one."
     },
-    "task": "Rows hold dictionaries: {{s:\"carrot\"}} with size {{n:3}}, {{s:\"pumpkin\"}} with size {{n:8}}, {{s:\"bake\"}} with size {{n:5}} and {{s:\"pea\"}} with size {{n:2}}. Build a new list of rows with size at least {{n:5}} and print how many rows it has. Exact output: {{out:2}}.",
+    "task": "Set {{v:rows}} to a list of dictionaries: {{s:\"carrot\"}} with size {{n:3}}, {{s:\"pumpkin\"}} with size {{n:8}}, {{s:\"bake\"}} with size {{n:5}} and {{s:\"pea\"}} with size {{n:2}}. Build a new list of rows with size at least {{n:5}} and print how many rows it has. Exact output: {{out:2}}.",
     "expected": "2",
     "require": {
-      "re": /\.append\s*\(/,
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*\[["']size["']\]\s*>=\s*5)(?=[\s\S]*(?:\.append\s*\(|\[[^\]\n]*\bfor\s+\w+\s+in\s+rows\b[^\]\n]*\]))(?=[\s\S]*\bprint\s*\()/,
       "message": "Append the rows that pass the test."
     },
     "hint": "Append rows where row[\"size\"] >= 5 to a new list, then print(len(big))."
@@ -493,10 +493,10 @@ export const DATA_ITEMS = [
       "output": "dish   size  run\nparsnip      3    3\nshallot     5    8\nbake      4   12",
       "tip": "The total starts before the loop. The print goes after it."
     },
-    "task": "Rows have sizes {{n:4}}, {{n:7}} and {{n:2}}. Print their total using a running total. Exact output: {{out:13}}.",
+    "task": "Set {{v:rows}} to dictionaries with sizes {{n:4}}, {{n:7}} and {{n:2}}. Print their total using a running total. Exact output: {{out:13}}.",
     "expected": "13",
     "require": {
-      "re": /total\s*=\s*total\s*\+/,
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*\bfor\b[\s\S]*\bin\s+rows)(?=[\s\S]*(?:total\s*=\s*total\s*\+|total\s*\+=))(?=[\s\S]*\bprint\s*\()/,
       "message": "Add to the total inside the loop."
     },
     "hint": "Start total = 0, add row[\"size\"] in a loop with total = total + row[\"size\"], then print(total)."
@@ -522,10 +522,10 @@ export const DATA_ITEMS = [
       "output": "rows   3\ntotal  12\nmean    4.0",
       "tip": "A division in Python always gives a decimal, even 4.0."
     },
-    "task": "Rows have sizes {{n:6}}, {{n:9}} and {{n:3}}. Print the average size rounded to {{n:2}} decimal places with {{fn:round}} and {{fn:len}}. Exact output: {{out:6.0}}.",
+    "task": "Set {{v:rows}} to dictionaries with sizes {{n:6}}, {{n:9}} and {{n:3}}. Print the average size rounded to 2 decimal places with {{fn:round}} and {{fn:len}}. Exact output: {{out:6.0}}.",
     "expected": "6.0",
     "require": {
-      "re": /len\s*\(/,
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*\blen\s*\(\s*rows\s*\))(?=[\s\S]*\bround\s*\([\s\S]*?\blen\s*\(\s*rows\s*\)\s*,\s*2\s*\))/,
       "message": "Divide by len(rows)."
     },
     "hint": "Total the sizes, then print(round(total / len(rows), 2))."
@@ -551,10 +551,10 @@ export const DATA_ITEMS = [
       "output": "leaf    3 ###\nroot    8 ########",
       "tip": "The same line works for any number of groups."
     },
-    "task": "Rows have kind {{s:\"root\"}} with size {{n:3}}, kind {{s:\"leaf\"}} with size {{n:4}} and kind {{s:\"root\"}} with size {{n:6}}. Build a dictionary of totals per kind with {{fn:get}} and print the total for {{s:\"root\"}}. Exact output: {{out:9}}.",
+    "task": "Set {{v:rows}} to dictionaries: kind {{s:\"root\"}} with size {{n:3}}, kind {{s:\"leaf\"}} with size {{n:4}} and kind {{s:\"root\"}} with size {{n:6}}. Build a dictionary of totals per kind with {{fn:get}} and print the total for {{s:\"root\"}}. Exact output: {{out:9}}.",
     "expected": "9",
     "require": {
-      "re": /\.get\s*\(/,
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*\bfor\b[\s\S]*\bin\s+rows)(?=[\s\S]*\.get\s*\([^)]*,\s*0\s*\))(?=[\s\S]*\bprint\s*\()/,
       "message": "Use get(kind, 0) and add the size."
     },
     "hint": "Use totals[kind] = totals.get(kind, 0) + row[\"size\"], then print(totals[\"root\"])."
@@ -593,11 +593,11 @@ export const DATA_ITEMS = [
       "output": "found 0 rows over size 9\nnothing to show",
       "tip": "not [] is True. An empty list counts as false."
     },
-    "task": "Rows have one row with {{s:\"name\"}} set to {{s:\"squash\"}} and {{s:\"size\"}} set to {{n:2}}. Filter for rows with size more than {{n:5}} and print {{out:no rows}} when the result is empty.",
+    "task": "Set {{v:rows}} to a list with one row: name {{s:\"squash\"}} and {{s:\"size\"}} {{n:2}}. Filter for rows with size more than {{n:5}}. Print each kept name, or print {{out:no rows}} when the result is empty. Exact output: {{out:no rows}}.",
     "expected": "no rows",
     "require": {
-      "re": /if\s+not\s+\w+\s*:/,
-      "message": "Test the empty list with if not."
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*\[["']size["']\]\s*>\s*5)(?=[\s\S]*(?:\.append\s*\(|\[[^\]\n]*\bfor\s+\w+\s+in\s+rows\b[^\]\n]*\]))(?=[\s\S]*(?:if\s+not\b|len\s*\([^)]*\)\s*==\s*0))(?=[\s\S]*no rows)/,
+      "message": "Filter with append, test the empty list with if not, and print no rows when it is empty.",
     },
     "hint": "Build big with append, then use if not big: print(\"no rows\")."
   },
@@ -622,10 +622,10 @@ export const DATA_ITEMS = [
       "output": "leaf  1 leaf\nroot  2 fennel, aubergine",
       "tip": "Test before you append. The first record of a group makes the list."
     },
-    "task": "Rows have names {{s:\"fennel\"}}, {{s:\"aubergine\"}} and {{s:\"bake\"}}. The first two have kind {{s:\"root\"}} and bake has kind {{s:\"side\"}}. Build a dictionary of lists with {{fn:append}} and print the list for {{s:\"root\"}}. Exact output: {{out:['fennel', 'aubergine']}}.",
+    "task": "Set {{v:rows}} to three dictionaries: names {{s:\"fennel\"}}, {{s:\"aubergine\"}} and {{s:\"bake\"}}. The first two have kind {{s:\"root\"}} and bake has kind {{s:\"side\"}}. Build a dictionary of lists with {{fn:append}} and print the list for {{s:\"root\"}}. Exact output: {{out:['fennel', 'aubergine']}}.",
     "expected": "['fennel', 'aubergine']",
     "require": {
-      "re": /not\s+in\s+\w+/,
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*(?:\bnot\s+in\b|\.setdefault\s*\())(?=[\s\S]*\.append\s*\()(?=[\s\S]*\bprint\s*\()/,
       "message": "Test with if kind not in groups."
     },
     "hint": "Use if kind not in groups: groups[kind] = [], then append each name, then print(groups[\"root\"])."
@@ -653,6 +653,10 @@ export const DATA_ITEMS = [
     },
     "task": "Choose your own whole number of {{n:1000}} or more and your own decimal between {{n:0}} and {{n:1}}. Print the whole number with thousands commas using an f-string format and print the decimal as a whole percent. Then print one short sentence that says what these numbers mean to you. Exact output is up to you.",
     "expected": "",
+    "require": {
+      "re": /(?=[\s\S]*\bprint\s*\()(?=[\s\S]*:\s*,)(?=[\s\S]*\.0%)/,
+      "message": "Use f-string formats with , for thousands and .0% for a whole percent."
+    },
     "hint": "Write stock = 1250 and rate = 0.75, then print f\"{stock:,}\" and f\"{rate:.0%}\".",
     "intro": "Free choice: pick your own numbers and show them in a friendly format.",
     "open": true
@@ -681,7 +685,7 @@ export const DATA_ITEMS = [
     "task": "Print a two-column report row about your own favourite food using an f-string: put its name left-aligned in width {{n:8}} and a score from {{n:1}} to {{n:10}} right-aligned in width {{n:4}}.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*\bprint\s*\()(?=[\s\S]*:\s*[<>]\s*\d)/,
+      "re": /(?=[\s\S]*\bprint\s*\()(?=[\s\S]*:\s*<\s*8)(?=[\s\S]*:\s*>\s*4)/,
       "message": "Use print() with an f-string and :<8 and :>4."
     },
     "hint": "Use print(f\"{'lasagne':<8}{9:>4}\") with your own food and score.",
@@ -708,10 +712,10 @@ export const DATA_ITEMS = [
       "output": "dish   size\nleek      3\nspinach     5\nbake      4\n-----------\ntotal    12",
       "tip": "The total row uses the same widths as the rows above it."
     },
-    "task": "Print a report with one line per row for rows {{s:\"leek\"}} with size {{n:4}} and {{s:\"spinach\"}} with size {{n:6}}, then a total line. Put each name left-aligned in width {{n:8}} and each size right-aligned in width {{n:4}}. Exact output: {{out:leek 4\\nspinach 6\\ntotal 10}}.",
+    "task": "Set {{v:rows}} to records for {{s:\"leek\"}} with size {{n:4}} and {{s:\"spinach\"}} with size {{n:6}}. Print a report with one line per row, then a total line. Put each name left-aligned in width 8 and each size right-aligned in width 4. Exact output: {{out:leek 4\\nspinach 6\\ntotal 10}}.",
     "expected": "leek 4\nspinach 6\ntotal 10",
     "require": {
-      "re": /(?=[\s\S]*:\s*[<>]\s*\d)(?=[\s\S]*total)/,
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*:\s*<\s*8)(?=[\s\S]*:\s*>\s*4)(?=[\s\S]*\btotal\b)/,
       "message": "Use the same widths and print a total row."
     },
     "hint": "Use print(f\"{row['name']:<8}{row['size']:>4}\") in a loop and the same widths for the total line."
@@ -779,10 +783,10 @@ export const DATA_ITEMS = [
       "output": "dict: dict\njson: str\n{\"name\": \"turnip\", \"size\": 3}",
       "tip": "Do not build the text by hand when dumps can do it."
     },
-    "task": "Import {{v:json}} and print a dictionary with the keys {{s:\"name\"}} and {{s:\"size\"}}, holding {{s:\"fennel\"}} and {{n:5}}, as JSON text using {{fn:json.dumps}}. Exact output: {{out:{\"name\": \"fennel\", \"size\": 5} }}.",
+    "task": "Import {{fn:json}} and set {{v:record}} to a dictionary with the keys {{s:\"name\"}} and {{s:\"size\"}}, holding {{s:\"fennel\"}} and {{n:5}}. Print it as JSON text using {{fn:json.dumps}}. Exact output: {{out:{\"name\": \"fennel\", \"size\": 5}}}.",
     "expected": "{\"name\": \"fennel\", \"size\": 5}",
     "require": {
-      "re": /dumps\s*\(/,
+      "re": /(?=[\s\S]*\brecord\s*=\s*\{)(?=[\s\S]*json\.dumps\s*\(\s*record\b)/,
       "message": "Use json.dumps."
     },
     "hint": "Use print(json.dumps({\"name\": \"fennel\", \"size\": 5}))."
@@ -808,10 +812,10 @@ export const DATA_ITEMS = [
       "output": "{\n  \"name\": \"carrot\",\n  \"size\": 3,\n  \"tag\": \"soft\"\n}",
       "tip": "Programs read both forms. People read the indented one."
     },
-    "task": "Import {{v:json}} and print a dictionary with {{s:\"name\"}} set to {{s:\"carrot\"}} and {{s:\"size\"}} set to {{n:2}} using {{fn:json.dumps}} with indent set to {{n:2}}. Exact output: {{out:{\\n\"name\": \"carrot\",\\n\"size\": 2\\n} }}.",
+    "task": "Import {{fn:json}} and set {{v:record}} to a dictionary with {{s:\"name\"}} set to {{s:\"carrot\"}} and {{s:\"size\"}} set to {{n:2}}. Print it using {{fn:json.dumps}} with {{v:indent}} set to {{n:2}}. Exact output: {{out:{\\n\"name\": \"carrot\",\\n\"size\": 2\\n}}}.",
     "expected": "{\n\"name\": \"carrot\",\n\"size\": 2\n}",
     "require": {
-      "re": /indent\s*=\s*2/,
+      "re": /(?=[\s\S]*\brecord\s*=\s*\{)(?=[\s\S]*json\.dumps\s*\(\s*record\b[^)]*indent\s*=\s*2)/,
       "message": "Add indent=2."
     },
     "hint": "Use print(json.dumps({\"name\": \"carrot\", \"size\": 2}, indent=2))."
@@ -837,10 +841,10 @@ export const DATA_ITEMS = [
       "output": "parsnip has size 3\nnext size: 4",
       "tip": "dumps and loads are a pair. One goes out, one comes back."
     },
-    "task": "The text variable {{v:text}} holds JSON with {{s:\"name\"}} set to {{s:\"cabbage\"}} and {{s:\"size\"}} set to {{n:5}}. Load it with {{fn:json.loads}} and print the size. Exact output: {{out:5}}.",
+    "task": "Set {{v:text}} to the JSON text that holds {{s:\"name\"}} set to {{s:\"cabbage\"}} and {{s:\"size\"}} set to {{n:5}}. Load it with {{fn:json.loads}} and print the size. Exact output: {{out:5}}.",
     "expected": "5",
     "require": {
-      "re": /loads\s*\(/,
+      "re": /(?=[\s\S]*\btext\s*=\s*["'])(?=[\s\S]*json\.loads\s*\(\s*text\s*\))(?=[\s\S]*\bprint\s*\()/,
       "message": "Use json.loads."
     },
     "hint": "Use row = json.loads(text), then print(row[\"size\"])."
@@ -866,10 +870,10 @@ export const DATA_ITEMS = [
       "output": "3 rows\n- celery\n- pumpkin\n- bake",
       "tip": "The list and the records are the same shapes you already know."
     },
-    "task": "The text variable {{v:text}} holds a JSON list of two records with names {{s:\"celery\"}} and {{s:\"pumpkin\"}}. Load it with {{fn:json.loads}} and print each name. Exact output: {{out:celery\\npumpkin}}.",
+    "task": "Set {{v:text}} to the JSON text of a list with two records: names {{s:\"celery\"}} and {{s:\"pumpkin\"}}. Load it with {{fn:json.loads}} and print each name. Exact output: {{out:celery\\npumpkin}}.",
     "expected": "celery\npumpkin",
     "require": {
-      "re": /loads\s*\(/,
+      "re": /(?=[\s\S]*\btext\s*=\s*["'])(?=[\s\S]*json\.loads\s*\(\s*text\s*\))(?=[\s\S]*\bfor\b)/,
       "message": "Use json.loads, then loop."
     },
     "hint": "Loop over json.loads(text) and print row[\"name\"]."
@@ -908,10 +912,10 @@ export const DATA_ITEMS = [
       "output": "dish   size\nsquash      3\nshallot     5",
       "tip": "Read one step at a time. Each bracket takes you one level in."
     },
-    "task": "A record {{v:manifest}} has a field {{s:\"stats\"}} holding another dictionary with {{s:\"size\"}} set to {{n:6}}. Print the inner size using two keys. Exact output: {{out:6}}.",
+    "task": "Set {{v:manifest}} to a record with a field {{s:\"stats\"}} holding another dictionary with {{s:\"size\"}} set to {{n:6}}. Print the inner size using two keys. Exact output: {{out:6}}.",
     "expected": "6",
     "require": {
-      "re": /\[\s*["']stats["']\s*\]\s*\[/,
+      "re": /(?=[\s\S]*\bmanifest\s*=\s*\{)(?=[\s\S]*\[["']stats["']\])(?=[\s\S]*\[["']size["']\])/,
       "message": "Use two keys: manifest[\"stats\"][\"size\"]"
     },
     "hint": "Use print(manifest[\"stats\"][\"size\"])."
@@ -937,10 +941,10 @@ export const DATA_ITEMS = [
       "output": "dish   size\nfennel      3\npepper     5\nbake      4",
       "tip": "A pair is enough for dict(). It takes (key, value) pairs."
     },
-    "task": "Turn the lists names [{{s:\"fennel\"}}, {{s:\"pepper\"}}, {{s:\"bake\"}}] and sizes [{{n:4}}, {{n:7}}, {{n:2}}] into one dictionary with {{fn:dict}} and {{fn:zip}}, then print the size for {{s:\"pepper\"}}. Exact output: {{out:7}}.",
+    "task": "Set {{v:names}} to {{s:\"fennel\"}}, {{s:\"pepper\"}} and {{s:\"bake\"}} and {{v:sizes}} to {{n:4}}, {{n:7}} and {{n:2}}. Turn the lists into one dictionary with {{fn:dict}} and {{fn:zip}}, then print the size for {{s:\"pepper\"}}. Exact output: {{out:7}}.",
     "expected": "7",
     "require": {
-      "re": /dict\s*\(\s*zip\s*\(/,
+      "re": /(?=[\s\S]*\bnames\s*=\s*\[)(?=[\s\S]*\bsizes\s*=\s*\[)(?=[\s\S]*\bdict\s*\(\s*zip\s*\(\s*names\s*,\s*sizes\s*\)\s*\))/,
       "message": "Use dict(zip(names, sizes))."
     },
     "hint": "Use row = dict(zip(names, sizes)), then print(row[\"pepper\"])."
@@ -966,10 +970,10 @@ export const DATA_ITEMS = [
       "output": "kale,3\ntomato,5\njoined: kale,3;tomato,5",
       "tip": "join needs text. str() makes the number a field."
     },
-    "task": "Turn the record {{v:register}} with {{s:\"name\"}} set to {{s:\"bake\"}} and {{s:\"size\"}} set to {{n:9}} into one line of text with {{fn:join}}, using a comma between the fields. Print the line. Exact output: {{out:bake,9}}.",
+    "task": "Set {{v:register}} to a record with {{s:\"name\"}} set to {{s:\"bake\"}} and {{s:\"size\"}} set to {{n:9}}. Turn it into one line of text with {{fn:join}}, using a comma between the fields. Print the line. Exact output: {{out:bake,9}}.",
     "expected": "bake,9",
     "require": {
-      "re": /\.join\s*\(/,
+      "re": /(?=[\s\S]*\bregister\s*=\s*\{)(?=[\s\S]*\.join\s*\()(?=[\s\S]*\[["']name["']\])(?=[\s\S]*str\s*\(\s*register\s*\[\s*["']size["']\s*\]\s*\))/,
       "message": "Use .join() on a list of the fields."
     },
     "hint": "Use \",\".join([register[\"name\"], str(register[\"size\"])])."
@@ -1024,10 +1028,10 @@ export const DATA_ITEMS = [
       "output": "3      3\nfive  skipped\n7      7\ntotal 10",
       "tip": "A zero is a guess. A note in the report is better. Pick one and say so."
     },
-    "task": "Loop over the texts {{s:\"5\"}}, {{s:\"many\"}} and {{s:\"2\"}}. Try converting each with {{fn:int}}; if {{fn:ValueError}} happens, use {{n:0}}. Print each number. Exact output: {{out:5\\n0\\n2}}.",
+    "task": "Set {{v:fields}} to the texts {{s:\"5\"}}, {{s:\"many\"}} and {{s:\"2\"}}. Loop over {{v:fields}}. Try converting each with {{fn:int}}; if {{fn:ValueError}} happens, use {{n:0}}. Print each number. Exact output: {{out:5\\n0\\n2}}.",
     "expected": "5\n0\n2",
     "require": {
-      "re": /try\s*:[\s\S]*except/,
+      "re": /(?=[\s\S]*\bfields\s*=\s*\[)(?=[\s\S]*\bfor\b[\s\S]*\bin\s+fields)(?=[\s\S]*\btry\s*:)(?=[\s\S]*\bexcept\b[\s\S]*ValueError)(?=[\s\S]*\bint\s*\()/,
       "message": "Use try and except ValueError."
     },
     "hint": "Put size = int(text) in try and size = 0 in except ValueError, then print(size)."
@@ -1037,10 +1041,10 @@ export const DATA_ITEMS = [
     "kind": "exit",
     "title": "stock report with a bad row",
     "intro": "Whole-unit exit: clean lines, skip one bad size, number the good rows and total them.",
-    "task": "Read these lines with the header {{s:\"name,kind,size\"}}: {{s:\"pencil,desk,4\"}}, {{s:\"eraser,desk,6\"}}, {{s:\"\"}}, {{s:\"ruler,pocket,oops\"}} and {{s:\"tape,pocket,5\"}}. Skip the header and empty lines. Convert size with {{fn:int}} inside try/except and skip rows where that fails. Store each good row with {{s:\"name\"}}, {{s:\"kind\"}}, {{s:\"size\"}} and {{s:\"double\"}} set to size times {{n:2}}. Print each good row with {{fn:enumerate}} starting at {{n:1}} as number, name and double separated by spaces. Build totals of double per kind and print each kind total in the order seen, then the total of all doubles and the number of rows. Exact output: {{out:1 pencil 8\\n2 eraser 12\\n3 tape 10\\ndesk 20\\npocket 10\\n30\\n3}}.",
+    "task": "Set {{v:lines}} to the lines with the header {{s:\"name,kind,size\"}}: {{s:\"pencil,desk,4\"}}, {{s:\"eraser,desk,6\"}}, {{s:\"\"}}, {{s:\"ruler,pocket,oops\"}} and {{s:\"tape,pocket,5\"}}. Skip the header and empty lines. Convert size with {{fn:int}} inside try/except and skip rows where that fails. Store each good row with {{s:\"name\"}}, {{s:\"kind\"}}, {{s:\"size\"}} and {{s:\"double\"}} set to size times {{n:2}}. Print each good row with {{fn:enumerate}} starting at {{n:1}} as number, name and double separated by spaces. Build totals of double per kind and print each kind total in the order seen, then the total of all doubles and the number of rows. Exact output: {{out:1 pencil 8\\n2 eraser 12\\n3 tape 10\\ndesk 20\\npocket 10\\n30\\n3}}.",
     "expected": "1 pencil 8\n2 eraser 12\n3 tape 10\ndesk 20\npocket 10\n30\n3",
     "require": {
-      "re": /(?=[\s\S]*try\s*:)(?=[\s\S]*enumerate\s*\()(?=[\s\S]*\.get\s*\()(?=[\s\S]*int\s*\()/,
+      "re": /(?=[\s\S]*\blines\s*=\s*\[)(?=[\s\S]*(?:\[\s*1\s*:\s*\]|startswith\s*\(\s*["']name))(?=[\s\S]*\btry\s*:)(?=[\s\S]*\bexcept\b[\s\S]*ValueError)(?=[\s\S]*\benumerate\s*\()(?=[\s\S]*\.get\s*\()(?=[\s\S]*\bint\s*\()/,
       "message": "Use int() in try/except, enumerate() for numbering, and get() for kind totals."
     }
   }

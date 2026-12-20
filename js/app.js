@@ -1,8 +1,8 @@
-import { CATEGORIES, loadUnitMeta, prefetchCategory } from "./course-meta.js?v=204";
-import { startAutoRefresh } from "./auth.js?v=204";
-import { bootSync, installSync, queueProgress, migrateLegacyProjects } from "./sync.js?v=204";
-import { cleanActivity } from "./weekly.js?v=204";
-import { installTapSounds } from "./sound.js?v=204";
+import { CATEGORIES, loadUnitMeta, prefetchCategory } from "./course-meta.js?v=205";
+import { startAutoRefresh } from "./auth.js?v=205";
+import { bootSync, installSync, queueProgress, migrateLegacyProjects } from "./sync.js?v=205";
+import { cleanActivity } from "./weekly.js?v=205";
+import { installTapSounds, playSound } from "./sound.js?v=205";
 
 const STORE_KEY = "bytelette.v2";
 export const view = document.getElementById("view");
@@ -305,6 +305,8 @@ export function updateHeader() {
     streakEl.classList.add("is-bump");
     window.setTimeout(() => streakEl.classList.remove("is-bump"), 460);
   }
+  // A tiny streak tick only when the streak really grows, never on load.
+  if (lastStreakShown !== null && streak > lastStreakShown) playSound("tick");
   lastStreakShown = streak;
   streakEl.classList.toggle("is-cold", streak === 0);
   streakEl.innerHTML = `${ICON.flame}<span>${streak}</span>`;
@@ -379,6 +381,8 @@ let mounted = false;
 let routeSeq = 0;
 let appStarted = false;
 let syncReady = Promise.resolve();
+let navSoundReady = false;
+let navSoundHash = "";
 
 export function isCurrent(token) {
   return token === routeSeq;
@@ -417,7 +421,7 @@ const tabPromises = new Map();
 
 export function prefetchTab(name) {
   if (!tabPromises.has(name)) {
-    const job = import(`./tabs/${name}.js?v=204`).catch((err) => {
+    const job = import(`./tabs/${name}.js?v=205`).catch((err) => {
       tabPromises.delete(name);
       throw err;
     });
@@ -445,7 +449,7 @@ let sheetWanted = 0;
 function ensureSheet() {
   if (sheetMod) return Promise.resolve(sheetMod);
   if (!sheetJob) {
-    sheetJob = import("./tabs/sheet.js?v=204")
+    sheetJob = import("./tabs/sheet.js?v=205")
       .then((mod) => {
         sheetMod = mod;
         return mod;
@@ -482,6 +486,10 @@ async function routeApp(hash) {
   const token = ++routeSeq;
   cleanPage();
   closeDrawer();
+  // One soft nav tone when the screen changes. The first route stays quiet.
+  if (navSoundReady && hash !== navSoundHash) playSound("nav");
+  navSoundReady = true;
+  navSoundHash = hash;
   const lessonMatch = hash.match(/^#\/lesson\/([a-z-]+)\/(\d+)$/);
   const catMatch = hash.match(/^#\/category\/([a-z-]+)$/);
   if (!lessonMatch) activeItem = null;
@@ -532,12 +540,12 @@ async function routeApp(hash) {
     }
     pageCleanup = typeof cleanup === "function" ? cleanup : null;
   } else if (hash === "#/daily") {
-    const mod = await import("./daily.js?v=204");
+    const mod = await import("./daily.js?v=205");
     if (token !== routeSeq) return;
     mod.installDailySync();
     pageCleanup = mod.renderDaily(view, { getDaily: dailyRecords, saveDailyRecord, mergeDailyRecords });
   } else if (hash === "#/friends") {
-    const mod = await import("./friends.js?v=204");
+    const mod = await import("./friends.js?v=205");
     if (token !== routeSeq) return;
     pageCleanup = mod.renderFriends(view, { getActivity: () => state.activity, getStreak: currentStreak, waitForSync: () => syncReady });
   }
@@ -585,7 +593,7 @@ function installDailyPendingRetry() {
   };
   const retry = () => {
     if (!hasPending()) return;
-    import("./daily.js?v=204")
+    import("./daily.js?v=205")
       .then((mod) => mod.flushDailyPending())
       .catch(() => {});
   };

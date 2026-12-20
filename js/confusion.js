@@ -389,10 +389,13 @@ export const CONFUSION_ITEMS = [
     "expected": "",
     "hint": "Write your own rows, set miss_cost and false_cost, loop over three lines, compute fn * miss_cost + fp * false_cost, then print and keep the lowest.",
     "intro": "Make your own rows, lines and mistake costs, then find the cheapest line.",
-    "open": true
+    "open": true,
+    "require": {
+      "re": /(?=[\s\S]*\brows\s*=)(?=[\s\S]*\bline\s*=)(?=[\s\S]*\bcost\s*=)(?=[\s\S]*print\s*\()/,
+      "message": "Make your own rows, loop over your lines, compute each cost and print the cheapest line."
+    }
   },
-  {
-    "id": 14,
+  {    "id": 14,
     "kind": "lesson",
     "title": "said yes to nothing",
     "ref": {
@@ -666,10 +669,13 @@ export const CONFUSION_ITEMS = [
     "expected": "",
     "hint": "Define rate(top, bottom, empty): return empty if bottom == 0, else round(top / bottom, 2). Print a normal call and a zero-bottom call.",
     "intro": "Write a guarded rate helper, then choose your own counts to test it with a normal pair and a zero bottom.",
-    "open": true
+    "open": true,
+    "require": {
+      "re": /(?=[\s\S]*def\s+rate\s*\()(?=[\s\S]*\breturn\b)(?=[\s\S]*print\s*\()/,
+      "message": "Write rate(part, whole, empty_message), guard a zero bottom, and call it with a normal pair and a zero pair."
+    }
   },
-  {
-    "id": 23,
+  {    "id": 23,
     "kind": "lesson",
     "title": "a counts helper",
     "ref": {

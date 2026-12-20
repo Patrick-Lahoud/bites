@@ -1009,7 +1009,7 @@ export const TEST_ITEMS = [
     "expected": "list cases: 3 passed\ntext cases: 4 passed",
     "hint": "Make both functions, then use the two case lists and for loops with asserts.",
     "require": {
-      "re": /(?=[\s\S]*def\s+total)(?=[\s\S]*def\s+first_word)(?=[\s\S]*\bcases\s*=)(?=[\s\S]*for\s+rehearsal\s*,\s*expected)(?=[\s\S]*for\s+walkthrough\s*,\s*expected)(?=[\s\S]*assert)(?=[\s\S]*list cases:)(?=[\s\S]*walkthrough cases:)/,
+      "re": /(?=[\s\S]*def\s+total)(?=[\s\S]*def\s+first_word)(?=[\s\S]*\bcases\s*=)(?=[\s\S]*for\s+rehearsal\s*,\s*expected)(?=[\s\S]*for\s+walkthrough\s*,\s*expected)(?=[\s\S]*assert)(?=[\s\S]*list cases:)(?=[\s\S]*text cases:)/,
       "message": "Loop the list cases and walkthrough cases with asserts, then print their counts."
     }
   },

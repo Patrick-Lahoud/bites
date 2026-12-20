@@ -111,12 +111,12 @@ export const VECTOR_ITEMS = [
       "tip": "fresh appears in one document, so its weight is 5. tea appears in two, so its weight is 2.5. A common word gets a smaller weight.",
       "output": "  word  docs  weight\napples     1   5.000\n  cold     1   5.000\n fresh     1   5.000\n   hot     1   5.000\n  nuts     1   5.000\n pears     1   5.000\n   claret     1   5.000\n  ripe     1   5.000\n salty     1   5.000\n    is     2   2.500\n sweet     2   2.500\n   tea     2   2.500\n   are     3   1.667\n  good     3   1.667\ntea weight: 2.5\nfresh weight: 5.0"
     },
-    "task": "Give every vocabulary word a rare-word weight equal to the number of documents divided by the number of documents that contain it. Print the weights for {{s:\"tea\"}}, {{s:\"sweet\"}} and {{s:\"good\"}} to three decimals. The output is {{out:tea: 2.5\\nsweet: 2.5\\ngood: 1.667}}.",
+    "task": "Store the five documents in {{v:rows}}. Give every vocabulary word a rare-word weight equal to the number of documents divided by the number of documents that contain it. Print the weights for {{s:\"tea\"}}, {{s:\"sweet\"}} and {{s:\"good\"}} to three decimals. The output is {{out:tea: 2.5\\nsweet: 2.5\\ngood: 1.667}}.",
     "expected": "tea: 2.5\nsweet: 2.5\ngood: 1.667",
     "hint": "Count documents containing each word with mat.gt(0).sum(axis=0), divide len(docs) by that count, then print the three named weights.",
     "require": {
-      "re": /mat\.gt\s*\(\s*0\s*\)\.sum\s*\(\s*axis=0\s*\)(?=[\s\S]*len\(docs\))/,
-      "message": "Compute the rare-word weights and print the three named weights."
+      "re": /^(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*mat\.gt\s*\(\s*0\s*\)\.sum\s*\(\s*axis=0\s*\))(?=[\s\S]*len\s*\(\s*docs\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Use rows for the documents, do the steps named in the task and print the lines."
     }
   },
   {
@@ -140,12 +140,12 @@ export const VECTOR_ITEMS = [
       "tip": "tea has weight 2.5 and good has weight 1.667. d3 and d4 share both and score about 4.167. d5 shares only good.",
       "output": "id  score\nd3  4.167\nd4  4.167\nd5  1.667\nd1  0.000\nd2  0.000"
     },
-    "task": "Multiply each count column by its rare-word weight and score the five documents for {{s:\"sweet tea\"}}. Print the id and rounded score table sorted by score then id. The output is {{out:id score\\nd1 2.5\\nd2 2.5\\nd3 2.5\\nd4 2.5\\nd5 0.0}}.",
+    "task": "Store the five documents in {{v:rows}}. Multiply each count column by its rare-word weight and score the five documents for {{s:\"sweet tea\"}}. Print the id and rounded score table sorted by score then id. The output is {{out:id score\\nd1 2.5\\nd2 2.5\\nd3 2.5\\nd4 2.5\\nd5 0.0}}.",
     "expected": "id score\nd1 2.5\nd2 2.5\nd3 2.5\nd4 2.5\nd5 0.0",
     "hint": "Build weight = len(docs) / mat.gt(0).sum(axis=0), weighted = mat * weight, then multiply by a query vector and sort.",
     "require": {
-      "re": /weighted\s*=\s*mat\s*\*\s*weight|mat\.mul\s*\(\s*weight/,
-      "message": "Weight the counts, score for sweet tea and print the sorted table."
+      "re": /^(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*(?:weighted\s*=\s*mat\s*\*\s*weight|mat\.mul\s*\(\s*weight\s*\)))(?=[\s\S]*print\s*\()/,
+      "message": "Use rows for the documents, do the steps named in the task and print the lines."
     }
   },
   {
@@ -156,7 +156,7 @@ export const VECTOR_ITEMS = [
     "task": "Pick your own three short documents with ids {{s:\"d1\"}}, {{s:\"d2\"}} and {{s:\"d3\"}}, and your own query with at least one word in common. Build count vectors for your words, score each document two ways: shared-word count and cosine. Put id, shared and cosine in a table, sort by cosine high to low then id, and print the top three rows, the best id and a summary line that says you built a shared-word score, a cosine score and a sorted table.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*def\s+cos\s*\()(?=[\s\S]*\bshared\b)(?=[\s\S]*(?:sort_values|sorted\s*\())(?=[\s\S]*print\s*\()/,
+      "re": /(?=[\s\S]*def\s+cos\s*\()(?=[\s\S]*\bshared\b)(?=[\s\S]*(?:@|np\.dot\s*\())(?=[\s\S]*(?:sort_values|sorted\s*\(|argsort))(?=[\s\S]*print\s*\()/,
       "message": "Build shared-word and cosine scores for your documents, sort the table and print the top rows, best id and summary."
     },
     "open": true
@@ -182,12 +182,12 @@ export const VECTOR_ITEMS = [
       "tip": "The table has 5 rows and one column per word. A 1 means the word is in that document; a 0 means it is absent.",
       "output": "shape: (5, 14)\nvocab: 14\n    apples  are  cold  fresh  good  hot  is  nuts  pears  amber  ripe  salty  sweet  tea\nid                                                                                    \nd1       1    1     0      1     0    0   0     0      0    1     0      0      1    0\nd2       0    1     0      0     0    0   0     0      1    0     1      0      1    0\nd3       0    0     1      0     1    0   1     0      0    0     0      0      0    1\nd4       0    0     0      0     1    1   1     0      0    0     0      0      0    1\nd5       0    1     0      0     1    0   0     1      0    0     0      1      0    0"
     },
-    "task": "Build the document vector table for the five documents with one row per document and one column per vocabulary word. Print its shape and the count column for {{s:\"tea\"}} as a list. The output is {{out:shape: (5, 14)\\ntea column: [0, 0, 1, 1, 0]}}.",
+    "task": "Store the five documents in {{v:rows}}. Build the document vector table with one row per document and one column per vocabulary word. Print its shape and the count column for {{s:\"tea\"}} as a list. The output is {{out:shape: (5, 14)\\ntea column: [0, 0, 1, 1, 0]}}.",
     "expected": "shape: (5, 14)\ntea column: [0, 0, 1, 1, 0]",
     "hint": "Build vocab and mat with index set to the document ids. Print mat.shape and mat[\"tea\"].tolist().",
     "require": {
-      "re": /mat\s*=\s*pd\.DataFrame\s*\((?=[\s\S]*columns=vocab)(?=[\s\S]*mat\.shape)/,
-      "message": "Build the document vector table and print its shape and the tea column."
+      "re": /^(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*mat\s*=\s*pd\.DataFrame\s*\()(?=[\s\S]*mat\.shape)(?=[\s\S]*mat\[\s*["']tea["']\s*\])(?=[\s\S]*print\s*\()/,
+      "message": "Use rows for the documents, do the steps named in the task and print the lines."
     }
   },
   {
@@ -269,12 +269,12 @@ export const VECTOR_ITEMS = [
       "tip": "The rank column starts at 1 and uses np.arange. d3 is the best because it comes first in the stable order.",
       "output": " rank id  score\n    1 d3    2.0\n    2 d4    2.0\n    3 d5    1.0\nbest: d3"
     },
-    "task": "Score the five documents for {{s:\"good\"}} with cosine and build a ranked result table with rank, id and rounded score for the top three. Print the table and the best id. The output is {{out:rank id score\\n1 d3 0.5\\n2 d4 0.5\\n3 d5 0.5\\nbest: d3}}.",
+    "task": "Store the five documents in {{v:rows}}. Score the five documents for {{s:\"good\"}} with cosine and build a ranked result table with rank, id and rounded score for the top three. Print the table and the best id. The output is {{out:rank id score\\n1 d3 0.5\\n2 d4 0.5\\n3 d5 0.5\\nbest: d3}}.",
     "expected": "rank id score\n1 d3 0.5\n2 d4 0.5\n3 d5 0.5\nbest: d3",
     "hint": "Sort ids and rounded scores high to low, take the first three and add a rank column starting at one with np.arange.",
     "require": {
-      "re": /np\.arange\s*\(\s*1\s*,\s*len\s*\([^)]*\)\s*\+\s*1\s*\)/,
-      "message": "Build the top-three result table for good and print it with the best id."
+      "re": /^(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*(?:@|np\.dot\s*\())(?=[\s\S]*np\.arange\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Use rows for the documents, do the steps named in the task and print the lines."
     }
   },
   {
@@ -298,12 +298,12 @@ export const VECTOR_ITEMS = [
       "tip": "the is in all three documents, so its column is dropped. The remaining words can still tell the documents apart.",
       "output": "before: 7 after: 6 dropped: ['the']\n    quince  indigo  cup  green  leaf  rose\nid                                    \na       1     0    0      0     0    1\nb       0     1    1      0     0    0\nc       0     0    0      1     1    0"
     },
-    "task": "Build the count matrix and find which words appear in every document and which words appear in at least three documents. Print both lists sorted and the count of common words. The output is {{out:in every doc: []\\nin at least three: ['are', 'good']\\ncommon count: 0}}.",
+    "task": "Store the five documents in {{v:rows}}. Build the count matrix and find which words appear in every document and which words appear in at least three documents. Print both lists sorted and the count of common words. The output is {{out:in every doc: []\\nin at least three: ['are', 'good']\\ncommon count: 0}}.",
     "expected": "in every doc: []\nin at least three: ['are', 'good']\ncommon count: 0",
     "hint": "Count documents per word with mat.gt(0).sum(axis=0). Compare the count with len(docs) for every document and with >= 3 for at least three.",
     "require": {
-      "re": /mat\.gt\s*\(\s*0\s*\)\.sum\s*\(\s*axis=0\s*\)(?=[\s\S]*>=?\s*3)/,
-      "message": "Find words in every document and words in at least three documents and print them."
+      "re": /^(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*mat\.gt\s*\(\s*0\s*\)\.sum\s*\(\s*axis=0\s*\))(?=[\s\S]*len\s*\(\s*docs\s*\))(?=[\s\S]*>=?\s*3)(?=[\s\S]*print\s*\()/,
+      "message": "Use rows for the documents, do the steps named in the task and print the lines."
     }
   },
   {
@@ -314,8 +314,8 @@ export const VECTOR_ITEMS = [
     "task": "Pick your own three short documents with ids {{s:\"d1\"}}, {{s:\"d2\"}} and {{s:\"d3\"}}, and your own query. Build a count matrix for your words, cosine-score your documents for your query with one matrix product, and rank them with stable argsort. Print the top three ranked ids and scores, the best id, the number of documents with a score above zero, and a summary line about your matrix search.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*np\.argsort\s*\([^)]*kind\s*=\s*["']stable["'])(?=[\s\S]*>\s*0)(?=[\s\S]*print\s*\()/,
-      "message": "Build the count matrix and cosine scores, rank with np.argsort and kind=\"stable\", then print the top three, best id and positive count."
+      "re": /(?=[\s\S]*np\.argsort\s*\([^)]*kind\s*=\s*["']stable["'])(?=[\s\S]*>\s*0)(?=[\s\S]*(?:@|np\.dot\s*\())(?=[\s\S]*\.shape\b)(?=[\s\S]*print\s*\()/,
+      "message": "Build count vectors, score with one matrix product, rank with np.argsort and kind=\"stable\", then print the top three, best id and positive count."
     },
     "open": true
   },
@@ -427,12 +427,12 @@ export const VECTOR_ITEMS = [
       "tip": "The sentence shares every word with d1 and scores 1.0. The word query shares only apples and scores less.",
       "output": "id  sentence  word\nd1     1.000 0.447\nd2     0.447 0.000\nd3     0.000 0.000\nd4     0.000 0.000\nd5     0.224 0.000\nsentence best: d1"
     },
-    "task": "For the five documents, compare cosine scores for the one-word query {{s:\"tea\"}} and the sentence query {{s:\"tea good\"}}. Print the top id and rounded score for each query. The output is {{out:one word: d3 0.5\\nsentence: d3 0.707}}.",
+    "task": "Store the five documents in {{v:rows}}. Compare cosine scores for the one-word query {{s:\"tea\"}} and the sentence query {{s:\"tea good\"}}. Print the top id and rounded score for each query. The output is {{out:one word: d3 0.5\\nsentence: d3 0.707}}.",
     "expected": "one word: d3 0.5\nsentence: d3 0.707",
     "hint": "Build vecs once. Define a small scoring function that makes the query vector, computes cosine, and returns the best id and score.",
     "require": {
-      "re": /def\s+\w+\s*\([^)]*query[^)]*\)(?=[\s\S]*"tea")(?=[\s\S]*"tea good")/,
-      "message": "Score the one-word query and the sentence query and print each top id and score."
+      "re": /^(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*def\s+\w+\s*\([^)]*query[^)]*\))(?=[\s\S]*"tea")(?=[\s\S]*"tea good")(?=[\s\S]*print\s*\()/,
+      "message": "Use rows for the documents, do the steps named in the task and print the lines."
     }
   },
   {
@@ -460,8 +460,8 @@ export const VECTOR_ITEMS = [
     "expected": "",
     "hint": "Make two NumPy arrays and divide np.dot(a, b) by the product of their lengths.",
     "require": {
-      "re": /np\.dot\s*\(/,
-      "message": "Use np.dot for the shared score and divide by the two vector lengths."
+      "re": /^(?=[\s\S]*np\.dot\s*\()(?=[\s\S]*(?:np\.linalg\.norm|sqrt|len\s*\())(?=[\s\S]*(?:round\s*\(|:\s*\.3f))(?=[\s\S]*print\s*\()/,
+      "message": "Build two meaning vectors, compute cosine with np.dot and their lengths, and print both words and the cosine rounded to 3 places."
     },
     "intro": "Make up two meaning vectors and check how close they are.",
     "open": true
@@ -499,12 +499,12 @@ export const VECTOR_ITEMS = [
       "tip": "d3 and d4 pass with 0.707. d5 fails with 0.354. The threshold turns a score into a yes or no result.",
       "output": "threshold: 0.5\nid  score  keep\nd1  0.000 False\nd2  0.000 False\nd3  0.707  True\nd4  0.707  True\nd5  0.354 False\nhits: 2"
     },
-    "task": "Cosines for the query {{s:\"tea good\"}} are needed at two minimum scores. Count the documents scoring at least {{n:0.3}} and at least {{n:0.7}}, and print both counts. The output is {{out:hits at least 0.3: 3\\nhits at least 0.7: 2}}.",
+    "task": "Store the five documents in {{v:rows}}. Cosines for the query {{s:\"tea good\"}} are needed at two minimum scores. Set {{v:thresholds}} to [{{n:0.3}}, {{n:0.7}}], count the documents scoring at least each threshold, and print both counts in the order of the thresholds. The output is {{out:hits at least 0.3: 3\\nhits at least 0.7: 2}}.",
     "expected": "hits at least 0.3: 3\nhits at least 0.7: 2",
-    "hint": "Score with cosine, then compare the score array with 0.3 and with 0.7 and sum the boolean results.",
+    "hint": "thresholds = [0.3, 0.7]. Score tea good with cosine, then loop over thresholds and compare scores >= threshold.",
     "require": {
-      "re": /(?=[\s\S]*>=\s*0\.3)(?=[\s\S]*>=\s*0\.7)/,
-      "message": "Score tea good with cosine and print hit counts at 0.3 and 0.7."
+      "re": /^(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*thresholds\s*=\s*\[\s*0\.3\s*,\s*0\.7\s*\])(?=[\s\S]*>=)(?=[\s\S]*print\s*\()/,
+      "message": "Use rows for the documents, do the steps named in the task and print the lines."
     }
   },
   {
@@ -557,12 +557,12 @@ export const VECTOR_ITEMS = [
       "tip": "One query uses one array product. The score array has one number per document, so the result is ready for argsort.",
       "output": "queries: 1 array ops: 1\nscore shape: (5,)\nid  score\nd1    0.0\nd2    0.0\nd3    2.0\nd4    2.0\nd5    1.0"
     },
-    "task": "Score the five documents for {{s:\"tea good\"}} with one array product. Print the document count, word count, number of Python array operations and the score shape. The output is {{out:docs: 5\\nwords: 14\\narray ops: 1\\nscores shape: (5,)}}.",
+    "task": "Store the five documents in {{v:rows}}. Score the five documents for {{s:\"tea good\"}} with one array product. Print the document count, word count, number of Python array operations and the score shape. The output is {{out:docs: 5\\nwords: 14\\narray ops: 1\\nscores shape: (5,)}}.",
     "expected": "docs: 5\nwords: 14\narray ops: 1\nscores shape: (5,)",
     "hint": "Build vecs and q, compute scores = vecs @ q, and print len(docs), len(vocab), the operation count one and scores.shape.",
     "require": {
-      "re": /vecs\s*@\s*q(?=[\s\S]*scores\.shape)/,
-      "message": "Use one matrix product and print the document count, word count, operation count and score shape."
+      "re": /^(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*vecs\s*@\s*q)(?=[\s\S]*scores\.shape)(?=[\s\S]*print\s*\()/,
+      "message": "Use rows for the documents, do the steps named in the task and print the lines."
     }
   },
   {
@@ -615,12 +615,12 @@ export const VECTOR_ITEMS = [
       "tip": "One array call is not one CPU step, but it moves the loop into compiled code. A loop in Python does 400000 steps for 10000 documents and 40 words.",
       "output": "vocab: 40\n docs  array_calls  loop_steps\n   10            1         400\n  100            1        4000\n 1000            1       40000\n10000            1      400000\ngrows with docs: True\nreal engine needs arrays or an index: True"
     },
-    "task": "Compare the work for three matrix shapes: {{n:100}} by {{n:20}}, {{n:300}} by {{n:25}} and {{n:500}} by {{n:30}}. For each shape print the documents, words, loop steps and array operations, with one array operation per shape. The output is {{out:docs: 100 words: 20 loop steps: 2000 array ops: 1\\ndocs: 300 words: 25 loop steps: 7500 array ops: 1\\ndocs: 500 words: 30 loop steps: 15000 array ops: 1}}.",
+    "task": "Put the three matrix shapes in {{v:shapes}}: ({{n:100}}, {{n:20}}), ({{n:300}}, {{n:25}}) and ({{n:500}}, {{n:30}}). Loop over {{v:shapes}}; for each shape print the documents, words, loop steps and array operations, with one array operation per shape. The output is {{out:docs: 100 words: 20 loop steps: 2000 array ops: 1\\ndocs: 300 words: 25 loop steps: 7500 array ops: 1\\ndocs: 500 words: 30 loop steps: 15000 array ops: 1}}.",
     "expected": "docs: 100 words: 20 loop steps: 2000 array ops: 1\ndocs: 300 words: 25 loop steps: 7500 array ops: 1\ndocs: 500 words: 30 loop steps: 15000 array ops: 1",
-    "hint": "Loop over the three pairs. Loop steps are documents times words; the array call count is one.",
+    "hint": "shapes = [(100, 20), (300, 25), (500, 30)], then loop over shapes. Loop steps are documents times words; the array call count is one.",
     "require": {
-      "re": /for\s+\w+\s*,\s*\w+\s+in\s*\[\s*\(\s*100\s*,\s*20\s*\)/,
-      "message": "Print loop steps and array operations for the three matrix shapes."
+      "re": /^(?=[\s\S]*\bshapes\s*=\s*\[)(?=[\s\S]*for\s+\w+\s*,\s*\w+\s+in\s+shapes)(?=[\s\S]*print\s*\()/,
+      "message": "Use rows for the documents, do the steps named in the task and print the lines."
     }
   },
   {
@@ -631,8 +631,8 @@ export const VECTOR_ITEMS = [
     "task": "Pick your own three short documents with ids {{s:\"d1\"}}, {{s:\"d2\"}} and {{s:\"d3\"}}, your own query, and your own minimum cosine score between {{n:0}} and {{n:1}}. Score your documents for your query with cosine and one array product, keep only scores of at least your minimum, print the number of hits, the first kept id with its rounded score, and the number of array operations used for one query, then print a short closing line about your threshold search.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*(?:@|np\.dot\s*\(|\.dot\s*\())(?=[\s\S]*>=\s*)(?=[\s\S]*print\s*\()/,
-      "message": "Score with one array product, keep scores at or above your cutoff with >=, then print the hits, first kept id and score and op count."
+      "re": /(?=[\s\S]*(?:@|np\.dot\s*\(|\.dot\s*\())(?=[\s\S]*>=\s*)(?=[\s\S]*\.shape\b)(?=[\s\S]*print\s*\()/,
+      "message": "Score with one array product, keep scores with >= your cutoff, then print hits, first kept id and score, the operation count and a closing line."
     },
     "open": true
   },
@@ -661,8 +661,8 @@ export const VECTOR_ITEMS = [
     "expected": "",
     "hint": "For example, lowercase a short sentence, remove commas and exclamation marks, split it and join the words with single spaces.",
     "require": {
-      "re": /(?=[\s\S]*\.lower\s*\(\s*\))(?=[\s\S]*\.split\s*\(\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Clean a query with capitals, extra spaces and punctuation and print the result."
+      "re": /(?=[\s\S]*\.lower\s*\(\s*\))(?=[\s\S]*(?:re\.sub|str\.translate|\.replace\s*\(|maketrans))(?=[\s\S]*\.split\s*\(\s*\))(?=[\s\S]*join\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Clean your query: lowercase, remove punctuation, split and join with single spaces, then print it."
     },
     "open": true
   },
@@ -745,12 +745,12 @@ export const VECTOR_ITEMS = [
       "tip": "d1 contains the exact phrase and gets the bonus. A separate word match does not get it.",
       "output": "id  base  boosted\nd1 0.632    0.832\nd2 0.000    0.000\nd3 0.000    0.000\nd4 0.000    0.000\nd5 0.000    0.000\nbest: d1"
     },
-    "task": "Score the five documents for {{s:\"cold tea\"}} with cosine, then add a phrase bonus of {{n:0.5}} to documents whose text contains the exact phrase {{s:\"cold tea\"}}. Print the top id and its boosted score rounded to three decimals. The output is {{out:top id: d3\\nscore: 1.207}}.",
+    "task": "Store the five documents in {{v:rows}}. Score the five documents for {{s:\"cold tea\"}} with cosine, then add a phrase bonus of {{n:0.5}} stored in {{v:bonus}} to documents whose text contains the exact phrase {{s:\"cold tea\"}}. Print the top id and its boosted score rounded to three decimals. The output is {{out:top id: d3\\nscore: 1.207}}.",
     "expected": "top id: d3\nscore: 1.207",
-    "hint": "Compute base cosine scores, make a boolean array for text containing the phrase, add 0.5 to those scores, then find the best id.",
+    "hint": "Compute base cosine scores, make a boolean array for text containing the phrase, add bonus = 0.5 to those scores, then find the best id.",
     "require": {
-      "re": /contains|phrase|str\.contains|\.str\.contains|in\s+text|in\s+docs/,
-      "message": "Add a phrase bonus for cold tea and print the top id and boosted score."
+      "re": /^(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*\bbonus\s*=\s*0\.5)(?=[\s\S]*(?:contains|phrase|in\s+text|in\s+docs))(?=[\s\S]*print\s*\()/,
+      "message": "Use rows for the documents, do the steps named in the task and print the lines."
     }
   },
   {
@@ -774,12 +774,12 @@ export const VECTOR_ITEMS = [
       "tip": "The highest score is about 0.707, so a threshold above it would return nothing. The table makes that trade-off visible.",
       "output": " threshold  hits\n       0.2     3\n       0.5     2\n       0.7     2"
     },
-    "task": "Score the five documents for {{s:\"tea good\"}} with cosine. For thresholds {{n:0.2}}, {{n:0.4}} and {{n:0.6}}, print one line with the threshold and the number of documents at or above it. The output is {{out:threshold: 0.2 hits: 3\\nthreshold: 0.4 hits: 2\\nthreshold: 0.6 hits: 2}}.",
+    "task": "Store the five documents in {{v:rows}}. Score the five documents for {{s:\"tea good\"}} with cosine. Set {{v:thresholds}} to [{{n:0.2}}, {{n:0.4}}, {{n:0.6}}]; for each threshold print one line with the threshold and the number of documents at or above it. The output is {{out:threshold: 0.2 hits: 3\\nthreshold: 0.4 hits: 2\\nthreshold: 0.6 hits: 2}}.",
     "expected": "threshold: 0.2 hits: 3\nthreshold: 0.4 hits: 2\nthreshold: 0.6 hits: 2",
-    "hint": "Compute cosine once. Loop over the thresholds and sum scores >= threshold for each.",
+    "hint": "thresholds = [0.2, 0.4, 0.6]. Compute cosine once, loop over thresholds and sum scores >= threshold.",
     "require": {
-      "re": /for\s+\w+\s+in\s*\[\s*0\.2\s*,\s*0\.4\s*,\s*0\.6\s*\]/,
-      "message": "Print the hit count for each of the three score thresholds."
+      "re": /^(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*thresholds\s*=\s*\[\s*0\.2\s*,\s*0\.4\s*,\s*0\.6\s*\])(?=[\s\S]*>=)(?=[\s\S]*print\s*\()/,
+      "message": "Use rows for the documents, do the steps named in the task and print the lines."
     }
   },
   {
@@ -790,8 +790,8 @@ export const VECTOR_ITEMS = [
     "task": "Pick your own noisy raw query with extra spaces, capital letters and punctuation, your own stop words, and your own three short documents with ids {{s:\"d1\"}}, {{s:\"d2\"}} and {{s:\"d3\"}}. Clean the query by lowercasing, keeping letters and spaces, splitting, and removing your stop words. Build the query vector, cosine-score your documents, keep scores above your own threshold between {{n:0}} and {{n:1}}, and print the cleaned words, the number of hits, the top id with its rounded score, and a closing line about your cleaned query pipeline.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*\.lower\s*\(\s*\))(?=[\s\S]*not\s+in)(?=[\s\S]*>\s*)(?=[\s\S]*print\s*\()/,
-      "message": "Lowercase and clean the query, remove stop words with not in, score your documents and keep scores above your threshold."
+      "re": /(?=[\s\S]*\.lower\s*\(\s*\))(?=[\s\S]*not\s+in)(?=[\s\S]*>\s*)(?=[\s\S]*\.split\s*\(\s*\))(?=[\s\S]*(?:@|np\.dot\s*\(|\.dot\s*\())(?=[\s\S]*print\s*\()/,
+      "message": "Clean the query with lower, not in, split and dot product, keep scores above your threshold, print the cleaned words, hits, top id and score and a closing line."
     },
     "open": true
   },
@@ -816,12 +816,12 @@ export const VECTOR_ITEMS = [
       "tip": "are appears in d1, d2 and d5, so its document frequency is 3. fresh appears only in d1, so its frequency is 1.",
       "output": "  word  docs\n   are     3\n  good     3\n    is     2\n sweet     2\n   tea     2\napples     1\n  cold     1\n fresh     1\n   hot     1\n  nuts     1\n pears     1\n   rust     1\n  ripe     1\n salty     1\nmax docs: 3 min docs: 1"
     },
-    "task": "For the ten-document store, compute the document frequency of every word. Print the counts for {{s:\"tea\"}}, {{s:\"sweet\"}}, {{s:\"good\"}} and {{s:\"apples\"}}, and the number of words that appear in only one document. The output is {{out:tea: 3\\nsweet: 4\\ngood: 6\\napples: 1\\nsingle-doc words: 12}}.",
+    "task": "Store the ten documents in {{v:rows}}. For the ten-document store, compute the document frequency of every word. Print the counts for {{s:\"tea\"}}, {{s:\"sweet\"}}, {{s:\"good\"}} and {{s:\"apples\"}}, and the number of words that appear in only one document. The output is {{out:tea: 3\\nsweet: 4\\ngood: 6\\napples: 1\\nsingle-doc words: 12}}.",
     "expected": "tea: 3\nsweet: 4\ngood: 6\napples: 1\nsingle-doc words: 12",
     "hint": "Build mat for the ten documents. Use mat.gt(0).sum(axis=0) for document frequency, read the named words and count frequencies equal to one.",
     "require": {
-      "re": /mat\.gt\s*\(\s*0\s*\)\.sum\s*\(\s*axis=0\s*\)(?=[\s\S]*==\s*1)/,
-      "message": "Print the document frequencies for the four words and the count of one-document words."
+      "re": /^(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*mat\.gt\s*\(\s*0\s*\)\.sum\s*\(\s*axis=0\s*\))(?=[\s\S]*==\s*1)(?=[\s\S]*print\s*\()/,
+      "message": "Use rows for the documents, do the steps named in the task and print the lines."
     }
   },
   {
@@ -845,12 +845,12 @@ export const VECTOR_ITEMS = [
       "tip": "fresh has a high idf because it is rare. tea has a lower idf. A word in every document would get 0.",
       "output": "  word  docs   idf\napples     1 1.609\n  cold     1 1.609\n fresh     1 1.609\n   hot     1 1.609\n  nuts     1 1.609\n pears     1 1.609\n   claret     1 1.609\n  ripe     1 1.609\n salty     1 1.609\n    is     2 0.916\n sweet     2 0.916\n   tea     2 0.916\n   are     3 0.511\n  good     3 0.511\nfresh idf: 1.609\ntea idf: 0.916"
     },
-    "task": "For the ten-document store, give each word an inverse weight of the natural log of {{n:10}} divided by its document frequency. Print the weights for {{s:\"fresh\"}}, {{s:\"tea\"}}, {{s:\"good\"}} and {{s:\"sweet\"}} to three decimals. The output is {{out:fresh: 2.303\\ntea: 1.204\\ngood: 0.511\\nsweet: 0.916}}.",
+    "task": "Store the ten documents in {{v:rows}}. For the ten-document store, give each word an inverse weight of the natural log of {{n:10}} divided by its document frequency. Print the weights for {{s:\"fresh\"}}, {{s:\"tea\"}}, {{s:\"good\"}} and {{s:\"sweet\"}} to three decimals. The output is {{out:fresh: 2.303\\ntea: 1.204\\ngood: 0.511\\nsweet: 0.916}}.",
     "expected": "fresh: 2.303\ntea: 1.204\ngood: 0.511\nsweet: 0.916",
     "hint": "Compute doc_freq = mat.gt(0).sum(axis=0) and idf = np.log(len(docs) / doc_freq), then print the four named values rounded to three decimals.",
     "require": {
-      "re": /np\.log\s*\(\s*len\s*\(\s*docs\s*\)\s*\/\s*doc_freq\s*\)/,
-      "message": "Compute the inverse document weights and print the four named values."
+      "re": /^(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*np\.log\s*\(\s*len\s*\(\s*docs\s*\)\s*\/\s*doc_freq\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Use rows for the documents, do the steps named in the task and print the lines."
     }
   },
   {
@@ -874,12 +874,12 @@ export const VECTOR_ITEMS = [
       "tip": "The weighted scores are smaller because the idf values scale the vectors. The order still puts the documents with both query words first.",
       "output": "id  score\nd3  0.474\nd4  0.474\nd5  0.151\nd1  0.000\nd2  0.000"
     },
-    "task": "Multiply each count column by its inverse document weight and cosine-score the ten documents for {{s:\"cold tea good\"}}. Print the top three ids and rounded scores. The output is {{out:id score\\nd3 0.847\\nd9 0.408\\nd10 0.353}}.",
+    "task": "Store the ten documents in {{v:rows}}. Multiply each count column by its inverse document weight and cosine-score the ten documents for {{s:\"cold tea good\"}}. Print the top three ids and rounded scores. The output is {{out:id score\\nd3 0.847\\nd9 0.408\\nd10 0.353}}.",
     "expected": "id score\nd3 0.847\nd9 0.408\nd10 0.353",
     "hint": "Build doc_freq and idf, make weighted = mat * idf, then compute cosine between weighted rows and the query vector. Sort high to low and take three.",
     "require": {
-      "re": /weighted\s*=\s*mat\s*\*\s*idf|mat\.mul\s*\(\s*idf/,
-      "message": "Weight the counts, score cold tea good and print the top three ids and scores."
+      "re": /^(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*(?:weighted\s*=\s*mat\s*\*\s*idf|mat\.mul\s*\(\s*idf\s*\)))(?=[\s\S]*(?:@|np\.dot\s*\())(?=[\s\S]*print\s*\()/,
+      "message": "Use rows for the documents, do the steps named in the task and print the lines."
     }
   },
   {
@@ -948,8 +948,8 @@ export const VECTOR_ITEMS = [
     "task": "Pick your own four short documents with ids {{s:\"d1\"}}, {{s:\"d2\"}}, {{s:\"d3\"}} and {{s:\"d4\"}}, and your own query with at least one word in common. Weight counts with inverse document frequency, score your query with weighted cosine, keep scores above your own threshold between {{n:0}} and {{n:1}}, print the top three rows with rank, id and rounded score, the hit count, the best id, and a summary line about your weighted search report.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*idf)(?=[\s\S]*(?:@|np\.dot\s*\(|\.dot\s*\())(?=[\s\S]*>\s*)(?=[\s\S]*print\s*\()/,
-      "message": "Weight counts with idf, score with one matrix product, keep scores above your cutoff, then print the top rows, hits, best id and summary."
+      "re": /(?=[\s\S]*idf)(?=[\s\S]*(?:@|np\.dot\s*\(|\.dot\s*\())(?=[\s\S]*>\s*)(?=[\s\S]*(?:sort_values|sorted\s*\(|argsort))(?=[\s\S]*print\s*\()/,
+      "message": "Weight counts with idf, score with one matrix product, keep scores above your cutoff, sort and print the top rows, hits, best id and summary."
     },
     "open": true
   },
@@ -1003,12 +1003,12 @@ export const VECTOR_ITEMS = [
       "tip": "d1 scores about 0.775, d7 about 0.577 and d2 about 0.289. d2 comes before d8 because both score the same and d2 is earlier.",
       "output": "query: copper sweet apples\n rank id  score\n    1 d1  0.775\n    2 d7  0.577\n    3 d2  0.289\nbest: d1"
     },
-    "task": "Use the ten-document count matrix to score {{s:\"cold tea good\"}} with cosine. Use stable ranking and print the top three ranks, ids and rounded scores, plus the best id. The output is {{out:query: cold tea good\\nrank id score\\n1 d3 0.866\\n2 d4 0.577\\n3 d9 0.577\\nbest: d3}}.",
+    "task": "Store the ten documents in {{v:rows}} and set {{v:query}} to {{s:\"cold tea good\"}}. Use the ten-document count matrix to score {{v:query}} with cosine. Use stable ranking and print the top three ranks, ids and rounded scores, plus the best id. The output is {{out:query: cold tea good\\nrank id score\\n1 d3 0.866\\n2 d4 0.577\\n3 d9 0.577\\nbest: d3}}.",
     "expected": "query: cold tea good\nrank id score\n1 d3 0.866\n2 d4 0.577\n3 d9 0.577\nbest: d3",
-    "hint": "Build the query vector, compute cosine with a zero guard, negate the scores and use argsort with kind=\"stable\". Print a ranked top-three table and the best id.",
+    "hint": "query = \"cold tea good\". Build the query vector, compute cosine with a zero guard, negate the scores and use argsort with kind=\"stable\". Print a ranked top-three table and the best id.",
     "require": {
-      "re": /argsort\s*\(\s*-scores\s*,\s*kind="stable"\s*\)(?=[\s\S]*query:\s*cold tea good)/,
-      "message": "Rank the ten-document scores for cold tea good and print the top three and best id."
+      "re": /^(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*\bquery\s*=\s*["']cold tea good["'])(?=[\s\S]*argsort\s*\(\s*-scores\s*,\s*kind=["']stable["'])(?=[\s\S]*print\s*\()/,
+      "message": "Use rows for the documents, do the steps named in the task and print the lines."
     }
   },
   {
@@ -1032,12 +1032,12 @@ export const VECTOR_ITEMS = [
       "tip": "rocket and moon are not in the vocabulary, so every score is 0. The threshold drops all ten documents and the answer is a clear no result.",
       "output": "query: rocket moon\nhits: 0\nanswer: no results: no document matches that query."
     },
-    "task": "Use the ten-document count matrix to answer the query {{s:\"zebra moon\"}}. With a zero guard, print the query, the number of hits and a plain no-results answer that says no document matches. The output is {{out:query: zebra moon\\nhits: 0\\nanswer: no results: no document matches that query.}}.",
+    "task": "Store the ten documents in {{v:rows}} and set {{v:query}} to {{s:\"zebra moon\"}}. Use the ten-document count matrix to answer {{v:query}}. With a zero guard, print the query, the number of hits and a plain no-results answer that says no document matches (print the best id instead when there are hits). The output is {{out:query: zebra moon\\nhits: 0\\nanswer: no results: no document matches that query.}}.",
     "expected": "query: zebra moon\nhits: 0\nanswer: no results: no document matches that query.",
-    "hint": "Build the all-zero query vector, divide only where the denominator is above zero, count scores above a small threshold and print the no-results lines.",
+    "hint": "query = \"zebra moon\". Build the query vector, divide only where the denominator is above zero, count scores above a small threshold, and print the best id when there are hits or the no-results lines when there are none.",
     "require": {
-      "re": /(?=[\s\S]*where\s*=[\s\S]*>\s*0)(?=[\s\S]*query:\s*zebra moon)/,
-      "message": "Answer the unmatched query safely with zero hits and the no-results message."
+      "re": /^(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*\bquery\s*=\s*["']zebra moon["'])(?=[\s\S]*where\s*=[\s\S]*>\s*0)(?=[\s\S]*print\s*\()/,
+      "message": "Use rows for the documents, do the steps named in the task and print the lines."
     }
   },
   {

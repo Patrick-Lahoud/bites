@@ -20,13 +20,14 @@ import {
   takeResetNotice,
   resetNoticeText,
   takeNextPage
-} from "./auth.js?v=204";
-import { EMAIL_CODE_LIVE } from "./config.js?v=204";
-import { bootSync, hasLocalProgress, savePlacement } from "./sync.js?v=204";
-import { EXPERIENCE_OPTIONS } from "./placement.js?v=204";
-import { brandMarkSvg } from "./brand.js?v=204";
-import { trackEvent } from "./analytics.js?v=204";
-import { burst } from "./motion.js?v=204";
+} from "./auth.js?v=205";
+import { EMAIL_CODE_LIVE } from "./config.js?v=205";
+import { bootSync, hasLocalProgress, savePlacement } from "./sync.js?v=205";
+import { EXPERIENCE_OPTIONS } from "./placement.js?v=205";
+import { brandMarkSvg } from "./brand.js?v=205";
+import { trackEvent } from "./analytics.js?v=205";
+import { burst } from "./motion.js?v=205";
+import { playSound, primeSound } from "./sound.js?v=205";
 
 const esc = (value) =>
   String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -227,6 +228,7 @@ export function renderLoginEmail(host) {
     if (!emailOk(email.value)) {
       note(email, "That email does not look right.", "bad");
       email.focus();
+      playSound("wrong");
       shake(form);
       return;
     }
@@ -295,6 +297,7 @@ export function renderLoginChoice(host) {
 
   send.addEventListener("click", async () => {
     if (send.disabled) return;
+    primeSound();
     send.disabled = true;
     send.classList.add("is-busy");
     send.setAttribute("aria-busy", "true");
@@ -309,11 +312,13 @@ export function renderLoginChoice(host) {
 
     if (!result.ok) {
       showError(error, result.message || "We could not send a code right now. Try again.");
+      playSound("wrong");
       shake(card);
       return;
     }
 
     patchSignIn({ email, sentAt: Date.now() });
+    playSound("nav");
     location.hash = "#/login/code";
   });
 
@@ -434,7 +439,9 @@ export function renderCodeLogin(host) {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (busy) return;
+    primeSound();
     if (input.value.length !== 6) {
+      playSound("wrong");
       note(input, "Enter all 6 digits.", "bad");
       input.focus();
       return;
@@ -450,6 +457,7 @@ export function renderCodeLogin(host) {
     busy = false;
     if (result.ok) {
       submit.textContent = "You're in";
+      playSound("signin");
       clearSignIn();
       await bootSync();
       setTimeout(() => {
@@ -465,13 +473,15 @@ export function renderCodeLogin(host) {
     if (result.code === "wrong" || result.code === "expired") {
       fieldOf(input).classList.add("is-bad");
     }
-    shake(form);
+    playSound("wrong");
+      shake(form);
     input.focus();
     input.select();
   });
 
   resend.addEventListener("click", async () => {
     if (resend.disabled || busy) return;
+    primeSound();
     resend.disabled = true;
     resendLabel.textContent = "Sending…";
     showError(error, "");
@@ -495,7 +505,8 @@ export function renderCodeLogin(host) {
 
     tick();
     showError(error, result.message || "We could not send a sign-in email right now. Try again.");
-    shake(form);
+    playSound("wrong");
+      shake(form);
     if (result.rateLimited) startCooldown(COOLDOWN_MS);
   });
 
@@ -581,10 +592,12 @@ export function renderPasswordLogin(host) {
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    primeSound();
     showError(error, "");
     if (!password.value) {
       note(password, "Type your password.", "bad");
       password.focus();
+      playSound("wrong");
       shake(form);
       return;
     }
@@ -600,11 +613,13 @@ export function renderPasswordLogin(host) {
       // One message only: the error box under the form.
       fieldOf(password).classList.add("is-bad");
       showError(error, result.message);
+      playSound("wrong");
       shake(form);
       password.focus();
       return;
     }
 
+    playSound("signin");
     clearSignIn();
     await bootSync();
     setTimeout(() => {
@@ -678,7 +693,8 @@ export function renderResetPassword(host) {
         // One message only: the field note under the email box.
         note(input, "That email does not look right.", "bad");
         input.focus();
-        shake(form);
+        playSound("wrong");
+      shake(form);
         return "";
       }
       return input.value.trim().toLowerCase();
@@ -697,6 +713,7 @@ export function renderResetPassword(host) {
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (busy) return;
+      primeSound();
       const clean = validEmail();
       if (!clean) return;
       email = clean;
@@ -710,11 +727,13 @@ export function renderResetPassword(host) {
       send.textContent = "Send reset email";
       if (!result.ok) {
         showError(error, result.message || "We could not send a reset email right now. Try again.");
-        shake(form);
+        playSound("wrong");
+      shake(form);
         return;
       }
       sentAt = Date.now();
       patchSignIn({ email, sentAt });
+      playSound("nav");
       notice = "";
       step = "code";
       render();
@@ -786,6 +805,7 @@ export function renderResetPassword(host) {
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (busy || input.value.length !== 6) return;
+      primeSound();
       busy = true;
       refresh();
       submit.textContent = "Checking…";
@@ -796,6 +816,7 @@ export function renderResetPassword(host) {
       refresh();
       if (result.ok) {
         recovery = result.session || readRecoverySession();
+        playSound("correct");
         notice = "";
         step = "password";
         render();
@@ -803,6 +824,7 @@ export function renderResetPassword(host) {
       }
       showError(error, result.message || "That code is wrong or has expired. Try again.");
       if (result.code || result.field === "code") fieldOf(input).classList.add("is-bad");
+      playSound("wrong");
       shake(form);
       input.focus();
       input.select();
@@ -810,6 +832,7 @@ export function renderResetPassword(host) {
 
     resend.addEventListener("click", async () => {
       if (resend.disabled || busy) return;
+      primeSound();
       resend.disabled = true;
       resend.textContent = "Sending…";
       status.textContent = "";
@@ -819,7 +842,8 @@ export function renderResetPassword(host) {
       resend.textContent = "Send a new reset email";
       if (!result.ok) {
         showError(error, result.message || "We could not send a reset email right now. Try again.");
-        shake(form);
+        playSound("wrong");
+      shake(form);
         return;
       }
       sentAt = Date.now();
@@ -894,10 +918,12 @@ export function renderResetPassword(host) {
       if (password.value.length < 8) {
         note(password, "Eight characters or more.", "bad");
         password.focus();
-        shake(form);
+        playSound("wrong");
+      shake(form);
         return;
       }
 
+      primeSound();
       busy = true;
       submit.disabled = true;
       submit.textContent = "Saving…";
@@ -923,7 +949,8 @@ export function renderResetPassword(host) {
         }
         showError(error, result.message);
         if (result.field === "password") fieldOf(password).classList.add("is-bad");
-        shake(form);
+        playSound("wrong");
+      shake(form);
         password.focus();
         return;
       }
@@ -941,10 +968,12 @@ export function renderResetPassword(host) {
         submit.textContent = "Save new password";
         patchSignIn({ email: emailValue, sentAt: 0 });
         showError(error, "Your password changed, but we could not sign you in. Sign in with your new password.");
-        shake(form);
+        playSound("wrong");
+      shake(form);
         return;
       }
 
+      playSound("signin");
       clearSignIn();
       await bootSync();
       signedInEmail = emailValue;
@@ -1016,7 +1045,9 @@ export function renderJoin(host) {
       location.hash = "#/start";
       return;
     }
+    const previousStep = draft.step;
     draft.step = next;
+    if (previousStep !== next) playSound("nav");
     render(dir);
   }
 
@@ -1253,8 +1284,10 @@ export function renderJoin(host) {
         button.disabled = true;
         button.textContent = "Saving…";
       }
+      primeSound();
       const result = await createAccount({ name: draft.name, email: draft.email, password: draft.password });
       if (!result.ok) {
+        playSound("wrong");
         if (button) {
           button.disabled = false;
           button.textContent = "Next";
@@ -1274,6 +1307,7 @@ export function renderJoin(host) {
       }
       draft.name = result.name || draft.name;
       trackEvent("signup_complete");
+      playSound("signin");
       // Keep the progress already on this device with the new account.
       await bootSync();
       if (!hasProgress) {

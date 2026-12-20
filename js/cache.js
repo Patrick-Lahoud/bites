@@ -24,7 +24,7 @@ export const CACHE_ITEMS = [
     "expected": "call input result\n1 7 49\n2 7 49\nsame result: true\narray check: 49\nwork done twice: true",
     "hint": "Write square(store) and call it twice with 7. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /def\s+square\s*\(/,
+      "re": /(?=[\s\S]*def\s+square\s*\()(?=[\s\S]*square\s*\(\s*7\s*\))/,
       "message": "Write square(store) and call it twice with 7."
     }
   },
@@ -82,7 +82,7 @@ export const CACHE_ITEMS = [
     "expected": "call wrong right\n2+3 5 5\n2+10 5 12\nwrong is right: false\ntuple key works: true",
     "hint": "Key the correct cache by the tuple (a, stock). Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /key\s*=\s*\(\s*a\s*,\s*stock\s*\)/,
+      "re": /(?=[\s\S]*key\s*=\s*\(\s*a\s*,\s*stock\s*\))(?=[\s\S]*def\s+add_wrong\s*\()(?=[\s\S]*def\s+add_right\s*\()/,
       "message": "Key the correct cache by the tuple (a, stock)."
     }
   },
@@ -141,7 +141,7 @@ export const CACHE_ITEMS = [
     "expected": "input result\n4 12\n4 12\n5 15\nreal calls: 2 cache: [4, 5]\nsame first two: true",
     "hint": "Write memoize(fn, cache) and wrap triple. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /def\s+memoize\s*\(/,
+      "re": /(?=[\s\S]*def\s+memoize\s*\(\s*\w+\s*,\s*\w+\s*\))(?=[\s\S]*def\s+triple\s*\()/,
       "message": "Write memoize(fn, cache) and wrap triple."
     }
   },
@@ -183,7 +183,7 @@ export const CACHE_ITEMS = [
     "expected": "input result\n8 64\n8 64\n9 81\nreal calls: 2 [8, 9]\ninfo: cacheinfo(hits=1, misses=2, maxsize=none, currsize=2)\nnumpy check: 209",
     "hint": "Decorate square with @lru_cache(maxsize=None). Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /@lru_cache/,
+      "re": /(?=[\s\S]*@lru_cache)(?=[\s\S]*def\s+square\s*\()(?=[\s\S]*cache_info\s*\()/,
       "message": "Decorate square with @lru_cache(maxsize=None)."
     }
   },
@@ -210,6 +210,10 @@ export const CACHE_ITEMS = [
     },
     "task": "Pick a small function of your choice and decorate it with {{fn:lru_cache}}. Call it at least {{n:4}} times, with some inputs repeated so you get both hits and misses. Print each result on a labelled line, then print the hits, misses and cache size from {{fn:cache_info}} in a sentence of your own.",
     "expected": "",
+    "require": {
+      "re": /(?=[\s\S]*@lru_cache)(?=[\s\S]*def\s+\w+\s*\()(?=[\s\S]*cache_info\s*\()/,
+      "message": "Decorate a function with @lru_cache, call it with repeated inputs and read cache_info()."
+    },
     "hint": "For example decorate double with lru_cache, call it with 3, 3, 7 and 7, then print double.cache_info().",
     "intro": "Free choice. Pick a function and call it your own way.",
     "open": true
@@ -239,7 +243,7 @@ export const CACHE_ITEMS = [
     "expected": "call result\n1 21\n2 21\n3 21\nreal calls: 1 [6] hits: 2\nnumpy sum: 63",
     "hint": "Decorate steps with @lru_cache and call it three times with 6. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /@lru_cache/,
+      "re": /(?=[\s\S]*@lru_cache)(?=[\s\S]*def\s+steps\s*\()(?=[\s\S]*cache_info\s*\()/,
       "message": "Decorate steps with @lru_cache and call it three times with 6."
     }
   },
@@ -268,7 +272,7 @@ export const CACHE_ITEMS = [
     "expected": "30\n30\ncall log length after\n1 1\n2 1\nlog: [3]\nside effect ran twice: false\nmissing second log: true",
     "hint": "Decorate record with @lru_cache and watch how often the log grows. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /@lru_cache/,
+      "re": /(?=[\s\S]*@lru_cache)(?=[\s\S]*def\s+record\s*\()(?=[\s\S]*log\s*\.\s*append\s*\()/,
       "message": "Decorate record with @lru_cache and watch how often the log grows."
     }
   },
@@ -297,7 +301,7 @@ export const CACHE_ITEMS = [
     "expected": "input unchanged: false\nbad changed input: true\ncached hits: 1\npure array sum: 6",
     "hint": "Decorate cached_sum with lru_cache and read its hits with cache_info(). Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /(?=[\s\S]*@lru_cache)(?=[\s\S]*cache_info\s*\()/,
+      "re": /(?=[\s\S]*def\s+pure_sum\s*\()(?=[\s\S]*def\s+bad_sum\s*\()(?=[\s\S]*@lru_cache)(?=[\s\S]*def\s+cached_sum\s*\()(?=[\s\S]*cache_info\s*\()/,
       "message": "Decorate cached_sum with lru_cache and read its hits with cache_info()."
     }
   },
@@ -339,7 +343,7 @@ export const CACHE_ITEMS = [
     "expected": "key value\nb 2\nc 3\nkeys: ['b', 'c']\na evicted: true\nvalue array: [2 3]",
     "hint": "Keep at most 2 keys and evict the oldest one. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /maxsize\s*=\s*2/,
+      "re": /(?=[\s\S]*maxsize\s*=\s*2)(?=[\s\S]*def\s+put\s*\()/,
       "message": "Keep at most 2 keys and evict the oldest one."
     }
   },
@@ -368,7 +372,7 @@ export const CACHE_ITEMS = [
     "expected": "key value\na 1\nc 3\nkeys: ['a', 'c'] get a: 1 hits: 1\nb evicted: true",
     "hint": "Use OrderedDict so a hit can move a key to the end. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /OrderedDict/,
+      "re": /(?=[\s\S]*OrderedDict)(?=[\s\S]*def\s+get\s*\()(?=[\s\S]*def\s+put\s*\()(?=[\s\S]*move_to_end\s*\()/,
       "message": "Use OrderedDict so a hit can move a key to the end."
     }
   },
@@ -397,7 +401,7 @@ export const CACHE_ITEMS = [
     "expected": "rule keys\nfifo ['b', 'c']\nlru ['a', 'c']\nfifo keeps a: false lru keeps a: true\nsame keys: false",
     "hint": "Use two OrderedDict stores and move a used key to the end only in the LRU store. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /OrderedDict/,
+      "re": /(?=[\s\S]*OrderedDict)(?=[\s\S]*move_to_end\s*\()/,
       "message": "Use two OrderedDict stores and move a used key to the end only in the LRU store."
     }
   },
@@ -426,7 +430,7 @@ export const CACHE_ITEMS = [
     "expected": "input result\n6 36\n6 36\n7 49\nreal calls: 2 cache keys: [6, 7]\nnumpy array: [36 36 49]",
     "hint": "Write class Memo with a cache, a call counter and a square method. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /class\s+Memo/,
+      "re": /(?=[\s\S]*class\s+Memo)(?=[\s\S]*def\s+square\s*\()/,
       "message": "Write class Memo with a cache, a call counter and a square method."
     }
   },
@@ -455,7 +459,7 @@ export const CACHE_ITEMS = [
     "expected": "key value\na 1\nc 3\nkeys: ['a', 'c'] hit a: 1 miss b: none\nhits: 1 misses: 1",
     "hint": "Write class LRUCache with OrderedDict data, hits and misses. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /class\s+LRUCache/,
+      "re": /(?=[\s\S]*class\s+LRUCache)(?=[\s\S]*OrderedDict)(?=[\s\S]*def\s+get\s*\()(?=[\s\S]*def\s+put\s*\()/,
       "message": "Write class LRUCache with OrderedDict data, hits and misses."
     }
   },
@@ -493,11 +497,11 @@ export const CACHE_ITEMS = [
       "tip": "The loader runs once for key v1. The three names point to the same frame, and no disk file is used because io.StringIO keeps the CSV in memory.",
       "output": "real loads: 1 shape: (3, 2)\nsame object: True\n x  y\n 1  2\n 3  4\n 5  6\nnumpy values: (3, 2) 21"
     },
-    "task": "Cache a CSV load by key. Build the text with columns {{s:\"x\"}} and {{s:\"y\"}}, and rows {{n:1}}, {{n:2}}; {{n:3}}, {{n:4}}; {{n:5}}, {{n:6}}. Use {{fn:pd.read_csv}} with {{fn:io.StringIO}} once per key, load key {{s:\"v1\"}} three times, then print real loads, shape, same-object check, the table and the NumPy shape and sum.\nShow the output:\n{{out:real loads: 1 shape: (3, 2)\\nsame object: true\\nx y\\n1 2\\n3 4\\n5 6\\nnumpy values: (3, 2) 21}}",
+    "task": "Cache a CSV load by key. Set {{v:csv_text}} to a text with columns {{s:\"x\"}} and {{s:\"y\"}}, and rows {{n:1}}, {{n:2}}; {{n:3}}, {{n:4}}; {{n:5}}, {{n:6}}. Use {{fn:pd.read_csv}} with {{fn:io.StringIO}} once per key, load key {{s:\"v1\"}} three times, then print real loads, shape, same-object check, the table and the NumPy shape and sum.\nShow the output:\n{{out:real loads: 1 shape: (3, 2)\\nsame object: true\\nx y\\n1 2\\n3 4\\n5 6\\nnumpy values: (3, 2) 21}}",
     "expected": "real loads: 1 shape: (3, 2)\nsame object: true\nx y\n1 2\n3 4\n5 6\nnumpy values: (3, 2) 21",
     "hint": "Read the CSV text with pd.read_csv and io.StringIO. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /(?=[\s\S]*StringIO\s*\()(?=[\s\S]*read_csv\s*\()/,
+      "re": /(?=[\s\S]*csv_text\s*=)(?=[\s\S]*StringIO\s*\()(?=[\s\S]*read_csv\s*\()/,
       "message": "Read the CSV text with pd.read_csv and io.StringIO."
     }
   },
@@ -555,7 +559,7 @@ export const CACHE_ITEMS = [
     "expected": "feature builds: 1 x shape: (4, 2)\nw1 shape: (2,) w2 shape: (2,)\nscores 1: [1. 2. 3. 4.]\nscores 2: [1.5 1.5 3.5 3.5]\nfeature matrix reused: true\npandas view: s1 s2\n1.0 1.5\n2.0 1.5\n3.0 3.5\n4.0 3.5",
     "hint": "Write get_features(df) that appends one build and returns the two columns as a float array. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /get_features\s*\(/,
+      "re": /(?=[\s\S]*def\s+get_features\s*\()(?=[\s\S]*get_features\s*\(\s*df\s*\))/,
       "message": "Write get_features(df) that appends one build and returns the two columns as a float array."
     }
   },
@@ -655,7 +659,7 @@ export const CACHE_ITEMS = [
     "expected": "call wrong right\n5-2 3 3\n2-5 3 -3\nwrong gives 3 for 2-5: true\nordered key works: true\nnumpy check: [ 3 -3]",
     "hint": "Use the ordered key (a, depot) for sub_right. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /key\s*=\s*\(\s*a\s*,\s*depot\s*\)/,
+      "re": /(?=[\s\S]*def\s+sub_wrong\s*\()(?=[\s\S]*def\s+sub_right\s*\()(?=[\s\S]*\(\s*a\s*,\s*depot\s*\))/,
       "message": "Use the ordered key (a, depot) for sub_right."
     }
   },
@@ -684,7 +688,7 @@ export const CACHE_ITEMS = [
     "expected": "call input result\n1 2 4\n2 2 4\n3 3 9\nhits: 1 misses: 2 real calls: 2\ncache keys: [2, 3]\nnumpy check: 17",
     "hint": "Count hits and misses in square(stall). Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /(?=[\s\S]*def\s+square\s*\()(?=[\s\S]*hits)(?=[\s\S]*misses)/,
+      "re": /(?=[\s\S]*def\s+square\s*\()(?=[\s\S]*hits)(?=[\s\S]*misses)(?=[\s\S]*cache\s*\[)/,
       "message": "Count hits and misses in square(stall)."
     }
   },
@@ -713,7 +717,7 @@ export const CACHE_ITEMS = [
     "expected": "stage hits misses size\nbefore clear 1 1 1\nafter clear 0 1 1\ncache cleared then refilled: true\nnumpy square: 16",
     "hint": "Call square.cache_clear() between the two info readings. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /cache_clear\s*\(/,
+      "re": /(?=[\s\S]*@lru_cache)(?=[\s\S]*def\s+square\s*\()(?=[\s\S]*cache_clear\s*\()/,
       "message": "Call square.cache_clear() between the two info readings."
     }
   },
@@ -742,7 +746,7 @@ export const CACHE_ITEMS = [
     "expected": "version n result\nv1 5 25\nv1 5 25\nv2 5 26\nhits: 1 misses: 2 keys: [('v1', 5), ('v2', 5)]\nv2 is fresh: true\nnumpy check: [25 25 26]",
     "hint": "Build the key as (version, booth). Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /\(\s*version\s*,\s*booth\s*\)/,
+      "re": /(?=[\s\S]*key\s*=\s*\(\s*version\s*,\s*booth\s*\))(?=[\s\S]*def\s+value\s*\()/,
       "message": "Build the key as (version, booth)."
     }
   },
@@ -771,7 +775,7 @@ export const CACHE_ITEMS = [
     "expected": "input result event\n2 4 miss\n2 4 hit\n3 9 miss\n3 9 hit\n3 9 hit\n4 16 miss\nhits: 3 misses: 3 hit rate: 0.5\nresult array: [ 4 4 9 9 9 16]",
     "hint": "Write ask(shelf) and print the hit rate from hits and misses. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /(?=[\s\S]*def\s+ask\s*\()(?=[\s\S]*hit rate:)/,
+      "re": /(?=[\s\S]*def\s+ask\s*\()(?=[\s\S]*hit rate:)(?=[\s\S]*\bhit\b)(?=[\s\S]*\bmiss\b)/,
       "message": "Write ask(shelf) and print the hit rate from hits and misses."
     }
   },
@@ -813,7 +817,7 @@ export const CACHE_ITEMS = [
     "expected": "run result same\nplain 199990000 true\ncached 199990000 true\ncache size: 1\ncached faster: true\nbucket: much faster\nnumpy check: 1",
     "hint": "Time the two versions with time.perf_counter(). Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /perf_counter\s*\(/,
+      "re": /(?=[\s\S]*perf_counter\s*\()(?=[\s\S]*def\s+work\s*\()/,
       "message": "Time the two versions with time.perf_counter()."
     }
   },
@@ -842,7 +846,7 @@ export const CACHE_ITEMS = [
     "expected": "pair result\na,b 32.0\na,b 32.0\na,c 4.0\nreal calls: 2 cache size: 2\nsame dot: true new dot: true",
     "hint": "Compute each dot product with np.dot() and cache by the two vector tuples. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /np\.dot\s*\(/,
+      "re": /(?=[\s\S]*def\s+dot\s*\()(?=[\s\S]*np\.dot\s*\()(?=[\s\S]*tuple\s*\()/,
       "message": "Compute each dot product with np.dot() and cache by the two vector tuples."
     }
   },
@@ -871,7 +875,7 @@ export const CACHE_ITEMS = [
     "expected": "stat calls: 1 same stats: true\nmean: [3. 4.] std: [1.63299316 1.63299316]\nx y\n-1.22 -1.22\n0.00 0.00\n1.22 1.22\ntest first row: [2.45 2.45]\ntrain centered: 0.0",
     "hint": "Cache (X.mean(axis=0), X.std(axis=0)) under the training key. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /\.std\s*\(/,
+      "re": /(?=[\s\S]*def\s+stats\s*\()(?=[\s\S]*\.mean\s*\()(?=[\s\S]*\.std\s*\()/,
       "message": "Cache (X.mean(axis=0), X.std(axis=0)) under the training key."
     }
   },
@@ -900,7 +904,7 @@ export const CACHE_ITEMS = [
     "expected": "input result\n2 4\n3 9\n4 16\n2 4\n3 9\nwarm misses: 3 loop hits: 5\nreal calls: 3 info: cacheinfo(hits=5, misses=3, maxsize=none, currsize=3)\nnumpy sum: 42",
     "hint": "Use @lru_cache, warm it with 2, 3 and 4, then loop the five calls. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /(?=[\s\S]*@lru_cache)(?=[\s\S]*cache_info\s*\()/,
+      "re": /(?=[\s\S]*@lru_cache)(?=[\s\S]*def\s+square\s*\()(?=[\s\S]*cache_info\s*\()/,
       "message": "Use @lru_cache, warm it with 2, 3 and 4, then loop the five calls."
     }
   },
@@ -929,7 +933,7 @@ export const CACHE_ITEMS = [
     "expected": "call result real call\n1 5.0 true\n2 5.0 false\nresult: 5.0 input unchanged: true\nsame result: true real calls: 1\npure enough to cache: true",
     "hint": "Compute the norm with np.sqrt() and cache it by the array tuple. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /np\.sqrt\s*\(/,
+      "re": /(?=[\s\S]*np\.sqrt\s*\()(?=[\s\S]*def\s+norm\s*\()(?=[\s\S]*tuple\s*\()/,
       "message": "Compute the norm with np.sqrt() and cache it by the array tuple."
     }
   },

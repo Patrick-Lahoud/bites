@@ -273,11 +273,11 @@ export const REGEXTEXT_ITEMS = [
       "tip": "Named groups make later code easier to read. Use parts[\"year\"] instead of remembering that group 1 is the year.",
       "output": "parts: {'year': '2026', 'month': '03', 'day': '04'}\nyear: 2026 day: 04\n"
     },
-    "task": "Set {{v:pattern}} to {{s:\"(?P<year>\\d{4})-(?P<month>\\d{2})-(?P<day>\\d{2})\"}}. Search {{s:\"event 2027-02-14\"}} with {{fn:re.search}}, store {{fn:match.groupdict}} in {{v:parts}}, and print the parts dict plus the year, month, and day by name. Show this output: {{out:parts: {'year': '2027', 'month': '02', 'day': '14'}\\nyear: 2027\\nmonth: 02\\nday: 14}}.",
+    "task": "Set {{v:pattern}} to {{s:\"(?P<year>\\d{4})-(?P<month>\\d{2})-(?P<day>\\d{2})\"}}. Set {{v:log}} to {{s:\"event 2027-02-14\"}}. Search {{v:log}} with {{fn:re.search}}, store {{fn:match.groupdict}} in {{v:parts}}, and print the parts dict plus the year, month, and day by name. Show this output: {{out:parts: {'year': '2027', 'month': '02', 'day': '14'}\\nyear: 2027\\nmonth: 02\\nday: 14}}.",
     "expected": "parts: {'year': '2027', 'month': '02', 'day': '14'}\nyear: 2027\nmonth: 02\nday: 14",
     "hint": "The label goes right after the question mark: (?P<year>...). groupdict keeps the labels as keys.",
     "require": {
-      "re": /^(?=[\s\S]*pattern\s*=\s*r?["']\(\?P<year>\\d\{4\}\)-\(\?P<month>\\d\{2\}\)-\(\?P<day>\\d\{2\}\)["'])(?=[\s\S]*groupdict\s*\(\))(?=[\s\S]*parts\s*\[\s*["']year["']\s*\])(?=[\s\S]*parts\s*\[\s*["']day["']\s*\])/,
+      "re": /^(?=[\s\S]*pattern\s*=\s*r?["']\(\?P<year>[\s\S]*?groupdict\s*\(\))(?=[\s\S]*\blog\s*=)(?=[\s\S]*parts\s*\[\s*["']year["']\s*\])(?=[\s\S]*parts\s*\[\s*["']day["']\s*\])/, 
       "message": "Use named year, month and day groups on the fixed date and print the groupdict values."
     }
   },

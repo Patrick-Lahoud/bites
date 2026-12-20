@@ -350,7 +350,7 @@ export const AVERAGES_ITEMS = [
     "expected": "changes: [3, -4, 6, -3]",
     "hint": "Zip depths with depths from index one onward, then subtract the previous value from the current one.",
     "require": {
-      "re": /curr\s*-\s*prev[\s\S]*depths\[1:\][\s\S]*print\s*\(/,
+      "re": /(?=[\s\S]*depths\[1:\])(?=[\s\S]*curr\s*-\s*prev)(?=[\s\S]*print\s*\()/,
       "message": "Subtract each value from the next one and print the list of point changes."
     }
   },

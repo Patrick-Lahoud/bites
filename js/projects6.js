@@ -53,12 +53,12 @@ export const PROJ6_ITEMS = [
       "tip": "The NaN row is gone. The centred values are small positive or negative numbers around zero.",
       "output": "missing dropped: 1\nmean: 7.21\nbuyer  amount  centred\n  Ada    12.0 4.785714\n  Ada     8.0 0.785714\n  Sam    10.0 2.785714"
     },
-    "task": "Drop the row with no amount, centre the amounts around their mean, and print the clean row count, the mean to two decimals, and how many centred values are above zero. The output is {{out:clean rows: 14\\nmean: 7.21\\nabove zero: 6}}.",
+    "task": "Use the sample {{v:rows}} from the lesson. Drop the row with no amount, centre the amounts around their mean, and print the clean row count, the mean to two decimals, and how many centred values are above zero. The output is {{out:clean rows: 14\nmean: 7.21\nabove zero: 6}}.",
     "expected": "clean rows: 14\nmean: 7.21\nabove zero: 6",
     "hint": "Use dropna(subset=[\"amount\"]), subtract the mean from the amount array, and count values above zero.",
     "require": {
-      "re": /dropna\s*\(\s*subset=\[\s*"amount"\s*\]\s*\)/,
-      "message": "Drop the missing amount, centre the amounts and print the clean count, mean and above-zero count."
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*dropna\s*\(\s*subset=\[\s*["\']amount["\']\s*\]\s*\))(?=[\s\S]*\.mean\s*\(\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Store the sample rows in rows, drop the missing amount, centre the amounts and print the clean count, mean and above-zero count."
     }
   },
   {
@@ -82,12 +82,12 @@ export const PROJ6_ITEMS = [
       "tip": "The mask is a true/false column. Pandas keeps only the true rows, and groupby adds the amounts for each buyer.",
       "output": "masked rows: 12\nbuyer\nAda    20.0\nLee    16.0\nMia    16.0\nSam    16.0\nBen    12.0\nKai     8.0\nZoe     6.0"
     },
-    "task": "Keep only sales of at least six dollars, sum the amounts by buyer from high to low, and print the kept row count and the top three buyer totals. The output is {{out:kept rows: 10\\nbuyer\\nada 20.0\\nlee 16.0\\nsam 16.0}}.",
+    "task": "Use the sample {{v:rows}} from the lesson. Keep only sales of at least six dollars, sum the amounts by buyer from high to low, and print the kept row count and the top three buyer totals. The output is {{out:kept rows: 10\nbuyer\nada 20.0\nlee 16.0\nsam 16.0}}.",
     "expected": "kept rows: 10\nbuyer\nada 20.0\nlee 16.0\nsam 16.0",
     "hint": "Make a mask for amount >= 6, keep the true rows, then groupby buyer and sum amount. Sort high to low and take head(3).",
     "require": {
-      "re": />=\s*6(?=[\s\S]*groupby\s*\(\s*"buyer"\s*\))/,
-      "message": "Keep sales of at least six dollars, group by buyer, sort high to low and print the top three."
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*>=\s*6(?:\.0)?\b)(?=[\s\S]*groupby\s*\(\s*["\']buyer["\']\s*\))(?=[\s\S]*sort_values\s*\([^)]*ascending=False)(?=[\s\S]*\.head\s*\(\s*3\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Store the sample rows in rows, mask amount >= 6, group by buyer, sort high to low, print the kept row count and the top three totals."
     }
   },
   {
@@ -111,12 +111,12 @@ export const PROJ6_ITEMS = [
       "tip": "The top five are Ada, Lee, Mia, Sam and Ben. The order is by total, then by name for ties.",
       "output": "buyer\nAda    20.0\nLee    16.0\nMia    16.0\nSam    16.0\nBen    12.0\ntop five: 5"
     },
-    "task": "Use the mask of amounts at least five, sort the buyer totals from high to low, and print the three smallest totals and the total number of buyers. The output is {{out:buyer\\nben 12.0\\nkai 8.0\\nzoe 6.0\\nbuyers: 7}}.",
+    "task": "Use the sample {{v:rows}} from the lesson. Use the mask of amounts at least five, sort the buyer totals from high to low, and print the three smallest totals and the total number of buyers. The output is {{out:buyer\nben 12.0\nkai 8.0\nzoe 6.0\nbuyers: 7}}.",
     "expected": "buyer\nben 12.0\nkai 8.0\nzoe 6.0\nbuyers: 7",
     "hint": "Build totals with groupby and sort_values(ascending=False), then print totals.tail(3) and len(totals).",
     "require": {
-      "re": /sort_values\s*\(\s*ascending=False\s*\)(?=[\s\S]*\.tail\s*\(\s*3\s*\))/,
-      "message": "Sort the masked buyer totals high to low and print the three smallest totals and the buyer count."
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*>=\s*5(?:\.0)?\b)(?=[\s\S]*groupby\s*\(\s*["\']buyer["\']\s*\))(?=[\s\S]*sort_values\s*\([^)]*ascending=False)(?=[\s\S]*\.tail\s*\(\s*3\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Store the sample rows in rows, keep amounts >= 5, group by buyer, sort high to low, then print totals.tail(3) and len(totals)."
     }
   },
   {
@@ -127,8 +127,8 @@ export const PROJ6_ITEMS = [
     "task": "Make your own small sales table with buyer, category and amount columns (at least six rows, include one missing amount). Clean it with {{fn:dropna}} on the amount column, centre the amounts in a new column, and keep rows with amounts of at least a threshold you choose. Print the rounded mean, the kept row count, the top two buyer totals from {{fn:groupby}} and a short summary line.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*dropna\s*\(\s*subset\s*=\s*\[\s*["']amount["']\s*\]\s*\))(?=[\s\S]*>=\s*[\d.]+)(?=[\s\S]*groupby\s*\(\s*["']buyer["']\s*\))(?=[\s\S]*\.head\s*\(\s*2\s*\))/,
-      "message": "Drop missing amounts with dropna(subset=[\"amount\"]), filter with >= your threshold, group by buyer and take the top two with head(2)."
+      "re": /(?=[\s\S]*dropna\s*\(\s*subset\s*=\s*\[\s*["\']amount["\']\s*\]\s*\))(?=[\s\S]*\.mean\s*\(\s*\))(?=[\s\S]*>=\s*[\d.]+)(?=[\s\S]*groupby\s*\(\s*["\']buyer["\']\s*\))(?=[\s\S]*\.head\s*\(\s*2\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Drop missing amounts with dropna(subset=[\"amount\"]), filter with >= your threshold, group by buyer, take the top two with head(2) and print the report."
     },
     "open": true
   },
@@ -153,12 +153,12 @@ export const PROJ6_ITEMS = [
       "tip": "The buffer holds the picture, not the screen. Closing the figure frees it after the save.",
       "output": "saved: True\nreading: week 1 is highest at 33.0"
     },
-    "task": "Draw a line of total sales by week with square markers, the title Sales by week and axis labels Week and Sales in dollars. Save the figure to memory, close it, and print whether bytes were saved and the highest week and total. The output is {{out:saved: true\\nhighest week: 1 total: 33.0}}.",
+    "task": "Use the sample {{v:rows}} from the lesson. Draw a line of total sales by week with square markers, the title Sales by week and axis labels Week and Sales in dollars. Save the figure to memory, close it, and print whether bytes were saved and the highest week and total. The output is {{out:saved: true\nhighest week: 1 total: 33.0}}.",
     "expected": "saved: true\nhighest week: 1 total: 33.0",
     "hint": "Group clean sales by week, plot weeks.index against weeks.values with marker=\"s\", label both axes, save to io.BytesIO and close. Print weeks.idxmax() and weeks.max().",
     "require": {
-      "re": /ax\.plot\s*\((?=[\s\S]*marker="s")(?=[\s\S]*fig\.savefig\s*\()/,
-      "message": "Draw and save the weekly line, close it and print the saved check and highest week."
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*ax\.plot\s*\()(?=[\s\S]*marker\s*=\s*["\']s["\'])(?=[\s\S]*set_title\s*\(\s*["\']Sales by week["\']\s*\))(?=[\s\S]*set_xlabel\s*\([^)]*Week)(?=[\s\S]*set_ylabel\s*\([^)]*Sales in dollars)(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Store the sample rows in rows, group clean sales by week, draw the line with square markers and labels, save it, close it and print the saved check and highest week."
     }
   },
   {
@@ -182,12 +182,12 @@ export const PROJ6_ITEMS = [
       "tip": "Drink is the tallest bar. The reading says the leader and the total in one line.",
       "output": "saved: True\nreading: drink leads at 39.0"
     },
-    "task": "Draw a bar chart of total sales by buyer sorted high to low, using the amber colour {{s:\"#f6ac3c\"}}. Add the title Sales by buyer and labels Buyer and Sales in dollars. Save it, close it, and print whether bytes were saved and the top buyer total. The output is {{out:saved: true\\ntop buyer: ada 20.0}}.",
+    "task": "Use the sample {{v:rows}} from the lesson. Draw a bar chart of total sales by buyer sorted high to low, using the amber colour {{s:\"#f6ac3c\"}}. Add the title Sales by buyer and labels Buyer and Sales in dollars. Save it, close it, and print whether bytes were saved and the top buyer total. The output is {{out:saved: true\ntop buyer: ada 20.0}}.",
     "expected": "saved: true\ntop buyer: ada 20.0",
     "hint": "Group clean sales by buyer, sum and sort high to low. Draw ax.bar with the buyer names and totals, add the labels, save to a buffer and close.",
     "require": {
-      "re": /ax\.bar\s*\((?=[\s\S]*fig\.savefig\s*\()/,
-      "message": "Draw the buyer bars, save and close the figure and print the saved check and top buyer total."
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*ax\.bar\s*\()(?=[\s\S]*#f6ac3c)(?=[\s\S]*set_title\s*\(\s*["\']Sales by buyer["\']\s*\))(?=[\s\S]*set_xlabel\s*\([^)]*Buyer)(?=[\s\S]*set_ylabel\s*\([^)]*Sales in dollars)(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Store the sample rows in rows, group clean sales by buyer, sort high to low, draw the amber bars with the title and labels, save and print the saved check and top buyer."
     }
   },
   {
@@ -211,12 +211,12 @@ export const PROJ6_ITEMS = [
       "tip": "Ada sits furthest right. The labels make each point readable without a legend.",
       "output": "saved: True\nreading: Ada has the highest total at 20.0"
     },
-    "task": "Group clean sales by category to get total and average amount. Draw a labelled scatter of total against average for each category, save it, close it, and print whether bytes were saved and the category with the highest average. The output is {{out:saved: true\\nhighest average: drink}}.",
+    "task": "Use the sample {{v:rows}} from the lesson. Group clean sales by category to get total and average amount. Draw a labelled scatter of total against average for each category, save it, close it, and print whether bytes were saved and the category with the highest average. The output is {{out:saved: true\nhighest average: drink}}.",
     "expected": "saved: true\nhighest average: drink",
     "hint": "Use groupby category with agg for total and avg. Scatter the two columns, annotate each point with the category name, add labels, save and close.",
     "require": {
-      "re": /ax\.scatter\s*\((?=[\s\S]*\.iterrows\s*\(\s*\))(?=[\s\S]*ax\.annotate\s*\()/,
-      "message": "Draw and save the category scatter, close it and print the saved check and highest-average category."
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*groupby\s*\(\s*["\']category["\']\s*\))(?=[\s\S]*\.agg\s*\()(?=[\s\S]*ax\.scatter\s*\()(?=[\s\S]*\.iterrows\s*\(\s*\))(?=[\s\S]*\.annotate\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Store the sample rows in rows, group clean sales by category for total and average, draw and annotate the scatter, save it and print the saved check and highest-average category."
     }
   },
   {
@@ -244,8 +244,8 @@ export const PROJ6_ITEMS = [
     "expected": "",
     "hint": "A reading is one short sentence that names the winner and the number. For example, print a sentence saying drink is the top category with thirty-nine dollars.",
     "require": {
-      "re": /print\s*\(/,
-      "message": "Print one plain reading sentence about the bar chart."
+      "re": /print\s*\(\s*f?["\'][^"\'\n]*drink[^"\'\n]*39/i,
+      "message": "Print one plain reading sentence that names drink and the 39.0 total."
     },
     "open": true
   },
@@ -257,8 +257,8 @@ export const PROJ6_ITEMS = [
     "task": "Make your own small sales table with week, category and buyer totals (or arrays you choose). Build three charts: a line of weekly sales, a bar of category sales and a scatter of buyer total against average. Write a helper {{fn:save}} that saves a figure to an {{fn:io.BytesIO}} PNG in memory and closes it; call it for each chart. Print whether each chart saved, one plain reading for each chart and a short summary line.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*def\s+save\s*\()(?=[\s\S]*BytesIO\s*\(\s*\))(?=[\s\S]*save\s*\([^)]*\)[\s\S]*save\s*\([^)]*\)[\s\S]*save\s*\([^)]*\))(?=[\s\S]*\.bar\s*\()(?=[\s\S]*\.scatter\s*\()/,
-      "message": "Define a save(fig) helper using BytesIO, call it for all three charts, and draw line, bar and scatter charts."
+      "re": /(?=[\s\S]*def\s+save\s*\()(?=[\s\S]*BytesIO\s*\(\s*\))(?=[\s\S]*save\s*\([^)]*\)[\s\S]*save\s*\([^)]*\)[\s\S]*save\s*\([^)]*\))(?=[\s\S]*\.plot\s*\()(?=[\s\S]*\.bar\s*\()(?=[\s\S]*\.scatter\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define a save(fig) helper using BytesIO, call it for all three charts, draw line, bar and scatter charts and print the checks and readings."
     },
     "open": true
   },
@@ -283,12 +283,12 @@ export const PROJ6_ITEMS = [
       "tip": "The date column becomes datetime64. The format is fixed, so a different order such as 05/01/2026 would not parse.",
       "output": "buyer               object\ncategory            object\nweek                 int64\namount             float64\nnote                object\ndate        datetime64[ns]\nbuyer       date\n  Ada 2026-01-05\n  Ada 2026-01-12\n  Sam 2026-01-06"
     },
-    "task": "Parse the date column with the fixed format {{s:\"%Y-%m-%d\"}} and print how many orders fall after {{s:\"2026-01-20\"}} and the latest order date. The output is {{out:after 20 jan: 5\\nlatest: 2026-01-29}}.",
+    "task": "Use the sample {{v:rows}} from the lesson. Parse the date column with the fixed format {{s:\"%Y-%m-%d\"}} and print how many orders fall after {{s:\"2026-01-20\"}} and the latest order date. The output is {{out:after 20 jan: 5\nlatest: 2026-01-29}}.",
     "expected": "after 20 jan: 5\nlatest: 2026-01-29",
     "hint": "Use pd.to_datetime with format=\"%Y-%m-%d\" and errors=\"coerce\". Compare the parsed column with 2026-01-20, then print the count and .max().date().",
     "require": {
-      "re": /pd\.to_datetime\s*\((?=[\s\S]*format="%Y-%m-%d")/,
-      "message": "Parse the dates with the fixed format and print the late-order count and latest date."
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*pd\.to_datetime\s*\()(?=[\s\S]*format\s*=\s*["\']%Y-%m-%d["\'])(?=[\s\S]*errors\s*=\s*["\']coerce["\'])(?=[\s\S]*print\s*\()/,
+      "message": "Store the sample rows in rows, parse the dates with format=\"%Y-%m-%d\" and errors=\"coerce\", then print the late count and latest date."
     }
   },
   {
@@ -312,12 +312,12 @@ export const PROJ6_ITEMS = [
       "tip": "The bad row becomes NaT and is dropped. The report keeps the 14 good rows and prints the drop count.",
       "output": "dropped bad date: 1\nbuyer       date\n  Ben 2026-01-15\n  Ben 2026-01-29\n  Nia 2026-01-16"
     },
-    "task": "Add two extra rows with the bad dates {{s:\"2026-02-30\"}} and {{s:\"not-a-date\"}}, coerce the dates, drop rows with no date, and print how many rows were dropped and how many good rows remain. The output is {{out:dropped: 2\\ngood rows: 15}}.",
+    "task": "Use the sample {{v:rows}} from the lesson. Add two extra rows with the bad dates {{s:\"2026-02-30\"}} and {{s:\"not-a-date\"}}, coerce the dates, drop rows with no date, and print how many rows were dropped and how many good rows remain. The output is {{out:dropped: 2\ngood rows: 15}}.",
     "expected": "dropped: 2\ngood rows: 15",
     "hint": "Make a two-row bad frame, concat it, parse with errors=\"coerce\" and dropna on date. Print len(df) - len(clean) and len(clean).",
     "require": {
-      "re": /pd\.concat\s*\((?=[\s\S]*errors="coerce")(?=[\s\S]*dropna\s*\(\s*subset=\[\s*"date"\s*\]\s*\))/,
-      "message": "Add two bad dates, coerce and drop them and print the dropped and remaining counts."
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*pd\.concat\s*\()(?=[\s\S]*errors\s*=\s*["\']coerce["\'])(?=[\s\S]*dropna\s*\(\s*subset=\[\s*["\']date["\']\s*\]\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Store the sample rows in rows, add the two bad dates, concat, coerce the dates and drop missing dates, then print the dropped and remaining counts."
     }
   },
   {
@@ -341,12 +341,12 @@ export const PROJ6_ITEMS = [
       "tip": "Monday leads the weekdays. January is the only month in this small table.",
       "output": "weekday\nTuesday      32.0\nWednesday    28.0\nThursday     21.0\nMonday       20.0\nFriday        0.0\nmonth\nJanuary    101.0"
     },
-    "task": "Add and drop one bad date row, then add weekday and month names from the date. Print the weekday totals table and the top weekday name with its total. The output is {{out:weekday\\ntuesday 32.0\\nwednesday 28.0\\nthursday 21.0\\nmonday 20.0\\nfriday 0.0\\ntop day: tuesday 32.0}}.",
+    "task": "Use the sample {{v:rows}} from the lesson. Add and drop one bad date row, then add weekday and month names from the date. Print the weekday totals table and the top weekday name with its total. The output is {{out:weekday\ntuesday 32.0\nwednesday 28.0\nthursday 21.0\nmonday 20.0\nfriday 0.0\ntop day: tuesday 32.0}}.",
     "expected": "weekday\ntuesday 32.0\nwednesday 28.0\nthursday 21.0\nmonday 20.0\nfriday 0.0\ntop day: tuesday 32.0",
     "hint": "After dropna on date, use .dt.day_name() and .dt.month_name(), group amount by weekday and sort high to low. Print the table, then the first weekday and total.",
     "require": {
-      "re": /\.dt\.day_name\s*\(\s*\)(?=[\s\S]*\.dt\.month_name\s*\(\s*\))(?=[\s\S]*groupby\s*\(\s*"weekday"\s*\))/,
-      "message": "Build weekday and month names, group by weekday and print the table and top weekday."
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*pd\.to_datetime\s*\()(?=[\s\S]*errors\s*=\s*["\']coerce["\'])(?=[\s\S]*dropna\s*\(\s*subset=\[\s*["\']date["\']\s*\]\s*\))(?=[\s\S]*\.dt\.day_name\s*\(\s*\))(?=[\s\S]*\.dt\.month_name\s*\(\s*\))(?=[\s\S]*groupby\s*\(\s*["\']weekday["\']\s*\))(?=[\s\S]*sort_values\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Store the sample rows in rows, add and drop the bad date, add day_name and month_name, group amount by weekday, sort high to low and print the table and top weekday."
     }
   },
   {
@@ -370,12 +370,12 @@ export const PROJ6_ITEMS = [
       "tip": "Every buyer has one gap. Ada's gap is 7 days; the others are 14. The mean is 13.0.",
       "output": "buyer       date  gap\n  Ada 2026-01-12  7.0\n  Ben 2026-01-29 14.0\n  Kai 2026-01-28 14.0\n  Lee 2026-01-27 14.0\n  Mia 2026-01-21 14.0\n  Sam 2026-01-20 14.0\n  Zoe 2026-01-22 14.0\nmean gap: 13.0"
     },
-    "task": "After cleaning the bad date, sort each buyer's orders by date and compute the gap in days between neighbouring orders. Print only the buyer and gap rows for gaps above ten days and the largest gap. The output is {{out:buyer gap\\nben 14.0\\nkai 14.0\\nlee 14.0\\nmia 14.0\\nsam 14.0\\nzoe 14.0\\nlargest gap: 14.0}}.",
+    "task": "Use the sample {{v:rows}} from the lesson. After cleaning the bad date, sort each buyer's orders by date and compute the gap in days between neighbouring orders. Print only the buyer and gap rows for gaps above ten days and the largest gap. The output is {{out:buyer gap\nben 14.0\nkai 14.0\nlee 14.0\nmia 14.0\nsam 14.0\nzoe 14.0\nlargest gap: 14.0}}.",
     "expected": "buyer gap\nben 14.0\nkai 14.0\nlee 14.0\nmia 14.0\nsam 14.0\nzoe 14.0\nlargest gap: 14.0",
     "hint": "Sort by buyer and date, then use groupby buyer on date with diff().dt.days. Drop missing gaps, keep gaps > 10 and print the buyer and gap columns plus the maximum gap.",
     "require": {
-      "re": /groupby\s*\(\s*"buyer"\s*\)\[\s*"date"\s*\]\.diff\s*\(\s*\)\.dt\.days/,
-      "message": "Sort dates per buyer, compute gaps in days and print gaps above ten days plus the largest gap."
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*pd\.to_datetime\s*\()(?=[\s\S]*errors\s*=\s*["\']coerce["\'])(?=[\s\S]*dropna\s*\(\s*subset=\[\s*["\']date["\']\s*\]\s*\))(?=[\s\S]*sort_values\s*\(\s*\[\s*["\']buyer["\']\s*,\s*["\']date["\']\s*\]\s*\))(?=[\s\S]*groupby\s*\(\s*["\']buyer["\']\s*\)\s*\[\s*["\']date["\']\s*\]\.diff\s*\(\s*\)\.dt\.days)(?=[\s\S]*>\s*10)(?=[\s\S]*print\s*\()/,
+      "message": "Store the sample rows in rows, clean the bad date, sort per buyer, compute gaps with groupby diff, keep gaps > 10 and print the buyer and gap rows and the largest gap."
     }
   },
   {
@@ -516,7 +516,7 @@ export const PROJ6_ITEMS = [
     "expected": "",
     "open": true,
     "require": {
-      "re": /(?=[\s\S]*guesses\s*=)(?=[\s\S]*print\s*\()/,
+      "re": /(?=[\s\S]*\bguesses\s*=\s*\[)(?=[\s\S]*for\s+\w+\s+in\s+guesses)(?=[\s\S]*print\s*\()/,
       "message": "Keep the word puzzle loop, change the guesses list to five-letter words and print the feedback rows and result."
     }
   },
@@ -541,12 +541,12 @@ export const PROJ6_ITEMS = [
       "tip": "The counts come only from the notes. A context outside the notes has no row, so the machine must refuse it.",
       "output": "category    context next  count\n   drink cold juice   is      1\n   drink   cold tea   is      1\n   drink cold water   is      1\n   drink    hot tea   is      1\n   drink    is good    .      5\n   drink   juice is good      1\ncontexts: 25"
     },
-    "task": "Build one-word and two-word context tables from the buyer notes. Print the bigram row count, the number of distinct two-word contexts, and the most common next word after the context is good with its count. The output is {{out:bigram rows: 25\\ncontexts: 25\\ntop after is good: . 5}}.",
+    "task": "Use the notes stored in {{v:notes}}. Build one-word and two-word context tables from the buyer notes. Print the bigram row count, the number of distinct two-word contexts, and the most common next word after the context is good with its count. The output is {{out:bigram rows: 25\ncontexts: 25\ntop after is good: . 5}}.",
     "expected": "bigram rows: 25\ncontexts: 25\ntop after is good: . 5",
     "hint": "Collect (category, word, next) for one-word contexts and (category, prev word + current word, next) for two-word contexts. Group to count and inspect the subset with context is good.",
     "require": {
-      "re": /big\s*=\s*pd\.DataFrame\s*\((?=[\s\S]*groupby\s*\(\s*\[\s*"category"\s*,\s*"context"\s*,\s*"next"\s*\]\s*\))/,
-      "message": "Build the context tables and print the bigram row count, context count and top next word after is good."
+      "re": /(?=[\s\S]*\bnotes\s*=\s*\{)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*groupby\s*\(\s*\[\s*["\']category["\']\s*,\s*["\']context["\']\s*,\s*["\']next["\']\s*\]\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Store the notes in notes, build the context tables, group to count and print the bigram row count, context count and top next word after is good."
     }
   },
   {
@@ -570,12 +570,12 @@ export const PROJ6_ITEMS = [
       "tip": "The fruit line follows one path, so every probability is 1.0. The line ends with a full stop.",
       "output": "line: fresh claret apples are sweet .\nprobs: [1.0, 1.0, 1.0, 1.0, 1.0]"
     },
-    "task": "Build the note machine and write one fruit line starting with ripe using seed {{n:13}}. Print the line and its probability list. The output is {{out:line: ripe pears are sweet .\\nprobs: [1.0, 1.0, 1.0, 1.0]}}.",
+    "task": "Build the note machine from the notes stored in {{v:notes}} and write one fruit line starting with ripe using seed {{n:13}}. Print the line and its probability list. The output is {{out:line: ripe pears are sweet .\nprobs: [1.0, 1.0, 1.0, 1.0]}}.",
     "expected": "line: ripe pears are sweet .\nprobs: [1.0, 1.0, 1.0, 1.0]",
     "hint": "Reuse the write_line function from the lesson. Call write_line(\"fruit\", \"ripe\", seed=13), then print the line and the probs list.",
     "require": {
-      "re": /write_line\s*\(\s*"fruit"\s*,\s*"ripe"\s*,\s*seed=13\s*\)/,
-      "message": "Write one fruit line from ripe with seed 13 and print the line and probabilities."
+      "re": /(?=[\s\S]*\bnotes\s*=\s*\{)(?=[\s\S]*def\s+write_line\s*\()(?=[\s\S]*write_line\s*\(\s*["\']fruit["\']\s*,\s*["\']ripe["\']\s*,\s*seed=13\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Store the notes in notes, define write_line, call it for fruit from ripe with seed=13, and print the line and probabilities."
     }
   },
   {
@@ -599,12 +599,12 @@ export const PROJ6_ITEMS = [
       "tip": "Fruit follows one path. Drink and snack have more than one possible next token, so their first probability is lower.",
       "output": "fruit : fresh coral apples are sweet .\ndrink : cold tea is good .\nsnack : salty chips are good ."
     },
-    "task": "Write one line for each category: fruit from fresh, drink from hot and snack from salty, using seeds {{n:2}}, {{n:3}} and {{n:4}}. Print each line and the number of lines that end with a full stop. The output is {{out:fruit: fresh coral apples are sweet .\\ndrink: hot tea is good .\\nsnack: salty chips are good .\\nfull stops: 3}}.",
+    "task": "Use the notes stored in {{v:notes}}. Write one line for each category: fruit from fresh, drink from hot and snack from salty, using seeds {{n:2}}, {{n:3}} and {{n:4}}. Print each line and the number of lines that end with a full stop. The output is {{out:fruit: fresh coral apples are sweet .\ndrink: hot tea is good .\nsnack: salty chips are good .\nfull stops: 3}}.",
     "expected": "fruit: fresh coral apples are sweet .\ndrink: hot tea is good .\nsnack: salty chips are good .\nfull stops: 3",
     "hint": "Loop over the three category and start pairs and call write_line with the matching seed. Print each line, then count how many end with a period.",
     "require": {
-      "re": /for\s+\w+\s*,\s*\w+\s*,\s*\w+\s+in\s*\[(?=[\s\S]*write_line\s*\()/,
-      "message": "Write one line per category with the given starts and seeds and print them with the full-stop count."
+      "re": /(?=[\s\S]*\bnotes\s*=\s*\{)(?=[\s\S]*def\s+write_line\s*\()(?=[\s\S]*for\s+\w+\s*,\s*\w+\s*,\s*\w+\s+in\s*\[)(?=[\s\S]*write_line\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Store the notes in notes, define write_line, loop over the three category and start pairs with their seeds, then print each line and the full-stop count."
     }
   },
   {
@@ -628,12 +628,12 @@ export const PROJ6_ITEMS = [
       "tip": "Fruit has one choice, so no flag. Drink and snack have more than one choice, so their top probability is low.",
       "output": "category  top_prob  flag\n   fruit     1.000 False\n   drink     0.333  True\n   snack     0.500  True\ncheck this before you trust it: True"
     },
-    "task": "Write a drink line from cold with seed {{n:5}} and a fruit line from fresh with seed {{n:5}}. Print each first probability and a low-confidence flag that is true when that probability is below {{n:0.6}}. The output is {{out:drink first prob: 0.333\\nfruit first prob: 1.0\\ndrink low confidence: true\\nfruit low confidence: false}}.",
+    "task": "Use the notes stored in {{v:notes}}. Write a drink line from cold with seed {{n:5}} and a fruit line from fresh with seed {{n:5}}. Print each first probability and a low-confidence flag that is true when that probability is below {{n:0.6}}. The output is {{out:drink first prob: 0.333\nfruit first prob: 1.0\ndrink low confidence: true\nfruit low confidence: false}}.",
     "expected": "drink first prob: 0.333\nfruit first prob: 1.0\ndrink low confidence: true\nfruit low confidence: false",
     "hint": "Call write_line for both starts with seed 5. Use probs[0] for the first probability and set a flag with < 0.6.",
     "require": {
-      "re": /write_line\s*\(\s*"drink"\s*,\s*"cold"\s*,\s*seed=5\s*\)(?=[\s\S]*write_line\s*\(\s*"fruit"\s*,\s*"fresh"\s*,\s*seed=5\s*\))/,
-      "message": "Write both lines, print their first probabilities and flag low confidence below 0.6."
+      "re": /(?=[\s\S]*\bnotes\s*=\s*\{)(?=[\s\S]*def\s+write_line\s*\()(?=[\s\S]*write_line\s*\(\s*["\']drink["\']\s*,\s*["\']cold["\']\s*,\s*seed=5\s*\))(?=[\s\S]*write_line\s*\(\s*["\']fruit["\']\s*,\s*["\']fresh["\']\s*,\s*seed=5\s*\))(?=[\s\S]*0\.6)(?=[\s\S]*print\s*\()/,
+      "message": "Store the notes in notes, define write_line, call it for both lines, print their first probabilities and flag low confidence below 0.6."
     }
   },
   {
@@ -699,12 +699,12 @@ export const PROJ6_ITEMS = [
       "tip": "Only the fifth buyer changes. The first four rows are the same in both versions.",
       "output": "version 1:\nbuyer  total\n  Ada     20\n  Lee     16\n  Mia     16\n  Sam     16\n  Ben     12\nversion 2:\nbuyer  total\n  Ada     20\n  Lee     16\n  Mia     16\n  Sam     16\n  Kai     12\nready to compare: True"
     },
-    "task": "Build two buyer total tables: version one has Ada {{n:20}}, Sam {{n:16}}, Lee {{n:16}}, Ben {{n:12}} and Kai {{n:8}}; version two changes Kai to {{n:12}} and adds Nia with {{n:4}}. Merge both with an outer join, fill missing totals with zero, print the changed rows and the number of changed buyers. The output is {{out:buyer total_v1 total_v2\\nkai 8.0 12\\nnia 0.0 4\\nchanged buyers: 2}}.",
+    "task": "Build two buyer total tables from {{v:rows1}} (version one: Ada {{n:20}}, Sam {{n:16}}, Lee {{n:16}}, Ben {{n:12}} and Kai {{n:8}}) and {{v:rows2}} (version two changes Kai to {{n:12}} and adds Nia with {{n:4}}). Merge both with an outer join, fill missing totals with zero, print the changed rows and the number of changed buyers. The output is {{out:buyer total_v1 total_v2\nkai 8.0 12\nnia 0.0 4\nchanged buyers: 2}}.",
     "expected": "buyer total_v1 total_v2\nkai 8.0 12\nnia 0.0 4\nchanged buyers: 2",
     "hint": "Make two DataFrames with buyer and total columns. Merge on buyer with how=\"outer\" and suffixes, fillna(0), then keep rows where the two totals differ.",
     "require": {
-      "re": /merge\s*\((?=[\s\S]*how="outer")(?=[\s\S]*suffixes=)(?=[\s\S]*fillna\s*\(\s*0\s*\))/,
-      "message": "Merge both buyer versions with an outer join and print the changed rows and count."
+      "re": /(?=[\s\S]*\brows1\s*=\s*\[)(?=[\s\S]*\brows2\s*=\s*\[)(?=[\s\S]*merge\s*\()(?=[\s\S]*how\s*=\s*["\']outer["\'])(?=[\s\S]*suffixes\s*=)(?=[\s\S]*fillna\s*\(\s*0\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Store both versions in rows1 and rows2, merge with how=\"outer\" and suffixes, fillna(0), then print the changed rows and count."
     }
   },
   {
@@ -728,12 +728,12 @@ export const PROJ6_ITEMS = [
       "tip": "Ben is only in version 1 and Kai is only in version 2. The first four buyers are unchanged.",
       "output": "buyer  total_v1  total_v2\n  Ben      12.0       0.0\n  Kai       0.0      12.0\nchanged buyers: 2\nsame top five: False"
     },
-    "task": "Use the same two buyer total versions and their outer merge. Print whether the top five are the same, which buyer gained the most, and the total difference between the versions. The output is {{out:same top five: true\\nbiggest gainer: kai\\ntotal difference: 8}}.",
+    "task": "Use the same two buyer total versions {{v:rows1}} and {{v:rows2}} and their outer merge (fill missing totals with zero). Print whether the top five are the same, which buyer gained the most, and the total difference between the versions. The output is {{out:same top five: true\nbiggest gainer: kai\ntotal difference: 8}}.",
     "expected": "same top five: true\nbiggest gainer: kai\ntotal difference: 8",
     "hint": "After filling missing values, compare the sorted top five buyer lists. The gain is total_v2 minus total_v1 for each buyer; print its idxmax, and subtract the two totals sums.",
     "require": {
-      "re": /total_v2.*total_v1|total_v1.*total_v2/,
-      "message": "Compare the two versions and print the top-five check, biggest gainer and total difference."
+      "re": /(?=[\s\S]*\brows1\s*=\s*\[)(?=[\s\S]*\brows2\s*=\s*\[)(?=[\s\S]*how\s*=\s*["\']outer["\'])(?=[\s\S]*total_v2[^\n]*total_v1|total_v1[^\n]*total_v2)(?=[\s\S]*head\s*\(\s*5\s*\))(?=[\s\S]*idxmax\s*\(\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Store both versions in rows1 and rows2, merge with how=\"outer\" and fillna(0), compare the top five, find the biggest gainer and print the total difference."
     }
   },
   {

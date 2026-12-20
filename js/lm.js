@@ -28,7 +28,7 @@ export const LM_ITEMS = [
     "expected": "sun 2.5\nrain 1.0\nsnow 0.0\ntop token: sun\ntop score: 2.5",
     "hint": "Use scores.idxmax() for the top token and scores.max() for its score.",
     "require": {
-      "re": /pd\.Series[\s\S]*idxmax[\s\S]*max\s*\(/,
+      "re": /pd\.Series[\s\S]*scores\.idxmax\s*\(\s*\)[\s\S]*(?:scores\.max\s*\(\s*\)|max\s*\(\s*scores\s*\))/,
       "message": "Use scores.idxmax() for the top token and scores.max() for its score."
     }
   },
@@ -57,7 +57,7 @@ export const LM_ITEMS = [
     "expected": "score prob\nsun 2.0 0.665\nrain 1.0 0.245\nsnow 0.0 0.090\nprob sum: 1.0\ntop token: sun",
     "hint": "Map math.exp over the scores, divide each weight by the weight sum, then round to three places.",
     "require": {
-      "re": /map\(math\.exp\)[\s\S]*weights\.sum[\s\S]*prob sum/,
+      "re": /pd\.Series[\s\S]*map\s*\(\s*math\.exp\s*\)[\s\S]*weights\.sum\s*\(\s*\)[\s\S]*prob sum/,
       "message": "Map math.exp over the scores, divide each weight by the weight sum, then round to three places."
     }
   },
@@ -86,7 +86,7 @@ export const LM_ITEMS = [
     "expected": "top: sun\nseed: 7 u: 0.49\npick: sun",
     "hint": "Use u = ((seed * 9301 + 49297) % 233280) / 233280 and pick the first cumulative sum at least u.",
     "require": {
-      "re": /cumsum[\s\S]*pick[\s\S]*seed/,
+      "re": /pd\.Series[\s\S]*\.cumsum\s*\(\s*\)[\s\S]*pick\s*=[\s\S]*seed[\s\S]*print\s*\(/,
       "message": "Use u = ((seed * 9301 + 49297) % 233280) / 233280 and pick the first cumulative sum at least u."
     }
   },
@@ -186,7 +186,7 @@ export const LM_ITEMS = [
     "expected": "count weight part\nthe 1 0.4 0.4\ncat 2 0.9 1.8\nsat 1 0.3 0.3\nscore: 2.5",
     "hint": "Use parts = weights * prompt, put all three Series in a DataFrame, and round parts.sum() to three places.",
     "require": {
-      "re": /weights \* prompt[\s\S]*score/,
+      "re": /weights\s*=\s*pd\.Series[\s\S]*prompt\s*=\s*pd\.Series[\s\S]*weights\s*\*\s*prompt[\s\S]*score/,
       "message": "Use parts = weights * prompt, put all three Series in a DataFrame, and round parts.sum() to three places."
     }
   },
@@ -211,11 +211,11 @@ export const LM_ITEMS = [
       "tip": "A high probability for the real token gives a small loss. A low probability gives a large loss.",
       "output": "       prob\nsat     0.6\nran     0.3\nslept   0.1\nreal: sat prob: 0.6\nloss: 0.511"
     },
-    "task": "Make probabilities {{n:0.6}} for {{s:\"sun\"}}, {{n:0.3}} for {{s:\"rain\"}} and {{n:0.1}} for {{s:\"snow\"}}. The real next token is {{s:\"rain\"}}. Print the probability table, the real token, its probability and the rounded loss to show {{out:prob\\nsun 0.6\\nrain 0.3\\nsnow 0.1\\nreal: rain prob: 0.3\\nloss: 1.204}}.",
+    "task": "Make {{v:probs}} probabilities {{n:0.6}} for {{s:\"sun\"}}, {{n:0.3}} for {{s:\"rain\"}} and {{n:0.1}} for {{s:\"snow\"}}. The real next token is {{s:\"rain\"}}. Print the probability table, the real token, its probability and the rounded loss to show {{out:prob\\nsun 0.6\\nrain 0.3\\nsnow 0.1\\nreal: rain prob: 0.3\\nloss: 1.204}}.",
     "expected": "prob\nsun 0.6\nrain 0.3\nsnow 0.1\nreal: rain prob: 0.3\nloss: 1.204",
     "hint": "The loss is -math.log(probs[real]); round it to three places.",
     "require": {
-      "re": /loss = -math\.log[\s\S]*print\s*\(/,
+      "re": /pd\.Series[\s\S]*-\s*math\.log\s*\([\s\S]*print\s*\(/,
       "message": "The loss is -math.log(probs[real]); round it to three places."
     }
   },
@@ -617,7 +617,7 @@ export const LM_ITEMS = [
     "expected": "context\nthe sun\nsun rose\nrose .\n. the\nthe moon\nmoon set\nset .\ncontext count: 7",
     "hint": "Join tokens[i] and tokens[i + 1] for every i up to len(tokens) - 2.",
     "require": {
-      "re": /len\(tokens\) - 1[\s\S]*context count/,
+      "re": /\.split\s*\(\s*\)[\s\S]*len\s*\(\s*tokens\s*\)\s*-\s*1[\s\S]*context count/,
       "message": "Join tokens[i] and tokens[i + 1] for every i up to len(tokens) - 2."
     }
   },
@@ -659,7 +659,7 @@ export const LM_ITEMS = [
     "expected": "token\nthe\nsun\nrose\nin\nthe\neast\n.\nthe\nsun\nset\nin\nthe\nwest\n.\ntoken count: 14\nvocab size: 8",
     "hint": "Use clue.split(), sorted(set(tokens)) and a one-column DataFrame.",
     "require": {
-      "re": /sorted\(set\(tokens\)\)[\s\S]*token count[\s\S]*vocab size/,
+      "re": /\.split\s*\(\s*\)[\s\S]*sorted\s*\(\s*set\s*\(\s*tokens\s*\)\s*\)[\s\S]*token count[\s\S]*vocab size/,
       "message": "Use clue.split(), sorted(set(tokens)) and a one-column DataFrame."
     }
   },
@@ -746,7 +746,7 @@ export const LM_ITEMS = [
     "expected": "seed: 5 u: 0.411\npick: sun",
     "hint": "Use the same formula u = ((seed * 9301 + 49297) % 233280) / 233280 and select from cumsum.",
     "require": {
-      "re": /cumsum[\s\S]*seed[\s\S]*pick/,
+      "re": /pd\.Series[\s\S]*\.cumsum\s*\(\s*\)[\s\S]*pick\s*=[\s\S]*seed[\s\S]*print\s*\(/,
       "message": "Use the same formula u = ((seed * 9301 + 49297) % 233280) / 233280 and select from cumsum."
     }
   },

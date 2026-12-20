@@ -113,11 +113,11 @@ export const STATS_ITEMS = [
       "tip": "Pandas ignores empty cells when it takes a column mean. The result is still one typical number for the rows.",
       "output": "mean score: 7.0"
     },
-    "task": "Make a DataFrame {{v:heights}} with the column {{s:\"score\"}} holding [{{n:6}}, {{n:8}}, {{n:10}}, {{n:12}}]. Pick the column with {{fn:df}} and call {{fn:mean}} on it. Print the label {{s:\"mean score:\"}} and the result:\n{{out:mean score: 9.0}}.",
+    "task": "Set {{v:scores}} to [{{n:6}}, {{n:8}}, {{n:10}}, {{n:12}}]. Make a DataFrame {{v:heights}} with the column {{s:\"score\"}} holding {{v:scores}}. Pick the column with {{fn:df}} and call {{fn:mean}} on it. Print the label {{s:\"mean score:\"}} and the result:\n{{out:mean score: 9.0}}.",
     "expected": "mean score: 9.0",
     "hint": "Use pandas as pd and heights = pd.DataFrame({\"score\": [6, 8, 10, 12]}), then print(\"mean score:\", heights[\"score\"].mean()).",
     "require": {
-      "re": /heights\[["']score["']\]\.mean\s*\(/,
+      "re": /(?=[\s\S]*\bscores\b)(?=[\s\S]*heights\[["\']score["\']\]\.mean\s*\()/,
       "message": "Use heights[\"score\"].mean() on the score column."
     }
   },
@@ -302,6 +302,10 @@ export const STATS_ITEMS = [
     },
     "task": "Make {{v:df}} with a column of your own labels, with at least four values. Use {{fn:value_counts}} on that column and print the most common label and its count using {{fn:print}}. Choose your own labels.",
     "expected": "",
+    "require": {
+      "re": /(?=[\s\S]*value_counts\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Use value_counts on the column and print the most common label and its count."
+    },
     "hint": "Make a table with your own labels, run value_counts on the column and print the first label and count.",
     "intro": "Free choice. Pick your own labels for a table column and print the most common one.",
     "open": true
@@ -340,11 +344,11 @@ export const STATS_ITEMS = [
       "tip": "The minimum and maximum are the two ends. They are the first pieces of a spread description.",
       "output": "min: 2\nmax: 9"
     },
-    "task": "Make {{v:spans}} with the column {{s:\"price\"}} holding [{{n:9}}, {{n:14}}, {{n:6}}, {{n:21}}]. Set {{v:ranges}} to that column and print its smallest and largest values:\n{{out:min: 6\\nmax: 21}}.",
+    "task": "Set {{v:prices}} to [{{n:9}}, {{n:14}}, {{n:6}}, {{n:21}}]. Make {{v:spans}} with the column {{s:\"price\"}} holding {{v:prices}}. Set {{v:ranges}} to that column and print its smallest and largest values:\n{{out:min: 6\\nmax: 21}}.",
     "expected": "min: 6\nmax: 21",
     "hint": "Pick ranges = spans[\"price\"], then print ranges.min() and ranges.max() with labels.",
     "require": {
-      "re": /(?=[\s\S]*\.min\s*\()(?=[\s\S]*\.max\s*\()/,
+      "re": /(?=[\s\S]*\bprices\b)(?=[\s\S]*\.min\s*\()(?=[\s\S]*\.max\s*\()/,
       "message": "Use .min() and .max() on the price column."
     }
   },
@@ -369,11 +373,11 @@ export const STATS_ITEMS = [
       "tip": "The range is easy to find, but it uses only two values: the smallest and the largest.",
       "output": "range: 7"
     },
-    "task": "Make {{v:middles}} with the column {{s:\"price\"}} holding [{{n:5}}, {{n:19}}, {{n:11}}, {{n:27}}]. Set {{v:spreads}} to that column and print its range by subtracting the minimum from the maximum:\n{{out:range: 22}}.",
+    "task": "Set {{v:prices}} to [{{n:5}}, {{n:19}}, {{n:11}}, {{n:27}}]. Make {{v:middles}} with the column {{s:\"price\"}} holding {{v:prices}}. Set {{v:spreads}} to that column and print its range by subtracting the minimum from the maximum:\n{{out:range: 22}}.",
     "expected": "range: 22",
     "hint": "Set spreads = middles[\"price\"], then print(\"range:\", spreads.max() - spreads.min()).",
     "require": {
-      "re": /(?=[\s\S]*\.max\s*\()(?=[\s\S]*\.min\s*\()/,
+      "re": /(?=[\s\S]*\bprices\b)(?=[\s\S]*\.max\s*\()(?=[\s\S]*\.min\s*\()/,
       "message": "Subtract .min() from .max()."
     }
   },
@@ -585,11 +589,11 @@ export const STATS_ITEMS = [
       "tip": "quantile takes a fraction from 0 to 1, while percentile takes a number from 0 to 100. 0.25 and 25 mean the same cut.",
       "output": "q1: 20.0\nq2: 30.0\nq3: 40.0\nq2 is median: True"
     },
-    "task": "Make {{v:offsets}} with the column {{s:\"score\"}} holding [{{n:4}}, {{n:8}}, {{n:12}}, {{n:16}}, {{n:20}}]. Set {{v:streaks}} to the column and print its quartiles using {{fn:col.quantile}} at {{n:0.25}}, {{n:0.5}} and {{n:0.75}}, then print whether the middle quartile equals the median:\n{{out:q1: 8.0\\nq2: 12.0\\nq3: 16.0\\nq2 is median: true}}.",
+    "task": "Set {{v:scores}} to [{{n:4}}, {{n:8}}, {{n:12}}, {{n:16}}, {{n:20}}]. Make {{v:offsets}} with the column {{s:\"score\"}} holding {{v:scores}}. Set {{v:streaks}} to the column and print its quartiles using {{fn:col.quantile}} at {{n:0.25}}, {{n:0.5}} and {{n:0.75}}, then print whether the middle quartile equals the median:\n{{out:q1: 8.0\\nq2: 12.0\\nq3: 16.0\\nq2 is median: true}}.",
     "expected": "q1: 8.0\nq2: 12.0\nq3: 16.0\nq2 is median: true",
     "hint": "Pick streaks, take the three quantiles, then print them with the check against streaks.median().",
     "require": {
-      "re": /\.quantile\s*\(/,
+      "re": /(?=[\s\S]*\bscores\b)(?=[\s\S]*\.quantile\s*\()(?=[\s\S]*\.median\s*\()/,
       "message": "Use .quantile() for the three quartiles."
     }
   },
@@ -614,11 +618,11 @@ export const STATS_ITEMS = [
       "tip": "Q1 sits halfway through the lower half and Q3 halfway through the upper half. The box in a box plot runs from Q1 to Q3.",
       "output": "min: 2\nq1: 4.0\nmedian: 4.5\nq3: 5.5\nmax: 9"
     },
-    "task": "Make {{v:swings}} with the column {{s:\"score\"}} holding [{{n:2}}, {{n:4}}, {{n:6}}, {{n:8}}, {{n:10}}]. Set {{v:drifts}} to the column and print its five-number summary from smallest to largest:\n{{out:min: 2\\nq1: 4.0\\nmedian: 6.0\\nq3: 8.0\\nmax: 10}}.",
+    "task": "Set {{v:scores}} to [{{n:2}}, {{n:4}}, {{n:6}}, {{n:8}}, {{n:10}}]. Make {{v:swings}} with the column {{s:\"score\"}} holding {{v:scores}}. Set {{v:drifts}} to the column and print its five-number summary from smallest to largest:\n{{out:min: 2\\nq1: 4.0\\nmedian: 6.0\\nq3: 8.0\\nmax: 10}}.",
     "expected": "min: 2\nq1: 4.0\nmedian: 6.0\nq3: 8.0\nmax: 10",
     "hint": "Pick drifts and print its min, q1, median, q3 and max in order.",
     "require": {
-      "re": /(?=[\s\S]*\.quantile\s*\()(?=[\s\S]*\.median\s*\()/,
+      "re": /(?=[\s\S]*\bscores\b)(?=[\s\S]*\.quantile\s*\()(?=[\s\S]*\.median\s*\()/,
       "message": "Use .quantile() and .median() for the five-number summary."
     }
   },
@@ -656,11 +660,11 @@ export const STATS_ITEMS = [
       "tip": "The box is the middle half of the data. The median line inside it shows where the middle value sits.",
       "output": "min: 2\n[ q1 4.0 | median 4.5 | q3 5.5 ]\nmax: 9"
     },
-    "task": "Make {{v:shifts}} with the column {{s:\"score\"}} holding [{{n:3}}, {{n:5}}, {{n:7}}, {{n:9}}, {{n:11}}]. Set {{v:lifts}} to the column. Print its minimum, a bracketed box line with the lower quartile, median and upper quartile, then its maximum:\n{{out:min: 3\\n[ q1 5.0 | median 7.0 | q3 9.0 ]\\nmax: 11}}.",
+    "task": "Set {{v:scores}} to [{{n:3}}, {{n:5}}, {{n:7}}, {{n:9}}, {{n:11}}]. Make {{v:shifts}} with the column {{s:\"score\"}} holding {{v:scores}}. Set {{v:lifts}} to the column. Print its minimum, a bracketed box line with the lower quartile, median and upper quartile, then its maximum:\n{{out:min: 3\\n[ q1 5.0 | median 7.0 | q3 9.0 ]\\nmax: 11}}.",
     "expected": "min: 3\n[ q1 5.0 | median 7.0 | q3 9.0 ]\nmax: 11",
     "hint": "Find q1, median and q3 of lifts, then print the min, the bracketed box line and the max.",
     "require": {
-      "re": /(?=[\s\S]*\.quantile\s*\()(?=[\s\S]*\.median\s*\()/,
+      "re": /(?=[\s\S]*\bscores\b)(?=[\s\S]*\.quantile\s*\()(?=[\s\S]*\.median\s*\()/,
       "message": "Use .quantile() and .median() to build the text box."
     }
   },
@@ -685,11 +689,11 @@ export const STATS_ITEMS = [
       "tip": "The box plot is compact and the histogram shows the shape. Side by side, they tell you both the summary and the full picture.",
       "output": "five: 2 4.0 4.5 5.5 9\nsaved box-hist.png"
     },
-    "task": "Make {{v:drops}} with the column {{s:\"score\"}} holding [{{n:4}}, {{n:6}}, {{n:8}}, {{n:10}}, {{n:12}}]. Print the five-number summary of {{v:gains}} on one line labeled {{s:\"five:\"}}. Make {{v:fig}} and {{v:axes}} with {{fn:plt.subplots}} for {{n:1}} row and {{n:2}} columns. Draw a box plot of {{v:gains}} on the first axis and a histogram with {{n:4}} bins on the second, save it as {{s:\"box-hist.png\"}}, close it, and print the saved receipt:\n{{out:five: 4 6.0 8.0 10.0 12\\nsaved box-hist.png}}.",
+    "task": "Set {{v:scores}} to [{{n:4}}, {{n:6}}, {{n:8}}, {{n:10}}, {{n:12}}]. Make {{v:drops}} with the column {{s:\"score\"}} holding {{v:scores}}. Set {{v:gains}} to the column and print its five-number summary on one line labeled {{s:\"five:\"}}. Make {{v:fig}} and {{v:axes}} with {{fn:plt.subplots}} for {{n:1}} row and {{n:2}} columns. Draw a box plot of {{v:gains}} on the first axis and a histogram with {{n:4}} bins on the second, save it as {{s:\"box-hist.png\"}}, close it, and print the saved receipt:\n{{out:five: 4 6.0 8.0 10.0 12\\nsaved box-hist.png}}.",
     "expected": "five: 4 6.0 8.0 10.0 12\nsaved box-hist.png",
     "hint": "Use plt.subplots(1, 2), draw boxplot on axes[0] and hist on axes[1] with bins=4, save the figure, close it, then print the five numbers and receipt.",
     "require": {
-      "re": /(?=[\s\S]*\.boxplot\s*\()(?=[\s\S]*\.hist\s*\()/,
+      "re": /(?=[\s\S]*\bscores\b)(?=[\s\S]*\.boxplot\s*\()(?=[\s\S]*\.hist\s*\()(?=[\s\S]*savefig\s*\()/,
       "message": "Draw the box plot and the histogram side by side with subplots."
     }
   },
@@ -844,11 +848,11 @@ export const STATS_ITEMS = [
       "tip": "A correlation of 1 is a perfect rising line and -1 is a perfect falling line. Zero means no straight-line trend.",
       "output": "corr: 0.85"
     },
-    "task": "Make {{v:jumps}} with the columns {{s:\"ad\"}} [{{n:1}}, {{n:2}}, {{n:3}}, {{n:4}}, {{n:5}}] and {{s:\"sales\"}} [{{n:10}}, {{n:14}}, {{n:15}}, {{n:19}}, {{n:23}}]. Find the correlation between the two columns with {{fn:df}} and print it rounded to {{n:2}} decimals:\n{{out:corr: 0.99}}.",
+    "task": "Set {{v:ad}} to [{{n:1}}, {{n:2}}, {{n:3}}, {{n:4}}, {{n:5}}] and {{v:sales}} to [{{n:10}}, {{n:14}}, {{n:15}}, {{n:19}}, {{n:23}}]. Make {{v:jumps}} with the columns {{s:\"ad\"}} and {{s:\"sales\"}} holding {{v:ad}} and {{v:sales}}. Find the correlation between the two columns with {{fn:df}} and print it rounded to {{n:2}} decimals:\n{{out:corr: 0.99}}.",
     "expected": "corr: 0.99",
     "hint": "Make the DataFrame, call corr on the ad column with the sales column, and print round(corr, 2).",
     "require": {
-      "re": /\.corr\s*\(/,
+      "re": /(?=[\s\S]*\bad\b)(?=[\s\S]*\bsales\b)(?=[\s\S]*\.corr\s*\()/,
       "message": "Use .corr() on the two columns."
     }
   },
@@ -873,11 +877,11 @@ export const STATS_ITEMS = [
       "tip": "The sign of the correlation matches the slope of the dots. The closer the number is to 1 or -1, the tighter the dots follow a line.",
       "output": "corr: 1.0\ntrend: up\nsaved scatter-corr.png"
     },
-    "task": "Make {{v:dips}} with the columns {{s:\"speed\"}} [{{n:1}}, {{n:2}}, {{n:3}}, {{n:4}}, {{n:5}}] and {{s:\"time\"}} [{{n:50}}, {{n:42}}, {{n:35}}, {{n:28}}, {{n:20}}]. Find the correlation with {{fn:df}}. Draw a scatter plot with {{fn:plt.scatter}}, save it as {{s:\"scatter-corr.png\"}}, and close it. Set the trend to up above {{n:0.3}}, down below {{n:-0.3}}, or none otherwise. Print the rounded correlation, trend, and saved receipt:\n{{out:corr: -1.0\\ntrend: down\\nsaved scatter-corr.png}}.",
+    "task": "Set {{v:speed}} to [{{n:1}}, {{n:2}}, {{n:3}}, {{n:4}}, {{n:5}}] and {{v:time}} to [{{n:50}}, {{n:42}}, {{n:35}}, {{n:28}}, {{n:20}}]. Make {{v:dips}} with the columns {{s:\"speed\"}} and {{s:\"time\"}} holding {{v:speed}} and {{v:time}}. Find the correlation with {{fn:df}}. Draw a scatter plot with {{fn:plt.scatter}}, save it as {{s:\"scatter-corr.png\"}}, and close it. Set the trend to up above {{n:0.3}}, down below {{n:-0.3}}, or none otherwise. Print the rounded correlation, trend, and saved receipt:\n{{out:corr: -1.0\\ntrend: down\\nsaved scatter-corr.png}}.",
     "expected": "corr: -1.0\ntrend: down\nsaved scatter-corr.png",
     "hint": "Find the correlation, draw and save the scatter plot, choose the trend with if and elif, and print the three lines.",
     "require": {
-      "re": /scatter\s*\(/,
+      "re": /(?=[\s\S]*\bspeed\b)(?=[\s\S]*\btime\b)(?=[\s\S]*\.corr\s*\()(?=[\s\S]*scatter\s*\()(?=[\s\S]*savefig\s*\()/,
       "message": "Draw the dots with plt.scatter()."
     }
   },
@@ -902,11 +906,11 @@ export const STATS_ITEMS = [
       "tip": "Older children have bigger shoes and read better. Age moves both columns, so shoes do not cause reading skill.",
       "output": "corr: 1.0\ncause: not proven\nthird thing: age"
     },
-    "task": "Make {{v:rises}} with the columns {{s:\"coffee\"}} [{{n:1}}, {{n:2}}, {{n:3}}, {{n:4}}] and {{s:\"talk\"}} [{{n:3}}, {{n:5}}, {{n:8}}, {{n:10}}]. Find the correlation with {{fn:df}} and print it rounded to {{n:2}} decimals, then state that cause is not proven and name one third thing that could move both:\n{{out:corr: 1.0\\ncause: not proven\\nthird thing: time of day}}.",
+    "task": "Set {{v:coffee}} to [{{n:1}}, {{n:2}}, {{n:3}}, {{n:4}}] and {{v:talk}} to [{{n:3}}, {{n:5}}, {{n:8}}, {{n:10}}]. Make {{v:rises}} with the columns {{s:\"coffee\"}} and {{s:\"talk\"}} holding {{v:coffee}} and {{v:talk}}. Find the correlation with {{fn:df}} and print it rounded to {{n:2}} decimals, then state that cause is not proven and name one third thing that could move both:\n{{out:corr: 1.0\\ncause: not proven\\nthird thing: time of day}}.",
     "expected": "corr: 1.0\ncause: not proven\nthird thing: time of day",
     "hint": "Find the correlation with .corr(), then print it with the cause line and a third thing that could explain both columns.",
     "require": {
-      "re": /\.corr\s*\(/,
+      "re": /(?=[\s\S]*\bcoffee\b)(?=[\s\S]*\btalk\b)(?=[\s\S]*\.corr\s*\()/,
       "message": "Measure the correlation with .corr() first."
     }
   },
@@ -973,11 +977,11 @@ export const STATS_ITEMS = [
       "tip": "The mean price is 352.0 and the median is 220. The gap is large because one price is 900, so median and IQR describe the normal houses better.",
       "output": "mean: 352.0\nmedian: 220.0\niqr: 20.0\nchoice: median and IQR"
     },
-    "task": "Make {{v:falls}} with the column {{s:\"salary\"}} holding [{{n:25}}, {{n:26}}, {{n:28}}, {{n:30}}, {{n:180}}]. Set {{v:surges}} to the column, find its mean, median and IQR, then choose {{s:\"median and IQR\"}} when the absolute gap between mean and median is above {{n:20}}, otherwise choose {{s:\"mean and std\"}}. Print mean, median, IQR and choice:\n{{out:mean: 57.8\\nmedian: 28.0\\niqr: 4.0\\nchoice: median and iqr}}.",
+    "task": "Set {{v:salaries}} to [{{n:25}}, {{n:26}}, {{n:28}}, {{n:30}}, {{n:180}}]. Make {{v:falls}} with the column {{s:\"salary\"}} holding {{v:salaries}}. Set {{v:surges}} to the column, find its mean, median and IQR, then choose {{s:\"median and IQR\"}} when the absolute gap between mean and median is above {{n:20}}, otherwise choose {{s:\"mean and std\"}}. Print mean, median, IQR and choice:\n{{out:mean: 57.8\\nmedian: 28.0\\niqr: 4.0\\nchoice: median and iqr}}.",
     "expected": "mean: 57.8\nmedian: 28.0\niqr: 4.0\nchoice: median and iqr",
     "hint": "Find mean, median and iqr with quantile, choose with abs(mean - median) > 20, and print the four lines.",
     "require": {
-      "re": /\.quantile\s*\(/,
+      "re": /(?=[\s\S]*\bsalaries\b)(?=[\s\S]*\.quantile\s*\()(?=[\s\S]*abs\s*\()/,
       "message": "Find the IQR with .quantile() before choosing."
     }
   },
@@ -1002,11 +1006,11 @@ export const STATS_ITEMS = [
       "tip": "The recap program prints the same key numbers you learned one at a time: center, spread and outliers.",
       "output": "mean: 20.0\nmedian: 15.5\nstd: 11.33\niqr: 3.25\noutliers: [45]"
     },
-    "task": "Make {{v:wells}} with the column {{s:\"salary\"}} holding [{{n:20}}, {{n:22}}, {{n:24}}, {{n:26}}, {{n:150}}], and set {{v:pools}} to the column and {{v:bands}} to a NumPy array of it. Find the lower quartile, upper quartile, IQR and the outlier fences, collect the outliers, and print the rounded mean, median, rounded standard deviation, IQR and outliers:\n{{out:mean: 48.4\\nmedian: 24.0\\nstd: 50.84\\niqr: 4.0\\noutliers: [150]}}.",
+    "task": "Set {{v:salaries}} to [{{n:20}}, {{n:22}}, {{n:24}}, {{n:26}}, {{n:150}}]. Make {{v:wells}} with the column {{s:\"salary\"}} holding {{v:salaries}}, and set {{v:pools}} to the column and {{v:bands}} to a NumPy array of it. Find the lower quartile, upper quartile, IQR and the outlier fences, collect the outliers, and print the rounded mean, median, rounded standard deviation, IQR and outliers:\n{{out:mean: 48.4\\nmedian: 24.0\\nstd: 50.84\\niqr: 4.0\\noutliers: [150]}}.",
     "expected": "mean: 48.4\nmedian: 24.0\nstd: 50.84\niqr: 4.0\noutliers: [150]",
     "hint": "Find the center and spread of the salary column, filter outliers with the 1.5 * IQR fences, and print all five lines.",
     "require": {
-      "re": /(?=[\s\S]*\.std\s*\()(?=[\s\S]*\.quantile\s*\()/,
+      "re": /(?=[\s\S]*\bsalaries\b)(?=[\s\S]*\.std\s*\()(?=[\s\S]*\.quantile\s*\()/,
       "message": "Use .std() and .quantile() in the recap."
     }
   },
@@ -1031,11 +1035,11 @@ export const STATS_ITEMS = [
       "tip": "The histogram shows the cluster near 12 and the far-off 40 on the right. That picture explains why the outlier needs attention.",
       "output": "mean: 16.57\nmedian: 13.0\nstd: 9.68\niqr: 2.5\noutliers: [40]\nsaved stats-hist.png"
     },
-    "task": "Make {{v:sets}} with the column {{s:\"value\"}} holding [{{n:6}}, {{n:7}}, {{n:8}}, {{n:8}}, {{n:9}}, {{n:10}}, {{n:28}}], and set {{v:piles}} to the column and {{v:heaps}} to a NumPy array of it. Find the lower quartile, upper quartile, IQR and the outlier fences, then collect the outliers. Draw a histogram of {{v:piles}} with {{n:4}} bins, save it as {{s:\"stats-recap.png\"}}, and close it. Print the rounded mean, median, rounded standard deviation, IQR, outliers, and the saved receipt:\n{{out:mean: 10.86\\nmedian: 8.0\\nstd: 7.1\\niqr: 2.0\\noutliers: [28]\\nsaved stats-recap.png}}.",
+    "task": "Set {{v:values}} to [{{n:6}}, {{n:7}}, {{n:8}}, {{n:8}}, {{n:9}}, {{n:10}}, {{n:28}}]. Make {{v:sets}} with the column {{s:\"value\"}} holding {{v:values}}, and set {{v:piles}} to the column and {{v:heaps}} to a NumPy array of it. Find the lower quartile, upper quartile, IQR and the outlier fences, then collect the outliers. Draw a histogram of {{v:piles}} with {{n:4}} bins, save it as {{s:\"stats-recap.png\"}}, and close it. Print the rounded mean, median, rounded standard deviation, IQR, outliers, and the saved receipt:\n{{out:mean: 10.86\\nmedian: 8.0\\nstd: 7.1\\niqr: 2.0\\noutliers: [28]\\nsaved stats-recap.png}}.",
     "expected": "mean: 10.86\nmedian: 8.0\nstd: 7.1\niqr: 2.0\noutliers: [28]\nsaved stats-recap.png",
     "hint": "Compute the summary and outliers, draw and save the histogram, close it, then print the five numbers and receipt.",
     "require": {
-      "re": /(?=[\s\S]*\.hist\s*\()(?=[\s\S]*savefig\s*\()/,
+      "re": /(?=[\s\S]*\bvalues\b)(?=[\s\S]*\.hist\s*\()(?=[\s\S]*savefig\s*\()/,
       "message": "Draw the histogram with plt.hist() and save it with plt.savefig()."
     }
   },

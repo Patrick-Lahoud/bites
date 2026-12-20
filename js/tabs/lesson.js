@@ -1,14 +1,14 @@
 // Lesson slides and the challenge editor. Loaded only when a lesson opens.
 
-import { preload, isPythonReady, runPython } from "../python.js?v=204";
-import { renderQuestion } from "../question.js?v=204";
-import { sameOutput, gradeOutput, isOpenTask, firstLogicFailure, logicFailText, logicFailCompare } from "../grader.js?v=204";
-import { LOGIC_CASES } from "../logic-cases.js?v=204";
-import { playSound, primeSound } from "../sound.js?v=204";
-import { syncMyWeeklyXp } from "../weekly-sync.js?v=204";
-import { cleanActivity } from "../weekly.js?v=204";
-import { burst, reduceMotion, CHALLENGE_PAPER } from "../motion.js?v=204";
-import { CATEGORIES, loadCategory } from "../course-meta.js?v=204";
+import { preload, isPythonReady, runPython } from "../python.js?v=205";
+import { renderQuestion } from "../question.js?v=205";
+import { sameOutput, gradeOutput, isOpenTask, firstLogicFailure, logicFailText, logicFailCompare } from "../grader.js?v=205";
+import { LOGIC_CASES } from "../logic-cases.js?v=205";
+import { playSound, primeSound } from "../sound.js?v=205";
+import { syncMyWeeklyXp } from "../weekly-sync.js?v=205";
+import { cleanActivity } from "../weekly.js?v=205";
+import { burst, reduceMotion, CHALLENGE_PAPER } from "../motion.js?v=205";
+import { CATEGORIES, loadCategory } from "../course-meta.js?v=205";
 import {
   view,
   state,
@@ -35,7 +35,7 @@ import {
   openDrawer,
   closeDrawer,
   trapModal
-} from "../app.js?v=204";
+} from "../app.js?v=205";
 
 let alive = false;
 let activeCat = null;
@@ -637,7 +637,12 @@ function renderChallenge(host) {
   });
 
   if (done) showPass(true);
-  else if (isChallenge) playChallengeIntro(cat, item);
+  else if (isChallenge || item.kind === "exit") {
+    // Challenge and exit ticket start cue. The intro dialog adds its own
+    // nav tap when the learner steps into the challenge.
+    playSound("start");
+    if (isChallenge) playChallengeIntro(cat, item);
+  }
 
   if (!isPythonReady()) runStatus.textContent = "Python is loading…";
 
@@ -720,6 +725,7 @@ function renderChallenge(host) {
     const close = () => {
       if (closed) return;
       closed = true;
+      playSound("close");
       window.clearTimeout(introTimer);
       introTimer = 0;
       trap.release();
@@ -854,6 +860,7 @@ function renderChallenge(host) {
     const close = () => {
       if (closed) return;
       closed = true;
+      playSound("close");
       trap.release();
       screen.remove();
       document.body.classList.remove("has-takeover");
@@ -885,6 +892,7 @@ function renderChallenge(host) {
   }
 
   function showFail(reason, expected, got, showHint) {
+    playSound("wrong");
     // Open tasks have no single expected output, so never show a compare box.
     const same = isOpenTask(item) || sameOutput(expected, got);
     const compare = same
@@ -998,6 +1006,7 @@ function renderChallenge(host) {
     }
 
     playSound("run");
+    playSound("correct");
     const doneInfo = markItemDone(cat.id, item.id);
 
     // Buffer time (build 203): keep the output on screen for about 3 seconds

@@ -527,10 +527,10 @@ export const PRACTICE_ITEMS = [
       "output": "name     size\nsquash        3\ncourgette       5\ntotal       8",
       "tip": "The total line uses the same two widths, so it lines up."
     },
-    "task": "Make records for tea with size {{n:4}} and cake with size {{n:9}}. Print a padded line for each with name left in {{n:8}} and size right in {{n:4}}, then a total line with the same widths. The lines should be {{out:tea 4\\ncake 9\\ntotal 13}}.",
+    "task": "Set {{v:rows}} to records for {{s:\"tea\"}} with size {{n:4}} and {{s:\"cake\"}} with size {{n:9}}. Print a padded line for each with name left in {{n:8}} and size right in {{n:4}}, then a total line with the same widths. The lines should be {{out:tea 4\\ncake 9\\ntotal 13}}.",
     "expected": "tea 4\ncake 9\ntotal 13",
     "require": {
-      "re": /(?=[\s\S]*:\s*<\s*8)(?=[\s\S]*:\s*>\s*4)/,
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*:\s*<\s*8)(?=[\s\S]*:\s*>\s*4)(?=[\s\S]*\bfor\b[\s\S]*\bin\s+rows)(?=[\s\S]*\btotal\b)/,
       "message": "Use :<8 for the name and :>4 for the number."
     },
     "hint": "Loop over rows and add sizes. Print f\"{row['name']:<8}{row['size']:>4}\" then the total line."
@@ -600,7 +600,7 @@ export const PRACTICE_ITEMS = [
     "task": "The demo above stops with a TypeError on line {{n:4}} because the list holds text. Fix the sum loop so the program prints {{out:8}}.",
     "expected": "8",
     "require": {
-      "re": /int\s*\(/,
+      "re": /(?=[\s\S]*\bfor\b)(?=[\s\S]*\bint\s*\()(?=[\s\S]*\bprint\s*\()/,
       "message": "Turn the text into a number with int()."
     },
     "hint": "Change total = total + size to total = total + int(size)."
@@ -626,10 +626,10 @@ export const PRACTICE_ITEMS = [
       "output": "by hand:\nfennel\nbroccoli\nbake\nin a loop:\n- fennel\n- broccoli\n- bake",
       "tip": "A loop of three lines replaces three print lines and reads better."
     },
-    "task": "Write one loop over the list {{s:\"scarlet\"}}, {{s:\"green\"}} and {{s:\"indigo\"}}. Print each item as colour and its name, as {{out:colour: scarlet\\ncolour: green\\ncolour: indigo}}.",
+    "task": "Set {{v:colours}} to {{s:\"scarlet\"}}, {{s:\"green\"}} and {{s:\"indigo\"}}. Write one loop over {{v:colours}}. Print each item as colour and its name, as {{out:colour: scarlet\\ncolour: green\\ncolour: indigo}}.",
     "expected": "colour: scarlet\ncolour: green\ncolour: indigo",
     "require": {
-      "re": /for\s+\w+\s+in\s+\[/,
+      "re": /(?=[\s\S]*\bcolours\s*=\s*\[)(?=[\s\S]*\bfor\s+\w+\s+in\s+colours)(?=[\s\S]*\bprint\s*\()/,
       "message": "Loop over the list inside the for line."
     },
     "hint": "for name in [\"scarlet\", \"green\", \"indigo\"]: print(f\"colour: {name}\")."
@@ -658,7 +658,7 @@ export const PRACTICE_ITEMS = [
     "task": "The demo above stops with a NameError because the name is spelled two ways. Fix the name so the loop prints {{out:8}}.",
     "expected": "8",
     "require": {
-      "re": /^(?![\s\S]*\btotl\b)/,
+      "re": /^(?![\s\S]*\btotl\b)(?=[\s\S]*\btotal\b)(?=[\s\S]*(?:total\s*=\s*total\s*\+|total\s*\+=))(?=[\s\S]*\bfor\b)(?=[\s\S]*\bprint\s*\()/,
       "message": "Use the name total in every place."
     },
     "hint": "Change totl to total on both lines inside the loop."
@@ -684,10 +684,10 @@ export const PRACTICE_ITEMS = [
       "output": "  C     F\n  0  32.0\n 10  50.0\n 20  68.0",
       "tip": "9 / 5 is 1.8. Multiply by the celsius value, then add 32."
     },
-    "task": "Print one line for {{n:-40}} and one for {{n:0}}: the celsius right-aligned in {{n:3}}, then the fahrenheit right-aligned in {{n:5}} with one decimal. Use the formula and show {{out:-40 -40.0\\n0 32.0}}.",
+    "task": "Set {{v:temps}} to the values {{n:-40}} and {{n:0}}. Print one line for each value in {{v:temps}}: the celsius right-aligned in {{n:3}}, then the fahrenheit right-aligned in {{n:5}} with one decimal. Use the formula and show {{out:-40 -40.0\\n0 32.0}}.",
     "expected": "-40 -40.0\n0 32.0",
     "require": {
-      "re": /(?=[\s\S]*9\s*\/\s*5)(?=[\s\S]*:\s*>3)(?=[\s\S]*:\s*>5\.1f)/,
+      "re": /(?=[\s\S]*\btemps\s*=\s*\[)(?=[\s\S]*\bfor\b[\s\S]*\bin\s+temps)(?=[\s\S]*9\s*\/\s*5)(?=[\s\S]*:\s*>\s*3)(?=[\s\S]*:\s*>\s*5\.1f)/,
       "message": "Use c * 9 / 5 + 32 and padding :>3 with :>5.1f."
     },
     "hint": "f = c * 9 / 5 + 32; print(f\"{c:>3} {f:>5.1f}\") for -40 and 0."
@@ -713,10 +713,10 @@ export const PRACTICE_ITEMS = [
       "output": "kale  ###\nspinach #\nbake  #####\n3 bars",
       "tip": "A value of 0 gives an empty line. That is still a bar of nothing."
     },
-    "task": "Loop over the list {{n:4}}, {{n:2}} and {{n:5}}. Print one bar of hashes for each value, one hash per point, as {{out:####\\n##\\n#####}}.",
+    "task": "Set {{v:sizes}} to the list {{n:4}}, {{n:2}} and {{n:5}}. Loop over {{v:sizes}}. Print one bar of hashes for each value, one hash per point, as {{out:####\\n##\\n#####}}.",
     "expected": "####\n##\n#####",
     "require": {
-      "re": /["']\s*#\s*["']\s*\*/,
+      "re": /(?=[\s\S]*\bsizes\s*=\s*\[)(?=[\s\S]*\bfor\b[\s\S]*\bin\s+sizes)(?=[\s\S]*["']#["']\s*\*)/,
       "message": "Multiply the hash text: \"#\" * value."
     },
     "hint": "for size in [4, 2, 5]: print(\"#\" * size)."
@@ -784,10 +784,10 @@ export const PRACTICE_ITEMS = [
       "output": "kip ling    KL\nleek cabbage  MR",
       "tip": "Start the letters as empty text: \"\"."
     },
-    "task": "Print the initials of {{s:\"ada lovelace\"}} in capitals with no spaces, as {{out:al}}.",
+    "task": "Set {{v:full_name}} to {{s:\"ada lovelace\"}}. Print the initials of {{v:full_name}} in capitals with no spaces, as {{out:al}}.",
     "expected": "al",
     "require": {
-      "re": /(?=[\s\S]*\[\s*0\s*\])(?=[\s\S]*\.upper\s*\(\s*\))/,
+      "re": /(?=[\s\S]*\bfull_name\s*=\s*["'])(?=[\s\S]*\[\s*0\s*\])(?=[\s\S]*\.upper\s*\(\s*\))/,
       "message": "Take word[0] and call .upper() on it."
     },
     "hint": "Split name, add word[0].upper() to letters for each word, then print letters."
@@ -941,10 +941,10 @@ export const PRACTICE_ITEMS = [
       "output": "words 3\nparsnip\ntomato\n2 unique",
       "tip": "A set has no order. sorted() gives you a list you can print and index."
     },
-    "task": "Print the unique words of {{s:\"apricot quince apricot fig quince\"}} in alphabetical order as a list, as {{out:['fig', 'apricot', 'quince']}}.",
-    "expected": "['fig', 'apricot', 'quince']",
+    "task": "Set {{v:text}} to {{s:\"apricot quince apricot fig quince\"}}. Print the unique words of {{v:text}} in alphabetical order as a list, as {{out:['apricot', 'fig', 'quince']}}.",
+    "expected": "['apricot', 'fig', 'quince']",
     "require": {
-      "re": /(?=[\s\S]*set\s*\()(?=[\s\S]*sorted\s*\()/,
+      "re": /(?=[\s\S]*\btext\s*=\s*["'])(?=[\s\S]*\bset\s*\()(?=[\s\S]*\bsorted\s*\()/,
       "message": "Drop the repeats with set() and put the result in sorted()."
     },
     "hint": "print(sorted(set(text.split())))."
@@ -1045,7 +1045,7 @@ export const PRACTICE_ITEMS = [
     "task": "Make a function {{fn:band}} that returns {{s:\"gold\"}} when the score is more than {{n:8}}, else {{s:\"silver\"}}. Make records called {{v:rows}} for three students whose names and scores you choose. Loop over the records and print one line per record with the name and band, then print the average score to one decimal after the word {{s:\"average\"}}. Use your own names and scores.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*def\s+band)(?=[\s\S]*for\s+\w+\s+in\s+rows)(?=[\s\S]*len\s*\(\s*rows\s*\))/,
+      "re": /(?=[\s\S]*\bdef\s+band\s*\(\s*\w+\s*\))(?=[\s\S]*["']gold["'])(?=[\s\S]*["']silver["'])(?=[\s\S]*\bfor\s+\w+\s+in\s+rows)(?=[\s\S]*\blen\s*\(\s*rows\s*\))/,
       "message": "Make band(score), loop over the rows and divide by len(rows) for the average."
     },
     "open": true

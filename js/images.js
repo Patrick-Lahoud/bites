@@ -24,8 +24,8 @@ export const IMAGES_ITEMS = [
     "expected": "shape: (5, 5)\nmin: 0 max: 240\nvalues: 25\nsaved: true",
     "hint": "Draw the picture with ax.imshow(). Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /imshow\s*\(/,
-      "message": "Draw the picture with ax.imshow()."
+      "re": /^(?=[\s\S]*\bpic\s*=\s*np\.array\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (pic), do the steps, draw with imshow, save with savefig and print the lines."
     }
   },
   {
@@ -53,8 +53,8 @@ export const IMAGES_ITEMS = [
     "expected": "middle row: [0, 160, 240, 160, 0]\ncorner: 0\nsaved: true",
     "hint": "Add a colour bar with fig.colorbar(). Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /colorbar\s*\(/,
-      "message": "Add a colour bar with fig.colorbar()."
+      "re": /^(?=[\s\S]*\bpic\s*=\s*np\.array\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (pic), do the steps, draw with imshow, save with savefig and print the lines."
     }
   },
   {
@@ -82,8 +82,8 @@ export const IMAGES_ITEMS = [
     "expected": "shape: (5, 5, 3)\nlayer means: 84.0 66.4 29.4\nsaved: true",
     "hint": "Take each colour layer with rgb[..., 0], rgb[..., 1] and rgb[..., 2]. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /rgb\s*\[\s*\.\.\.\s*,\s*0\s*\]/,
-      "message": "Take each colour layer with rgb[..., 0], rgb[..., 1] and rgb[..., 2]."
+      "re": /^(?=[\s\S]*\brgb\s*=\s*np\.(?:zeros|array)\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (rgb), do the steps, draw with imshow, save with savefig and print the lines."
     }
   },
   {
@@ -111,8 +111,8 @@ export const IMAGES_ITEMS = [
     "expected": "shape: (2, 2, 3)\ntop left: [255, 0, 0]\nbottom left: [0, 0, 255]\nteal last: true\nsaved: true",
     "hint": "Build the image with dtype=np.uint8. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /uint8/,
-      "message": "Build the image with dtype=np.uint8."
+      "re": /^(?=[\s\S]*\bsmall\s*=\s*np\.array\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (small), do the steps, draw with imshow, save with savefig and print the lines."
     }
   },
   {
@@ -140,8 +140,8 @@ export const IMAGES_ITEMS = [
     "expected": "",
     "hint": "Choose any small grid of grey numbers, display it with imshow, save it and print what it shows.",
     "require": {
-      "re": /(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
-      "message": "Draw with imshow, save with savefig and print a short line."
+      "re": /(?=[\s\S]*\bnp\.array\s*\()(?=[\s\S]*\.shape\b)(?=[\s\S]*\.mean\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Make a NumPy picture with np.array, print its shape and mean, draw it with imshow, save it with savefig and print a short line."
     },
     "open": true
   },
@@ -153,8 +153,8 @@ export const IMAGES_ITEMS = [
     "task": "Pick your own small grid of grey pixel values between {{n:0}} and {{n:255}} with {{fn:np.array}} (for example a {{n:4}} by {{n:4}} grid). Print its shape, min, max and mean rounded to one place, draw it in grey with {{fn:imshow}}, save it to memory with a savefig helper, close the figure, and print a saved flag and a closing line that says you built a picture from a grid of numbers.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*np\.array\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
-      "message": "Make a grey grid with np.array, print its stats, draw it with imshow and save it with your savefig helper."
+      "re": /(?=[\s\S]*np\.array\s*\()(?=[\s\S]*\.shape\b)(?=[\s\S]*\.min\s*\()(?=[\s\S]*\.max\s*\()(?=[\s\S]*\.mean\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Make a grey grid with np.array, print shape, min, max and mean, draw it with imshow, save it with savefig and print a closing line."
     },
     "open": true
   },
@@ -183,8 +183,8 @@ export const IMAGES_ITEMS = [
     "expected": "shape: (4, 5)\nheight: 4 width: 5\nmixed up shape: (5, 4)\nsaved: true",
     "hint": "Mix up the shape with transpose or .T. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /(?:\.T\b|transpose\s*\()/,
-      "message": "Mix up the shape with transpose or .T."
+      "re": /^(?=[\s\S]*\bshape_pic\s*=\s*np\.array\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (shape_pic), do the steps, draw with imshow, save with savefig and print the lines."
     }
   },
   {
@@ -212,8 +212,8 @@ export const IMAGES_ITEMS = [
     "expected": "shape: (5, 5, 3)\nheight: 5 width: 5 channels: 3\nsaved: true",
     "hint": "Read the channel count from rgb.shape[2]. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /shape\s*\[\s*2\s*\]/,
-      "message": "Read the channel count from rgb.shape[2]."
+      "re": /^(?=[\s\S]*\brgb\s*=\s*np\.(?:zeros|array)\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (rgb), do the steps, draw with imshow, save with savefig and print the lines."
     }
   },
   {
@@ -241,8 +241,8 @@ export const IMAGES_ITEMS = [
     "expected": "mean: 48.0\nscaled mean: 24.0\nsaved: true",
     "hint": "Scale by multiplying pic by 0.5. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /pic\s*\*\s*0\.5/,
-      "message": "Scale by multiplying pic by 0.5."
+      "re": /^(?=[\s\S]*\bpic\s*=\s*np\.array\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (pic), do the steps, draw with imshow, save with savefig and print the lines."
     }
   },
   {
@@ -270,8 +270,8 @@ export const IMAGES_ITEMS = [
     "expected": "row flip top-left: 0\ncol flip top-left: 50\nsame: false\nsaved: true",
     "hint": "Flip with np.flip() along axis 0 and axis 1. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /np\.flip\s*\(/,
-      "message": "Flip with np.flip() along axis 0 and axis 1."
+      "re": /^(?=[\s\S]*\bshape_pic\s*=\s*np\.array\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (shape_pic), do the steps, draw with imshow, save with savefig and print the lines."
     }
   },
   {
@@ -299,8 +299,8 @@ export const IMAGES_ITEMS = [
     "expected": "old shape: (4, 5) crop shape: (2, 3)\ncrop mean: 143.3\nsaved: true",
     "hint": "Crop with shape_pic[1:3, 1:4]. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /shape_pic\s*\[\s*1\s*:\s*3\s*,\s*1\s*:\s*4\s*\]/,
-      "message": "Crop with shape_pic[1:3, 1:4]."
+      "re": /^(?=[\s\S]*\bshape_pic\s*=\s*np\.array\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (shape_pic), do the steps, draw with imshow, save with savefig and print the lines."
     }
   },
   {
@@ -311,8 +311,8 @@ export const IMAGES_ITEMS = [
     "task": "Pick your own small 2D array {{v:shape_pic}} with {{fn:np.array}} of at least {{n:3}} rows and {{n:4}} columns. Flip both axes with {{fn:np.flip}}, then set {{v:crop}} to rows {{n:1}}:{{n:3}} and columns {{n:1}}:{{n:4}}. Print the original, flipped and crop shapes and the original and crop means rounded to one place, draw all three panels, save to memory with your savefig helper, and print the saved flag and a closing line about your flip and crop.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*np\.flip\s*\()(?=[\s\S]*\[\s*1\s*:\s*3\s*,\s*1\s*:\s*4\s*\])(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
-      "message": "Flip both axes with np.flip(), take the crop [1:3, 1:4], draw the panels and save with savefig."
+      "re": /(?=[\s\S]*np\.flip\s*\()(?=[\s\S]*\[\s*1\s*:\s*3\s*,\s*1\s*:\s*4\s*\])(?=[\s\S]*\.shape\b)(?=[\s\S]*\.mean\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Pick shape_pic with np.array, flip with np.flip, take crop [1:3, 1:4], print shapes and means, draw three panels, save and print your closing line."
     },
     "open": true
   },
@@ -341,8 +341,8 @@ export const IMAGES_ITEMS = [
     "expected": "colour shape: (5, 5, 3) grey shape: (5, 5)\ngrey mean: 67.4\ncenter grey: 176.1\nsaved: true",
     "hint": "Use the standard grey weights 0.299, 0.587 and 0.114. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /0\.299/,
-      "message": "Use the standard grey weights 0.299, 0.587 and 0.114."
+      "re": /^(?=[\s\S]*\brgb\s*=\s*np\.(?:zeros|array)\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (rgb), do the steps, draw with imshow, save with savefig and print the lines."
     }
   },
   {
@@ -370,8 +370,8 @@ export const IMAGES_ITEMS = [
     "expected": "center: 130\nblock sum: 1170\nblock mean: 130.0\nsaved: true",
     "hint": "Take the centre block with grey5[1:4, 1:4]. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /grey5\s*\[\s*1\s*:\s*4\s*,\s*1\s*:\s*4\s*\]/,
-      "message": "Take the centre block with grey5[1:4, 1:4]."
+      "re": /^(?=[\s\S]*\bgrey5\s*=\s*np\.array\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (grey5), do the steps, draw with imshow, save with savefig and print the lines."
     }
   },
   {
@@ -399,8 +399,8 @@ export const IMAGES_ITEMS = [
     "expected": "shape: (5, 5) center: 130.0\nmin: 30.0 max: 230.0\nsaved: true",
     "hint": "Pad the grid with np.pad() before adding the nine windows. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /np\.pad\s*\(/,
-      "message": "Pad the grid with np.pad() before adding the nine windows."
+      "re": /^(?=[\s\S]*\bgrey5\s*=\s*np\.array\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (grey5), do the steps, draw with imshow, save with savefig and print the lines."
     }
   },
   {
@@ -428,8 +428,8 @@ export const IMAGES_ITEMS = [
     "expected": "edge shape: (4, 4)\nedge mean: 30.0 max: 150\nsaved: true",
     "hint": "Take the absolute difference with np.abs(). Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /np\.abs\s*\(/,
-      "message": "Take the absolute difference with np.abs()."
+      "re": /^(?=[\s\S]*\bshape_pic\s*=\s*np\.array\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (shape_pic), do the steps, draw with imshow, save with savefig and print the lines."
     }
   },
   {
@@ -457,8 +457,8 @@ export const IMAGES_ITEMS = [
     "expected": "threshold white pixels\n20 5\n60 3\n120 1\nthreshold: 60 on: 3 off: 13\nbw mean: 47.8\nsaved: true",
     "hint": "Build the threshold table and make the threshold-60 map with edge > 60. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /(?=[\s\S]*DataFrame\s*\()(?=[\s\S]*edge\s*>\s*60)/,
-      "message": "Build the threshold table and make the threshold-60 map with edge > 60."
+      "re": /^(?=[\s\S]*\bshape_pic\s*=\s*np\.array\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (shape_pic), do the steps, draw with imshow, save with savefig and print the lines."
     }
   },
   {
@@ -469,8 +469,8 @@ export const IMAGES_ITEMS = [
     "task": "Build your own small colour picture {{v:rgb}} with {{fn:np.array}} of at least {{n:3}} by {{n:3}} by {{n:3}}, with values between {{n:0}} and {{n:255}}. Make {{v:grey}} with the standard weights {{n:0.299}}, {{n:0.587}} and {{n:0.114}}, {{v:blur}} with {{fn:np.pad}} and nine windows divided by {{n:9}}, and {{v:edge}} with {{fn:np.abs}} on the horizontal difference of {{v:blur}}. Print all three shapes and means rounded to one place, draw all three panels, save to memory with your savefig helper, and print the saved flag and a closing line about your grey, blur and edge steps.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*0\.299)(?=[\s\S]*np\.pad\s*\()(?=[\s\S]*np\.abs\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
-      "message": "Use the standard grey weights, np.pad and nine windows for blur, np.abs for edges, draw three panels and save with savefig."
+      "re": /(?=[\s\S]*0\.299)(?=[\s\S]*0\.587)(?=[\s\S]*0\.114)(?=[\s\S]*np\.pad\s*\()(?=[\s\S]*np\.abs\s*\()(?=[\s\S]*\.mean\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Build rgb with np.array, make grey with 0.299/0.587/0.114, blur with np.pad, edge with np.abs, print the means, draw three panels, save and print your closing line."
     },
     "open": true
   },
@@ -499,8 +499,8 @@ export const IMAGES_ITEMS = [
     "expected": "threshold white pixels\n20 5\n60 3\n120 1\nsaved: true",
     "hint": "Try the thresholds 20, 60 and 120 in a list. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /thresholds\s*=/,
-      "message": "Try the thresholds 20, 60 and 120 in a list."
+      "re": /^(?=[\s\S]*\bshape_pic\s*=\s*np\.array\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (shape_pic), do the steps, draw with imshow, save with savefig and print the lines."
     }
   },
   {
@@ -528,8 +528,8 @@ export const IMAGES_ITEMS = [
     "expected": "old shape: (4, 5) zoom shape: (8, 10)\nsaved: true",
     "hint": "Zoom with np.repeat() on both axes. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /np\.repeat\s*\(/,
-      "message": "Zoom with np.repeat() on both axes."
+      "re": /^(?=[\s\S]*\bshape_pic\s*=\s*np\.array\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (shape_pic), do the steps, draw with imshow, save with savefig and print the lines."
     }
   },
   {
@@ -557,8 +557,8 @@ export const IMAGES_ITEMS = [
     "expected": "old unique: 15 zoom unique: 15\nnew detail: 0\nblock equal: true\nsaved: true",
     "hint": "Compare unique values with np.unique(). Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /np\.unique\s*\(/,
-      "message": "Compare unique values with np.unique()."
+      "re": /^(?=[\s\S]*\bshape_pic\s*=\s*np\.array\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (shape_pic), do the steps, draw with imshow, save with savefig and print the lines."
     }
   },
   {
@@ -582,12 +582,12 @@ export const IMAGES_ITEMS = [
       "tip": "The photo has 18,000,000 numbers. A row of 6 numbers is 3,000,000 times smaller. That is millions of times, not a small step.",
       "output": "        thing  numbers\n    one photo 18000000\none table row        6\nratio: 3000000 thousands of times: True\nsaved: True"
     },
-    "task": "Count the numbers in a photo of shape {{n:3000}} by {{n:2000}} with {{n:3}} channels and in one table row of {{n:6}} values using {{fn:np.prod}}. Build a table with the two counts, print it with the ratio and the thousands check, draw a small picture, and print the saved flag.\nShow the output:\n{{out:thing numbers\\none photo 18000000\\none table row 6\\nratio: 3000000 thousands of times: true\\nsaved: true}}",
+    "task": "Store the photo shape 3000 by 2000 with 3 channels in {{v:photo_shape}} and the table row length {{n:6}} in {{v:row_numbers}}. Count the numbers with {{fn:np.prod}}, build the table, print it with the ratio and the thousands check, draw a small picture, and print the saved flag.\nShow the output:\n{{out:thing numbers\none photo 18000000\none table row 6\nratio: 3000000 thousands of times: true\nsaved: true}}",
     "expected": "thing numbers\none photo 18000000\none table row 6\nratio: 3000000 thousands of times: true\nsaved: true",
-    "hint": "Use np.prod() for the photo count and build the table. Use the demo as a guide and match every printed line shown.",
+    "hint": "Set photo_shape = np.array([3000, 2000, 3]) and row_numbers = 6, count with np.prod, build the table and print the lines. Use the demo as a guide.",
     "require": {
-      "re": /(?=[\s\S]*np\.prod\s*\()(?=[\s\S]*DataFrame\s*\()/,
-      "message": "Use np.prod() for the photo count and build the table."
+      "re": /^(?=[\s\S]*\bphoto_shape\s*=\s*np\.array\s*\()(?=[\s\S]*\brow_numbers\s*=)(?=[\s\S]*np\.prod\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (photo_shape and row_numbers), do the steps, draw with imshow, save with savefig and print the lines."
     }
   },
   {
@@ -615,8 +615,8 @@ export const IMAGES_ITEMS = [
     "expected": "flat length: 75 first six: [0, 0, 0, 0, 0, 0]\nmodel input shape: (1, 75) range: 0.0 1.0\nsaved: true",
     "hint": "Flatten with reshape(-1) and scale by 255. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /reshape\s*\(\s*-1\s*\)/,
-      "message": "Flatten with reshape(-1) and scale by 255."
+      "re": /^(?=[\s\S]*\brgb\s*=\s*np\.(?:zeros|array)\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (rgb), do the steps, draw with imshow, save with savefig and print the lines."
     }
   },
   {
@@ -627,8 +627,8 @@ export const IMAGES_ITEMS = [
     "task": "Pick your own small picture {{v:shape_pic}} with {{fn:np.array}} of at least {{n:3}} rows and {{n:3}} columns. Zoom it twice with {{fn:np.repeat}} and print the zoom shape. Pick your own photo width, height and channel count, and your own table row length; count their numbers with {{fn:np.prod}}, print a table line with the photo size and table row size, the ratio of photo numbers to table numbers, whether the photo has thousands of times more numbers than the table row, draw the original and zoom, save to memory with your savefig helper, and print the saved flag and a closing line about your zoom and photo size.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*np\.repeat\s*\()(?=[\s\S]*np\.prod\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
-      "message": "Zoom twice with np.repeat(), count numbers with np.prod(), draw both panels and save with savefig."
+      "re": /(?=[\s\S]*np\.repeat\s*\()(?=[\s\S]*np\.prod\s*\()(?=[\s\S]*\.shape\b)(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Pick shape_pic with np.array, zoom with np.repeat, count with np.prod, draw and save with savefig, then print your table line and closing line."
     },
     "open": true
   },
@@ -657,8 +657,8 @@ export const IMAGES_ITEMS = [
     "expected": "shape: (5, 5)\nmin: 0.0 max: 0.94 mean: 0.19\nsaved: true",
     "hint": "Scale the picture by dividing by 255. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /pic\s*\/\s*255/,
-      "message": "Scale the picture by dividing by 255."
+      "re": /^(?=[\s\S]*\bpic\s*=\s*np\.array\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (pic), do the steps, draw with imshow, save with savefig and print the lines."
     }
   },
   {
@@ -686,8 +686,8 @@ export const IMAGES_ITEMS = [
     "expected": "channels last: (5, 5, 3) channels first: (3, 5, 5)\ncoral layer same: true\nsaved: true",
     "hint": "Move the channel axis with np.transpose(). Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /np\.transpose\s*\(/,
-      "message": "Move the channel axis with np.transpose()."
+      "re": /^(?=[\s\S]*\brgb\s*=\s*np\.(?:zeros|array)\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (rgb), do the steps, draw with imshow, save with savefig and print the lines."
     }
   },
   {
@@ -715,8 +715,8 @@ export const IMAGES_ITEMS = [
     "expected": "method amber green azure\nstandard 0.299 0.587 0.114\nequal 0.333 0.333 0.333\nstandard mean: 67.4 equal mean: 59.9\nsaved: true",
     "hint": "Compare the standard weights with equal weights in a table. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /(?=[\s\S]*DataFrame\s*\()(?=[\s\S]*0\.299)/,
-      "message": "Compare the standard weights with equal weights in a table."
+      "re": /^(?=[\s\S]*\brgb\s*=\s*np\.(?:zeros|array)\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (rgb), do the steps, draw with imshow, save with savefig and print the lines."
     }
   },
   {
@@ -744,8 +744,8 @@ export const IMAGES_ITEMS = [
     "expected": "left-right shape: (4, 4) up-down shape: (3, 5)\nleft mean: 30.0 down mean: 78.0\nsaved: true",
     "hint": "Take absolute differences with np.abs() for both edge maps. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /np\.abs\s*\(/,
-      "message": "Take absolute differences with np.abs() for both edge maps."
+      "re": /^(?=[\s\S]*\bshape_pic\s*=\s*np\.array\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (shape_pic), do the steps, draw with imshow, save with savefig and print the lines."
     }
   },
   {
@@ -772,6 +772,10 @@ export const IMAGES_ITEMS = [
     "task": "Make your own 3 by 4 grey picture {{v:pic}} with whole numbers from {{n:0}} to {{n:255}}. Turn it into a table of whole numbers with {{fn:pd.DataFrame}} and print the table shape and the table. Draw the picture with {{fn:imshow}}, save it with {{fn:savefig}}, and print the saved flag. Then print one short sentence that says what your picture looks like.",
     "expected": "",
     "hint": "Try pic = np.array([[0, 40, 80, 120], [40, 200, 240, 120], [80, 120, 120, 40]]), then table = pd.DataFrame(pic.astype(int)), print(table.shape), print(table), and draw it with plt.imshow(pic, cmap=\"gray\").",
+    "require": {
+      "re": /^(?=[\s\S]*\bnp\.array\s*\()(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*\.shape\b)(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Make pic with np.array, turn it into a pd.DataFrame, print shape and table, draw with imshow, save with savefig, print the saved flag and a sentence."
+    },
     "intro": "Free choice: draw your own small grey picture and turn it into a Pandas table.",
     "open": true
   },
@@ -783,8 +787,8 @@ export const IMAGES_ITEMS = [
     "task": "Pick your own small grid of whole numbers between {{n:0}} and {{n:255}} with {{fn:np.array}} called {{v:pic}}. Scale it into zero to one with division by {{n:255}}, print the shape, min, max and mean rounded to two places, draw the original and scaled pictures, save to memory with your savefig helper, and print the saved flag and a closing line about your scaled image.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*\/\s*255)(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
-      "message": "Divide your grid by 255, print the new range and mean, draw both panels and save with savefig."
+      "re": /(?=[\s\S]*np\.array\s*\()(?=[\s\S]*\/\s*255)(?=[\s\S]*\.shape\b)(?=[\s\S]*\.min\s*\()(?=[\s\S]*\.max\s*\()(?=[\s\S]*\.mean\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Make pic with np.array, divide by 255, print shape, min, max and mean, draw both pictures, save with savefig, print the saved flag and a closing line."
     },
     "open": true
   },
@@ -813,8 +817,8 @@ export const IMAGES_ITEMS = [
     "expected": "max edge before: 160 after: 62.2\nstrong before: 2 after: 0\nblur lowers max edge: true\nsaved: true",
     "hint": "Use np.pad() for the blur and np.abs() for the edges. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /(?=[\s\S]*np\.pad\s*\()(?=[\s\S]*np\.abs\s*\()/,
-      "message": "Use np.pad() for the blur and np.abs() for the edges."
+      "re": /^(?=[\s\S]*\bpic\s*=\s*np\.array\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (pic), do the steps, draw with imshow, save with savefig and print the lines."
     }
   },
   {
@@ -842,8 +846,8 @@ export const IMAGES_ITEMS = [
     "expected": "crop shape: (2, 3) zoom shape: (4, 6)\ncrop mean: 143.3 zoom mean: 143.3\nsaved: true",
     "hint": "Crop shape_pic[1:3, 1:4] then zoom with np.repeat(). Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /(?=[\s\S]*shape_pic\s*\[\s*1\s*:\s*3\s*,\s*1\s*:\s*4\s*\])(?=[\s\S]*np\.repeat\s*\()/,
-      "message": "Crop shape_pic[1:3, 1:4] then zoom with np.repeat()."
+      "re": /^(?=[\s\S]*\bshape_pic\s*=\s*np\.array\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (shape_pic), do the steps, draw with imshow, save with savefig and print the lines."
     }
   },
   {
@@ -871,8 +875,8 @@ export const IMAGES_ITEMS = [
     "expected": "model row shape: (1, 75)\nfirst six: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]\nsaved: true",
     "hint": "Flatten with reshape(-1), scale by 255 and wrap in a DataFrame. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /(?=[\s\S]*reshape\s*\(\s*-1\s*\))(?=[\s\S]*DataFrame\s*\()/,
-      "message": "Flatten with reshape(-1), scale by 255 and wrap in a DataFrame."
+      "re": /^(?=[\s\S]*\brgb\s*=\s*np\.(?:zeros|array)\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (rgb), do the steps, draw with imshow, save with savefig and print the lines."
     }
   },
   {
@@ -896,12 +900,12 @@ export const IMAGES_ITEMS = [
       "tip": "18,000,000 divided by 6 is 3,000,000. Even a small 1000 by 1000 colour photo has 3,000,000 numbers, still far more than a row.",
       "output": "        thing  numbers\n   real photo 18000000\n  small photo  3000000\none table row        6\nreal / row: 3000000\nmore than thousands: True\nsaved: True"
     },
-    "task": "Compute the number of values in a real photo {{n:3000}} by {{n:2000}} with {{n:3}} channels, a small photo {{n:1000}} by {{n:1000}} with {{n:3}} channels, and one table row of {{n:6}} values. Build the table, print it with the ratio and thousands check, draw a small picture, and print the saved flag.\nShow the output:\n{{out:thing numbers\\nreal photo 18000000\\nsmall photo 3000000\\none table row 6\\nreal / row: 3000000\\nmore than thousands: true\\nsaved: true}}",
+    "task": "Set {{v:photo}} to the number of values in a real photo {{n:3000}} by {{n:2000}} with {{n:3}} channels (3000 * 2000 * 3), {{v:small_photo}} to the number of values in a small photo {{n:1000}} by {{n:1000}} with {{n:3}} channels (1000 * 1000 * 3), and {{v:row}} to {{n:6}}. Build the table, print it with the ratio and thousands check, draw a small picture, and print the saved flag.\nShow the output:\n{{out:thing numbers\nreal photo 18000000\nsmall photo 3000000\none table row 6\nreal / row: 3000000\nmore than thousands: true\nsaved: true}}",
     "expected": "thing numbers\nreal photo 18000000\nsmall photo 3000000\none table row 6\nreal / row: 3000000\nmore than thousands: true\nsaved: true",
-    "hint": "Count the photo numbers with a product and build the table. Use the demo as a guide and match every printed line shown.",
+    "hint": "Set photo = 3000 * 2000 * 3, small_photo = 1000 * 1000 * 3 and row = 6, build the table and print the lines. Use the demo as a guide.",
     "require": {
-      "re": /(?=[\s\S]*DataFrame\s*\()(?=[\s\S]*3000\s*\*\s*2000\s*\*\s*3)/,
-      "message": "Count the photo numbers with a product and build the table."
+      "re": /^(?=[\s\S]*\bphoto\s*=\s*3000\s*\*\s*2000\s*\*\s*3)(?=[\s\S]*\bsmall_photo\s*=\s*1000\s*\*\s*1000\s*\*\s*3)(?=[\s\S]*\brow\s*=\s*6)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (photo, small_photo and row), do the steps, draw with imshow, save with savefig and print the lines."
     }
   },
   {
@@ -929,8 +933,8 @@ export const IMAGES_ITEMS = [
     "expected": "drawn: (5, 5, 3) 59.9\ngrey: (5, 5) 67.4\nblur: (5, 5) 67.4\nedge: (5, 4) 37.3\nthreshold: (5, 4) 153.0\nsaved: true",
     "hint": "Use np.pad() for the blur, np.abs() for the edges and edge > 25 for the threshold. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /(?=[\s\S]*np\.pad\s*\()(?=[\s\S]*edge\s*>\s*25)/,
-      "message": "Use np.pad() for the blur, np.abs() for the edges and edge > 25 for the threshold."
+      "re": /^(?=[\s\S]*\brgb\s*=\s*np\.(?:zeros|array)\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (rgb), do the steps, draw with imshow, save with savefig and print the lines."
     }
   },
   {
@@ -941,8 +945,8 @@ export const IMAGES_ITEMS = [
     "task": "Build a 4 by 4 colour picture {{v:rgb}} with {{fn:np.array}}: put [{{n:240}}, {{n:40}}, {{n:20}}] at row {{n:0}} column {{n:0}}; [{{n:30}}, {{n:200}}, {{n:80}}] at row {{n:1}} column {{n:1}}; [{{n:40}}, {{n:80}}, {{n:230}}] at row {{n:2}} column {{n:2}}; [{{n:250}}, {{n:240}}, {{n:90}}] at row {{n:3}} column {{n:3}}; and [{{n:200}}, {{n:200}}, {{n:200}}] at row {{n:0}} column {{n:3}}. Other pixels stay black. Run the five steps: {{v:grey}} with the standard weights, {{v:blur}} with {{fn:np.pad}} and nine windows, {{v:edge}} with {{fn:np.abs}}, and {{v:bw}} with threshold {{n:30}} times {{n:255}}. Print the shape and mean brightness for each step, count bright pixels in {{v:bw}}, name thresholding as the easiest step, draw all five panels with {{fn:imshow}}, print the saved flag from {{fn:savefig}}, and end with the closing line shown below:\n{{out:drawn: (4, 4, 3) 44.6\\ngrey: (4, 4) 46.5\\nblur: (4, 4) 46.5\\nedge: (4, 3) 20.7\\nthreshold: (4, 3) 42.5\\nbright pixels: 2\\neasiest: thresholded\\nsaved: true\\nclosing: a diagonal glow turned into greys, blur and counted bright edges.}}",
     "expected": "drawn: (4, 4, 3) 44.6\ngrey: (4, 4) 46.5\nblur: (4, 4) 46.5\nedge: (4, 3) 20.7\nthreshold: (4, 3) 42.5\nbright pixels: 2\neasiest: thresholded\nsaved: true\nclosing: a diagonal glow turned into greys, blur and counted bright edges.",
     "require": {
-      "re": /(?=[\s\S]*np\.pad\s*\()(?=[\s\S]*edge\s*>\s*30)(?=[\s\S]*savefig\s*\()/,
-      "message": "Run all five steps with np.pad() and edge > 30, then save and print the closing line."
+      "re": /^(?=[\s\S]*\brgb\s*=\s*np\.(?:zeros|array)\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (rgb), do the steps, draw with imshow, save with savefig and print the lines."
     }
   },
   {
@@ -970,8 +974,8 @@ export const IMAGES_ITEMS = [
     "expected": "drawn: (5, 5, 3) 59.9\ngrey: (5, 5) 67.4\nblur: (5, 5) 67.4\nedge: (5, 4) 37.3\nthreshold: (5, 4) 153.0\nsaved: true",
     "hint": "Build the five forms with np.pad() and save all five panels. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /(?=[\s\S]*np\.pad\s*\()(?=[\s\S]*savefig\s*\()/,
-      "message": "Build the five forms with np.pad() and save all five panels."
+      "re": /^(?=[\s\S]*\brgb\s*=\s*np\.(?:zeros|array)\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (rgb), do the steps, draw with imshow, save with savefig and print the lines."
     }
   },
   {
@@ -999,8 +1003,8 @@ export const IMAGES_ITEMS = [
     "expected": "drawn: (5, 5, 3) 59.9\ngrey: (5, 5) 67.4\nblur: (5, 5) 67.4\nedge: (5, 4) 37.3\nthreshold: (5, 4) 153.0\neasiest: thresholded\nsaved: true",
     "hint": "Name thresholding as the easiest step and save the five panels. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /easiest:\s*thresholded/,
-      "message": "Name thresholding as the easiest step and save the five panels."
+      "re": /^(?=[\s\S]*\brgb\s*=\s*np\.(?:zeros|array)\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (rgb), do the steps, draw with imshow, save with savefig and print the lines."
     }
   },
   {
@@ -1028,8 +1032,8 @@ export const IMAGES_ITEMS = [
     "expected": "drawn: (5, 5, 3) 59.9\ngrey: (5, 5) 67.4\nblur: (5, 5) 67.4\nedge: (5, 4) 37.3\nthreshold: (5, 4) 153.0\nspread drawn: 93.5 grey: 90.0 blur: 41.1 edge: 15.4 threshold: 124.9\neasiest: thresholded\nsaved: true",
     "hint": "Compute each step spread with .std(). Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /\.std\s*\(/,
-      "message": "Compute each step spread with .std()."
+      "re": /^(?=[\s\S]*\brgb\s*=\s*np\.(?:zeros|array)\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (rgb), do the steps, draw with imshow, save with savefig and print the lines."
     }
   },
   {
@@ -1040,8 +1044,8 @@ export const IMAGES_ITEMS = [
     "task": "Build a 3 by 4 colour picture {{v:rgb}}: row 0 is [240,60,40] three times then [20,200,120]; row 1 is [30,180,220] twice then [250,240,80] twice; row 2 is [255,255,255], [90,60,200] twice, [10,10,10]. Make {{v:grey}} with the standard weights, print the drawn shape and mean and the grey mean. Crop {{v:grey}} rows 1:2 and columns 1:3, zoom twice with {{fn:np.repeat}}, print the crop mean and both shapes. Flatten {{v:rgb}} with {{fn:reshape}}, divide by 255, print the model row length and first six values rounded to 2 places. Blur {{v:grey}} with {{fn:np.pad}} and nine windows, make {{v:edge}} with {{fn:np.abs}}, print the count above 25. Draw four panels with {{fn:imshow}}, then print the saved flag from {{fn:savefig}}. End with this closing line: {{out:drawn: (3, 4, 3) 134.9\\ngrey: (3, 4) 136.3\\ncrop: (1, 2) 182.2\\nzoom: (2, 4)\\nmodel row: (36,) [0.94 0.24 0.16 0.94 0.24 0.16]\\nedges over 25: 2\\nsaved: true\\nclosing: a colour grid cropped, zoomed, flattened and edged in one report.}}",
     "expected": "drawn: (3, 4, 3) 134.9\ngrey: (3, 4) 136.3\ncrop: (1, 2) 182.2\nzoom: (2, 4)\nmodel row: (36,) [0.94 0.24 0.16 0.94 0.24 0.16]\nedges over 25: 2\nsaved: true\nclosing: a colour grid cropped, zoomed, flattened and edged in one report.",
     "require": {
-      "re": /(?=[\s\S]*np\.repeat\s*\()(?=[\s\S]*np\.pad\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*\.reshape\s*\()/,
-      "message": "Crop and zoom with np.repeat(), flatten with reshape(), blur with np.pad() and save the figure."
+      "re": /^(?=[\s\S]*\brgb\s*=\s*np\.(?:zeros|array)\s*\()(?=[\s\S]*imshow\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define the data with the same name as the task (rgb), do the steps, draw with imshow, save with savefig and print the lines."
     }
   }
 ];

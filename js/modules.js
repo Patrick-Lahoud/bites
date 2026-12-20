@@ -27,10 +27,10 @@ export const MODULES_ITEMS = [
       "output": "4.0",
       "tip": "You do not write the module. You import it and use what is inside."
     },
-    "task": "Import {{v:math}} and print the square root of {{n:64}} with {{fn:math.sqrt}}: {{out:8.0}}.",
+    "task": "Set {{v:side}} to {{n:64}}. Import {{v:math}} and print the square root of {{v:side}} with {{fn:math.sqrt}}: {{out:8.0}}.",
     "expected": "8.0",
     "require": {
-      "re": /import\s+math\b/,
+      "re": /(?=[\s\S]*import\s+math\b)(?=[\s\S]*\bside\b)(?=[\s\S]*math\.sqrt\s*\(\s*side\s*\))/,
       "message": "Start with import math."
     },
     "hint": "Start with import math, then print(math.sqrt(64))."
@@ -56,10 +56,10 @@ export const MODULES_ITEMS = [
       "output": "4\n5",
       "tip": "The dot means inside: math.floor is the floor name inside math."
     },
-    "task": "Import {{v:math}}. Print the floor of {{n:8.9}} with {{fn:math.floor}}, then the ceiling of {{n:8.1}} with {{fn:math.ceil}}: {{out:8\\n9}}.",
+    "task": "Set {{v:down}} to {{n:8.9}} and {{v:up}} to {{n:8.1}}. Import {{v:math}}. Print the floor of {{v:down}} with {{fn:math.floor}}, then the ceiling of {{v:up}} with {{fn:math.ceil}}: {{out:8\\n9}}.",
     "expected": "8\n9",
     "require": {
-      "re": /math\.floor/,
+      "re": /(?=[\s\S]*import\s+math\b)(?=[\s\S]*\bdown\b)(?=[\s\S]*\bup\b)(?=[\s\S]*math\.floor\s*\(\s*down\s*\))(?=[\s\S]*math\.ceil\s*\(\s*up\s*\))/,
       "message": "Use the dot: math.floor(8.9)."
     },
     "hint": "Use the dot: print(math.floor(8.9)) and print(math.ceil(8.1))."
@@ -85,10 +85,10 @@ export const MODULES_ITEMS = [
       "output": "9.0",
       "tip": "The brackets stay: sqrt(81) is a call. Only the module dot goes away."
     },
-    "task": "Bring {{v:ceil}} in from {{v:math}} with a from import line, then print the ceiling of {{n:3.2}} with {{fn:ceil}}: {{out:4}}.",
+    "task": "Set {{v:size}} to {{n:3.2}}. Bring {{v:ceil}} in from {{v:math}} with a from import line, then print the ceiling of {{v:size}} with {{fn:ceil}}: {{out:4}}.",
     "expected": "4",
     "require": {
-      "re": /from\s+math\s+import\s+ceil/,
+      "re": /(?=[\s\S]*from\s+math\s+import\s+ceil\b)(?=[\s\S]*\bsize\b)(?=[\s\S]*ceil\s*\(\s*size\s*\))/,
       "message": "Start with from math import ceil."
     },
     "hint": "Start with from math import ceil, then print(ceil(3.2))."
@@ -114,10 +114,10 @@ export const MODULES_ITEMS = [
       "output": "3\n7.0",
       "tip": "The alias is only for this file. The real name still works for other people."
     },
-    "task": "Import {{v:math}} as {{v:m}} and print the square root of {{n:81}} with {{fn:m.sqrt}}: {{out:9.0}}.",
+    "task": "Set {{v:side}} to {{n:81}}. Import {{v:math}} as {{v:m}} and print the square root of {{v:side}} with {{fn:m.sqrt}}: {{out:9.0}}.",
     "expected": "9.0",
     "require": {
-      "re": /import\s+math\s+as\s+m\b/,
+      "re": /(?=[\s\S]*import\s+math\s+as\s+m\b)(?=[\s\S]*\bside\b)(?=[\s\S]*m\.sqrt\s*\(\s*side\s*\))/,
       "message": "Use import math as m."
     },
     "hint": "Use import math as m, then print(m.sqrt(81))."
@@ -145,6 +145,10 @@ export const MODULES_ITEMS = [
     },
     "task": "Import at least three modules from the standard library ({{v:math}}, {{v:random}}, {{v:datetime}}, {{v:os}}, {{v:pathlib}}, {{v:collections}}). Print one short line that names the modules you picked.",
     "expected": "",
+    "require": {
+      "re": /(?=[\s\S]*(?:import\s+(?:math|random|datetime|os|pathlib|collections)\b[\s\S]*){3})(?=[\s\S]*print\s*\()/,
+      "message": "Import at least three standard library modules, then print a line about them."
+    },
     "hint": "Write three import lines, such as import math and import random, then print(\"my shelf has math and random\").",
     "intro": "A module is a toolbox of ready names. Python ships with many of them.",
     "open": true
@@ -183,10 +187,10 @@ export const MODULES_ITEMS = [
       "output": "9.0\n12.0",
       "tip": "pow(3, 2) is 3 times 3. sqrt(144) asks: what number times itself makes 144?"
     },
-    "task": "Import {{v:math}}. Use {{fn:math.pow}} to raise {{n:3}} to the power {{n:4}} and print it, then print the square root of {{n:225}} with {{fn:math.sqrt}}: {{out:81.0\\n15.0}}.",
+    "task": "Set {{v:base}} to {{n:3}}, {{v:power}} to {{n:4}} and {{v:side}} to {{n:225}}. Import {{v:math}}. Use {{fn:math.pow}} to raise {{v:base}} to the power {{v:power}} and print it, then print the square root of {{v:side}} with {{fn:math.sqrt}}: {{out:81.0\\n15.0}}.",
     "expected": "81.0\n15.0",
     "require": {
-      "re": /math\.pow\s*\(/,
+      "re": /(?=[\s\S]*import\s+math\b)(?=[\s\S]*math\.pow\s*\(\s*base\s*,\s*power\s*\))(?=[\s\S]*math\.sqrt\s*\(\s*side\s*\))/,
       "message": "Use math.pow(3, 4)."
     },
     "hint": "Use math.pow(3, 4) for the power and math.sqrt(225) for the root."
@@ -212,10 +216,10 @@ export const MODULES_ITEMS = [
       "output": "7\n8",
       "tip": "Both give whole numbers, not decimals. floor(5.0) stays 5."
     },
-    "task": "Import {{v:math}}. Print the floor of {{n:12.7}} with {{fn:math.floor}}, then the ceiling of {{n:12.2}} with {{fn:math.ceil}}: {{out:12\\n13}}.",
+    "task": "Set {{v:down}} to {{n:12.7}} and {{v:up}} to {{n:12.2}}. Import {{v:math}}. Print the floor of {{v:down}} with {{fn:math.floor}}, then the ceiling of {{v:up}} with {{fn:math.ceil}}: {{out:12\\n13}}.",
     "expected": "12\n13",
     "require": {
-      "re": /math\.floor\s*\(/,
+      "re": /(?=[\s\S]*import\s+math\b)(?=[\s\S]*math\.floor\s*\(\s*down\s*\))(?=[\s\S]*math\.ceil\s*\(\s*up\s*\))/,
       "message": "Use math.floor(12.7)."
     },
     "hint": "floor goes down to the whole number below; ceil goes up to the next whole number."
@@ -270,10 +274,10 @@ export const MODULES_ITEMS = [
       "output": "2",
       "tip": "Without seed(), each run picks a new number. With seed(1), this run always shows 2."
     },
-    "task": "Import {{v:random}}. Set the seed to {{n:9}} with {{fn:random.seed}}, then print a random whole number from {{n:1}} to {{n:20}} with {{fn:random.randint}}: {{out:15}}.",
+    "task": "Import {{v:random}}. Set {{v:seed}} to {{n:9}}, {{v:low}} to {{n:1}} and {{v:high}} to {{n:20}}. Call {{fn:random.seed}} with {{v:seed}}, then print a random whole number from {{v:low}} to {{v:high}} with {{fn:random.randint}}: {{out:15}}.",
     "expected": "15",
     "require": {
-      "re": /random\.seed\s*\(\s*9\s*\)/,
+      "re": /(?=[\s\S]*import\s+random\b)(?=[\s\S]*random\.seed\s*\(\s*seed\s*\))(?=[\s\S]*random\.randint\s*\(\s*low\s*,\s*high\s*\))/,
       "message": "Set the seed with random.seed(9)."
     },
     "hint": "Call random.seed(9), then print(random.randint(1, 20))."
@@ -299,10 +303,10 @@ export const MODULES_ITEMS = [
       "output": "leek",
       "tip": "The list stays the same. choice only reads it."
     },
-    "task": "Import {{v:random}}. Set the seed to {{n:11}}, then print {{fn:random.choice}} of the list holding {{s:\"leek\"}}, {{s:\"fennel\"}}, {{s:\"bake\"}} and {{s:\"soup\"}}: {{out:soup}}.",
+    "task": "Import {{v:random}}. Set {{v:seed}} to {{n:11}} and make {{v:names}} the list holding {{s:\"leek\"}}, {{s:\"fennel\"}}, {{s:\"bake\"}} and {{s:\"soup\"}}. Call {{fn:random.seed}} with {{v:seed}}, then print {{fn:random.choice}} of {{v:names}}: {{out:soup}}.",
     "expected": "soup",
     "require": {
-      "re": /random\.choice\s*\(/,
+      "re": /(?=[\s\S]*import\s+random\b)(?=[\s\S]*random\.seed\s*\(\s*seed\s*\))(?=[\s\S]*random\.choice\s*\(\s*names\s*\))/,
       "message": "Use random.choice on the list."
     },
     "hint": "Set random.seed(11), then print(random.choice(names))."
@@ -341,10 +345,10 @@ export const MODULES_ITEMS = [
       "output": "['cabbage', 'bake', 'beet']",
       "tip": "Do not write names = random.shuffle(names). shuffle gives None back and changes the list in place."
     },
-    "task": "Import {{v:random}}. Set the seed to {{n:7}}, shuffle the list holding {{s:\"beet\"}}, {{s:\"cabbage\"}} and {{s:\"bake\"}} with {{fn:random.shuffle}}, and print the list: {{out:['bake', 'beet', 'cabbage']}}.",
+    "task": "Import {{v:random}}. Set {{v:seed}} to {{n:7}} and make {{v:names}} the list holding {{s:\"beet\"}}, {{s:\"cabbage\"}} and {{s:\"bake\"}}. Call {{fn:random.seed}} with {{v:seed}}, shuffle {{v:names}} with {{fn:random.shuffle}}, and print the list: {{out:['bake', 'beet', 'cabbage']}}.",
     "expected": "['bake', 'beet', 'cabbage']",
     "require": {
-      "re": /random\.shuffle\s*\(/,
+      "re": /(?=[\s\S]*import\s+random\b)(?=[\s\S]*random\.seed\s*\(\s*seed\s*\))(?=[\s\S]*random\.shuffle\s*\(\s*names\s*\))/,
       "message": "Shuffle the list with random.shuffle(names)."
     },
     "hint": "Set random.seed(7), call random.shuffle(names), then print(names)."
@@ -370,10 +374,10 @@ export const MODULES_ITEMS = [
       "output": "2026-12-15\n2026",
       "tip": "date prints with dashes. The parts are numbers and stay whole."
     },
-    "task": "Use a from import line to bring {{v:date}} in from {{v:datetime}}. Make the date {{n:2027}}-{{n:1}}-{{n:9}} with {{fn:date}}, print it, then print its {{v:month}}: {{out:2027-01-09\\n1}}.",
+    "task": "Set {{v:year}} to {{n:2027}}, {{v:month}} to {{n:1}} and {{v:day}} to {{n:9}}. Use a from import line to bring {{v:date}} in from {{v:datetime}}. Make the date with {{fn:date}} from year, month and day, print it, then print its {{v:month}}: {{out:2027-01-09\\n1}}.",
     "expected": "2027-01-09\n1",
     "require": {
-      "re": /date\s*\(\s*2027\s*,\s*1\s*,\s*9\s*\)/,
+      "re": /(?=[\s\S]*from\s+datetime\s+import\s+date\b)(?=[\s\S]*date\s*\(\s*year\s*,\s*month\s*,\s*day\s*\))/,
       "message": "Make date(2027, 1, 9)."
     },
     "hint": "Use from datetime import date, then d = date(2027, 1, 9) and print d and d.month."
@@ -399,10 +403,10 @@ export const MODULES_ITEMS = [
       "output": "2026-12-25",
       "tip": "Use a minus sign to go back: start - timedelta(days=5)."
     },
-    "task": "Bring {{v:date}} and {{v:timedelta}} in from {{v:datetime}}. Start with the date {{n:2027}}-{{n:3}}-{{n:1}} made with {{fn:date}}, add {{n:15}} days with {{fn:timedelta}}, and print the new date: {{out:2027-03-16}}.",
+    "task": "Bring {{v:date}} and {{v:timedelta}} in from {{v:datetime}}. Set {{v:year}} to {{n:2027}}, {{v:month}} to {{n:3}}, {{v:day}} to {{n:1}} and {{v:extra}} to {{n:15}}. Start with the date made with {{fn:date}} from year, month and day, add {{v:extra}} days with {{fn:timedelta}}, and print the new date: {{out:2027-03-16}}.",
     "expected": "2027-03-16",
     "require": {
-      "re": /timedelta/,
+      "re": /(?=[\s\S]*from\s+datetime\s+import\s+date\s*,\s*timedelta\b)(?=[\s\S]*date\s*\(\s*year\s*,\s*month\s*,\s*day\s*\))(?=[\s\S]*timedelta\s*\(\s*(?:days\s*=\s*)?extra\s*\))/,
       "message": "Add days with timedelta(days=15)."
     },
     "hint": "Use date(2027, 3, 1) + timedelta(days=15) and print it."
@@ -431,7 +435,7 @@ export const MODULES_ITEMS = [
     "task": "Import {{v:date}} from {{v:datetime}}. Use {{fn:date}} to make {{n:2027}}-{{n:1}}-{{n:10}} and {{n:2027}}-{{n:2}}-{{n:1}}, then print the number of days between them: {{out:22}}.",
     "expected": "22",
     "require": {
-      "re": /\.days/,
+      "re": /(?=[\s\S]*from\s+datetime\s+import\s+date\b)(?=[\s\S]*date\s*\(\s*2027\s*,\s*1\s*,\s*10\s*\))(?=[\s\S]*date\s*\(\s*2027\s*,\s*2\s*,\s*1\s*\))(?=[\s\S]*\.days\b)(?=[\s\S]*-[^=\n]*)/,
       "message": "Read .days from the timedelta."
     },
     "hint": "Subtract the earlier date from the later date, then print the result.days."
@@ -460,7 +464,7 @@ export const MODULES_ITEMS = [
     "task": "Use a from import line to bring {{v:datetime}} in from {{v:datetime}}. Make {{fn:datetime}} for {{n:2027}}-{{n:4}}-{{n:5}} at hour {{n:16}} and minute {{n:7}}. Print it formatted with {{fn:strftime}} using {{s:\"%H:%M\"}}, then print its {{v:hour}}: {{out:16:07\\n16}}.",
     "expected": "16:07\n16",
     "require": {
-      "re": /strftime\s*\(\s*["']%H:%M["']\s*\)/,
+      "re": /(?=[\s\S]*from\s+datetime\s+import\s+datetime\b)(?=[\s\S]*datetime\s*\(\s*2027\s*,\s*4\s*,\s*5\s*,\s*16\s*,\s*7\s*\))(?=[\s\S]*strftime\s*\(\s*["']%H:%M["']\s*\))(?=[\s\S]*\.hour\b)/,
       "message": "Format the time with strftime(\"%H:%M\")."
     },
     "hint": "Make t = datetime(2027, 4, 5, 16, 7), then print(t.strftime(\"%H:%M\")) and print(t.hour)."
@@ -499,10 +503,10 @@ export const MODULES_ITEMS = [
       "output": "day.txt\n('notes/day', '.txt')",
       "tip": "splitext gives a pair: a name and an extension. The extension keeps its dot."
     },
-    "task": "Import {{v:os}}. Build the path {{s:\"data/report.csv\"}} with {{fn:os.path.join}} from {{s:\"data\"}} and {{s:\"report.csv\"}}. Print {{fn:os.path.basename}} of the path, then {{fn:os.path.splitext}}: {{out:report.csv\\n('data/report', '.csv')}}.",
+    "task": "Import {{v:os}}. Set {{v:folder}} to {{s:\"data\"}} and {{v:filename}} to {{s:\"report.csv\"}}. Build the path with {{fn:os.path.join}} from {{v:folder}} and {{v:filename}}. Print {{fn:os.path.basename}} of the path, then {{fn:os.path.splitext}}: {{out:report.csv\\n('data/report', '.csv')}}.",
     "expected": "report.csv\n('data/report', '.csv')",
     "require": {
-      "re": /os\.path\.splitext/,
+      "re": /(?=[\s\S]*import\s+os\b)(?=[\s\S]*os\.path\.join\s*\(\s*folder\s*,\s*filename\s*\))(?=[\s\S]*os\.path\.basename\s*\()(?=[\s\S]*os\.path\.splitext\s*\()/,
       "message": "Use os.path.splitext(path)."
     },
     "hint": "path = os.path.join(\"data\", \"report.csv\"); print(os.path.basename(path)); print(os.path.splitext(path))."
@@ -528,10 +532,10 @@ export const MODULES_ITEMS = [
       "output": "True\nTrue",
       "tip": "exists() works for files and folders. isdir() is True only for a folder."
     },
-    "task": "Import {{v:os}}. Make the folder {{s:\"work/logs\"}} and write {{s:\"ok\"}} to {{s:\"work/logs/app.txt\"}}. Print {{fn:os.path.exists}} for that file, then for {{s:\"work/missing.txt\"}}: {{out:true\\nfalse}}.",
+    "task": "Import {{v:os}}. Set {{v:folder}} to {{s:\"work/logs\"}}, {{v:filename}} to {{s:\"app.txt\"}} and {{v:other}} to {{s:\"work/missing.txt\"}}. Make the folder and write {{s:\"ok\"}} to the file inside it. Print {{fn:os.path.exists}} for that file, then for {{v:other}}: {{out:true\\nfalse}}.",
     "expected": "true\nfalse",
     "require": {
-      "re": /os\.path\.exists/,
+      "re": /(?=[\s\S]*import\s+os\b)(?=[\s\S]*os\.makedirs\s*\()(?=[\s\S]*\bfolder\b)(?=[\s\S]*\bfilename\b)(?=[\s\S]*os\.path\.exists\s*\(\s*other\s*\))/,
       "message": "Check both paths with os.path.exists."
     },
     "hint": "os.makedirs(\"work/logs\", exist_ok=True), write the file, then print os.path.exists for both paths."
@@ -557,10 +561,10 @@ export const MODULES_ITEMS = [
       "output": "notes/day.txt\nday.txt\nday\n.txt\nnotes",
       "tip": "p.name keeps the extension. p.stem drops it. p.suffix is the extension alone."
     },
-    "task": "Bring {{v:Path}} in from {{v:pathlib}}. Use {{fn:Path}} on {{s:\"logs\"}} and join {{s:\"app.log\"}} with the / operator to build {{v:gadget}}. Print {{v:gadget.name}}, {{v:gadget.stem}} and {{v:gadget.suffix}}: {{out:app.log\\napp\\n.log}}.",
+    "task": "Bring {{v:Path}} in from {{v:pathlib}}. Set {{v:folder}} to {{s:\"logs\"}} and {{v:filename}} to {{s:\"app.log\"}}. Use {{fn:Path}} on {{v:folder}} and join {{v:filename}} with the / operator to build {{v:gadget}}. Print {{v:gadget.name}}, {{v:gadget.stem}} and {{v:gadget.suffix}}: {{out:app.log\\napp\\n.log}}.",
     "expected": "app.log\napp\n.log",
     "require": {
-      "re": /Path\s*\(/,
+      "re": /(?=[\s\S]*from\s+pathlib\s+import\s+Path\b)(?=[\s\S]*Path\s*\(\s*folder\s*\)\s*\/\s*filename\b)(?=[\s\S]*\.name\b)(?=[\s\S]*\.stem\b)(?=[\s\S]*\.suffix\b)/,
       "message": "Build the path with Path(\"logs\") / \"app.log\"."
     },
     "hint": "from pathlib import Path; gadget = Path(\"logs\") / \"app.log\"; print gadget.name, gadget.stem and gadget.suffix."
@@ -586,10 +590,10 @@ export const MODULES_ITEMS = [
       "output": "carrot",
       "tip": "write_text makes a new file or replaces the old text, like the mode \"w\"."
     },
-    "task": "Bring {{v:Path}} in from {{v:pathlib}}. Use {{fn:Path}} on {{s:\"data\"}} and join {{s:\"list.txt\"}} with the / operator to build {{v:widget}}, then make its folder with {{fn:p.parent.mkdir}}. Write {{s:\"pumpkin\"}} with {{fn:p.write_text}}, then print {{fn:p.read_text}}: {{out:pumpkin}}.",
+    "task": "Bring {{v:Path}} in from {{v:pathlib}}. Set {{v:folder}} to {{s:\"data\"}}, {{v:filename}} to {{s:\"list.txt\"}} and {{v:word}} to {{s:\"pumpkin\"}}. Use {{fn:Path}} on {{v:folder}} and join {{v:filename}} with the / operator to build {{v:widget}}, then make its folder with {{v:widget.parent.mkdir}}. Write {{v:word}} with {{v:widget.write_text}}, then print {{v:widget.read_text}}: {{out:pumpkin}}.",
     "expected": "pumpkin",
     "require": {
-      "re": /(?=[\s\S]*Path\s*\()(?=[\s\S]*\.write_text\s*\()(?=[\s\S]*\.read_text\s*\()/,
+      "re": /(?=[\s\S]*from\s+pathlib\s+import\s+Path\b)(?=[\s\S]*Path\s*\(\s*folder\s*\)\s*\/\s*filename\b)(?=[\s\S]*\.write_text\s*\(\s*word\s*\))(?=[\s\S]*\.read_text\s*\()/,
       "message": "Use Path(...) / ..., widget.write_text and widget.read_text."
     },
     "hint": "widget = Path(\"data\") / \"list.txt\"; widget.parent.mkdir(exist_ok=True); widget.write_text(\"pumpkin\"); print(widget.read_text())."
@@ -686,10 +690,10 @@ export const MODULES_ITEMS = [
       "output": "1\n0",
       "tip": "Reading a missing key also makes it, with 0. That is why the last line prints 0."
     },
-    "task": "Bring {{v:defaultdict}} in from {{v:collections}}. Make {{v:crate}} with {{fn:defaultdict}} and {{v:int}}. Add {{n:3}} to {{v:crate}} for the key {{s:\"veg\"}}. Print the value for {{s:\"veg\"}}, then for {{s:\"fruit\"}}: {{out:3\\n0}}.",
+    "task": "Bring {{v:defaultdict}} in from {{v:collections}}. Make {{v:crate}} with {{fn:defaultdict}} and {{v:int}}. Set {{v:key}} to {{s:\"veg\"}}, {{v:other}} to {{s:\"fruit\"}} and {{v:amount}} to {{n:3}}. Add {{v:amount}} to {{v:crate}} for the key {{v:key}}. Print the value for {{v:key}}, then for {{v:other}}: {{out:3\\n0}}.",
     "expected": "3\n0",
     "require": {
-      "re": /defaultdict\s*\(\s*int\s*\)/,
+      "re": /(?=[\s\S]*from\s+collections\s+import\s+defaultdict\b)(?=[\s\S]*defaultdict\s*\(\s*int\s*\))(?=[\s\S]*crate\s*\[\s*key\s*\][\s\S]*\bamount\b)/,
       "message": "Make the dictionary with defaultdict(int)."
     },
     "hint": "crate = defaultdict(int); crate[\"veg\"] = crate[\"veg\"] + 3; print both keys."
@@ -715,10 +719,10 @@ export const MODULES_ITEMS = [
       "output": "3 4\nPoint(x=3, y=4)",
       "tip": "A namedtuple value still prints like a tuple, with the field names shown."
     },
-    "task": "Bring {{v:namedtuple}} in from {{v:collections}}. Make {{v:Book}} with {{fn:namedtuple}} using the name {{s:\"Book\"}} and the fields {{s:\"title\"}} and {{s:\"pages\"}}. Create {{v:book}} as a {{v:Book}} holding {{s:\"fennel\"}} and {{n:12}}. Print {{v:book.title}} and {{v:book.pages}}, then print {{v:book}}: {{out:fennel 12\\nbook(title='fennel', pages=12)}}.",
+    "task": "Bring {{v:namedtuple}} in from {{v:collections}}. Set {{v:title}} to {{s:\"fennel\"}} and {{v:pages}} to {{n:12}}. Make {{v:Book}} with {{fn:namedtuple}} using the name {{s:\"Book\"}} and the fields {{s:\"title\"}} and {{s:\"pages\"}}. Create {{v:book}} as a {{v:Book}} holding {{v:title}} and {{v:pages}}. Print {{v:book.title}} and {{v:book.pages}}, then print {{v:book}}: {{out:fennel 12\\nbook(title='fennel', pages=12)}}.",
     "expected": "fennel 12\nbook(title='fennel', pages=12)",
     "require": {
-      "re": /namedtuple\s*\(/,
+      "re": /(?=[\s\S]*from\s+collections\s+import\s+namedtuple\b)(?=[\s\S]*namedtuple\s*\(\s*["']Book["'])(?=[\s\S]*Book\s*\(\s*title\s*,\s*pages\s*\))/,
       "message": "Make the type with namedtuple(\"Book\", [\"title\", \"pages\"])."
     },
     "hint": "Book = namedtuple(\"Book\", [\"title\", \"pages\"]); book = Book(\"fennel\", 12); print book.title, book.pages and book."
@@ -877,7 +881,7 @@ export const MODULES_ITEMS = [
     "task": "Print {{v:__name__}}. Then use a main guard so the program also prints {{s:\"started\"}}: {{out:__main__\\nstarted}}.",
     "expected": "__main__\nstarted",
     "require": {
-      "re": /__name__\s*==\s*["']__main__["']/,
+      "re": /(?=[\s\S]*print\s*\(\s*__name__\s*\))(?=[\s\S]*__name__\s*==\s*["']__main__["'])(?=[\s\S]*print\s*\(\s*["']started["']\s*\))/,
       "message": "Write the guard with __name__ == \"__main__\"."
     },
     "hint": "print(__name__), then if __name__ == \"__main__\": with an indented print(\"started\")."
@@ -903,10 +907,10 @@ export const MODULES_ITEMS = [
       "output": "hello chard",
       "tip": "The dot path reads from outside to inside: pack is the folder, words is the file."
     },
-    "task": "Make the package folder {{s:\"bag\"}} with an empty {{s:\"bag/__init__.py\"}} and a file {{s:\"bag/items.py\"}} holding a function named {{fn:total}} that returns {{n:3}}. Import {{v:bag.items}} and print the result of {{fn:bag.items.total}}: {{out:3}}.",
+    "task": "Set {{v:number}} to {{n:3}}. Make the package folder {{s:\"bag\"}} with an empty {{s:\"bag/__init__.py\"}} and a file {{s:\"bag/items.py\"}} holding a function named {{fn:total}} that returns {{v:number}}. Import {{v:bag.items}} and print the result of {{fn:bag.items.total}}: {{out:3}}.",
     "expected": "3",
     "require": {
-      "re": /import\s+bag\.items/,
+      "re": /(?=[\s\S]*import\s+bag\.items\b)(?=[\s\S]*\bnumber\b)/,
       "message": "Import the module with import bag.items."
     },
     "hint": "Make bag and bag/__init__.py, write def total(): return 3 into bag/items.py, then import bag.items and print(bag.items.total())."
@@ -948,7 +952,7 @@ export const MODULES_ITEMS = [
     "task": "Write {{s:\"home.py\"}} with a main guard that prints {{s:\"run directly\"}}. Import {{v:home}} and print {{v:home.__name__}}: {{out:home}}.",
     "expected": "home",
     "require": {
-      "re": /(?=[\s\S]*import\s+home\b)(?=[\s\S]*__name__\s*==\s*["']__main__["'])/,
+      "re": /(?=[\s\S]*import\s+home\b)(?=[\s\S]*__name__\s*==\s*["']__main__["'])(?=[\s\S]*print\s*\(\s*home\.__name__\s*\))/,
       "message": "Write the main guard and import the file with import home."
     },
     "hint": "Write the guard lines with f.write, then import home and print(home.__name__)."
@@ -1032,10 +1036,10 @@ export const MODULES_ITEMS = [
       "output": "Return the square root of x.\ndocs.python.org/3/library/math.html",
       "tip": "The docs page for a module follows a simple address: docs.python.org/3/library/ and the module name with .html."
     },
-    "task": "Import {{v:math}}. Print the docs for {{fn:math.pow}} from {{v:math.pow.__doc__}}, then print the address {{s:\"docs.python.org/3/library/math.html\"}}: {{out:return x**y (x to the power of y).\\ndocs.python.org/3/library/math.html}}.",
+    "task": "Set {{v:link}} to {{s:\"docs.python.org/3/library/math.html\"}}. Import {{v:math}}. Print the docs for {{fn:math.pow}} from {{v:math.pow.__doc__}}, then print the address {{v:link}}: {{out:return x**y (x to the power of y).\\ndocs.python.org/3/library/math.html}}.",
     "expected": "return x**y (x to the power of y).\ndocs.python.org/3/library/math.html",
     "require": {
-      "re": /__doc__/,
+      "re": /(?=[\s\S]*import\s+math\b)(?=[\s\S]*math\.pow\.__doc__)(?=[\s\S]*print\s*\(\s*link\s*\))/,
       "message": "Put .__doc__ after math.pow."
     },
     "hint": "print(math.pow.__doc__) then print(\"docs.python.org/3/library/math.html\")."
@@ -1048,7 +1052,7 @@ export const MODULES_ITEMS = [
     "task": "Write {{s:\"voice.py\"}} with a function named {{fn:shout}} that takes {{v:word}} and returns it in capitals, a list {{v:tools}} holding at least two words of your choice, and a main guard that prints {{s:\"direct run\"}} when run directly. Import {{v:voice}}, import {{v:math}}, and bring {{v:Counter}} in from {{v:collections}}. Pick your own words and decimal. Print {{fn:voice.shout}} on your word after {{s:\"shout:\"}}, the floor of your decimal with {{fn:math.floor}} after {{s:\"floor:\"}}, the top {{n:1}} from a {{fn:Counter}} of a list of your own words after {{s:\"top:\"}}, and {{fn:voice.__name__}} after {{s:\"module:\"}}.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*def\s+shout\s*\()(?=[\s\S]*__name__\s*==\s*\\?["']__main__\\?["'])(?=[\s\S]*import\s+voice\b)(?=[\s\S]*Counter\s*\()(?=[\s\S]*math\.floor\s*\()/,
+      "re": /(?=[\s\S]*def\s+shout\s*\()(?=[\s\S]*__name__\s*==\s*\\?["']__main__\\?["'])(?=[\s\S]*import\s+voice\b)(?=[\s\S]*voice\.shout\s*\()(?=[\s\S]*Counter\s*\()(?=[\s\S]*math\.floor\s*\()/,
       "message": "Write voice.py with shout, tools and a main guard; import voice, then use Counter and math.floor."
     },
     "open": true

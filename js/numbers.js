@@ -593,7 +593,7 @@ export const NUMBERS_ITEMS = [
     "expected": "-11 // 5: -3 -11 % 5: 4\n11 // -5: -3 11 % -5: -4\ncheck: -11",
     "hint": "Floor division goes down to the next whole number. The remainder then keeps the identity true.",
     "require": {
-      "re": /-\s*11\s*\/\/\s*5[\s\S]*11\s*\/\/\s*-\s*5[\s\S]*check/,
+      "re": /^(?=[\s\S]*-\s*11\s*\/\/\s*5\s*(?:[,)\n]|$))(?=[\s\S]*-\s*11\s*%\s*5\s*(?:[,)\n]|$))(?=[\s\S]*11\s*\/\/\s*-\s*5\s*(?:[,)\n]|$))(?=[\s\S]*11\s*%\s*-\s*5\s*(?:[,)\n]|$))(?=[\s\S]*\bcheck\b)(?=[\s\S]*check[\s\S]*(?:\*\s*5\s*\+|5\s*\*\s*\w+\s*\+))/,
       "message": "Show floor division and remainder with negative values, then check the identity."
     }
   },

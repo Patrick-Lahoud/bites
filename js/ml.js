@@ -158,8 +158,8 @@ export const ML_ITEMS = [
     "task": "Pick your own four bed counts and four sack counts. Make {{v:beds}} and {{v:sacks}} with {{fn:np.array}}, print them after {{s:\"beds:\"}} and {{s:\"sacks:\"}}. Build {{v:table}} = {{fn:pd.DataFrame}} with columns {{s:\"beds\"}} and {{s:\"sacks\"}}, then print the table. Draw a scatter of {{v:sacks}} against {{v:beds}}, save it to a PNG file name you choose with {{fn:plt.savefig}}, close the figure, and print the saved file name after {{s:\"saved:\"}}.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*plt\.scatter\s*\()(?=[\s\S]*plt\.savefig\s*\([^)]*\.png)(?=[\s\S]*plt\.close\s*\()/,
-      "message": "Use pd.DataFrame, plt.scatter(), plt.savefig() to a PNG and plt.close()."
+      "re": /(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*plt\.scatter\s*\()(?=[\s\S]*plt\.savefig\s*\([^)]*\.png)(?=[\s\S]*plt\.close\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Use pd.DataFrame, plt.scatter(), plt.savefig() to a PNG and plt.close(), and print the results.",
     },
     "open": true
   },
@@ -316,8 +316,8 @@ export const ML_ITEMS = [
     "task": "Pick your own four crate counts and four costs for {{v:crates}} and {{v:cost}} with {{fn:np.array}}. Pick a guess slope and intercept, then print the mean squared error of that guess after {{s:\"guess error:\"}} rounded to {{n:2}} places. Fit the least squares slope and intercept, then print {{s:\"slope:\"}}, {{s:\"intercept:\"}} and {{s:\"fit error:\"}} rounded to {{n:2}} places. Draw the points with {{fn:plt.scatter}} and the fitted line with {{fn:plt.plot}}, save the chart to a PNG file name you choose, close the figure, and print the saved receipt after {{s:\"saved:\"}}.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*\*\*\s*2)(?=[\s\S]*plt\.scatter\s*\()(?=[\s\S]*plt\.plot\s*\()(?=[\s\S]*savefig\s*\([^)]*\.png)/,
-      "message": "Use squared error with ** 2, plt.scatter(), plt.plot() and savefig() to a PNG."
+      "re": /(?=[\s\S]*\*\*\s*2)(?=[\s\S]*\.mean\s*\(|np\.mean\s*\(|\.sum\s*\(\))(?=[\s\S]*plt\.scatter\s*\()(?=[\s\S]*plt\.plot\s*\()(?=[\s\S]*savefig\s*\([^)]*\.png)(?=[\s\S]*print\s*\()/,
+      "message": "Compute mean squared errors, fit the line, draw plt.scatter and plt.plot, save the PNG and print the results.",
     },
     "open": true
   },
@@ -400,12 +400,12 @@ export const ML_ITEMS = [
       "tip": "The seed makes the split the same every run. The test rows are kept aside, like a practice exam you only open at the end.",
       "output": "order: [8 0 7 1 3 6 2 4 5 9]\ntrain idx: [8 0 7 1 3 6 2 4]\ntest idx: [5 9]\ntrain rows: 8 test rows: 2\nall rows used once: True"
     },
-    "task": "Make {{v:yards}} = {{fn:np.arange}}({{n:1}}, {{n:9}}) and {{v:prices}} = {{fn:np.array}}([{{n:30}}, {{n:38}}, {{n:47}}, {{n:55}}, {{n:64}}, {{n:73}}, {{n:81}}, {{n:90}}]). Make {{v:rng}} = {{fn:np.random.default_rng}}({{n:3}}), set {{v:order}} = {{fn:rng.permutation}}({{fn:len}}({{v:yards}})), {{v:split}} = {{fn:int}}({{fn:len}}({{v:yards}}) * {{n:0.75}}), {{v:train_idx}} = {{v:order}}[:{{v:split}}] and {{v:test_idx}} = {{v:order}}[{{v:split}}:]. Print the order, both index lists, both row counts, and whether every row appears once. Print exactly: {{out:order: [6 7 2 1 4 5 3 0]\\ntrain idx: [6 7 2 1 4 5]\\ntest idx: [3 0]\\ntrain rows: 6 test rows: 2\\nall rows used once: true}}.",
-    "expected": "order: [6 7 2 1 4 5 3 0]\ntrain idx: [6 7 2 1 4 5]\ntest idx: [3 0]\ntrain rows: 6 test rows: 2\nall rows used once: true",
+    "task": "Make {{v:yards}} = {{fn:np.arange}}({{n:1}}, {{n:9}}) and {{v:prices}} = {{fn:np.array}}([{{n:30}}, {{n:38}}, {{n:47}}, {{n:55}}, {{n:64}}, {{n:73}}, {{n:81}}, {{n:90}}]). Make {{v:rng}} = {{fn:np.random.default_rng}}({{n:3}}), set {{v:order}} = {{fn:rng.permutation}}({{fn:len}}({{v:yards}})), {{v:split}} = {{fn:int}}({{fn:len}}({{v:yards}}) * {{n:0.75}}), {{v:train_idx}} = {{v:order}}[:{{v:split}}] and {{v:test_idx}} = {{v:order}}[{{v:split}}:]. Print the order, both index lists, both row counts, and whether every row appears once. Print exactly: {{out:order: [6 7 2 1 4 5 3 0]\\ntrain idx: [6 7 2 1 4 5]\\ntest idx: [3 0]\\ntrain rows: 6\ntest rows: 2\\nall rows used once: true}}.",
+    "expected": "order: [6 7 2 1 4 5 3 0]\ntrain idx: [6 7 2 1 4 5]\ntest idx: [3 0]\ntrain rows: 6\ntest rows: 2\nall rows used once: true",
     "hint": "Use seed 3, shuffle the eight row numbers, split at 75 percent, and print the order, both index lists, both counts and the used-once check.",
     "require": {
-      "re": /rng\.permutation\s*\(/,
-      "message": "Shuffle the row numbers with rng.permutation(...)."
+      "re": /(?=[\s\S]*\byards\s*=\s*np\.arange\s*\([\s\S]*prices\s*=\s*np\.array\s*\()(?=[\s\S]*default_rng\s*\(\s*3\s*\))(?=[\s\S]*order\s*=\s*rng\.permutation\s*\(\s*len\s*\(\s*yards\s*\)\s*\))(?=[\s\S]*split\s*=)(?=[\s\S]*train_idx\s*=)(?=[\s\S]*test_idx\s*=)(?=[\s\S]*print\s*\()/,
+      "message": "Make yards and prices, seed rng = np.random.default_rng(3), permute len(yards), split into train_idx and test_idx, and print the counts and check.",
     }
   },
   {
@@ -474,8 +474,8 @@ export const ML_ITEMS = [
     "task": "Pick your own number of plots from {{n:8}} to {{n:16}} and your own apple counts for them. Use {{v:plots}} = {{fn:np.arange}} starting at {{n:1}} for your plot count and {{v:apples}} with {{fn:np.array}} for your counts. Pick a seed, set {{v:rng}} = {{fn:np.random.default_rng}} and split with {{fn:rng.permutation}} using a training share you choose. Fit a line on the train rows, print its slope rounded to {{n:2}} places and its predicted apple count for a plot number you choose. Score the test rows and print the test row count and test error rounded to {{n:2}} places.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*default_rng\s*\()(?=[\s\S]*permutation\s*\()(?=[\s\S]*\.mean\s*\()/,
-      "message": "Split with default_rng and rng.permutation(), then fit with the mean and slope formula."
+      "re": /(?=[\s\S]*default_rng\s*\()(?=[\s\S]*permutation\s*\()(?=[\s\S]*\.mean\s*\(|np\.mean\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Seed rng, split with rng.permutation, fit the line, compute the mean errors, and print.",
     },
     "open": true
   },
@@ -503,8 +503,8 @@ export const ML_ITEMS = [
     "expected": "",
     "hint": "For example, use weights 100, 110, 120, 200, 210, 220 with quince and peach, and a new weight of 150.",
     "require": {
-      "re": /(?=[\s\S]*labels\s*=\s*np\.array)(?=[\s\S]*print\s*\()/,
-      "message": "Store your labels in a NumPy array and print the three lines."
+      "re": /(?=[\s\S]*np\.array\s*\()(?=[\s\S]*labels\s*=\s*np\.array)(?=[\s\S]*weights\s*=\s*np\.array)(?=[\s\S]*print\s*\()/,
+      "message": "Make weights and labels with np.array, pick a new weight and print them.",
     },
     "task": "Choose two fruits you like. Make {{v:weights}} with {{fn:np.array}} holding three small weights and three large weights in grams, and make a matching {{v:labels}} array with your two fruit names. Pick a middle {{v:new_weight}}. Print {{s:\"features:\"}}, {{v:weights}}, {{s:\"labels:\"}}, {{v:labels}}, and {{s:\"new weight:\"}}, {{v:new_weight}}. Any two sensible fruit names are accepted.",
     "open": true
@@ -633,8 +633,8 @@ export const ML_ITEMS = [
     "task": "Pick your own six bikes, each with two numbers and a type label, and two new bikes to look up. Put the bike rows in {{v:bikes}} = {{fn:np.array}}, the labels in {{v:types}} = {{fn:np.array}}, and your two queries in {{v:queries}} = {{fn:np.array}}. Compute the distance from each query to every bike with {{fn:np.sqrt}} and a sum of squared differences along axis {{n:2}}, then find the closest index for each query with {{fn:np.argmin}} along axis {{n:1}}. Set {{v:predictions}} = {{v:types}}[{{v:closest}}] and print the rounded distance table, the closest indices and the predictions.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*sum\s*\(\s*axis\s*=\s*2\s*\))(?=[\s\S]*np\.argmin\s*\([^)]*axis\s*=\s*1)/,
-      "message": "Use sum(axis=2) for distances and np.argmin(..., axis=1)."
+      "re": /(?=[\s\S]*sum\s*\(\s*axis\s*=\s*2\s*\))(?=[\s\S]*np\.argmin\s*\([^)]*axis\s*=\s*1)(?=[\s\S]*np\.sqrt\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Compute distances with np.sqrt and a sum along axis 2, find closest with np.argmin along axis 1, and print.",
     },
     "open": true
   },
@@ -791,8 +791,8 @@ export const ML_ITEMS = [
     "task": "Pick your own three training values and two test values for {{v:y_train}} and {{v:y_test}} with {{fn:np.array}}. Build the mean baseline with {{fn:np.full}} and print the baseline error rounded to {{n:2}} places, then set {{v:y_model}} = {{fn:np.array}} with two of your own guesses and print the model error rounded to {{n:2}} places and whether the model beats the baseline. Next set {{v:preds}} = {{fn:np.array}} with five pet guesses from {{s:\"cat\"}}, {{s:\"dog\"}} and {{s:\"bird\"}}, and {{v:actual}} = {{fn:np.array}} with your five true pets. Count {{v:right}} and {{v:wrong}}, then print the right count, wrong count and accuracy rounded to {{n:2}} places.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*np\.full\s*\()(?=[\s\S]*\.sum\s*\(\s*\))/,
-      "message": "Use np.full() for the baseline and .sum() for the right count."
+      "re": /(?=[\s\S]*np\.full\s*\()(?=[\s\S]*\.mean\s*\(|np\.mean\s*\()(?=[\s\S]*\.sum\s*\(\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Build the np.full baseline, compute mean errors and the accuracy count, and print the results.",
     },
     "open": true
   },
@@ -875,12 +875,12 @@ export const ML_ITEMS = [
       "tip": "The 3-neighbour vote ignores one noisy row and follows the group. That makes it steadier on new points.",
       "output": "1 neighbour: 0.9\n3 neighbour vote: 0.98\nvote is steadier: True"
     },
-    "task": "Make {{v:rng}} = {{fn:np.random.default_rng}}({{n:2}}). Set {{v:x_train}} = {{fn:rng.uniform}}({{n:0}}, {{n:10}}, {{n:70}}), {{v:y_train}} = ({{v:x_train}} >= {{n:5}}) != ({{fn:rng.random}}({{n:70}}) < {{n:0.15}}), {{v:x_test}} = {{fn:rng.uniform}}({{n:0}}, {{n:10}}, {{n:300}}) and {{v:y_test}} = {{v:x_test}} >= {{n:5}}. Compare one-neighbour predictions with a vote of the three closest rows, then print both accuracies rounded to {{n:2}} places and whether the vote is steadier. Print exactly: {{out:1 neighbour: 0.82\\n3 neighbour vote: 0.92\\nvote is steadier: true}}.",
+    "task": "Make {{v:seed}} = {{n:2}} and {{v:rng}} = {{fn:np.random.default_rng}}({{v:seed}}). Set {{v:x_train}} = {{fn:rng.uniform}}({{n:0}}, {{n:10}}, {{n:70}}), {{v:y_train}} = ({{v:x_train}} >= {{n:5}}) != ({{fn:rng.random}}({{n:70}}) < {{n:0.15}}), {{v:x_test}} = {{fn:rng.uniform}}({{n:0}}, {{n:10}}, {{n:300}}) and {{v:y_test}} = {{v:x_test}} >= {{n:5}}. Compare one-neighbour predictions with a vote of the three closest rows, then print both accuracies rounded to {{n:2}} places and whether the vote is steadier. Print exactly: {{out:1 neighbour: 0.82\\n3 neighbour vote: 0.92\\nvote is steadier: true}}.",
     "expected": "1 neighbour: 0.82\n3 neighbour vote: 0.92\nvote is steadier: true",
     "hint": "Make the noisy train and test sets with seed 2, compare one neighbour with the three-neighbour vote, and print the three lines.",
     "require": {
-      "re": /(?=[\s\S]*np\.argsort\s*\()(?=[\s\S]*>=\s*2)/,
-      "message": "Take the three closest rows with np.argsort and use a majority vote >= 2."
+      "re": /^(?=[\s\S]*seed = 2)(?=[\s\S]*default_rng\s*\(\s*seed\s*\))(?=[\s\S]*np\.argsort\s*\([^)]*\))(?=[\s\S]*\[\s*:\s*,\s*:\s*3\s*\])(?=[\s\S]*>= 2)(?=[\s\S]*print\s*\(\s*"1 neighbour:")(?=[\s\S]*print\s*\(\s*"3 neighbour vote:")(?=[\s\S]*print\s*\(\s*"vote is steadier:")/,
+      "message": "Set seed = 2, make the train/test data from rng, use np.argsort() and a majority vote of three, and print both accuracies.",
     }
   },
   {
@@ -920,8 +920,8 @@ export const ML_ITEMS = [
     "task": "Pick your own four training points and four test points with labels from {{s:\"A\"}} and {{s:\"B\"}}: set {{v:x_train}}, {{v:y_train}}, {{v:x_test}} and {{v:y_test}} with {{fn:np.array}}. Define nearest-neighbour {{fn:predict_one}} with {{fn:np.argmin}} and print the train accuracy and test accuracy. Write a CSV named {{s:\"trail.csv\"}} with five rows of your own distance and stamp values, read it with {{fn:pd.read_csv}}, and print the row count and the line {{s:\"feature: distance, label: stamp\"}}.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*np\.argmin\s*\()(?=[\s\S]*pd\.read_csv\s*\()/,
-      "message": "Use np.argmin() for nearest neighbour and pd.read_csv() for the CSV."
+      "re": /(?=[\s\S]*def\s+predict_one\s*\()(?=[\s\S]*np\.argmin\s*\()(?=[\s\S]*trail\.csv)(?=[\s\S]*pd\.read_csv\s*\([^)]*trail\.csv[^)]*\))(?=[\s\S]*print\s*\()/,
+      "message": "Define predict_one with np.argmin, write and read trail.csv with pd.read_csv, and print the results.",
     },
     "open": true
   },
@@ -946,7 +946,7 @@ export const ML_ITEMS = [
       "tip": "The 15 rows split into 11 train rows and 4 test rows. No row appears in both parts.",
       "output": "train rows: 11\ntest rows: 4\nall rows used once: True"
     },
-    "task": "Write a CSV named {{s:\"science.csv\"}} with header {{s:\"hours,passed\"}} and rows {{n:1}},{{n:0}}; {{n:1.5}},{{n:0}}; {{n:2}},{{n:0}}; {{n:3}},{{n:1}}; {{n:4}},{{n:1}}; {{n:5}},{{n:1}}; {{n:6}},{{n:1}}; {{n:7}},{{n:1}}. Read it with {{fn:pd.read_csv}}, set {{v:X}} and {{v:houses}} from its columns, then shuffle its rows with seed {{n:3}} and split at {{n:0.75}} into {{v:train_idx}} and {{v:test_idx}}. Print the train row count, test row count and whether every row is used once. Print exactly: {{out:train rows: 6\\ntest rows: 2\\nall rows used once: true}}.",
+    "task": "Write a CSV named {{s:\"science.csv\"}} with header {{s:\"hours,passed\"}} and rows {{n:1}},{{n:0}}; {{n:1.5}},{{n:0}}; {{n:2}},{{n:0}}; {{n:3}},{{n:1}}; {{n:4}},{{n:1}}; {{n:5}},{{n:1}}; {{n:6}},{{n:1}}; {{n:7}},{{n:1}}. Read it with {{fn:pd.read_csv}}, set {{v:X}} and {{v:houses}} from its columns, then shuffle its rows with seed {{n:3}} and split at {{n:0.75}} into {{v:train_idx}} and {{v:test_idx}}. Print the train row count, test row count and whether every row is used once. Print exactly: {{out:train rows: 6\ntest rows: 2\\nall rows used once: true}}.",
     "expected": "train rows: 6\ntest rows: 2\nall rows used once: true",
     "hint": "Write and read the eight-row CSV, shuffle its rows with seed 3, split at 75 percent, and print the counts and used-once check.",
     "require": {
@@ -979,8 +979,8 @@ export const ML_ITEMS = [
     "expected": "predictions: [0 0]\nactual: [1 0]\naccuracy: 0.5\nmeaning: more hours link to passing",
     "hint": "Read science.csv, split six train and two test rows with seed 3, predict with nearest neighbour, and print predictions, actual labels, accuracy and the meaning line.",
     "require": {
-      "re": /(?=[\s\S]*np\.argmin\s*\()(?=[\s\S]*accuracy)/,
-      "message": "Use np.argmin() to find each closest training row and compute accuracy."
+      "re": /(?=[\s\S]*science\.csv)(?=[\s\S]*pd\.read_csv\s*\(\s*["']science\.csv["']\s*\))(?=[\s\S]*default_rng\s*\(\s*3\s*\)|permutation\s*\()(?=[\s\S]*np\.argsort\s*\([^)]*axis\s*=\s*1)(?=[\s\S]*accuracy)(?=[\s\S]*print\s*\()/,
+      "message": "Write and read science.csv, split the rows with seed 3, predict with np.argmin/argsort along axis 1, compute accuracy and print the four lines.",
     }
   },
   {
@@ -1049,8 +1049,8 @@ export const ML_ITEMS = [
     "task": "Build your own full model check. Pick your own four pot counts and kg values for {{v:pots}} and {{v:kg}} with {{fn:np.array}}. Fit a least squares line and print the slope, intercept and prediction for a pot count you choose to two places. Pick your own five reference weights, matching labels (for example {{s:\"plum\"}} and {{s:\"pear\"}}), four test weights and four true labels for {{v:weights}}, {{v:labels}}, {{v:test_w}} and {{v:test_y}} with {{fn:np.array}}. Predict by nearest neighbour with {{fn:np.argmin}}. Print the model accuracy, the most-common-label baseline accuracy and whether the model beats it. Write {{s:\"garden.csv\"}} with a header and at least three rows of your own, read it with {{fn:pd.read_csv}} and print its row count. Draw your points and fitted line, save the chart to a PNG file name you choose, close it, and print the saved receipt.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*np\.argmin\s*\()(?=[\s\S]*pd\.read_csv\s*\()(?=[\s\S]*savefig\s*\([^)]*\.png)/,
-      "message": "Use np.argmin() for nearest neighbour, pd.read_csv() for the CSV and savefig() to a PNG."
+      "re": /(?=[\s\S]*np\.argmin\s*\()(?=[\s\S]*pd\.read_csv\s*\(\s*["'][^"']+\.csv["'])(?=[\s\S]*savefig\s*\([^)]*\.png)(?=[\s\S]*print\s*\()/,
+      "message": "Use np.argmin for nearest neighbour, pd.read_csv on a CSV file, savefig to a PNG, and print.",
     },
     "intro": "One full model check: pick your own pots, reference weights, test rows and CSV, then fit, score, read and save.",
     "open": true

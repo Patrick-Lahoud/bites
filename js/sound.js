@@ -8,7 +8,7 @@
 //    the account across devices. Default is on when signed in.
 //  - Short, quiet, warm sine and triangle tones that fit the rounded style.
 
-import { isSignedIn } from "./session.js?v=204";
+import { isSignedIn } from "./session.js?v=205";
 
 const STORE_KEY = "bytelette.v2";
 
@@ -48,9 +48,9 @@ function audio() {
 }
 
 // Wake the audio engine inside a real tap, so a sound that follows an async
-// result (Run, then the Python output) is allowed to play. Silent.
+// result (Run, then the Python output, or sign in then the welcome tone) is
+// allowed to play. Silent; playSound still checks the switch and sign-in.
 export function primeSound() {
-  if (!soundEnabled()) return;
   audio();
 }
 
@@ -102,6 +102,57 @@ const SOUNDS = {
     [587.33, 0, 0.14, 0.036, "sine"],
     [783.99, 0.1, 0.16, 0.036, "sine"],
     [987.77, 0.2, 0.3, 0.038, "sine"]
+  ],
+  // Build 205 (B-063): one small shared family of soft, rounded cues for the
+  // rest of the site. Quiet, short, sine/triangle only, never louder than the
+  // finish sounds.
+  nav: [
+    [392, 0, 0.06, 0.02, "sine"],
+    [493.88, 0.05, 0.08, 0.018, "sine"]
+  ],
+  open: [
+    [440, 0, 0.07, 0.022, "sine"],
+    [587.33, 0.055, 0.1, 0.02, "sine"]
+  ],
+  close: [
+    [587.33, 0, 0.07, 0.02, "sine"],
+    [440, 0.05, 0.09, 0.018, "sine"]
+  ],
+  correct: [
+    [659.25, 0, 0.09, 0.03, "sine"],
+    [880, 0.07, 0.14, 0.028, "sine"]
+  ],
+  wrong: [
+    [246.94, 0, 0.1, 0.028, "triangle"],
+    [220, 0.08, 0.13, 0.024, "triangle"]
+  ],
+  start: [
+    [392, 0, 0.1, 0.028, "triangle"],
+    [523.25, 0.08, 0.1, 0.026, "triangle"],
+    [659.25, 0.16, 0.16, 0.026, "sine"]
+  ],
+  tick: [[880, 0, 0.045, 0.02, "sine"]],
+  guess: [
+    [392, 0, 0.07, 0.026, "sine"],
+    [523.25, 0.06, 0.1, 0.024, "sine"]
+  ],
+  score: [
+    [523.25, 0, 0.12, 0.03, "sine"],
+    [659.25, 0.08, 0.13, 0.028, "sine"],
+    [783.99, 0.16, 0.22, 0.03, "sine"]
+  ],
+  friend: [
+    [440, 0, 0.08, 0.026, "sine"],
+    [554.37, 0.07, 0.1, 0.024, "sine"]
+  ],
+  signin: [
+    [523.25, 0, 0.12, 0.03, "sine"],
+    [659.25, 0.09, 0.13, 0.028, "sine"],
+    [880, 0.18, 0.2, 0.03, "sine"]
+  ],
+  switch: [
+    [493.88, 0, 0.05, 0.022, "sine"],
+    [659.25, 0.04, 0.06, 0.02, "sine"]
   ]
 };
 
@@ -124,7 +175,9 @@ export function playSound(name) {
 let tapInstalled = false;
 
 // One quiet tap for buttons and main links inside the app. Delegated, so it
-// also covers screens that render after this is installed.
+// also covers screens that render after this is installed. Build 205 covers
+// every button, link, card, tab and switch; an element can opt out with
+// data-no-sound when it plays its own cue only.
 export function installTapSounds() {
   if (tapInstalled || typeof document === "undefined") return;
   tapInstalled = true;
@@ -135,10 +188,13 @@ export function installTapSounds() {
       if (!soundEnabled()) return;
       const target = event.target && event.target.closest ? event.target : null;
       const el = target
-        ? target.closest('button, a.btn, .choice-card, .dock a, .dock button, .topnav a, .path-row, .unit-card, #next, #prev')
+        ? target.closest(
+            'button, a[href], a.btn, .choice-card, .switch-row, .dock a, .dock button, .topnav a, .path-row, .unit-card, .sheet-tab, #next, #prev, [role="button"], [role="switch"], [data-tab], [data-fm-tab]'
+          )
         : null;
       if (!el) return;
       if (el.disabled || el.getAttribute("aria-disabled") === "true") return;
+      if (el.closest("[data-no-sound]")) return;
       playSound("tap");
     },
     true

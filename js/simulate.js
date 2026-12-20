@@ -2,7 +2,6 @@
 // coin flips, dice counts, bar charts, shuffles, floats in bins, a
 // one-server queue, bootstrap means and ranges, label shuffles,
 // and a 30-week bootstrap project with a range-marked chart and one
-// summary line. 33 lessons, six challenges and the exit last.
 
 export const SIMULATE_ITEMS = [
   {
@@ -53,11 +52,11 @@ export const SIMULATE_ITEMS = [
       "tip": "The first generator and the replay generator both start at seed 4, so all five flips match. Seed 5 follows a different path. Same seed, same sequence; new seed, new sequence.",
       "output": "sequence: ['H', 'T', 'H', 'T', 'T']\nreplay: ['H', 'T', 'H', 'T', 'T']\nrepeats: True\nseed 5 differs: True"
     },
-    "task": "Use seed {{n:7}} for {{v:dice}} and {{v:replay}}, and seed {{n:8}} for {{v:different}}. Draw five flips for each with {{fn:choice}} on {{s:\"H\"}} and {{s:\"T\"}}. Print {{s:\"sequence:\"}}, {{s:\"replay:\"}}, {{s:\"repeats:\"}} for whether {{v:dice}} equals {{v:replay}}, and {{s:\"seed 8 differs:\"}} for whether {{v:dice}} differs from {{v:different}}. Print these lines:\n{{out:sequence: ['t', 'h', 't', 'h', 'h']\\nreplay: ['t', 'h', 't', 'h', 'h']\\nrepeats: true\\nseed 8 differs: true}}",
+    "task": "Set {{v:seed}} to {{n:7}} and {{v:other_seed}} to {{n:8}}. Use {{v:seed}} for {{v:dice}} and {{v:replay}}, and {{v:other_seed}} for {{v:different}}. Draw five flips for each with {{fn:choice}} on {{s:\"H\"}} and {{s:\"T\"}}. Print {{s:\"sequence:\"}}, {{s:\"replay:\"}}, {{s:\"repeats:\"}} for whether {{v:dice}} equals {{v:replay}}, and {{s:\"seed 8 differs:\"}} for whether {{v:dice}} differs from {{v:different}}.\nPrint these lines: {{out:sequence: ['t', 'h', 't', 'h', 'h']\nreplay: ['t', 'h', 't', 'h', 'h']\nrepeats: true\nseed 8 differs: true}}",
     "expected": "sequence: ['t', 'h', 't', 'h', 'h']\nreplay: ['t', 'h', 't', 'h', 'h']\nrepeats: true\nseed 8 differs: true",
     "hint": "Make three separate generators: two with seed 7 and one with seed 8. Draw five choices from each.",
     "require": {
-      "re": /^(?=[^]*print\s*\()(?=[^]*import random)(?=[^]*random\.Random\()(?=[^]*for _ in range\(5\))(?=[^]*repeats:)(?=[^]*differs:)/,
+      "re": /^(?=[^]*print\s*\()(?=[^]*import random)(?=[^]*seed\s*=\s*7)(?=[^]*other_seed\s*=\s*8)(?=[^]*random\.Random\()(?=[^]*for _ in range\(5\))(?=[^]*repeats:)(?=[^]*differs:)/,
       "message": "Draw five flips from two generators with the same seed and compare them with another seed.",
       "safe": {
         "re": /^(?![^]*(?:\brequests\b|\burllib\b|\bsocket\b|\bsubprocess\b|\btime\.|\bdatetime\b|date\.today|\.now\s*\(|\.today\s*\(|\btoday\b|\bnow\b|https?:\/\/|\bopen\s*\(|\binput\s*\(|\beval\s*\(|\bexec\s*\(|sys\.stdout\s*=|\bpandas\b|random\.(?!Random\()|from\s+random\s+import|plt\.show))/,
@@ -86,11 +85,11 @@ export const SIMULATE_ITEMS = [
       "tip": "Seed 3 gives 6 heads in 10 flips, so the share is 0.6. Ten flips is small, so a share of 0.6 is still a normal result for a fair coin. Try a larger count next.",
       "output": "flips: ['H', 'H', 'T', 'T', 'H', 'H', 'T', 'T', 'H', 'H']\nheads: 6\nshare of heads: 0.6"
     },
-    "task": "Use seed {{n:2}} and draw ten flips into {{v:flips}}. Count {{v:heads}} with {{fn:flips.count}} on {{s:\"H\"}}. Print {{s:\"flips:\"}}, {{s:\"heads:\"}} and {{s:\"share of heads:\"}} rounded to two decimals. Print these lines:\n{{out:flips: ['h', 'h', 'h', 't', 'h', 't', 't', 'h', 'h', 'h']\\nheads: 7\\nshare of heads: 0.7}}",
+    "task": "Set {{v:seed}} to {{n:2}} and use {{v:seed}} to draw ten flips into {{v:flips}}. Count {{v:heads}} with {{fn:flips.count}} on {{s:\"H\"}}. Print {{s:\"flips:\"}}, {{s:\"heads:\"}} and {{s:\"share of heads:\"}} rounded to two decimals.\nPrint these lines: {{out:flips: ['h', 'h', 'h', 't', 'h', 't', 't', 'h', 'h', 'h']\nheads: 7\nshare of heads: 0.7}}",
     "expected": "flips: ['h', 'h', 'h', 't', 'h', 't', 't', 'h', 'h', 'h']\nheads: 7\nshare of heads: 0.7",
     "hint": "Set rng = random.Random(2). Draw ten choices into flips, then use flips.count on the H string and divide by len(flips).",
     "require": {
-      "re": /^(?=[^]*print\s*\()(?=[^]*import random)(?=[^]*random\.Random\()(?=[^]*flips\.count\("H"\))(?=[^]*heads:)(?=[^]*share of heads:)/,
+      "re": /^(?=[^]*print\s*\()(?=[^]*import random)(?=[^]*seed\s*=\s*2)(?=[^]*random\.Random\()(?=[^]*flips\.count\("H"\))(?=[^]*heads:)(?=[^]*share of heads:)/,
       "message": "Draw ten flips and count the heads with flips.count.",
       "safe": {
         "re": /^(?![^]*(?:\brequests\b|\burllib\b|\bsocket\b|\bsubprocess\b|\btime\.|\bdatetime\b|date\.today|\.now\s*\(|\.today\s*\(|\btoday\b|\bnow\b|https?:\/\/|\bopen\s*\(|\binput\s*\(|\beval\s*\(|\bexec\s*\(|sys\.stdout\s*=|\bpandas\b|random\.(?!Random\()|from\s+random\s+import|plt\.show))/,
@@ -119,11 +118,11 @@ export const SIMULATE_ITEMS = [
       "tip": "Seed 3 gives 498 heads in 1000 flips. The share is 0.498, very close to 0.5. The loop is faster and uses less memory than storing 1000 strings.",
       "output": "flips: 1000\nheads: 498\nshare of heads: 0.498"
     },
-    "task": "Use seed {{n:17}} and loop {{n:1000}} times to count {{v:heads}}. Print {{s:\"flips:\"}} with {{n:1000}}, {{s:\"heads:\"}}, and {{s:\"share of heads:\"}} rounded to three decimals. Print these lines:\n{{out:flips: 1000\\nheads: 488\\nshare of heads: 0.488}}",
+    "task": "Set {{v:seed}} to {{n:17}} and loop {{n:1000}} times to count {{v:heads}}. Print {{s:\"flips:\"}} with {{n:1000}}, {{s:\"heads:\"}}, and {{s:\"share of heads:\"}} rounded to three decimals.\nPrint these lines: {{out:flips: 1000\nheads: 488\nshare of heads: 0.488}}",
     "expected": "flips: 1000\nheads: 488\nshare of heads: 0.488",
     "hint": "Loop range(1000), add one to heads when the choice is H, then divide heads by 1000.",
     "require": {
-      "re": /^(?=[^]*print\s*\()(?=[^]*import random)(?=[^]*random\.Random\()(?=[^]*for _ in range\(1000\))(?=[^]*heads \+= 1)(?=[^]*flips:)(?=[^]*share of heads:)/,
+      "re": /^(?=[^]*print\s*\()(?=[^]*import random)(?=[^]*seed\s*=\s*17)(?=[^]*random\.Random\()(?=[^]*for _ in range\(1000\))(?=[^]*heads \+= 1)(?=[^]*flips:)(?=[^]*share of heads:)/,
       "message": "Loop 1000 times, count heads and print the share.",
       "safe": {
         "re": /^(?![^]*(?:\brequests\b|\burllib\b|\bsocket\b|\bsubprocess\b|\btime\.|\bdatetime\b|date\.today|\.now\s*\(|\.today\s*\(|\btoday\b|\bnow\b|https?:\/\/|\bopen\s*\(|\binput\s*\(|\beval\s*\(|\bexec\s*\(|sys\.stdout\s*=|\bpandas\b|random\.(?!Random\()|from\s+random\s+import|plt\.show))/,
@@ -198,11 +197,11 @@ export const SIMULATE_ITEMS = [
       "tip": "Seed 5 gives eight rolls between 3 and 6. Every roll is a whole number from 1 to 6. To count many rolls, store the counts in a dict next.",
       "output": "rolls: [5, 3, 6, 3, 6, 6, 6, 5]\nmin and max: 3 6"
     },
-    "task": "Use seed {{n:12}} and roll one die eight times with {{fn:rng.randint}} on {{n:1}} to {{n:6}}. Build {{v:rolls}}. Print {{s:\"rolls:\"}} and {{s:\"min and max:\"}} with {{fn:min}} and {{fn:max}} of {{v:rolls}}. Print these lines:\n{{out:rolls: [4, 3, 6, 5, 6, 3, 2, 4]\\nmin and max: 2 6}}",
+    "task": "Set {{v:seed}} to {{n:12}} and roll one die eight times with {{fn:rng.randint}} on {{n:1}} to {{n:6}}. Build {{v:rolls}}. Print {{s:\"rolls:\"}} and {{s:\"min and max:\"}} with {{fn:min}} and {{fn:max}} of {{v:rolls}}.\nPrint these lines: {{out:rolls: [4, 3, 6, 5, 6, 3, 2, 4]\nmin and max: 2 6}}",
     "expected": "rolls: [4, 3, 6, 5, 6, 3, 2, 4]\nmin and max: 2 6",
     "hint": "Use rng = random.Random(12) and [rng.randint(1, 6) for _ in range(8)].",
     "require": {
-      "re": /^(?=[^]*print\s*\()(?=[^]*import random)(?=[^]*random\.Random\()(?=[^]*\.randint\(1, 6\))(?=[^]*rolls:)(?=[^]*min and max:)/,
+      "re": /^(?=[^]*print\s*\()(?=[^]*import random)(?=[^]*seed\s*=\s*12)(?=[^]*random\.Random\()(?=[^]*\.randint\(1, 6\))(?=[^]*rolls:)(?=[^]*min and max:)/,
       "message": "Roll one die with randint and print the rolls and their min and max.",
       "safe": {
         "re": /^(?![^]*(?:\brequests\b|\burllib\b|\bsocket\b|\bsubprocess\b|\btime\.|\bdatetime\b|date\.today|\.now\s*\(|\.today\s*\(|\btoday\b|\bnow\b|https?:\/\/|\bopen\s*\(|\binput\s*\(|\beval\s*\(|\bexec\s*\(|sys\.stdout\s*=|\bpandas\b|random\.(?!Random\()|from\s+random\s+import|plt\.show))/,
@@ -231,11 +230,11 @@ export const SIMULATE_ITEMS = [
       "tip": "All six faces land near 100 out of 600. Face 3 is highest at 118. A dict is a neat way to count repeats when there are only a few possible values.",
       "output": "counts: {1: 86, 2: 98, 3: 118, 4: 101, 5: 98, 6: 99}\nmost common: 3\ntotal: 600"
     },
-    "task": "Use seed {{n:21}} and {{n:800}} rolls. Build {{v:coins}} as a dict with keys {{n:1}} to {{n:6}} starting at zero, and count each roll. Print {{s:\"counts:\"}}, {{s:\"most common:\"}} from {{v:coins}}, and {{s:\"total:\"}} from the values. Print these lines:\n{{out:counts: {1: 120, 2: 152, 3: 116, 4: 138, 5: 131, 6: 143}\\nmost common: 2\\ntotal: 800}}",
+    "task": "Set {{v:seed}} to {{n:21}} and {{v:rolls}} to {{n:800}}. Build {{v:coins}} as a dict with keys {{n:1}} to {{n:6}} starting at zero, and count each roll. Print {{s:\"counts:\"}}, {{s:\"most common:\"}} from {{v:coins}}, and {{s:\"total:\"}} from the values.\nPrint these lines: {{out:counts: {1: 120, 2: 152, 3: 116, 4: 138, 5: 131, 6: 143}\nmost common: 2\ntotal: 800}}",
     "expected": "counts: {1: 120, 2: 152, 3: 116, 4: 138, 5: 131, 6: 143}\nmost common: 2\ntotal: 800",
     "hint": "Use rng = random.Random(21). The dict starts with keys 1 to 6 at zero. Each roll adds one to coins[roll].",
     "require": {
-      "re": /^(?=[^]*print\s*\()(?=[^]*import random)(?=[^]*random\.Random\()(?=[^]*coins = \{1: 0)(?=[^]*coins\[roll\] \+= 1)(?=[^]*coins:)(?=[^]*most common:)(?=[^]*total:)/,
+      "re": /^(?=[^]*print\s*\()(?=[^]*import random)(?=[^]*seed\s*=\s*21)(?=[^]*rolls\s*=\s*800)(?=[^]*random\.Random\()(?=[^]*coins = \{1: 0)(?=[^]*coins\[roll\] \+= 1)(?=[^]*counts:)(?=[^]*most common:)(?=[^]*total:)/,
       "message": "Count 800 seeded rolls in a dict and print the most common face and total.",
       "safe": {
         "re": /^(?![^]*(?:\brequests\b|\burllib\b|\bsocket\b|\bsubprocess\b|\btime\.|\bdatetime\b|date\.today|\.now\s*\(|\.today\s*\(|\btoday\b|\bnow\b|https?:\/\/|\bopen\s*\(|\binput\s*\(|\beval\s*\(|\bexec\s*\(|sys\.stdout\s*=|\bpandas\b|random\.(?!Random\()|from\s+random\s+import|plt\.show))/,
@@ -264,11 +263,11 @@ export const SIMULATE_ITEMS = [
       "tip": "The bars sit near 100 each, with face 3 highest at 118. Saving to a buffer and closing the figure keeps the chart in memory without opening a window. Never use plt.show() in this app.",
       "output": "bars: 6\nmost common: 3\nsaved in memory: True"
     },
-    "task": "Use seed {{n:4}} for {{n:600}} rolls and draw the same labelled bar chart as the demo. Save it to {{v:buf}} with {{fn:fig.savefig}}, then close the figure with {{fn:plt.close}}. Print {{s:\"bars:\"}}, {{s:\"most common:\"}} and {{s:\"saved in memory:\"}} for whether {{fn:len}} of the buffer bytes is above zero. Print these lines:\n{{out:bars: 6\\nmost common: 3\\nsaved in memory: true}}",
+    "task": "Set {{v:seed}} to {{n:4}} and {{v:rolls}} to {{n:600}} and draw the same labelled bar chart as the demo. Save it to {{v:buf}} with {{fn:fig.savefig}}, then close the figure with {{fn:plt.close}}. Print {{s:\"bars:\"}}, {{s:\"most common:\"}} and {{s:\"saved in memory:\"}} for whether {{fn:len}} of the buffer bytes is above zero.\nPrint these lines: {{out:bars: 6\nmost common: 3\nsaved in memory: true}}",
     "expected": "bars: 6\nmost common: 3\nsaved in memory: true",
     "hint": "Change only the seed to 4. Keep ax.bar, set_xlabel, set_ylabel, fig.savefig with the png format, and plt.close.",
     "require": {
-      "re": /^(?=[^]*print\s*\()(?=[^]*import io)(?=[^]*import random)(?=[^]*import matplotlib\.pyplot as plt)(?=[^]*plt\.subplots\()(?=[^]*ax\.bar\()(?=[^]*ax\.set_xlabel\()(?=[^]*ax\.set_ylabel\()(?=[^]*fig\.savefig\(buf, format="png"\))(?=[^]*plt\.close\(fig\))(?=[^]*bars:)(?=[^]*most common:)(?=[^]*saved in memory:)/,
+      "re": /^(?=[^]*print\s*\()(?=[^]*import io)(?=[^]*import random)(?=[^]*seed\s*=\s*4)(?=[^]*rolls\s*=\s*600)(?=[^]*import matplotlib\.pyplot as plt)(?=[^]*plt\.subplots\()(?=[^]*ax\.bar\()(?=[^]*ax\.set_xlabel\()(?=[^]*ax\.set_ylabel\()(?=[^]*fig\.savefig\(buf, format="png"\))(?=[^]*plt\.close\(fig\))(?=[^]*bars:)(?=[^]*most common:)(?=[^]*saved in memory:)/,
       "message": "Draw a labelled bar chart of 600 seeded rolls, save it to a buffer and close the figure.",
       "safe": {
         "re": /^(?![^]*(?:\brequests\b|\burllib\b|\bsocket\b|\bsubprocess\b|\btime\.|\bdatetime\b|date\.today|\.now\s*\(|\.today\s*\(|\btoday\b|\bnow\b|https?:\/\/|\bopen\s*\(|\binput\s*\(|\beval\s*\(|\bexec\s*\(|sys\.stdout\s*=|\bpandas\b|random\.(?!Random\()|from\s+random\s+import|plt\.show))/,
@@ -297,11 +296,11 @@ export const SIMULATE_ITEMS = [
       "tip": "The list goes up to 6 at sum 7 and back down to 1 at sum 12. Seven sits in the middle because it can be made in six ways. Seven wins because it has the most pairs, not because of luck.",
       "output": "ways for 7: 6\nmost common sum: 7\nways list: [1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1]"
     },
-    "task": "Use the same double loop over {{n:1}} to {{n:6}}. Print {{s:\"ways for 7:\"}}, {{s:\"ways for 5:\"}}, {{s:\"most common sum:\"}}, and {{s:\"ways list:\"}} with the counts for sums {{n:2}} through {{n:12}}. Print these lines:\n{{out:ways for 7: 6\\nways for 5: 4\\nmost common sum: 7\\nways list: [1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1]}}",
+    "task": "Set {{v:sides}} to {{n:6}}. Use the same double loop over {{n:1}} to {{v:sides}}. Print {{s:\"ways for 7:\"}}, {{s:\"ways for 5:\"}}, {{s:\"most common sum:\"}}, and {{s:\"ways list:\"}} with the counts for sums {{n:2}} through twice {{v:sides}}.\nPrint these lines: {{out:ways for 7: 6\nways for 5: 4\nmost common sum: 7\nways list: [1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1]}}",
     "expected": "ways for 7: 6\nways for 5: 4\nmost common sum: 7\nways list: [1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1]",
     "hint": "Count each pair with ways[a + b] = ways.get(a + b, 0) + 1 inside the nested loops.",
     "require": {
-      "re": /^(?=[^]*print\s*\()(?=[^]*for a in range\(1, 7\))(?=[^]*for b in range\(1, 7\))(?=[^]*ways\.get\(total, 0\) \+ 1)(?=[^]*ways for 7:)(?=[^]*ways for 5:)(?=[^]*most common sum:)(?=[^]*ways list:)/,
+      "re": /^(?=[^]*print\s*\()(?=[^]*sides\s*=\s*6)(?=[^]*for a in range\(1, sides \+ 1\))(?=[^]*for b in range\(1, sides \+ 1\))(?=[^]*ways\.get\(total, 0\) \+ 1)(?=[^]*ways for 7:)(?=[^]*ways for 5:)(?=[^]*most common sum:)(?=[^]*ways list:)/,
       "message": "Count all 36 pairs of two dice and show the ways for 7 and 5.",
       "safe": {
         "re": /^(?![^]*(?:\brequests\b|\burllib\b|\bsocket\b|\bsubprocess\b|\btime\.|\bdatetime\b|date\.today|\.now\s*\(|\.today\s*\(|\btoday\b|\bnow\b|https?:\/\/|\bopen\s*\(|\binput\s*\(|\beval\s*\(|\bexec\s*\(|sys\.stdout\s*=|\bpandas\b|random\.(?!Random\()|from\s+random\s+import|plt\.show))/,
@@ -376,11 +375,11 @@ export const SIMULATE_ITEMS = [
       "tip": "All six floats lie between 0 and 1. The mean is 0.583, close to 0.5 for this small draw. A larger set of floats should average close to 0.5.",
       "output": "values: [0.452, 0.56, 0.924, 0.466, 0.508, 0.587]\nmin and max in range: True\nmean: 0.583"
     },
-    "task": "Use seed {{n:10}} and draw six floats with {{fn:rng.random}}. Print {{s:\"values:\"}} rounded to three decimals, {{s:\"min and max in range:\"}} for whether all values are at least {{n:0.0}} and below {{n:1.0}}, and {{s:\"mean:\"}} rounded to three decimals. Print these lines:\n{{out:values: [0.571, 0.429, 0.578, 0.206, 0.813, 0.824]\\nmin and max in range: true\\nmean: 0.57}}",
+    "task": "Set {{v:seed}} to {{n:10}} and draw six floats with {{fn:rng.random}}. Print {{s:\"values:\"}} rounded to three decimals, {{s:\"min and max in range:\"}} for whether all values are at least {{n:0.0}} and below {{n:1.0}}, and {{s:\"mean:\"}} rounded to three decimals.\nPrint these lines: {{out:values: [0.571, 0.429, 0.578, 0.206, 0.813, 0.824]\nmin and max in range: true\nmean: 0.57}}",
     "expected": "values: [0.571, 0.429, 0.578, 0.206, 0.813, 0.824]\nmin and max in range: true\nmean: 0.57",
     "hint": "Make rng = random.Random(10) and draw six values with rng.random in a list comprehension. Round each to three decimals for printing.",
     "require": {
-      "re": /^(?=[^]*print\s*\()(?=[^]*import random)(?=[^]*random\.Random\()(?=[^]*\.random\(\))(?=[^]*values:)(?=[^]*in range:)(?=[^]*mean:)/,
+      "re": /^(?=[^]*print\s*\()(?=[^]*import random)(?=[^]*seed\s*=\s*10)(?=[^]*random\.Random\()(?=[^]*\.random\(\))(?=[^]*values:)(?=[^]*in range:)(?=[^]*mean:)/,
       "message": "Draw floats with random and check that they sit from 0 up to 1.",
       "safe": {
         "re": /^(?![^]*(?:\brequests\b|\burllib\b|\bsocket\b|\bsubprocess\b|\btime\.|\bdatetime\b|date\.today|\.now\s*\(|\.today\s*\(|\btoday\b|\bnow\b|https?:\/\/|\bopen\s*\(|\binput\s*\(|\beval\s*\(|\bexec\s*\(|sys\.stdout\s*=|\bpandas\b|random\.(?!Random\()|from\s+random\s+import|plt\.show))/,
@@ -1115,11 +1114,11 @@ export const SIMULATE_ITEMS = [
       "tip": "Both tails hold 25 means. The middle slice holds 450 means, which is 90 percent of 500. When the tails are equal, the slice is symmetric in count and covers the middle 90 percent.",
       "output": "left tail: 25\nright tail: 25\nmiddle count: 450\ntails equal: True"
     },
-    "task": "Use the same thirty weeks and seed {{n:19}}. Build {{n:500}} sorted means and {{v:middle}} = {{v:ordered}} from index {{n:25}} to {{n:475}}. Print {{s:\"left tail:\"}} with {{n:25}}, {{s:\"right tail:\"}} with the count after index {{n:475}}, {{s:\"middle count:\"}}, and {{s:\"tails equal:\"}} for whether the two tails are equal. Print these lines:\n{{out:left tail: 25\\nright tail: 25\\nmiddle count: 450\\ntails equal: true}}",
+    "task": "Set {{v:seed}} to {{n:19}}, {{v:reps}} to {{n:500}} and {{v:left}} to {{n:25}}. Use the same thirty weeks. Build {{v:reps}} sorted means and {{v:middle}} = {{v:ordered}} from index {{v:left}} to {{v:reps}} minus {{v:left}}. Print {{s:\"left tail:\"}} with {{v:left}}, {{s:\"right tail:\"}} with the count after that end index, {{s:\"middle count:\"}}, and {{s:\"tails equal:\"}} for whether the two tails are equal.\nPrint these lines: {{out:left tail: 25\nright tail: 25\nmiddle count: 450\ntails equal: true}}",
     "expected": "left tail: 25\nright tail: 25\nmiddle count: 450\ntails equal: true",
     "hint": "Use middle = ordered[25:475], left = 25 and right = len(ordered) - 475. The slice length is 450.",
     "require": {
-      "re": /^(?=[^]*print\s*\()(?=[^]*ordered = sorted\(means\))(?=[^]*ordered\[25:475\])(?=[^]*left tail:)(?=[^]*right tail:)(?=[^]*middle count:)(?=[^]*tails equal:)/,
+      "re": /^(?=[^]*print\s*\()(?=[^]*seed\s*=\s*19)(?=[^]*reps\s*=\s*500)(?=[^]*left\s*=\s*25)(?=[^]*ordered = sorted\(means\))(?=[^]*ordered\[left:reps - left\])(?=[^]*left tail:)(?=[^]*right tail:)(?=[^]*middle count:)(?=[^]*tails equal:)/,
       "message": "Show that the middle 90 percent slice leaves equal tails at both ends.",
       "safe": {
         "re": /^(?![^]*(?:\brequests\b|\burllib\b|\bsocket\b|\bsubprocess\b|\btime\.|\bdatetime\b|date\.today|\.now\s*\(|\.today\s*\(|\btoday\b|\bnow\b|https?:\/\/|\bopen\s*\(|\binput\s*\(|\beval\s*\(|\bexec\s*\(|sys\.stdout\s*=|\bpandas\b|random\.(?!Random\()|from\s+random\s+import|plt\.show))/,

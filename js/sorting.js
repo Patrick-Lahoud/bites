@@ -30,7 +30,7 @@ export const SORTING_ITEMS = [
     "expected": "[9, 3, 7, 1]\n[1, 3, 7, 9]\nfalse\ntrue",
     "hint": "sorted() returns a new list and leaves the original list alone.",
     "require": {
-      "re": /sorted\s*\(\s*ledger\s*\)/,
+      "re": /(?=[\s\S]*\bledger\s*=\s*\[)(?=[\s\S]*\bordered\s*=\s*sorted\s*\(\s*ledger\s*\))(?=[\s\S]*\[\s*9\s*,\s*3\s*,\s*7\s*,\s*1\s*\])(?=[\s\S]*\bprint\s*\()/,
       "message": "Use sorted(ledger) and save the result in ordered."
     }
   },
@@ -272,11 +272,11 @@ export const SORTING_ITEMS = [
       "tip": "a comes before c in the input and both have key 2, so a still comes first in the output. The same holds for b and d.",
       "output": "original: [('a', 2), ('b', 1), ('c', 2), ('d', 1)]\nstable: [('b', 1), ('d', 1), ('a', 2), ('c', 2)]\nkey 2 names: ['a', 'c']\nkey 1 names: ['b', 'd']\nname  key\n   b    1\n   d    1\n   a    2\n   c    2\nnumpy: [1, 1, 2, 2]"
     },
-    "task": "Set {{v:pile}} to [{{s:\"a\"}}, {{n:2}}, {{s:\"b\"}}, {{n:1}}, {{s:\"c\"}}, {{n:2}}, {{s:\"d\"}}, {{n:1}}]. Sort by the second item and print the result to show that equal keys keep their original order. Show {{out:[('b', 1), ('d', 1), ('a', 2), ('c', 2)]}}.",
+    "task": "Set {{v:pile}} to [({{s:\"a\"}}, {{n:2}}), ({{s:\"b\"}}, {{n:1}}), ({{s:\"c\"}}, {{n:2}}), ({{s:\"d\"}}, {{n:1}})]. Sort by the second item and print the result to show that equal keys keep their original order. Show {{out:[('b', 1), ('d', 1), ('a', 2), ('c', 2)]}}.",
     "expected": "[('b', 1), ('d', 1), ('a', 2), ('c', 2)]",
     "hint": "Python keeps the original order of pile whose keys are equal.",
     "require": {
-      "re": /sorted\s*\(\s*pile\s*,\s*key\s*=\s*lambda\s+\w+\s*:\s*\w+\[1\]\s*\)/,
+      "re": /(?=[\s\S]*\bpile\s*=\s*\[)(?=[\s\S]*sorted\s*\(\s*pile\s*,\s*key\s*=\s*lambda\s+\w+\s*:\s*\w+\s*\[\s*1\s*\]\s*\))(?=[\s\S]*\bprint\s*\()/,
       "message": "Sort the pairs by their second item and observe the stable tie order."
     }
   },

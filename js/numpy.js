@@ -159,7 +159,7 @@ export const NUMPY_ITEMS = [
     "task": "Make {{v:chart}} with {{fn:np.array}} from your own grid of two rows and three whole numbers each, and {{v:temps}} with {{fn:np.array}} from four whole numbers of your choice. Print {{v:chart}}.shape and {{v:chart}}.ndim after {{s:\"chart:\"}}, then {{v:chart}}.size and {{v:temps}}.dtype after {{s:\"types:\"}}, then {{v:temps}}[{{n:1}}] and {{v:temps}}[{{n:-1}}] after {{s:\"ends:\"}}. Pick your own numbers.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*np\.array\s*\()(?=[\s\S]*\.shape\b)(?=[\s\S]*\.ndim\b)(?=[\s\S]*\.size\b)(?=[\s\S]*\.dtype\b)/,
+      "re": /(?=[\s\S]*np\.array\s*\()(?=[\s\S]*\.shape\b)(?=[\s\S]*\.ndim\b)(?=[\s\S]*\.size\b)(?=[\s\S]*\.dtype\b)(?=[\s\S]*\[\s*1\s*\])(?=[\s\S]*\[\s*-1\s*\])(?=[\s\S]*print\s*\()/,
       "message": "Use np.array, then read .shape, .ndim, .size and .dtype and index both ends."
     },
     "open": true
@@ -246,6 +246,10 @@ export const NUMPY_ITEMS = [
     "task": "Make {{v:a}} with {{fn:np.array}} from at least {{n:3}} numbers you choose. Pick your own whole number {{v:factor}} and your own offset {{v:shift}}. Print {{v:a}} * {{v:factor}}, then {{v:a}} + {{v:shift}}, then one short sentence that says what you chose.",
     "expected": "",
     "hint": "Write a = np.array([...]) with your own numbers, pick factor and shift, then print(a * factor) and print(a + shift).",
+    "require": {
+      "re": /^(?=[\s\S]*\ba\s*=\s*np\.array\s*\()(?=[\s\S]*\bfactor\s*=)(?=[\s\S]*\bshift\s*=)(?=[\s\S]*\*)(?=[\s\S]*\+)(?=[\s\S]*print\s*\()/,
+      "message": "Make a with np.array, set factor and shift, then print a * factor, a + shift and a sentence."
+    },
     "intro": "Choose your own numbers and two scalars, then print the results.",
     "open": true
   },
@@ -299,13 +303,13 @@ export const NUMPY_ITEMS = [
       "output": "[0. 0. 0.]\n[[1. 1.]\n [1. 1.]]",
       "tip": "The decimal points show float values: 0. and 1. are floats, not whole numbers."
     },
-    "task": "Print an array of zeros with shape {{n:2}} by {{n:2}} using {{fn:np.zeros}}, then a row of {{n:4}} ones using {{fn:np.ones}}.\nThe output is:\n{{out:[[0. 0.]\n[0. 0.]]\n[1. 1. 1. 1.]}}",
+    "task": "Set {{v:shape}} to ({{n:2}}, {{n:2}}) and {{v:count}} to {{n:4}}. Print an array of zeros with {{v:shape}} using {{fn:np.zeros}}, then a row of {{v:count}} ones using {{fn:np.ones}}.\nThe output is:\n{{out:[[0. 0.]\n[0. 0.]]\n[1. 1. 1. 1.]}}",
     "expected": "[[0. 0.]\n[0. 0.]]\n[1. 1. 1. 1.]",
     "require": {
-      "re": /np\.ones\s*\(/,
-      "message": "Use np.ones(4) for the second array."
+      "re": /^(?=[\s\S]*\bshape\s*=\s*\(\s*2\s*,\s*2\s*\))(?=[\s\S]*\bcount\s*=\s*4)(?=[\s\S]*np\.zeros\s*\(\s*shape\s*\))(?=[\s\S]*np\.ones\s*\(\s*count\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Set shape to (2, 2) and count to 4, print np.zeros(shape), then print np.ones(count)."
     },
-    "hint": "print(np.zeros((2, 2))) then print(np.ones(4))."
+    "hint": "shape = (2, 2) and count = 4, then print(np.zeros(shape)) and print(np.ones(count)).",
   },
   {
     "id": 12,
@@ -315,7 +319,7 @@ export const NUMPY_ITEMS = [
     "task": "Make {{v:levels}} with {{fn:np.array}} from six whole numbers of your choice, and {{v:offset}} from six smaller whole numbers. Print the slice {{v:levels}}[{{n:1}}:{{n:5}}] after {{s:\"slice:\"}}, then {{v:levels}} + {{v:offset}} after {{s:\"sum:\"}}, then {{v:levels}} * {{n:2}} after {{s:\"double:\"}}, then the shape of {{fn:np.zeros}} with {{n:2}} rows and {{n:3}} columns after {{s:\"zeros:\"}}, then a row of {{n:3}} ones from {{fn:np.ones}} after {{s:\"ones:\"}}. Pick your own numbers.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*np\.array\s*\()(?=[\s\S]*\[\s*1\s*:\s*5\s*\])(?=[\s\S]*np\.zeros\s*\()(?=[\s\S]*np\.ones\s*\()/,
+      "re": /(?=[\s\S]*np\.array\s*\()(?=[\s\S]*\[\s*1\s*:\s*5\s*\])(?=[\s\S]*np\.zeros\s*\()(?=[\s\S]*np\.ones\s*\()(?=[\s\S]*\+)(?=[\s\S]*\*)(?=[\s\S]*print\s*\()/,
       "message": "Use arrays, a slice from 1 to 5, element maths, np.zeros and np.ones."
     },
     "open": true
@@ -341,13 +345,13 @@ export const NUMPY_ITEMS = [
       "output": "[1 2 3 4 5]\n[0 2 4 6 8]",
       "tip": "With one number, arange(4) gives 0, 1, 2, 3. It starts at 0."
     },
-    "task": "Print {{fn:np.arange}} with length {{n:4}}, then {{fn:np.arange}} from {{n:2}} up to {{n:11}} in steps of {{n:3}}.\nThe output is:\n{{out:[0 1 2 3]\n[2 5 8]}}",
+    "task": "Set {{v:n}} to {{n:4}}, {{v:start}} to {{n:2}}, {{v:stop}} to {{n:11}} and {{v:step}} to {{n:3}}. Print {{fn:np.arange}} with length {{v:n}}, then {{fn:np.arange}} from {{v:start}} up to {{v:stop}} in steps of {{v:step}}.\nThe output is:\n{{out:[0 1 2 3]\n[2 5 8]}}",
     "expected": "[0 1 2 3]\n[2 5 8]",
     "require": {
-      "re": /np\.arange\s*\(/,
-      "message": "Make the ranges with np.arange."
+      "re": /^(?=[\s\S]*\bn\s*=\s*4)(?=[\s\S]*\bstart\s*=\s*2)(?=[\s\S]*\bstop\s*=\s*11)(?=[\s\S]*\bstep\s*=\s*3)(?=[\s\S]*np\.arange\s*\(\s*n\s*\))(?=[\s\S]*np\.arange\s*\(\s*start\s*,\s*stop\s*,\s*step\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Set n to 4, start to 2, stop to 11 and step to 3, then print np.arange(n) and np.arange(start, stop, step)."
     },
-    "hint": "print(np.arange(4)) then print(np.arange(2, 11, 3))."
+    "hint": "n = 4, start = 2, stop = 11, step = 3, then print(np.arange(n)) and print(np.arange(start, stop, step)).",
   },
   {
     "id": 14,
@@ -370,13 +374,13 @@ export const NUMPY_ITEMS = [
       "output": "[0.   0.25 0.5  0.75 1.  ]\n[ 0.  5. 10.]",
       "tip": "linspace includes the stop. arange stops before it."
     },
-    "task": "Print {{n:5}} evenly spaced values from {{n:0}} to {{n:4}} using {{fn:np.linspace}}.\nThe output is:\n{{out:[0. 1. 2. 3. 4.]}}",
+    "task": "Set {{v:start}} to {{n:0}}, {{v:stop}} to {{n:4}} and {{v:count}} to {{n:5}}. Print {{v:count}} evenly spaced values from {{v:start}} to {{v:stop}} using {{fn:np.linspace}}.\nThe output is:\n{{out:[0. 1. 2. 3. 4.]}}",
     "expected": "[0. 1. 2. 3. 4.]",
     "require": {
-      "re": /np\.linspace\s*\(/,
-      "message": "Use np.linspace(0, 4, 5)."
+      "re": /^(?=[\s\S]*\bstart\s*=\s*0)(?=[\s\S]*\bstop\s*=\s*4)(?=[\s\S]*\bcount\s*=\s*5)(?=[\s\S]*np\.linspace\s*\(\s*start\s*,\s*stop\s*,\s*count\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Set start to 0, stop to 4 and count to 5, then print np.linspace(start, stop, count)."
     },
-    "hint": "print(np.linspace(0, 4, 5))."
+    "hint": "start = 0, stop = 4, count = 5, then print(np.linspace(start, stop, count)).",
   },
   {
     "id": 15,
@@ -399,13 +403,13 @@ export const NUMPY_ITEMS = [
       "output": "[[0 1 2]\n [3 4 5]]\n(2, 3)",
       "tip": "6 values fit (2, 3) because 2 times 3 is 6. reshape(4, 2) would raise ValueError."
     },
-    "task": "Make {{v:a}} by reshaping {{fn:np.arange}} of length {{n:8}} into {{n:4}} rows and {{n:2}} columns. Print {{v:a}}, then {{v:a}}.shape.\nThe output is:\n{{out:[[0 1]\n[2 3]\n[4 5]\n[6 7]]\n(4, 2)}}",
+    "task": "Set {{v:n}} to {{n:8}}, {{v:rows}} to {{n:4}} and {{v:cols}} to {{n:2}}. Make {{v:a}} by reshaping {{fn:np.arange}} of length {{v:n}} into {{v:rows}} rows and {{v:cols}} columns. Print {{v:a}}, then {{v:a}}.shape.\nThe output is:\n{{out:[[0 1]\n[2 3]\n[4 5]\n[6 7]]\n(4, 2)}}",
     "expected": "[[0 1]\n[2 3]\n[4 5]\n[6 7]]\n(4, 2)",
     "require": {
-      "re": /reshape\s*\(\s*4\s*,\s*2\s*\)/,
-      "message": "Use reshape(4, 2)."
+      "re": /^(?=[\s\S]*\bn\s*=\s*8)(?=[\s\S]*\brows\s*=\s*4)(?=[\s\S]*\bcols\s*=\s*2)(?=[\s\S]*np\.arange\s*\(\s*n\s*\)\.reshape\s*\(\s*rows\s*,\s*cols\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Set n to 8, rows to 4 and cols to 2, then reshape np.arange(n) into rows and cols and print a and a.shape."
     },
-    "hint": "a = np.arange(8).reshape(4, 2), then print(a) and print(a.shape)."
+    "hint": "n = 8, rows = 4, cols = 2, a = np.arange(n).reshape(rows, cols), then print(a) and print(a.shape).",
   },
   {
     "id": 16,
@@ -473,7 +477,7 @@ export const NUMPY_ITEMS = [
     "task": "Pick your own start whole number and make {{v:grid}} by reshaping {{fn:np.arange}} over twelve numbers from your start into {{n:4}} rows and {{n:3}} columns. Print {{v:grid}} after {{s:\"grid:\"}}, then the column totals with axis {{n:0}} after {{s:\"cols:\"}}, then the row means with axis {{n:1}} rounded to {{n:2}} places after {{s:\"means:\"}}, then the minimum and maximum on one line after {{s:\"ends:\"}}, then the standard deviation rounded to {{n:2}} places after {{s:\"spread:\"}}.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*np\.arange\s*\()(?=[\s\S]*reshape\s*\()(?=[\s\S]*axis\s*=\s*0)(?=[\s\S]*mean\s*\()(?=[\s\S]*std\s*\()/,
+      "re": /(?=[\s\S]*np\.arange\s*\()(?=[\s\S]*reshape\s*\()(?=[\s\S]*axis\s*=\s*0)(?=[\s\S]*axis\s*=\s*1)(?=[\s\S]*mean\s*\()(?=[\s\S]*\.min\s*\()(?=[\s\S]*\.max\s*\()(?=[\s\S]*std\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Use arange, reshape, sum with axis=0, mean with axis=1 and std."
     },
     "open": true
@@ -589,8 +593,8 @@ export const NUMPY_ITEMS = [
     "task": "Make {{v:a}} with {{fn:np.array}} from [{{n:9}}, {{n:2}}, {{n:7}}, {{n:4}}, {{n:11}}]. Print a sorted copy made with {{fn:np.sort}}, then print {{v:a}} again to show the original did not change.\nThe output is:\n{{out:[ 2 4 7 9 11]\n[ 9 2 7 4 11]}}",
     "expected": "[ 2 4 7 9 11]\n[ 9 2 7 4 11]",
     "require": {
-      "re": /np\.sort\s*\(/,
-      "message": "Sort with np.sort(a)."
+      "re": /^(?=[\s\S]*\ba\s*=\s*np\.array\s*\()(?=[\s\S]*np\.sort\s*\(\s*a\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Make a with np.array, then print np.sort(a) and print a again."
     },
     "hint": "Print(np.sort(a)), then print(a)."
   },
@@ -618,8 +622,8 @@ export const NUMPY_ITEMS = [
     "task": "Make {{v:a}} with {{fn:np.array}} from [{{n:40}}, {{n:10}}, {{n:30}}, {{n:20}}]. Print the order of positions from {{fn:np.argsort}}, then print {{v:a}} indexed by those positions to show the sorted values.\nThe output is:\n{{out:[1 3 2 0]\n[10 20 30 40]}}",
     "expected": "[1 3 2 0]\n[10 20 30 40]",
     "require": {
-      "re": /argsort\s*\(/,
-      "message": "Use np.argsort(a)."
+      "re": /^(?=[\s\S]*\ba\s*=\s*np\.array\s*\()(?=[\s\S]*np\.argsort\s*\(\s*a\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Make a with np.array, then print np.argsort(a) and print a[np.argsort(a)]."
     },
     "hint": "Print(np.argsort(a)), then print(a[np.argsort(a)])."
   },
@@ -631,7 +635,7 @@ export const NUMPY_ITEMS = [
     "task": "Make {{v:numbers}} with {{fn:np.array}} from seven whole numbers of your choice and pick your own threshold whole number. Print the mask for values at least your threshold after {{s:\"mask:\"}}, then only the passing values after {{s:\"keep:\"}}, then those passing values sorted with {{fn:np.sort}} after {{s:\"sorted:\"}}, then three values at positions of your choice after {{s:\"picks:\"}}, then the order of positions from {{fn:np.argsort}} after {{s:\"order:\"}}. Pick your own numbers, threshold and positions.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*np\.array\s*\()(?=[\s\S]*>=)(?=[\s\S]*np\.sort\s*\()(?=[\s\S]*np\.argsort\s*\()/,
+      "re": /(?=[\s\S]*np\.array\s*\()(?=[\s\S]*>=)(?=[\s\S]*np\.sort\s*\()(?=[\s\S]*np\.argsort\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Make an array, compare with >=, then use np.sort and np.argsort."
     },
     "open": true
@@ -715,13 +719,13 @@ export const NUMPY_ITEMS = [
       "output": "[3 4 5]",
       "tip": "The high number stays out, like range(). integers(1, 7, 3) picks from 1 to 6."
     },
-    "task": "Make a seeded generator {{v:rng}} with {{fn:np.random.default_rng}} and seed {{n:7}}. Print {{n:4}} whole numbers from {{n:0}} up to but not including {{n:10}} using {{fn:rng.integers}}.\nThe output is:\n{{out:[9 6 6 8]}}",
+    "task": "Set {{v:seed}} to {{n:7}}, {{v:low}} to {{n:0}}, {{v:high}} to {{n:10}} and {{v:count}} to {{n:4}}. Make a seeded generator {{v:rng}} with {{fn:np.random.default_rng}} and {{v:seed}}. Print {{v:count}} whole numbers from {{v:low}} up to but not including {{v:high}} using {{fn:rng.integers}}.\nThe output is:\n{{out:[9 6 6 8]}}",
     "expected": "[9 6 6 8]",
     "require": {
-      "re": /default_rng\s*\(\s*7\s*\)/,
-      "message": "Use default_rng(7)."
+      "re": /^(?=[\s\S]*\bseed\s*=\s*7)(?=[\s\S]*\bcount\s*=\s*4)(?=[\s\S]*\blow\s*=\s*0)(?=[\s\S]*\bhigh\s*=\s*10)(?=[\s\S]*default_rng\s*\(\s*seed\s*\))(?=[\s\S]*rng\.integers\s*\(\s*low\s*,\s*high\s*,\s*count\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Set seed to 7, low to 0, high to 10 and count to 4, make rng with np.random.default_rng(seed) and print rng.integers(low, high, count)."
     },
-    "hint": "rng = np.random.default_rng(7), then print(rng.integers(0, 10, 4))."
+    "hint": "seed = 7, low = 0, high = 10, count = 4, rng = np.random.default_rng(seed), then print(rng.integers(low, high, count)).",
   },
   {
     "id": 28,
@@ -789,7 +793,7 @@ export const NUMPY_ITEMS = [
     "task": "Make {{v:left}} with {{fn:np.array}} from three whole numbers of your choice and {{v:right}} from three more. Print {{fn:np.concatenate}} on [{{v:left}}, {{v:right}}] after {{s:\"joined:\"}}, then print the table from {{fn:np.stack}} on [{{v:left}}, {{v:right}}] after {{s:\"table:\"}}, then column at position {{n:1}} of that table after {{s:\"column:\"}}, then make {{v:rng}} with {{fn:np.random.default_rng}} and a seed of your choice and print {{n:5}} whole numbers from {{v:rng}} from {{n:2}} up to but not including {{n:9}} after {{s:\"draws:\"}}. Pick your own numbers and seed.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*np\.concatenate\s*\()(?=[\s\S]*np\.stack\s*\()(?=[\s\S]*default_rng\s*\()(?=[\s\S]*integers\s*\()/,
+      "re": /(?=[\s\S]*np\.concatenate\s*\()(?=[\s\S]*np\.stack\s*\()(?=[\s\S]*default_rng\s*\()(?=[\s\S]*integers\s*\()(?=[\s\S]*\[\s*:\s*,\s*1\s*\])(?=[\s\S]*print\s*\()/,
       "message": "Use np.concatenate, np.stack, np.random.default_rng and rng.integers."
     },
     "open": true
@@ -844,13 +848,13 @@ export const NUMPY_ITEMS = [
       "output": "[[1 2]\n [3 4]]",
       "tip": "Without delimiter=\",\", loadtxt expects spaces between the values, not commas."
     },
-    "task": "Write a file called {{s:\"temps.csv\"}} with the lines {{n:5}},{{n:2}} and {{n:7}},{{n:3}}. Read it as whole numbers with {{fn:np.loadtxt}} and a comma delimiter, then print the array.\nThe output is:\n{{out:[[5 2]\n[7 3]]}}",
+    "task": "Set {{v:rows}} to a text with the two lines {{n:5}},{{n:2}} and {{n:7}},{{n:3}} (separated by a newline). Write {{v:rows}} to a file called {{s:\"temps.csv\"}}. Read it as whole numbers with {{fn:np.loadtxt}} and a comma delimiter, then print the array.\nThe output is:\n{{out:[[5 2]\n[7 3]]}}",
     "expected": "[[5 2]\n[7 3]]",
     "require": {
-      "re": /np\.loadtxt\s*\(/,
-      "message": "Read the file with np.loadtxt."
+      "re": /^(?=[\s\S]*\brows\s*=)(?=[\s\S]*open\s*\(\s*["']temps\.csv["'])(?=[\s\S]*np\.loadtxt\s*\(\s*["']temps\.csv["'])(?=[\s\S]*delimiter\s*=\s*["'],["'])(?=[\s\S]*print\s*\()/,
+      "message": "Set rows to the two lines \"5,2\" and \"7,3\", write it to temps.csv, then print np.loadtxt(\"temps.csv\", delimiter=\",\", dtype=int)."
     },
-    "hint": "Write 5,2 and 7,3 on separate lines to temps.csv, then print(np.loadtxt(\"temps.csv\", delimiter=\",\", dtype=int))."
+    "hint": "rows = \"5,2\\n7,3\", write rows to temps.csv, then print(np.loadtxt(\"temps.csv\", delimiter=\",\", dtype=int)).",
   },
   {
     "id": 33,
@@ -873,13 +877,13 @@ export const NUMPY_ITEMS = [
       "output": "saved",
       "tip": "Use np.save only for NumPy arrays. For text that people can read, use np.savetxt or CSV."
     },
-    "task": "Make {{v:a}} with {{fn:np.array}} from [{{n:4}}, {{n:8}}, {{n:12}}]. Save it as {{s:\"scores.npy\"}} with {{fn:np.save}}, then print {{out:saved}}.",
+    "task": "Make {{v:a}} with {{fn:np.array}} from [{{n:4}}, {{n:8}}, {{n:12}}]. Save it as {{s:\"scores.npy\"}} with {{fn:np.save}}, then print {{out:saved}}. {{fn:np.load}} reads it back when checked.",
     "expected": "saved",
     "require": {
-      "re": /np\.save\s*\(/,
-      "message": "Save the array with np.save."
+      "re": /^(?=[\s\S]*\ba\s*=\s*np\.array\s*\()(?=[\s\S]*np\.save\s*\(\s*["']scores\.npy["'])(?=[\s\S]*print\s*\()/,
+      "message": "Make a with np.array, save it with np.save(\"scores.npy\", ...), then print \"saved\"."
     },
-    "hint": "a = np.array([4, 8, 12]), np.save(\"scores.npy\", a), then print(\"saved\")."
+    "hint": "a = np.array([4, 8, 12]), np.save(\"scores.npy\", a), then print(\"saved\").",
   },
   {
     "id": 34,
@@ -918,7 +922,7 @@ export const NUMPY_ITEMS = [
     "task": "Write {{s:\"river.csv\"}} with two rows of your own, each a pair of whole numbers joined by a comma. Read it with {{fn:np.loadtxt}} as whole numbers and a comma delimiter into {{v:flow}}. Pick your own threshold whole number and print {{fn:np.where}} on {{v:flow}} greater than your threshold with the matches kept and smaller values set to {{n:1}}, after {{s:\"clamped:\"}}. Save {{v:flow}} as {{s:\"river.npy\"}} with {{fn:np.save}} and print the array loaded back with {{fn:np.load}} after {{s:\"loaded:\"}}. Pick your own numbers and threshold.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*np\.loadtxt\s*\()(?=[\s\S]*np\.where\s*\()(?=[\s\S]*np\.save\s*\()(?=[\s\S]*np\.load\s*\()/,
+      "re": /(?=[\s\S]*np\.loadtxt\s*\()(?=[\s\S]*np\.where\s*\()(?=[\s\S]*np\.save\s*\()(?=[\s\S]*np\.load\s*\()(?=[\s\S]*delimiter)(?=[\s\S]*print\s*\()/,
       "message": "Use np.loadtxt, np.where, np.save and np.load."
     },
     "open": true
@@ -1034,7 +1038,7 @@ export const NUMPY_ITEMS = [
     "task": "Write your own CSV file with two number columns and at least {{n:3}} rows. Load it with {{fn:np.loadtxt}} and a comma delimiter, take column {{n:1}} into {{v:speeds}}, then print a short sentence with your column and its mean, for example {{out:my column mean is 12.5}}.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*np\.loadtxt\s*\()(?=[\s\S]*:\s*,\s*1)(?=[\s\S]*\.mean\s*\()(?=[\s\S]*print\s*\()/,
+      "re": /(?=[\s\S]*np\.loadtxt\s*\()(?=[\s\S]*delimiter)(?=[\s\S]*:\s*,\s*1)(?=[\s\S]*\.mean\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Load a CSV with np.loadtxt, take column 1, find its mean and print a sentence."
     },
     "hint": "Write a short CSV such as rows 1,10 and 2,20 and 3,30, load it with np.loadtxt(..., delimiter=\",\", dtype=int), set speeds = data[:, 1], then print(\"my column mean is\", speeds.mean()).",
@@ -1048,7 +1052,7 @@ export const NUMPY_ITEMS = [
     "task": "Write {{s:\"field.csv\"}} with three rows of your own, each two values joined by a comma, with one row holding {{s:\"nan\"}} in the first column. Load it with {{fn:np.loadtxt}} and a comma delimiter into {{v:data}}. Print {{v:data}} after {{s:\"data:\"}}, take column {{n:0}} into {{v:col}} and print its missing-value mask with {{fn:np.isnan}} after {{s:\"missing:\"}}, then print {{v:col}} with the missing values removed using ~ after {{s:\"clean:\"}}, its mean after {{s:\"mean:\"}}, the rows where column {{n:1}} is over your chosen threshold after {{s:\"rows:\"}}, and the shape of {{v:clean}} saved with {{fn:np.save}} as {{s:\"clean.npy\"}} and loaded back with {{fn:np.load}} after {{s:\"shape:\"}}. Pick your own numbers and threshold.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*np\.loadtxt\s*\()(?=[\s\S]*np\.isnan\s*\()(?=[\s\S]*~)(?=[\s\S]*np\.save\s*\()(?=[\s\S]*np\.load\s*\()/,
+      "re": /(?=[\s\S]*np\.loadtxt\s*\()(?=[\s\S]*np\.isnan\s*\()(?=[\s\S]*~)(?=[\s\S]*np\.save\s*\()(?=[\s\S]*np\.load\s*\()(?=[\s\S]*\.mean\s*\()(?=[\s\S]*>\s*)(?=[\s\S]*print\s*\()/,
       "message": "Use np.loadtxt, np.isnan with ~, a row filter, np.save and np.load."
     },
     "open": true

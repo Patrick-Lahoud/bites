@@ -24,12 +24,12 @@ export const FASTNP_ITEMS = [
       "tip": "When the job is an array method like sum() or an arithmetic expression, NumPy does the work for you. A Python loop is not needed. Use dtype=np.int64 for large integer sums so they do not overflow a 32-bit integer.",
       "output": "items: 1000000\nsum: 499999500000\nshape: (1000000,)\nnumpy result: True"
     },
-    "task": "Make an array {{v:temperatures}} with {{fn:np.arange}} from {{n:1}} to {{n:100000}}, using type {{fn:np.int64}}. Sum the whole array and print the item count, sum, shape and type check: {{out:items: 100000\\nsum: 5000050000\\nshape: (100000,)\\nnumpy result: true}}",
+    "task": "Set {{v:stop}} to {{n:100000}} and make an array {{v:temperatures}} with {{fn:np.arange}} from {{n:1}} to {{v:stop}}, using type {{fn:np.int64}}. Sum the whole array and print the item count, sum, shape and type check: {{out:items: 100000\nsum: 5000050000\nshape: (100000,)\nnumpy result: true}}",
     "expected": "items: 100000\nsum: 5000050000\nshape: (100000,)\nnumpy result: true",
     "hint": "Use np.arange(1, 100001, dtype=np.int64) and temperatures.sum() directly, without a for loop.",
     "require": {
-      "re": /temperatures\.sum\s*\(/,
-      "message": "Sum the whole array with temperatures.sum() and print the item count, sum, shape and type check."
+      "re": /(?=[\s\S]*\bstop\s*=\s*\d+)(?=[\s\S]*np\.arange\s*\([^)]*stop)(?=[\s\S]*temperatures\.sum\s*\(\s*\))(?=[\s\S]*temperatures\.shape)(?=[\s\S]*(?:isinstance|ndarray|type)\b)(?=[\s\S]*print\s*\()/,
+      "message": "Set stop, build temperatures with np.arange, then sum and print the count, sum, shape and type check."
     }
   },
   {
@@ -53,12 +53,12 @@ export const FASTNP_ITEMS = [
       "tip": "Read shapes from left to right: rows first, then columns. A trailing comma in (3,) means there is only one axis.",
       "output": "flat: (3,) ndim: 1\ncol: (3, 1) ndim: 2\ntable: (2, 3) ndim: 2\n[[0 1 2]\n [3 4 5]]"
     },
-    "task": "Make a flat array {{v:flat}} with values {{n:1}} to {{n:3}}, reshape it into the column {{v:readings}} with shape {{s:\"(3, 1)\"}}, and make {{v:table}} from {{n:1}} to {{n:6}} with shape {{s:\"(2, 3)\"}}. Print each shape and number of dimensions, then print the table: {{out:flat: (3,) ndim: 1\\ncol: (3, 1) ndim: 2\\ntable: (2, 3) ndim: 2\\n[[1 2 3]\\n[4 5 6]]}}",
+    "task": "Make a flat array {{v:flat}} with values {{n:1}} to {{n:3}}, reshape it into the column {{v:readings}} with shape {{s:\"(3, 1)\"}}, and make {{v:table}} from the values stored in {{v:table_values}} ({{n:1}} to {{n:6}}) with shape {{s:\"(2, 3)\"}}. Print each shape and number of dimensions, then print the table: {{out:flat: (3,) ndim: 1\ncol: (3, 1) ndim: 2\ntable: (2, 3) ndim: 2\n[[1 2 3]\n[4 5 6]]}}",
     "expected": "flat: (3,) ndim: 1\ncol: (3, 1) ndim: 2\ntable: (2, 3) ndim: 2\n[[1 2 3]\n[4 5 6]]",
     "hint": "Use .shape and .ndim after making each array. The column shape is (3, 1), not (3,).",
     "require": {
-      "re": /reshape\s*\(/,
-      "message": "Build the flat array, the column and the table, then print their shapes and ndim values."
+      "re": /(?=[\s\S]*\btable_values\s*=\s*\[)(?=[\s\S]*np\.array\s*\()(?=[\s\S]*reshape\s*\(\s*3\s*,\s*1\s*\))(?=[\s\S]*reshape\s*\(\s*2\s*,\s*3\s*\))(?=[\s\S]*\.shape)(?=[\s\S]*\.ndim)(?=[\s\S]*print\s*\()/,
+      "message": "Store the table values in table_values, build the flat array, column and table, then print shapes, ndim and the table."
     }
   },
   {
@@ -82,12 +82,12 @@ export const FASTNP_ITEMS = [
       "tip": "shape tells the layout. size tells how many values there are altogether. For a 2D array, rows times columns equals size.",
       "output": "shape: (3, 4)\nndim: 2\nsize: 12\nrows: 3 cols: 4\nfirst row: [0 1 2 3]"
     },
-    "task": "Make {{v:levels}} with {{fn:np.arange}} from {{n:0}} to {{n:14}} reshaped to {{s:\"(5, 3)\"}}. Print its shape, dimensions, size, row count, column count and first row: {{out:shape: (5, 3)\\nndim: 2\\nsize: 15\\nrows: 5 cols: 3\\nfirst row: [0 1 2]}}",
+    "task": "Set {{v:rows}} to {{n:5}} and {{v:cols}} to {{n:3}} and {{v:count}} to {{v:rows}} times {{v:cols}}. Make {{v:levels}} with {{fn:np.arange}} from {{n:0}} to {{v:count}} reshaped to {{s:\"(rows, cols)\"}}. Print its shape, dimensions, size, row count, column count and first row: {{out:shape: (5, 3)\nndim: 2\nsize: 15\nrows: 5 cols: 3\nfirst row: [0 1 2]}}",
     "expected": "shape: (5, 3)\nndim: 2\nsize: 15\nrows: 5 cols: 3\nfirst row: [0 1 2]",
     "hint": "Use levels.shape[0] for rows and levels.shape[1] for columns, then print levels[0] for the first row.",
     "require": {
-      "re": /\.shape\s*\[/,
-      "message": "Make the 5 by 3 array and print shape, ndim, size, rows, cols and the first row."
+      "re": /(?=[\s\S]*\brows\s*=\s*\d+)(?=[\s\S]*\bcols\s*=\s*\d+)(?=[\s\S]*\bcount\s*=\s*rows\s*\*\s*cols)(?=[\s\S]*np\.arange\s*\([^)]*count)(?=[\s\S]*reshape\s*\(\s*rows\s*,\s*cols\s*\))(?=[\s\S]*\.shape\s*\[)(?=[\s\S]*print\s*\()/,
+      "message": "Set rows, cols and count, make levels with np.arange and reshape(rows, cols), then print shape, ndim, size, rows, cols and the first row."
     }
   },
   {
@@ -111,12 +111,12 @@ export const FASTNP_ITEMS = [
       "tip": "2 times 3 is 6 and 3 times 2 is 6, so both shapes work. 4 times 2 is 8, so NumPy refuses it with ValueError.",
       "output": "values: 6\n2 x 3: (2, 3)\n3 x 2: (3, 2)\n[[0 1]\n [2 3]\n [4 5]]\n4 x 2 refused: wrong number of values"
     },
-    "task": "Make {{v:heights}} with values {{n:0}} to {{n:11}}. Reshape it into {{v:a}} with shape {{s:\"(3, 4)\"}} and {{v:widths}} with shape {{s:\"(2, 6)\"}}. Print the value count and both shapes, print the second row of {{v:a}}, then try a reshape to {{s:\"(5, 2)\"}} and catch the {{fn:ValueError}} with the message in the output: {{out:values: 12\\n3 x 4: (3, 4)\\n2 x 6: (2, 6)\\n[4 5 6 7]\\n5 x 2 refused: wrong number of values}}",
+    "task": "Set {{v:values}} to the twelve numbers {{n:0}} to {{n:11}} and make {{v:heights}} with {{fn:np.array}} from {{v:values}}. Reshape it into {{v:a}} with shape {{s:\"(3, 4)\"}} and {{v:widths}} with shape {{s:\"(2, 6)\"}}. Print the value count and both shapes, print the second row of {{v:a}}, then try a reshape to {{s:\"(5, 2)\"}} and catch the {{fn:ValueError}} with the message in the output: {{out:values: 12\n3 x 4: (3, 4)\n2 x 6: (2, 6)\n[4 5 6 7]\n5 x 2 refused: wrong number of values}}",
     "expected": "values: 12\n3 x 4: (3, 4)\n2 x 6: (2, 6)\n[4 5 6 7]\n5 x 2 refused: wrong number of values",
     "hint": "3 times 4 and 2 times 6 both equal 12. Put heights.reshape(5, 2) inside try/except ValueError and print the refusal message.",
     "require": {
-      "re": /try\s*:[\s\S]*ValueError/,
-      "message": "Reshape 12 values two ways, then catch the bad 5 x 2 shape."
+      "re": /(?=[\s\S]*\bvalues\s*=\s*\[)(?=[\s\S]*np\.array\s*\(\s*values\s*\))(?=[\s\S]*reshape\s*\(\s*3\s*,\s*4\s*\))(?=[\s\S]*reshape\s*\(\s*2\s*,\s*6\s*\))(?=[\s\S]*try\s*:[\s\S]*reshape\s*\(\s*5\s*,\s*2\s*\)[\s\S]*except\s+ValueError)(?=[\s\S]*print\s*\()/,
+      "message": "Store the numbers in values, reshape 12 values two ways, then catch the bad 5 x 2 shape with ValueError."
     }
   },
   {
@@ -140,12 +140,12 @@ export const FASTNP_ITEMS = [
       "tip": "-1 is a placeholder. NumPy divides the value count by the side you gave it, so you do not have to count rows or columns yourself.",
       "output": "auto columns shape: (3, 4)\nauto rows shape: (6, 2)\n[[ 0  1  2  3]\n [ 4  5  6  7]\n [ 8  9 10 11]]"
     },
-    "task": "Make {{v:depths}} with values {{n:0}} to {{n:23}}. Reshape it into {{v:a}} with shape {{s:\"(4, -1)\"}} and {{v:b}} with shape {{s:\"(-1, 3)\"}}. Print both shapes and the last row of {{v:a}}: {{out:auto columns shape: (4, 6)\\nauto rows shape: (8, 3)\\n[18 19 20 21 22 23]}}",
+    "task": "Set {{v:count}} to {{n:24}} and make {{v:depths}} with {{fn:np.arange}} from {{n:0}} to {{v:count}}. Reshape it into {{v:a}} with shape {{s:\"(4, -1)\"}} and {{v:b}} with shape {{s:\"(-1, 3)\"}}. Print both shapes and the last row of {{v:a}}: {{out:auto columns shape: (4, 6)\nauto rows shape: (8, 3)\n[18 19 20 21 22 23]}}",
     "expected": "auto columns shape: (4, 6)\nauto rows shape: (8, 3)\n[18 19 20 21 22 23]",
     "hint": "24 divided by 4 is 6, so a has shape (4, 6). 24 divided by 3 is 8, so b has shape (8, 3).",
     "require": {
-      "re": /reshape\s*\(\s*4\s*,\s*-1\s*\)/,
-      "message": "Use -1 in both reshape calls and print the shapes and the last row of a."
+      "re": /(?=[\s\S]*\bcount\s*=\s*24)(?=[\s\S]*np\.arange\s*\([^)]*count)(?=[\s\S]*reshape\s*\(\s*4\s*,\s*-1\s*\))(?=[\s\S]*reshape\s*\(\s*-1\s*,\s*3\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Set count, make depths with np.arange, use -1 in both reshape calls and print the shapes and the last row of a."
     }
   },
   {
@@ -156,8 +156,8 @@ export const FASTNP_ITEMS = [
     "task": "Pick a start and a step so {{fn:np.arange}} makes nine numbers, then reshape {{v:steps}} to {{s:\"(3, 3)\"}}. Print the shape, size and sum of {{v:steps}} with short labels. Reshape {{v:steps}} to {{s:\"(-1, 1)\"}} and print the new shape with a label. Then try to reshape it to {{s:\"(4, 2)\"}}, catch the {{fn:ValueError}} and print {{s:\"bad reshape refused\"}}.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*np\.arange\s*\()(?=[\s\S]*reshape\s*\(\s*3\s*,\s*3\s*\))(?=[\s\S]*reshape\s*\(\s*-1\s*,\s*1\s*\))(?=[\s\S]*except\s+ValueError)/,
-      "message": "Use np.arange for nine numbers, reshape to (3, 3) and (-1, 1), and catch ValueError from the bad reshape."
+      "re": /(?=[\s\S]*np\.arange\s*\()(?=[\s\S]*reshape\s*\(\s*3\s*,\s*3\s*\))(?=[\s\S]*\.shape)(?=[\s\S]*\.size)(?=[\s\S]*\.sum\s*\(\s*\))(?=[\s\S]*reshape\s*\(\s*-1\s*,\s*1\s*\))(?=[\s\S]*except\s+ValueError)(?=[\s\S]*print\s*\()/,
+      "message": "Use np.arange for nine numbers, reshape to (3, 3) and (-1, 1), catch ValueError from the bad reshape, and print the shape, size, sum and refusal."
     },
     "open": true
   },
@@ -211,12 +211,12 @@ export const FASTNP_ITEMS = [
       "tip": "The column has 2 rows and 1 column. NumPy expands that one column across all 3 columns of the table.",
       "output": "table shape: (2, 3) col shape: (2, 1)\n[[101 102 103]\n [204 205 206]]"
     },
-    "task": "Make {{v:spans}} with values {{n:1}} to {{n:6}} reshaped to {{s:\"(3, 2)\"}}, and make {{v:batches}} from {{s:\"[10, 20, 30]\"}} reshaped to {{s:\"(3, 1)\"}}. Add {{v:batches}} to {{v:spans}} and print both shapes and the result: {{out:table shape: (3, 2) col shape: (3, 1)\\n[[11 12]\\n[23 24]\\n[35 36]]}}",
+    "task": "Set {{v:span_values}} to {{n:1}} to {{n:6}} and make {{v:spans}} with {{fn:np.array}} from {{v:span_values}} reshaped to {{s:\"(3, 2)\"}}. Set {{v:batch_values}} to {{s:\"[10, 20, 30]\"}} and make {{v:batches}} with {{fn:np.array}} from {{v:batch_values}} reshaped to {{s:\"(3, 1)\"}}. Add {{v:batches}} to {{v:spans}} and print both shapes and the result: {{out:table shape: (3, 2) col shape: (3, 1)\n[[11 12]\n[23 24]\n[35 36]]}}",
     "expected": "table shape: (3, 2) col shape: (3, 1)\n[[11 12]\n[23 24]\n[35 36]]",
     "hint": "The column has three rows, so row 0 adds 10, row 1 adds 20 and row 2 adds 30 to both columns.",
     "require": {
-      "re": /reshape\s*\(\s*3\s*,\s*1\s*\)/,
-      "message": "Build the 3 by 2 spans and a (3, 1) column, add them and print the shapes and result."
+      "re": /(?=[\s\S]*\bspan_values\s*=\s*\[)(?=[\s\S]*\bbatch_values\s*=\s*\[)(?=[\s\S]*reshape\s*\(\s*3\s*,\s*2\s*\))(?=[\s\S]*reshape\s*\(\s*3\s*,\s*1\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Store the values in span_values and batch_values, build the 3 by 2 spans and a (3, 1) column, add them and print the shapes and result."
     }
   },
   {
@@ -298,12 +298,12 @@ export const FASTNP_ITEMS = [
       "tip": "axis=0 adds down each column and keeps one value per column. axis=1 adds across each row and keeps one value per row.",
       "output": "table:\n[[1 2 3]\n [4 5 6]]\naxis 0 sum: [5 7 9]\naxis 0 shape: (3,)\naxis 1 sum: [ 6 15]\naxis 1 shape: (2,)"
     },
-    "task": "Make {{v:marks}} with values {{n:1}} to {{n:12}} reshaped to {{s:\"(3, 4)\"}}. Sum down the rows and then across the columns. Print each sum and its shape: {{out:axis 0 sum: [15 18 21 24]\\naxis 0 shape: (4,)\\naxis 1 sum: [10 26 42]\\naxis 1 shape: (3,)}}",
+    "task": "Set {{v:values}} to the numbers {{n:1}} to {{n:12}} and make {{v:marks}} with {{fn:np.array}} from {{v:values}} reshaped to {{s:\"(3, 4)\"}}. Sum down the rows and then across the columns. Print each sum and its shape: {{out:axis 0 sum: [15 18 21 24]\naxis 0 shape: (4,)\naxis 1 sum: [10 26 42]\naxis 1 shape: (3,)}}",
     "expected": "axis 0 sum: [15 18 21 24]\naxis 0 shape: (4,)\naxis 1 sum: [10 26 42]\naxis 1 shape: (3,)",
     "hint": "Use sum(axis=0) for one sum per column and sum(axis=1) for one sum per row.",
     "require": {
-      "re": /(?=[\s\S]*axis\s*=\s*0)(?=[\s\S]*axis\s*=\s*1)/,
-      "message": "Sum the 3 by 4 marks along axis 0 and axis 1 and print both results with their shapes."
+      "re": /(?=[\s\S]*\bvalues\s*=\s*\[)(?=[\s\S]*reshape\s*\(\s*3\s*,\s*4\s*\))(?=[\s\S]*sum\s*\(\s*axis\s*=\s*0\s*\))(?=[\s\S]*sum\s*\(\s*axis\s*=\s*1\s*\))(?=[\s\S]*\.shape)(?=[\s\S]*print\s*\()/,
+      "message": "Store the numbers in values, reshape marks to 3 by 4 and print the axis 0 and axis 1 sums with their shapes."
     }
   },
   {
@@ -314,8 +314,8 @@ export const FASTNP_ITEMS = [
     "task": "Make a 2 by 3 grid called {{v:base}} with your own numbers using {{fn:np.arange}}. Pick three numbers for {{v:row}} = {{fn:np.array}}(...) and two numbers for {{v:col}} = {{fn:np.array}}([[...], [...]]) shaped 2 by 1. Set {{v:shifted}} = {{v:base}} + {{v:row}} + {{v:col}}, print its shape and values, then print its row sums with {{fn:sum}} and {{v:axis}}={{n:1}}. Subtract the column means with {{fn:mean}} and {{v:axis}}={{n:0}} to make {{v:centred}}, print the column means and print {{v:centred}}.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*np\.arange\s*\()(?=[\s\S]*reshape\s*\(\s*2\s*,\s*3\s*\))(?=[\s\S]*sum\s*\(\s*axis\s*=\s*1\s*\))(?=[\s\S]*mean\s*\(\s*axis\s*=\s*0\s*\))/,
-      "message": "Make a 2 by 3 grid from arange, broadcast a row and a column, sum rows with axis=1 and subtract column means with axis=0."
+      "re": /(?=[\s\S]*np\.arange\s*\()(?=[\s\S]*reshape\s*\(\s*2\s*,\s*3\s*\))(?=[\s\S]*sum\s*\(\s*axis\s*=\s*1\s*\))(?=[\s\S]*mean\s*\(\s*axis\s*=\s*0\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Make a 2 by 3 grid from arange, broadcast a row and a column, sum rows with axis=1 and subtract column means with axis=0, then print the results."
     },
     "open": true
   },
@@ -473,8 +473,8 @@ export const FASTNP_ITEMS = [
     "task": "Pick six whole numbers for {{v:scores}} = {{fn:np.array}}([...]). Print the sum and the mean rounded to two places on one line, then the min and max on one line, then the argmax, each with a short label. Make {{v:passing}} for scores at or above a threshold you choose and print the passing values and their count. Replace scores below your threshold with {{n:0}} using {{fn:np.where}}, print the result, then print the shape of the mean with {{v:keepdims}} set to {{s:\"True\"}}.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*np\.where\s*\()(?=[\s\S]*keepdims\s*=\s*True)(?=[\s\S]*\.mean\s*\()/,
-      "message": "Use a passing mask, np.where to replace low scores, and mean(keepdims=True)."
+      "re": /(?=[\s\S]*np\.array\s*\()(?=[\s\S]*np\.where\s*\()(?=[\s\S]*keepdims\s*=\s*True)(?=[\s\S]*\.mean\s*\()(?=[\s\S]*\.argmax\s*\(\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Use a passing mask, np.where to replace low scores, mean(keepdims=True), and print the sum, mean, min, max, argmax and passing values."
     },
     "open": true
   },
@@ -532,8 +532,8 @@ export const FASTNP_ITEMS = [
     "expected": "",
     "hint": "For example, names = [\"amy\", \"bob\", \"cal\", \"dan\"] and scores = [70, 90, 60, 85], then order = np.argsort(scores)[::-1][:3] and print names[order] and scores[order].",
     "require": {
-      "re": /(?=[\s\S]*argsort\s*\()(?=[\s\S]*print\s*\()/,
-      "message": "Sort the scores from high to low, take the first three indices and print your top names and scores."
+      "re": /(?=[\s\S]*np\.argsort\s*\()(?=[\s\S]*\[::-1\])(?=[\s\S]*print\s*\()/,
+      "message": "Sort the scores from high to low with argsort and reversing, take the first three indices and print your top names and scores."
     },
     "open": true
   },
@@ -616,12 +616,12 @@ export const FASTNP_ITEMS = [
       "tip": "Editing part changed arr too. part.base is arr prints True because the slice shares arr's memory. A basic slice is a window into the same data.",
       "output": "part: [99  3  4]\narr after editing part: [ 1 99  3  4  5]\npart is a view: True"
     },
-    "task": "Make {{v:offsets}} with {{fn:np.arange}} from {{n:0}} to {{n:9}}. Take the slice {{v:part}} from index {{n:2}} up to {{n:5}}, then set index {{n:1}} of {{v:part}} to {{n:99}}. Print the slice, the full array after the edit, whether the slice is a view and the array sum: {{out:part: [ 2 99 4]\\narr after editing part: [ 0 1 2 99 4 5 6 7 8 9]\\npart is a view: true\\narr sum: 141}}",
+    "task": "Set {{v:count}} to {{n:10}} and make {{v:offsets}} with {{fn:np.arange}} from {{n:0}} to {{v:count}}. Take the slice {{v:part}} from index {{n:2}} up to {{n:5}}, then set index {{n:1}} of {{v:part}} to {{n:99}}. Print the slice, the full array after the edit, whether the slice is a view and the array sum: {{out:part: [ 2 99 4]\narr after editing part: [ 0 1 2 99 4 5 6 7 8 9]\npart is a view: true\narr sum: 141}}",
     "expected": "part: [ 2 99 4]\narr after editing part: [ 0 1 2 99 4 5 6 7 8 9]\npart is a view: true\narr sum: 141",
     "hint": "The slice starts at index 2, so part[1] is offsets[3]. Editing it changes offsets and the sum grows by 96.",
     "require": {
-      "re": /(?=[\s\S]*offsets\s*\[\s*2\s*:\s*5\s*\])(?=[\s\S]*99)/,
-      "message": "Make a slice view, edit one value through it, print both arrays and the view check."
+      "re": /(?=[\s\S]*\bcount\s*=\s*10)(?=[\s\S]*np\.arange\s*\([^)]*count)(?=[\s\S]*offsets\s*\[\s*2\s*:\s*5\s*\])(?=[\s\S]*\b99\b)(?=[\s\S]*shares_memory\s*\(|\.base\b)(?=[\s\S]*\.sum\s*\(\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Set count, make offsets with np.arange, slice offsets[2:5], edit one value through the view, print both arrays, the view check and the sum."
     }
   },
   {
@@ -632,8 +632,8 @@ export const FASTNP_ITEMS = [
     "task": "Pick four names for {{v:names}} = {{fn:np.array}}([...]) and four scores for {{v:scores}} = {{fn:np.array}}([...]). Sort with {{fn:np.argsort}} from high to low and print the top two names and top two scores with labels. Build {{v:table}} from ids {{fn:np.array}}([1, 2, 3, 4]) beside {{v:scores}} with {{fn:np.column_stack}}, print its shape and values, print the shape of {{fn:np.vstack}} of names above names, and print {{fn:np.hstack}} of the first two ids and first two scores. Make {{v:part}} the slice of {{v:scores}} from index {{n:1}} up to {{n:3}}, set its first value to {{n:100}}, print {{v:scores}} and whether {{v:part}} is a view of it.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*argsort\s*\()(?=[\s\S]*column_stack\s*\()(?=[\s\S]*vstack\s*\()(?=[\s\S]*hstack\s*\()/,
-      "message": "Rank with argsort, stack with column_stack, vstack and hstack, then slice and edit the view."
+      "re": /(?=[\s\S]*argsort\s*\()(?=[\s\S]*column_stack\s*\()(?=[\s\S]*vstack\s*\()(?=[\s\S]*hstack\s*\()(?=[\s\S]*\[::-1\])(?=[\s\S]*\.copy\s*\(\s*\)|\[[^\]]*\]\s*=\s*100)(?=[\s\S]*print\s*\()/,
+      "message": "Rank with argsort, stack with column_stack, vstack and hstack, then slice and edit the view and print the results."
     },
     "open": true
   },
@@ -658,12 +658,12 @@ export const FASTNP_ITEMS = [
       "tip": "With .copy(), each array has its own memory. part is a view prints False and shares memory prints False. arr keeps its original values.",
       "output": "part: [99  3  4]\narr stays: [1 2 3 4 5]\npart is a view: False\nshares memory: False"
     },
-    "task": "Make {{v:shifts}} with values {{n:0}} to {{n:5}}. Copy the slice from index {{n:2}} up to {{n:5}} into {{v:part}}, then set every value in {{v:part}} to {{n:0}}. Print the copy, the original array, whether the copy is a view and whether they share memory with {{fn:np.shares_memory}}: {{out:part: [0 0 0]\\narr stays: [0 1 2 3 4 5]\\npart is a view: false\\nshares memory: false}}",
+    "task": "Set {{v:count}} to {{n:6}} and make {{v:shifts}} with {{fn:np.arange}} from {{n:0}} to {{v:count}}. Copy the slice from index {{n:2}} up to {{n:5}} into {{v:part}}, then set every value in {{v:part}} to {{n:0}}. Print the copy, the original array, whether the copy is a view and whether they share memory with {{fn:np.shares_memory}}: {{out:part: [0 0 0]\narr stays: [0 1 2 3 4 5]\npart is a view: false\nshares memory: false}}",
     "expected": "part: [0 0 0]\narr stays: [0 1 2 3 4 5]\npart is a view: false\nshares memory: false",
     "hint": "Calling .copy() creates separate memory. arr stays [0, 1, 2, 3, 4, 5] while part becomes three zeros.",
     "require": {
-      "re": /\.copy\s*\(/,
-      "message": "Copy the slice, edit the copy, and print the check that the two arrays are separate."
+      "re": /(?=[\s\S]*\bcount\s*=\s*6)(?=[\s\S]*np\.arange\s*\([^)]*count)(?=[\s\S]*\.copy\s*\(\s*\))(?=[\s\S]*shares_memory\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Set count, copy the slice, edit the copy, and print the check with np.shares_memory that the two arrays are separate."
     }
   },
   {
@@ -687,12 +687,12 @@ export const FASTNP_ITEMS = [
       "tip": "np.isnan turns each NaN into True. The count is 2. Dividing 0.0 by 0.0 gives NaN, and ~mask picks the clean values.",
       "output": "prices: [ 2. nan  4. nan  6.]\nmissing mask: [False  True False  True False]\nmissing count: 2\n0 / 0 is NaN: True\nfirst clean value: 2.0"
     },
-    "task": "Make {{v:weights}} with values {{n:1.5}}, {{fn:np.nan}}, {{n:3.0}} and {{fn:np.nan}}. Find missing values with {{fn:np.isnan}} and print the array, the mask and the missing count. Use {{fn:np.errstate}} to divide {{n:0.0}} by {{n:0.0}}, print whether the result is NaN, then print the first clean value: {{out:weights: [1.5 nan 3. nan]\\nmissing mask: [false true false true]\\nmissing count: 2\\n0 / 0 is nan: true\\nfirst clean value: 1.5}}",
+    "task": "Set {{v:weights_values}} to {{n:1.5}}, {{v:np.nan}}, {{n:3.0}} and {{v:np.nan}} and make {{v:weights}} with {{fn:np.array}} using type {{v:float}}. Find missing values with {{fn:np.isnan}} and print the array, the mask and the missing count. Use {{fn:np.errstate}} to divide {{n:0.0}} by {{n:0.0}}, print whether the result is NaN, then print the first clean value: {{out:weights: [1.5 nan 3. nan]\nmissing mask: [false true false true]\nmissing count: 2\n0 / 0 is nan: true\nfirst clean value: 1.5}}",
     "expected": "weights: [1.5 nan 3. nan]\nmissing mask: [false true false true]\nmissing count: 2\n0 / 0 is nan: true\nfirst clean value: 1.5",
     "hint": "The mask is True at positions 1 and 3. weights[~mask] keeps 1.5 and 3.0, so the first clean value is 1.5.",
     "require": {
-      "re": /(?=[\s\S]*np\.isnan\s*\()(?=[\s\S]*np\.divide\s*\()/,
-      "message": "Find and count the NaN values, show that 0 / 0 makes NaN, and print the first clean value."
+      "re": /(?=[\s\S]*\bweights_values\s*=\s*\[)(?=[\s\S]*np\.isnan\s*\()(?=[\s\S]*np\.errstate\s*\()(?=[\s\S]*np\.divide\s*\(|\/\s*0)(?=[\s\S]*print\s*\()/,
+      "message": "Store the values in weights_values, find and count the NaN values with np.isnan, use np.errstate and np.divide for 0 / 0, and print the first clean value."
     }
   },
   {
@@ -716,12 +716,12 @@ export const FASTNP_ITEMS = [
       "tip": "The ordinary sum returns nan because one value is nan. The mask keeps 2.0, 4.0 and 6.0, so the clean sum is 12.0 and the count is 3.",
       "output": "raw sum is NaN: True\nraw sum: nan\nclean sum: 12.0\nclean count: 3"
     },
-    "task": "Make {{v:gains}} with {{n:5.0}}, {{fn:np.nan}}, {{n:7.0}} and {{n:8.0}}. Show that the raw sum is NaN, then remove the missing values with a mask and print the clean sum and count: {{out:raw sum is nan: true\\nraw sum: nan\\nclean sum: 20.0\\nclean count: 3}}",
+    "task": "Set {{v:gains_values}} to {{n:5.0}}, {{v:np.nan}}, {{n:7.0}} and {{n:8.0}} and make {{v:gains}} with {{fn:np.array}} using type {{v:float}}. Show that the raw sum is NaN, then remove the missing values with a mask and print the clean sum and count: {{out:raw sum is nan: true\nraw sum: nan\nclean sum: 20.0\nclean count: 3}}",
     "expected": "raw sum is nan: true\nraw sum: nan\nclean sum: 20.0\nclean count: 3",
     "hint": "The clean values are 5.0, 7.0 and 8.0. Their sum is 20.0 and there are 3 clean values.",
     "require": {
-      "re": /(?=[\s\S]*\.sum\s*\()(?=[\s\S]*isnan)/,
-      "message": "Show the poisoned raw sum, then remove NaN with a mask and print the clean sum and count."
+      "re": /(?=[\s\S]*\bgains_values\s*=\s*\[)(?=[\s\S]*isnan)(?=[\s\S]*\.sum\s*\(\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Store the values in gains_values, show the poisoned raw sum, then remove NaN with a mask and print the clean sum and count."
     }
   },
   {
@@ -745,12 +745,12 @@ export const FASTNP_ITEMS = [
       "tip": "The clean values are 2.0, 4.0 and 6.0. Their mean is 4.0, their smallest is 2.0 and their largest is 6.0. The nan-safe functions skip both NaN values.",
       "output": "nanmean: 4.0\nnanmin: 2.0\nnanmax: 6.0\nclean mean: 4.0"
     },
-    "task": "Make {{v:drops}} with {{n:1.0}}, {{fn:np.nan}}, {{n:5.0}} and {{n:9.0}}. Print the NaN-safe mean, minimum and maximum with {{fn:np.nanmean}}, {{fn:np.nanmin}} and {{fn:np.nanmax}}, then print the mean after removing NaN with a mask: {{out:nanmean: 5.0\\nnanmin: 1.0\\nnanmax: 9.0\\nclean mean: 5.0}}",
+    "task": "Set {{v:drops_values}} to {{n:1.0}}, {{v:np.nan}}, {{n:5.0}} and {{n:9.0}} and make {{v:drops}} with {{fn:np.array}} using type {{v:float}}. Print the NaN-safe mean, minimum and maximum with {{fn:np.nanmean}}, {{fn:np.nanmin}} and {{fn:np.nanmax}}, then print the mean after removing NaN with a mask: {{out:nanmean: 5.0\nnanmin: 1.0\nnanmax: 9.0\nclean mean: 5.0}}",
     "expected": "nanmean: 5.0\nnanmin: 1.0\nnanmax: 9.0\nclean mean: 5.0",
     "hint": "The clean values are 1.0, 5.0 and 9.0. Their mean is 5.0, min is 1.0 and max is 9.0.",
     "require": {
-      "re": /(?=[\s\S]*nanmean\s*\()(?=[\s\S]*nanmin\s*\()(?=[\s\S]*nanmax\s*\()/,
-      "message": "Print nanmean, nanmin and nanmax, then compare with the masked clean mean."
+      "re": /(?=[\s\S]*\bdrops_values\s*=\s*\[)(?=[\s\S]*nanmean\s*\()(?=[\s\S]*nanmin\s*\()(?=[\s\S]*nanmax\s*\()(?=[\s\S]*isnan\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Store the values in drops_values, print nanmean, nanmin and nanmax, then compare with the masked clean mean."
     }
   },
   {
@@ -774,12 +774,12 @@ export const FASTNP_ITEMS = [
       "tip": "Both generators started at seed 7, so they produce the same three numbers. np.array_equal checks that every value matches.",
       "output": "first draw: [0.625 0.897 0.776]\nsame seed again: [0.625 0.897 0.776]\ndraws match: True\npicked: [40 30]"
     },
-    "task": "Use {{fn:np.random.default_rng}} with seed {{n:42}} to draw two random values twice and check that the draws match. Use a new generator {{v:rng}} with seed {{n:42}} and {{fn:rng.choice}} to pick three colours from {{s:\"crimson\"}}, {{s:\"indigo\"}} and {{s:\"green\"}}. Print the first draw, the repeat draw, whether they match and the picked colours: {{out:first draw: [0.774 0.439]\\nrepeat draw: [0.774 0.439]\\ndraws match: true\\npicked: ['crimson' 'green' 'indigo']}}",
+    "task": "Set {{v:seed}} to {{n:42}} and use {{fn:np.random.default_rng}} with {{v:seed}} to draw two random values twice and check that the draws match. Use a new generator {{v:rng}} with {{v:seed}} and {{fn:rng.choice}} to pick three colours from {{s:\"crimson\"}}, {{s:\"indigo\"}} and {{s:\"green\"}}. Print the first draw, the repeat draw, whether they match and the picked colours: {{out:first draw: [0.774 0.439]\nrepeat draw: [0.774 0.439]\ndraws match: true\npicked: ['crimson' 'green' 'indigo']}}",
     "expected": "first draw: [0.774 0.439]\nrepeat draw: [0.774 0.439]\ndraws match: true\npicked: ['crimson' 'green' 'indigo']",
     "hint": "Both random(2) calls use a fresh default_rng(42), so the draws match. The choice call also starts from seed 42.",
     "require": {
-      "re": /(?=[\s\S]*default_rng\s*\(\s*42\s*\))(?=[\s\S]*choice\s*\()/,
-      "message": "Draw twice with seed 42, check they match, and draw a seeded choice of three colours."
+      "re": /(?=[\s\S]*\bseed\s*=\s*42)(?=[\s\S]*default_rng\s*\(\s*seed\s*\))(?=[\s\S]*\.choice\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Set seed, draw twice with default_rng(seed), check they match, and draw a seeded choice of three colours."
     }
   },
   {
@@ -790,7 +790,7 @@ export const FASTNP_ITEMS = [
     "task": "Make {{v:raw}} = {{fn:np.array}}([...]) with at least two {{fn:np.nan}} values and numbers you choose. Copy the values that are not NaN into {{v:clean}} with {{fn:copy}} and set its first value to a number of your choice. Print {{v:clean}} with a label, print whether {{v:raw}} still has NaN, and print the NaN-safe mean and minimum of {{v:raw}}. Pick a short list of numbers and a seed of your choice; draw three values from your list with {{fn:np.random.default_rng}}, print the draw, then repeat with the same seed and print whether the draws match.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*\.copy\s*\(\s*\))(?=[\s\S]*np\.nanmean\s*\()(?=[\s\S]*default_rng\s*\()/,
+      "re": /(?=[\s\S]*np\.array\s*\()(?=[\s\S]*\.copy\s*\(\s*\))(?=[\s\S]*np\.nanmean\s*\()(?=[\s\S]*np\.nanmin\s*\()(?=[\s\S]*default_rng\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Copy the clean values with .copy(), keep NaN in raw, print nanmean and nanmin, and draw with default_rng."
     },
     "open": true
@@ -820,8 +820,8 @@ export const FASTNP_ITEMS = [
     "expected": "same total: true\nloop / array time ratio: 10+\narray is faster: true",
     "hint": "Use time.perf_counter() around each block. Both totals match, the ratio bucket is 10+, and the array is faster.",
     "require": {
-      "re": /(?=[\s\S]*perf_counter\s*\()(?=[\s\S]*\.sum\s*\()/,
-      "message": "Time the Python loop and the array sum with perf_counter, compare totals, print the ratio bucket and speed check."
+      "re": /(?=[\s\S]*perf_counter\s*\()(?=[\s\S]*np\.arange\s*\()(?=[\s\S]*\.sum\s*\(\s*\))(?=[\s\S]*for\s+\w+\s+in\s+)(?=[\s\S]*print\s*\()/,
+      "message": "Time a Python loop and the array sum with perf_counter, compare totals, print the ratio bucket and speed check."
     }
   },
   {
@@ -934,6 +934,10 @@ export const FASTNP_ITEMS = [
     },
     "task": "Make {{v:table}} with three rows and two numbers of your choice. Subtract its column means to get {{v:centred}}, then print its shape, the column sums of {{v:centred}}, its row means and the index of the biggest row mean.",
     "expected": "",
+    "require": {
+      "re": /(?=[\s\S]*np\.array\s*\()(?=[\s\S]*\.mean\s*\(\s*axis\s*=\s*0\s*\))(?=[\s\S]*-\s*[^\n]*mean)(?=[\s\S]*sum\s*\(\s*axis\s*=\s*0\s*\))(?=[\s\S]*mean\s*\(\s*axis\s*=\s*1\s*\))(?=[\s\S]*argmax\s*\(\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Centre each column by subtracting its mean, then print centered.sum(axis=0), centered.mean(axis=1) and centered.mean(axis=1).argmax()."
+    },
     "hint": "Pick numbers you like. Centre each column by subtracting its mean, then print centered.sum(axis=0), centered.mean(axis=1) and centered.mean(axis=1).argmax().",
     "intro": "Pick your own small table, centre it, then summarise its rows and columns.",
     "open": true
@@ -943,10 +947,10 @@ export const FASTNP_ITEMS = [
     "kind": "challenge",
     "title": "scaled values and a timed array sum",
     "intro": "Use array arithmetic, a scaler, a mask, a centred grid, a timed sum and a seeded draw.",
-    "task": "Make {{v:values}} = {{fn:np.array}}([{{n:2.0}}, {{n:4.0}}, {{n:6.0}}, {{n:8.0}}, {{n:10.0}}]). Print {{v:values}} times {{n:3}} minus {{n:2}} as a list. Scale {{v:values}} to mean zero and spread one, print the scaled values rounded to three places as a list, then print the original values where the scaled value is positive and their count. Make {{v:grid}} from {{n:2}} to {{n:12}} in steps of {{n:2}} reshaped to {{s:\"(2, 3)\"}} and print it centred by column means, rounded to three places. Time a Python loop summing {{fn:np.arange}} from {{n:1}} to {{n:400000}} against one {{fn:sum}} call, print whether the totals match and whether the array is faster. Draw two values from {{s:\"[5, 6, 7]\"}} with {{fn:np.random.default_rng}} seed {{n:23}}. Exact output: {{out:arithmetic: [4.0, 10.0, 16.0, 22.0, 28.0]\\nscaled: [-1.414, -0.707, 0.0, 0.707, 1.414]\\npositive: [ 8. 10.] count: 2\\ncentered: [[-3. -3. -3.]\\n[ 3. 3. 3.]]\\nsame sum: true\\narray faster: true\\ndraw: [5 7]}}.",
+    "task": "Make {{v:values}} = {{fn:np.array}}([{{n:2.0}}, {{n:4.0}}, {{n:6.0}}, {{n:8.0}}, {{n:10.0}}]). Print {{v:values}} times {{n:3}} minus {{n:2}} as a list. Scale {{v:values}} to mean zero and spread one, print the scaled values rounded to three places as a list, then print the original values where the scaled value is positive and their count. Make {{v:grid}} from {{n:2}} to {{n:12}} in steps of {{n:2}} (the six values 2, 4, 6, 8, 10 and 12) reshaped to {{s:\"(2, 3)\"}} and print it centred by column means, rounded to three places. Time a Python loop summing {{fn:np.arange}} from {{n:1}} to {{n:400000}} against one {{fn:sum}} call, print whether the totals match and whether the array is faster. Draw two values from {{s:\"[5, 6, 7]\"}} with {{fn:np.random.default_rng}} seed {{n:23}}. Exact output: {{out:arithmetic: [4.0, 10.0, 16.0, 22.0, 28.0]\\nscaled: [-1.414, -0.707, 0.0, 0.707, 1.414]\\npositive: [ 8. 10.] count: 2\\ncentered: [[-3. -3. -3.]\\n[ 3. 3. 3.]]\\nsame sum: true\\narray faster: true\\ndraw: [5 7]}}.",
     "expected": "arithmetic: [4.0, 10.0, 16.0, 22.0, 28.0]\nscaled: [-1.414, -0.707, 0.0, 0.707, 1.414]\npositive: [ 8. 10.] count: 2\ncentered: [[-3. -3. -3.]\n[ 3. 3. 3.]]\nsame sum: true\narray faster: true\ndraw: [5 7]",
     "require": {
-      "re": /(?=[\s\S]*perf_counter\s*\()(?=[\s\S]*default_rng\s*\(\s*23\s*\))(?=[\s\S]*np\.round\s*\()/,
+      "re": /(?=[\s\S]*\bvalues\s*=\s*np\.array\s*\()(?=[\s\S]*\.mean\s*\(\s*\))(?=[\s\S]*\.std\s*\(\s*\))(?=[\s\S]*np\.round\s*\()(?=[\s\S]*perf_counter\s*\()(?=[\s\S]*default_rng\s*\(\s*23\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Scale with mean and std, centre with np.round, time both sums with perf_counter and use default_rng(23)."
     }
   },
@@ -971,12 +975,12 @@ export const FASTNP_ITEMS = [
       "tip": "Two cells are missing. Their column means are 15 for column 1 and 10 for column 2. np.where fills only the missing places and leaves the other values alone.",
       "output": "missing: 2\ncolumn means: [[ 4. 15. 10.]]\nclean:\n[[ 2. 10. 10.]\n [ 4. 15.  8.]\n [ 6. 20. 12.]]\nclean missing: 0"
     },
-    "task": "Make {{v:currents}} from the rows {{s:\"[1.0, 5.0, np.nan]\"}}, {{s:\"[3.0, np.nan, 9.0]\"}} and {{s:\"[5.0, 15.0, 11.0]\"}}. Use {{fn:np.nanmean}} with {{v:keepdims}} set to {{s:\"True\"}} to get the column means, replace missing cells with {{fn:np.where}}, and print the missing count, column means, clean currents and remaining missing count: {{out:missing: 2\\ncolumn means: [[ 3. 10. 10.]]\\nclean:\\n[[ 1. 5. 10.]\\n[ 3. 10. 9.]\\n[ 5. 15. 11.]]\\nclean missing: 0}}",
+    "task": "Set {{v:rows}} to the rows {{s:\"[1.0, 5.0, np.nan]\"}}, {{s:\"[3.0, np.nan, 9.0]\"}} and {{s:\"[5.0, 15.0, 11.0]\"}} and make {{v:currents}} with {{fn:np.array}} from {{v:rows}}. Use {{fn:np.nanmean}} with {{v:keepdims}} set to {{s:\"True\"}} to get the column means, replace missing cells with {{fn:np.where}}, and print the missing count, column means, clean currents and remaining missing count: {{out:missing: 2\ncolumn means: [[ 3. 10. 10.]]\nclean:\n[[ 1. 5. 10.]\n[ 3. 10. 9.]\n[ 5. 15. 11.]]\nclean missing: 0}}",
     "expected": "missing: 2\ncolumn means: [[ 3. 10. 10.]]\nclean:\n[[ 1. 5. 10.]\n[ 3. 10. 9.]\n[ 5. 15. 11.]]\nclean missing: 0",
     "hint": "Column 1 has a mean of 5.0 and column 2 has a mean of 10.0. The clean currents has two cells filled and zero NaN left.",
     "require": {
-      "re": /(?=[\s\S]*np\.nanmean\s*\()(?=[\s\S]*np\.where\s*\()(?=[\s\S]*keepdims\s*=\s*True)/,
-      "message": "Fill NaN cells with the kept column means and print the missing counts, means and clean currents."
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*np\.array\s*\(\s*rows\s*\))(?=[\s\S]*np\.nanmean\s*\()(?=[\s\S]*np\.where\s*\()(?=[\s\S]*keepdims\s*=\s*True)(?=[\s\S]*print\s*\()/,
+      "message": "Store the rows in rows, fill NaN cells with the kept column means using np.nanmean and np.where, and print the missing counts, means and clean currents."
     }
   },
   {
@@ -1029,12 +1033,12 @@ export const FASTNP_ITEMS = [
       "tip": "The clean table has no missing values. Its row scores are about -2.33, -0.67 and 3.0. Sorting puts row 2 first, then row 1, then row 0, and the best score is 3.0.",
       "output": "clean missing: 0\nrow scores: [-2.33 -0.67  3.  ]\nsorted rows:\n[[ 6. 20. 12.]\n [ 4. 15.  8.]\n [ 2. 10. 10.]]\nsorted scores: [ 3.   -0.67 -2.33]\nbest row: 2 score: 3.0\nWhat you built: a cleaned, centred, sorted table summary in a few array lines."
     },
-    "task": "Make {{v:voltages}} from the rows {{s:\"[1.0, 5.0, np.nan]\"}}, {{s:\"[3.0, np.nan, 9.0]\"}} and {{s:\"[5.0, 15.0, 11.0]\"}}. Fill missing cells with the kept column means, centre the clean voltages, average each row into a score, sort rows from high to low with {{fn:np.argsort}}, and print the clean missing count, row scores, sorted rows, sorted scores, best row index and its score, then the closing line: {{out:clean missing: 0\\nrow scores: [-2.33 -0.33 2.67]\\nsorted rows:\\n[[ 5. 15. 11.]\\n[ 3. 10. 9.]\\n[ 1. 5. 10.]]\\nsorted scores: [ 2.67 -0.33 -2.33]\\nbest row: 2 score: 2.67\\nwhat you built: a cleaned, centred, sorted table summary in a few array lines.}}",
+    "task": "Set {{v:voltages}} to the rows {{s:\"[1.0, 5.0, np.nan]\"}}, {{s:\"[3.0, np.nan, 9.0]\"}} and {{s:\"[5.0, 15.0, 11.0]\"}} using {{fn:np.array}}. Fill missing cells with the kept column means, centre the clean voltages, average each row into a score, sort rows from high to low with {{fn:np.argsort}}, and print the clean missing count, row scores, sorted rows, sorted scores, best row index and its score, then the closing line: {{out:clean missing: 0\nrow scores: [-2.33 -0.33 2.67]\nsorted rows:\n[[ 5. 15. 11.]\n[ 3. 10. 9.]\n[ 1. 5. 10.]]\nsorted scores: [ 2.67 -0.33 -2.33]\nbest row: 2 score: 2.67\nwhat you built: a cleaned, centred, sorted table summary in a few array lines.}}",
     "expected": "clean missing: 0\nrow scores: [-2.33 -0.33 2.67]\nsorted rows:\n[[ 5. 15. 11.]\n[ 3. 10. 9.]\n[ 1. 5. 10.]]\nsorted scores: [ 2.67 -0.33 -2.33]\nbest row: 2 score: 2.67\nwhat you built: a cleaned, centred, sorted table summary in a few array lines.",
     "hint": "Combine the clean, centre and score steps. The sorted rows start with [5.0, 15.0, 11.0] and the best row index is 2.",
     "require": {
-      "re": /(?=[\s\S]*nanmean\s*\()(?=[\s\S]*np\.where\s*\()(?=[\s\S]*argsort\s*\()(?=[\s\S]*What you built)/,
-      "message": "Clean, centre, score, sort and print the full voltages summary with the closing line."
+      "re": /(?=[\s\S]*\bvoltages\s*=\s*np\.array\s*\()(?=[\s\S]*nanmean\s*\()(?=[\s\S]*np\.where\s*\()(?=[\s\S]*argsort\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Build voltages from the rows, clean, centre, score, sort and print the full voltages summary with the closing line."
     }
   },
   {
@@ -1045,8 +1049,8 @@ export const FASTNP_ITEMS = [
     "task": "Make your own 4 by 3 table called {{v:table}} with a few {{fn:np.nan}} cells and numbers you choose. Print its shape and ndim. Count the missing cells, fill them with the column means from {{fn:np.nanmean}} using {{fn:np.where}}, print how many you fixed and how many are left, print the clean column means and the centred column sums after centring. Average each row into {{v:scores}} rounded to two places and print the scores. Sort with {{fn:np.argsort}} from high to low, print the sorted scores, the top two row indices, the top two scores and the positive scores with their count. Draw two values from a list you choose with {{fn:np.random.default_rng}} and a seed you choose, and print them.",
     "expected": "",
     "require": {
-      "re": /(?=[\s\S]*np\.nanmean\s*\()(?=[\s\S]*np\.where\s*\()(?=[\s\S]*argsort\s*\()(?=[\s\S]*default_rng\s*\()/,
-      "message": "Fill gaps with nanmean and where, centre and score rows, sort with argsort, then draw with default_rng."
+      "re": /(?=[\s\S]*np\.nanmean\s*\()(?=[\s\S]*np\.where\s*\()(?=[\s\S]*argsort\s*\()(?=[\s\S]*default_rng\s*\()(?=[\s\S]*\.mean\s*\(\s*axis\s*=\s*1\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Fill gaps with nanmean and where, centre and score rows, sort with argsort, then draw with default_rng and print the summary."
     },
     "open": true
   }

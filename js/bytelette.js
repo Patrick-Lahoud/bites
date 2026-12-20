@@ -1,4 +1,4 @@
-import { BASICS_ITEMS } from "./basics.js?v=204";
+import { BASICS_ITEMS } from "./basics.js?v=205";
 // Lessons live in categories. A category is a numbered list of items.
 //
 // To add a lesson later: add one object to the category's `items` array, with the
@@ -30,7 +30,7 @@ import { BASICS_ITEMS } from "./basics.js?v=204";
 //       Strict tasks without open keep exact-output checking (lenient about
 //       case, spacing and blank lines; see js/grader.js).
 
-import { INTERMEDIATE_ITEMS } from "./intermediate.js?v=204";
+import { INTERMEDIATE_ITEMS } from "./intermediate.js?v=205";
 import { DATA_ITEMS } from "./data.js?v=160";
 import { OBJECTS_ITEMS } from "./objects.js?v=160";
 import { PRACTICE_ITEMS } from "./practice.js?v=160";

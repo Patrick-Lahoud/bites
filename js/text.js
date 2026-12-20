@@ -908,7 +908,7 @@ export const TEXT_ITEMS = [
     "expected": "email good: true\nemail bad: false\npostal good: true\npostal bad: false\nphone good: true\nphone bad: false\nshape only, not real validation",
     "hint": "Use the same three anchored patterns, test the good and bad values with re.search, and print the reminder line last.",
     "require": {
-      "re": /(?=[\s\S]*re\.search\s*\()(?=[\s\S]*shape only, not real validation)/,
+      "re": /^(?=[\s\S]*re\.search\s*\([^)\n]*["']bo@example\.org["'])(?=[\s\S]*re\.search\s*\([^)\n]*["']bo@example["'])(?=[\s\S]*re\.search\s*\([^)\n]*["']90210["'])(?=[\s\S]*re\.search\s*\([^)\n]*["']9021["'])(?=[\s\S]*re\.search\s*\([^)\n]*["']555-222-3333["'])(?=[\s\S]*re\.search\s*\([^)\n]*["']555\.222\.3333["'])(?=[\s\S]*print\s*\([^)\n]*shape only, not real validation)/,
       "message": "Use re.search() for each shape check and print the reminder that a regex check is not real validation."
     }
   },
