@@ -1,0 +1,9 @@
+# Content logic conversion report
+
+Items below stay output-only because the current grader cannot check their logic with other inputs. They need the check named in the third column.
+
+| Unit | Item | Why it stayed as it is | Check it needs |
+| --- | --- | --- | --- |
+| basics | 1 | First print lesson: the task gives the exact line to print. There is no input to change. | None; output matching plus print() is the whole skill. |
+| basics | 2 | Second print lesson: the task asks for two fixed lines with two quote styles. There is no input to change. | None; output matching plus the quote rule is the whole skill. |
+| basics | 3 | Comment lesson: the task asks for one fixed line and a comment. There is no input to change. | None; output matching plus the comment rule is the whole skill. |

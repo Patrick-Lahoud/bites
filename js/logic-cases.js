@@ -5463,6 +5463,447 @@ export const LOGIC_CASES = {
    }
   ]
  },
+ "basics:4": {
+  "cases": [
+   {
+    "set": {
+     "leek": "amber"
+    },
+    "expect": "amber",
+    "label": "leek = \"amber\""
+   },
+   {
+    "set": {
+     "leek": "mild"
+    },
+    "expect": "mild",
+    "label": "leek = \"mild\""
+   }
+  ]
+ },
+ "basics:5": {
+  "cases": [
+   {
+    "set": {
+     "first": "russet",
+     "second": "jade"
+    },
+    "expect": "russet\njade",
+    "label": "first = \"russet\" and second = \"jade\""
+   },
+   {
+    "set": {
+     "first": "gold",
+     "second": "plum"
+    },
+    "expect": "gold\nplum",
+    "label": "first = \"gold\" and second = \"plum\""
+   }
+  ]
+ },
+ "basics:7": {
+  "cases": [
+   {
+    "set": {
+     "left": "kale",
+     "right": "leek"
+    },
+    "expect": "kale leek",
+    "label": "left = \"kale\" and right = \"leek\""
+   },
+   {
+    "set": {
+     "left": "pea",
+     "right": "mint"
+    },
+    "expect": "pea mint",
+    "label": "left = \"pea\" and right = \"mint\""
+   }
+  ]
+ },
+ "basics:13": {
+  "cases": [
+   {
+    "set": {
+     "start": 5,
+     "stop": 9
+    },
+    "expect": "5\n6\n7\n8",
+    "label": "start = 5 and stop = 9"
+   },
+   {
+    "set": {
+     "start": 1,
+     "stop": 4
+    },
+    "expect": "1\n2\n3",
+    "label": "start = 1 and stop = 4"
+   }
+  ]
+ },
+ "basics:14": {
+  "cases": [
+   {
+    "set": {
+     "turns": 2
+    },
+    "expect": "tick\ntick",
+    "label": "turns = 2"
+   },
+   {
+    "set": {
+     "turns": 1
+    },
+    "expect": "tick",
+    "label": "turns = 1"
+   },
+   {
+    "set": {
+     "turns": 0
+    },
+    "expect": "",
+    "label": "turns = 0"
+   }
+  ]
+ },
+ "basics:19": {
+  "cases": [
+   {
+    "set": {
+     "left": 3,
+     "right": 5
+    },
+    "expect": "false",
+    "label": "left = 3 and right = 5"
+   },
+   {
+    "set": {
+     "left": 7,
+     "right": 7
+    },
+    "expect": "false",
+    "label": "left = 7 and right = 7"
+   },
+   {
+    "set": {
+     "left": 9,
+     "right": 2
+    },
+    "expect": "true",
+    "label": "left = 9 and right = 2"
+   }
+  ]
+ },
+ "basics:22": {
+  "cases": [
+   {
+    "set": {
+     "word": "Leek"
+    },
+    "expect": "leek",
+    "label": "word = \"Leek\""
+   },
+   {
+    "set": {
+     "word": "BEET"
+    },
+    "expect": "beet",
+    "label": "word = \"BEET\""
+   }
+  ]
+ },
+ "basics:35": {
+  "cases": [
+   {
+    "set": {
+     "herbs": [
+      "basil",
+      "leek",
+      "beet",
+      "kale"
+     ]
+    },
+    "expect": "['beet', 'kale', 'leek']",
+    "label": "herbs = [\"basil\", \"leek\", \"beet\", \"kale\"]"
+   },
+   {
+    "set": {
+     "herbs": [
+      "basil",
+      "yucca",
+      "pea",
+      "fig"
+     ]
+    },
+    "expect": "['fig', 'pea', 'yucca']",
+    "label": "herbs = [\"basil\", \"yucca\", \"pea\", \"fig\"]"
+   }
+  ]
+ },
+ "basics:37": {
+  "cases": [
+   {
+    "set": {
+     "text": "kale leek mint"
+    },
+    "expect": "['kale', 'leek', 'mint']",
+    "label": "text = \"kale leek mint\""
+   },
+   {
+    "set": {
+     "text": "pea"
+    },
+    "expect": "['pea']",
+    "label": "text = \"pea\""
+   }
+  ]
+ },
+ "basics:38": {
+  "cases": [
+   {
+    "set": {
+     "text": " turnip "
+    },
+    "expect": "turnip",
+    "label": "text = \" turnip \""
+   },
+   {
+    "set": {
+     "text": "  leek  "
+    },
+    "expect": "leek",
+    "label": "text = \"  leek  \""
+   },
+   {
+    "set": {
+     "text": " beet salad "
+    },
+    "expect": "beet salad",
+    "label": "text = \" beet salad \""
+   }
+  ]
+ },
+ "basics:39": {
+  "cases": [
+   {
+    "set": {
+     "text": "carrot pie"
+    },
+    "expect": "fennel pie",
+    "label": "text = \"carrot pie\""
+   },
+   {
+    "set": {
+     "text": "leek carrot carrot"
+    },
+    "expect": "leek fennel fennel",
+    "label": "text = \"leek carrot carrot\""
+   },
+   {
+    "set": {
+     "text": "leek"
+    },
+    "expect": "leek",
+    "label": "text = \"leek\""
+   }
+  ]
+ },
+ "basics:41": {
+  "cases": [
+   {
+    "set": {
+     "dinner": "  beans, kale  "
+    },
+    "expect": "['beans', 'kale']",
+    "label": "dinner = \"  beans, kale  \""
+   },
+   {
+    "set": {
+     "dinner": "  soup, leek  "
+    },
+    "expect": "['stew', 'leek']",
+    "label": "dinner = \"  soup, leek  \""
+   }
+  ]
+ },
+ "basics:42": {
+  "cases": [
+   {
+    "set": {
+     "number": 2.6
+    },
+    "expect": "3",
+    "label": "number = 2.6"
+   },
+   {
+    "set": {
+     "number": 1.4
+    },
+    "expect": "1",
+    "label": "number = 1.4"
+   },
+   {
+    "set": {
+     "number": 9.9
+    },
+    "expect": "10",
+    "label": "number = 9.9"
+   }
+  ]
+ },
+ "basics:45": {
+  "cases": [
+   {
+    "set": {
+     "kales": 7
+    },
+    "expect": "<class 'int'>",
+    "label": "kales = 7"
+   },
+   {
+    "set": {
+     "kales": "leek"
+    },
+    "expect": "<class 'str'>",
+    "label": "kales = \"leek\""
+   }
+  ]
+ },
+ "basics:49": {
+  "cases": [
+   {
+    "set": {
+     "left": 1,
+     "right": 3,
+     "low": 2,
+     "high": 1
+    },
+    "expect": "false",
+    "label": "left = 1, right = 3, low = 2 and high = 1"
+   },
+   {
+    "set": {
+     "left": 5,
+     "right": 3,
+     "low": 1,
+     "high": 2
+    },
+    "expect": "false",
+    "label": "left = 5, right = 3, low = 1 and high = 2"
+   },
+   {
+    "set": {
+     "left": 9,
+     "right": 3,
+     "low": 4,
+     "high": 1
+    },
+    "expect": "true",
+    "label": "left = 9, right = 3, low = 4 and high = 1"
+   },
+   {
+    "set": {
+     "left": 4,
+     "right": 3,
+     "low": 4,
+     "high": 1
+    },
+    "expect": "true",
+    "label": "left = 4, right = 3, low = 4 and high = 1"
+   }
+  ]
+ },
+ "basics:53": {
+  "cases": [
+   {
+    "set": {
+     "start": 2,
+     "end": 9,
+     "skip": 4,
+     "stop": 8
+    },
+    "expect": "total: 23",
+    "label": "start = 2, end = 9, skip = 4 and stop = 8"
+   },
+   {
+    "set": {
+     "start": 1,
+     "end": 5,
+     "skip": 5,
+     "stop": 4
+    },
+    "expect": "total: 6",
+    "label": "start = 1, end = 5, skip = 5 and stop = 4"
+   }
+  ]
+ },
+ "basics:54": {
+  "cases": [
+   {
+    "set": {
+     "start": 2,
+     "stop": 5
+    },
+    "expect": "2\n3\n4",
+    "label": "start = 2 and stop = 5"
+   },
+   {
+    "set": {
+     "start": 10,
+     "stop": 11
+    },
+    "expect": "10",
+    "label": "start = 10 and stop = 11"
+   }
+  ]
+ },
+ "basics:58": {
+  "cases": [
+   {
+    "set": {
+     "basket": {
+      "kale": "dark",
+      "mint": "fresh",
+      "pea": "round"
+     }
+    },
+    "expect": "kale dark\nmint fresh\npea round\nunknown\nkeys: 3",
+    "label": "basket = {\"kale\": \"dark\", \"mint\": \"fresh\", \"pea\": \"round\"}"
+   },
+   {
+    "set": {
+     "basket": {
+      "pea": "green"
+     }
+    },
+    "expect": "pea green\nunknown\nkeys: 1",
+    "label": "basket = {\"pea\": \"green\"}"
+   }
+  ]
+ },
+ "basics:62": {
+  "cases": [
+   {
+    "set": {
+     "faves": [
+      "kale",
+      "beet"
+     ]
+    },
+    "expect": "kale is great\nbeet is great",
+    "label": "faves = [\"kale\", \"beet\"]"
+   },
+   {
+    "set": {
+     "faves": [
+      "pea"
+     ]
+    },
+    "expect": "pea is great",
+    "label": "faves = [\"pea\"]"
+   }
+  ]
+ },
  "cache:2": {
   "cases": [
    {
