@@ -143,28 +143,27 @@ export const MODULES_ITEMS = [
       "output": "six modules are ready",
       "tip": "We use six of these next: math, random, datetime, os, pathlib and collections."
     },
-    "task": "Import at least three modules from the standard library ({{v:math}}, {{v:random}}, {{v:datetime}}, {{v:os}}, {{v:pathlib}}, {{v:collections}}). Print one short line that names the modules you picked.",
-    "expected": "",
+    "task": "Set {{v:label}} = {{s:\"shelf\"}}. Import math, random and datetime. Print {{v:label}} and the name of each module using its __name__.",
+    "expected": "shelf math random datetime",
     "require": {
-      "re": /(?=[\s\S]*(?:import\s+(?:math|random|datetime|os|pathlib|collections)\b[\s\S]*){3})(?=[\s\S]*print\s*\()/,
-      "message": "Import at least three standard library modules, then print a line about them."
+      "re": /(?=[\s\S]*\blabel\s*=\s*["']shelf["'])(?=[\s\S]*import\s+math\b)(?=[\s\S]*import\s+random\b)(?=[\s\S]*import\s+datetime\b)(?=[\s\S]*math\.__name__)(?=[\s\S]*random\.__name__)(?=[\s\S]*datetime\.__name__)(?=[\s\S]*print\s*\()/,
+      "message": "Set label, import math, random and datetime, and print label with each module __name__."
     },
-    "hint": "Write three import lines, such as import math and import random, then print(\"my shelf has math and random\").",
-    "intro": "A module is a toolbox of ready names. Python ships with many of them.",
-    "open": true
+    "hint": "Write import math, import random and import datetime, then print(label, math.__name__, random.__name__, datetime.__name__).",
+    "intro": "A module is a toolbox of ready names. Python ships with many of them."
   },
   {
     "id": 6,
     "kind": "challenge",
     "title": "roots, floors and aliases",
     "intro": "No new words. Your own numbers with math aliases for root, floor and ceil.",
-    "task": "Import {{v:math}} as {{v:m}} and bring {{v:sqrt}} in from {{v:math}} as {{v:root}}. Pick your own positive whole number and print its square root with {{fn:root}} after {{s:\"root:\"}}. Pick your own decimal number and print its floor with {{fn:m.floor}} after {{s:\"floor:\"}} and its ceiling with {{fn:m.ceil}} after {{s:\"ceil:\"}}. Pick your own numbers.",
-    "expected": "",
+    "task": "Import math as m and bring sqrt in from math as root. Set {{v:n}} = {{n:16}} and {{v:value}} = {{n:2.7}}. Print root of {{v:n}} after {{s:\"root:\"}}, then print m.floor of {{v:value}} after {{s:\"floor:\"}} and m.ceil of {{v:value}} after {{s:\"ceil:\"}}.",
+    "expected": "root: 4.0\nfloor: 2\nceil: 3",
     "require": {
-      "re": /(?=[\s\S]*import\s+math\s+as\s+m\b)(?=[\s\S]*from\s+math\s+import\s+sqrt\s+as\s+root\b)(?=[\s\S]*m\.floor\s*\()(?=[\s\S]*m\.ceil\s*\()/,
-      "message": "Use import math as m, from math import sqrt as root, then m.floor and m.ceil."
+      "re": /(?=[\s\S]*import\s+math\s+as\s+m\b)(?=[\s\S]*from\s+math\s+import\s+sqrt\s+as\s+root\b)(?=[\s\S]*\bn\s*=\s*16\b)(?=[\s\S]*\bvalue\s*=\s*2\.7\b)(?=[\s\S]*\broot\s*\(\s*n\s*\))(?=[\s\S]*m\.floor\s*\(\s*value\s*\))(?=[\s\S]*m\.ceil\s*\(\s*value\s*\))(?=[\s\S]*root:)(?=[\s\S]*floor:)(?=[\s\S]*ceil:)(?=[\s\S]*print\s*\()/,
+      "message": "Use the two imports, set n and value, use root(n), m.floor(value) and m.ceil(value), and print root:, floor: and ceil:."
     },
-    "open": true
+    "hint": "Use import math as m and from math import sqrt as root, set n and value, then print root(n), m.floor(value) and m.ceil(value)."
   },
   {
     "id": 7,
@@ -316,13 +315,13 @@ export const MODULES_ITEMS = [
     "kind": "challenge",
     "title": "seed, grain and floor",
     "intro": "No new words. Pick your own seed, grain list and decimal with aliases.",
-    "task": "Import {{v:random}} as {{v:rng}} and {{v:math}} as {{v:calc}}. Pick your own seed and set it with {{fn:rng.seed}}. Print a whole number from {{n:2}} to {{n:9}} with {{fn:rng.randint}} after {{s:\"roll:\"}}, pick a grain from a list of at least three grain words of your choice with {{fn:rng.choice}} after {{s:\"grain:\"}}, then print the floor of your own decimal number with {{fn:calc.floor}} after {{s:\"floor:\"}}. Pick your own seed, grains and decimal.",
-    "expected": "",
+    "task": "Import random as rng and math as calc. Set {{v:seed}} = {{n:7}}, {{v:grains}} = [{{s:\"rye\"}}, {{s:\"oats\"}}, {{s:\"corn\"}}, {{s:\"barley\"}}], and {{v:value}} = {{n:3.8}}. Set the seed with rng.seed({{v:seed}}). Print a whole number from 2 to 9 with rng.randint after {{s:\"roll:\"}}, pick a grain with rng.choice({{v:grains}}) after {{s:\"grain:\"}}, then print the floor of {{v:value}} with calc.floor after {{s:\"floor:\"}}.",
+    "expected": "roll: 7\ngrain: oats\nfloor: 3",
     "require": {
-      "re": /(?=[\s\S]*import\s+random\s+as\s+rng\b)(?=[\s\S]*import\s+math\s+as\s+calc\b)(?=[\s\S]*rng\.seed\s*\()(?=[\s\S]*rng\.randint\s*\()(?=[\s\S]*rng\.choice\s*\()(?=[\s\S]*calc\.floor\s*\()/,
-      "message": "Use both aliases, rng.seed, rng.randint, rng.choice and calc.floor."
+      "re": /(?=[\s\S]*import\s+random\s+as\s+rng\b)(?=[\s\S]*import\s+math\s+as\s+calc\b)(?=[\s\S]*\bseed\s*=\s*7\b)(?=[\s\S]*\bgrains\s*=\s*\[)(?=[\s\S]*\bvalue\s*=\s*3\.8\b)(?=[\s\S]*rng\.seed\s*\(\s*seed\s*\))(?=[\s\S]*rng\.randint\s*\(\s*2\s*,\s*9\s*\))(?=[\s\S]*rng\.choice\s*\(\s*grains\s*\))(?=[\s\S]*calc\.floor\s*\(\s*value\s*\))(?=[\s\S]*roll:)(?=[\s\S]*grain:)(?=[\s\S]*floor:)(?=[\s\S]*print\s*\()/,
+      "message": "Use both aliases, set seed, grains and value, then use rng.seed, rng.randint, rng.choice and calc.floor."
     },
-    "open": true
+    "hint": "Use both aliases, call rng.seed(seed), then print rng.randint(2, 9), rng.choice(grains) and calc.floor(value) with their labels."
   },
   {
     "id": 13,
@@ -432,13 +431,13 @@ export const MODULES_ITEMS = [
       "output": "17",
       "tip": "Keep the brackets around a - b. Without them, .days would read from b first."
     },
-    "task": "Import {{v:date}} from {{v:datetime}}. Use {{fn:date}} to make {{n:2027}}-{{n:1}}-{{n:10}} and {{n:2027}}-{{n:2}}-{{n:1}}, then print the number of days between them: {{out:22}}.",
+    "task": "Set {{v:day1}} = {{n:10}} and {{v:day2}} = {{n:1}}. Import date from datetime. Use date to make 2027-1-{{v:day1}} and 2027-2-{{v:day2}}, then print the number of days between them.",
     "expected": "22",
     "require": {
-      "re": /(?=[\s\S]*from\s+datetime\s+import\s+date\b)(?=[\s\S]*date\s*\(\s*2027\s*,\s*1\s*,\s*10\s*\))(?=[\s\S]*date\s*\(\s*2027\s*,\s*2\s*,\s*1\s*\))(?=[\s\S]*\.days\b)(?=[\s\S]*-[^=\n]*)/,
-      "message": "Read .days from the timedelta."
+      "re": /(?=[\s\S]*\bday1\s*=\s*10\b)(?=[\s\S]*\bday2\s*=\s*1\b)(?=[\s\S]*from\s+datetime\s+import\s+date\b)(?=[\s\S]*date\s*\(\s*2027\s*,\s*1\s*,\s*day1\s*\))(?=[\s\S]*date\s*\(\s*2027\s*,\s*2\s*,\s*day2\s*\))(?=[\s\S]*\.days\b)(?=[\s\S]*print\s*\()/,
+      "message": "Set day1 and day2, make the two dates with date, read .days from their difference, and print it."
     },
-    "hint": "Subtract the earlier date from the later date, then print the result.days."
+    "hint": "Set day1 and day2, make a = date(2027, 1, day1) and b = date(2027, 2, day2), then print (b - a).days."
   },
   {
     "id": 17,
@@ -461,26 +460,26 @@ export const MODULES_ITEMS = [
       "output": "2026-12-15 09:30\n9 30",
       "tip": "%Y is the year, %m the month, %d the day, %H the hour and %M the minute."
     },
-    "task": "Use a from import line to bring {{v:datetime}} in from {{v:datetime}}. Make {{fn:datetime}} for {{n:2027}}-{{n:4}}-{{n:5}} at hour {{n:16}} and minute {{n:7}}. Print it formatted with {{fn:strftime}} using {{s:\"%H:%M\"}}, then print its {{v:hour}}: {{out:16:07\\n16}}.",
+    "task": "Set {{v:day}} = {{n:5}}, {{v:hour}} = {{n:16}}, and {{v:minute}} = {{n:7}}. Use a from import line to bring datetime in from datetime. Make datetime for 2027-4-{{v:day}} at hour {{v:hour}} and minute {{v:minute}}. Print it formatted with strftime using \"%H:%M\", then print its hour.",
     "expected": "16:07\n16",
     "require": {
-      "re": /(?=[\s\S]*from\s+datetime\s+import\s+datetime\b)(?=[\s\S]*datetime\s*\(\s*2027\s*,\s*4\s*,\s*5\s*,\s*16\s*,\s*7\s*\))(?=[\s\S]*strftime\s*\(\s*["']%H:%M["']\s*\))(?=[\s\S]*\.hour\b)/,
-      "message": "Format the time with strftime(\"%H:%M\")."
+      "re": /(?=[\s\S]*\bday\s*=\s*5\b)(?=[\s\S]*\bhour\s*=\s*16\b)(?=[\s\S]*\bminute\s*=\s*7\b)(?=[\s\S]*from\s+datetime\s+import\s+datetime\b)(?=[\s\S]*datetime\s*\(\s*2027\s*,\s*4\s*,\s*day\s*,\s*hour\s*,\s*minute\s*\))(?=[\s\S]*strftime\s*\(\s*["']%H:%M["']\s*\))(?=[\s\S]*\.hour\b)(?=[\s\S]*print\s*\()/,
+      "message": "Set day, hour and minute, make datetime with them, format it with strftime(\"%H:%M\"), and print its hour."
     },
-    "hint": "Make t = datetime(2027, 4, 5, 16, 7), then print(t.strftime(\"%H:%M\")) and print(t.hour)."
+    "hint": "Set day, hour and minute, make t = datetime(2027, 4, day, hour, minute), then print(t.strftime(\"%H:%M\")) and print(t.hour)."
   },
   {
     "id": 18,
     "kind": "challenge",
     "title": "leap day and five days",
     "intro": "No new words. Pick your own dates and add your own days with timedelta.",
-    "task": "Bring {{v:date}} and {{v:timedelta}} in from {{v:datetime}}. Pick your own start date and a whole number of days. Add the days with {{fn:timedelta}} and print the new date after {{s:\"new date:\"}}. Then pick two dates of your own and print the number of days between them after {{s:\"days:\"}} using {{s:\".days\"}}. Pick your own dates.",
-    "expected": "",
+    "task": "Set {{v:year}} = {{n:2027}}, {{v:month}} = {{n:3}}, {{v:day}} = {{n:1}}, {{v:span}} = {{n:5}}, {{v:year2}} = {{n:2027}}, {{v:month2}} = {{n:3}}, and {{v:day2}} = {{n:20}}. Bring date and timedelta in from datetime. Make start = date({{v:year}}, {{v:month}}, {{v:day}}) and add {{v:span}} days with timedelta; print the new date after {{s:\"new date:\"}}. Then print the number of days between start and date({{v:year2}}, {{v:month2}}, {{v:day2}}) after {{s:\"days:\"}} using .days.",
+    "expected": "new date: 2027-03-06\ndays: 19",
     "require": {
-      "re": /(?=[\s\S]*from\s+datetime\s+import\s+date\s*,\s*timedelta\b)(?=[\s\S]*timedelta\s*\()(?=[\s\S]*\.days\b)/,
-      "message": "Import date and timedelta, add a timedelta, and read .days for the gap."
+      "re": /(?=[\s\S]*\byear\s*=\s*2027\b)(?=[\s\S]*\bmonth\s*=\s*3\b)(?=[\s\S]*\bday\s*=\s*1\b)(?=[\s\S]*\bspan\s*=\s*5\b)(?=[\s\S]*\byear2\s*=\s*2027\b)(?=[\s\S]*\bmonth2\s*=\s*3\b)(?=[\s\S]*\bday2\s*=\s*20\b)(?=[\s\S]*from\s+datetime\s+import\s+date\s*,\s*timedelta\b)(?=[\s\S]*timedelta\s*\([^)]*\bspan\b)(?=[\s\S]*\.days\b)(?=[\s\S]*new date:)(?=[\s\S]*days:)(?=[\s\S]*print\s*\()/,
+      "message": "Set the date values and span, import date and timedelta, add a timedelta, read .days, and print new date: and days:."
     },
-    "open": true
+    "hint": "Import date and timedelta, build start from year, month, day, add timedelta(days=span), then print the new date and (other - start).days."
   },
   {
     "id": 19,
@@ -632,13 +631,13 @@ export const MODULES_ITEMS = [
     "kind": "challenge",
     "title": "log path and report path",
     "intro": "No new words. Build your own paths with os.path and pathlib.",
-    "task": "Import {{v:os}} and bring {{v:Path}} in from {{v:pathlib}}. Build {{v:log}} with {{fn:os.path.join}} from a folder, a year and a file name of your choice. Print {{fn:os.path.basename}} of {{v:log}} after {{s:\"file:\"}}, then {{fn:os.path.splitext}} of {{v:log}} after {{s:\"parts:\"}}. Use {{fn:Path}} on a folder of your choice, joined with two more names with the / operator, to make {{v:doc}}. Print {{v:doc.stem}} after {{s:\"stem:\"}} then {{v:doc.suffix}} after {{s:\"suffix:\"}}. Pick your own path names.",
-    "expected": "",
+    "task": "Import os and bring Path in from pathlib. Set {{v:folder}} = {{s:\"logs\"}}, {{v:year}} = {{s:\"2027\"}}, {{v:filename}} = {{s:\"run.log\"}}, {{v:base}} = {{s:\"docs\"}}, {{v:part1}} = {{s:\"notes\"}}, and {{v:part2}} = {{s:\"report.md\"}}. Build log with os.path.join(folder, year, filename). Print os.path.basename of log after {{s:\"file:\"}}, then os.path.splitext of log after {{s:\"parts:\"}}. Use Path(base) joined with part1 and part2 with the / operator to make doc. Print doc.stem after {{s:\"stem:\"}} then doc.suffix after {{s:\"suffix:\"}}.",
+    "expected": "file: run.log\nparts: ('logs/2027/run', '.log')\nstem: report\nsuffix: .md",
     "require": {
-      "re": /(?=[\s\S]*os\.path\.join\s*\()(?=[\s\S]*os\.path\.basename\s*\()(?=[\s\S]*os\.path\.splitext\s*\()(?=[\s\S]*Path\s*\()(?=[\s\S]*\.stem\b)(?=[\s\S]*\.suffix\b)/,
-      "message": "Use os.path.join, basename and splitext, and a Path made with the / operator."
+      "re": /(?=[\s\S]*\bfolder\s*=\s*["']logs["'])(?=[\s\S]*\byear\s*=\s*["']2027["'])(?=[\s\S]*\bfilename\s*=\s*["']run\.log["'])(?=[\s\S]*\bbase\s*=\s*["']docs["'])(?=[\s\S]*\bpart1\s*=\s*["']notes["'])(?=[\s\S]*\bpart2\s*=\s*["']report\.md["'])(?=[\s\S]*os\.path\.join\s*\(\s*folder\s*,\s*year\s*,\s*filename\s*\))(?=[\s\S]*os\.path\.basename\s*\()(?=[\s\S]*os\.path\.splitext\s*\()(?=[\s\S]*Path\s*\(\s*base\s*\)\s*\/\s*part1\s*\/\s*part2)(?=[\s\S]*\.stem\b)(?=[\s\S]*\.suffix\b)(?=[\s\S]*file:)(?=[\s\S]*parts:)(?=[\s\S]*stem:)(?=[\s\S]*suffix:)(?=[\s\S]*print\s*\()/,
+      "message": "Set the path names, use os.path.join, basename and splitext, and a Path made with the / operator, then print file:, parts:, stem: and suffix:."
     },
-    "open": true
+    "hint": "Use os.path.join, basename and splitext for log, then doc = Path(base) / part1 / part2 and print doc.stem and doc.suffix."
   },
   {
     "id": 25,
@@ -777,27 +776,26 @@ export const MODULES_ITEMS = [
       "output": "kale",
       "tip": "The import line leaves out .py: greet.py becomes import greet."
     },
-    "task": "Write a module file called {{s:\"me.py\"}} with a line that sets {{v:name}} to your own name. Import it as {{v:me}} and print {{fn:me.name}}. Any real name is accepted.",
-    "expected": "",
+    "task": "Set {{v:name}} = {{s:\"Ada\"}}. Write a module file called {{s:\"me.py\"}} with a line that sets its own name to {{v:name}}. Import it as me and print me.name.",
+    "expected": "Ada",
     "require": {
-      "re": /(?=[\s\S]*import\s+me\b)(?=[\s\S]*name\s*=)(?=[\s\S]*print\s*\()/,
-      "message": "Write me.py with a name line, then import me and print me.name."
+      "re": /(?=[\s\S]*\bname\s*=\s*["']Ada["'])(?=[\s\S]*open\s*\([^)]*["']me\.py["'][^)]*["']w["'])(?=[\s\S]*\.write\s*\()(?=[\s\S]*import\s+me\b)(?=[\s\S]*\bme\.name\b)(?=[\s\S]*print\s*\()/,
+      "message": "Set name, write me.py with a name line, import me and print me.name."
     },
-    "hint": "Use with open(\"me.py\", \"w\") as f: f.write('name = \"Ada\"\\n'), then import me and print(me.name).",
-    "open": true
+    "hint": "Set name to \"Ada\", write name = \"Ada\" into me.py, then import me and print(me.name)."
   },
   {
     "id": 30,
     "kind": "challenge",
     "title": "tally module and top tray",
     "intro": "No new words. Write your own tally module, import it, and use Counter.",
-    "task": "Write {{s:\"tally.py\"}} with a function named {{fn:double}} that takes {{v:x}} and returns {{v:x}} multiplied by {{n:2}}, and a list {{v:trays}} holding at least three words of your choice with one word repeated. Import {{v:tally}} and bring {{v:Counter}} in from {{v:collections}}. Pick your own number and print {{fn:tally.double}} of it after {{s:\"double:\"}}, the top {{n:1}} from a {{fn:Counter}} of {{v:tally.trays}} after {{s:\"top:\"}}, and entry {{n:1}} of {{v:tally.trays}} after {{s:\"second:\"}}.",
-    "expected": "",
+    "task": "Set {{v:x}} = {{n:7}} and {{v:trays}} = [{{s:\"pea\"}}, {{s:\"corn\"}}, {{s:\"pea\"}}, {{s:\"beet\"}}]. Write {{s:\"tally.py\"}} with a function named double that takes x and returns x multiplied by 2, and set its trays to {{v:trays}}. Import tally and bring Counter in from collections. Print tally.double({{v:x}}) after {{s:\"double:\"}}, the top 1 from Counter(tally.trays) after {{s:\"top:\"}}, and entry 1 of tally.trays after {{s:\"second:\"}}.",
+    "expected": "double: 14\ntop: [('pea', 2)]\nsecond: corn",
     "require": {
-      "re": /(?=[\s\S]*def\s+double\s*\()(?=[\s\S]*import\s+tally\b)(?=[\s\S]*Counter\s*\()(?=[\s\S]*most_common\s*\()/,
-      "message": "Write tally.py with double and trays, import tally, and use Counter(...).most_common(1)."
+      "re": /(?=[\s\S]*\bx\s*=\s*7\b)(?=[\s\S]*\btrays\s*=\s*\[)(?=[\s\S]*def\s+double\s*\()(?=[\s\S]*import\s+tally\b)(?=[\s\S]*Counter\s*\()(?=[\s\S]*most_common\s*\()(?=[\s\S]*tally\.double\s*\(\s*x\s*\))(?=[\s\S]*double:)(?=[\s\S]*top:)(?=[\s\S]*second:)(?=[\s\S]*print\s*\()/,
+      "message": "Set x and trays, write tally.py with double and trays, import tally and Counter, and print double:, top: and second:."
     },
-    "open": true
+    "hint": "Write tally.py with double and trays, import tally and Counter, then print tally.double(x), Counter(tally.trays).most_common(1) and tally.trays[1]."
   },
   {
     "id": 31,
@@ -878,13 +876,13 @@ export const MODULES_ITEMS = [
       "output": "__main__\nrun directly",
       "tip": "The double underscores are part of the name. Write them twice on each side."
     },
-    "task": "Print {{v:__name__}}. Then use a main guard so the program also prints {{s:\"started\"}}: {{out:__main__\\nstarted}}.",
+    "task": "Set {{v:label}} = {{s:\"started\"}}. Print __name__. Then use a main guard so the program also prints {{v:label}}.",
     "expected": "__main__\nstarted",
     "require": {
-      "re": /(?=[\s\S]*print\s*\(\s*__name__\s*\))(?=[\s\S]*__name__\s*==\s*["']__main__["'])(?=[\s\S]*print\s*\(\s*["']started["']\s*\))/,
-      "message": "Write the guard with __name__ == \"__main__\"."
+      "re": /(?=[\s\S]*\blabel\s*=\s*["']started["'])(?=[\s\S]*print\s*\(\s*__name__\s*\))(?=[\s\S]*__name__\s*==\s*["']__main__["'])(?=[\s\S]*print\s*\([^)]*\blabel\b[^)]*\))/,
+      "message": "Set label, print(__name__), and print label under the main guard."
     },
-    "hint": "print(__name__), then if __name__ == \"__main__\": with an indented print(\"started\")."
+    "hint": "Set label, print(__name__), then if __name__ == \"__main__\": print(label)."
   },
   {
     "id": 34,
@@ -920,13 +918,13 @@ export const MODULES_ITEMS = [
     "kind": "challenge",
     "title": "parcel package and one label",
     "intro": "No new words. Build your own parcel package and print your own zone.",
-    "task": "Make the package {{s:\"parcel\"}} with an empty {{s:\"parcel/__init__.py\"}} and {{s:\"parcel/label.py\"}} holding a function named {{fn:stamp}} that takes {{v:text}} and returns {{v:text}} plus {{s:\"!\"}}, and a list {{v:zones}} with at least two words of your choice. Import {{v:parcel.label}} and {{v:math}}, then pick your own word and decimal and print {{fn:parcel.label.stamp}} on your word after {{s:\"label:\"}}, the ceiling of your decimal with {{fn:math.ceil}} after {{s:\"ceil:\"}}, and entry {{n:1}} of {{v:zones}} after {{s:\"zone:\"}}.",
-    "expected": "",
+    "task": "Set {{v:text}} = {{s:\"box\"}}, {{v:zones}} = [{{s:\"north\"}}, {{s:\"south\"}}, {{s:\"east\"}}], and {{v:value}} = {{n:2.3}}. Make the package {{s:\"parcel\"}} with an empty {{s:\"parcel/__init__.py\"}} and {{s:\"parcel/label.py\"}} holding a function named stamp that takes text and returns text plus {{s:\"!\"}}, and a list zones set to {{v:zones}}. Import parcel.label and math, then print parcel.label.stamp({{v:text}}) after {{s:\"label:\"}}, the ceiling of {{v:value}} with math.ceil after {{s:\"ceil:\"}}, and entry 1 of zones after {{s:\"zone:\"}}.",
+    "expected": "label: box!\nceil: 3\nzone: south",
     "require": {
-      "re": /(?=[\s\S]*def\s+stamp\s*\()(?=[\s\S]*import\s+parcel\.label\b)(?=[\s\S]*math\.ceil\s*\()(?=[\s\S]*zones\s*\[\s*1\s*\])/,
-      "message": "Write parcel/label.py with stamp and zones, then import parcel.label and use math.ceil and zones[1]."
+      "re": /(?=[\s\S]*\btext\s*=\s*["']box["'])(?=[\s\S]*\bzones\s*=\s*\[)(?=[\s\S]*\bvalue\s*=\s*2\.3\b)(?=[\s\S]*def\s+stamp\s*\()(?=[\s\S]*import\s+parcel\.label\b)(?=[\s\S]*math\.ceil\s*\(\s*value\s*\))(?=[\s\S]*zones\s*\[\s*1\s*\])(?=[\s\S]*label:)(?=[\s\S]*ceil:)(?=[\s\S]*zone:)(?=[\s\S]*print\s*\()/,
+      "message": "Set text, zones and value, write parcel/label.py with stamp and zones, import parcel.label and math, and print label:, ceil: and zone:."
     },
-    "open": true
+    "hint": "Make parcel with __init__.py and label.py defining stamp and zones, import parcel.label and math, then print stamp(text), math.ceil(value) and zones[1]."
   },
   {
     "id": 36,
@@ -949,13 +947,13 @@ export const MODULES_ITEMS = [
       "output": "hello",
       "tip": "The guard did not print run directly, because hello was imported, not run."
     },
-    "task": "Write {{s:\"home.py\"}} with a main guard that prints {{s:\"run directly\"}}. Import {{v:home}} and print {{v:home.__name__}}: {{out:home}}.",
-    "expected": "home",
+    "task": "Set {{v:label}} = {{s:\"module\"}}. Write {{s:\"home.py\"}} with a main guard that prints {{s:\"run directly\"}}. Import home and print {{v:label}} followed by home.__name__.",
+    "expected": "module home",
     "require": {
-      "re": /(?=[\s\S]*import\s+home\b)(?=[\s\S]*__name__\s*==\s*["']__main__["'])(?=[\s\S]*print\s*\(\s*home\.__name__\s*\))/,
-      "message": "Write the main guard and import the file with import home."
+      "re": /(?=[\s\S]*\blabel\s*=\s*["']module["'])(?=[\s\S]*__name__\s*==\s*["']__main__["'])(?=[\s\S]*import\s+home\b)(?=[\s\S]*\bhome\.__name__\b)(?=[\s\S]*print\s*\()/,
+      "message": "Set label, write home.py with the main guard, import home, and print label with home.__name__."
     },
-    "hint": "Write the guard lines with f.write, then import home and print(home.__name__)."
+    "hint": "Set label, write home.py with the guard, import home, then print(label, home.__name__)."
   },
   {
     "id": 37,
@@ -1007,13 +1005,13 @@ export const MODULES_ITEMS = [
       "output": "pip install requests\nimport requests",
       "tip": "This app has no terminal and does not run pip, so here you only print the two lines. On a computer, the install runs once."
     },
-    "task": "Print the two lines that show how to install and import the package {{s:\"requests\"}}: {{out:pip install requests\\nimport requests}}.",
+    "task": "Set {{v:package}} = {{s:\"requests\"}}. Print the two lines that show how to install and import the package {{v:package}}: the pip install line, then the import line.",
     "expected": "pip install requests\nimport requests",
     "require": {
-      "re": /import\s+requests/,
-      "message": "Print the line import requests."
+      "re": /(?=[\s\S]*\bpackage\s*=\s*["']requests["'])(?=[\s\S]*print\s*\([^)\n]*pip install[^)\n]*\bpackage\b)(?=[\s\S]*print\s*\([^)\n]*import[^)\n]*\bpackage\b)/,
+      "message": "Set package, then print the pip install line and the import line with package in both."
     },
-    "hint": "print(\"pip install requests\") then print(\"import requests\")."
+    "hint": "Set package to \"requests\", then print(\"pip install\", package) and print(\"import\", package)."
   },
   {
     "id": 39,
@@ -1049,12 +1047,12 @@ export const MODULES_ITEMS = [
     "kind": "exit",
     "title": "voice module full check",
     "intro": "One modules task. Your own voice module, words and Counter.",
-    "task": "Write {{s:\"voice.py\"}} with a function named {{fn:shout}} that takes {{v:word}} and returns it in capitals, a list {{v:tools}} holding at least two words of your choice, and a main guard that prints {{s:\"direct run\"}} when run directly. Import {{v:voice}}, import {{v:math}}, and bring {{v:Counter}} in from {{v:collections}}. Pick your own words and decimal. Print {{fn:voice.shout}} on your word after {{s:\"shout:\"}}, the floor of your decimal with {{fn:math.floor}} after {{s:\"floor:\"}}, the top {{n:1}} from a {{fn:Counter}} of a list of your own words after {{s:\"top:\"}}, and {{fn:voice.__name__}} after {{s:\"module:\"}}.",
-    "expected": "",
+    "task": "Set {{v:word}} = {{s:\"hi\"}}, {{v:tools}} = [{{s:\"pen\"}}, {{s:\"cup\"}}], {{v:value}} = {{n:2.7}}, and {{v:words}} = [{{s:\"pea\"}}, {{s:\"corn\"}}, {{s:\"pea\"}}]. Write {{s:\"voice.py\"}} with a function named shout that takes word and returns it in capitals, set tools to {{v:tools}}, and add a main guard that prints {{s:\"direct run\"}} when run directly. Import voice, import math, and bring Counter in from collections. Print voice.shout({{v:word}}) after {{s:\"shout:\"}}, math.floor({{v:value}}) after {{s:\"floor:\"}}, the top 1 from Counter({{v:words}}) after {{s:\"top:\"}}, and voice.__name__ after {{s:\"module:\"}}.",
+    "expected": "shout: HI\nfloor: 2\ntop: [('pea', 2)]\nmodule: voice",
     "require": {
-      "re": /(?=[\s\S]*def\s+shout\s*\()(?=[\s\S]*__name__\s*==\s*\\?["']__main__\\?["'])(?=[\s\S]*import\s+voice\b)(?=[\s\S]*voice\.shout\s*\()(?=[\s\S]*Counter\s*\()(?=[\s\S]*math\.floor\s*\()/,
-      "message": "Write voice.py with shout, tools and a main guard; import voice, then use Counter and math.floor."
+      "re": /(?=[\s\S]*\bword\s*=\s*["']hi["'])(?=[\s\S]*\btools\s*=\s*\[)(?=[\s\S]*\bvalue\s*=\s*2\.7\b)(?=[\s\S]*\bwords\s*=\s*\[)(?=[\s\S]*def\s+shout\s*\()(?=[\s\S]*__name__\s*==\s*["']__main__["'])(?=[\s\S]*import\s+voice\b)(?=[\s\S]*import\s+math\b)(?=[\s\S]*import\s+Counter\b|from\s+collections\s+import\s+Counter\b)(?=[\s\S]*voice\.shout\s*\(\s*word\s*\))(?=[\s\S]*Counter\s*\(\s*words\s*\))(?=[\s\S]*math\.floor\s*\(\s*value\s*\))(?=[\s\S]*voice\.__name__)(?=[\s\S]*shout:)(?=[\s\S]*floor:)(?=[\s\S]*top:)(?=[\s\S]*module:)(?=[\s\S]*print\s*\()/,
+      "message": "Set word, tools, value and words, write voice.py with shout, tools and a main guard, import voice, math and Counter, and print shout:, floor:, top: and module:."
     },
-    "open": true
+    "hint": "Write voice.py with shout, tools and the main guard, import voice, math and Counter, then print shout:, floor:, top: and module:."
   }
 ];

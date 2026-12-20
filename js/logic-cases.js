@@ -31967,6 +31967,347 @@ export const LOGIC_CASES = {
    }
   ]
  },
+ "modules:5": {
+  "cases": [
+   {
+    "set": {
+     "label": "kit"
+    },
+    "expect": "kit math random datetime",
+    "label": "label = \"kit\""
+   },
+   {
+    "set": {
+     "label": "box"
+    },
+    "expect": "box math random datetime",
+    "label": "label = \"box\""
+   }
+  ]
+ },
+ "modules:6": {
+  "cases": [
+   {
+    "set": {
+     "n": 25,
+     "value": 3.2
+    },
+    "expect": "root: 5.0\nfloor: 3\nceil: 4",
+    "label": "n = 25 and value = 3.2"
+   },
+   {
+    "set": {
+     "n": 9,
+     "value": -1.5
+    },
+    "expect": "root: 3.0\nfloor: -2\nceil: -1",
+    "label": "n = 9 and value = -1.5"
+   }
+  ]
+ },
+ "modules:12": {
+  "cases": [
+   {
+    "set": {
+     "seed": 15,
+     "grains": [
+      "oak",
+      "ash",
+      "elm"
+     ],
+     "value": 4.9
+    },
+    "expect": "roll: 5\ngrain: oak\nfloor: 4",
+    "label": "seed = 15, grains = [oak, ash, elm] and value = 4.9"
+   },
+   {
+    "set": {
+     "seed": 3,
+     "grains": [
+      "pea",
+      "corn",
+      "beet",
+      "mint",
+      "kale"
+     ],
+     "value": 7.1
+    },
+    "expect": "roll: 5\ngrain: kale\nfloor: 7",
+    "label": "seed = 3, grains = [pea, corn, beet, mint, kale] and value = 7.1"
+   }
+  ]
+ },
+ "modules:16": {
+  "cases": [
+   {
+    "set": {
+     "day1": 5,
+     "day2": 3
+    },
+    "expect": "29",
+    "label": "day1 = 5 and day2 = 3"
+   },
+   {
+    "set": {
+     "day1": 1,
+     "day2": 1
+    },
+    "expect": "31",
+    "label": "day1 = 1 and day2 = 1"
+   }
+  ]
+ },
+ "modules:17": {
+  "cases": [
+   {
+    "set": {
+     "day": 9,
+     "hour": 5,
+     "minute": 3
+    },
+    "expect": "05:03\n5",
+    "label": "day = 9, hour = 5 and minute = 3"
+   },
+   {
+    "set": {
+     "day": 1,
+     "hour": 0,
+     "minute": 30
+    },
+    "expect": "00:30\n0",
+    "label": "day = 1, hour = 0 and minute = 30"
+   }
+  ]
+ },
+ "modules:18": {
+  "cases": [
+   {
+    "set": {
+     "year": 2028,
+     "month": 2,
+     "day": 27,
+     "span": 3,
+     "year2": 2028,
+     "month2": 3,
+     "day2": 5
+    },
+    "expect": "new date: 2028-03-01\ndays: 7",
+    "label": "start 2028-02-27, span 3 and end 2028-03-05"
+   },
+   {
+    "set": {
+     "year": 2027,
+     "month": 12,
+     "day": 30,
+     "span": 5,
+     "year2": 2028,
+     "month2": 1,
+     "day2": 10
+    },
+    "expect": "new date: 2028-01-04\ndays: 11",
+    "label": "start 2027-12-30, span 5 and end 2028-01-10"
+   }
+  ]
+ },
+ "modules:24": {
+  "cases": [
+   {
+    "set": {
+     "folder": "data",
+     "year": "2028",
+     "filename": "job.txt",
+     "base": "work",
+     "part1": "draft",
+     "part2": "list.csv"
+    },
+    "expect": "file: job.txt\nparts: ('data/2028/job', '.txt')\nstem: list\nsuffix: .csv",
+    "label": "folder = \"data\", year = \"2028\", filename = \"job.txt\", base = \"work\", part1 = \"draft\" and part2 = \"list.csv\""
+   },
+   {
+    "set": {
+     "folder": "out",
+     "year": "2029",
+     "filename": "a.md",
+     "base": "docs",
+     "part1": "old",
+     "part2": "plan.txt"
+    },
+    "expect": "file: a.md\nparts: ('out/2029/a', '.md')\nstem: plan\nsuffix: .txt",
+    "label": "folder = \"out\", year = \"2029\", filename = \"a.md\", base = \"docs\", part1 = \"old\" and part2 = \"plan.txt\""
+   }
+  ]
+ },
+ "modules:29": {
+  "cases": [
+   {
+    "set": {
+     "name": "Kai"
+    },
+    "expect": "Kai",
+    "label": "name = \"Kai\""
+   },
+   {
+    "set": {
+     "name": "Lee"
+    },
+    "expect": "Lee",
+    "label": "name = \"Lee\""
+   }
+  ]
+ },
+ "modules:30": {
+  "cases": [
+   {
+    "set": {
+     "x": 5,
+     "trays": [
+      "oak",
+      "ash",
+      "oak",
+      "elm"
+     ]
+    },
+    "expect": "double: 10\ntop: [('oak', 2)]\nsecond: ash",
+    "label": "x = 5 and trays = [oak, ash, oak, elm]"
+   },
+   {
+    "set": {
+     "x": 9,
+     "trays": [
+      "a",
+      "b",
+      "c",
+      "b"
+     ]
+    },
+    "expect": "double: 18\ntop: [('b', 2)]\nsecond: b",
+    "label": "x = 9 and trays = [a, b, c, b]"
+   }
+  ]
+ },
+ "modules:33": {
+  "cases": [
+   {
+    "set": {
+     "label": "go"
+    },
+    "expect": "__main__\ngo",
+    "label": "label = \"go\""
+   },
+   {
+    "set": {
+     "label": "ready"
+    },
+    "expect": "__main__\nready",
+    "label": "label = \"ready\""
+   }
+  ]
+ },
+ "modules:35": {
+  "cases": [
+   {
+    "set": {
+     "text": "bag",
+     "zones": [
+      "west",
+      "east"
+     ],
+     "value": 4.1
+    },
+    "expect": "label: bag!\nceil: 5\nzone: east",
+    "label": "text = \"bag\", zones = [west, east] and value = 4.1"
+   },
+   {
+    "set": {
+     "text": "tin",
+     "zones": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ],
+     "value": 7.2
+    },
+    "expect": "label: tin!\nceil: 8\nzone: b",
+    "label": "text = \"tin\", zones = [a, b, c, d] and value = 7.2"
+   }
+  ]
+ },
+ "modules:36": {
+  "cases": [
+   {
+    "set": {
+     "label": "check"
+    },
+    "expect": "check home",
+    "label": "label = \"check\""
+   },
+   {
+    "set": {
+     "label": "name"
+    },
+    "expect": "name home",
+    "label": "label = \"name\""
+   }
+  ]
+ },
+ "modules:38": {
+  "cases": [
+   {
+    "set": {
+     "package": "cowsay"
+    },
+    "expect": "pip install cowsay\nimport cowsay",
+    "label": "package = \"cowsay\""
+   },
+   {
+    "set": {
+     "package": "numpy"
+    },
+    "expect": "pip install numpy\nimport numpy",
+    "label": "package = \"numpy\""
+   }
+  ]
+ },
+ "modules:40": {
+  "cases": [
+   {
+    "set": {
+     "word": "go",
+     "tools": [
+      "oak",
+      "ash"
+     ],
+     "value": 5.2,
+     "words": [
+      "a",
+      "b",
+      "a",
+      "c"
+     ]
+    },
+    "expect": "shout: GO\nfloor: 5\ntop: [('a', 2)]\nmodule: voice",
+    "label": "word = \"go\", tools = [oak, ash], value = 5.2 and words = [a, b, a, c]"
+   },
+   {
+    "set": {
+     "word": "run",
+     "tools": [
+      "pin",
+      "clip"
+     ],
+     "value": 1.9,
+     "words": [
+      "x",
+      "y",
+      "y"
+     ]
+    },
+    "expect": "shout: RUN\nfloor: 1\ntop: [('y', 2)]\nmodule: voice",
+    "label": "word = \"run\", tools = [pin, clip], value = 1.9 and words = [x, y, y]"
+   }
+  ]
+ },
  "neighbours:10": {
   "cases": [
    {
