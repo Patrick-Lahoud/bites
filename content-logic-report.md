@@ -268,3 +268,4 @@ Items below stay output-only because the current grader cannot check their logic
 | gradient | 12 | Free-choice challenge: learner makes their own rows, start weights and rate, then writes a summary line. | A choice of fixed rows, weights, rate and summary. |
 | gradient | 24 | Free-choice challenge: learner makes their own rows and picks starting weights, intercept and rate. | A choice of fixed rows, weights, intercept and rate. |
 | gradient | 33 | Free-choice lesson: learner picks their own rows and rate, then writes a short sentence. | A choice of fixed rows, rate and sentence. |
+| more-ml | 39 | Free-choice lesson: learner writes their own short sentence about their favourite thing a model can predict. | A choice of fixed sentence. |
