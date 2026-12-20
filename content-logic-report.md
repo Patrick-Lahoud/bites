@@ -150,3 +150,12 @@ Items below stay output-only because the current grader cannot check their logic
 | splits | 30 | Free-choice challenge: learner picks their own three model names, validation scores and test scores, then writes a summary line. | A choice of fixed model names and scores. |
 | splits | 36 | Free-choice challenge: learner picks their own seed, fourteen rows and threshold, then writes a summary line. | A choice of fixed seed, rows and threshold. |
 | splits | 40 | Free-choice exit ticket: learner picks their own 24 study rows, seed and threshold, then writes a summary line. | A choice of fixed rows, seed and threshold. |
+| scaling | 4 | Free-choice lesson: learner chooses their own list of at least four numbers. | A choice of fixed number list. |
+| scaling | 6 | Free-choice challenge: learner picks their own five delivery costs. | A choice of fixed cost list. |
+| scaling | 12 | Free-choice challenge: learner picks their own list of at least five numbers and writes a summary line. | A choice of fixed number list. |
+| scaling | 13 | Free-choice lesson: learner chooses their own list of at least five numbers. | A choice of fixed number list. |
+| scaling | 18 | Free-choice challenge: learner picks their own train and test lists, multiplier and shift, then writes a summary line. | A choice of fixed lists, multiplier and shift. |
+| scaling | 24 | Free-choice challenge: learner picks their own prices, years, query point and three parts, then writes a summary line. | A choice of fixed rows and parts. |
+| scaling | 30 | Free-choice challenge: learner picks their own five rate rows and query row, then writes a summary line. | A choice of fixed rows and query. |
+| scaling | 36 | Free-choice challenge: learner picks their own six rows and query, then writes a summary line. | A choice of fixed rows and query. |
+| scaling | 40 | Free-choice exit ticket: learner picks their own six rows and query, then writes a summary line. | A choice of fixed rows and query. |
