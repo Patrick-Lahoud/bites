@@ -258,3 +258,8 @@ Items below stay output-only because the current grader cannot check their logic
 | weights | 12 | Free-choice challenge: learner makes their own rows and weights and chooses small weight choices. | A choice of fixed rows, weights and choices. |
 | weights | 18 | Free-choice challenge: learner makes their own table of at least six rows and picks their own weights. | A choice of fixed rows and weights. |
 | weights | 28 | Free-choice lesson: learner chooses their own weights and three new rows, then prints one line per row. | A choice of fixed weights and new rows. |
+| descent | 1 | Free-choice lesson: learner picks their own pairs and intercept, then prints their own score lines. | A choice of fixed pairs, intercept and lines. |
+| descent | 6 | Free-choice challenge: learner makes their own rows, start weight, intercept and summary line. | A choice of fixed rows, start weight, intercept and summary. |
+| descent | 12 | Free-choice challenge: learner makes their own rows, intercept and two step sizes, then writes a summary line. | A choice of fixed rows, intercept, steps and summary. |
+| descent | 24 | Free-choice challenge: learner makes their own rows and picks a starting weight and intercept. | A choice of fixed rows, weight and intercept. |
+| descent | 29 | Free-choice lesson: learner sets their own best model and three new x values. | A choice of fixed model and x values. |
