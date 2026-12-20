@@ -761,9 +761,9 @@ export const DATACLASSES_ITEMS = [
     "title": "sort records",
     "ref": {
       "title": "sorting records",
-      "text": ") returns a new list in order. Use a tuple as the key when two records can tie on the first value.",
+      "text": "sorted(records, key=...) returns a new list in order. Use a tuple as the key when two records can tie on the first value.",
       "code": "ordered = sorted(kept, key=lambda r: (-r.price, r.name))",
-      "line": ") returns a new list in order"
+      "line": "sorted(records, key=...) returns a new list in order"
     },
     "lesson": {
       "lead": "sorted(records, key=...) returns a new list in order. Use a tuple as the key when two records can tie on the first value.",
@@ -890,7 +890,7 @@ export const DATACLASSES_ITEMS = [
     "title": "custom default factory",
     "ref": {
       "title": "a factory with a starting dict",
-      "text": "A default factory can be a small function that returns a dict with starting values. } when each instance needs its own filled dict.",
+      "text": "A default factory can be a small function that returns a dict with starting values. Use lambda: {...} when each instance needs its own filled dict.",
       "code": "@dataclass\nclass CounterRecord:\n    name: str\n    counts: dict = field(default_factory=lambda: {\"calls\": 0, \"total\": 0})",
       "line": "A default factory can be a small function that returns a dict with starting values"
     },

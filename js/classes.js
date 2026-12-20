@@ -412,9 +412,9 @@ export const CLS_ITEMS = [
     "title": "sorted() with a key",
     "ref": {
       "title": "sort objects",
-      "text": ") sorts objects with a short function. score sorts by score.",
+      "text": "sorted() can sort objects by one field. Give it a key function that returns the field. lambda p: p.score is a short function. reverse=True puts the largest first.",
       "code": "players = [Player(\"Ada\", 7), Player(\"Sam\", 3), Player(\"Lee\", 9)]\nordered = sorted(players, key=lambda p: p.score, reverse=True)\nprint([p.name for p in ordered])\nprint(ordered[0].name)",
-      "line": ") sorts objects with a short function"
+      "line": "sorted() can sort objects by one field"
     },
     "lesson": {
       "lead": "sorted() can sort objects by one field. Give it a key function that returns the field. lambda p: p.score is a short function. reverse=True puts the largest first.",
@@ -673,9 +673,9 @@ export const CLS_ITEMS = [
     "title": "a method that returns a dict row",
     "ref": {
       "title": "method to dict",
-      "text": "price}. to_dict() for item in items]) makes a table.",
+      "text": "Add a method that returns the object as a plain dict. The keys become column names. Make a DataFrame from the list of dicts.",
       "code": "def to_dict(self):\n    return {\"name\": self.name, \"price\": self.price}\nitems = [Item(\"pen\", 2), Item(\"book\", 5)]\nmain_gadget = pd.DataFrame([item.to_dict() for item in items])\nprint(main_gadget)",
-      "line": "Price}"
+      "line": "Add a method that returns the object as a plain dict"
     },
     "lesson": {
       "lead": "Add a method that returns the object as a plain dict. The keys become column names. Make a DataFrame from the list of dicts.",

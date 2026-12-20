@@ -44,9 +44,9 @@ export const ANONYMISE_ITEMS = [
     "title": "drop a field",
     "ref": {
       "title": "drop with a dict comprehension",
-      "text": "= \"name\"}. The old dict stays unchanged, so the raw row is still there if you need it.",
+      "text": "Build a new dict without one field: {k: v for k, v in person.items() if k != \"name\"}. The old dict stays unchanged, so the raw row is still there if you need it.",
       "code": "public = {k: v for k, v in person.items() if k != \"name\"}\nprint(public)\nprint(\"name\" in public)",
-      "line": "= \"name\"}"
+      "line": "Build a new dict without one field: {k: v for k, v in person.items() if k != \"name\"}"
     },
     "lesson": {
       "lead": "Build a new dict without one field: {k: v for k, v in person.items() if k != \"name\"}. The old dict stays unchanged, so the raw row is still there if you need it.",
@@ -900,7 +900,7 @@ export const ANONYMISE_ITEMS = [
     "title": "exact public keys",
     "ref": {
       "title": "only the expected keys",
-      "text": "A public row should have exactly four keys: id, masked_phone, age_band and city. keys()) with a set of allowed keys.",
+      "text": "A public row should have exactly four keys: id, masked_phone, age_band and city. Compare set(row.keys()) with a set of allowed keys. Any extra key, such as name or phone, shows up at once.",
       "code": "allowed = {\"id\", \"masked_phone\", \"age_band\", \"city\"}\nbad_rows = [r for r in public_rows if set(r.keys()) != allowed]\nprint(len(bad_rows) == 0)",
       "line": "A public row should have exactly four keys: id, masked_phone, age_band and city"
     },

@@ -699,9 +699,9 @@ export const EVAL_ITEMS = [
     "title": "the threshold: move it from 0.5 to 0.8",
     "ref": {
       "title": "move the threshold",
-      "text": "A score model uses a cut called the threshold. 5 and above become spam.",
+      "text": "Move the threshold from 0.5 to 0.8. At each cut, count spam marked safe and safe marked spam, and print accuracy. Watch the mistakes change even when accuracy stays similar.",
       "code": "for cut in [0.5, 0.8]:\n    pred = np.where(scores >= cut, \"spam\", \"safe\")\n    spam_safe = int(((actual == \"spam\") & (pred == \"safe\")).sum())\n    safe_spam = int(((actual == \"safe\") & (pred == \"spam\")).sum())",
-      "line": "A score model uses a cut called the threshold"
+      "line": "Move the threshold from 0.5 to 0.8"
     },
     "lesson": {
       "lead": "Move the threshold from 0.5 to 0.8. At each cut, count spam marked safe and safe marked spam, and print accuracy. Watch the mistakes change even when accuracy stays similar.",

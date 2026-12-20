@@ -555,9 +555,9 @@ export const PROJECTS3_ITEMS = [
     "title": "clean the missing temperatures",
     "ref": {
       "title": "clean missing temperatures",
-      "text": "mean()). After that, isna() finds none.",
+      "text": "The table has two missing temperatures. Clean them by filling each gap with the mean of the temperatures we have.",
       "code": "mean_temp = df[\"temp\"].mean()\ndf[\"temp\"] = df[\"temp\"].fillna(mean_temp)\nprint(df[\"temp\"].isna().sum())",
-      "line": "Mean())"
+      "line": "The table has two missing temperatures"
     },
     "lesson": {
       "lead": "The table has two missing temperatures. Clean them by filling each gap with the mean of the temperatures we have.",

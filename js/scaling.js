@@ -112,9 +112,9 @@ export const SCALING_ITEMS = [
     "title": "your own min-max scaling",
     "ref": {
       "title": "min-max scaling",
-      "text": "Min-max scaling turns every value into its place between the smallest and largest values. 0.",
+      "text": "Scale a list to the range 0 to 1 with a list comprehension.",
       "code": "lo = min(values)\nhi = max(values)\nscaled = [(x - lo) / (hi - lo) for x in values]\nprint(\"scaled:\", [round(x, 2) for x in scaled])\nprint(\"min and max:\", min(scaled), max(scaled))",
-      "line": "Min-max scaling turns every value into its place between the smallest and largest values"
+      "line": "Scale a list to the range 0 to 1 with a list comprehension"
     },
     "lesson": {
       "lead": "Scale a list to the range 0 to 1 with a list comprehension.",
@@ -189,9 +189,9 @@ export const SCALING_ITEMS = [
     "title": "one extreme value squeezes",
     "ref": {
       "title": "extreme values",
-      "text": "One very large value makes the range wide. 0.",
+      "text": "Show how one extreme value makes the other scaled gaps very small.",
       "code": "values = [10, 11, 12, 13, 14, 100]\nlo = min(values)\nhi = max(values)\nscaled = [round((pulses - lo) / (hi - lo), 3) for pulses in values]\nprint(\"spread:\", hi - lo)\nprint(\"scaled:\", scaled)\nprint(\"smallest gap in scaled:\", round(scaled[1] - scaled[0], 3))",
-      "line": "One very large value makes the range wide"
+      "line": "Show how one extreme value makes the other scaled gaps very small"
     },
     "lesson": {
       "lead": "Show how one extreme value makes the other scaled gaps very small.",
@@ -932,9 +932,9 @@ export const SCALING_ITEMS = [
     "title": "project: raw versus scaled",
     "ref": {
       "title": "why scaling changes",
-      "text": "7), the closest raw price. 4).",
+      "text": "Compare the unscaled nearest row with the scaled nearest row.",
       "code": "raw_best_d = None\nfor raw_speeds, row in enumerate(rows):\n    raw_distances = math.sqrt((row[0] - query[0]) ** 2 + (row[1] - query[1]) ** 2 + (row[2] - query[2]) ** 2)\n    if raw_best_d is None or raw_distances < raw_best_d:\n        raw_best_d = raw_distances\n        raw_best_i = raw_speeds\nprint(\"pick changed:\", raw_best_i != best_i)",
-      "line": "7), the closest raw price"
+      "line": "Compare the unscaled nearest row with the scaled nearest row"
     },
     "lesson": {
       "lead": "Compare the unscaled nearest row with the scaled nearest row.",
@@ -965,9 +965,9 @@ export const SCALING_ITEMS = [
     "title": "project: check the ranges",
     "ref": {
       "title": "check the bounds",
-      "text": "Check the scaled columns before you trust them. 0.",
+      "text": "Check the min and max of scaled price and area and the mean and sd of rating z-scores.",
       "code": "print(\"price scaled:\", round(min(scaled_prices), 2), round(max(scaled_prices), 2))\nprint(\"area scaled:\", round(min(scaled_areas), 2), round(max(scaled_areas), 2))\nprint(\"rating z mean, sd:\", round(r_mean, 2) + 0.0, round(r_sd, 2))",
-      "line": "Check the scaled columns before you trust them"
+      "line": "Check the min and max of scaled price and area and the mean and sd of rating z-scores"
     },
     "lesson": {
       "lead": "Check the min and max of scaled price and area and the mean and sd of rating z-scores.",
@@ -1110,9 +1110,9 @@ export const SCALING_ITEMS = [
     "title": "project: raw gaps of the pick",
     "ref": {
       "title": "raw gaps",
-      "text": "The scaled distance is useful for the search, but the raw gaps explain the pick in the original units. 1 lower in rating.",
+      "text": "Print the raw price, area and rating gaps between the pick and the query.",
       "code": "print(\"price gap:\", abs(rows[best_i][0] - query[0]))\nprint(\"area gap:\", abs(rows[best_i][1] - query[1]))\nprint(\"rating gap:\", round(abs(rows[best_i][2] - query[2]), 2))",
-      "line": "The scaled distance is useful for the search, but the raw gaps explain the pick in the…"
+      "line": "Print the raw price, area and rating gaps between the pick and the query"
     },
     "lesson": {
       "lead": "Print the raw price, area and rating gaps between the pick and the query.",

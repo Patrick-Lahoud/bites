@@ -515,9 +515,9 @@ export const SORTING_ITEMS = [
     "title": "heapq nlargest",
     "ref": {
       "title": "heapq.nlargest",
-      "text": ") returns the n largest items in order from largest to smallest. It is useful when you only need a few top items from a longer list.",
+      "text": "heapq.nlargest(n, items, key=...) returns the n largest items in order from largest to smallest. It is useful when you only need a few top items from a longer list.",
       "code": "heapq.nlargest(2, [4, 1, 9, 7])",
-      "line": ") returns the n largest items in order from largest to smallest"
+      "line": "heapq.nlargest(n, items, key=...) returns the n largest items in order from largest to smallest"
     },
     "lesson": {
       "lead": "heapq.nlargest(n, items, key=...) returns the n largest items in order from largest to smallest. It is useful when you only need a few top items from a longer list.",
@@ -544,9 +544,9 @@ export const SORTING_ITEMS = [
     "title": "heapq nsmallest",
     "ref": {
       "title": "heapq.nsmallest",
-      "text": ") returns the n smallest items from smallest to largest. It keeps only a few values instead of sorting the whole list.",
+      "text": "heapq.nsmallest(n, items, key=...) returns the n smallest items from smallest to largest. It keeps only a few values instead of sorting the whole list.",
       "code": "heapq.nsmallest(2, [4, 1, 9, 7])",
-      "line": ") returns the n smallest items from smallest to largest"
+      "line": "heapq.nsmallest(n, items, key=...) returns the n smallest items from smallest to largest"
     },
     "lesson": {
       "lead": "heapq.nsmallest(n, items, key=...) returns the n smallest items from smallest to largest. It keeps only a few values instead of sorting the whole list.",

@@ -960,9 +960,9 @@ export const FASTNP_ITEMS = [
     "title": "end piece step 1: clean NaN with column means",
     "ref": {
       "title": "clean NaN",
-      "text": "isnan(table), column_means, table). The kept shape lines up with every row.",
+      "text": "Start the end piece by cleaning missing cells. Column means give a sensible fill value and keep the table shape unchanged.",
       "code": "col_means = np.nanmean(table, axis=0, keepdims=True)\nclean = np.where(np.isnan(table), col_means, table)",
-      "line": "Isnan(table), column_means, table)"
+      "line": "Start the end piece by cleaning missing cells"
     },
     "lesson": {
       "lead": "Start the end piece by cleaning missing cells. Column means give a sensible fill value and keep the table shape unchanged.",

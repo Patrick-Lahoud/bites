@@ -2,17 +2,17 @@
 // shared weekly quests. Every number comes from real weekly finishes.
 // Calls happen only when the page opens or after an action finishes.
 
-import { api, getToken, isSignedIn, sessionUser, rememberNextPage } from "./auth.js?v=207";
-import { playSound, primeSound } from "./sound.js?v=207";
-import { syncMyWeeklyXp } from "./weekly-sync.js?v=207";
-import { reduceMotion } from "./motion.js?v=207";
+import { api, getToken, isSignedIn, sessionUser, rememberNextPage } from "./auth.js?v=208";
+import { playSound, primeSound } from "./sound.js?v=208";
+import { syncMyWeeklyXp } from "./weekly-sync.js?v=208";
+import { reduceMotion } from "./motion.js?v=208";
 import {
   latestActivityIso,
   previousWeekStartKey,
   weekRangeLabel,
   weekStartKey,
   weeklySummary
-} from "./weekly.js?v=207";
+} from "./weekly.js?v=208";
 
 const R = {
   profiles: "/rest/v1/profiles",
@@ -645,7 +645,7 @@ export function renderFriends(host, context = {}) {
             </div>
           </div>
           <div class="friends-profile-actions">
-            <button class="btn btn--ghost btn--sm" id="edit-username" type="button" aria-expanded="false">Change username</button>
+            <button class="btn btn--ghost btn--sm" id="edit-username" type="button" aria-expanded="false" data-no-sound>Change username</button>
           </div>
         </div>
         <div class="friends-code-row">
@@ -904,7 +904,7 @@ export function renderFriends(host, context = {}) {
     return `<nav class="friends-mobile-tabs" role="tablist" aria-label="Friends sections">${tabs
       .map(
         ([id, label]) =>
-          `<button class="friends-mobile-tab${mobileTab === id ? " on" : ""}" type="button" role="tab" id="fm-tab-${id}" aria-controls="fm-panel-${id}" aria-selected="${mobileTab === id}" tabindex="${mobileTab === id ? "0" : "-1"}" data-fm-tab="${id}">${label}</button>`
+          `<button class="friends-mobile-tab${mobileTab === id ? " on" : ""}" type="button" role="tab" id="fm-tab-${id}" aria-controls="fm-panel-${id}" aria-selected="${mobileTab === id}" tabindex="${mobileTab === id ? "0" : "-1"}" data-fm-tab="${id}" data-no-sound>${label}</button>`
       )
       .join("")}</nav>`;
   }

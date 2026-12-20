@@ -69,9 +69,9 @@ export const STATS_ITEMS = [
     "title": "mean with NumPy",
     "ref": {
       "title": "mean with NumPy",
-      "text": "]) stores the numbers in an array. mean() adds them and divides by the count in one call.",
+      "text": "NumPy does the same mean in one call. Make the array, then ask it for its mean.",
       "code": "import numpy as np\nnumbers = np.array([4, 6, 5, 7, 3])\nprint(numbers.mean())",
-      "line": "]) stores the numbers in an array"
+      "line": "NumPy does the same mean in one call"
     },
     "lesson": {
       "lead": "NumPy does the same mean in one call. Make the array, then ask it for its mean.",
@@ -703,9 +703,9 @@ export const STATS_ITEMS = [
     "title": "outliers with the IQR rule",
     "ref": {
       "title": "outliers with the 1.5 IQR rule",
-      "text": "The interquartile range is IQR = Q3 - Q1. 5 * IQR.",
+      "text": "An outlier is a value far from the rest. The 1.5 times IQR rule gives a clear line for what counts as far.",
       "code": "q1, q3 = np.percentile(numbers, [25, 75])\niqr = q3 - q1\nmy_drifts = q1 - 1.5 * iqr\nmy_shifts = q3 + 1.5 * iqr\noutliers = numbers[(numbers < my_drifts) | (numbers > my_shifts)]",
-      "line": "The interquartile range is IQR = Q3 - Q1"
+      "line": "An outlier is a value far from the rest"
     },
     "lesson": {
       "lead": "An outlier is a value far from the rest. The 1.5 times IQR rule gives a clear line for what counts as far.",

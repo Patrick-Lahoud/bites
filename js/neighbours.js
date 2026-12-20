@@ -44,9 +44,9 @@ export const NEIGHBOURS_ITEMS = [
     "title": "distance by hand",
     "ref": {
       "title": "distance with math.sqrt",
-      "text": "sqrt. 0.",
+      "text": "For two rows of two numbers, subtract each coordinate, square the gaps, add them and take the square root with math.sqrt. From (1, 2) to (4, 6): dx = -3, dy = -4, 9 + 16 = 25, and the square root is 5.0.",
       "code": "import math\nax, ay = 1, 2\nbx, by = 4, 6\ndx = bx - ax\ndy = by - ay\nsquared = dx ** 2 + dy ** 2\nd = math.sqrt(squared)\nprint(dx, dy, squared, d)",
-      "line": "Sqrt"
+      "line": "For two rows of two numbers, subtract each coordinate, square the gaps, add them and take the square root with math.sqrt"
     },
     "lesson": {
       "lead": "For two rows of two numbers, subtract each coordinate, square the gaps, add them and take the square root with math.sqrt. From (1, 2) to (4, 6): dx = -3, dy = -4, 9 + 16 = 25, and the square root is 5.0.",
@@ -222,9 +222,9 @@ export const NEIGHBOURS_ITEMS = [
     "title": "majority vote dict",
     "ref": {
       "title": "majority vote dict",
-      "text": "get(label, 0) + 1. get) returns the label with the most votes.",
+      "text": "Count labels in the nearest rows with a plain dict: counts[label] = counts.get(label, 0) + 1. max(counts, key=counts.get) returns the label with the most votes.",
       "code": "counts = {}\nfor my_beacon in nearest:\n    counts[my_beacon[\"label\"]] = counts.get(my_beacon[\"label\"], 0) + 1\nwinner = max(counts, key=counts.get)\nprint(counts, winner)",
-      "line": "Get(label, 0) + 1"
+      "line": "Count labels in the nearest rows with a plain dict: counts[label] = counts.get(label, 0) + 1"
     },
     "lesson": {
       "lead": "Count labels in the nearest rows with a plain dict: counts[label] = counts.get(label, 0) + 1. max(counts, key=counts.get) returns the label with the most votes.",
@@ -466,7 +466,7 @@ export const NEIGHBOURS_ITEMS = [
     "title": "confidence vote share",
     "ref": {
       "title": "confidence from vote share",
-      "text": "The winning count divided by k is the vote share, read as confidence. 67.",
+      "text": "The winning count divided by k is the vote share, read as confidence. If 2 of 3 nearest rows say low, the vote share is 2 / 3 = 0.67. A bigger share means more agreement among the neighbours.",
       "code": "winner = max(counts, key=counts.get)\nconfidence = round(counts[winner] / len(nearest), 2)\nprint(winner, confidence)",
       "line": "The winning count divided by k is the vote share, read as confidence"
     },
@@ -499,7 +499,7 @@ export const NEIGHBOURS_ITEMS = [
     "title": "point between groups",
     "ref": {
       "title": "between two groups",
-      "text": "A query between two label groups has neighbours from both sides. 0.",
+      "text": "A query between two label groups has neighbours from both sides. The vote share shows how sure the prediction is: with k = 5 and 3 low votes to 2 high votes, low wins with confidence 0.6, not 1.0.",
       "code": "nearest = ordered[:5]\nconfidence = round(max(counts.values()) / len(nearest), 2)\nprint(\"prediction:\", max(counts, key=counts.get), \"confidence:\", confidence)",
       "line": "A query between two label groups has neighbours from both sides"
     },
@@ -611,9 +611,9 @@ export const NEIGHBOURS_ITEMS = [
     "title": "predict three features",
     "ref": {
       "title": "predict with three features",
-      "text": "get). The vote share is counts[winner] / 3.",
+      "text": "With distances from three features, sort rows by distance, take the first k = 3, count labels in a plain dict and pick max(counts, key=counts.get). The vote share is counts[winner] / 3.",
       "code": "ordered = sorted(rows, key=lambda r: distance(r, q))\nnearest = ordered[:3]\nwinner = max(counts, key=counts.get)\nconfidence = round(counts[winner] / len(nearest), 2)",
-      "line": "Get)"
+      "line": "With distances from three features, sort rows by distance, take the first k = 3, count labels in a plain dict and pick max(counts, key=counts.get)"
     },
     "lesson": {
       "lead": "With distances from three features, sort rows by distance, take the first k = 3, count labels in a plain dict and pick max(counts, key=counts.get). The vote share is counts[winner] / 3.",
@@ -756,7 +756,7 @@ export const NEIGHBOURS_ITEMS = [
     "title": "predict helper",
     "ref": {
       "title": "predict function",
-      "text": "Write predict(train, query, k) once. get) and returns the label with its confidence.",
+      "text": "Write predict(train, query, k) once. It sorts training rows by distance, slices the first k, counts labels in a plain dict, picks max(counts, key=counts.get) and returns the label with its confidence.",
       "code": "def predict(train, query, k):\n    ordered = sorted(train, key=lambda main_trace: distance(main_trace, query))\n    nearest = ordered[:k]\n    counts = {}\n    for main_trace in nearest:\n        counts[main_trace[\"label\"]] = counts.get(main_trace[\"label\"], 0) + 1\n    winner = max(counts, key=counts.get)\n    return winner, round(counts[winner] / k, 2)",
       "line": "Write predict(train, query, k) once"
     },
@@ -822,7 +822,7 @@ export const NEIGHBOURS_ITEMS = [
     "title": "accuracy fraction",
     "ref": {
       "title": "accuracy fraction",
-      "text": "Accuracy is correct predictions divided by the number of held-out rows. 3 percent.",
+      "text": "Accuracy is correct predictions divided by the number of held-out rows. With 5 correct out of 6, 5 / 6 rounds to 0.83, or 83.3 percent.",
       "code": "correct = 0\nfor row in held:\n    predicted, confidence = predict(train, row, 3)\n    if predicted == row[\"label\"]:\n        correct += 1\naccuracy = correct / len(held)\nprint(correct, len(held), round(accuracy, 2), round(accuracy * 100, 1))",
       "line": "Accuracy is correct predictions divided by the number of held-out rows"
     },

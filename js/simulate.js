@@ -103,9 +103,9 @@ export const SIMULATE_ITEMS = [
     "title": "one thousand flips",
     "ref": {
       "title": "share over many flips",
-      "text": "5. Use a loop and a counter instead of storing every flip.",
+      "text": "Loop 1000 seeded flips, count the heads and print the share.",
       "code": "import random\nrng = random.Random(3)\nheads = 0\nfor _ in range(1000):\n    if rng.choice([\"H\", \"T\"]) == \"H\":\n        heads += 1\nprint(\"flips:\", 1000)\nprint(\"heads:\", heads)\nprint(\"share of heads:\", round(heads / 1000, 3))",
-      "line": "5"
+      "line": "Loop 1000 seeded flips, count the heads and print the share"
     },
     "lesson": {
       "lead": "Loop 1000 seeded flips, count the heads and print the share.",
@@ -136,9 +136,9 @@ export const SIMULATE_ITEMS = [
     "title": "share moves toward 0.5",
     "ref": {
       "title": "law of large numbers",
-      "text": "5. 5.",
+      "text": "Print the share of heads at 10, 100, 1000 and 10000 flips from one seeded stream.",
       "code": "import random\nrng = random.Random(12)\nheads = 0\nmarks = [10, 100, 1000, 10000]\nfor i in range(1, 10001):\n    if rng.choice([\"H\", \"T\"]) == \"H\":\n        heads += 1\n    if i in marks:\n        print(i, \"flips share:\", round(heads / i, 3))",
-      "line": "5"
+      "line": "Print the share of heads at 10, 100, 1000 and 10000 flips from one seeded stream"
     },
     "lesson": {
       "lead": "Print the share of heads at 10, 100, 1000 and 10000 flips from one seeded stream.",
@@ -360,9 +360,9 @@ export const SIMULATE_ITEMS = [
     "title": "random() in 0 to 1",
     "ref": {
       "title": "float in 0 to 1",
-      "text": "0. It is useful when you want a continuous value instead of a face or a flip.",
+      "text": "Draw six seeded floats with random() and check that they sit from 0 to 1.",
       "code": "import random\nrng = random.Random(11)\nvalues = [rng.random() for _ in range(6)]\nprint(\"values:\", [round(pots, 3) for pots in values])\nprint(\"min and max in range:\", min(values) >= 0.0 and max(values) < 1.0)\nprint(\"mean:\", round(sum(values) / len(values), 3))",
-      "line": "0"
+      "line": "Draw six seeded floats with random() and check that they sit from 0 to 1"
     },
     "lesson": {
       "lead": "Draw six seeded floats with random() and check that they sit from 0 to 1.",
@@ -393,9 +393,9 @@ export const SIMULATE_ITEMS = [
     "title": "bucket your own floats",
     "ref": {
       "title": "ten even bins",
-      "text": "Multiply a float in 0 to 1 by 10 and take int() to get a bin from 0 to 9. 1.",
+      "text": "Bucket 1000 seeded floats into ten bins and check that each share is near 0.1.",
       "code": "import random\nrng = random.Random(11)\ncounts = [0] * 10\nfor _ in range(1000):\n    value = rng.random()\n    bucket = int(value * 10)\n    counts[bucket] += 1\nprint(\"bins:\", counts)\nprint(\"min and max bin:\", min(counts), max(counts))\nprint(\"near 0.1:\", all(0.08 <= count / 1000 <= 0.12 for count in counts))",
-      "line": "Multiply a float in 0 to 1 by 10 and take int() to get a bin from 0 to 9"
+      "line": "Bucket 1000 seeded floats into ten bins and check that each share is near 0.1"
     },
     "lesson": {
       "lead": "Bucket 1000 seeded floats into ten bins and check that each share is near 0.1.",

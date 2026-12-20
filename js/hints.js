@@ -755,7 +755,7 @@ export const HINTS_ITEMS = [
     "title": "tuple return hints",
     "ref": {
       "title": "tuple of arrays",
-      "text": "A function can return two values as a tuple. ndarray] to name both parts and their order.",
+      "text": "A function can return two values as a tuple. Write the hint as tuple[list[str], list[float]] or tuple[np.ndarray, np.ndarray] to name both parts and their order.",
       "code": "def split_rows(rows: list[tuple[str, float]]) -> tuple[list[str], list[float]]:\n    names = [main_page[0] for main_page in rows]\n    values = [main_page[1] for main_page in rows]",
       "line": "A function can return two values as a tuple"
     },

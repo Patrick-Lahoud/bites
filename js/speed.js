@@ -410,9 +410,9 @@ export const SPEED_ITEMS = [
     "title": "set membership seen",
     "ref": {
       "title": "set membership for seen items",
-      "text": "' in one check. A list checks items one by one.",
+      "text": "A set answers 'have I seen this?' in one check. A list checks items one by one. When you only need to know if a value is present, use a set.",
       "code": "seen_set = set()\nif x in seen_set:\n    dup_set = x",
-      "line": "' in one check"
+      "line": "A set answers 'have I seen this?' in one check"
     },
     "lesson": {
       "lead": "A set answers 'have I seen this?' in one check. A list checks items one by one. When you only need to know if a value is present, use a set.",

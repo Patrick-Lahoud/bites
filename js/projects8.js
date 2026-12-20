@@ -654,9 +654,9 @@ export const PROJECTS8_ITEMS = [
     "title": "build word index",
     "ref": {
       "title": "sorted word index",
-      "text": ")). The sorted list is the index that binary search can use.",
+      "text": "Split a fixed text into lowercase words, keep each word once and sort the list with sorted(set(...)). The sorted list is the index that binary search can use.",
       "code": "import io\nimport json\nimport time\nimport heapq\nimport bisect\nimport csv\nfrom dataclasses import dataclass, asdict, replace, FrozenInstanceError\nfrom contextlib import contextmanager\nfrom functools import wraps\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nwords = text.lower().split()\nunique_words = sorted(set(words))\nprint(\"unique:\", unique_words)",
-      "line": "))"
+      "line": "Split a fixed text into lowercase words, keep each word once and sort the list with sorted(set(...))"
     },
     "lesson": {
       "lead": "Split a fixed text into lowercase words, keep each word once and sort the list with sorted(set(...)). The sorted list is the index that binary search can use.",

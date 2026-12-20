@@ -9,10 +9,10 @@ This manual covers how to run it, audit it, release it, and what privacy, delete
 The site is plain HTML, CSS and JavaScript. There is no build step or server code.
 
 ```sh
-python3 -m http.server 3000 --bind 0.0.0.0 --directory out/v2-b207
+python3 -m http.server 3000 --bind 0.0.0.0 --directory out/v2-b208
 ```
 
-Open `http://localhost:3000/`. Replace `v2-b206` with the build folder you want to test.
+Open `http://localhost:3000/`. Replace `v2-b208` with the build folder you want to test.
 
 - The landing page opens signed out. Lessons, Friends, Account and Byte for Byte need an account; Byte for Byte and Friends have a public view.
 - Python (Pyodide) is downloaded from jsDelivr the first time the learner runs code. Fonts (Gabarito and JetBrains Mono) are served from `assets/fonts/` in the site files; no Google Fonts request is made. The rest of the site works offline after the first visit through `sw.js`.
@@ -46,7 +46,7 @@ node tools/check-logic.mjs
 
 This scans every unit task, placement task and Byte for Byte task. It runs good and bad Python models with real `python3`, checks hidden alternative inputs, and catches output cheats (hardcoded prints, copied expected text, stub functions). It writes `js/logic-cases.js`, `tools/logic-coverage.json` and `tools/logic-coverage.md`.
 
-Current baseline (build 207): 1794/1794 unit logic specs verified, 7164/7164 unit cheat models caught, 16/16 placement specs verified, 64/64 placement cheat models caught, 0 problems. Fixed-print tasks stay output-only with a recorded reason.
+Current baseline (build 208): 1794/1794 unit logic specs verified, 7164/7164 unit cheat models caught, 16/16 placement specs verified, 64/64 placement cheat models caught, 0 problems. Fixed-print tasks stay output-only with a recorded reason.
 
 A full run takes about three minutes. For a fast check of one or more units:
 
@@ -59,7 +59,7 @@ The full run writes scratch files in the repo root; remove them before packaging
 ### 2. Release gate
 
 ```sh
-node tools/check-release.mjs out/v2-b207
+node tools/check-release.mjs out/v2-b208
 ```
 
 It fails with exit code 1 when:
@@ -86,11 +86,13 @@ node tools/check-daily.mjs
 
 Then test the changed screens in a real browser at **390x844** (phone) and **1440x900** (desktop). Check:
 - no horizontal overflow, buttons reachable, v2 dark/rounded/leaf look, no all-caps mini headings;
-- sound plays on actions, respects the Account sound switch, and never blocks;
-- reference sheet new entries land at the top of their tab;
+- sound plays on actions, respects the Account sound switch, and never blocks; the sound switch, sheet tabs and other switches or toggles play exactly one cue per click;
+- reference sheet new entries land at the top of their tab, and every entry has a plain readable line and text (no empty, single-character or raw-symbol entries);
 - no analytics request and no analytics tab id before consent; Allow, No thanks and Do Not Track behave as expected; the banner does not cover the phone Run button or bottom dock;
 - `document.cookie` is empty and no site cookie appears in the browser list, signed out and signed in;
 - no Google Fonts request is made and both self-hosted fonts load;
+- the app footer says "One bite at a time." and no page claims a lesson-per-day limit;
+- sign out clears the local session quietly on 204, 401 and 403 (a revoked token);
 - logic grading still passes for any task you touched.
 
 ## Release it
@@ -120,6 +122,10 @@ Bytelette sets no cookies at all. Keep it that way: do not add `document.cookie`
 - **Third parties:** Supabase (database and sign-in; project database in Boardman, Oregon, United States), Surge (static host) and jsDelivr (Pyodide runtime) receive normal request details. Fonts are self-hosted; no Google Fonts request. Python code runs in the browser. Bytelette sells no data, shows no ads and sends no marketing email. Contact: Patrick Lahoud, Ontario, Canada, server.scripting.connect@gmail.com.
 
 Row level security limits each account's rows to that account and, for public friend fields, accepted friends. The browser uses only the publishable key in `js/config.js`.
+
+### Sign out
+
+Account → **Sign out** clears the local session and recovery keys on the device first, so sign out works offline. The browser then sends `POST /auth/v1/logout` through `sw.js` (a service worker message) instead of a page `fetch`. A 204 ends the server session. A 401 or 403 means the token was already revoked (for example by a password reset): treat it as already signed out. The service worker keeps that response out of the page console, so a revoked session signs out with no failed-resource error.
 
 ### Delete my account
 

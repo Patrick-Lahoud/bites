@@ -441,9 +441,9 @@ export const VECTOR_ITEMS = [
     "title": "close meaning, new words",
     "ref": {
       "title": "hand vectors",
-      "text": "Hand-made vectors can show close meaning even when the words differ. 1] and green [0, 1, 0, 1].",
+      "text": "rust and teal use different words, but their hand-made vectors point in almost the same direction. That is why the meaning looks close.",
       "code": "rust = hand[\"rust\"].to_numpy(float)",
-      "line": "Hand-made vectors can show close meaning even when the words differ"
+      "line": "rust and teal use different words, but their hand-made vectors point in almost the same direction"
     },
     "lesson": {
       "lead": "rust and teal use different words, but their hand-made vectors point in almost the same direction. That is why the meaning looks close.",
@@ -830,9 +830,9 @@ export const VECTOR_ITEMS = [
     "title": "inverse weight",
     "ref": {
       "title": "inverse weight",
-      "text": "Inverse document frequency is a standard hand weight: log(total documents / documents with the word). A rare word gets a larger value; a word in every document gets 0.",
+      "text": "log(5 / 1) is 1.609 for fresh. log(5 / 2) is 0.916 for tea. A word in all 5 documents would get log(1) = 0.",
       "code": "idf = np.log(len(docs) / doc_freq)",
-      "line": "Inverse document frequency is a standard hand weight: log(total documents / documents with the…"
+      "line": "log(5 / 1) is 1.609 for fresh"
     },
     "lesson": {
       "lead": "log(5 / 1) is 1.609 for fresh. log(5 / 2) is 0.916 for tea. A word in all 5 documents would get log(1) = 0.",
@@ -1017,9 +1017,9 @@ export const VECTOR_ITEMS = [
     "title": "end piece no match",
     "ref": {
       "title": "clear empty answer",
-      "text": "A query can match nothing. 2 and count the hits.",
+      "text": "The query rocket moon has no words in the ten-document vocabulary. The hit count is 0 and the answer says clearly that nothing matched.",
       "code": "answer = \"no results: no document matches that query.\" if count == 0 else docs.iloc[int(np.argmax(scores))][\"id\"]",
-      "line": "A query can match nothing"
+      "line": "The query rocket moon has no words in the ten-document vocabulary"
     },
     "lesson": {
       "lead": "The query rocket moon has no words in the ten-document vocabulary. The hit count is 0 and the answer says clearly that nothing matched.",

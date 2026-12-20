@@ -272,9 +272,9 @@ export const PROJECTS2_ITEMS = [
     "title": "scores in an array",
     "ref": {
       "title": "scores as an array",
-      "text": "]). The array has one shape and one dtype.",
+      "text": "This is the third project: a grade curve. Start by putting a class's scores into one NumPy array.",
       "code": "import numpy as np\nscores = np.array([60, 70, 80, 90])\nprint(scores)\nprint(scores.mean())",
-      "line": "])"
+      "line": "This is the third project: a grade curve"
     },
     "lesson": {
       "lead": "This is the third project: a grade curve. Start by putting a class's scores into one NumPy array.",
@@ -401,9 +401,9 @@ export const PROJECTS2_ITEMS = [
     "title": "read the weather CSV",
     "ref": {
       "title": "the weather CSV",
-      "text": "A CSV file holds a table as text, with commas between columns. csv\") reads the file into a DataFrame.",
+      "text": "This is the fourth project: a weather log. Start by reading a small CSV file of days and temperatures.",
       "code": "import pandas as pd\nwith open(\"weather.csv\", \"w\") as my_invoice:\n    my_invoice.write(\"day,temp\\n2026-01-01,4.5\\n\")\nmy_roster = pd.read_csv(\"weather.csv\")\nprint(my_roster)",
-      "line": "A CSV file holds a table as text, with commas between columns"
+      "line": "This is the fourth project: a weather log"
     },
     "lesson": {
       "lead": "This is the fourth project: a weather log. Start by reading a small CSV file of days and temperatures.",
@@ -746,9 +746,9 @@ export const PROJECTS2_ITEMS = [
     "title": "save the summary to CSV",
     "ref": {
       "title": "save a group summary",
-      "text": "csv\") writes a DataFrame to a text file. The group names become the first column.",
+      "text": "A summary is more useful when it is saved. Write the town summary to a CSV file and read it back to check.",
       "code": "summary.to_csv(\"summary.csv\")\nwith open(\"summary.csv\") as my_tray:\n    print(my_tray.read().strip())",
-      "line": "Csv\") writes a DataFrame to a text file"
+      "line": "A summary is more useful when it is saved"
     },
     "lesson": {
       "lead": "A summary is more useful when it is saved. Write the town summary to a CSV file and read it back to check.",

@@ -257,9 +257,9 @@ export const PROJECTS_ITEMS = [
     "title": "count the stock",
     "ref": {
       "title": "the stock count",
-      "text": "items) counts the stock.",
+      "text": "The pantry can count itself. One method, one return.",
       "code": "    def count(self):\n        return len(self.items)",
-      "line": "Items) counts the stock"
+      "line": "The pantry can count itself"
     },
     "lesson": {
       "lead": "The pantry can count itself. One method, one return.",

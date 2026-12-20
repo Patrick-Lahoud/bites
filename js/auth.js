@@ -2,7 +2,7 @@
 // straight to the auth and REST endpoints, so the app still opens with no
 // network. The session stays on the device. The password never does.
 
-import { SUPABASE } from "./config.js?v=207";
+import { SUPABASE } from "./config.js?v=208";
 import {
   SESSION_STORAGE_KEY,
   readSession,
@@ -10,7 +10,7 @@ import {
   currentAccount,
   isSignedIn,
   announceSession
-} from "./session.js?v=207";
+} from "./session.js?v=208";
 
 const RECOVERY_KEY = "bytelette.recovery.v1";
 const VERIFIER_KEY = "bytelette.recovery.pkce.v1";
@@ -574,14 +574,37 @@ export function clearRecoverySession() {
   clearRecoveryVerifier();
 }
 
+// Tell the server about a sign-out, but never wait for it: the device signs
+// out even with no network. The request goes through the service worker so a
+// 401 or 403 from an old revoked session is quiet in the page console. Both
+// mean the session is already gone, and a 204 still ends the server session.
+function remoteSignOut(token) {
+  const path = "/auth/v1/logout";
+  if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) {
+    api(path, { method: "POST", token }).catch(() => {});
+    return;
+  }
+  navigator.serviceWorker.ready
+    .then((reg) => {
+      const worker = navigator.serviceWorker.controller || reg.active;
+      if (!worker) return;
+      const channel = new MessageChannel();
+      channel.port1.onmessage = () => {};
+      worker.postMessage(
+        { type: "bytelette:logout", url: `${SUPABASE.url}${path}`, token, apikey: SUPABASE.key },
+        [channel.port2]
+      );
+    })
+    .catch(() => {
+      /* the device is already signed out */
+    });
+}
+
 export function signOut() {
   const current = readSession();
   clearSession();
   clearRecoverySession();
-  // Tell the server, but the device signs out even with no network.
-  if (current && current.access_token) {
-    api("/auth/v1/logout", { method: "POST", token: current.access_token }).catch(() => {});
-  }
+  if (current && current.access_token) remoteSignOut(current.access_token);
 }
 
 // Delete the signed-in account through the server function. The browser never

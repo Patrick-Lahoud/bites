@@ -482,9 +482,9 @@ export const BASICS_ITEMS = [
     "title": "ask a question",
     "ref": {
       "title": "comparisons",
-      "text": "'. '.",
+      "text": "A comparison asks a question. Python answers with True or False.",
       "code": "print(3 == 3)\nprint(3 > 5)",
-      "line": "'"
+      "line": "A comparison asks a question"
     },
     "lesson": {
       "lead": "A comparison asks a question. Python answers with True or False.",
@@ -1043,9 +1043,9 @@ export const BASICS_ITEMS = [
     "title": "numbers in text",
     "ref": {
       "title": "f-string numbers",
-      "text": "2f inside the brackets to show two decimal places. The number is rounded for display.",
+      "text": "An f-string can format a number. A colon and .2f show two decimal places.",
       "code": "price = 2.5\nprint(f\"{price:.2f}\")",
-      "line": "2f inside the brackets to show two decimal places"
+      "line": "An f-string can format a number"
     },
     "lesson": {
       "lead": "An f-string can format a number. A colon and .2f show two decimal places.",

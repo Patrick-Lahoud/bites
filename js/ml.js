@@ -127,9 +127,9 @@ export const ML_ITEMS = [
     "title": "plot the points",
     "ref": {
       "title": "plot the points",
-      "text": "scatter(x, y) draws one dot for each row. png\") to save the picture, then close it.",
+      "text": "A picture helps you see the pattern. Plot the flats as points: size across, price up. Higher sizes sit higher on the page.",
       "code": "plt.figure()\nplt.scatter(size, price)\nplt.savefig(\"flats-points.png\")\nplt.close()",
-      "line": "Scatter(x, y) draws one dot for each row"
+      "line": "A picture helps you see the pattern"
     },
     "lesson": {
       "lead": "A picture helps you see the pattern. Plot the flats as points: size across, price up. Higher sizes sit higher on the page.",
@@ -256,9 +256,9 @@ export const ML_ITEMS = [
     "title": "least squares slope",
     "ref": {
       "title": "least squares slope",
-      "text": "The least squares slope uses every point: slope = sum((x - mean x) * (y - mean y)) / sum((x - mean x) ** 2). It gives the line with the smallest squared error.",
+      "text": "Instead of trying slopes by hand, use a formula that gives the best squared error. Subtract each mean, multiply the two differences, and divide two sums.",
       "code": "x_diff = size - size.mean()\ny_diff = price - price.mean()\nslope = np.sum(x_diff * y_diff) / np.sum(x_diff ** 2)",
-      "line": "The least squares slope uses every point: slope = sum((x - mean x) * (y - mean y)) / sum((x -…"
+      "line": "Instead of trying slopes by hand, use a formula that gives the best squared error"
     },
     "lesson": {
       "lead": "Instead of trying slopes by hand, use a formula that gives the best squared error. Subtract each mean, multiply the two differences, and divide two sums.",
@@ -644,9 +644,9 @@ export const ML_ITEMS = [
     "title": "accuracy on the test set",
     "ref": {
       "title": "accuracy",
-      "text": "mean(). 8 means 8 out of 10 are right.",
+      "text": "Now score the classifier on test fruits. For each test weight, find the closest training weight, then compare the predicted label with the true label.",
       "code": "predictions = np.array([\"damson\", \"damson\", \"loquat\"])\ntest_labels = np.array([\"damson\", \"damson\", \"damson\"])\naccuracy = (predictions == test_labels).mean()",
-      "line": "Mean()"
+      "line": "Now score the classifier on test fruits"
     },
     "lesson": {
       "lead": "Now score the classifier on test fruits. For each test weight, find the closest training weight, then compare the predicted label with the true label.",
@@ -731,9 +731,9 @@ export const ML_ITEMS = [
     "title": "baseline: most common label",
     "ref": {
       "title": "baseline: most common label",
-      "text": "For labels, the baseline always predicts the most common train label. argmax(counts)].",
+      "text": "For a classifier, the simple guess is the most common label in the training rows. Count the labels, find the winner, and predict it for every test row.",
       "code": "roofs, counts = np.unique(labels, return_counts=True)\nmost_common = roofs[np.argmax(counts)]\npredicted = np.full(len(test_labels), most_common)",
-      "line": "For labels, the baseline always predicts the most common train label"
+      "line": "For a classifier, the simple guess is the most common label in the training rows"
     },
     "lesson": {
       "lead": "For a classifier, the simple guess is the most common label in the training rows. Count the labels, find the winner, and predict it for every test row.",
@@ -889,9 +889,9 @@ export const ML_ITEMS = [
     "title": "project: read the CSV",
     "ref": {
       "title": "project: read a CSV",
-      "text": "A CSV file stores a table as text, with commas between columns. csv\"), then choose one column as the feature and one as the label.",
+      "text": "Time for a small project. A learner has a table of study hours and whether they passed. Write the CSV, read it with Pandas, and choose the feature and the label.",
       "code": "my_lots = pd.read_csv(\"exam.csv\")\nX = np.array(my_lots[\"hours\"])\ny = np.array(my_lots[\"passed\"])",
-      "line": "A CSV file stores a table as text, with commas between columns"
+      "line": "Time for a small project"
     },
     "lesson": {
       "lead": "Time for a small project. A learner has a table of study hours and whether they passed. Write the CSV, read it with Pandas, and choose the feature and the label.",

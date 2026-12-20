@@ -415,9 +415,9 @@ export const TEST_ITEMS = [
     "title": "test with floats",
     "ref": {
       "title": "floats and a small gap",
-      "text": "Floats are rounded in memory. 3.",
+      "text": "Floats are not exact in a computer. 0.1 + 0.2 is not exactly 0.3. To test a float, round it first, or check that the gap between the two values is very small.",
       "code": "x = 0.1 + 0.2\nprint(x, x == 0.3)\nprint(round(x, 2) == 0.3)\nprint(abs(x - 0.3) < 1e-9)",
-      "line": "Floats are rounded in memory"
+      "line": "Floats are not exact in a computer"
     },
     "lesson": {
       "lead": "Floats are not exact in a computer. 0.1 + 0.2 is not exactly 0.3. To test a float, round it first, or check that the gap between the two values is very small.",

@@ -223,9 +223,9 @@ export const PREP_ITEMS = [
     "title": "a duplicated row: find it and count it",
     "ref": {
       "title": "find duplicates",
-      "text": "duplicated() marks each row that repeats an earlier row: the first copy is False, and later copies are True. duplicated()] shows the duplicate rows.",
+      "text": "A duplicate row can count one record twice and skew a mean or a model. Find the repeated rows and count them first, before you remove anything.",
       "code": "dups = df[df.duplicated()]\nprint(\"duplicate rows:\", len(dups))\nprint(dups.to_string(index=False))",
-      "line": "Duplicated() marks each row that repeats an earlier row: the first copy is False, and later…"
+      "line": "A duplicate row can count one record twice and skew a mean or a model"
     },
     "lesson": {
       "lead": "A duplicate row can count one record twice and skew a mean or a model. Find the repeated rows and count them first, before you remove anything.",
@@ -281,9 +281,9 @@ export const PREP_ITEMS = [
     "title": "text numbers: clean prices and convert",
     "ref": {
       "title": "clean text prices",
-      "text": "00\". astype(float).",
+      "text": "Prices stored as text cannot be added or averaged. Clean away the dollar sign and commas, then convert the column to float. Check the new type.",
       "code": "df[\"price\"] = df[\"price\"].str.replace(\"$\", \"\", regex=False)\ndf[\"price\"] = df[\"price\"].str.replace(\",\", \"\", regex=False).astype(float)\nprint(df[\"price\"].dtype)",
-      "line": "00\""
+      "line": "Prices stored as text cannot be added or averaged"
     },
     "lesson": {
       "lead": "Prices stored as text cannot be added or averaged. Clean away the dollar sign and commas, then convert the column to float. Check the new type.",
@@ -882,9 +882,9 @@ export const PREP_ITEMS = [
     "title": "flat price model: the prepared run",
     "ref": {
       "title": "prepared flat model",
-      "text": "Now prepare the same raw table before fitting. 1.",
+      "text": "Prepare the same flat table before fitting. Remove the duplicate and the outlier, fill the missing age, scale size and age with train numbers, then fit the line and print the error.",
       "code": "my_dossiers = raw.drop_duplicates().copy()\nmy_dossiers[\"age\"] = my_dossiers[\"age\"].fillna(my_dossiers[\"age\"].median())\nmy_dossiers = my_dossiers[(my_dossiers[\"price\"] >= low) & (my_dossiers[\"price\"] <= high)].reset_index(drop=True)\nmean = X_train.mean(axis=0); spread = X_train.std(axis=0)\nprint(\"prepared error:\", round(float(test_error), 2))",
-      "line": "Now prepare the same raw table before fitting"
+      "line": "Prepare the same flat table before fitting"
     },
     "lesson": {
       "lead": "Prepare the same flat table before fitting. Remove the duplicate and the outlier, fill the missing age, scale size and age with train numbers, then fit the line and print the error.",

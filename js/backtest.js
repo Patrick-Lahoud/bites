@@ -847,9 +847,9 @@ export const BACKTEST_ITEMS = [
     "title": "project: five rolling steps",
     "ref": {
       "title": "project: five rolling steps",
-      "text": "The project rolling backtest tests the five newest rows one at a time. 0.",
+      "text": "Use the twelve project rows. Loop i over range(7, 12). Train on rows[:i], test rows[i], compute cut from train counts, pred and score, with step = i - 6. Print the aligned step table, then print the scores list, count and mean score.",
       "code": "scores = []\nfor i in range(7, 12):\n    scores.append(score)\nprint(\"count:\", len(scores), \"mean score:\", round(sum(scores) / len(scores), 2))",
-      "line": "The project rolling backtest tests the five newest rows one at a time"
+      "line": "Use the twelve project rows"
     },
     "lesson": {
       "lead": "Use the twelve project rows. Loop i over range(7, 12). Train on rows[:i], test rows[i], compute cut from train counts, pred and score, with step = i - 6. Print the aligned step table, then print the scores list, count and mean score.",
@@ -927,9 +927,9 @@ export const BACKTEST_ITEMS = [
     "title": "project: worst step look",
     "ref": {
       "title": "project: worst step look",
-      "text": "The worst project step is step 2 on 2026-02-09. 38.",
+      "text": "Use the twelve project rows. Run the five rolling steps and store step, date, count, label, cut, pred and score. Find the earliest step with the lowest score. Print the worst step and date, the row details, the score and the plain line asking you to look at the row.",
       "code": "print(\"worst step:\", worst_step, \"date:\", worst_date)\nprint(\"row count:\", worst_count, \"label:\", worst_label, \"predicted:\", worst_pred, \"cut:\", worst_cut)",
-      "line": "The worst project step is step 2 on 2026-02-09"
+      "line": "Use the twelve project rows"
     },
     "lesson": {
       "lead": "Use the twelve project rows. Run the five rolling steps and store step, date, count, label, cut, pred and score. Find the earliest step with the lowest score. Print the worst step and date, the row details, the score and the plain line asking you to look at the row.",

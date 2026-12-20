@@ -574,7 +574,7 @@ export const PROJ7_ITEMS = [
     "title": "pull fields and fill",
     "ref": {
       "title": "pull fields and fill",
-      "text": "Pull the fields you need from each record. 0, and a missing or empty note becomes \"none\".",
+      "text": "Pull the fields you need from each record. A missing or None score becomes 0.0, and a missing or empty note becomes \"none\". The .get method keeps the reads safe when a key is absent.",
       "code": "text = json.dumps({\"settings\": {\"threshold\": 0.5, \"model\": \"linear\"}, \"records\": [{\"id\": \"r1\", \"score\": 0.8, \"note\": \"ok\"}, {\"id\": \"r2\", \"score\": None}, {\"id\": \"r3\", \"note\": \"check\"}]})\nmy_widget = json.loads(text)\nrecords = my_widget[\"records\"]",
       "line": "Pull the fields you need from each record"
     },

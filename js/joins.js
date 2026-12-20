@@ -664,9 +664,9 @@ export const JOINS_ITEMS = [
     "title": "sort tuple keys",
     "ref": {
       "title": "sort by tuple key",
-      "text": "items(), key=lambda kv: kv[0]) compares tuples as keys. Python compares the first value city first, then the second value month, so the pairs come out in city and month order.",
+      "text": "sorted(month_totals.items(), key=lambda kv: kv[0]) compares tuples as keys. Python compares the first value city first, then the second value month, so the pairs come out in city and month order.",
       "code": "ordered = sorted(month_totals.items(), key=lambda kv: kv[0])\nprint(ordered)\nprint(ordered[0][0], ordered[-1][0])",
-      "line": "Items(), key=lambda kv: kv[0]) compares tuples as keys"
+      "line": "sorted(month_totals.items(), key=lambda kv: kv[0]) compares tuples as keys"
     },
     "lesson": {
       "lead": "sorted(month_totals.items(), key=lambda kv: kv[0]) compares tuples as keys. Python compares the first value city first, then the second value month, so the pairs come out in city and month order.",
@@ -921,7 +921,7 @@ export const JOINS_ITEMS = [
     "title": "report totals line",
     "ref": {
       "title": "totals line from pairs",
-      "text": "A generator inside join turns sorted city and total pairs into one line. ) puts the pieces together in order.",
+      "text": "A generator inside join turns sorted city and total pairs into one line. f\"{city}: {total}\" formats each pair and \", \".join(...) puts the pieces together in order.",
       "code": "line = \", \".join(f\"{city}: {total}\" for city, total in ordered)\nprint(line)",
       "line": "A generator inside join turns sorted city and total pairs into one line"
     },
@@ -954,7 +954,7 @@ export const JOINS_ITEMS = [
     "title": "report averages line",
     "ref": {
       "title": "averages line two decimals",
-      "text": "Format each average to two decimals inside an f-string. 00, which keeps decimal places lined up in a report line.",
+      "text": "Format each average to two decimals inside an f-string. The format code {value:.2f} turns 40.0 into 40.00, which keeps decimal places lined up in a report line.",
       "code": "line = \", \".join(f\"{city}: {averages[city]:.2f}\" for city in sorted(averages))\nprint(line)",
       "line": "Format each average to two decimals inside an f-string"
     },
@@ -1099,7 +1099,7 @@ export const JOINS_ITEMS = [
     "title": "project: totals and averages",
     "ref": {
       "title": "project totals and averages",
-      "text": "From the matched project rows, build totals and counts per city. items(), key=lambda kv: kv[1], reverse=True), then compute averages[city] = round(totals[city] / counts[city], 2).",
+      "text": "From the matched project rows, build totals and counts per city. Sort totals high to low with sorted(totals.items(), key=lambda kv: kv[1], reverse=True), then compute averages[city] = round(totals[city] / counts[city], 2).",
       "code": "ordered = sorted(totals.items(), key=lambda kv: kv[1], reverse=True)\naverages = {city: round(totals[city] / counts[city], 2) for city in sorted(totals)}\nprint(\"sorted totals:\", ordered)\nprint(\"averages:\", averages)",
       "line": "From the matched project rows, build totals and counts per city"
     },

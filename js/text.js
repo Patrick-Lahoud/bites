@@ -601,9 +601,9 @@ export const TEXT_ITEMS = [
     "title": "named groups",
     "ref": {
       "title": "named groups",
-      "text": "P<hours>[0-9]+) captures a group called hours. group(\"hours\") instead of remembering its number.",
+      "text": "Numbers are easy to forget when a pattern has several groups. Name each group with ?P<name> inside the brackets, then read it by name.",
       "code": "import re\nm = re.search(\"(?P<hours>[0-9]+)h (?P<minutes>[0-9]+)m\", \"2h 30m\")\nprint(m.group(\"hours\"), m.group(\"minutes\"))",
-      "line": "P<hours>[0-9]+) captures a group called hours"
+      "line": "Numbers are easy to forget when a pattern has several groups"
     },
     "lesson": {
       "lead": "Numbers are easy to forget when a pattern has several groups. Name each group with ?P<name> inside the brackets, then read it by name.",
@@ -918,9 +918,9 @@ export const TEXT_ITEMS = [
     "title": "Pandas contains and extract",
     "ref": {
       "title": "Pandas text columns",
-      "text": "str. ] filters the table.",
+      "text": "Pandas text columns have their own string tools under .str. str.contains makes a True/False mask to filter rows. str.extract pulls the part inside a capture group into a new column.",
       "code": "import pandas as pd\nmy_postcard = pd.DataFrame({\"text\": [\"order 4821\", \"hello\", \"order 99\", \"ref 7319\"]})\nmask = my_postcard[\"text\"].str.contains(\"order\")\nprint(my_postcard[mask])\nmy_postcard[\"number\"] = my_postcard[\"text\"].str.extract(\"([0-9]+)\")\nprint(my_postcard)",
-      "line": "Str"
+      "line": "Pandas text columns have their own string tools under .str"
     },
     "lesson": {
       "lead": "Pandas text columns have their own string tools under .str. str.contains makes a True/False mask to filter rows. str.extract pulls the part inside a capture group into a new column.",

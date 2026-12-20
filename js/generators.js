@@ -382,9 +382,9 @@ export const GEN_ITEMS = [
     "title": "read CSV in chunks and total a column",
     "ref": {
       "title": "chunksize",
-      "text": "StringIO(csv_text), chunksize=2) gives an iterator of small DataFrames. Each pass of the for loop is one chunk with at most 2 rows.",
+      "text": "A big CSV does not need to fit in memory all at once. Ask read_csv for chunks. Each chunk is a small DataFrame. Add one column across all chunks for the total.",
       "code": "total = 0\nfor chunk in pd.read_csv(io.StringIO(csv_text), chunksize=2):\n    total = total + chunk[\"price\"].sum()\nprint(\"total:\", total)",
-      "line": "StringIO(csv_text), chunksize=2) gives an iterator of small DataFrames"
+      "line": "A big CSV does not need to fit in memory all at once"
     },
     "lesson": {
       "lead": "A big CSV does not need to fit in memory all at once. Ask read_csv for chunks. Each chunk is a small DataFrame. Add one column across all chunks for the total.",
@@ -886,9 +886,9 @@ export const GEN_ITEMS = [
     "title": "bug bank: reading a huge list into memory",
     "ref": {
       "title": "bug: load it all",
-      "text": "strip() for line in f]. For a huge file this can exhaust memory.",
+      "text": "This bug bank reads every row into a list before doing any work. For a real huge file, that list can be too big for memory. The demo uses a small stand-in of 10,000 rows so it is safe.",
       "code": "with open(\"big.txt\", \"r\") as f:\n    all_lines = [line.strip() for line in f]\nprint(len(all_lines))",
-      "line": "Strip() for line in f]"
+      "line": "This bug bank reads every row into a list before doing any work"
     },
     "lesson": {
       "lead": "This bug bank reads every row into a list before doing any work. For a real huge file, that list can be too big for memory. The demo uses a small stand-in of 10,000 rows so it is safe.",

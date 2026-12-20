@@ -197,9 +197,9 @@ export const TUNING_ITEMS = [
     "title": "steps of 0.1 with round",
     "ref": {
       "title": "build the threshold grid",
-      "text": "1, 1). 3.",
+      "text": "To search thresholds from 0 to 1 in steps of 0.1, loop i in range(11) and compute round(i * 0.1, 1). The round call keeps 0.30000000000000004 out of the grid and gives clean numbers such as 0.3.",
       "code": "thresholds = []\nfor i in range(11):\n    thresholds.append(round(i * 0.1, 1))\nprint(\"count:\", len(thresholds))",
-      "line": "1, 1)"
+      "line": "To search thresholds from 0 to 1 in steps of 0.1, loop i in range(11) and compute round(i * 0.1, 1)"
     },
     "lesson": {
       "lead": "To search thresholds from 0 to 1 in steps of 0.1, loop i in range(11) and compute round(i * 0.1, 1). The round call keeps 0.30000000000000004 out of the grid and gives clean numbers such as 0.3.",
@@ -326,7 +326,7 @@ export const TUNING_ITEMS = [
     "title": "rows the model learned",
     "ref": {
       "title": "scoring learned rows",
-      "text": "A model learns from a set of rows. 0.",
+      "text": "A model learns from a set of rows. If you score those same rows, each row is its own nearest neighbour, so k = 1 gets every answer right and scores 1.0. Unit 57 warned that this score says little about new rows.",
       "code": "for r in rows:\n    if nearest_label(rows, r[\"x\"]) == r[\"label\"]:\n        correct += 1\nprint(\"score on learned rows:\", correct / len(rows))",
       "line": "A model learns from a set of rows"
     },
@@ -384,9 +384,9 @@ export const TUNING_ITEMS = [
     "title": "perfect on four rows",
     "ref": {
       "title": "one point zero on four rows",
-      "text": "0 on 4 held-out rows. That looks perfect, but there are only 4 answers.",
+      "text": "A setting can score 1.0 on 4 held-out rows. That looks perfect, but there are only 4 answers. One changed answer would drop the score to 0.75. A perfect score on four rows is a bad reason to trust a setting.",
       "code": "results = [True, True, True, True]\ncorrect = sum(results)\ntotal = len(results)\nscore = correct / total",
-      "line": "0 on 4 held-out rows"
+      "line": "A setting can score 1.0 on 4 held-out rows"
     },
     "lesson": {
       "lead": "A setting can score 1.0 on 4 held-out rows. That looks perfect, but there are only 4 answers. One changed answer would drop the score to 0.75. A perfect score on four rows is a bad reason to trust a setting.",
@@ -413,9 +413,9 @@ export const TUNING_ITEMS = [
     "title": "why four rows prove little",
     "ref": {
       "title": "one flip moves the score",
-      "text": "75: a 25 point drop. 5 points.",
+      "text": "With 4 rows, one wrong answer moves the score from 1.0 to 0.75: a 25 point drop. With 40 rows, one wrong answer moves the score from 0.80 to 0.78: only 2.5 points. A tiny sample gives a score that jumps, so a perfect score on four rows proves little.",
       "code": "small_score = 4 / 4\nsmall_flip = 3 / 4\nbig_score = 32 / 40\nbig_flip = 31 / 40",
-      "line": "75: a 25 point drop"
+      "line": "With 4 rows, one wrong answer moves the score from 1.0 to 0.75: a 25 point drop"
     },
     "lesson": {
       "lead": "With 4 rows, one wrong answer moves the score from 1.0 to 0.75: a 25 point drop. With 40 rows, one wrong answer moves the score from 0.80 to 0.78: only 2.5 points. A tiny sample gives a score that jumps, so a perfect score on four rows proves little.",
@@ -513,9 +513,9 @@ export const TUNING_ITEMS = [
     "title": "whole grid as pairs",
     "ref": {
       "title": "print the whole grid",
-      "text": "A grid can be built as a list of pairs with one list comprehension: [(k, t) for k in ks for t in ts]. The order is fixed: the first k pairs with every t, then the next k.",
+      "text": "A grid can be built as a list of pairs with one list comprehension: [(k, t) for k in ks for t in ts]. The order is fixed: the first k pairs with every t, then the next k. Print the count and every pair with its score.",
       "code": "pairs = [(k, t) for k in [1, 2, 3] for t in [0.2, 0.5, 0.8]]\nprint(\"pairs:\", len(pairs))\nfor k, t in pairs:\n    print((k, t), grid_score(k, t))",
-      "line": "A grid can be built as a list of pairs with one list comprehension: [(k, t) for k in ks for t…"
+      "line": "A grid can be built as a list of pairs with one list comprehension: [(k, t) for k in ks for t in ts]"
     },
     "lesson": {
       "lead": "A grid can be built as a list of pairs with one list comprehension: [(k, t) for k in ks for t in ts]. The order is fixed: the first k pairs with every t, then the next k. Print the count and every pair with its score.",
@@ -983,9 +983,9 @@ export const TUNING_ITEMS = [
     "title": "project two searches",
     "ref": {
       "title": "train search and test search",
-      "text": "Search k = 1 to 11 on the 20 rows with score(k), then run the same search on the 5 test rows with test_score(k). 80.",
+      "text": "Search k = 1 to 11 on the 20 rows with score(k), then run the same search on the 5 test rows with test_score(k). The train search picks k = 5 at 0.80. The 5 test rows alone pick k = 1 at 1.00. Write a short note to explain the difference.",
       "code": "best_train_k = max(range(1, 12), key=score)\nbest_test_k = max(range(1, 12), key=test_score)\nprint(\"best train k:\", best_train_k, \"score:\", score(best_train_k))\nprint(\"best test-only k:\", best_test_k, \"score:\", test_score(best_test_k))",
-      "line": "Search k = 1 to 11 on the 20 rows with score(k), then run the same search on the 5 test rows…"
+      "line": "Search k = 1 to 11 on the 20 rows with score(k), then run the same search on the 5 test rows with test_score(k)"
     },
     "lesson": {
       "lead": "Search k = 1 to 11 on the 20 rows with score(k), then run the same search on the 5 test rows with test_score(k). The train search picks k = 5 at 0.80. The 5 test rows alone pick k = 1 at 1.00. Write a short note to explain the difference.",

@@ -143,9 +143,9 @@ export const OUTLIERS_ITEMS = [
     "title": "fences find outliers",
     "ref": {
       "title": "the fence rule",
-      "text": "A fence gives a border for ordinary values. 5 * iqr.",
+      "text": "Use the same median and quartile helpers. Compute the low fence and the high fence, then print the fences and the values that fall below the low fence or above the high fence.",
       "code": "q1, q3, iqr = 10, 12, 2\nprint(q1 - 1.5 * iqr, q3 + 1.5 * iqr)",
-      "line": "A fence gives a border for ordinary values"
+      "line": "Use the same median and quartile helpers"
     },
     "lesson": {
       "lead": "Use the same median and quartile helpers. Compute the low fence and the high fence, then print the fences and the values that fall below the low fence or above the high fence.",
@@ -493,9 +493,9 @@ export const OUTLIERS_ITEMS = [
     "title": "fence helper function",
     "ref": {
       "title": "a fence helper",
-      "text": "A fences(values) helper keeps the report short. 5 * iqr.",
+      "text": "Write median, quartiles and fences helpers. Call fences(values) to get the low and high fences, build the outside list, and print the fences and the outside values.",
       "code": "q1, q3 = 10, 12\niqr = q3 - q1\nprint(q1 - 1.5 * iqr, q3 + 1.5 * iqr)",
-      "line": "A fences(values) helper keeps the report short"
+      "line": "Write median, quartiles and fences helpers"
     },
     "lesson": {
       "lead": "Write median, quartiles and fences helpers. Call fences(values) to get the low and high fences, build the outside list, and print the fences and the outside values.",

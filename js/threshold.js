@@ -189,9 +189,9 @@ export const THRESHOLD_ITEMS = [
     "title": "try every cut-off",
     "ref": {
       "title": "try every cut-off",
-      "text": "5. For each cut-off, count the right guesses and print the accuracy.",
+      "text": "Try every cut-off from 0 to 10 in steps of 0.5. For each cut-off, count the right guesses and print the accuracy. Keep the cut-off with the highest accuracy. This small loop picks the cut-off by hand, without guessing which one is best.",
       "code": "best_cut = 0\nbest_right = -1\nfor step in range(21):\n    cutoff = step * 0.5\n    right = 0\n    for hours, passed in rows:\n        guess = hours > cutoff\n        if guess == passed:\n            right += 1\n    print(\"cut-off:\", cutoff, \"accuracy:\", str(round(right / len(rows) * 100, 2)) + \"%\")\n    if right > best_right:\n        best_right = right\n        best_cut = cutoff\nprint(\"best cut-off:\", best_cut, \"accuracy:\", str(round(best_right / len(rows) * 100, 2)) + \"%\")",
-      "line": "5"
+      "line": "Try every cut-off from 0 to 10 in steps of 0.5"
     },
     "lesson": {
       "lead": "Try every cut-off from 0 to 10 in steps of 0.5. For each cut-off, count the right guesses and print the accuracy. Keep the cut-off with the highest accuracy. This small loop picks the cut-off by hand, without guessing which one is best.",
@@ -325,7 +325,7 @@ export const THRESHOLD_ITEMS = [
     "title": "cut a predicted score",
     "ref": {
       "title": "cut a predicted score",
-      "text": "A line can give a number first, and then a cut-off can turn that number into yes or no. 0.",
+      "text": "A line can give a number first, and then a cut-off can turn that number into yes or no. Take the line from unit 73: slope 5.0 and intercept 45.0. For each hour value, predict a score. Then cut the predicted score at 60: 60 or more says pass, and less than 60 says fail.",
       "code": "line = {\"kind\": \"line\", \"slope\": 5.0, \"intercept\": 45.0, \"trained_on\": 8}\nfor hours in [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]:\n    pred = predict_line(line, hours)\n    guess = pred >= 60\n    print(hours, pred, guess)",
       "line": "A line can give a number first, and then a cut-off can turn that number into yes or no"
     },
@@ -372,9 +372,9 @@ export const THRESHOLD_ITEMS = [
     "title": "balanced at cut-off five",
     "ref": {
       "title": "balanced at cut-off five",
-      "text": "0. Count how many real yes rows are caught and how many real no rows are caught.",
+      "text": "Work out balanced accuracy by hand on the first twelve rows at cut-off 5.0. Count how many real yes rows are caught and how many real no rows are caught. Here all 5 yes rows are caught, and 6 of 7 no rows are caught. The shares are 1.0 and 0.86, so their average is 0.93. Plain accuracy is 0.92. Balanced accuracy shows the same cut-off catches every real yes.",
       "code": "yes_share = yes_caught / yes_rows\nno_share = no_caught / no_rows\nbalanced = (yes_share + no_share) / 2\nprint(\"balanced accuracy:\", round(balanced, 2))",
-      "line": "0"
+      "line": "Work out balanced accuracy by hand on the first twelve rows at cut-off 5.0"
     },
     "lesson": {
       "lead": "Work out balanced accuracy by hand on the first twelve rows at cut-off 5.0. Count how many real yes rows are caught and how many real no rows are caught. Here all 5 yes rows are caught, and 6 of 7 no rows are caught. The shares are 1.0 and 0.86, so their average is 0.93. Plain accuracy is 0.92. Balanced accuracy shows the same cut-off catches every real yes.",
@@ -406,7 +406,7 @@ export const THRESHOLD_ITEMS = [
     "title": "balanced at cut-off three",
     "ref": {
       "title": "balanced at cut-off three",
-      "text": "Cut-off 3 is too low, so it says yes to every row. 0.",
+      "text": "Cut-off 3 is too low, so it says yes to every row. Every real yes is caught, so the yes share is 1.0. No real no is caught, so the no share is 0.0. Balanced accuracy is (1.0 + 0.0) / 2 = 0.5. Plain accuracy is only 0.42, because it gets all 7 no rows wrong.",
       "code": "cutoff = 3\nyes_share = 1.0\nno_share = 0.0\nbalanced = (yes_share + no_share) / 2\nprint(\"balanced accuracy:\", round(balanced, 2))",
       "line": "Cut-off 3 is too low, so it says yes to every row"
     },
@@ -440,7 +440,7 @@ export const THRESHOLD_ITEMS = [
     "title": "balanced at cut-off seven",
     "ref": {
       "title": "balanced at cut-off seven",
-      "text": "Cut-off 7 is too high, so it says no to every row. 0.",
+      "text": "Cut-off 7 is too high, so it says no to every row. No real yes is caught, so the yes share is 0.0. Every real no is caught, so the no share is 1.0. Balanced accuracy is (0.0 + 1.0) / 2 = 0.5. Plain accuracy is 0.58, because 7 of the 12 rows are no. Cut-off 3 and cut-off 7 both score 0.5 balanced accuracy from opposite sides.",
       "code": "cutoff = 7\nyes_share = 0.0\nno_share = 1.0\nbalanced = (yes_share + no_share) / 2\nprint(\"balanced accuracy:\", round(balanced, 2))",
       "line": "Cut-off 7 is too high, so it says no to every row"
     },
@@ -771,9 +771,9 @@ export const THRESHOLD_ITEMS = [
     "title": "project cut-off loop",
     "ref": {
       "title": "project cut-off loop",
-      "text": "5 on the project rows. Print plain accuracy and balanced accuracy for each cut-off.",
+      "text": "Loop over every cut-off from 0 to 10 in steps of 0.5 on the project rows. Print plain accuracy and balanced accuracy for each cut-off. Keep the cut-off with the highest balanced accuracy. On these 15 rows the best cut-off is 5.0, with accuracy 86.67% and balanced accuracy 87.5%.",
       "code": "for step in range(21):\n    cutoff = step * 0.5\n    accuracy = right / len(rows)\n    balanced = (tp / yes_total + tn / no_total) / 2\n    print(\"cut-off:\", cutoff, \"accuracy:\", accuracy, \"balanced:\", balanced)",
-      "line": "5 on the project rows"
+      "line": "Loop over every cut-off from 0 to 10 in steps of 0.5 on the project rows"
     },
     "lesson": {
       "lead": "Loop over every cut-off from 0 to 10 in steps of 0.5 on the project rows. Print plain accuracy and balanced accuracy for each cut-off. Keep the cut-off with the highest balanced accuracy. On these 15 rows the best cut-off is 5.0, with accuracy 86.67% and balanced accuracy 87.5%.",
@@ -805,9 +805,9 @@ export const THRESHOLD_ITEMS = [
     "title": "project mistakes and scores",
     "ref": {
       "title": "project mistakes and scores",
-      "text": "0 on the project rows. Print the two named mistake counts, then print the accuracy and balanced accuracy at that cut-off.",
+      "text": "Use the chosen cut-off 5.0 on the project rows. Print the two named mistake counts, then print the accuracy and balanced accuracy at that cut-off. On these 15 rows cut-off 5.0 makes 2 false yes and 0 missed yes. Accuracy is 13 of 15, or 0.87. Balanced accuracy is 0.88.",
       "code": "cutoff = 5.0\nprint(\"said yes when answer was no:\", false_yes)\nprint(\"said no when answer was yes:\", missed_yes)\nprint(\"accuracy:\", right, \"/\", len(rows), \"=\", round(right / len(rows), 2))\nprint(\"balanced accuracy:\", round(balanced, 2))",
-      "line": "0 on the project rows"
+      "line": "Use the chosen cut-off 5.0 on the project rows"
     },
     "lesson": {
       "lead": "Use the chosen cut-off 5.0 on the project rows. Print the two named mistake counts, then print the accuracy and balanced accuracy at that cut-off. On these 15 rows cut-off 5.0 makes 2 false yes and 0 missed yes. Accuracy is 13 of 15, or 0.87. Balanced accuracy is 0.88.",
@@ -839,9 +839,9 @@ export const THRESHOLD_ITEMS = [
     "title": "three new rows guessed",
     "ref": {
       "title": "three new rows guessed",
-      "text": "5 hours. 0 says yes, and any other number says no.",
+      "text": "Use the chosen cut-off 5.0 to guess three new rows: 4.5, 5.5 and 7.5 hours. The cut-off rule is the same: more than 5.0 says yes, and any other number says no. Print the three new rows as an aligned table with hours and guess. The model guesses no, yes and yes.",
       "code": "cutoff = 5.0\nnew_hours = [4.5, 5.5, 7.5]\nprint(\"hours\".ljust(8) + \"guess\".rjust(8))\nfor hours in new_hours:\n    guess = hours > cutoff\n    print(str(hours).ljust(8) + str(guess).rjust(8))",
-      "line": "5 hours"
+      "line": "Use the chosen cut-off 5.0 to guess three new rows: 4.5, 5.5 and 7.5 hours"
     },
     "lesson": {
       "lead": "Use the chosen cut-off 5.0 to guess three new rows: 4.5, 5.5 and 7.5 hours. The cut-off rule is the same: more than 5.0 says yes, and any other number says no. Print the three new rows as an aligned table with hours and guess. The model guesses no, yes and yes.",
@@ -919,7 +919,7 @@ export const THRESHOLD_ITEMS = [
     "title": "a low cut-off says yes too much",
     "ref": {
       "title": "a low cut-off says yes too much",
-      "text": "A cut-off that is too low says yes to almost everyone. 0 is below every hour value, so the rule says yes to all 15 rows.",
+      "text": "A cut-off that is too low says yes to almost everyone. On the fifteen project rows, cut-off 3.0 is below every hour value, so the rule says yes to all 15 rows. It catches every real pass, but it also says yes to all 8 rows that did not pass. Those 8 false yes guesses cost a lot: accuracy drops to 46.67%, and balanced accuracy is only 0.5.",
       "code": "cutoff = 3.0\nfor hours, passed in rows:\n    guess = hours > cutoff\nprint(\"yes guesses:\", 15, \"false yes:\", 8)",
       "line": "A cut-off that is too low says yes to almost everyone"
     },
@@ -953,7 +953,7 @@ export const THRESHOLD_ITEMS = [
     "title": "a high cut-off says no too much",
     "ref": {
       "title": "a high cut-off says no too much",
-      "text": "A cut-off that is too high says no to almost everyone. 0 is at the largest hour value, and the rule uses strictly more than the cut-off, so every row gets no.",
+      "text": "A cut-off that is too high says no to almost everyone. On the same fifteen project rows, cut-off 8.0 is at the largest hour value, and the rule uses strictly more than the cut-off, so every row gets no. It catches every real fail, but it misses all 7 real pass rows. The 7 missed yes guesses drop accuracy to 53.33%, and balanced accuracy is only 0.5.",
       "code": "cutoff = 8.0\nfor hours, passed in rows:\n    guess = hours > cutoff\nprint(\"yes guesses:\", 0, \"missed yes:\", 7)",
       "line": "A cut-off that is too high says no to almost everyone"
     },
@@ -1049,9 +1049,9 @@ export const THRESHOLD_ITEMS = [
     "title": "why the kept cut-off is better",
     "ref": {
       "title": "why the kept cut-off is better",
-      "text": "5 does on the same set with 3 yes rows and 9 no rows. 0.",
+      "text": "Check what the kept cut-off 4.5 does on the same set with 3 yes rows and 9 no rows. It catches all 3 real yes rows, so the yes share is 1.0. It catches 4 of 9 real no rows, so the no share is 0.44. The average is 0.72 balanced accuracy, higher than the always-no cut-off at 0.5. Plain accuracy is only 0.58, because no rows are still common. Balanced accuracy protects the rare yes rows from being ignored.",
       "code": "print(\"real yes caught: 3 of 3 = 1.0\")\nprint(\"real no caught: 4 of 9 = 0.44\")\nprint(\"balanced accuracy: 0.72\")\nprint(\"plain accuracy: 0.58\")",
-      "line": "5 does on the same set with 3 yes rows and 9 no rows"
+      "line": "Check what the kept cut-off 4.5 does on the same set with 3 yes rows and 9 no rows"
     },
     "lesson": {
       "lead": "Check what the kept cut-off 4.5 does on the same set with 3 yes rows and 9 no rows. It catches all 3 real yes rows, so the yes share is 1.0. It catches 4 of 9 real no rows, so the no share is 0.44. The average is 0.72 balanced accuracy, higher than the always-no cut-off at 0.5. Plain accuracy is only 0.58, because no rows are still common. Balanced accuracy protects the rare yes rows from being ignored.",
@@ -1163,7 +1163,7 @@ export const THRESHOLD_ITEMS = [
     "title": "final report with checks",
     "ref": {
       "title": "final report with checks",
-      "text": "Print the final project report with two simple checks and the caution. 5, so the cut-off is better than guessing one answer for every row.",
+      "text": "Print the final project report with two simple checks and the caution. Check that balanced accuracy is above 0.5, so the cut-off is better than guessing one answer for every row. Check that three new rows were guessed. Then print the caution: a cut-off can score well and still miss every yes row.",
       "code": "print(\"new guesses:\", new_guesses)\nprint(\"balanced above 0.5:\", balanced > 0.5)\nprint(\"rows guessed:\", len(new_guesses))\nprint(\"a cut-off can score well and still miss every yes row.\")",
       "line": "Print the final project report with two simple checks and the caution"
     },

@@ -636,9 +636,9 @@ export const DATA_ITEMS = [
     "title": "numbers people can read",
     "ref": {
       "title": "numbers people can read",
-      "text": "f\"{n:,}\" adds thousands commas. 0%}\" shows a share as a percent.",
+      "text": "Long numbers are easier with a comma every three digits. A share is easier as a percent.",
       "code": "print(f\"{1234:,}\")\nprint(f\"{0.5:.0%}\")",
-      "line": "F\"{n:,}\" adds thousands commas"
+      "line": "Long numbers are easier with a comma every three digits"
     },
     "lesson": {
       "lead": "Long numbers are easier with a comma every three digits. A share is easier as a percent.",

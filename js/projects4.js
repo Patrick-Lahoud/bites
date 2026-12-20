@@ -96,9 +96,9 @@ export const PROJ4_ITEMS = [
     "title": "print contacts in a fixed order",
     "ref": {
       "title": "sort contacts",
-      "text": "lower()) returns a new list in name order. The key is the field to sort by.",
+      "text": "Messy text can list people in any order. Print the contacts in a fixed order: sort the Person objects by name. Use name.lower() so capital letters do not change the order.",
       "code": "people = [Person(\"Sam Lee\", \"sam@example.com\", \"555-0199\"), Person(\"Ada Lovelace\", \"ada@math.org\", \"555-0101\")]\nfor p in sorted(people, key=lambda p: p.name.lower()):\n    print(p.line())",
-      "line": "Lower()) returns a new list in name order"
+      "line": "Messy text can list people in any order"
     },
     "lesson": {
       "lead": "Messy text can list people in any order. Print the contacts in a fixed order: sort the Person objects by name. Use name.lower() so capital letters do not change the order.",
@@ -425,9 +425,9 @@ export const PROJ4_ITEMS = [
     "title": "skip a missing price",
     "ref": {
       "title": "try and except",
-      "text": "get(\"price\")) raises TypeError when the price is missing, because float(None) is not allowed. Catch TypeError, count the skipped item, and return from check before adding a row.",
+      "text": "Build a PriceChecker class. Its check method turns the price into a number. If the price is missing, float raises TypeError. Catch it, count the item as skipped, and keep going.",
       "code": "class PriceChecker:\n    def __init__(self):\n        self.rows = []\n        self.skipped = 0\n    def check(self, item):\n        try:\n            price = float(item.get(\"price\"))\n        except TypeError:\n            self.skipped = self.skipped + 1\n            return\n        self.rows.append({\"name\": item.get(\"name\", \"unknown\"), \"price\": price})",
-      "line": "Get(\"price\")) raises TypeError when the price is missing, because float(None) is not allowed"
+      "line": "Build a PriceChecker class"
     },
     "lesson": {
       "lead": "Build a PriceChecker class. Its check method turns the price into a number. If the price is missing, float raises TypeError. Catch it, count the item as skipped, and keep going.",
@@ -483,9 +483,9 @@ export const PROJ4_ITEMS = [
     "title": "print a clean table",
     "ref": {
       "title": "checker to DataFrame",
-      "text": "rows). table() and print the skipped count.",
+      "text": "Finish the price checker with a clean table. Add a method that turns the good rows into a Pandas DataFrame. Print the table, the skipped count and the grand total of the good prices.",
       "code": "import pandas as pd\ndef table(self):\n    return pd.DataFrame(self.rows)\nprint(checker.table())\nprint(\"skipped:\", checker.skipped)",
-      "line": "Rows)"
+      "line": "Finish the price checker with a clean table"
     },
     "lesson": {
       "lead": "Finish the price checker with a clean table. Add a method that turns the good rows into a Pandas DataFrame. Print the table, the skipped count and the grand total of the good prices.",

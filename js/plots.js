@@ -254,9 +254,9 @@ export const PLOTS_ITEMS = [
     "title": "read whiskers and outliers",
     "ref": {
       "title": "whiskers and outliers",
-      "text": "5 times the IQR from the box. Values past that fence are drawn as separate outlier dots.",
+      "text": "Read a box plot from the fences out. The box shows the middle half, the whiskers show the normal range, and dots past the whiskers are outliers.",
       "code": "low = q1 - 1.5 * iqr\nhigh = q3 + 1.5 * iqr\noutliers = values[(values < low) | (values > high)]\ninside = values[(values >= low) & (values <= high)]",
-      "line": "5 times the IQR from the box"
+      "line": "Read a box plot from the fences out"
     },
     "lesson": {
       "lead": "Read a box plot from the fences out. The box shows the middle half, the whiskers show the normal range, and dots past the whiskers are outliers.",

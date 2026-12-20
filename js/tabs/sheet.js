@@ -1,9 +1,9 @@
 // Reference sheet drawer. Loaded only when the sheet opens.
 
-import { CATEGORIES, loadCategory, loadUnitMeta } from "../course-meta.js?v=207";
-import { playSound } from "../sound.js?v=207";
-import { tourAction } from "../tour.js?v=207";
-import { state, activeCat, findCat, openCats, isDone, isActiveItem, esc, isMounted, trapModal } from "../app.js?v=207";
+import { CATEGORIES, loadCategory, loadUnitMeta } from "../course-meta.js?v=208";
+import { playSound } from "../sound.js?v=208";
+import { tourAction } from "../tour.js?v=208";
+import { state, activeCat, findCat, openCats, isDone, isActiveItem, esc, isMounted, trapModal } from "../app.js?v=208";
 
 const drawer = document.getElementById("drawer");
 const drawerBody = document.getElementById("drawer-body");
@@ -41,7 +41,7 @@ function renderSheet() {
   const tabs = cats
     .map(
       (c) =>
-        `<button class="sheet-tab${c.id === sheetTab ? " on" : ""}" data-tab="${c.id}" type="button" role="tab" aria-selected="${
+        `<button class="sheet-tab${c.id === sheetTab ? " on" : ""}" data-tab="${c.id}" type="button" role="tab" data-no-sound aria-selected="${
           c.id === sheetTab
         }" tabindex="${c.id === sheetTab ? "0" : "-1"}">${esc(c.tab || c.name)}</button>`
     )

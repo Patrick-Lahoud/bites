@@ -984,9 +984,9 @@ export const REGRESS_ITEMS = [
     "title": "project: three predictions",
     "ref": {
       "title": "project: three predictions",
-      "text": "5. All three sit inside the training range 1 to 12.",
+      "text": "Use the kept project line to predict three new x values: 7.5, 9.5 and 10.5. All three sit inside the training range 1 to 12. Print the new x values and the list of predictions.",
       "code": "new_xs = [7.5, 9.5, 10.5]\npreds = [predict_line(line, x) for x in new_xs]\nprint(\"new x values:\", new_xs)\nprint(\"predictions:\", preds)",
-      "line": "5"
+      "line": "Use the kept project line to predict three new x values: 7.5, 9.5 and 10.5"
     },
     "lesson": {
       "lead": "Use the kept project line to predict three new x values: 7.5, 9.5 and 10.5. All three sit inside the training range 1 to 12. Print the new x values and the list of predictions.",

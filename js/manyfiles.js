@@ -99,9 +99,9 @@ export const MANYFILES_ITEMS = [
     "title": "glob csv files",
     "ref": {
       "title": "glob csv files",
-      "text": "csv\") returns only the paths that match the pattern. The star stands for any name.",
+      "text": "glob(\"*.csv\") returns only the paths that match the pattern. The star stands for any name. Use sorted around the result so the order is stable.",
       "code": "import tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as my_shelf:\n    root = Path(my_shelf)\n    for name in [\"b.csv\", \"a.csv\", \"notes.txt\"]:\n        (root / name).write_text(\"x\\n\")\n    print(\"csv:\", sorted(my_caddy.name for my_caddy in root.glob(\"*.csv\")))\n    print(\"all:\", sorted(my_caddy.name for my_caddy in root.iterdir()))",
-      "line": "Csv\") returns only the paths that match the pattern"
+      "line": "glob(\"*.csv\") returns only the paths that match the pattern"
     },
     "lesson": {
       "lead": "glob(\"*.csv\") returns only the paths that match the pattern. The star stands for any name. Use sorted around the result so the order is stable.",

@@ -604,9 +604,9 @@ export const NUMPY_ITEMS = [
     "title": "the positions in order",
     "ref": {
       "title": "np.argsort",
-      "text": "argsort(a) gives the positions that would put a in order, not the values. argsort(a)].",
+      "text": "Sometimes you need to know where the smallest value is. argsort gives positions instead of values.",
       "code": "import numpy as np\na = np.array([30, 10, 20])\nprint(np.argsort(a))\nprint(a[np.argsort(a)])",
-      "line": "Argsort(a) gives the positions that would put a in order, not the values"
+      "line": "Sometimes you need to know where the smallest value is"
     },
     "lesson": {
       "lead": "Sometimes you need to know where the smallest value is. argsort gives positions instead of values.",
@@ -862,9 +862,9 @@ export const NUMPY_ITEMS = [
     "title": "save an array",
     "ref": {
       "title": "np.save",
-      "text": "npy\", a) stores one array in a binary file. npy to the name.",
+      "text": "np.save writes an array to a file in a form NumPy understands. It keeps the numbers and the shape.",
       "code": "import numpy as np\na = np.array([[1, 2], [3, 4]])\nnp.save(\"table.npy\", a)\nprint(\"saved\")",
-      "line": "Npy\", a) stores one array in a binary file"
+      "line": "np.save writes an array to a file in a form NumPy understands"
     },
     "lesson": {
       "lead": "np.save writes an array to a file in a form NumPy understands. It keeps the numbers and the shape.",
@@ -991,9 +991,9 @@ export const NUMPY_ITEMS = [
     "title": "keep the real numbers",
     "ref": {
       "title": "filter out NaN",
-      "text": "The ~ sign flips a True/False mask. isnan(a)] keeps only the real numbers.",
+      "text": "To work with the real values, flip the missing-value mask with ~ and filter with it.",
       "code": "import numpy as np\na = np.array([1.0, np.nan, 3.0])\nclean = a[~np.isnan(a)]\nprint(clean)\nprint(clean.mean())",
-      "line": "The ~ sign flips a True/False mask"
+      "line": "To work with the real values, flip the missing-value mask with ~ and filter with it"
     },
     "lesson": {
       "lead": "To work with the real values, flip the missing-value mask with ~ and filter with it.",

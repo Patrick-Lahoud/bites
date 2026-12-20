@@ -70,7 +70,7 @@ export const NUMBERS_ITEMS = [
     "title": "the float surprise",
     "ref": {
       "title": "the float surprise",
-      "text": "A float stores an approximation, not an exact decimal. 3.",
+      "text": "A float stores an approximation, not an exact decimal. 0.1 and 0.2 cannot be stored exactly, so their sum is a tiny bit more than 0.3. The printed value shows the gap.",
       "code": "total = 0.1 + 0.2\nprint(\"total:\", total)\nprint(\"same as 0.3:\", total == 0.3)\nprint(\"gap:\", total - 0.3)",
       "line": "A float stores an approximation, not an exact decimal"
     },
@@ -387,9 +387,9 @@ export const NUMBERS_ITEMS = [
     "title": "Decimal versus float",
     "ref": {
       "title": "Decimal versus float",
-      "text": "10) copies the float's stored approximation, including its long tail. 10\") reads the decimal text exactly.",
+      "text": "Decimal(1.10) copies the float's stored approximation, including its long tail. Decimal(\"1.10\") reads the decimal text exactly. For money, always use the string form.",
       "code": "from decimal import Decimal\nprint(\"from string:\", Decimal(\"1.10\"))\nprint(\"from float:\", Decimal(1.10))\nprint(\"float sum:\", 1.10 + 2.20)\nprint(\"decimal sum:\", Decimal(\"1.10\") + Decimal(\"2.20\"))",
-      "line": "10) copies the float's stored approximation, including its long tail"
+      "line": "Decimal(1.10) copies the float's stored approximation, including its long tail"
     },
     "lesson": {
       "lead": "Decimal(1.10) copies the float's stored approximation, including its long tail. Decimal(\"1.10\") reads the decimal text exactly. For money, always use the string form.",
@@ -416,7 +416,7 @@ export const NUMBERS_ITEMS = [
     "title": "add prices exactly",
     "ref": {
       "title": "add prices exactly",
-      "text": "Add Decimal prices with a Decimal start value. 00\")) keeps the running total exact.",
+      "text": "Add Decimal prices with a Decimal start value. sum(prices, Decimal(\"0.00\")) keeps the running total exact. Format the final total to two places only when you print it.",
       "code": "from decimal import Decimal\nprices = [Decimal(\"1.10\"), Decimal(\"2.35\"), Decimal(\"0.99\")]\ntotal = sum(prices, Decimal(\"0.00\"))\nprint(\"prices:\", prices)\nprint(\"total:\", total)\nprint(\"two places:\", f\"{total:.2f}\")",
       "line": "Add Decimal prices with a Decimal start value"
     },
@@ -445,7 +445,7 @@ export const NUMBERS_ITEMS = [
     "title": "integer cents",
     "ref": {
       "title": "integer cents",
-      "text": "Money is safer as a whole number of cents. 99 as a float.",
+      "text": "Money is safer as a whole number of cents. Store 199 for $1.99, not 1.99 as a float. Add and multiply whole cents, then split the total into dollars and cents only for display.",
       "code": "price_cents = 199\ncount = 3\ntotal = price_cents * count\nprint(\"cents:\", total)\nprint(\"dollars:\", total // 100)\nprint(\"cents part:\", total % 100)\nprint(\"text:\", f\"${total // 100}.{total % 100:02d}\")",
       "line": "Money is safer as a whole number of cents"
     },

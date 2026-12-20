@@ -19,7 +19,7 @@ const ROOT = self.registration.scope;
 const at = (path) => new URL(path, ROOT).href;
 const SHELL = at("index.html");
 
-// Builds 206-207 (B-053): every shipped file except this worker is in the list,
+// Builds 206-208 (B-053): every shipped file except this worker is in the list,
 // so a release check can prove the app works offline after the first visit.
 const FILES = [
   "",
@@ -276,7 +276,40 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("message", (event) => {
-  if (event.data && event.data.type === "skip-waiting") self.skipWaiting();
+  if (event.data && event.data.type === "skip-waiting") {
+    self.skipWaiting();
+    return;
+  }
+  // Sign out through the worker. A session revoked by a password reset makes
+  // POST /auth/v1/logout return 401 or 403; the page treats that as already
+  // signed out, and this keeps the browser from logging it as a page error.
+  if (event.data && event.data.type === "bytelette:logout") {
+    const port = event.ports && event.ports[0];
+    const data = event.data;
+    let target = null;
+    try {
+      const parsed = new URL(String(data.url || ""));
+      if (parsed.protocol === "https:" && parsed.hostname.endsWith(".supabase.co") && parsed.pathname === "/auth/v1/logout") {
+        target = parsed.href;
+      }
+    } catch (err) {
+      target = null;
+    }
+    if (!target) {
+      if (port) port.postMessage({ ok: false, status: 0, invalid: true });
+      return;
+    }
+    const headers = { apikey: String(data.apikey || ""), "Content-Type": "application/json" };
+    if (data.token) headers.Authorization = `Bearer ${data.token}`;
+    event.waitUntil(
+      fetch(target, { method: "POST", headers, credentials: "omit" })
+        .then((res) => ({ ok: res.ok, status: res.status }))
+        .catch(() => ({ ok: false, status: 0, offline: true }))
+        .then((result) => {
+          if (port) port.postMessage(result);
+        })
+    );
+  }
 });
 
 function offline(message) {

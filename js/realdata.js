@@ -327,7 +327,7 @@ export const REALDATA_ITEMS = [
     "title": "int or float",
     "ref": {
       "title": "int or float",
-      "text": "Use int for whole counts and float for measured amounts. 5\") raises ValueError.",
+      "text": "Use int for whole counts and float for measured amounts. int(\"12\") gives 12, float(\"12\") gives 12.0, and int(\"12.5\") raises ValueError. Pick the type that matches the meaning of the field.",
       "code": "import io\nimport json\nimport csv\nfrom datetime import datetime\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nprint(\"int:\", int(\"12\"), type(int(\"12\")).__name__)\nprint(\"float:\", float(\"12\"), type(float(\"12\")).__name__)\nprint(\"decimal float:\", float(\"12.5\"))",
       "line": "Use int for whole counts and float for measured amounts"
     },
@@ -385,9 +385,9 @@ export const REALDATA_ITEMS = [
     "title": "parse your own percents",
     "ref": {
       "title": "percent signs",
-      "text": "5%. Remove the percent sign, convert the number with float(), then divide by 100.",
+      "text": "A percent value arrives as text such as 15% or 7.5%. Remove the percent sign, convert the number with float(), then divide by 100. Store the decimal form so sums and averages use the same scale.",
       "code": "import io\nimport json\nimport csv\nfrom datetime import datetime\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\npercent = cleaned.endswith(\"%\")\nif percent:\n    cleaned = cleaned[:-1].strip()\nvalue = float(cleaned)\nif percent:\n    value = value / 100",
-      "line": "5%"
+      "line": "A percent value arrives as text such as 15% or 7.5%"
     },
     "lesson": {
       "lead": "A percent value arrives as text such as 15% or 7.5%. Remove the percent sign, convert the number with float(), then divide by 100. Store the decimal form so sums and averages use the same scale.",
@@ -602,9 +602,9 @@ export const REALDATA_ITEMS = [
     "title": "bad row becomes zero",
     "ref": {
       "title": "bad row becomes zero",
-      "text": "0 with an or 0 fallback, the sum may look fine but the count and average are wrong. Skip the bad row and report skipped rows instead.",
+      "text": "If a parser turns a bad amount into 0.0 with an or 0 fallback, the sum may look fine but the count and average are wrong. Skip the bad row and report skipped rows instead. Compare the two reports on the same fixed data.",
       "code": "import io\nimport json\nimport csv\nfrom datetime import datetime\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\namount_bad = to_number(row[\"amount\"]) or 0.0\namount_good = to_number(row[\"amount\"])\nif amount_good is None:\n    skipped += 1\n    continue",
-      "line": "0 with an or 0 fallback, the sum may look fine but the count and average are wrong"
+      "line": "If a parser turns a bad amount into 0.0 with an or 0 fallback, the sum may look fine but the count and average are wrong"
     },
     "lesson": {
       "lead": "If a parser turns a bad amount into 0.0 with an or 0 fallback, the sum may look fine but the count and average are wrong. Skip the bad row and report skipped rows instead. Compare the two reports on the same fixed data.",
@@ -702,9 +702,9 @@ export const REALDATA_ITEMS = [
     "title": "pandas read csv",
     "ref": {
       "title": "pandas read csv",
-      "text": "StringIO(csv_text)), with no file and no download. It turns blank fields and the text NA into missing values by default, and missing values show as NaN in the table.",
+      "text": "Pandas can read the same csv string with pd.read_csv(io.StringIO(csv_text)), with no file and no download. It turns blank fields and the text NA into missing values by default, and missing values show as NaN in the table.",
       "code": "import io\nimport json\nimport csv\nfrom datetime import datetime\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nmy_notes = pd.read_csv(io.StringIO(csv_text))\nprint(\"shape:\", my_notes.shape)\nprint(\"missing:\", my_notes.isna().sum().to_dict())",
-      "line": "StringIO(csv_text)), with no file and no download"
+      "line": "Pandas can read the same csv string with pd.read_csv(io.StringIO(csv_text)), with no file and no download"
     },
     "lesson": {
       "lead": "Pandas can read the same csv string with pd.read_csv(io.StringIO(csv_text)), with no file and no download. It turns blank fields and the text NA into missing values by default, and missing values show as NaN in the table.",

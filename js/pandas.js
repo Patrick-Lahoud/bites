@@ -70,9 +70,9 @@ export const PANDAS_ITEMS = [
     "title": "a Series",
     "ref": {
       "title": "Series",
-      "text": "A Series is one labelled column of values. ]) makes one.",
+      "text": "A Series is a single column with labels. Pandas uses a Series for one column of a table.",
       "code": "import pandas as pd\nmy_roster = pd.Series([10, 20, 30])\nprint(my_roster)",
-      "line": "A Series is one labelled column of values"
+      "line": "A Series is a single column with labels"
     },
     "lesson": {
       "lead": "A Series is a single column with labels. Pandas uses a Series for one column of a table.",
@@ -99,9 +99,9 @@ export const PANDAS_ITEMS = [
     "title": "a DataFrame from lists",
     "ref": {
       "title": "DataFrame",
-      "text": "}) builds a table from a dictionary of lists. Each key is a column name.",
+      "text": "A dictionary of lists makes a table. The keys become the column names, and the lists become the columns.",
       "code": "import pandas as pd\ndf = pd.DataFrame({\"name\": [\"Ada\", \"Ben\", \"Cy\"], \"score\": [10, 20, 30]})\nprint(df)\nprint(list(df.columns))",
-      "line": "}) builds a table from a dictionary of lists"
+      "line": "A dictionary of lists makes a table"
     },
     "lesson": {
       "lead": "A dictionary of lists makes a table. The keys become the column names, and the lists become the columns.",
@@ -170,9 +170,9 @@ export const PANDAS_ITEMS = [
     "title": "read a CSV file",
     "ref": {
       "title": "read_csv() a file",
-      "text": "A CSV file holds rows of text with commas. csv\") reads it into a DataFrame.",
+      "text": "A CSV file is a text file with commas between values. read_csv reads the whole file into a table.",
       "code": "import pandas as pd\nwith open(\"scores.csv\", \"w\") as my_receipts:\n    my_receipts.write(\"name,score\\nAda,10\\nBen,20\\n\")\nmy_shipments = pd.read_csv(\"scores.csv\")\nprint(my_shipments)",
-      "line": "A CSV file holds rows of text with commas"
+      "line": "A CSV file is a text file with commas between values"
     },
     "lesson": {
       "lead": "A CSV file is a text file with commas between values. read_csv reads the whole file into a table.",
@@ -257,9 +257,9 @@ export const PANDAS_ITEMS = [
     "title": "shape and columns",
     "ref": {
       "title": "shape and columns",
-      "text": "shape gives (rows, columns). columns) gives the column names in order.",
+      "text": "shape tells you how big a table is. columns tells you what each column is called.",
       "code": "import pandas as pd\ndf = pd.DataFrame({\"fruit\": [\"cherry\", \"damson\", \"peach\"], \"qty\": [4, 6, 2], \"price\": [2, 5, 4]})\nprint(df.shape)\nprint(list(df.columns))",
-      "line": "Shape gives (rows, columns)"
+      "line": "shape tells you how big a table is"
     },
     "lesson": {
       "lead": "shape tells you how big a table is. columns tells you what each column is called.",
@@ -991,9 +991,9 @@ export const PANDAS_ITEMS = [
     "title": "writing to_csv",
     "ref": {
       "title": "to_csv()",
-      "text": "csv\", index=False) writes a DataFrame to a text file with commas. index=False leaves out the row numbers.",
+      "text": "to_csv saves a table as comma-separated text. index=False keeps the file clean for other programs.",
       "code": "import pandas as pd\ndf = pd.DataFrame({\"fruit\": [\"mango\", \"quince\"], \"qty\": [4, 6]})\ndf.to_csv(\"out.csv\", index=False)\nwith open(\"out.csv\") as my_lists:\n    print(my_lists.read().strip())",
-      "line": "Csv\", index=False) writes a DataFrame to a text file with commas"
+      "line": "to_csv saves a table as comma-separated text"
     },
     "lesson": {
       "lead": "to_csv saves a table as comma-separated text. index=False keeps the file clean for other programs.",

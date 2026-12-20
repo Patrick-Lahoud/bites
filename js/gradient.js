@@ -39,9 +39,9 @@ export const GRADIENT_ITEMS = [
     "title": "slope by plain difference",
     "ref": {
       "title": "slope by plain difference",
-      "text": "01. Print the slope at three different weights.",
+      "text": "The slope of the score for one weight is a plain difference: score at w + 0.01 minus score at w, divided by 0.01. Print the slope at three different weights. A negative slope means the score falls as the weight grows; a positive slope means it falls as the weight shrinks.",
       "code": "slope = (score(rows, w + 0.01, b) - score(rows, w, b)) / 0.01",
-      "line": "01"
+      "line": "The slope of the score for one weight is a plain difference: score at w + 0.01 minus score at w, divided by 0.01"
     },
     "lesson": {
       "lead": "The slope of the score for one weight is a plain difference: score at w + 0.01 minus score at w, divided by 0.01. Print the slope at three different weights. A negative slope means the score falls as the weight grows; a positive slope means it falls as the weight shrinks.",
@@ -141,7 +141,7 @@ export const GRADIENT_ITEMS = [
     "title": "the update rule",
     "ref": {
       "title": "the update rule",
-      "text": "Write the update rule as one line: w = w - rate * slope. 05 and run 30 rounds on one weight with the intercept fixed.",
+      "text": "Write the update rule as one line: w = w - rate * slope. Use rate 0.05 and run 30 rounds on one weight with the intercept fixed. Each round computes the slope by plain difference and moves the weight against it. Print the round, weight and score every fifth round.",
       "code": "w = w - rate * slope",
       "line": "Write the update rule as one line: w = w - rate * slope"
     },
@@ -222,7 +222,7 @@ export const GRADIENT_ITEMS = [
     "title": "update weight and intercept",
     "ref": {
       "title": "update weight and intercept",
-      "text": "Use the same rule for both values: w = w - rate * slope_w and b = b - rate * slope_b. 0.",
+      "text": "Use the same rule for both values: w = w - rate * slope_w and b = b - rate * slope_b. With rate 0.05, run 30 rounds from w = 0.0 and b = 0.0. Print the round, weight, intercept and score every tenth round.",
       "code": "w = w - rate * slope_w\nb = b - rate * slope_b",
       "line": "Use the same rule for both values: w = w - rate * slope_w and b = b - rate * slope_b"
     },
@@ -290,7 +290,7 @@ export const GRADIENT_ITEMS = [
     "title": "slope for each weight",
     "ref": {
       "title": "slope for each weight",
-      "text": "Compute the slope for each weight by plain difference. 01 while w1 stays fixed to get slope2.",
+      "text": "Compute the slope for each weight by plain difference. Change w1 by 0.01 while w2 stays fixed to get slope1; change w2 by 0.01 while w1 stays fixed to get slope2. Then update both weights in the same round with rate 0.05. Print both slopes and the new weights after one round.",
       "code": "slope1 = (score(rows, w1 + 0.01, w2) - score(rows, w1, w2)) / 0.01\nslope2 = (score(rows, w1, w2 + 0.01) - score(rows, w1, w2)) / 0.01",
       "line": "Compute the slope for each weight by plain difference"
     },
@@ -324,9 +324,9 @@ export const GRADIENT_ITEMS = [
     "title": "fifty rounds on two weights",
     "ref": {
       "title": "fifty rounds on two weights",
-      "text": "05. Each round computes both slopes and updates both weights in the same round.",
+      "text": "Run 50 rounds on the two weights with rate 0.05. Each round computes both slopes and updates both weights in the same round. Print every tenth round: the round, both weights and the score. The score falls and then levels off near the low spot.",
       "code": "for round_no in range(1, 51):\n    slope1, slope2 = slopes(rows, w1, w2)\n    w1 = w1 - rate * slope1\n    w2 = w2 - rate * slope2\n    if round_no % 10 == 0:\n        print(round_no, round(w1, 3), round(w2, 3), round(score(rows, w1, w2), 4))",
-      "line": "05"
+      "line": "Run 50 rounds on the two weights with rate 0.05"
     },
     "lesson": {
       "lead": "Run 50 rounds on the two weights with rate 0.05. Each round computes both slopes and updates both weights in the same round. Print every tenth round: the round, both weights and the score. The score falls and then levels off near the low spot.",
@@ -371,7 +371,7 @@ export const GRADIENT_ITEMS = [
     "title": "three rates, fifty rounds",
     "ref": {
       "title": "three rates, fifty rounds",
-      "text": "The rate sets how far each step goes. 5.",
+      "text": "The rate sets how far each step goes. Run the same 50 rounds on the same two-weight table with rates 0.001, 0.05 and 0.5. Print the rate, the end weights and the score each reaches. A tiny rate moves slowly, a middle rate settles near the low spot, and a big rate can jump past it.",
       "code": "for rate in [0.001, 0.05, 0.5]:\n    w1, w2, end_score = run(rows, 0.0, 0.0, rate, 50)\n    print(\"rate:\", rate, \"w1:\", round(w1, 3), \"w2:\", round(w2, 3), \"score:\", round(end_score, 5))",
       "line": "The rate sets how far each step goes"
     },
@@ -439,9 +439,9 @@ export const GRADIENT_ITEMS = [
     "title": "same run on scaled inputs",
     "ref": {
       "title": "same run on scaled inputs",
-      "text": "05 on the scaled inputs. 0, so they are on the same footing.",
+      "text": "Run the same 50 rounds at rate 0.05 on the scaled inputs. The scaled weights now multiply values from 0.0 to 1.0, so they are on the same footing. Print the end weights and the end score. Scaling changes how far each weight moves for the same rate.",
       "code": "scaled_rows = [((x1 - min1) / span1, (x2 - min2) / span2, main_laps) for x1, x2, main_laps in rows]\nw1, w2, end_score = run(scaled_rows, 0.0, 0.0, 0.05, 50)",
-      "line": "05 on the scaled inputs"
+      "line": "Run the same 50 rounds at rate 0.05 on the scaled inputs"
     },
     "lesson": {
       "lead": "Run the same 50 rounds at rate 0.05 on the scaled inputs. The scaled weights now multiply values from 0.0 to 1.0, so they are on the same footing. Print the end weights and the end score. Scaling changes how far each weight moves for the same rate.",
@@ -621,7 +621,7 @@ export const GRADIENT_ITEMS = [
     "title": "project slope for weights",
     "ref": {
       "title": "project slope for weights",
-      "text": "Write the slope function for both weights by plain difference. 01 while w1 and b stay fixed to get slope2.",
+      "text": "Write the slope function for both weights by plain difference. Change w1 by 0.01 while w2 and b stay fixed to get slope1; change w2 by 0.01 while w1 and b stay fixed to get slope2. Print both slopes at the starting point w1 = 0.0, w2 = 0.0, b = 0.0.",
       "code": "slope1 = (score(rows, w1 + 0.01, w2, b) - score(rows, w1, w2, b)) / 0.01\nslope2 = (score(rows, w1, w2 + 0.01, b) - score(rows, w1, w2, b)) / 0.01",
       "line": "Write the slope function for both weights by plain difference"
     },
@@ -655,7 +655,7 @@ export const GRADIENT_ITEMS = [
     "title": "project slope for intercept",
     "ref": {
       "title": "project slope for intercept",
-      "text": "Add the intercept slope to the project slope function. 01.",
+      "text": "Add the intercept slope to the project slope function. Change b by 0.01 while both weights stay fixed, and divide the score difference by 0.01. Print the slopes for w1, w2 and b at the starting point.",
       "code": "slope_b = (score(rows, w1, w2, b + 0.01) - score(rows, w1, w2, b)) / 0.01",
       "line": "Add the intercept slope to the project slope function"
     },
@@ -689,7 +689,7 @@ export const GRADIENT_ITEMS = [
     "title": "project update in one round",
     "ref": {
       "title": "project update in one round",
-      "text": "Use the three slopes to update both weights and the intercept in the same round. 0, take one round and print the new weights, the new intercept and the new score.",
+      "text": "Use the three slopes to update both weights and the intercept in the same round. With rate 0.05, start at w1 = 0.0, w2 = 0.0, b = 0.0, take one round and print the new weights, the new intercept and the new score.",
       "code": "w1 = w1 - rate * slope1\nw2 = w2 - rate * slope2\nb = b - rate * slope_b",
       "line": "Use the three slopes to update both weights and the intercept in the same round"
     },
@@ -952,7 +952,7 @@ export const GRADIENT_ITEMS = [
     "title": "project different start",
     "ref": {
       "title": "project different start",
-      "text": "Run the project from a different start to see the caution in action. 05 and 100 rounds, and compare its end score with the run from zero.",
+      "text": "Run the project from a different start to see the caution in action. Use start w1 = 1.0, w2 = 1.0, b = 0.0 with rate 0.05 and 100 rounds, and compare its end score with the run from zero. Print both end scores and the end weights for the second start.",
       "code": "start_two = {\"w1\": 1.0, \"w2\": 1.0, \"b\": 0.0}\nend_two = run(rows, start_two, 0.05, 100)\nprint(\"end score from zero:\", round(end_score, 4))\nprint(\"end score from one:\", round(score(rows, end_two[\"w1\"], end_two[\"w2\"], end_two[\"b\"]), 4))",
       "line": "Run the project from a different start to see the caution in action"
     },
@@ -986,7 +986,7 @@ export const GRADIENT_ITEMS = [
     "title": "your own rate experiment",
     "ref": {
       "title": "project different rate",
-      "text": "Run the project with a smaller rate. 05 for 100 rounds from zero, and print the end score each reaches.",
+      "text": "Run the project with a smaller rate. Use rate 0.001 and rate 0.05 for 100 rounds from zero, and print the end score each reaches. The smaller rate moves slowly and stops at a higher score after the same number of rounds.",
       "code": "for rate in [0.001, 0.05]:\n    end = run(rows, start, rate, 100)\n    print(\"rate:\", rate, \"end score:\", round(score(rows, end[\"w1\"], end[\"w2\"], end[\"b\"]), 4))",
       "line": "Run the project with a smaller rate"
     },
@@ -1128,7 +1128,7 @@ export const GRADIENT_ITEMS = [
     "title": "project report from a new start",
     "ref": {
       "title": "project report from a new start",
-      "text": "Run the project report from a different start. 05 and 100 rounds.",
+      "text": "Run the project report from a different start. Use start w1 = 1.0, w2 = 1.0, b = 0.0 with rate 0.05 and 100 rounds. Print the start and end scores, the final weights dict, the aligned guesses, the checks and the caution line.",
       "code": "start_two = {\"w1\": 1.0, \"w2\": 1.0, \"b\": 0.0}\nend_two = run(rows, start_two, 0.05, 100)\nstart_two_score = score(rows, start_two[\"w1\"], start_two[\"w2\"], start_two[\"b\"])\nend_two_score = score(rows, end_two[\"w1\"], end_two[\"w2\"], end_two[\"b\"])",
       "line": "Run the project report from a different start"
     },
@@ -1162,7 +1162,7 @@ export const GRADIENT_ITEMS = [
     "title": "project final checks",
     "ref": {
       "title": "project final checks",
-      "text": "Check both project runs. 05 and 100 rounds.",
+      "text": "Check both project runs. Run from zero and from one with rate 0.05 and 100 rounds. For each run check that the end score is lower than the start score, that the final weights changed from the start, and that three rows were guessed. Print both checks and whether all checks passed.",
       "code": "checks_one = end_score < start_score and final != start and len(new_rows) == 3\nchecks_two = end_two_score < start_two_score and final_two != start_two and len(new_rows) == 3\nprint(\"all checks passed:\", checks_one and checks_two)",
       "line": "Check both project runs"
     },

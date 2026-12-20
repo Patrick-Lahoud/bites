@@ -40,9 +40,9 @@ export const PROB_ITEMS = [
     "title": "a number from 0 to 1",
     "ref": {
       "title": "probability 0 to 1",
-      "text": "Probability is always a number from 0 to 1. 0 means impossible, 1 means certain, and a bigger number means more likely.",
+      "text": "Every probability sits on a scale from 0 to 1. Zero is impossible and one is certain. Higher numbers are more likely.",
       "code": "impossible = 0 / 5\nmaybe = 2 / 5\ncertain = 5 / 5\nprint(impossible, maybe, certain)",
-      "line": "Probability is always a number from 0 to 1"
+      "line": "Every probability sits on a scale from 0 to 1"
     },
     "lesson": {
       "lead": "Every probability sits on a scale from 0 to 1. Zero is impossible and one is certain. Higher numbers are more likely.",
@@ -98,9 +98,9 @@ export const PROB_ITEMS = [
     "title": "one coin flip",
     "ref": {
       "title": "one coin flip",
-      "text": "choice([\"heads\", \"tails\"]) flips one fair coin. 5.",
+      "text": "A coin flip has two equally likely outcomes. Give those two words to choice.",
       "code": "import numpy as np\nrng = np.random.default_rng(7)\nprint(rng.choice([\"heads\", \"tails\"]))",
-      "line": "Choice([\"heads\", \"tails\"]) flips one fair coin"
+      "line": "A coin flip has two equally likely outcomes"
     },
     "lesson": {
       "lead": "A coin flip has two equally likely outcomes. Give those two words to choice.",
@@ -227,9 +227,9 @@ export const PROB_ITEMS = [
     "title": "ten flips are not steady",
     "ref": {
       "title": "ten flips are noisy",
-      "text": "A small sample can land far from the true chance. 5.",
+      "text": "Ten flips are easy to do, but they are not steady. A short run can land far from half heads.",
       "code": "flips = rng.choice([\"heads\", \"tails\"], size=10)\nshare = (flips == \"heads\").sum() / 10",
-      "line": "A small sample can land far from the true chance"
+      "line": "Ten flips are easy to do, but they are not steady"
     },
     "lesson": {
       "lead": "Ten flips are easy to do, but they are not steady. A short run can land far from half heads.",
@@ -256,9 +256,9 @@ export const PROB_ITEMS = [
     "title": "a thousand flips look steady",
     "ref": {
       "title": "many trials look steady",
-      "text": "5 than with ten flips. More trials give a steadier estimate.",
+      "text": "A thousand flips is still random, but its share of heads is much steadier. It sits close to 0.5 almost every time.",
       "code": "flips = rng.choice([\"heads\", \"tails\"], size=1000)\nshare = (flips == \"heads\").sum() / 1000",
-      "line": "5 than with ten flips"
+      "line": "A thousand flips is still random, but its share of heads is much steadier"
     },
     "lesson": {
       "lead": "A thousand flips is still random, but its share of heads is much steadier. It sits close to 0.5 almost every time.",
@@ -572,9 +572,9 @@ export const PROB_ITEMS = [
     "title": "your own expected value",
     "ref": {
       "title": "expected value by hand",
-      "text": "Expected value is the average you expect over many tries. 2 = 7.",
+      "text": "A prize game pays 0, 10 or 20 with chances 0.5, 0.3 and 0.2. The expected value is what one play is worth on average over many plays.",
       "code": "expected = 0 * 0.5 + 10 * 0.3 + 20 * 0.2\nprint(expected)   # 7.0",
-      "line": "Expected value is the average you expect over many tries"
+      "line": "A prize game pays 0, 10 or 20 with chances 0.5, 0.3 and 0.2"
     },
     "lesson": {
       "lead": "A prize game pays 0, 10 or 20 with chances 0.5, 0.3 and 0.2. The expected value is what one play is worth on average over many plays.",
@@ -704,9 +704,9 @@ export const PROB_ITEMS = [
     "title": "ten thousand tries at 90 percent",
     "ref": {
       "title": "ten thousand tries",
-      "text": "9. 9.",
+      "text": "One test of 100 can wobble. Now try 10,000 right-or-wrong attempts at 90% and count how many are right. The share should sit very close to 0.9.",
       "code": "tries = rng.random(10000) < 0.9\nright = tries.sum()\nshare = right / len(tries)\nprint(right, round(share, 3))",
-      "line": "9"
+      "line": "One test of 100 can wobble"
     },
     "lesson": {
       "lead": "One test of 100 can wobble. Now try 10,000 right-or-wrong attempts at 90% and count how many are right. The share should sit very close to 0.9.",
@@ -833,9 +833,9 @@ export const PROB_ITEMS = [
     "title": "a histogram of sample means",
     "ref": {
       "title": "histogram of sample means",
-      "text": "Take many samples and keep their means. png\") saves it as a picture.",
+      "text": "Each sample mean is one number. Take 300 fair samples of size 30 and draw a histogram of their means. Most means pile up near the true mean.",
       "code": "for draws in range(300):\n    means.append(rng.choice(population, size=30).mean())\nplt.hist(means, bins=20)\nplt.savefig(\"means-hist.png\")",
-      "line": "Take many samples and keep their means"
+      "line": "Each sample mean is one number"
     },
     "lesson": {
       "lead": "Each sample mean is one number. Take 300 fair samples of size 30 and draw a histogram of their means. Most means pile up near the true mean.",

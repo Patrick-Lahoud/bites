@@ -128,7 +128,7 @@ export const SCRIPTS_ITEMS = [
     "title": "name and count",
     "ref": {
       "title": "name and count",
-      "text": "A script often needs its own name and the number of arguments. argv) - 1 for the count.",
+      "text": "A script often needs its own name and the number of arguments. Use sys.argv[0] for the name and len(sys.argv) - 1 for the count. Keep the two ideas separate.",
       "code": "import sys\nsys.argv = [\"tool.py\", \"input\"]\nprint(\"name:\", sys.argv[0])\nprint(\"total items:\", len(sys.argv))\nprint(\"arguments:\", len(sys.argv) - 1)",
       "line": "A script often needs its own name and the number of arguments"
     },

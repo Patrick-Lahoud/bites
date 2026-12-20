@@ -219,9 +219,9 @@ export const INTERMEDIATE_ITEMS = [
     "title": "every other letter",
     "ref": {
       "title": "slicing with a step",
-      "text": "A third number inside the brackets is the step. 2 takes every second item.",
+      "text": "A slice can take a step. Write [start:stop:step] and leave a gap where you like.",
       "code": "print(\"artichoke\"[::2])",
-      "line": "A third number inside the brackets is the step"
+      "line": "A slice can take a step"
     },
     "lesson": {
       "lead": "A slice can take a step. Write [start:stop:step] and leave a gap where you like.",

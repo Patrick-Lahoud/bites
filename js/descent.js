@@ -107,9 +107,9 @@ export const DESCENT_ITEMS = [
     "title": "plus and minus half a step",
     "ref": {
       "title": "plus and minus 0.5",
-      "text": "5. The intercept stays fixed.",
+      "text": "From the starting weight, try one change up by 0.5 and one change down by 0.5. The intercept stays fixed. Print the start, the plus trial and the minus trial side by side with their scores. Keep the better of the two when its score is lower than the start score.",
       "code": "up_w = w + step\ndown_w = w - step\nup_score = score(rows, up_w, b)\ndown_score = score(rows, down_w, b)",
-      "line": "5"
+      "line": "From the starting weight, try one change up by 0.5 and one change down by 0.5"
     },
     "lesson": {
       "lead": "From the starting weight, try one change up by 0.5 and one change down by 0.5. The intercept stays fixed. Print the start, the plus trial and the minus trial side by side with their scores. Keep the better of the two when its score is lower than the start score.",
@@ -141,7 +141,7 @@ export const DESCENT_ITEMS = [
     "title": "ten rounds down the hill",
     "ref": {
       "title": "ten rounds of a move",
-      "text": "Repeat the move for ten rounds. 5, and keeps the better weight only when its score is lower than the current score.",
+      "text": "Repeat the move for ten rounds. Each round tries the weight plus 0.5 and the weight minus 0.5, and keeps the better weight only when its score is lower than the current score. Print the round number, the weight and the score each round. The score falls while the weight steps toward the low point, then stays flat when no move lowers it.",
       "code": "for round_no in range(1, 11):\n    current = score(rows, w, b)\n    # try w + step and w - step, then keep a lower score\n    pass",
       "line": "Repeat the move for ten rounds"
     },
@@ -188,7 +188,7 @@ export const DESCENT_ITEMS = [
     "title": "a tiny step of 0.05",
     "ref": {
       "title": "step 0.05 for 20 rounds",
-      "text": "A step size says how far the weight moves each round. 05.",
+      "text": "A step size says how far the weight moves each round. Use the same starting weight and intercept, but change the step to 0.05. Run twenty rounds, keep a move only when the score drops, and print the round, weight and score each round. A tiny step changes the weight slowly.",
       "code": "step = 0.05\nfor round_no in range(1, 21):\n    current = score(rows, w, b)\n    up_score = score(rows, w + step, b)\n    down_score = score(rows, w - step, b)",
       "line": "A step size says how far the weight moves each round"
     },
@@ -256,7 +256,7 @@ export const DESCENT_ITEMS = [
     "title": "same twenty rounds, two steps",
     "ref": {
       "title": "compare step 0.05 and 3",
-      "text": "Put the two step sizes side by side. 0 and run for twenty rounds.",
+      "text": "Put the two step sizes side by side. Both runs start at weight 0.0 and run for twenty rounds. Print the step size, the end weight and the end score for each run. The small step is far from the low point, and the step of 3 jumps to it in one round but cannot fine-tune.",
       "code": "for step in [0.05, 3]:\n    end_w, end_score = fixed_run(rows, 0.0, 2, step, 20)\n    print(\"step:\", step, \"end weight:\", round(end_w, 3), \"end score:\", round(end_score, 3))",
       "line": "Put the two step sizes side by side"
     },
@@ -324,7 +324,7 @@ export const DESCENT_ITEMS = [
     "title": "stop when rounds run out",
     "ref": {
       "title": "stop at round limit",
-      "text": "A run can also end because it used all its rounds. 05, every round lowers the score, so the loop reaches the round limit first.",
+      "text": "A run can also end because it used all its rounds. With a step of 0.05, every round lowers the score, so the loop reaches the round limit first. The reason is reached round limit. Print the round count and the reason so the two ways to stop are easy to tell apart.",
       "code": "reason = \"reached round limit\"\nfor round_no in range(limit):\n    if best_score < current:\n        w = best_w\n        rounds += 1\n    else:\n        break",
       "line": "A run can also end because it used all its rounds"
     },
@@ -371,9 +371,9 @@ export const DESCENT_ITEMS = [
     "title": "two hundred tiny steps",
     "ref": {
       "title": "200 rounds at 0.01",
-      "text": "01 is very small. Run two hundred rounds and print the weight and score every fifty rounds.",
+      "text": "A step of 0.01 is very small. Run two hundred rounds and print the weight and score every fifty rounds. The score falls each round, but two hundred tiny steps move the weight by only 2.0 in total. A step can be safe and still far too slow.",
       "code": "step = 0.01\nfor round_no in range(1, 201):\n    if best_score < current:\n        w = best_w\n    if round_no % 50 == 0:\n        print(round_no, round(w, 3), round(score(rows, w, b), 3))",
-      "line": "01 is very small"
+      "line": "A step of 0.01 is very small"
     },
     "lesson": {
       "lead": "A step of 0.01 is very small. Run two hundred rounds and print the weight and score every fifty rounds. The score falls each round, but two hundred tiny steps move the weight by only 2.0 in total. A step can be safe and still far too slow.",
@@ -405,9 +405,9 @@ export const DESCENT_ITEMS = [
     "title": "twenty steps of 0.2",
     "ref": {
       "title": "20 rounds at 0.2",
-      "text": "2. Run twenty rounds and print the weight and score every five rounds.",
+      "text": "Now take a larger step of 0.2. Run twenty rounds and print the weight and score every five rounds. A step of 0.2 is small enough to land near the low point, and large enough to get there in a useful number of rounds. The score reaches zero once the weight reaches the low point.",
       "code": "step = 0.2\nfor round_no in range(1, 21):\n    if best_score < current:\n        w = best_w\n    if round_no % 5 == 0:\n        print(round_no, round(w, 3), round(score(rows, w, b), 3))",
-      "line": "2"
+      "line": "Now take a larger step of 0.2"
     },
     "lesson": {
       "lead": "Now take a larger step of 0.2. Run twenty rounds and print the weight and score every five rounds. A step of 0.2 is small enough to land near the low point, and large enough to get there in a useful number of rounds. The score reaches zero once the weight reaches the low point.",
@@ -439,7 +439,7 @@ export const DESCENT_ITEMS = [
     "title": "too small against enough",
     "ref": {
       "title": "tiny step against 0.2",
-      "text": "Compare two runs side by side. 2.",
+      "text": "Compare two runs side by side. One uses 200 rounds at 0.01, and the other uses 20 rounds at 0.2. Print the step, rounds, end weight and end score for each run. The tiny step has more rounds and still reaches a higher score: a step can be too small.",
       "code": "for step, limit in [(0.01, 200), (0.2, 20)]:\n    end_w, end_s = fixed_run(rows, 0.0, 2, step, limit)\n    print(\"step:\", step, \"rounds:\", limit, \"end weight:\", round(end_w, 3), \"end score:\", round(end_s, 3))",
       "line": "Compare two runs side by side"
     },
@@ -591,9 +591,9 @@ export const DESCENT_ITEMS = [
     "title": "the run reaches low row",
     "ref": {
       "title": "run reaches the low row",
-      "text": "5, intercept 3 and limit 30. The run stops when the score no longer falls.",
+      "text": "Start a stepped run at weight 0.0 with step 0.5, intercept 3 and limit 30. The run stops when the score no longer falls. Print the end weight and score, then compare them with the lowest row from the hill table. The run reaches the same low row.",
       "code": "end_w, end_s, rounds, reason = run_stop(rows, 0.0, 3, 0.5, 30)\nprint(\"end weight:\", round(end_w, 3), \"end score:\", round(end_s, 3))",
-      "line": "5, intercept 3 and limit 30"
+      "line": "Start a stepped run at weight 0.0 with step 0.5, intercept 3 and limit 30"
     },
     "lesson": {
       "lead": "Start a stepped run at weight 0.0 with step 0.5, intercept 3 and limit 30. The run stops when the score no longer falls. Print the end weight and score, then compare them with the lowest row from the hill table. The run reaches the same low row.",
@@ -693,7 +693,7 @@ export const DESCENT_ITEMS = [
     "title": "project start weight and score",
     "ref": {
       "title": "project starting score",
-      "text": "Before any step, fix the starting weight and the intercept. 0 with intercept 7.",
+      "text": "Before any step, fix the starting weight and the intercept. Start the project at weight 0.0 with intercept 7. Print the starting weight, the intercept and the score at that start. This starting score is the number the stepped run must beat.",
       "code": "start_weight = 0.0\nb = 7\nprint(\"starting weight:\", start_weight)\nprint(\"intercept:\", b)\nprint(\"starting score:\", round(score(rows, start_weight, b), 3))",
       "line": "Before any step, fix the starting weight and the intercept"
     },
@@ -950,7 +950,7 @@ export const DESCENT_ITEMS = [
     "title": "a round limit stops a run",
     "ref": {
       "title": "round limit cuts a run",
-      "text": "A round limit can stop a run before it reaches the low point. 05 and a limit of 5 on the project.",
+      "text": "A round limit can stop a run before it reaches the low point. Use a tiny step of 0.05 and a limit of 5 on the project. Print the end weight, end score, rounds used and reason. Then compare the end weight with the low weight. The reason is reached round limit, and the run is still far from the low point.",
       "code": "result = stepped_run(rows, 0.0, 5, 0.05, 5)\nprint(\"rounds used:\", result[\"rounds\"])\nprint(\"reason:\", result[\"reason\"])",
       "line": "A round limit can stop a run before it reaches the low point"
     },
@@ -984,9 +984,9 @@ export const DESCENT_ITEMS = [
     "title": "a bigger step reaches sooner",
     "ref": {
       "title": "bigger step, fewer rounds",
-      "text": "5 on the project, both with limit 30. Print the step, end weight, end score and rounds used for each.",
+      "text": "Compare step 0.25 with step 0.5 on the project, both with limit 30. Print the step, end weight, end score and rounds used for each. Both runs reach the same low weight and score, but the bigger step takes fewer rounds. The score still falls to the same low point.",
       "code": "for step in [0.25, 0.5]:\n    result = stepped_run(rows, 0.0, 7, step, 30)\n    print(step, result[\"w\"], result[\"score\"], result[\"rounds\"])",
-      "line": "5 on the project, both with limit 30"
+      "line": "Compare step 0.25 with step 0.5 on the project, both with limit 30"
     },
     "lesson": {
       "lead": "Compare step 0.25 with step 0.5 on the project, both with limit 30. Print the step, end weight, end score and rounds used for each. Both runs reach the same low weight and score, but the bigger step takes fewer rounds. The score still falls to the same low point.",
@@ -1018,9 +1018,9 @@ export const DESCENT_ITEMS = [
     "title": "a big step on the project",
     "ref": {
       "title": "big step on the project",
-      "text": "Use a step of 9 on the project and always move to the better of weight plus step and weight minus step, even when the score rises. 0.",
+      "text": "Use a step of 9 on the project and always move to the better of weight plus step and weight minus step, even when the score rises. The weight jumps between 0.0 and 9.0. The scores alternate between 866.667 and 1354.167 and never settle. The plain reason is that the step is wider than the distance to the low weight.",
       "code": "if score(rows, w + step, b) <= score(rows, w - step, b):\n    w = w + step\nelse:\n    w = w - step",
-      "line": "Use a step of 9 on the project and always move to the better of weight plus step and weight…"
+      "line": "Use a step of 9 on the project and always move to the better of weight plus step and weight minus step, even when the score rises"
     },
     "lesson": {
       "lead": "Use a step of 9 on the project and always move to the better of weight plus step and weight minus step, even when the score rises. The weight jumps between 0.0 and 9.0. The scores alternate between 866.667 and 1354.167 and never settle. The plain reason is that the step is wider than the distance to the low weight.",
@@ -1052,9 +1052,9 @@ export const DESCENT_ITEMS = [
     "title": "two starts, one low weight",
     "ref": {
       "title": "same low from two starts",
-      "text": "5 and limit 30. Print the start, end weight, end score and rounds used for each.",
+      "text": "Start the project run at weight 0.0 and then at weight 6.0, using the same step 0.5 and limit 30. Print the start, end weight, end score and rounds used for each. Both runs reach the same low weight and score, but the closer start needs fewer rounds.",
       "code": "for start in [0.0, 6.0]:\n    result = stepped_run(rows, start, 5, 0.5, 30)\n    print(start, result[\"w\"], result[\"score\"], result[\"rounds\"])",
-      "line": "5 and limit 30"
+      "line": "Start the project run at weight 0.0 and then at weight 6.0, using the same step 0.5 and limit 30"
     },
     "lesson": {
       "lead": "Start the project run at weight 0.0 and then at weight 6.0, using the same step 0.5 and limit 30. Print the start, end weight, end score and rounds used for each. Both runs reach the same low weight and score, but the closer start needs fewer rounds.",
@@ -1098,7 +1098,7 @@ export const DESCENT_ITEMS = [
     "title": "project hill and the run",
     "ref": {
       "title": "project hill check",
-      "text": "Make a small hill table for the project. 0 and compare its end with that lowest row.",
+      "text": "Make a small hill table for the project. Print weights 0.0 through 8.0 and their scores, find the lowest row, then run the stepped run from 0.0 and compare its end with that lowest row. The hill table and the run should agree on the low weight and score.",
       "code": "print(\"weight\".ljust(8) + \"score\".rjust(10))\nfor side_tiers in weights:\n    print(str(side_tiers).ljust(8) + str(round(score(rows, side_tiers, b), 3)).rjust(10))\nprint(\"lowest row:\", low_w, \"score:\", round(low_s, 3))",
       "line": "Make a small hill table for the project"
     },

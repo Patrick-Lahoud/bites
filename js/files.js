@@ -99,9 +99,9 @@ export const FILES_ITEMS = [
     "title": "the with block",
     "ref": {
       "title": "with",
-      "text": ") as f: closes the file for you, even when a line inside fails.",
+      "text": "with does open and close in one line. Use it every time you can.",
       "code": "with open(\"note.txt\", \"w\") as f:\n    f.write(\"turnip\")\nprint(\"done\")",
-      "line": ") as f: closes the file for you, even when a line inside fails"
+      "line": "with does open and close in one line"
     },
     "lesson": {
       "lead": "with does open and close in one line. Use it every time you can.",

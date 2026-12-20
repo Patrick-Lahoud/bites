@@ -40,9 +40,9 @@ export const CHARTS_ITEMS = [
     "title": "a line from one list",
     "ref": {
       "title": "a line from one list",
-      "text": "]) takes one list of numbers as the y values. The x values become 0, 1, 2 and so on.",
+      "text": "Give plt.plot one list of numbers, and it becomes the y values of a line.",
       "code": "import matplotlib.pyplot as plt\nplt.figure()\nplt.plot([4, 7, 5, 9])\nplt.savefig(\"one-list.png\")\nplt.close()\nprint(\"saved one-list.png\")",
-      "line": "]) takes one list of numbers as the y values"
+      "line": "Give plt.plot one list of numbers, and it becomes the y values of a line"
     },
     "lesson": {
       "lead": "Give plt.plot one list of numbers, and it becomes the y values of a line.",
@@ -415,9 +415,9 @@ export const CHARTS_ITEMS = [
     "title": "bars from a groupby",
     "ref": {
       "title": "bars from a groupby",
-      "text": "A groupby total is a Series. index, totals) uses the category names for the x axis and the totals for the bar heights.",
+      "text": "Now draw the Pandas totals. The Series from groupby works directly in plt.bar.",
       "code": "totals = df.groupby(\"category\")[\"amount\"].sum()\nplt.bar(totals.index, totals)",
-      "line": "A groupby total is a Series"
+      "line": "Now draw the Pandas totals"
     },
     "lesson": {
       "lead": "Now draw the Pandas totals. The Series from groupby works directly in plt.bar.",
@@ -861,9 +861,9 @@ export const CHARTS_ITEMS = [
     "title": "the start and end of a line",
     "ref": {
       "title": "the start and end of a line",
-      "text": "Read the start and the end of a line from the first and last points: (x[0], y[0]) and (x[-1], y[-1]).",
+      "text": "The ends of a line often tell the main story. Read the first point and the last point.",
       "code": "print(\"start:\", (x[0], y[0]))\nprint(\"end:\", (x[-1], y[-1]))",
-      "line": "Read the start and the end of a line from the first and last points: (x[0], y[0]) and (x[-1],…"
+      "line": "The ends of a line often tell the main story"
     },
     "lesson": {
       "lead": "The ends of a line often tell the main story. Read the first point and the last point.",
@@ -890,9 +890,9 @@ export const CHARTS_ITEMS = [
     "title": "saving a chart",
     "ref": {
       "title": "saving a chart",
-      "text": "png\") writes the current figure to a PNG file. exists after saving.",
+      "text": "Saving the figure gives you a real picture file. Use os.path.exists to check that the file is there.",
       "code": "import os\nplt.savefig(\"steps.png\")\nprint(os.path.exists(\"steps.png\"))",
-      "line": "Png\") writes the current figure to a PNG file"
+      "line": "Saving the figure gives you a real picture file"
     },
     "lesson": {
       "lead": "Saving the figure gives you a real picture file. Use os.path.exists to check that the file is there.",
@@ -990,9 +990,9 @@ export const CHARTS_ITEMS = [
     "title": "listing the saved files",
     "ref": {
       "title": "listing a chart folder",
-      "text": "listdir(folder) gives the names of the files in a folder. listdir(folder)) puts them in a clear order.",
+      "text": "A folder can hold several charts. List the folder to see the saved names, in order.",
       "code": "print(sorted(os.listdir(\"charts-list\")))",
-      "line": "Listdir(folder) gives the names of the files in a folder"
+      "line": "A folder can hold several charts"
     },
     "lesson": {
       "lead": "A folder can hold several charts. List the folder to see the saved names, in order.",

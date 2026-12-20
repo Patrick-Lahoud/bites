@@ -1,12 +1,12 @@
 // The You (account) tab. Loaded only when the account screen opens.
 
-import { CATEGORIES } from "../course-meta.js?v=207";
-import { currentAccount, signOut, deleteOwnAccount } from "../auth.js?v=207";
-import { localProgress, purgeLocalData } from "../sync.js?v=207";
-import { APP_BUILD } from "../brand.js?v=207";
-import { replayTour } from "../tour.js?v=207";
-import { playSound, primeSound } from "../sound.js?v=207";
-import { initConsentControls } from "../consent.js?v=207";
+import { CATEGORIES } from "../course-meta.js?v=208";
+import { currentAccount, signOut, deleteOwnAccount } from "../auth.js?v=208";
+import { localProgress, purgeLocalData } from "../sync.js?v=208";
+import { APP_BUILD } from "../brand.js?v=208";
+import { replayTour } from "../tour.js?v=208";
+import { playSound, primeSound } from "../sound.js?v=208";
+import { initConsentControls } from "../consent.js?v=208";
 import {
   view,
   state,
@@ -18,7 +18,7 @@ import {
   setActive,
   isCurrent,
   esc
-} from "../app.js?v=207";
+} from "../app.js?v=208";
 
 // Seven small bars, one per day.
 function weekRow() {
@@ -99,7 +99,7 @@ export async function render(hash, token) {
         </section>
         <section class="account-card account-prefs">
           <h2 class="account-sub">Preferences</h2>
-          <button class="switch-row" id="sound-toggle" type="button" role="switch" aria-checked="${soundOn ? "true" : "false"}">
+          <button class="switch-row" id="sound-toggle" type="button" role="switch" aria-checked="${soundOn ? "true" : "false"}" data-no-sound>
             <span class="switch-text"><b>Sound effects</b><span>Soft sounds when you run code and finish lessons.</span></span>
             <span class="switch-track" aria-hidden="true"><span class="switch-dot"></span></span>
           </button>

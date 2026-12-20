@@ -254,7 +254,7 @@ export const PROJECTS9_ITEMS = [
     "title": "what receipt does",
     "ref": {
       "title": "what receipt does",
-      "text": "Money needs integer cents. 50 into 250 cents, so every addition stays exact.",
+      "text": "Money needs integer cents. Turn a price text like 2.50 into 250 cents, so every addition stays exact. A dollar sign is not part of the number.",
       "code": "def to_cents(text):\n    whole, cents = text.strip().lstrip(\"$\").split(\".\")\n    return int(whole) * 100 + int(cents)",
       "line": "Money needs integer cents"
     },
@@ -383,7 +383,7 @@ export const PROJECTS9_ITEMS = [
     "title": "walk small files",
     "ref": {
       "title": "walk small files",
-      "text": "A folder report starts with a small data folder. csv\") finds the csv files and sorted puts them in the same order every run.",
+      "text": "A folder report starts with a small data folder. glob(\"*.csv\") finds the csv files and sorted puts them in the same order every run.",
       "code": "with tempfile.TemporaryDirectory() as main_page:\n    root = Path(main_page)\n    data = root / \"data\"\n    for path in sorted(data.glob(\"*.csv\")):\n        print(path.name)",
       "line": "A folder report starts with a small data folder"
     },

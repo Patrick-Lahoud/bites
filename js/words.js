@@ -731,9 +731,9 @@ export const WORDS_ITEMS = [
     "title": "cosine ignores length",
     "ref": {
       "title": "cosine and length",
-      "text": "Cosine compares direction, not size. 0 even when one is twice as long.",
+      "text": "The dot product grows when a vector gets longer. Cosine removes that growth by dividing by both lengths.",
       "code": "a = pd.Series([1, 1], index=[\"x\", \"y\"])\nb = pd.Series([2, 2], index=[\"x\", \"y\"])\ndot = int((a * b).sum())\ncosine = dot / (math.sqrt(int((a * a).sum())) * math.sqrt(int((b * b).sum())))",
-      "line": "Cosine compares direction, not size"
+      "line": "The dot product grows when a vector gets longer"
     },
     "lesson": {
       "lead": "The dot product grows when a vector gets longer. Cosine removes that growth by dividing by both lengths.",
@@ -918,9 +918,9 @@ export const WORDS_ITEMS = [
     "title": "say what the score means",
     "ref": {
       "title": "plain labels",
-      "text": "A score needs a plain label. 0 means the same direction.",
+      "text": "The number is useful only when you can say what it means. Use short labels that a person can check.",
       "code": "scores = pd.Series([0.0, 0.5, 1.0], index=[\"no shared words\", \"some shared words\", \"same direction\"])\nraw_primer = pd.DataFrame({\"score\": scores})\nprint(raw_primer.to_string())",
-      "line": "A score needs a plain label"
+      "line": "The number is useful only when you can say what it means"
     },
     "lesson": {
       "lead": "The number is useful only when you can say what it means. Use short labels that a person can check.",

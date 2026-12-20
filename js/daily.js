@@ -1,13 +1,13 @@
 // Byte for Byte: a standalone daily Python coding game.
 // One date-seeded task, local-first history, and the signed-in daily_scores table.
 
-import { runNicheByte } from "./python.js?v=207";
-import { ENGINE_PY } from "./niche-byte-engine.js?v=207";
-import { TASKS, taskForDate, taskForKey } from "./niche-byte-tasks.js?v=207";
-import { api, getToken, isSignedIn, sessionUser } from "./auth.js?v=207";
-import { brandMarkSvg } from "./brand.js?v=207";
-import { reduceMotion, burst, countUp } from "./motion.js?v=207";
-import { playSound, primeSound } from "./sound.js?v=207";
+import { runNicheByte } from "./python.js?v=208";
+import { ENGINE_PY } from "./niche-byte-engine.js?v=208";
+import { TASKS, taskForDate, taskForKey } from "./niche-byte-tasks.js?v=208";
+import { api, getToken, isSignedIn, sessionUser } from "./auth.js?v=208";
+import { brandMarkSvg } from "./brand.js?v=208";
+import { reduceMotion, burst, countUp } from "./motion.js?v=208";
+import { playSound, primeSound } from "./sound.js?v=208";
 
 const PENDING_KEY = "bytelette.daily.pending.v1";
 const TABLE = "/rest/v1/daily_scores";

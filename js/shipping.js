@@ -882,9 +882,9 @@ export const SHIPPING_ITEMS = [
     "title": "bug bank: a door that returns a number for a refused row",
     "ref": {
       "title": "bug: number on refusal",
-      "text": "A door must never hide a refused row behind a made-up number. 0, the caller cannot tell a refusal from a real prediction.",
+      "text": "Show the bug on purpose: a buggy door catches a refused row and returns 0.0. Then show the fixed door refuses the same row with a clear ValueError, and still answers a good row.",
       "code": "except ValueError:\n    return 0.0, model[\"settings\"][\"unit\"]  # bug: hides the refusal",
-      "line": "A door must never hide a refused row behind a made-up number"
+      "line": "Show the bug on purpose: a buggy door catches a refused row and returns 0.0"
     },
     "lesson": {
       "lead": "Show the bug on purpose: a buggy door catches a refused row and returns 0.0. Then show the fixed door refuses the same row with a clear ValueError, and still answers a good row.",

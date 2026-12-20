@@ -138,9 +138,9 @@ export const PRACTICE_ITEMS = [
     "title": "money and percent",
     "ref": {
       "title": "money and percent",
-      "text": "An f-string can show money and a percent. 2 into 20%.",
+      "text": "Money needs two decimals and a dollar sign. A percent needs a percent sign and a whole number.",
       "code": "folder = 8\nprint(f\"${folder:.2f}\")\nprint(f\"{0.2:.0%}\")",
-      "line": "An f-string can show money and a percent"
+      "line": "Money needs two decimals and a dollar sign"
     },
     "lesson": {
       "lead": "Money needs two decimals and a dollar sign. A percent needs a percent sign and a whole number.",

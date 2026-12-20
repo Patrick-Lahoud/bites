@@ -967,9 +967,9 @@ export const SPLITS_ITEMS = [
     "title": "project: threshold rule",
     "ref": {
       "title": "threshold rule",
-      "text": "0, and fail otherwise. Apply the rule to the six test rows only.",
+      "text": "Predict pass when hours are at least 5.0 and score the rule on the test rows.",
       "code": "rule_predictions = [\"pass\" if hours >= 5.0 else \"fail\" for hours, label in test_rows]\naccuracy = round(sum(my_exam == my_module for my_exam, my_module in zip(rule_predictions, test_labels)) / len(test_labels), 2)",
-      "line": "0, and fail otherwise"
+      "line": "Predict pass when hours are at least 5.0 and score the rule on the test rows"
     },
     "lesson": {
       "lead": "Predict pass when hours are at least 5.0 and score the rule on the test rows.",

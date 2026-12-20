@@ -68,9 +68,9 @@ export const PROJ5_ITEMS = [
     "title": "category totals in one pass",
     "ref": {
       "title": "streaming group totals",
-      "text": "A dict can keep one running total per category while the chunks pass by. 0).",
+      "text": "The total for each category can be built in one pass over the chunks. Use a dict of running totals. After the loop print each category and its total in sorted order.",
       "code": "totals = {}\nfor chunk in read_chunks(csv_text):\n    grouped = chunk.groupby(\"category\")[\"amount\"].sum()\n    for name, invoice in grouped.items():\n        totals[name] = totals.get(name, 0.0) + float(invoice)",
-      "line": "A dict can keep one running total per category while the chunks pass by"
+      "line": "The total for each category can be built in one pass over the chunks"
     },
     "lesson": {
       "lead": "The total for each category can be built in one pass over the chunks. Use a dict of running totals. After the loop print each category and its total in sorted order.",
@@ -665,9 +665,9 @@ export const PROJ5_ITEMS = [
     "title": "a fixed sample check after any change",
     "ref": {
       "title": "sample check",
-      "text": "Keep a small fixed sample of rows with their expected answers. 01.",
+      "text": "Project 6 proves the shipped model still holds. Save a fixed sample of four rows with expected answers ahead of time. Check the bundle against it, then break a leaf on purpose and catch the failed check.",
       "code": "rows = json.load(f)\ngaps = np.abs(preds - expected)\nif float(gaps.max()) > 0.01:\n    raise ValueError(\"sample check failed\")",
-      "line": "Keep a small fixed sample of rows with their expected answers"
+      "line": "Project 6 proves the shipped model still holds"
     },
     "lesson": {
       "lead": "Project 6 proves the shipped model still holds. Save a fixed sample of four rows with expected answers ahead of time. Check the bundle against it, then break a leaf on purpose and catch the failed check.",

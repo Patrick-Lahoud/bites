@@ -38,9 +38,9 @@ export const API_ITEMS = [
     "title": "a price answer in JSON",
     "ref": {
       "title": "a price response",
-      "text": "2, \"currency\": \"USD\"}. The keys are in double quotes.",
+      "text": "Look at a small JSON answer for a price. Braces hold an object. Inside are keys and values separated by colons; pairs are separated by commas. Strings use double quotes; numbers do not.",
       "code": "answer = '{\"item\": \"apricot\", \"price\": 1.2, \"currency\": \"USD\"}'\nprint(answer)",
-      "line": "2, \"currency\": \"USD\"}"
+      "line": "Look at a small JSON answer for a price"
     },
     "lesson": {
       "lead": "Look at a small JSON answer for a price. Braces hold an object. Inside are keys and values separated by colons; pairs are separated by commas. Strings use double quotes; numbers do not.",
@@ -483,9 +483,9 @@ export const API_ITEMS = [
     "title": "save a response to a file",
     "ref": {
       "title": "save a response to a file",
-      "text": "). The file now holds a plain text copy of the response.",
+      "text": "A response is text, so you can save it to a file. Open a file in write mode, write the JSON text, and close it. The with block closes the file for you.",
       "code": "with open(\"price.json\", \"w\", encoding=\"utf-8\") as raw_parcel:\n    raw_parcel.write(json.dumps(data, indent=2))",
-      "line": ")"
+      "line": "A response is text, so you can save it to a file"
     },
     "lesson": {
       "lead": "A response is text, so you can save it to a file. Open a file in write mode, write the JSON text, and close it. The with block closes the file for you.",
@@ -885,9 +885,9 @@ export const API_ITEMS = [
     "title": "error message inside JSON",
     "ref": {
       "title": "an error message inside JSON",
-      "text": "An API can return status 200 and still put an error inside the JSON: {\"ok\": false, \"error\": {\"code\": 101, \"message\": \"Invalid API key\"}}.",
+      "text": "Some APIs send a 200 status and still report a problem inside the JSON. A common pattern is ok: false with an error object. Check that flag and the error message before you try to read the data you expected.",
       "code": "data = json.loads('{\"ok\": false, \"error\": {\"message\": \"Invalid API key\"}}')\nif data.get(\"ok\") is False:\n    print(data[\"error\"][\"message\"])",
-      "line": "An API can return status 200 and still put an error inside the JSON: {\"ok\": false, \"error\":…"
+      "line": "Some APIs send a 200 status and still report a problem inside the JSON"
     },
     "lesson": {
       "lead": "Some APIs send a 200 status and still report a problem inside the JSON. A common pattern is ok: false with an error object. Check that flag and the error message before you try to read the data you expected.",
@@ -1014,9 +1014,9 @@ export const API_ITEMS = [
     "title": "recap: the four steps",
     "ref": {
       "title": "ask, check, read, save",
-      "text": "The four steps of any API call: 1 Ask with an address, parameters and key. 2 Check the status code and the JSON success flag.",
+      "text": "Put all four steps together on one offline sample. Prepare the request, check the status and ok flag, read a value by key, then save the response to a file. Print one line for each step.",
       "code": "# ask -> check -> read -> save",
-      "line": "The four steps of any API call: 1 Ask with an address, parameters and key"
+      "line": "Put all four steps together on one offline sample"
     },
     "lesson": {
       "lead": "Put all four steps together on one offline sample. Prepare the request, check the status and ok flag, read a value by key, then save the response to a file. Print one line for each step.",
