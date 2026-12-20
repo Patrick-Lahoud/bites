@@ -18288,6 +18288,1274 @@ export const LOGIC_CASES = {
    }
   ]
  },
+ "eval:17": {
+  "cases": [
+   {
+    "set": {
+     "drill": [
+      10,
+      16,
+      21.5,
+      27,
+      34,
+      39.5,
+      46,
+      51,
+      58,
+      63.5,
+      70,
+      76
+     ]
+    },
+    "expect": "degree train test\n1 0.42 0.24\n2 0.38 0.26\n3 0.38 0.23\n4 0.37 0.37\n5 0.37 0.66\n6 0.2 9.65\n7 0.07 31.99\n8 0.0 4.23\ntrain error falls while test error rises\n",
+    "label": "another noisy drill line"
+   },
+   {
+    "set": {
+     "drill": [
+      8.5,
+      15,
+      20,
+      25.5,
+      32,
+      38,
+      43,
+      49,
+      55,
+      61,
+      66,
+      72
+     ]
+    },
+    "expect": "degree train test\n1 0.31 0.46\n2 0.31 0.46\n3 0.3 0.49\n4 0.27 0.9\n5 0.27 0.56\n6 0.14 7.73\n7 0.11 3.37\n8 0.0 54.68\ntrain error falls while test error rises\n",
+    "label": "a shallower drill line"
+   }
+  ]
+ },
+ "eval:18": {
+  "cases": [
+   {
+    "set": {
+     "y": [
+      2.8,
+      5.4,
+      7,
+      9.5,
+      11,
+      13.6,
+      15.2,
+      17,
+      19.8,
+      21,
+      23.6,
+      25
+     ],
+     "seed": 5
+    },
+    "expect": "average fold mae: 0.29\ngap degree 1: 0.4\ngap degree 3: 0.47\ngap grows: True\n",
+    "label": "another noisy line with seed five"
+   },
+   {
+    "set": {
+     "y": [
+      3,
+      5.2,
+      7.4,
+      9,
+      11.4,
+      13,
+      15.5,
+      17.4,
+      19,
+      21.6,
+      23.2,
+      25.8
+     ],
+     "seed": 11
+    },
+    "expect": "average fold mae: 0.2\ngap degree 1: -0.05\ngap degree 3: 0.04\ngap grows: True\n",
+    "label": "a curvier line with seed eleven"
+   }
+  ]
+ },
+ "eval:19": {
+  "cases": [
+   {
+    "set": {
+     "scan": [
+      10,
+      16,
+      21.5,
+      27,
+      34,
+      39.5,
+      46,
+      51,
+      58,
+      63.5,
+      70,
+      76
+     ]
+    },
+    "expect": "crossing point: degree 4\nsaved overfit-task.png\n",
+    "label": "another noisy scan line"
+   },
+   {
+    "set": {
+     "scan": [
+      8.5,
+      15,
+      20,
+      25.5,
+      32,
+      38,
+      43,
+      49,
+      55,
+      61,
+      66,
+      72
+     ]
+    },
+    "expect": "crossing point: degree 1\nsaved overfit-task.png\n",
+    "label": "a shallower scan line"
+   }
+  ]
+ },
+ "eval:21": {
+  "cases": [
+   {
+    "set": {
+     "visits": [
+      4,
+      1,
+      4,
+      1,
+      1
+     ],
+     "closed_after": [
+      1,
+      0,
+      1,
+      0,
+      0
+     ],
+     "churn": [
+      1,
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    "expect": "with leak column: 1.0\nwithout leak column: 1.0\nscore drop: 0.0\nclosed_after is filled in after the answer is known\n",
+    "label": "a clean rule that matches the leak here"
+   },
+   {
+    "set": {
+     "visits": [
+      1,
+      2,
+      4,
+      1,
+      1
+     ],
+     "closed_after": [
+      0,
+      0,
+      1,
+      1,
+      0
+     ],
+     "churn": [
+      0,
+      0,
+      1,
+      1,
+      0
+     ]
+    },
+    "expect": "with leak column: 1.0\nwithout leak column: 0.8\nscore drop: 0.2\nclosed_after is filled in after the answer is known\n",
+    "label": "a different leak pattern"
+   }
+  ]
+ },
+ "eval:22": {
+  "cases": [
+   {
+    "set": {
+     "actual": [
+      10,
+      12,
+      20,
+      22,
+      30,
+      32
+     ],
+     "pred": [
+      11,
+      13,
+      25,
+      20,
+      50,
+      52
+     ],
+     "region": [
+      "A",
+      "A",
+      "B",
+      "B",
+      "C",
+      "C"
+     ]
+    },
+    "expect": "overall mae: 8.17\nmae by region:\nregion\nA     1.0\nB     3.5\nC    20.0\nworst group: c\n",
+    "label": "other rows with one bad region"
+   },
+   {
+    "set": {
+     "actual": [
+      40,
+      42,
+      44,
+      46,
+      48,
+      50
+     ],
+     "pred": [
+      39,
+      45,
+      43,
+      49,
+      47,
+      53
+     ],
+     "region": [
+      "A",
+      "A",
+      "B",
+      "B",
+      "C",
+      "C"
+     ]
+    },
+    "expect": "overall mae: 2.0\nmae by region:\nregion\nA    2.0\nB    2.0\nC    2.0\nworst group: a\n",
+    "label": "errors spread across regions"
+   }
+  ]
+ },
+ "eval:23": {
+  "cases": [
+   {
+    "set": {
+     "actual": [
+      "safe",
+      "spam",
+      "spam",
+      "safe",
+      "safe",
+      "spam",
+      "safe",
+      "spam"
+     ],
+     "score": [
+      0.2,
+      0.9,
+      0.7,
+      0.3,
+      0.6,
+      0.4,
+      0.8,
+      0.1
+     ]
+    },
+    "expect": "right: 4 wrong: 4\nspam right rate: 0.5\nsafe right rate: 0.5\nspam marked safe: 2\nsafe marked spam: 2\n",
+    "label": "swapped labels with other scores"
+   },
+   {
+    "set": {
+     "actual": [
+      "spam",
+      "spam",
+      "safe",
+      "safe",
+      "spam",
+      "spam",
+      "safe",
+      "safe"
+     ],
+     "score": [
+      0.4,
+      0.6,
+      0.8,
+      0.2,
+      0.9,
+      0.55,
+      0.7,
+      0.1
+     ]
+    },
+    "expect": "right: 5 wrong: 3\nspam right rate: 0.75\nsafe right rate: 0.5\nspam marked safe: 1\nsafe marked spam: 2\n",
+    "label": "two spam rows above the cut"
+   }
+  ]
+ },
+ "eval:24": {
+  "cases": [
+   {
+    "set": {
+     "team": [
+      "north",
+      "north",
+      "south",
+      "south",
+      "east",
+      "east",
+      "north",
+      "south"
+     ],
+     "actual": [
+      "spam",
+      "safe",
+      "spam",
+      "safe",
+      "spam",
+      "safe",
+      "spam",
+      "safe"
+     ],
+     "pred": [
+      "safe",
+      "safe",
+      "spam",
+      "safe",
+      "safe",
+      "safe",
+      "spam",
+      "safe"
+     ],
+     "leak": [
+      "spam",
+      "safe",
+      "spam",
+      "safe",
+      "spam",
+      "safe",
+      "spam",
+      "safe"
+     ]
+    },
+    "expect": "overall accuracy: 0.75\naccuracy by group:\neast 0.5\nnorth 0.67\nsouth 1.0\nleak accuracy: 1.0\ndrop: 0.25\n",
+    "label": "three new teams with another mistake"
+   },
+   {
+    "set": {
+     "team": [
+      "x",
+      "x",
+      "y",
+      "y",
+      "z",
+      "z",
+      "x",
+      "y"
+     ],
+     "actual": [
+      "safe",
+      "spam",
+      "safe",
+      "spam",
+      "safe",
+      "spam",
+      "safe",
+      "spam"
+     ],
+     "pred": [
+      "safe",
+      "safe",
+      "safe",
+      "safe",
+      "spam",
+      "spam",
+      "spam",
+      "spam"
+     ],
+     "leak": [
+      "safe",
+      "spam",
+      "safe",
+      "spam",
+      "safe",
+      "spam",
+      "safe",
+      "spam"
+     ]
+    },
+    "expect": "overall accuracy: 0.5\naccuracy by group:\nx 0.33\ny 0.67\nz 0.5\nleak accuracy: 1.0\ndrop: 0.5\n",
+    "label": "labels swapped and grouped by letters"
+   }
+  ]
+ },
+ "eval:25": {
+  "cases": [
+   {
+    "set": {
+     "actual": [
+      "safe",
+      "spam",
+      "spam",
+      "safe",
+      "spam",
+      "safe",
+      "safe",
+      "spam"
+     ],
+     "score": [
+      0.2,
+      0.9,
+      0.4,
+      0.7,
+      0.8,
+      0.6,
+      0.1,
+      0.3
+     ]
+    },
+    "expect": "id actual pred          mistake\nm3   spam safe spam marked safe\nm4   safe spam safe marked spam\nm6   safe spam safe marked spam\nm8   spam safe spam marked safe\nmistake\nspam marked safe    2\nsafe marked spam    2\n",
+    "label": "swapped labels with other scores"
+   },
+   {
+    "set": {
+     "actual": [
+      "spam",
+      "safe",
+      "spam",
+      "safe",
+      "spam",
+      "safe",
+      "spam",
+      "safe"
+     ],
+     "score": [
+      0.4,
+      0.2,
+      0.7,
+      0.6,
+      0.3,
+      0.9,
+      0.8,
+      0.1
+     ]
+    },
+    "expect": "id actual pred          mistake\nm1   spam safe spam marked safe\nm4   safe spam safe marked spam\nm5   spam safe spam marked safe\nm6   safe spam safe marked spam\nmistake\nspam marked safe    2\nsafe marked spam    2\n",
+    "label": "more wrong rows on both sides"
+   }
+  ]
+ },
+ "eval:26": {
+  "cases": [
+   {
+    "set": {
+     "actual": [
+      "spam",
+      "safe",
+      "spam",
+      "safe",
+      "spam",
+      "safe",
+      "safe",
+      "spam"
+     ],
+     "score": [
+      0.9,
+      0.3,
+      0.7,
+      0.6,
+      0.8,
+      0.2,
+      0.5,
+      0.4
+     ]
+    },
+    "expect": "tp: 3 fn: 1 fp: 2\nchosen precision: 0.6 chosen recall: 0.75\ncareful precision: 1.0 careful recall: 0.5\nchosen rule is worse on precision: True\n",
+    "label": "another set of scores and labels"
+   },
+   {
+    "set": {
+     "actual": [
+      "safe",
+      "safe",
+      "spam",
+      "spam",
+      "safe",
+      "spam",
+      "safe",
+      "spam"
+     ],
+     "score": [
+      0.2,
+      0.9,
+      0.55,
+      0.85,
+      0.4,
+      0.7,
+      0.1,
+      0.3
+     ]
+    },
+    "expect": "tp: 3 fn: 1 fp: 1\nchosen precision: 0.75 chosen recall: 0.75\ncareful precision: 0.5 careful recall: 0.25\nchosen rule is worse on precision: False\n",
+    "label": "a different spam pattern"
+   }
+  ]
+ },
+ "eval:27": {
+  "cases": [
+   {
+    "set": {
+     "actual": [
+      "spam",
+      "safe",
+      "spam",
+      "safe",
+      "spam",
+      "safe",
+      "safe",
+      "spam"
+     ],
+     "score": [
+      0.9,
+      0.3,
+      0.7,
+      0.6,
+      0.8,
+      0.2,
+      0.5,
+      0.4
+     ],
+     "cuts": [
+      0.4,
+      0.75
+     ]
+    },
+    "expect": "threshold: 0.4 spam marked safe: 0 safe marked spam: 2 accuracy: 0.75\nthreshold: 0.75 spam marked safe: 2 safe marked spam: 0 accuracy: 0.75\nthe threshold changes which mistakes are made\n",
+    "label": "other labels and two new cuts"
+   },
+   {
+    "set": {
+     "actual": [
+      "safe",
+      "safe",
+      "spam",
+      "spam",
+      "safe",
+      "spam",
+      "safe",
+      "spam"
+     ],
+     "score": [
+      0.2,
+      0.9,
+      0.55,
+      0.85,
+      0.4,
+      0.7,
+      0.1,
+      0.3
+     ],
+     "cuts": [
+      0.5,
+      0.8
+     ]
+    },
+    "expect": "threshold: 0.5 spam marked safe: 1 safe marked spam: 1 accuracy: 0.75\nthreshold: 0.8 spam marked safe: 3 safe marked spam: 1 accuracy: 0.5\nthe threshold changes which mistakes are made\n",
+    "label": "a different spam pattern"
+   }
+  ]
+ },
+ "eval:28": {
+  "cases": [
+   {
+    "set": {
+     "actual": [
+      "clean",
+      "fraud",
+      "fraud",
+      "clean",
+      "fraud",
+      "clean"
+     ],
+     "score": [
+      0.3,
+      0.85,
+      0.55,
+      0.1,
+      0.95,
+      0.6
+     ],
+     "thresholds": [
+      0.4,
+      0.8
+     ]
+    },
+    "expect": "threshold: 0.4 precision: 0.75 recall: 1.0\nthreshold: 0.8 precision: 1.0 recall: 0.67\nchosen threshold: 0.8 metric: precision\n",
+    "label": "a different fraud set with two cuts"
+   },
+   {
+    "set": {
+     "actual": [
+      "fraud",
+      "clean",
+      "fraud",
+      "clean",
+      "clean",
+      "fraud"
+     ],
+     "score": [
+      0.65,
+      0.7,
+      0.9,
+      0.2,
+      0.4,
+      0.5
+     ],
+     "thresholds": [
+      0.45,
+      0.85
+     ]
+    },
+    "expect": "threshold: 0.45 precision: 0.75 recall: 1.0\nthreshold: 0.85 precision: 1.0 recall: 0.33\nchosen threshold: 0.85 metric: precision\n",
+    "label": "another fraud mix"
+   }
+  ]
+ },
+ "eval:29": {
+  "cases": [
+   {
+    "set": {
+     "actual": [
+      10,
+      14,
+      18,
+      22
+     ],
+     "model": [
+      11,
+      13,
+      19,
+      21
+     ]
+    },
+    "expect": "baseline mae: 4.0 model mae: 1.0\nbeats baseline: True\ncaught: model does not beat baseline\n",
+    "label": "four other rows with a better model"
+   },
+   {
+    "set": {
+     "actual": [
+      5,
+      10,
+      15,
+      20,
+      25
+     ],
+     "model": [
+      6,
+      9,
+      16,
+      19,
+      26
+     ]
+    },
+    "expect": "baseline mae: 6.0 model mae: 1.0\nbeats baseline: True\ncaught: model does not beat baseline\n",
+    "label": "five rows with small errors"
+   }
+  ]
+ },
+ "eval:30": {
+  "cases": [
+   {
+    "set": {
+     "actual": [
+      "clean",
+      "fraud",
+      "fraud",
+      "clean",
+      "fraud",
+      "clean",
+      "fraud",
+      "clean",
+      "fraud",
+      "fraud"
+     ],
+     "score": [
+      0.1,
+      0.5,
+      0.9,
+      0.4,
+      0.6,
+      0.8,
+      0.3,
+      0.2,
+      0.7,
+      0.55
+     ],
+     "cuts": [
+      0.45,
+      0.85
+     ]
+    },
+    "expect": "cut: 0.45 accuracy: 0.8 precision: 0.83 recall: 0.83\ncut: 0.85 accuracy: 0.5 precision: 1.0 recall: 0.17\nhigher precision: 0.85\nhigher recall: 0.45\n",
+    "label": "another ten fraud rows with new cuts"
+   },
+   {
+    "set": {
+     "actual": [
+      "fraud",
+      "fraud",
+      "clean",
+      "clean",
+      "fraud",
+      "clean",
+      "clean",
+      "fraud",
+      "clean",
+      "fraud"
+     ],
+     "score": [
+      0.8,
+      0.4,
+      0.9,
+      0.2,
+      0.55,
+      0.6,
+      0.1,
+      0.95,
+      0.3,
+      0.65
+     ],
+     "cuts": [
+      0.5,
+      0.75
+     ]
+    },
+    "expect": "cut: 0.5 accuracy: 0.7 precision: 0.67 recall: 0.8\ncut: 0.75 accuracy: 0.6 precision: 0.67 recall: 0.4\nhigher precision: 0.5\nhigher recall: 0.5\n",
+    "label": "a mixed set where recall changes"
+   }
+  ]
+ },
+ "eval:31": {
+  "cases": [
+   {
+    "set": {
+     "ruler": [
+      4,
+      7,
+      10.5,
+      13,
+      16.5,
+      19,
+      22,
+      25.5,
+      28,
+      31
+     ],
+     "slope": 3,
+     "intercept": 1
+    },
+    "expect": "saved run_scores.json\ntrain rows: 7 test rows: 3\nmodel mae: 0.17\n",
+    "label": "another ruler list with a slightly different line"
+   },
+   {
+    "set": {
+     "ruler": [
+      7,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      28,
+      31,
+      34
+     ],
+     "slope": 2.5,
+     "intercept": 2
+    },
+    "expect": "saved run_scores.json\ntrain rows: 7 test rows: 3\nmodel mae: 4.83\n",
+    "label": "ten rows with a flatter line"
+   }
+  ]
+ },
+ "eval:32": {
+  "cases": [
+   {
+    "set": {
+     "y": [
+      5,
+      7,
+      12,
+      13
+     ],
+     "a_slope": 2,
+     "a_intercept": 2,
+     "b_slope": 3,
+     "b_intercept": 1
+    },
+    "expect": "run a mae: 3.0 run b mae: 0.0 lower: b\n",
+    "label": "the two models swapped on four rows"
+   },
+   {
+    "set": {
+     "x": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "y": [
+      5,
+      8,
+      10.5,
+      14,
+      16
+     ],
+     "seed": 3,
+     "share": 0.6,
+     "a_slope": 3,
+     "a_intercept": 1.5,
+     "b_slope": 2.5,
+     "b_intercept": 2
+    },
+    "expect": "run a mae: 0.5 run b mae: 1.25 lower: a\n",
+    "label": "five rows with seed three and close models"
+   }
+  ]
+ },
+ "eval:33": {
+  "cases": [
+   {
+    "set": {
+     "train_actual": [
+      2,
+      4,
+      6
+     ],
+     "train_pred": [
+      2.5,
+      3.5,
+      6.5
+     ],
+     "test_actual": [
+      10,
+      12,
+      14
+     ],
+     "test_pred": [
+      11,
+      12,
+      15
+     ]
+    },
+    "expect": "bug: report train mae: 0.5\ntest rows mae: 0.67\nfix: score on test rows, mae: 0.67\nfix: ignore the train score when judging the model\n",
+    "label": "three rows with other gaps"
+   },
+   {
+    "set": {
+     "train_actual": [
+      1,
+      3,
+      5,
+      7
+     ],
+     "train_pred": [
+      1.2,
+      2.8,
+      5.2,
+      6.8
+     ],
+     "test_actual": [
+      9,
+      11,
+      13,
+      15
+     ],
+     "test_pred": [
+      10.5,
+      11,
+      14,
+      14.5
+     ]
+    },
+    "expect": "bug: report train mae: 0.2\ntest rows mae: 0.75\nfix: score on test rows, mae: 0.75\nfix: ignore the train score when judging the model\n",
+    "label": "four rows with a larger test gap"
+   }
+  ]
+ },
+ "eval:34": {
+  "cases": [
+   {
+    "set": {
+     "a_val": [
+      12,
+      10,
+      16,
+      14
+     ],
+     "b_val": [
+      11,
+      11,
+      15,
+      15
+     ],
+     "a_test": [
+      21,
+      27,
+      33,
+      38
+     ],
+     "b_test": [
+      22,
+      24,
+      31,
+      41
+     ]
+    },
+    "expect": "validation mae a: 2.0 b: 1.0\ntest mae a: 2.0 b: 1.25\nbug: choose by test -> b, reported mae: 1.25\nfix: choose by validation -> b, honest test mae: 1.25\nfix: choose the setting on train or validation rows only\n",
+    "label": "another validation and test gap"
+   },
+   {
+    "set": {
+     "val_actual": [
+      2,
+      4,
+      6
+     ],
+     "test_actual": [
+      8,
+      10,
+      12
+     ],
+     "a_val": [
+      2,
+      4,
+      7
+     ],
+     "b_val": [
+      1,
+      5,
+      6
+     ],
+     "a_test": [
+      9,
+      10,
+      11
+     ],
+     "b_test": [
+      8,
+      10,
+      13
+     ]
+    },
+    "expect": "validation mae a: 0.33 b: 0.67\ntest mae a: 0.67 b: 0.33\nbug: choose by test -> b, reported mae: 0.33\nfix: choose by validation -> a, honest test mae: 0.67\nfix: choose the setting on train or validation rows only\n",
+    "label": "three rows with the winner flipped"
+   }
+  ]
+ },
+ "eval:35": {
+  "cases": [
+   {
+    "set": {
+     "val_actual": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+     ],
+     "val_scores": [
+      0.9,
+      0.2,
+      0.7,
+      0.6,
+      0.8,
+      0.1
+     ],
+     "test_actual": [
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+     ],
+     "test_scores": [
+      0.2,
+      0.5,
+      0.9,
+      0.4,
+      0.6,
+      0.75,
+      0.3,
+      0.1
+     ]
+    },
+    "expect": "validation threshold 0.5 accuracy: 0.83\nvalidation threshold 0.8 accuracy: 0.83\nchosen on validation: 0.8\nbug: best test threshold 0.3 accuracy: 0.75\nfix: use threshold chosen on validation: 0.8 test accuracy: 0.62\n",
+    "label": "flipped validation labels and new test rows"
+   },
+   {
+    "set": {
+     "val_actual": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      1
+     ],
+     "val_scores": [
+      0.4,
+      0.9,
+      0.7,
+      0.55,
+      0.2,
+      0.8
+     ],
+     "test_actual": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1
+     ],
+     "test_scores": [
+      0.6,
+      0.2,
+      0.8,
+      0.5,
+      0.9,
+      0.3,
+      0.1,
+      0.7
+     ]
+    },
+    "expect": "validation threshold 0.5 accuracy: 0.83\nvalidation threshold 0.8 accuracy: 0.5\nchosen on validation: 0.5\nbug: best test threshold 0.5 accuracy: 0.88\nfix: use threshold chosen on validation: 0.5 test accuracy: 0.88\n",
+    "label": "another validation and test mix"
+   }
+  ]
+ },
+ "eval:36": {
+  "cases": [
+   {
+    "set": {
+     "y": [
+      4,
+      6,
+      9,
+      10,
+      14,
+      15,
+      18,
+      21
+     ],
+     "slope": 2,
+     "intercept": 2,
+     "seed": 3
+    },
+    "expect": "model mae: 0.33 baseline mae: 4.87\nbeats baseline: True\nloaded matches: True\nrule: choose settings on train rows only\n",
+    "label": "another eight rows with seed three"
+   },
+   {
+    "set": {
+     "x": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "y": [
+      4,
+      7,
+      8,
+      12,
+      13,
+      16,
+      18,
+      21,
+      22,
+      26
+     ],
+     "slope": 2.5,
+     "intercept": 1,
+     "seed": 5
+    },
+    "expect": "model mae: 0.5 baseline mae: 9.48\nbeats baseline: True\nloaded matches: True\nrule: choose settings on train rows only\n",
+    "label": "ten rows with a steeper line"
+   }
+  ]
+ },
+ "eval:37": {
+  "cases": [
+   {
+    "set": {
+     "verdict": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "judgment": [
+      6,
+      8,
+      10,
+      12,
+      14,
+      16
+     ],
+     "slope": 2,
+     "intercept": 4,
+     "seed": 3
+    },
+    "expect": "split: 4 train, 2 test\nmodel test mae: 0.0 baseline test mae: 3.0\nbeats baseline: True\nrecap: split the rows, then beat the baseline\n",
+    "label": "six rows with seed three and a lower line"
+   },
+   {
+    "set": {
+     "verdict": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "judgment": [
+      5,
+      8,
+      10,
+      13,
+      15,
+      18,
+      20,
+      23
+     ],
+     "slope": 2.5,
+     "intercept": 2.5,
+     "seed": 7
+    },
+    "expect": "split: 5 train, 3 test\nmodel test mae: 0.5 baseline test mae: 3.87\nbeats baseline: True\nrecap: split the rows, then beat the baseline\n",
+    "label": "eight rows with a steeper line"
+   }
+  ]
+ },
+ "eval:38": {
+  "cases": [
+   {
+    "set": {
+     "grade": [
+      3.8,
+      5.6,
+      7,
+      9.3,
+      10.9,
+      13.2,
+      15.1,
+      16.8,
+      19.4,
+      21.1,
+      23,
+      25.3
+     ]
+    },
+    "expect": "fold 1 mae: 0.5\nfold 2 mae: 0.31\nfold 3 mae: 0.65\nfold average: 0.49\ndegree 1 train: 0.26 test: 0.27 gap: 0.01\ndegree 8 train: 0.0 test: 74.09 gap: 74.09\ngap grows with model size: True\n",
+    "label": "another noisy grade line"
+   },
+   {
+    "set": {
+     "grade": [
+      3.2,
+      5.1,
+      7.4,
+      9,
+      11.2,
+      12.8,
+      15.4,
+      17,
+      19.2,
+      21.3,
+      22.8,
+      25.5
+     ]
+    },
+    "expect": "fold 1 mae: 0.19\nfold 2 mae: 0.2\nfold 3 mae: 0.28\nfold average: 0.22\ndegree 1 train: 0.17 test: 0.38 gap: 0.22\ndegree 8 train: 0.0 test: 4.61 gap: 4.61\ngap grows with model size: True\n",
+    "label": "twelve grades with other noise"
+   }
+  ]
+ },
+ "eval:39": {
+  "cases": [
+   {
+    "set": {
+     "actual": [
+      "spam",
+      "spam",
+      "safe",
+      "safe",
+      "spam",
+      "safe"
+     ],
+     "score": [
+      0.9,
+      0.45,
+      0.6,
+      0.7,
+      0.8,
+      0.3
+     ]
+    },
+    "expect": "cut: 0.5 precision: 0.5 recall: 0.67\ncut: 0.8 precision: 1.0 recall: 0.67\njob metric: precision\nchosen threshold: 0.8\nrecap: use the number the job cares about\n",
+    "label": "another six-row set with new scores"
+   },
+   {
+    "set": {
+     "actual": [
+      "safe",
+      "spam",
+      "spam",
+      "safe",
+      "spam",
+      "safe"
+     ],
+     "score": [
+      0.3,
+      0.4,
+      0.55,
+      0.1,
+      0.95,
+      0.65
+     ]
+    },
+    "expect": "cut: 0.5 precision: 0.67 recall: 0.67\ncut: 0.8 precision: 1.0 recall: 0.33\njob metric: precision\nchosen threshold: 0.8\nrecap: use the number the job cares about\n",
+    "label": "labels moved with new scores"
+   }
+  ]
+ },
  "fastnp:15": {
   "cases": [
    {
