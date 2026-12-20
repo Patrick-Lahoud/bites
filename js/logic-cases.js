@@ -15607,6 +15607,350 @@ export const LOGIC_CASES = {
    }
   ]
  },
+ "errors:3": {
+  "cases": [
+   {
+    "set": {
+     "word": "leek"
+    },
+    "expect": "leek",
+    "label": "word = \"leek\""
+   },
+   {
+    "set": {
+     "word": "kale"
+    },
+    "expect": "kale",
+    "label": "word = \"kale\""
+   }
+  ]
+ },
+ "errors:4": {
+  "cases": [
+   {
+    "set": {
+     "a": 4,
+     "b": 5
+    },
+    "expect": "9",
+    "label": "a = 4 and b = 5"
+   },
+   {
+    "set": {
+     "a": 10,
+     "b": 3
+    },
+    "expect": "13",
+    "label": "a = 10 and b = 3"
+   }
+  ]
+ },
+ "errors:5": {
+  "cases": [
+   {
+    "set": {
+     "report": "TypeError: wrong type",
+     "frames": [
+      [
+       "a.py",
+       1
+      ],
+      [
+       "b.py",
+       2
+      ],
+      [
+       "c.py",
+       3
+      ]
+     ]
+    },
+    "expect": "typeerror\nc.py 3\nfixed",
+    "label": "report = \"TypeError: wrong type\" and other frames"
+   },
+   {
+    "set": {
+     "report": "KeyError: missing",
+     "frames": [
+      [
+       "run.py",
+       7
+      ],
+      [
+       "work.py",
+       11
+      ]
+     ]
+    },
+    "expect": "keyerror\nwork.py 11\nfixed",
+    "label": "report = \"KeyError: missing\" and two frames"
+   }
+  ]
+ },
+ "errors:8": {
+  "cases": [
+   {
+    "set": {
+     "word": "stop"
+    },
+    "expect": "stop",
+    "label": "word = \"stop\""
+   },
+   {
+    "set": {
+     "word": "wait"
+    },
+    "expect": "wait",
+    "label": "word = \"wait\""
+   }
+  ]
+ },
+ "errors:10": {
+  "cases": [
+   {
+    "set": {
+     "crates": [
+      1,
+      2
+     ],
+     "stock": 5
+    },
+    "expect": "stock: 6\nstock: 8\ncrates: 2",
+    "label": "crates = [1, 2] and stock = 5"
+   },
+   {
+    "set": {
+     "crates": [
+      4,
+      4,
+      2
+     ],
+     "stock": 0
+    },
+    "expect": "stock: 4\nstock: 8\nstock: 10\ncrates: 3",
+    "label": "crates = [4, 4, 2] and stock = 0"
+   }
+  ]
+ },
+ "errors:15": {
+  "cases": [
+   {
+    "set": {
+     "raw": " 8 ",
+     "bonus": 1,
+     "line": "soap,12"
+    },
+    "expect": "total: 9\nsoap 12\nsoap 4",
+    "label": "raw = \" 8 \", bonus = 1 and line = \"soap,12\""
+   },
+   {
+    "set": {
+     "raw": " 5 ",
+     "bonus": 2,
+     "line": "pea,3"
+    },
+    "expect": "total: 7\npea 3\npea 3",
+    "label": "raw = \" 5 \", bonus = 2 and line = \"pea,3\""
+   }
+  ]
+ },
+ "errors:20": {
+  "cases": [
+   {
+    "set": {
+     "tins": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g"
+     ],
+     "label": "shelf"
+    },
+    "expect": "g\n['g']\n-1\nlabel: shelf",
+    "label": "other tins and label = \"shelf\""
+   },
+   {
+    "set": {
+     "tins": [
+      "oak",
+      "ash",
+      "elm",
+      "fig",
+      "pea",
+      "corn",
+      "mint"
+     ],
+     "label": "store"
+    },
+    "expect": "mint\n['mint']\n-1\nlabel: store",
+    "label": "other tins and label = \"store\""
+   }
+  ]
+ },
+ "errors:25": {
+  "cases": [
+   {
+    "set": {
+     "marks": [
+      4,
+      6
+     ],
+     "jars": [
+      "oak",
+      "ash"
+     ]
+    },
+    "expect": "average: 5.0\nash\njars: 2",
+    "label": "marks = [4, 6] and jars = [\"oak\", \"ash\"]"
+   },
+   {
+    "set": {
+     "marks": [
+      10,
+      20,
+      30
+     ],
+     "jars": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ]
+    },
+    "expect": "average: 20.0\nd\njars: 4",
+    "label": "marks = [10, 20, 30] and jars = [\"a\", \"b\", \"c\", \"d\"]"
+   }
+  ]
+ },
+ "errors:30": {
+  "cases": [
+   {
+    "set": {
+     "scores": [
+      "5",
+      "bad",
+      "10"
+     ],
+     "team": "bees"
+    },
+    "expect": "skip bad\ntotal: 15\n{\"team\": \"bees\", \"total\": 15}",
+    "label": "scores = [\"5\", \"bad\", \"10\"] and team = \"bees\""
+   },
+   {
+    "set": {
+     "scores": [
+      "1",
+      "2",
+      "oops"
+     ],
+     "team": "cats"
+    },
+    "expect": "skip oops\ntotal: 3\n{\"team\": \"cats\", \"total\": 3}",
+    "label": "scores = [\"1\", \"2\", \"oops\"] and team = \"cats\""
+   }
+  ]
+ },
+ "errors:34": {
+  "cases": [
+   {
+    "set": {
+     "note": "done"
+    },
+    "expect": "done",
+    "label": "note = \"done\""
+   },
+   {
+    "set": {
+     "note": "all clear"
+    },
+    "expect": "all clear",
+    "label": "note = \"all clear\""
+   }
+  ]
+ },
+ "errors:35": {
+  "cases": [
+   {
+    "set": {
+     "text": "12"
+    },
+    "expect": "not a number\nready 12\ncheck done",
+    "label": "text = \"12\""
+   },
+   {
+    "set": {
+     "text": "3"
+    },
+    "expect": "not a number\nready 3\ncheck done",
+    "label": "text = \"3\""
+   }
+  ]
+ },
+ "errors:37": {
+  "cases": [
+   {
+    "set": {
+     "message": "not allowed"
+    },
+    "expect": "not allowed",
+    "label": "message = \"not allowed\""
+   },
+   {
+    "set": {
+     "message": "too young"
+    },
+    "expect": "too young",
+    "label": "message = \"too young\""
+   }
+  ]
+ },
+ "errors:39": {
+  "cases": [
+   {
+    "set": {
+     "answer": "7"
+    },
+    "expect": "7 str\n7 int",
+    "label": "answer = \"7\""
+   },
+   {
+    "set": {
+     "answer": "105"
+    },
+    "expect": "105 str\n105 int",
+    "label": "answer = \"105\""
+   }
+  ]
+ },
+ "errors:40": {
+  "cases": [
+   {
+    "set": {
+     "lines": [
+      "pear,2",
+      "mint,oops",
+      "fig,4",
+      "plum"
+     ]
+    },
+    "expect": "bad line: mint,oops\nbad line: plum\ntotal: 6\nmissing qty\naudit done\nchecked",
+    "label": "lines with mint,oops and plum"
+   },
+   {
+    "set": {
+     "lines": [
+      "a,1",
+      "b,2"
+     ]
+    },
+    "expect": "total: 3\nmissing qty\naudit done\nchecked",
+    "label": "lines = [\"a,1\", \"b,2\"]"
+   }
+  ]
+ },
  "eval:1": {
   "cases": [
    {

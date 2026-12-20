@@ -9,3 +9,4 @@ Items below stay output-only because the current grader cannot check their logic
 | basics | 3 | Comment lesson: the task asks for one fixed line and a comment. There is no input to change. | None; output matching plus the comment rule is the whole skill. |
 | objects | 24 | The docstring is a class-body literal. A changed input cannot reach it, so hidden cases cannot test the value. | A structural check that reads `Rock.__doc__` or the class body in the Python worker. |
 | practice | 1 | Reading a traceback lesson: the task asks for the fixed error name shown in the sample traceback. There is no input to change. | None; output matching plus the fixed error name is the whole skill. |
+| errors | 26 | The task opens a fixed missing file and prints a fixed message. Hidden inputs cannot create a file that exists, so they cannot test the success path of the try/except. | A file fixture in the Python worker, with one run for a missing file and one for an existing file. |
