@@ -80884,6 +80884,186 @@ export const LOGIC_CASES = {
     "label": "120 points change grid and label split"
    }
   ]
+ },
+ "tuning:9": {
+  "cases": [
+   {
+    "set": {
+     "score_values": [
+      0.45,
+      0.52,
+      0.9,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.78,
+      0.72,
+      0.65,
+      0.55
+     ]
+    },
+    "expect": "best threshold: 0.2\nbest score: 0.9\nthreshold count: 11\n",
+    "label": "new scores move best threshold"
+   },
+   {
+    "set": {
+     "score_values": [
+      0.4,
+      0.7,
+      0.6,
+      0.66,
+      0.64,
+      0.63,
+      0.62,
+      0.76,
+      0.61,
+      0.6,
+      0.59
+     ]
+    },
+    "expect": "best threshold: 0.7\nbest score: 0.76\nthreshold count: 11\n",
+    "label": "different scores move best threshold"
+   }
+  ]
+ },
+ "tuning:11": {
+  "cases": [
+   {
+    "set": {
+     "tie_values": [
+      0.6,
+      0.88,
+      0.7,
+      0.88,
+      0.75,
+      0.65,
+      0.8
+     ]
+    },
+    "expect": "top score: 0.88\ntied k: [2, 4]\nchosen k: 2\n",
+    "label": "new ties change tied settings"
+   },
+   {
+    "set": {
+     "tie_values": [
+      0.5,
+      0.4,
+      0.4,
+      0.9,
+      0.7,
+      0.6,
+      0.7
+     ]
+    },
+    "expect": "top score: 0.9\ntied k: [4]\nchosen k: 4\n",
+    "label": "single top changes chosen setting"
+   }
+  ]
+ },
+ "tuning:23": {
+  "cases": [
+   {
+    "set": {
+     "score_values": [
+      0.7,
+      0.65,
+      0.9,
+      0.8,
+      0.9,
+      0.72
+     ]
+    },
+    "expect": "top score: 0.9\ntied pairs: [(2, 0.4), (3, 0.4)]\nchosen pair: (2, 0.4)\n",
+    "label": "new ties change tied pairs"
+   },
+   {
+    "set": {
+     "score_values": [
+      0.5,
+      0.9,
+      0.8,
+      0.9,
+      0.7,
+      0.6
+     ]
+    },
+    "expect": "top score: 0.9\ntied pairs: [(2, 0.2), (2, 0.6)]\nchosen pair: (2, 0.2)\n",
+    "label": "other top changes chosen pair"
+   }
+  ]
+ },
+ "tuning:28": {
+  "cases": [
+   {
+    "set": {
+     "validation_values": [
+      0.5,
+      0.6,
+      0.8,
+      0.8,
+      0.7,
+      0.65
+     ]
+    },
+    "expect": "best k: 3\nscore: 0.8\npercent: 80.0\n",
+    "label": "new values change best setting and percent"
+   },
+   {
+    "set": {
+     "validation_values": [
+      0.45,
+      0.55,
+      0.65,
+      0.75,
+      0.85,
+      0.8
+     ]
+    },
+    "expect": "best k: 5\nscore: 0.85\npercent: 85.0\n",
+    "label": "later top changes best setting"
+   }
+  ]
+ },
+ "tuning:31": {
+  "cases": [
+   {
+    "set": {
+     "train_values": [
+      0.7,
+      0.8,
+      0.75,
+      0.65
+     ],
+     "validation_values": [
+      0.6,
+      0.65,
+      0.7,
+      0.68
+     ]
+    },
+    "expect": "best on train: 2 0.8\nbest on validation: 3 0.7\npicks differ: True\ngap at k=1: 0.1\n",
+    "label": "new scores change best settings and gap"
+   },
+   {
+    "set": {
+     "train_values": [
+      0.8,
+      0.9,
+      0.7,
+      0.6
+     ],
+     "validation_values": [
+      0.5,
+      0.6,
+      0.65,
+      0.8
+     ]
+    },
+    "expect": "best on train: 2 0.9\nbest on validation: 4 0.8\npicks differ: True\ngap at k=1: 0.3\n",
+    "label": "other scores change validation pick"
+   }
+  ]
  }
 };
 

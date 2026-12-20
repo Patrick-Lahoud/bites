@@ -241,7 +241,7 @@ export const TUNING_ITEMS = [
       "tip": "The best threshold is 0.6 with a score of 0.88. The loop uses the same grid of 11 thresholds and only updates when a score is strictly higher.",
       "output": "best threshold: 0.6\nbest score: 0.88\n"
     },
-    "task": "Use {{v:scores}} = { {{n:0.0}}: {{n:0.48}}, {{n:0.1}}: {{n:0.55}}, {{n:0.2}}: {{n:0.61}}, {{n:0.3}}: {{n:0.68}}, {{n:0.4}}: {{n:0.73}}, {{n:0.5}}: {{n:0.79}}, {{n:0.6}}: {{n:0.86}}, {{n:0.7}}: {{n:0.82}}, {{n:0.8}}: {{n:0.77}}, {{n:0.9}}: {{n:0.66}}, {{n:1.0}}: {{n:0.54}} }. Start {{v:best_t}} = {{n:0.0}} and {{v:best_score}} = {{v:scores}}[{{n:0.0}}]. Loop {{v:i}} from {{n:0}} to {{n:10}}, set {{v:t}} to {{fn:round}} of {{v:i}} times {{n:0.1}} to {{n:1}} place and {{v:s}} = {{v:scores}}[{{v:t}}], and update both when {{v:s}} is greater than {{v:best_score}}. Print the best threshold, the best score and the number of thresholds: {{out:best threshold: 0.6\\nbest score: 0.86\\nthreshold count: 11}}",
+    "task": "Set {{v:score_values}} to [{{n:0.48}}, {{n:0.55}}, {{n:0.61}}, {{n:0.68}}, {{n:0.73}}, {{n:0.79}}, {{n:0.86}}, {{n:0.82}}, {{n:0.77}}, {{n:0.66}}, {{n:0.54}}] and build {{v:scores}} with keys from {{n:0.0}} to {{n:1.0}} in steps of {{n:0.1}} from those values. Start {{v:best_t}} = {{n:0.0}} and {{v:best_score}} = {{v:scores}}[{{n:0.0}}]. Loop {{v:i}} from {{n:0}} to {{n:10}}, set {{v:t}} to {{fn:round}} of {{v:i}} times {{n:0.1}} to {{n:1}} place and {{v:s}} = {{v:scores}}[{{v:t}}], and update both when {{v:s}} is greater than {{v:best_score}}. Print the best threshold, the best score and the number of thresholds: {{out:best threshold: 0.6\\nbest score: 0.86\\nthreshold count: 11}}",
     "expected": "best threshold: 0.6\nbest score: 0.86\nthreshold count: 11",
     "hint": "Use round(i * 0.1, 1) so t matches the dict keys. Update best_t and best_score only when s > best_score.",
     "require": {
@@ -299,7 +299,7 @@ export const TUNING_ITEMS = [
       "tip": "Settings 2 and 3 both score 0.83. The strict check keeps k = 2 because it comes first in sorted order. The rule is clear: on a tie, pick the smaller k.",
       "output": "top score: 0.83\ntied k: [2, 3]\nchosen k: 2\n"
     },
-    "task": "Use {{v:tie_scores}} = { {{n:1}}: {{n:0.70}}, {{n:2}}: {{n:0.66}}, {{n:3}}: {{n:0.82}}, {{n:4}}: {{n:0.75}}, {{n:5}}: {{n:0.82}}, {{n:6}}: {{n:0.68}}, {{n:7}}: {{n:0.82}} }. Start {{v:best_k}} = {{fn:min}}({{v:tie_scores}}) and {{v:best_score}} = {{v:tie_scores}}[{{v:best_k}}]. Walk the keys in sorted order and update both only when a score is strictly greater than {{v:best_score}}. Find the top score and all tied settings. Print the top score, the tied settings and the chosen setting: {{out:top score: 0.82\\ntied k: [3, 5, 7]\\nchosen k: 3}}",
+    "task": "Set {{v:tie_values}} to [{{n:0.70}}, {{n:0.66}}, {{n:0.82}}, {{n:0.75}}, {{n:0.82}}, {{n:0.68}}, {{n:0.82}}] and build {{v:tie_scores}} with keys {{n:1}} to {{n:7}} from those values. Start {{v:best_k}} = {{fn:min}}({{v:tie_scores}}) and {{v:best_score}} = {{v:tie_scores}}[{{v:best_k}}]. Walk the keys in sorted order and update both only when a score is strictly greater than {{v:best_score}}. Find the top score and all tied settings. Print the top score, the tied settings and the chosen setting: {{out:top score: 0.82\\ntied k: [3, 5, 7]\\nchosen k: 3}}",
     "expected": "top score: 0.82\ntied k: [3, 5, 7]\nchosen k: 3",
     "hint": "Loop for k in sorted(tie_scores) with if tie_scores[k] > best_score. Find tied with [k for k in sorted(tie_scores) if tie_scores[k] == top].",
     "require": {
@@ -615,7 +615,7 @@ export const TUNING_ITEMS = [
       "tip": "Three pairs score 0.84: (2, 0.5), (3, 0.5) and (3, 0.8). Sorted order puts (2, 0.5) first, so the strict check keeps it. The rule always picks the smaller k, then the smaller threshold.",
       "output": "top score: 0.84\ntied pairs: [(2, 0.5), (3, 0.5), (3, 0.8)]\nchosen pair: (2, 0.5)\n"
     },
-    "task": "Use {{v:scores}} = { ({{n:1}}, {{n:0.2}}): {{n:0.74}}, ({{n:2}}, {{n:0.2}}): {{n:0.81}}, ({{n:2}}, {{n:0.4}}): {{n:0.81}}, ({{n:2}}, {{n:0.6}}): {{n:0.79}}, ({{n:3}}, {{n:0.4}}): {{n:0.81}}, ({{n:3}}, {{n:0.6}}): {{n:0.70}} }. Start {{v:best_pair}} = {{v:None}} and {{v:best_score}} = {{n:-1}}. Walk the pairs in sorted order and update both only when a score is strictly greater than {{v:best_score}}. Find the top score and all tied pairs. Print the top score, the tied pairs and the chosen pair: {{out:top score: 0.81\\ntied pairs: [(2, 0.2), (2, 0.4), (3, 0.4)]\\nchosen pair: (2, 0.2)}}",
+    "task": "Set {{v:score_values}} to [{{n:0.74}}, {{n:0.81}}, {{n:0.81}}, {{n:0.79}}, {{n:0.81}}, {{n:0.70}}] and build {{v:scores}} for the six pair keys from those values. Start {{v:best_pair}} = {{v:None}} and {{v:best_score}} = {{n:-1}}. Walk the pairs in sorted order and update both only when a score is strictly greater than {{v:best_score}}. Find the top score and all tied pairs. Print the top score, the tied pairs and the chosen pair: {{out:top score: 0.81\\ntied pairs: [(2, 0.2), (2, 0.4), (3, 0.4)]\\nchosen pair: (2, 0.2)}}",
     "expected": "top score: 0.81\ntied pairs: [(2, 0.2), (2, 0.4), (3, 0.4)]\nchosen pair: (2, 0.2)",
     "hint": "Use for pair in sorted(scores), then s = scores[pair] and if s > best_score. Build tied over sorted(scores) where scores[pair] == top.",
     "require": {
@@ -744,7 +744,7 @@ export const TUNING_ITEMS = [
       "tip": "Settings 4 and 5 tie at 0.80, so the smaller k = 4 wins. The report prints k = 4, score 0.8 and percent 80.0. The setting and score belong in the same report line.",
       "output": "best k: 4\nscore: 0.8\npercent: 80.0\n"
     },
-    "task": "Use {{v:validation_scores}} = { {{n:1}}: {{n:0.56}}, {{n:2}}: {{n:0.66}}, {{n:3}}: {{n:0.72}}, {{n:4}}: {{n:0.72}}, {{n:5}}: {{n:0.61}}, {{n:6}}: {{n:0.58}} }. Start {{v:best_k}} = {{fn:min}}({{v:validation_scores}}) and {{v:best_score}} = {{v:validation_scores}}[{{v:best_k}}]. Walk the sorted keys and update both only when a score is strictly greater than {{v:best_score}}. Print the best setting, the score rounded to {{n:2}} places and the percentage rounded to {{n:1}} place: {{out:best k: 3\\nscore: 0.72\\npercent: 72.0}}",
+    "task": "Set {{v:validation_values}} to [{{n:0.56}}, {{n:0.66}}, {{n:0.72}}, {{n:0.72}}, {{n:0.61}}, {{n:0.58}}] and build {{v:validation_scores}} with keys {{n:1}} to {{n:6}} from those values. Start {{v:best_k}} = {{fn:min}}({{v:validation_scores}}) and {{v:best_score}} = {{v:validation_scores}}[{{v:best_k}}]. Walk the sorted keys and update both only when a score is strictly greater than {{v:best_score}}. Print the best setting, the score rounded to {{n:2}} places and the percentage rounded to {{n:1}} place: {{out:best k: 3\\nscore: 0.72\\npercent: 72.0}}",
     "expected": "best k: 3\nscore: 0.72\npercent: 72.0",
     "hint": "Update on validation_scores[k] > best_score so the first setting on a tie stays. Print round(best_score, 2) and round(best_score * 100, 1).",
     "require": {
@@ -815,7 +815,7 @@ export const TUNING_ITEMS = [
       "tip": "Training picks k = 1 at 0.92, while validation picks k = 3 at 0.74. The gap at k = 1 is 0.34. The training score is higher because those rows were learned, so validation gives the better choice.",
       "output": "best on train: 1 0.92\nbest on validation: 3 0.74\npicks differ: True\ngap at k=1: 0.34\n"
     },
-    "task": "Use {{v:train_scores}} = { {{n:1}}: {{n:0.90}}, {{n:2}}: {{n:0.84}}, {{n:3}}: {{n:0.79}}, {{n:4}}: {{n:0.72}} } and {{v:validation_scores}} = { {{n:1}}: {{n:0.55}}, {{n:2}}: {{n:0.62}}, {{n:3}}: {{n:0.70}}, {{n:4}}: {{n:0.68}} }. Find the best setting in each dict with {{fn:max}} and its key. Print the best training setting with its score, the best validation setting with its score, whether the picks differ and the gap at {{v:attempt}} = {{n:1}} rounded to {{n:2}} places: {{out:best on train: 1 0.9\\nbest on validation: 3 0.7\\npicks differ: true\\ngap at k=1: 0.35}}",
+    "task": "Set {{v:train_values}} to [{{n:0.90}}, {{n:0.84}}, {{n:0.79}}, {{n:0.72}}] and {{v:validation_values}} to [{{n:0.55}}, {{n:0.62}}, {{n:0.70}}, {{n:0.68}}], then build {{v:train_scores}} and {{v:validation_scores}} with keys {{n:1}} to {{n:4}}. Find the best setting in each dict with {{fn:max}} and its key. Print the best training setting with its score, the best validation setting with its score, whether the picks differ and the gap at {{v:attempt}} = {{n:1}} rounded to {{n:2}} places: {{out:best on train: 1 0.9\\nbest on validation: 3 0.7\\npicks differ: true\\ngap at k=1: 0.35}}",
     "expected": "best on train: 1 0.9\nbest on validation: 3 0.7\npicks differ: true\ngap at k=1: 0.35",
     "hint": "Use max(train_scores, key=train_scores.get) and the same for validation. The gap is round(train_scores[1] - validation_scores[1], 2).",
     "require": {

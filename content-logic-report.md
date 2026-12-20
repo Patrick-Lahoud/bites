@@ -193,3 +193,11 @@ Items below stay output-only because the current grader cannot check their logic
 | anonymise | 12 | Free-choice challenge: learner picks their own three rows and salt text, then writes a what-you-built line. | A choice of fixed rows, salt and description. |
 | anonymise | 17 | Free-choice lesson: learner writes their own list of privacy rules. | A choice of fixed rule list. |
 | anonymise | 18 | Free-choice challenge: learner picks their own city rows, seed, shuffled cities and privacy rules, then writes a what-you-built line. | A choice of fixed rows, seed, rules and description. |
+| tuning | 6 | Free-choice challenge: learner picks their own score table, then writes a what-you-built line. | A choice of fixed score table and description. |
+| tuning | 12 | Free-choice challenge: learner picks their own threshold score table with ties, then writes a what-you-built line. | A choice of fixed score table and description. |
+| tuning | 18 | Free-choice challenge: learner picks their own score table and held-out answers, then writes a what-you-built line. | A choice of fixed scores, held answers and description. |
+| tuning | 24 | Free-choice challenge: learner picks their own settings, rates and score grid, then writes a what-you-built line. | A choice of fixed settings, rates and description. |
+| tuning | 30 | Free-choice challenge: learner picks their own validation and test score tables, then writes a what-you-built line. | A choice of fixed score tables and description. |
+| tuning | 33 | Free-choice lesson: learner picks their own correct and total counts and writes a short sentence. | A choice of fixed counts and sentence. |
+| tuning | 34 | Free-choice lesson: learner picks their own training and test settings, scores and note. | A choice of fixed settings, scores and note. |
+| tuning | 36 | Free-choice challenge: learner picks their own score table, then writes a what-you-built line. | A choice of fixed score table and description. |
