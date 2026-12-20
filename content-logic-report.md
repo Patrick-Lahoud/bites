@@ -218,3 +218,7 @@ Items below stay output-only because the current grader cannot check their logic
 | ensemble | 7 | Free-choice lesson: learner chooses their own three numbers and target value. | A choice of fixed numbers and target. |
 | ensemble | 12 | Free-choice challenge: learner picks their own four rows and three scores. | A choice of fixed rows and scores. |
 | ensemble | 18 | Free-choice challenge: learner picks their own six rows and labels. | A choice of fixed rows and labels. |
+| clusters | 6 | Free-choice challenge: learner picks eight numbers of their own and two starting centres. | A choice of fixed numbers and centres. |
+| clusters | 13 | Free-choice lesson: learner chooses four of their own two-number pairs and one centre. | A choice of fixed pairs and centre. |
+| clusters | 18 | Free-choice challenge: learner picks eight points of their own and two starting centres. | A choice of fixed points and centres. |
+| clusters | 25 | Free-choice lesson: learner picks their own centre and three pairs, then writes a sentence about the centre. | A choice of fixed centre, pairs and sentence. |
