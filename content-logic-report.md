@@ -302,3 +302,7 @@ Items below stay output-only because the current grader cannot check their logic
 | generators | 36 | Free-choice challenge: learner picks three direction words for the compass generator. | A choice of fixed direction words. |
 | generators | 40 | Free-choice exit ticket: learner builds their own generator report with limits and chunks. | A choice of fixed report values. |
 | classes | 20 | Free-choice lesson: learner writes one printed line naming a job for plain functions and a job for a class. | A choice of fixed sentence. |
+| shipping | 6 | Free-choice challenge: learner picks their own distances, fares, feature word, unit word, date text and quote values. | A choice of fixed data and labels. |
+| shipping | 12 | Free-choice challenge: learner picks their own distances, fares, unit word, date text and three refusal rows. | A choice of fixed data and rows. |
+| shipping | 16 | Free-choice lesson: learner chooses any sensible prediction value and gap, then prints their own honest sentence. | A choice of fixed value and gap. |
+| shipping | 20 | Free-choice lesson: learner picks their own model values and sizes, then writes their own sentence about repeat checks. | A choice of fixed model values and sentence. |
