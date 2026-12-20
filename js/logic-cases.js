@@ -51631,6 +51631,189 @@ export const LOGIC_CASES = {
    }
   ]
  },
+ "projects5:5": {
+  "cases": [
+   {
+    "set": {
+     "categories": [
+      "food",
+      "home",
+      "food",
+      "home",
+      "books",
+      "home"
+     ],
+     "amounts": [
+      10,
+      20,
+      5.5,
+      7.5,
+      9,
+      3
+     ],
+     "chunk_size": 3
+    },
+    "expect": "chunks: 2\nrows: 6\ntotal: 55.0\nbooks: 9.0\nfood: 15.5\nhome: 30.5\nwhat you built: chunked spend report\n",
+    "label": "two categories with chunk size three"
+   },
+   {
+    "set": {
+     "items": [
+      "tea",
+      "cake",
+      "soap",
+      "pen",
+      "jam",
+      "salt"
+     ],
+     "amounts": [
+      4,
+      6,
+      2.5,
+      1.5,
+      8,
+      3.5
+     ],
+     "chunk_size": 4
+    },
+    "expect": "chunks: 2\nrows: 6\ntotal: 25.5\nbooks: 1.5\nfood: 10.0\ntravel: 14.0\nwhat you built: chunked spend report\n",
+    "label": "six different amounts with chunk size four"
+   }
+  ]
+ },
+ "projects5:10": {
+  "cases": [
+   {
+    "set": {
+     "prices": [
+      "2.5",
+      "",
+      "1.2",
+      "",
+      "5.0",
+      "4.0"
+     ],
+     "seed": 3
+    },
+    "expect": "row count: pass\nmissing count: pass\nnumeric price: pass\nsplit rows: pass\nmissing values: 4\ntrain rows: 4 test rows: 2\nwhat you built: dirty tool table checks\n",
+    "label": "two missing prices with seed three"
+   },
+   {
+    "set": {
+     "items": [
+      "tea",
+      "cake",
+      "soap",
+      "pen",
+      "jam",
+      "salt"
+     ],
+     "categories": [
+      "food",
+      "food",
+      "home",
+      "home",
+      "",
+      "food"
+     ],
+     "sizes": [
+      "small",
+      "",
+      "large",
+      "small",
+      "medium",
+      "large"
+     ],
+     "prices": [
+      "1.0",
+      "2.0",
+      "3.0",
+      "4.0",
+      "",
+      "6.0"
+     ],
+     "seed": 11,
+     "share": 0.5
+    },
+    "expect": "row count: pass\nmissing count: pass\nnumeric price: pass\nsplit rows: pass\nmissing values: 3\ntrain rows: 3 test rows: 3\nwhat you built: dirty tool table checks\n",
+    "label": "different rows with an even split"
+   }
+  ]
+ },
+ "projects5:16": {
+  "cases": [
+   {
+    "set": {
+     "question": "does it swim?",
+     "yes_answer": "fish",
+     "no_answer": "bird"
+    },
+    "expect": "question: does it swim?\nif yes: fish\nif no: bird\n",
+    "label": "a swimming question with other leaves"
+   },
+   {
+    "set": {
+     "question": "is it red?",
+     "yes_answer": "apple",
+     "no_answer": "pear"
+    },
+    "expect": "question: is it red?\nif yes: apple\nif no: pear\n",
+    "label": "a colour question with fruit leaves"
+   }
+  ]
+ },
+ "projects5:18": {
+  "cases": [
+   {
+    "set": {
+     "question": "does it fly?",
+     "yes_leaf": "bird",
+     "no_leaf": "cat",
+     "answer": "yes"
+    },
+    "expect": "question: does it fly?\nanswer: yes\nyou reached a leaf.\ni guess: bird\n",
+    "label": "a flying question that takes the yes branch"
+   },
+   {
+    "set": {
+     "question": "is it cold?",
+     "yes_leaf": "ice",
+     "no_leaf": "sand",
+     "answer": "no"
+    },
+    "expect": "question: is it cold?\nanswer: no\nyou reached a leaf.\ni guess: sand\n",
+    "label": "a temperature question that takes the no branch"
+   }
+  ]
+ },
+ "projects5:20": {
+  "cases": [
+   {
+    "set": {
+     "answers": [
+      "no",
+      "no"
+     ]
+    },
+    "expect": "question: does it fly?\nanswer: no\nquestion: does it swim?\nanswer: no\nyou reached a leaf.\nguess: cat\nplay again: change answers and press run.\n",
+    "label": "the other second answer reaches cat"
+   },
+   {
+    "set": {
+     "q1": "does it sing?",
+     "yes1": "robin",
+     "q2": "does it hop?",
+     "yes2": "rabbit",
+     "no2": "turtle",
+     "answers": [
+      "yes"
+     ]
+    },
+    "expect": "question: does it sing?\nanswer: yes\nyou reached a leaf.\nguess: robin\nplay again: change answers and press run.\n",
+    "label": "taking the first yes branch"
+   }
+  ]
+ },
  "projects6:26": {
   "cases": [
    {

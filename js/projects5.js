@@ -127,13 +127,13 @@ export const PROJ5_ITEMS = [
     "kind": "challenge",
     "title": "chunked spend report",
     "intro": "Read your own CSV in chunks, count rows, total spend and yield one line per category.",
-    "task": "Choose your own spending CSV with a header {{s:\"kind,item,amount\"}} and at least {{n:6}} rows of your own categories, items and amounts. Read it in chunks of your choice with {{fn:read_chunks}}, count chunks and rows, and sum amount across chunks. Use {{fn:kind_lines}} to yield one line per sorted category with its total. Print the chunk and row counts, total, category lines and a closing line that starts {{s:\"what you built:\"}}. Choose your own categories, items, amounts and chunk size.",
-    "expected": "",
+    "task": "Set {{v:categories}} = [{{s:\"food\"}}, {{s:\"travel\"}}, {{s:\"food\"}}, {{s:\"books\"}}, {{s:\"travel\"}}, {{s:\"food\"}}], {{v:items}} = [{{s:\"bread\"}}, {{s:\"bus\"}}, {{s:\"milk\"}}, {{s:\"novel\"}}, {{s:\"train\"}}, {{s:\"rice\"}}], {{v:amounts}} = [{{n:12.5}}, {{n:30.0}}, {{n:8.0}}, {{n:15.0}}, {{n:20.0}}, {{n:5.0}}] and {{v:chunk_size}} = {{n:2}}. Write the spending CSV with the header {{s:\"kind,item,amount\"}} from these rows. Write {{fn:read_chunks}} to yield chunks of size chunk_size with pandas {{s:\"chunksize=\"}}, count chunks and rows, and sum amount across chunks. Write {{fn:kind_lines}} to yield one line per sorted category with its total. Print the chunk and row counts, total rounded to 2 places, the category lines, and {{s:\"what you built: chunked spend report\"}}. Output: {{out:chunks: 3\\nrows: 6\\ntotal: 90.5\\nbooks: 15.0\\nfood: 25.5\\ntravel: 50.0\\nwhat you built: chunked spend report}}",
+    "expected": "chunks: 3\nrows: 6\ntotal: 90.5\nbooks: 15.0\nfood: 25.5\ntravel: 50.0\nwhat you built: chunked spend report",
     "require": {
-      "re": /(?=[\s\S]*def\s+read_chunks\s*\()(?=[\s\S]*def\s+kind_lines\s*\()(?=[\s\S]*yield)(?=[\s\S]*chunksize\s*=)(?=[\s\S]*what you built)/,
+      "re": /(?=[\s\S]*import\s+pandas\s+as\s+pd)(?=[\s\S]*\bcategories\s*=\s*\[)(?=[\s\S]*\bitems\s*=\s*\[)(?=[\s\S]*\bamounts\s*=\s*\[)(?=[\s\S]*\bchunk_size\s*=)(?=[\s\S]*def\s+read_chunks\s*\()(?=[\s\S]*yield\s+chunk)(?=[\s\S]*chunksize\s*=)(?=[\s\S]*def\s+kind_lines\s*\()(?=[\s\S]*yield\s+)(?=[\s\S]*print\s*\()/,
       "message": "Write read_chunks and kind_lines with yield, use chunksize=, and print the chunk report and closing line."
     },
-    "open": true
+    "hint": "Use the named values and the requested logic, then print the shown lines."
   },
   {
     "id": 6,
@@ -259,13 +259,13 @@ export const PROJ5_ITEMS = [
     "kind": "challenge",
     "title": "dirty tool table checks",
     "intro": "Clean your own dirty CSV, fill missing values, split with your seed and run four checks.",
-    "task": "Choose your own dirty CSV with a header {{s:\"item,category,size,price\"}} and at least {{n:6}} rows, with some missing prices, sizes and categories. Use {{fn:prepare}} with a seed of your choice and {{fn:check}} to test the row count, missing count, numeric price and split rows. Print the checks, train and test row counts, and a closing line that starts {{s:\"what you built:\"}}. Choose your own items, categories, sizes, prices and seed.",
-    "expected": "",
+    "task": "Set {{v:items}} = [{{s:\"bread\"}}, {{s:\"milk\"}}, {{s:\"apple\"}}, {{s:\"soap\"}}, {{s:\"rice\"}}, {{s:\"tea\"}}], {{v:categories}} = [{{s:\"food\"}}, {{s:\"food\"}}, {{s:\"food\"}}, {{s:\"home\"}}, {{s:\"food\"}}, {{s:\"\"}}], {{v:sizes}} = [{{s:\"small\"}}, {{s:\"large\"}}, {{s:\"medium\"}}, {{s:\"\"}}, {{s:\"large\"}}, {{s:\"small\"}}], {{v:prices}} = [{{s:\"2.5\"}}, {{s:\"3.0\"}}, {{s:\"1.2\"}}, {{s:\"\"}}, {{s:\"5.0\"}}, {{s:\"4.0\"}}], {{v:seed}} = {{n:7}} and {{v:share}} = {{n:0.7}}. Write the dirty CSV with header {{s:\"item,category,size,price\"}} from these rows. Write {{fn:prepare}}(path, seed, share) using {{fn:np.random.default_rng}} to split rows into train and test. Write {{fn:check}}(label, ok) to print pass or fail. Use check to test the row count, missing count, numeric price and split rows, print the missing value count and train and test row counts, and print {{s:\"what you built: dirty tool table checks\"}}. Output: {{out:row count: pass\\nmissing count: pass\\nnumeric price: pass\\nsplit rows: pass\\nmissing values: 3\\ntrain rows: 4 test rows: 2\\nwhat you built: dirty tool table checks}}",
+    "expected": "row count: pass\nmissing count: pass\nnumeric price: pass\nsplit rows: pass\nmissing values: 3\ntrain rows: 4 test rows: 2\nwhat you built: dirty tool table checks",
     "require": {
-      "re": /(?=[\s\S]*def\s+prepare\s*\()(?=[\s\S]*default_rng\s*\()(?=[\s\S]*def\s+check\s*\()(?=[\s\S]*what you built)/,
+      "re": /(?=[\s\S]*import\s+numpy\s+as\s+np)(?=[\s\S]*import\s+pandas\s+as\s+pd)(?=[\s\S]*\bitems\s*=\s*\[)(?=[\s\S]*\bcategories\s*=\s*\[)(?=[\s\S]*\bsizes\s*=\s*\[)(?=[\s\S]*\bprices\s*=\s*\[)(?=[\s\S]*\bseed\s*=\s*\d+)(?=[\s\S]*\bshare\s*=\s*\d)(?=[\s\S]*def\s+prepare\s*\()(?=[\s\S]*np\.random\.default_rng\s*\()(?=[\s\S]*rng\.permutation\s*\()(?=[\s\S]*def\s+check\s*\()(?=[\s\S]*pd\.to_numeric\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Write prepare with default_rng for your split and check for pass/fail lines, then print the counts and closing line."
     },
-    "open": true
+    "hint": "Use the named values and the requested logic, then print the shown lines."
   },
   {
     "id": 11,
@@ -416,15 +416,14 @@ export const PROJ5_ITEMS = [
       "tip": "The same dict holds the question and both answers. A branch can also hold another question, so the tree grows as deep as you need.",
       "output": "question: does it bark?\nif yes: dog\nif no: cat"
     },
-    "task": "Build your own small question tree with {{s:\"question\"}}, {{s:\"yes\"}} and {{s:\"no\"}} keys. Choose your own question and your own two answers, then print the question, the yes branch and the no branch. Any question and answers you like are valid.",
-    "expected": "",
-    "hint": "Make a dict with question, yes and no, then print each value on its own line.",
+    "task": "Set {{v:question}} = {{s:\"does it bark?\"}}, {{v:yes_answer}} = {{s:\"dog\"}} and {{v:no_answer}} = {{s:\"cat\"}}. Build tree with question, yes and no keys. Print {{s:\"question:\"}}, {{s:\"if yes:\"}} and {{s:\"if no:\"}} with the three values. Output: {{out:question: does it bark?\\nif yes: dog\\nif no: cat}}",
+    "expected": "question: does it bark?\nif yes: dog\nif no: cat",
+    "hint": "Use the named values and the requested logic, then print the shown lines.",
     "intro": "Choose your own question and two branch answers, then print the tree.",
     "require": {
-      "re": /(?=[\s\S]*["\']question["\']\s*:)(?=[\s\S]*["\']yes["\']\s*:)(?=[\s\S]*["\']no["\']\s*:)(?=[\s\S]*print\s*\()/,
+      "re": /(?=[\s\S]*\bquestion\s*=)(?=[\s\S]*\byes_answer\s*=)(?=[\s\S]*\bno_answer\s*=)(?=[\s\S]*\btree\s*=\s*\{)(?=[\s\S]*"question")(?=[\s\S]*"yes")(?=[\s\S]*"no")(?=[\s\S]*print\s*\()/,
       "message": "Build a tree dict with question, yes and no keys and print the question and both branches."
-    },
-    "open": true
+    }
   },
   {
     "id": 17,
@@ -477,15 +476,14 @@ export const PROJ5_ITEMS = [
       "tip": "The leaf holds a word, not another question. The answers no then yes lead to whale.",
       "output": "you reached a leaf.\ni guess: whale"
     },
-    "task": "Build your own small question tree with one question and two leaf answers, like the lesson. Choose your own question, your own two leaves and your own answer, follow the tree once and print the question, your answer and the guess. Use {{fn:print}} for each line. Your tree and guess are up to you.",
-    "expected": "",
-    "hint": "Make a dict with question, yes and no, pick yes or no, then print the question, the answer and the leaf.",
+    "task": "Set {{v:question}} = {{s:\"does it have wings?\"}}, {{v:yes_leaf}} = {{s:\"eagle\"}}, {{v:no_leaf}} = {{s:\"elephant\"}} and {{v:answer}} = {{s:\"no\"}}. Build tree with question, yes and no keys. Follow the tree once with answers = [answer], print {{s:\"question:\"}} and {{s:\"answer:\"}} for the step, then print {{s:\"you reached a leaf.\"}} and {{s:\"i guess:\"}} with the leaf. Output: {{out:question: does it have wings?\\nanswer: no\\nyou reached a leaf.\\ni guess: elephant}}",
+    "expected": "question: does it have wings?\nanswer: no\nyou reached a leaf.\ni guess: elephant",
+    "hint": "Use the named values and the requested logic, then print the shown lines.",
     "intro": "Choose your own question and leaf answers, follow your answers and print the guess.",
     "require": {
-      "re": /(?=[\s\S]*["\']question["\']\s*:)(?=[\s\S]*["\']yes["\']\s*:)(?=[\s\S]*["\']no["\']\s*:)(?=[\s\S]*print\s*\()/,
+      "re": /(?=[\s\S]*\bquestion\s*=)(?=[\s\S]*\byes_leaf\s*=)(?=[\s\S]*\bno_leaf\s*=)(?=[\s\S]*\banswer\s*=)(?=[\s\S]*\btree\s*=\s*\{)(?=[\s\S]*"question")(?=[\s\S]*"yes")(?=[\s\S]*"no")(?=[\s\S]*for\s+step\s+in\s+)(?=[\s\S]*print\s*\()/,
       "message": "Build a tree dict with question, yes and no keys, follow your answer and print the question, answer and guess."
-    },
-    "open": true
+    }
   },
   {
     "id": 19,
@@ -522,13 +520,13 @@ export const PROJ5_ITEMS = [
     "kind": "challenge",
     "title": "shell and eight arms tree",
     "intro": "Build your own two-question tree, follow your answers and print your guess.",
-    "task": "Make your own {{v:tree}} with two yes or no questions and three different answers (your own animals, objects or food). Follow {{v:answers}}, a list of your own yes and no answers. Print each question with its answer, then print the leaf line {{s:\"you reached a leaf.\"}}, your guess and the play-again line {{s:\"play again: change answers and press run.\"}}. Choose your own questions, leaves and answers.",
-    "expected": "",
+    "task": "Set {{v:q1}} = {{s:\"does it fly?\"}}, {{v:yes1}} = {{s:\"bird\"}}, {{v:q2}} = {{s:\"does it swim?\"}}, {{v:yes2}} = {{s:\"fish\"}}, {{v:no2}} = {{s:\"cat\"}} and {{v:answers}} = [{{s:\"no\"}}, {{s:\"yes\"}}]. Make tree with two yes or no questions and three different answers: question q1, yes branch yes1, and no branch a second question q2 with yes2 and no2. Follow answers, printing {{s:\"question:\"}} and {{s:\"answer:\"}} at each question, then print {{s:\"you reached a leaf.\"}}, {{s:\"guess:\"}} and {{s:\"play again: change answers and press run.\"}}. Output: {{out:question: does it fly?\\nanswer: no\\nquestion: does it swim?\\nanswer: yes\\nyou reached a leaf.\\nguess: fish\\nplay again: change answers and press run.}}",
+    "expected": "question: does it fly?\nanswer: no\nquestion: does it swim?\nanswer: yes\nyou reached a leaf.\nguess: fish\nplay again: change answers and press run.",
     "require": {
-      "re": /(?=[\s\S]*tree\s*=\s*\{)(?=[\s\S]*for\s+answer\s+in\s+answers)(?=[\s\S]*i guess)(?=[\s\S]*play again)/,
+      "re": /(?=[\s\S]*\bq1\s*=)(?=[\s\S]*\byes1\s*=)(?=[\s\S]*\bq2\s*=)(?=[\s\S]*\byes2\s*=)(?=[\s\S]*\bno2\s*=)(?=[\s\S]*\banswers\s*=\s*\[)(?=[\s\S]*\btree\s*=\s*\{)(?=[\s\S]*for\s+answer\s+in\s+answers)(?=[\s\S]*isinstance\s*\(\s*node\s*,\s*dict\s*\))(?=[\s\S]*"yes")(?=[\s\S]*"no")(?=[\s\S]*print\s*\()/,
       "message": "Build a nested tree dict, loop over answers, then print the leaf line, guess and play-again line."
     },
-    "open": true
+    "hint": "Use the named values and the requested logic, then print the shown lines."
   },
   {
     "id": 21,
