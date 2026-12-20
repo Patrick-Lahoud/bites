@@ -88,9 +88,9 @@
   --scan-0: rgba(134, 220, 176, 0);
   --scan-1: rgba(134, 220, 176, 0.2);
   --scan-2: rgba(134, 220, 176, 0.75);
-  --state-ok: #86dcb0;
+  --state-ok: var(--leaf-2);
   --state-ok-line: rgba(134, 220, 176, 0.28);
-  --state-warn: #ffc76f;
+  --state-warn: var(--accent-2);
   --state-warn-line: rgba(255, 199, 111, 0.16);
   --confetti-1: #f2a93b;
   --confetti-2: #ffd89b;
@@ -102,6 +102,18 @@
   --challenge-paper-3: #ffd08a;
   --challenge-paper-4: #ffb37a;
   --challenge-paper-5: #fff0d6;
+
+  /* brand mark: the logo SVG takes these from CSS too */
+  --brand-grad-1: #ffd486;
+  --brand-grad-2: #f8b648;
+  --brand-grad-3: #e8952b;
+  --brand-cut: #ffffff;
+  --brand-hole: #000000;
+  --brand-stroke: #9a5610;
+  --brand-chip: var(--on-accent);
+  --brand-tab: var(--leaf);
+  --brand-tab-stroke: #143d2c;
+  --brand-prompt: #082016;
 
   /* type */
   --fs-xs: 14px;

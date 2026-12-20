@@ -2,7 +2,7 @@
 // straight to the auth and REST endpoints, so the app still opens with no
 // network. The session stays on the device. The password never does.
 
-import { SUPABASE } from "./config.js?v=215";
+import { SUPABASE } from "./config.js?v=216";
 import {
   SESSION_STORAGE_KEY,
   readSession,
@@ -10,7 +10,7 @@ import {
   currentAccount,
   isSignedIn,
   announceSession
-} from "./session.js?v=215";
+} from "./session.js?v=216";
 
 const RECOVERY_KEY = "bytelette.recovery.v1";
 const VERIFIER_KEY = "bytelette.recovery.pkce.v1";

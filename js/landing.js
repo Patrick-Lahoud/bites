@@ -1,10 +1,10 @@
 // The landing page. A real page, with live demos that run on their own.
 // It has one job: make someone press Start now.
 
-import { UNITS } from "./units.js?v=215";
-import { brandMarkSvg } from "./brand.js?v=215";
-import { countUp, reduceMotion, onceInView, cssToken } from "./motion.js?v=215";
-import { preload, runPython } from "./python.js?v=215";
+import { UNITS } from "./units.js?v=216";
+import { brandMarkSvg } from "./brand.js?v=216";
+import { countUp, reduceMotion, onceInView, cssToken } from "./motion.js?v=216";
+import { preload, runPython } from "./python.js?v=216";
 
 const esc = (value) =>
   String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -279,33 +279,33 @@ function parseRay(output) {
   return { rows, human: human.join("\n") };
 }
 
-// Canvas colours come from the CSS tokens in css/styles.css.
+// Canvas colours come from the CSS tokens in css/styles.css. No colour literals.
 const T = {
-  bgTop: cssToken("--land-top", "#16110d"),
-  bgBottom: cssToken("--land-bottom", "#0c0907"),
-  glowAccent: cssToken("--glow-accent", "rgba(246, 172, 60, 0.12)"),
-  glowAccent0: cssToken("--glow-accent-0", "rgba(246, 172, 60, 0)"),
-  glowLeaf: cssToken("--glow-leaf", "rgba(85, 189, 140, 0.14)"),
-  glowLeaf0: cssToken("--glow-leaf-0", "rgba(85, 189, 140, 0)"),
-  accent: cssToken("--accent", "#f6ac3c"),
-  accent2: cssToken("--accent-2", "#ffc76f"),
-  leaf2: cssToken("--leaf-2", "#86dcb0"),
-  leafBright: cssToken("--leaf-bright", "#58c592"),
-  paper: cssToken("--paper", "#faf4eb"),
-  hair: cssToken("--hair", "rgba(250, 244, 235, 0.07)"),
-  hair2: cssToken("--hair-2", "rgba(250, 244, 235, 0.2)"),
-  tipBg: cssToken("--tip-bg", "rgba(14, 10, 8, 0.86)"),
-  tipLine: cssToken("--tip-line", "rgba(255, 240, 220, 0.16)"),
-  tipInk: cssToken("--tip-ink", "rgba(255, 240, 220, 0.1)"),
-  accentWash: cssToken("--accent-wash", "rgba(246, 172, 60, 0.16)"),
-  stateOk: cssToken("--state-ok", "#86dcb0"),
-  stateOkLine: cssToken("--state-ok-line", "rgba(134, 220, 176, 0.28)"),
-  stateWarn: cssToken("--state-warn", "#ffc76f"),
-  stateWarnLine: cssToken("--state-warn-line", "rgba(255, 199, 111, 0.16)"),
-  shadowCanvas: cssToken("--shadow-canvas", "rgba(0, 0, 0, 0.6)"),
-  scan0: cssToken("--scan-0", "rgba(134, 220, 176, 0)"),
-  scan1: cssToken("--scan-1", "rgba(134, 220, 176, 0.2)"),
-  scan2: cssToken("--scan-2", "rgba(134, 220, 176, 0.75)")
+  bgTop: cssToken("--land-top"),
+  bgBottom: cssToken("--land-bottom"),
+  glowAccent: cssToken("--glow-accent"),
+  glowAccent0: cssToken("--glow-accent-0"),
+  glowLeaf: cssToken("--glow-leaf"),
+  glowLeaf0: cssToken("--glow-leaf-0"),
+  accent: cssToken("--accent"),
+  accent2: cssToken("--accent-2"),
+  leaf2: cssToken("--leaf-2"),
+  leafBright: cssToken("--leaf-bright"),
+  paper: cssToken("--paper"),
+  hair: cssToken("--hair"),
+  hair2: cssToken("--hair-2"),
+  tipBg: cssToken("--tip-bg"),
+  tipLine: cssToken("--tip-line"),
+  tipInk: cssToken("--tip-ink"),
+  accentWash: cssToken("--accent-wash"),
+  stateOk: cssToken("--state-ok"),
+  stateOkLine: cssToken("--state-ok-line"),
+  stateWarn: cssToken("--state-warn"),
+  stateWarnLine: cssToken("--state-warn-line"),
+  shadowCanvas: cssToken("--shadow-canvas"),
+  scan0: cssToken("--scan-0"),
+  scan1: cssToken("--scan-1"),
+  scan2: cssToken("--scan-2")
 };
 
 function backdrop(ctx, w, h) {
@@ -950,7 +950,7 @@ export function renderLanding(host) {
   const demoCards = DEMO_KEYS.map((key, i) => {
     const demo = DEMOS[key];
     const on = i === 0;
-    return `<article class="demo demo--${key}" data-demo="${key}"${on ? "" : " hidden"}>
+    return `<article class="demo demo--${key}" id="demo-panel-${key}" role="tabpanel" aria-labelledby="demo-tab-${key}" data-demo="${key}"${on ? "" : " hidden"}>
       <div class="demo-head">
         <div class="demo-title">
           <span class="demo-dot" aria-hidden="true"></span>
@@ -1076,9 +1076,9 @@ export function renderLanding(host) {
           <p>Three real programs. Pick one, press Run, and watch what Python makes.</p>
         </div>
         <div class="demo-tabs" role="tablist" aria-label="Code demos">
-          <button class="demo-tab on" type="button" role="tab" aria-selected="true" data-demo-tab="turtle">Turtle</button>
-          <button class="demo-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-demo-tab="model">Model training</button>
-          <button class="demo-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-demo-tab="ray">Ray tracer</button>
+          <button class="demo-tab on" type="button" role="tab" id="demo-tab-turtle" aria-controls="demo-panel-turtle" aria-selected="true" data-demo-tab="turtle">Turtle</button>
+          <button class="demo-tab" type="button" role="tab" id="demo-tab-model" aria-controls="demo-panel-model" aria-selected="false" tabindex="-1" data-demo-tab="model">Model training</button>
+          <button class="demo-tab" type="button" role="tab" id="demo-tab-ray" aria-controls="demo-panel-ray" aria-selected="false" tabindex="-1" data-demo-tab="ray">Ray tracer</button>
         </div>
       </div>
       <div class="demo-grid">${demoCards}</div>
@@ -1431,7 +1431,7 @@ export function renderLanding(host) {
 const SVG_CHECK =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg>';
 const SVG_CHEVRON =
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 
 /* ---------- the first lesson in the hero: a real run of real Python ---------- */
 

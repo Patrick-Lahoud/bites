@@ -1,9 +1,9 @@
 // Reference sheet drawer. Loaded only when the sheet opens.
 
-import { CATEGORIES, loadCategory, loadUnitMeta } from "../course-meta.js?v=215";
-import { playSound } from "../sound.js?v=215";
-import { tourAction } from "../tour.js?v=215";
-import { state, activeCat, findCat, openCats, isDone, isActiveItem, esc, isMounted, trapModal } from "../app.js?v=215";
+import { CATEGORIES, loadCategory, loadUnitMeta } from "../course-meta.js?v=216";
+import { playSound } from "../sound.js?v=216";
+import { tourAction } from "../tour.js?v=216";
+import { state, activeCat, findCat, openCats, isDone, isActiveItem, esc, isMounted, trapModal } from "../app.js?v=216";
 
 const drawer = document.getElementById("drawer");
 const drawerBody = document.getElementById("drawer-body");
@@ -41,7 +41,7 @@ function renderSheet() {
   const tabs = cats
     .map(
       (c) =>
-        `<button class="sheet-tab${c.id === sheetTab ? " on" : ""}" data-tab="${c.id}" type="button" role="tab" data-no-sound aria-selected="${
+        `<button class="sheet-tab${c.id === sheetTab ? " on" : ""}" id="sheet-tab-${c.id}" aria-controls="sheet-panel" data-tab="${c.id}" type="button" role="tab" data-no-sound aria-selected="${
           c.id === sheetTab
         }" tabindex="${c.id === sheetTab ? "0" : "-1"}">${esc(c.tab || c.name)}</button>`
     )
@@ -79,8 +79,9 @@ function renderSheet() {
       return b.id - a.id;
     });
 
+  const panelAttrs = `id="sheet-panel" role="tabpanel" aria-labelledby="sheet-tab-${sheetTab}"`;
   const body = items.length
-    ? `<ul class="sheet-list">${items
+    ? `<ul class="sheet-list" ${panelAttrs}>${items
         .map((it) => {
           const name = it.ref.name || it.ref.title || "";
           const current = !isDone(cat.id, it.id) && isActiveItem(cat.id, it.id);
@@ -89,7 +90,7 @@ function renderSheet() {
           )}</span></li>`;
         })
         .join("")}</ul>`
-    : `<p class="sheet-empty">Nothing here yet. Finish a lesson in ${esc(catLabel)} and it lands here.</p>`;
+    : `<p class="sheet-empty" ${panelAttrs}>Nothing here yet. Finish a lesson in ${esc(catLabel)} and it lands here.</p>`;
 
   const sub = document.getElementById("sheet-sub");
   if (sub) {

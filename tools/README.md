@@ -67,6 +67,6 @@ node tools/audit-lessons.mjs --seed=212 --workers=4 --json
 
 # Release gate (static checks + headless audit).
 node tools/check-release.mjs
-node tools/check-release.mjs out/v2-b215
+node tools/check-release.mjs out/v2-b216
 node tools/check-release.mjs --no-audit
 ```
