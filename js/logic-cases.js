@@ -93970,6 +93970,24 @@ export const LOGIC_CASES = {
     "label": "other line changes output"
    }
   ]
+ },
+ "objects:24": {
+  "cases": [
+   {
+    "set": {
+     "doc_text": "A firm plan."
+    },
+    "expect": "A firm plan.\n",
+    "label": "new doc text changes output"
+   },
+   {
+    "set": {
+     "doc_text": "A sturdy plan."
+    },
+    "expect": "A sturdy plan.\n",
+    "label": "other doc text changes output"
+   }
+  ]
  }
 };
 
