@@ -24,12 +24,12 @@ export const PREP_ITEMS = [
       "tip": "The first look shows the problems: a missing income, a missing score, missing plan, price saved as text, and income in the thousands beside a score under 5. Do not fix anything yet.",
       "output": "customer    income  score  plan price\n     Ada   52000.0    4.2 basic   $12\n     Sam       NaN    4.8  plus   $18\n     Lee   61000.0    4.5 basic   $12\n     Mia   58000.0    4.9   pro   $25\n    Noah 1200000.0    3.9 basic   $30\n     Zoe   55000.0    4.4  plus   $18\nrows: 8"
     },
-    "task": "Build a table with columns item, sales, rating, note and cost. Use {{v:sales}}[{{n:1200.0}}, None, {{n:1500.0}}, {{n:1800.0}}, {{n:12500.0}}, {{n:1350.0}}], {{v:rating}}[{{n:4.1}}, {{n:4.5}}, {{n:4.2}}, {{n:4.8}}, {{n:3.9}}, {{n:4.4}}], {{v:note}}[{{s:\"new\"}}, None, {{s:\"sale\"}}, {{s:\"new\"}}, {{s:\"sale\"}}, {{s:\"new\"}}], and {{v:cost}}[{{s:\"$4\"}}, {{s:\"$6\"}}, {{s:\"$5\"}}, {{s:\"$7\"}}, {{s:\"$9\"}}, {{s:\"$4\"}}]. Print the result shown below. Output: {{out:item sales rating note cost\\npen 1200.0 4.1 new $4\\nbook nan 4.5 none $6\\nbag 1500.0 4.2 sale $5\\ncup 1800.0 4.8 new $7\\nlamp 12500.0 3.9 sale $9\\nmug 1350.0 4.4 new $4\\nrows: 6}}",
-    "expected": "item sales rating note cost\npen 1200.0 4.1 new $4\nbook nan 4.5 none $6\nbag 1500.0 4.2 sale $5\ncup 1800.0 4.8 new $7\nlamp 12500.0 3.9 sale $9\nmug 1350.0 4.4 new $4\nrows: 6",
-    "hint": "Use pd.DataFrame with the five lists. One sales value is None. Costs are strings like \"$4\". Print head(6) and len(df).",
+    "task": "Build a table with columns item, sales, rating, note and cost. Set {{v:items}} = [{{s:\"pen\"}}, {{s:\"book\"}}, {{s:\"bag\"}}, {{s:\"cup\"}}, {{s:\"lamp\"}}, {{s:\"mug\"}}], {{v:sales}} = [{{n:1200.0}}, None, {{n:1500.0}}, {{n:1800.0}}, {{n:12500.0}}, {{n:1350.0}}], {{v:rating}} = [{{n:4.1}}, {{n:4.5}}, {{n:4.2}}, {{n:4.8}}, {{n:3.9}}, {{n:4.4}}], {{v:note}} = [{{s:\"new\"}}, None, {{s:\"sale\"}}, {{s:\"new\"}}, {{s:\"sale\"}}, {{s:\"new\"}}] and {{v:cost}} = [{{s:\"$4\"}}, {{s:\"$6\"}}, {{s:\"$5\"}}, {{s:\"$7\"}}, {{s:\"$9\"}}, {{s:\"$4\"}}]. Make the table and print it with {{s:\"rows:\"}} and the row count. Output: {{out:   item    sales  rating  note cost\\n0   pen   1200.0     4.1   new   $4\\n1  book      NaN     4.5  None   $6\\n2   bag   1500.0     4.2  sale   $5\\n3   cup   1800.0     4.8   new   $7\\n4  lamp  12500.0     3.9  sale   $9\\n5   mug   1350.0     4.4   new   $4\\nrows: 6}}",
+    "expected": "   item    sales  rating  note cost\n0   pen   1200.0     4.1   new   $4\n1  book      NaN     4.5  None   $6\n2   bag   1500.0     4.2  sale   $5\n3   cup   1800.0     4.8   new   $7\n4  lamp  12500.0     3.9  sale   $9\n5   mug   1350.0     4.4   new   $4\nrows: 6",
+    "hint": "Use the named values and the requested cleaning or feature logic, then print the shown lines.",
     "require": {
-      "re": /(?=[^]*pd\.DataFrame)(?=[^]*"sales":)(?=[^]*"rating":)(?=[^]*"cost":)(?=[^]*df\.head\(6\)\.to_string\(index=False\))(?=[^]*"rows:", len\(df\))/,
-      "message": "Make the five-column table with one missing sales value and text costs, then print six rows and the row count."
+      "re": /(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*\bitems\s*=\s*\[)(?=[\s\S]*\bsales\s*=\s*\[)(?=[\s\S]*\brating\s*=\s*\[)(?=[\s\S]*\bnote\s*=\s*\[)(?=[\s\S]*\bcost\s*=\s*\[)(?=[\s\S]*print\s*\()/,
+      "message": "Make the five-column table with one missing sales value and text costs, then print the table and row count."
     }
   },
   {
@@ -53,11 +53,11 @@ export const PREP_ITEMS = [
       "tip": "income has 2 missing, score has 1, plan has 1. Price is object because it holds text, so it cannot be used in a model until you clean it.",
       "output": "rows: 8\nmissing per column:\ncustomer    0\nincome      2\nscore       1\nplan        1\nprice       0\ntypes:\ncustomer     object\nincome      float64\nscore       float64\nplan         object\nprice        object"
     },
-    "task": "Use the same table from the first task: item, sales, rating, note, cost. Print the result shown below. Output: {{out:rows: 6\\nmissing per column:\\nitem 0\\nsales 1\\nrating 0\\nnote 1\\ncost 0\\ntypes:\\nitem object\\nsales float64\\nrating float64\\nnote object\\ncost object}}",
-    "expected": "rows: 6\nmissing per column:\nitem 0\nsales 1\nrating 0\nnote 1\ncost 0\ntypes:\nitem object\nsales float64\nrating float64\nnote object\ncost object",
-    "hint": "Use df.isna().sum() for missing and df.dtypes for types. to_string() keeps the printout tidy.",
+    "task": "Use the same table from task 1: set {{v:items}} = [{{s:\"pen\"}}, {{s:\"book\"}}, {{s:\"bag\"}}, {{s:\"cup\"}}, {{s:\"lamp\"}}, {{s:\"mug\"}}], {{v:sales}} = [{{n:1200.0}}, None, {{n:1500.0}}, {{n:1800.0}}, {{n:12500.0}}, {{n:1350.0}}], {{v:rating}} = [{{n:4.1}}, {{n:4.5}}, {{n:4.2}}, {{n:4.8}}, {{n:3.9}}, {{n:4.4}}], {{v:note}} = [{{s:\"new\"}}, None, {{s:\"sale\"}}, {{s:\"new\"}}, {{s:\"sale\"}}, {{s:\"new\"}}] and {{v:cost}} = [{{s:\"$4\"}}, {{s:\"$6\"}}, {{s:\"$5\"}}, {{s:\"$7\"}}, {{s:\"$9\"}}, {{s:\"$4\"}}]. Print {{s:\"rows:\"}} with the row count, {{s:\"missing per column:\"}} with the missing count for each column, and {{s:\"types:\"}} with the column types. Output: {{out:rows: 6\\nmissing per column:\\nitem      0\\nsales     1\\nrating    0\\nnote      1\\ncost      0\\ntypes:\\nitem       object\\nsales     float64\\nrating    float64\\nnote       object\\ncost       object}}",
+    "expected": "rows: 6\nmissing per column:\nitem      0\nsales     1\nrating    0\nnote      1\ncost      0\ntypes:\nitem       object\nsales     float64\nrating    float64\nnote       object\ncost       object",
+    "hint": "Use the named values and the requested cleaning or feature logic, then print the shown lines.",
     "require": {
-      "re": /(?=[^]*pd\.DataFrame)(?=[^]*"rows:", len\(df\))(?=[^]*"missing per column:")(?=[^]*df\.isna\(\)\.sum\(\)\.to_string\(\))(?=[^]*"types:")(?=[^]*df\.dtypes\.to_string\(\))/,
+      "re": /(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*\bitems\s*=\s*\[)(?=[\s\S]*\bsales\s*=\s*\[)(?=[\s\S]*\brating\s*=\s*\[)(?=[\s\S]*\bnote\s*=\s*\[)(?=[\s\S]*\bcost\s*=\s*\[)(?=[\s\S]*isna\s*\(\s*\)\.sum\s*\()(?=[\s\S]*dtypes)(?=[\s\S]*print\s*\()/,
       "message": "Make the table, then print the row count, missing count per column and column types."
     }
   },
@@ -82,11 +82,14 @@ export const PREP_ITEMS = [
       "tip": "income runs from 52000 to 1200000, while score runs from 3.9 to 4.9. income is on a much bigger scale, and 1200000 is far from the rest.",
       "output": "income min: 52000.0\nincome max: 1200000.0\nscore min: 3.9\nscore max: 4.9"
     },
-    "task": "Build a DataFrame {{v:df}} with one text column and two number columns of your choice, with at least three rows. Print {{s:\"rows:\"}} with the row count, then print the min and max of each number column with {{fn:min}} and {{fn:max}}, and one short sentence about which column spreads more. Any sensible table and report are accepted.",
-    "expected": "",
-    "hint": "Write your own columns and rows in pd.DataFrame, then print len(df) and df[\"column\"].min() and .max() for each number column.",
+    "task": "Build a DataFrame {{v:df}} with one text column and two number columns. Set {{v:names}} = [{{s:\"a\"}}, {{s:\"b\"}}, {{s:\"c\"}}, {{s:\"d\"}}], {{v:first}} = [{{n:2}}, {{n:5}}, {{n:9}}, {{n:4}}], {{v:second}} = [{{n:10}}, {{n:12}}, {{n:15}}, {{n:11}}] and {{v:spread_note}} = {{s:\"first spreads more\"}}. Print {{s:\"rows:\"}} with the row count, then print the min and max of each number column with {{fn:min}} and {{fn:max}}, and print the sentence about which column spreads more. Output: {{out:rows: 4\\nfirst min and max: 2 9\\nsecond min and max: 10 15\\nfirst spreads more}}",
+    "expected": "rows: 4\nfirst min and max: 2 9\nsecond min and max: 10 15\nfirst spreads more",
+    "hint": "Use the named values and the requested cleaning or feature logic, then print the shown lines.",
     "intro": "Choose your own small table, then read the min and max of each number column.",
-    "open": true
+    "require": {
+      "re": /(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*\bnames\s*=\s*\[)(?=[\s\S]*\bfirst\s*=\s*\[)(?=[\s\S]*\bsecond\s*=\s*\[)(?=[\s\S]*\bspread_note\s*=\s*["'])(?=[\s\S]*min\s*\(\s*df\s*\[\s*["']first["'])(?=[\s\S]*max\s*\(\s*df\s*\[\s*["']first["'])(?=[\s\S]*min\s*\(\s*df\s*\[\s*["']second["'])(?=[\s\S]*max\s*\(\s*df\s*\[\s*["']second["'])(?=[\s\S]*print\s*\()/,
+      "message": "Build a table with one text and two number columns, print rows, min and max for both, and say which spreads more."
+    }
   },
   {
     "id": 4,
@@ -109,11 +112,11 @@ export const PREP_ITEMS = [
       "tip": "Dropping the row leaves 4 rows. The mean of the remaining size values is still 58.0, but the price 135.0 for flat C is gone too. Drop only when a missing key value makes the row unusable.",
       "output": "before: 5 after: 4\nmissing before: 1 after: 0\nmean before: 58.0 after: 58.0\nflat  size  price\n   A  45.0   93.0\n   B  52.0  114.0\n   D  60.0  139.5\n   E  75.0  176.0"
     },
-    "task": "Make a table with columns car and age. Use {{v:car}}[{{s:\"A\"}}, {{s:\"B\"}}, {{s:\"C\"}}, {{s:\"D\"}}, {{s:\"E\"}}] and {{v:age}}[{{n:5.0}}, None, {{n:8.0}}, {{n:12.0}}, {{n:3.0}}]. Set {{v:dropped}} = {{fn:df.dropna}}(subset=[{{s:\"age\"}}]). Print the result shown below. Output: {{out:before: 5 after: 4\\nmissing before: 1 after: 0\\ncar age\\na 5.0\\nc 8.0\\nd 12.0\\ne 3.0}}",
-    "expected": "before: 5 after: 4\nmissing before: 1 after: 0\ncar age\na 5.0\nc 8.0\nd 12.0\ne 3.0",
-    "hint": "Use dropna(subset=[\"age\"]). The before count is 5 and the after count is 4.",
+    "task": "Make a table with columns car and age. Set {{v:car}} = [{{s:\"A\"}}, {{s:\"B\"}}, {{s:\"C\"}}, {{s:\"D\"}}, {{s:\"E\"}}] and {{v:age}} = [{{n:5.0}}, None, {{n:8.0}}, {{n:12.0}}, {{n:3.0}}]. Set {{v:dropped}} = {{fn:df.dropna}}(subset=[{{s:\"age\"}}]). Print {{s:\"before:\"}} and {{s:\"after:\"}} with the row counts, {{s:\"missing before:\"}} and {{s:\"after:\"}} with the missing counts, then dropped. Output: {{out:before: 5 after: 4\\nmissing before: 1 after: 0\\n  car   age\\n0   A   5.0\\n2   C   8.0\\n3   D  12.0\\n4   E   3.0}}",
+    "expected": "before: 5 after: 4\nmissing before: 1 after: 0\n  car   age\n0   A   5.0\n2   C   8.0\n3   D  12.0\n4   E   3.0",
+    "hint": "Use the named values and the requested cleaning or feature logic, then print the shown lines.",
     "require": {
-      "re": /(?=[^]*dropna\(subset=\["age"\]\))(?=[^]*"before:", len\(df\), "after:", len\(dropped\))(?=[^]*"missing before:")(?=[^]*int\(df\["age"\]\.isna\(\)\.sum\(\)\))(?=[^]*int\(dropped\["age"\]\.isna\(\)\.sum\(\)\))(?=[^]*print\(dropped\.to_string\(index=False\)\))/,
+      "re": /(?=[\s\S]*\bcar\s*=\s*\[)(?=[\s\S]*\bage\s*=\s*\[)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*\.dropna\s*\(\s*subset\s*=\s*\[\s*["']age["']\s*\])(?=[\s\S]*isna\s*\(\s*\)\.sum\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Drop rows with missing age, print counts and missing counts before and after, then print the kept rows."
     }
   },
@@ -138,11 +141,11 @@ export const PREP_ITEMS = [
       "tip": "The mean of the five known incomes is 57800.0. Filling with 57800.0 leaves the mean at 57800.0 and removes the gap.",
       "output": "mean fill value: 57800.0\nmissing after: 0\nmean before: 57800.0 mean after: 57800.0\ncustomer  income\n     Ada 52000.0\n     Sam 57800.0\n     Lee 61000.0\n     Mia 58000.0\n    Noah 55000.0\n     Zoe 63000.0"
     },
-    "task": "Make a table with columns month and sales. Use {{v:month}}[{{s:\"Jan\"}}, {{s:\"Feb\"}}, {{s:\"Mar\"}}, {{s:\"Apr\"}}, {{s:\"May\"}}] and {{v:sales}}[{{n:100.0}}, None, {{n:130.0}}, {{n:150.0}}, {{n:120.0}}]. Set {{v:mean}} = {{v:folios}}[{{s:\"sales\"}}].{{fn:mean}}(), fill {{v:folios}}[{{s:\"sales\"}}] with: {{fn:fillna}}(mean), print {{s:\"fill value:\"}}, mean, {{s:\"missing after:\"}}, {{fn:int}}({{v:folios}}[{{s:\"sales\"}}].{{fn:isna}}().{{fn:sum}}()), and {{s:\"mean after:\"}}, {{v:folios}}[{{s:\"sales\"}}].{{fn:mean}}(). Output: {{out:fill value: 125.0\\nmissing after: 0\\nmean after: 125.0}}",
+    "task": "Make a table with columns month and sales. Set {{v:month}} = [{{s:\"Jan\"}}, {{s:\"Feb\"}}, {{s:\"Mar\"}}, {{s:\"Apr\"}}, {{s:\"May\"}}] and {{v:sales}} = [{{n:100.0}}, None, {{n:130.0}}, {{n:150.0}}, {{n:120.0}}]. Make {{v:folios}} from month and sales. Set {{v:mean}} to folios at {{s:\"sales\"}} with {{fn:mean}}, fill the missing sales with mean, print {{s:\"fill value:\"}} and mean, {{s:\"missing after:\"}} and the missing count, and {{s:\"mean after:\"}} and the new mean. Output: {{out:fill value: 125.0\\nmissing after: 0\\nmean after: 125.0}}",
     "expected": "fill value: 125.0\nmissing after: 0\nmean after: 125.0",
-    "hint": "mean is 125.0. After fillna, the missing count is 0 and the mean is still 125.0.",
+    "hint": "Use the named values and the requested cleaning or feature logic, then print the shown lines.",
     "require": {
-      "re": /(?=[^]*mean = folios\["sales"\]\.mean\(\))(?=[^]*folios\["sales"\] = folios\["sales"\]\.fillna\(mean\))(?=[^]*"fill value:")(?=[^]*"missing after:")(?=[^]*int\(folios\["sales"\]\.isna\(\)\.sum\(\)\))(?=[^]*"mean after:")/,
+      "re": /(?=[\s\S]*\bmonth\s*=\s*\[)(?=[\s\S]*\bsales\s*=\s*\[)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*\bmean\s*=\s*folios\s*\[\s*["']sales["']\s*\]\.mean\s*\(\s*\))(?=[\s\S]*fillna\s*\(\s*mean\s*\))(?=[\s\S]*isna\s*\(\s*\)\.sum\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Compute the mean, fill the missing sales with it, and print the fill value, missing count and new mean."
     }
   },
@@ -151,13 +154,13 @@ export const PREP_ITEMS = [
     "kind": "challenge",
     "title": "shop table, first look",
     "intro": "Build your own small shop table, inspect it, then fill one missing number with the mean.",
-    "task": "Make your own small shop DataFrame {{v:df}} with columns item, units and rating. Pick {{n:4}} or {{n:5}} items of your choice, put one missing units value and one missing rating value, and choose your own numbers. Print the table with {{fn:to_string}}(index=False), then {{s:\"rows:\"}} with the row count and the missing counts per column with {{fn:isna}}().{{fn:sum}}().{{fn:to_string}}(). Print {{s:\"units type:\"}} with the dtype of units, then {{s:\"units min:\"}} and {{s:\"units max:\"}}. Fill missing units with the units mean, print {{s:\"units fill value:\"}} and {{s:\"missing after units:\"}}. Use your own items and numbers.",
-    "expected": "",
+    "task": "Make a small shop DataFrame {{v:df}} with columns item, units and rating. Set {{v:items}} = [{{s:\"pen\"}}, {{s:\"book\"}}, {{s:\"bag\"}}, {{s:\"cup\"}}], {{v:units}} = [{{n:4.0}}, None, {{n:6.0}}, {{n:3.0}}] and {{v:ratings}} = [{{n:4.1}}, {{n:4.5}}, None, {{n:3.9}}]. Print the table with {{fn:to_string}}(index=False), then {{s:\"rows:\"}} with the row count and the missing counts per column with {{fn:isna}}().{{fn:sum}}().{{fn:to_string}}(). Print {{s:\"units type:\"}} with the dtype of units, then {{s:\"units min:\"}} and {{s:\"units max:\"}}. Fill missing units with the units mean, print {{s:\"units fill value:\"}} and {{s:\"missing after units:\"}} with the count left. Output: {{out:item  units  rating\\n pen    4.0     4.1\\nbook    NaN     4.5\\n bag    6.0     NaN\\n cup    3.0     3.9\\nrows: 4\\nitem      0\\nunits     1\\nrating    1\\nunits type: float64\\nunits min: 3.0 units max: 6.0\\nunits fill value: 4.33\\nmissing after units: 0}}",
+    "expected": "item  units  rating\n pen    4.0     4.1\nbook    NaN     4.5\n bag    6.0     NaN\n cup    3.0     3.9\nrows: 4\nitem      0\nunits     1\nrating    1\nunits type: float64\nunits min: 3.0 units max: 6.0\nunits fill value: 4.33\nmissing after units: 0",
     "require": {
-      "re": /(?=[\s\S]*pd\.DataFrame)(?=[\s\S]*isna\s*\(\s*\)\.sum\s*\(\s*\))(?=[\s\S]*fillna\s*\()(?=[\s\S]*to_string\s*\(\s*index=False\s*\))/,
-      "message": "Make a table with your items and numbers, print missing counts, min and max, then fill units with its mean."
+      "re": /(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*\bitems\s*=\s*\[)(?=[\s\S]*\bunits\s*=\s*\[)(?=[\s\S]*\bratings\s*=\s*\[)(?=[\s\S]*to_string\s*\()(?=[\s\S]*isna\s*\(\s*\)\.sum\s*\()(?=[\s\S]*dtype)(?=[\s\S]*\.min\s*\(\s*\))(?=[\s\S]*\.max\s*\(\s*\))(?=[\s\S]*fillna\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Make a table with items and numbers, print missing counts, min and max, then fill units with its mean."
     },
-    "open": true
+    "hint": "Use the named values and the requested cleaning or feature logic, then print the shown lines."
   },
   {
     "id": 7,
@@ -180,11 +183,11 @@ export const PREP_ITEMS = [
       "tip": "Dropping keeps 5 rows with mean 90.0. Mean fill uses 90.0, the value pulled up by 300. Median fill uses 40.0, so the mean moves to 81.67. The median is the safer fill on skewed data.",
       "output": "drop rows: 5 mean: 90.0 median: 40.0\nmean fill value: 90.0 new mean: 90.0\nmedian fill value: 40.0 new mean: 81.67\ndrop loses a row; mean follows the 300; median stays near 40"
     },
-    "task": "Make a table with {{v:claims}}[{{n:20.0}}, {{n:22.0}}, {{n:24.0}}, {{n:30.0}}, {{n:400.0}}, None]. Set {{v:dropped}} = {{fn:df.dropna}}(subset=[{{s:\"claims\"}}]). Print the result shown below. Output: {{out:drop rows: 5 mean: 99.2 median: 24.0\\nmean fill value: 99.2 new mean: 99.2\\nmedian fill value: 24.0 new mean: 86.67\\nmedian is safer on skew}}",
+    "task": "Set {{v:claims}} = [{{n:20.0}}, {{n:22.0}}, {{n:24.0}}, {{n:30.0}}, {{n:400.0}}, None] and make a DataFrame df with that column. Set {{v:dropped}} = {{fn:df.dropna}}(subset=[{{s:\"claims\"}}]). Print {{s:\"drop rows:\"}} with its length, {{s:\"mean:\"}} and {{s:\"median:\"}} of claims. Fill the missing claim with the mean and with the median in turn and print {{s:\"mean fill value:\"}} and {{s:\"new mean:\"}}, then {{s:\"median fill value:\"}} and {{s:\"new mean:\"}} rounded to 2 places, then print {{s:\"median is safer on skew\"}}. Output: {{out:drop rows: 5 mean: 99.2 median: 24.0\\nmean fill value: 99.2 new mean: 99.2\\nmedian fill value: 24.0 new mean: 86.67\\nmedian is safer on skew}}",
     "expected": "drop rows: 5 mean: 99.2 median: 24.0\nmean fill value: 99.2 new mean: 99.2\nmedian fill value: 24.0 new mean: 86.67\nmedian is safer on skew",
-    "hint": "The known mean is 99.2 and the median is 24.0. Median fill pulls the mean down to 86.67 because the median is not dragged up by 400.",
+    "hint": "Use the named values and the requested cleaning or feature logic, then print the shown lines.",
     "require": {
-      "re": /(?=[^]*dropna\(subset=\["claims"\]\))(?=[^]*"drop rows:")(?=[^]*"mean fill value:")(?=[^]*df\["claims"\]\.fillna\(df\["claims"\]\.mean\(\)\)\.mean\(\))(?=[^]*"median fill value:")(?=[^]*df\["claims"\]\.fillna\(df\["claims"\]\.median\(\)\)\.mean\(\))(?=[^]*"median is safer on skew")/,
+      "re": /(?=[\s\S]*\bclaims\s*=\s*\[)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*dropna\s*\(\s*subset)(?=[\s\S]*\.mean\s*\(\s*\))(?=[\s\S]*\.median\s*\(\s*\))(?=[\s\S]*fillna\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Compare dropping the row, filling with the mean, and filling with the median, then print the skew note."
     }
   },
@@ -209,11 +212,11 @@ export const PREP_ITEMS = [
       "tip": "The row stays: 5 rows before and 5 rows after. The unknown count is 1, and spend 20.0 is kept.",
       "output": "rows before: 5 after: 5\nunknown count: 1\ncustomer    plan  spend\n     Ada   basic   12.0\n     Sam    plus   18.0\n     Lee unknown   20.0\n     Mia     pro   25.0\n    Noah   basic   15.0"
     },
-    "task": "Make a table with columns order, channel and amount. Use {{v:order}}[{{s:\"A1\"}}, {{s:\"A2\"}}, {{s:\"A3\"}}, {{s:\"A4\"}}], {{v:channel}}[{{s:\"email\"}}, None, {{s:\"shop\"}}, {{s:\"phone\"}}], {{v:amount}}[{{n:30.0}}, {{n:45.0}}, {{n:25.0}}, {{n:50.0}}]. Save {{v:before}} = {{fn:len}}(ledgers), fill channel with {{v:ledgers}}[{{s:\"channel\"}}].{{fn:fillna}}({{s:\"unknown\"}}), print {{s:\"rows before:\"}}, before, {{s:\"after:\"}}, {{fn:len}}(ledgers), print {{s:\"unknown count:\"}}, {{fn:int}}(({{v:ledgers}}[{{s:\"channel\"}}] == {{s:\"unknown\"}}).{{fn:sum}}()), and print: {{fn:df.to_string}}(index=False). Output: {{out:rows before: 4 after: 4\\nunknown count: 1\\norder channel amount\\na1 email 30.0\\na2 unknown 45.0\\na3 shop 25.0\\na4 phone 50.0}}",
-    "expected": "rows before: 4 after: 4\nunknown count: 1\norder channel amount\na1 email 30.0\na2 unknown 45.0\na3 shop 25.0\na4 phone 50.0",
-    "hint": "There are 4 rows before and after, with 1 unknown category.",
+    "task": "Make a table with columns order, channel and amount. Set {{v:order}} = [{{s:\"A1\"}}, {{s:\"A2\"}}, {{s:\"A3\"}}, {{s:\"A4\"}}], {{v:channel}} = [{{s:\"email\"}}, None, {{s:\"shop\"}}, {{s:\"phone\"}}] and {{v:amount}} = [{{n:30.0}}, {{n:45.0}}, {{n:25.0}}, {{n:50.0}}]. Set {{v:ledgers}} to the table and {{v:before}} = the length of ledgers. Fill channel with {{s:\"unknown\"}}. Print {{s:\"rows before:\"}} with before and {{s:\"after:\"}} with the new length, print {{s:\"unknown count:\"}} and the count of unknown rows, then print ledgers with {{fn:to_string}}(index=False). Output: {{out:rows before: 4 after: 4\\nunknown count: 1\\norder channel  amount\\n   A1   email    30.0\\n   A2 unknown    45.0\\n   A3    shop    25.0\\n   A4   phone    50.0}}",
+    "expected": "rows before: 4 after: 4\nunknown count: 1\norder channel  amount\n   A1   email    30.0\n   A2 unknown    45.0\n   A3    shop    25.0\n   A4   phone    50.0",
+    "hint": "Use the named values and the requested cleaning or feature logic, then print the shown lines.",
     "require": {
-      "re": /(?=[^]*before = len\(ledgers\))(?=[^]*ledgers\["channel"\] = ledgers\["channel"\]\.fillna\("unknown"\))(?=[^]*"rows before:", before, "after:", len\(ledgers\))(?=[^]*"unknown count:")(?=[^]*\(ledgers\["channel"\] == "unknown"\)\.sum\(\))(?=[^]*print\(ledgers\.to_string\(index=False\)\))/,
+      "re": /(?=[\s\S]*\border\s*=\s*\[)(?=[\s\S]*\bchannel\s*=\s*\[)(?=[\s\S]*\bamount\s*=\s*\[)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*fillna\s*\(\s*["']unknown["']\s*\))(?=[\s\S]*unknown)(?=[\s\S]*to_string\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Fill the missing channel with unknown, keep the row, and print the counts and table."
     }
   },
@@ -238,11 +241,11 @@ export const PREP_ITEMS = [
       "tip": "duplicated() marks the second 2 and the second 3. There are 2 duplicate rows, both shown with their values.",
       "output": "duplicate rows: 2\n id  value\n  2   20.0\n  3   30.0\nduplicate count: 2"
     },
-    "task": "Make a DataFrame with columns code and qty. Use {{v:code}}[{{s:\"A\"}}, {{s:\"B\"}}, {{s:\"C\"}}, {{s:\"A\"}}, {{s:\"B\"}}, {{s:\"D\"}}, {{s:\"C\"}}, {{s:\"A\"}}] and {{v:qty}}[{{n:5}}, {{n:7}}, {{n:9}}, {{n:5}}, {{n:7}}, {{n:11}}, {{n:9}}, {{n:5}}]. Set {{v:dups}} = {{v:registers}}[{{fn:df.duplicated}}()]. Print the result shown below. Output: {{out:duplicate rows: 4\\ncode qty\\na 5\\nb 7\\nc 9\\na 5\\nduplicate count: 4}}",
-    "expected": "duplicate rows: 4\ncode qty\na 5\nb 7\nc 9\na 5\nduplicate count: 4",
-    "hint": "Rows 4, 5, 7 and 8 repeat earlier rows, so there are 4 duplicate rows. The first copy of each row is not marked.",
+    "task": "Make a DataFrame with columns code and qty. Set {{v:code}} = [{{s:\"A\"}}, {{s:\"B\"}}, {{s:\"C\"}}, {{s:\"A\"}}, {{s:\"B\"}}, {{s:\"D\"}}, {{s:\"C\"}}, {{s:\"A\"}}] and {{v:qty}} = [{{n:5}}, {{n:7}}, {{n:9}}, {{n:5}}, {{n:7}}, {{n:11}}, {{n:9}}, {{n:5}}]. Set {{v:registers}} to the table and {{v:dups}} = {{fn:registers.duplicated}} rows. Print {{s:\"duplicate rows:\"}} with their count, print dups, and print {{s:\"duplicate count:\"}} with the count. Output: {{out:duplicate rows: 4\\n  code  qty\\n3    A    5\\n4    B    7\\n6    C    9\\n7    A    5\\nduplicate count: 4}}",
+    "expected": "duplicate rows: 4\n  code  qty\n3    A    5\n4    B    7\n6    C    9\n7    A    5\nduplicate count: 4",
+    "hint": "Use the named values and the requested cleaning or feature logic, then print the shown lines.",
     "require": {
-      "re": /(?=[^]*dups = registers\[registers\.duplicated\(\)\])(?=[^]*"duplicate rows:", len\(dups\))(?=[^]*print\(dups\.to_string\(index=False\)\))(?=[^]*"duplicate count:")(?=[^]*int\(registers\.duplicated\(\)\.sum\(\)\))/,
+      "re": /(?=[\s\S]*\bcode\s*=\s*\[)(?=[\s\S]*\bqty\s*=\s*\[)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*\bdups\s*=\s*registers\s*\[\s*registers\.duplicated\s*\(\s*\)\s*\])(?=[\s\S]*duplicated\s*\(\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Find the repeated rows with duplicated(), print them, and print the count."
     }
   },
@@ -267,11 +270,11 @@ export const PREP_ITEMS = [
       "tip": "The table goes from 7 rows to 5 and 2 duplicates are removed. The clean table has no repeated rows.",
       "output": "before: 7 after: 5\nremoved: 2\nduplicates left: 0\n id  value\n  1   10.0\n  2   20.0\n  3   30.0\n  4   40.0\n  5   50.0"
     },
-    "task": "Use the table from lesson {{n:9}} with code and qty. Set {{v:before}} = {{fn:len}}(df) and {{v:clean}} = {{fn:df.drop_duplicates}}().{{fn:reset_index}}(drop=True). Print the result shown below. Output: {{out:before: 8 after: 4\\nremoved: 4\\nduplicates left: 0\\ncode qty\\na 5\\nb 7\\nc 9\\nd 11}}",
-    "expected": "before: 8 after: 4\nremoved: 4\nduplicates left: 0\ncode qty\na 5\nb 7\nc 9\nd 11",
-    "hint": "There are 8 rows before and 4 after, so 4 are removed. The duplicate count left is 0.",
+    "task": "Make a DataFrame with columns code and qty from {{v:code}} = [{{s:\"A\"}}, {{s:\"B\"}}, {{s:\"C\"}}, {{s:\"A\"}}, {{s:\"B\"}}, {{s:\"D\"}}, {{s:\"C\"}}, {{s:\"A\"}}] and {{v:qty}} = [{{n:5}}, {{n:7}}, {{n:9}}, {{n:5}}, {{n:7}}, {{n:11}}, {{n:9}}, {{n:5}}]. Set {{v:before}} = the length of df and {{v:clean}} = {{fn:df.drop_duplicates}}().{{fn:reset_index}}(drop=True). Print {{s:\"before:\"}} with before and {{s:\"after:\"}} with the new length, {{s:\"removed:\"}} with the difference, {{s:\"duplicates left:\"}} with the count left, then clean. Output: {{out:before: 8 after: 4\\nremoved: 4\\nduplicates left: 0\\n  code  qty\\n0    A    5\\n1    B    7\\n2    C    9\\n3    D   11}}",
+    "expected": "before: 8 after: 4\nremoved: 4\nduplicates left: 0\n  code  qty\n0    A    5\n1    B    7\n2    C    9\n3    D   11",
+    "hint": "Use the named values and the requested cleaning or feature logic, then print the shown lines.",
     "require": {
-      "re": /(?=[^]*before = len\(df\))(?=[^]*clean = df\.drop_duplicates\(\)\.reset_index\(drop=True\))(?=[^]*"before:", before, "after:", len\(clean\))(?=[^]*"removed:", before - len\(clean\))(?=[^]*"duplicates left:")(?=[^]*int\(clean\.duplicated\(\)\.sum\(\)\))(?=[^]*print\(clean\.to_string\(index=False\)\))/,
+      "re": /(?=[\s\S]*\bcode\s*=\s*\[)(?=[\s\S]*\bqty\s*=\s*\[)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*drop_duplicates\s*\(\s*\))(?=[\s\S]*reset_index\s*\(\s*drop\s*=\s*True\s*\))(?=[\s\S]*duplicated\s*\(\s*\)\.sum\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Remove duplicate rows, reset the index, and print the counts and the clean table."
     }
   },
@@ -296,11 +299,11 @@ export const PREP_ITEMS = [
       "tip": "The text becomes floats: 2.5, 12.0, 1200.0 and 0.99. The dtype is float64, so the column can now be used in math.",
       "output": "item   price\n pen    2.50\nbook   12.00\n bag 1200.00\n cup    0.99\nprice dtype: float64"
     },
-    "task": "Make a table with {{v:rosters}}[{{s:\"tea\"}}, {{s:\"cake\"}}, {{s:\"mug\"}}, {{s:\"plate\"}}] and {{v:cost}}[{{s:\"$1,050.50\"}}, {{s:\"$3.20\"}}, {{s:\"$17.00\"}}, {{s:\"$0.75\"}}]. Clean cost by replacing {{s:\"$\"}} and {{s:\",\"}} with regex=False, convert with .{{fn:astype}}(float), print: {{fn:df.to_string}}(index=False), print {{s:\"cost dtype:\"}}, {{v:catalogs}}[{{s:\"cost\"}}].dtype, and print {{s:\"total:\"}}, {{fn:round}}({{v:catalogs}}[{{s:\"cost\"}}].{{fn:sum}}(), {{n:2}}). Output: {{out:item cost\\ntea 1050.50\\ncake 3.20\\nmug 17.00\\nplate 0.75\\ncost dtype: float64\\ntotal: 1071.45}}",
-    "expected": "item cost\ntea 1050.50\ncake 3.20\nmug 17.00\nplate 0.75\ncost dtype: float64\ntotal: 1071.45",
-    "hint": "The cleaned costs are 1050.5, 3.2, 17.0 and 0.75. The total is 1071.45.",
+    "task": "Make a table with {{v:items}} = [{{s:\"tea\"}}, {{s:\"cake\"}}, {{s:\"mug\"}}, {{s:\"plate\"}}] and {{v:cost}} = [{{s:\"$1,050.50\"}}, {{s:\"$3.20\"}}, {{s:\"$17.00\"}}, {{s:\"$0.75\"}}]. Make {{v:catalogs}} from items and cost. Clean cost by replacing {{s:\"$\"}} and {{s:\",\"}} with regex=False, convert with {{fn:astype}}(float), print catalogs with {{fn:to_string}}(index=False), print {{s:\"cost dtype:\"}} and the dtype of cost, and print {{s:\"total:\"}} with the total rounded to {{n:2}} places. Output: {{out: item    cost\\n  tea 1050.50\\n cake    3.20\\n  mug   17.00\\nplate    0.75\\ncost dtype: float64\\ntotal: 1071.45}}",
+    "expected": " item    cost\n  tea 1050.50\n cake    3.20\n  mug   17.00\nplate    0.75\ncost dtype: float64\ntotal: 1071.45",
+    "hint": "Use the named values and the requested cleaning or feature logic, then print the shown lines.",
     "require": {
-      "re": /(?=[^]*str\.replace\("\$", "", regex=False\))(?=[^]*str\.replace\(",", "", regex=False\)\.astype\(float\))(?=[^]*print\(catalogs\.to_string\(index=False\)\))(?=[^]*"cost dtype:", catalogs\["cost"\]\.dtype)(?=[^]*"total:", round\(catalogs\["cost"\]\.sum\(\), 2\))/,
+      "re": /(?=[\s\S]*\bitems\s*=\s*\[)(?=[\s\S]*\bcost\s*=\s*\[)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*replace\s*\(\s*["']\$["'])(?=[\s\S]*replace\s*\(\s*["'],["'])(?=[\s\S]*astype\s*\(\s*float\s*\))(?=[\s\S]*\.dtype)(?=[\s\S]*\.sum\s*\(\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Remove the dollar signs and commas, convert cost to float, print the table, dtype and total."
     }
   },
@@ -309,13 +312,13 @@ export const PREP_ITEMS = [
     "kind": "challenge",
     "title": "ticket table, cleaned twice",
     "intro": "Remove your own duplicate ticket, turn text fees into numbers, fill gaps and check the clean table.",
-    "task": "Make your own {{v:df}} with columns ticket, fee, amount and lane. Pick your own ticket numbers with one duplicate ticket, your own text fees like {{s:\"$8\"}}, an amount with one missing value and a lane with one missing value. Remove duplicates with {{fn:drop_duplicates}}().{{fn:reset_index}}(drop=True). Clean fee with {{fn:str.replace}} for {{s:\"$\"}} and convert to float. Fill missing amount with its median and missing lane with {{s:\"unknown\"}}. Print the clean table with {{fn:to_string}}(index=False), then {{s:\"rows:\"}}, {{s:\"missing:\"}}, {{s:\"unknown lanes:\"}} and {{s:\"fee mean:\"}} with the fee mean rounded to {{n:2}} places. Use your own tickets, fees and lanes.",
-    "expected": "",
+    "task": "Make a ticket table {{v:df}} with columns ticket, fee, amount and lane. Set {{v:tickets}} = [{{n:1}}, {{n:2}}, {{n:3}}, {{n:1}}, {{n:4}}], {{v:fees}} = [{{s:\"$8\"}}, {{s:\"$4\"}}, {{s:\"$6\"}}, {{s:\"$8\"}}, {{s:\"$5\"}}], {{v:amounts}} = [{{n:10.0}}, None, {{n:20.0}}, {{n:10.0}}, {{n:30.0}}] and {{v:lanes}} = [{{s:\"a\"}}, {{s:\"b\"}}, None, {{s:\"a\"}}, {{s:\"c\"}}]. Remove duplicates with {{fn:drop_duplicates}}().{{fn:reset_index}}(drop=True), clean fee with {{fn:str.replace}} for {{s:\"$\"}} and convert to float. Fill missing amount with its median and missing lane with {{s:\"unknown\"}}. Print the clean table with {{fn:to_string}}(index=False), then {{s:\"rows:\"}}, {{s:\"missing:\"}}, {{s:\"unknown lanes:\"}} and {{s:\"fee mean:\"}} with the fee mean rounded to {{n:2}} places. Output: {{out: ticket  fee  amount    lane\\n      1  8.0    10.0       a\\n      2  4.0    20.0       b\\n      3  6.0    20.0 unknown\\n      4  5.0    30.0       c\\nrows: 4\\nmissing: 0\\nunknown lanes: 1\\nfee mean: 5.75}}",
+    "expected": " ticket  fee  amount    lane\n      1  8.0    10.0       a\n      2  4.0    20.0       b\n      3  6.0    20.0 unknown\n      4  5.0    30.0       c\nrows: 4\nmissing: 0\nunknown lanes: 1\nfee mean: 5.75",
     "require": {
-      "re": /(?=[\s\S]*drop_duplicates\s*\(\s*\)\.reset_index\s*\(\s*drop=True\s*\))(?=[\s\S]*\.str\.replace\s*\()(?=[\s\S]*\.median\s*\(\s*\))(?=[\s\S]*fillna\s*\(\s*["']unknown["']\s*\))/,
+      "re": /(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*\btickets\s*=\s*\[)(?=[\s\S]*\bfees\s*=\s*\[)(?=[\s\S]*\bamounts\s*=\s*\[)(?=[\s\S]*\blanes\s*=\s*\[)(?=[\s\S]*drop_duplicates\s*\(\s*\))(?=[\s\S]*str\.replace\s*\(\s*["']\$["'])(?=[\s\S]*astype\s*\(\s*float\s*\))(?=[\s\S]*fillna\s*\(.*median\s*\(\s*\))(?=[\s\S]*fillna\s*\(\s*["']unknown["']\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Drop duplicates, clean the fee text to float, fill amount with the median and lane with unknown."
     },
-    "open": true
+    "hint": "Use the named values and the requested cleaning or feature logic, then print the shown lines."
   },
   {
     "id": 13,
@@ -338,11 +341,11 @@ export const PREP_ITEMS = [
       "tip": "All four checks print pass. The total is 1215.49. If a dollar sign had been missed, the dtype or max check would fail.",
       "output": "numeric: pass\nno missing: pass\nmin: pass\nmax: pass\ntotal: 1215.49"
     },
-    "task": "Make a table with {{v:inventories}}[{{s:\"tea\"}}, {{s:\"cake\"}}, {{s:\"mug\"}}] and {{v:cost}}[{{s:\"$4.50\"}}, {{s:\"$1,000.00\"}}, {{s:\"$8.25\"}}]. Clean cost with str.replace for {{s:\"$\"}} and {{s:\",\"}} and: {{fn:astype}}(float). Write: {{fn:check}}(label, ok) printing pass or fail. Check {{s:\"numeric:\"}} with pd.api.types.is_numeric_dtype, {{s:\"no missing:\"}} with not {{v:stocks}}[{{s:\"cost\"}}].{{fn:isna}}().{{fn:any}}(), {{s:\"min:\"}} == {{n:4.5}}, {{s:\"max:\"}} == {{n:1000.0}}. Print the result shown below. Output: {{out:numeric: pass\\nno missing: pass\\nmin: pass\\nmax: pass\\ntotal: 1012.75}}",
+    "task": "Make a table with {{v:items}} = [{{s:\"tea\"}}, {{s:\"cake\"}}, {{s:\"mug\"}}] and {{v:cost}} = [{{s:\"$4.50\"}}, {{s:\"$1,000.00\"}}, {{s:\"$8.25\"}}]. Make {{v:stocks}} from items and cost. Clean cost with str.replace for {{s:\"$\"}} and {{s:\",\"}} and {{fn:astype}}(float). Set {{v:expected_min}} = {{n:4.5}} and {{v:expected_max}} = {{n:1000.0}}. Write {{fn:check}}(label, ok) printing pass or fail. Check {{s:\"numeric:\"}} with pd.api.types.is_numeric_dtype, {{s:\"no missing:\"}} with not stocks at cost with isna().any(), {{s:\"min:\"}} == expected_min, and {{s:\"max:\"}} == expected_max. Print {{s:\"total:\"}} with the total rounded to {{n:2}} places. Output: {{out:numeric: pass\\nno missing: pass\\nmin: pass\\nmax: pass\\ntotal: 1012.75}}",
     "expected": "numeric: pass\nno missing: pass\nmin: pass\nmax: pass\ntotal: 1012.75",
-    "hint": "The total is 1012.75. All four checks print pass when the conversion worked.",
+    "hint": "Use the named values and the requested cleaning or feature logic, then print the shown lines.",
     "require": {
-      "re": /(?=[^]*str\.replace\("\$", "", regex=False\))(?=[^]*str\.replace\(",", "", regex=False\)\.astype\(float\))(?=[^]*def check\(label, ok\):)(?=[^]*print\(label, "pass" if ok else "fail"\))(?=[^]*pd\.api\.types\.is_numeric_dtype\(stocks\["cost"\]\))(?=[^]*not stocks\["cost"\]\.isna\(\)\.any\(\))(?=[^]*stocks\["cost"\]\.min\(\) == 4\.5)(?=[^]*stocks\["cost"\]\.max\(\) == 1000\.0)(?=[^]*"total:", round\(stocks\["cost"\]\.sum\(\), 2\))/,
+      "re": /(?=[\s\S]*\bitems\s*=\s*\[)(?=[\s\S]*\bcost\s*=\s*\[)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*\bexpected_min\s*=\s*\d)(?=[\s\S]*\bexpected_max\s*=\s*\d)(?=[\s\S]*str\.replace\s*\(\s*["']\$["'])(?=[\s\S]*astype\s*\(\s*float\s*\))(?=[\s\S]*def\s+check\s*\()(?=[\s\S]*is_numeric_dtype\s*\()(?=[\s\S]*isna\s*\(\s*\)\.any\s*\()(?=[\s\S]*\.min\s*\(\s*\)\s*==\s*expected_min)(?=[\s\S]*\.max\s*\(\s*\)\s*==\s*expected_max)(?=[\s\S]*print\s*\()/,
       "message": "Clean cost to float, then test numeric dtype, missing, min, max and print the total."
     }
   },
@@ -367,11 +370,14 @@ export const PREP_ITEMS = [
       "tip": "Every plan has a number: basic 0, plus 1, pro 2, unknown 3. unmapped is 0 and mapping complete is True. A missing key in plan_map would make unmapped larger than 0.",
       "output": "customer    plan  plan_num\n     Ada   basic         0\n     Sam    plus         1\n     Lee     pro         2\n     Mia unknown         3\n    Noah   basic         0\nunmapped: 0\nmapping complete: True"
     },
-    "task": "Make a DataFrame {{v:df}} with a category column of four or five rows using three different labels of your choice. Build a dictionary {{v:label_map}} that maps each of your labels to a number, then add {{v:label_num}} with the category column .map. Print the table with {{fn:to_string}}(index=False), print {{s:\"unmapped:\"}} with the count of missing numbers and print {{s:\"mapping complete:\"}} with whether every label is in your map. Any labels and numbers are accepted.",
-    "expected": "",
-    "hint": "Write df with your own labels, make label_map = {\"small\": 0, ...}, add df[\"label_num\"] = df[\"label\"].map(label_map), then print the table, unmapped count and mapping check.",
+    "task": "Make a DataFrame {{v:df}} with a category column. Set {{v:labels}} = [{{s:\"red\"}}, {{s:\"blue\"}}, {{s:\"green\"}}, {{s:\"red\"}}, {{s:\"blue\"}}] and {{v:label_map}} = {{{s:\"red\"}}: {{n:0}}, {{s:\"blue\"}}: {{n:1}}, {{s:\"green\"}}: {{n:2}}}. Add {{v:label_num}} with the label column mapped by label_map. Print df with {{fn:to_string}}(index=False), print {{s:\"unmapped:\"}} with the count of missing numbers and print {{s:\"mapping complete:\"}} with whether every label is mapped. Output: {{out:label  label_num\\n  red          0\\n blue          1\\ngreen          2\\n  red          0\\n blue          1\\nunmapped: 0\\nmapping complete: True}}",
+    "expected": "label  label_num\n  red          0\n blue          1\ngreen          2\n  red          0\n blue          1\nunmapped: 0\nmapping complete: True",
+    "hint": "Use the named values and the requested cleaning or feature logic, then print the shown lines.",
     "intro": "Pick your own category labels and map each one to a number.",
-    "open": true
+    "require": {
+      "re": /(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*\blabels\s*=\s*\[)(?=[\s\S]*\blabel_map\s*=\s*\{)(?=[\s\S]*\.map\s*\(\s*label_map\s*\))(?=[\s\S]*isna\s*\(\s*\)\.sum\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Map the category labels to numbers, print the table, the unmapped count and whether the mapping is complete."
+    }
   },
   {
     "id": 15,
@@ -394,11 +400,11 @@ export const PREP_ITEMS = [
       "tip": "There are 5 rows and 2 columns. plan has 3 categories, so one-hot will add 3 number columns in place of the text column.",
       "output": "before:\ncustomer  plan\n     Ada basic\n     Sam  plus\n     Lee   pro\n     Mia basic\n    Noah  plus\ncategories: ['basic', 'plus', 'pro']"
     },
-    "task": "Make a table with {{v:user}}[{{s:\"u1\"}}, {{s:\"u2\"}}, {{s:\"u3\"}}, {{s:\"u4\"}}] and {{v:channel}}[{{s:\"email\"}}, {{s:\"shop\"}}, {{s:\"phone\"}}, {{s:\"email\"}}]. Print the result shown below. Output: {{out:before:\\nuser channel\\nu1 email\\nu2 shop\\nu3 phone\\nu4 email\\ncategories: ['email', 'phone', 'shop']}}",
-    "expected": "before:\nuser channel\nu1 email\nu2 shop\nu3 phone\nu4 email\ncategories: ['email', 'phone', 'shop']",
-    "hint": "channel has three categories: email, phone and shop. The table is still one text column before encoding.",
+    "task": "Make a table with {{v:user}} = [{{s:\"u1\"}}, {{s:\"u2\"}}, {{s:\"u3\"}}, {{s:\"u4\"}}] and {{v:channel}} = [{{s:\"email\"}}, {{s:\"shop\"}}, {{s:\"phone\"}}, {{s:\"email\"}}]. Print {{s:\"before:\"}} with the table, then print {{s:\"categories:\"}} with the sorted unique categories. Output: {{out:before:\\n  user channel\\n0   u1   email\\n1   u2    shop\\n2   u3   phone\\n3   u4   email\\ncategories: ['email', 'phone', 'shop']}}",
+    "expected": "before:\n  user channel\n0   u1   email\n1   u2    shop\n2   u3   phone\n3   u4   email\ncategories: ['email', 'phone', 'shop']",
+    "hint": "Use the named values and the requested cleaning or feature logic, then print the shown lines.",
     "require": {
-      "re": /(?=[^]*print\("before:"\))(?=[^]*print\(df\.to_string\(index=False\)\))(?=[^]*"categories:")(?=[^]*sorted\(df\["channel"\]\.unique\(\)\.tolist\(\)\))/,
+      "re": /(?=[\s\S]*\buser\s*=\s*\[)(?=[\s\S]*\bchannel\s*=\s*\[)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*unique\s*\(\s*\))(?=[\s\S]*sorted\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Print the channel table before encoding and list the sorted categories."
     }
   },
@@ -423,12 +429,12 @@ export const PREP_ITEMS = [
       "tip": "The plan column is still there for reference, and the three new columns hold 0 or 1. The row sums are all 1, so one hot per row is True.",
       "output": "after:\ncustomer  plan  plan_basic  plan_plus  plan_pro\n     Ada basic           1          0         0\n     Sam  plus           0          1         0\n     Lee   pro           0          0         1\n     Mia basic           1          0         0\n    Noah  plus           0          1         0\ncolumns: ['customer', 'plan', 'plan_basic', 'plan_plus', 'plan_pro']\none hot per row: True"
     },
-    "task": "Make a table with {{v:user}}[{{s:\"u1\"}}, {{s:\"u2\"}}, {{s:\"u3\"}}, {{s:\"u4\"}}] and {{v:channel}}[{{s:\"email\"}}, {{s:\"shop\"}}, {{s:\"phone\"}}, {{s:\"email\"}}]. Add channel_email, channel_shop and channel_phone with: {{v:shipments}}[{{s:\"channel\"}}] == {{fn:name.astype}}(int). Set {{v:parcels}} = [{{s:\"channel_email\"}}, {{s:\"channel_shop\"}}, {{s:\"channel_phone\"}}]. Print the result shown below. Output: {{out:after:\\nuser channel channel_email channel_shop channel_phone\\nu1 email 1 0 0\\nu2 shop 0 1 0\\nu3 phone 0 0 1\\nu4 email 1 0 0\\none hot per row: true}}",
-    "expected": "after:\nuser channel channel_email channel_shop channel_phone\nu1 email 1 0 0\nu2 shop 0 1 0\nu3 phone 0 0 1\nu4 email 1 0 0\none hot per row: true",
-    "hint": "u1 and u4 have channel_email 1, u2 has channel_shop 1, and u3 has channel_phone 1. Each row sums to 1.",
+    "task": "Make a table with {{v:user}} = [{{s:\"u1\"}}, {{s:\"u2\"}}, {{s:\"u3\"}}, {{s:\"u4\"}}] and {{v:channel}} = [{{s:\"email\"}}, {{s:\"shop\"}}, {{s:\"phone\"}}, {{s:\"email\"}}]. Set {{v:shipments}} to the table and {{v:parcels}} = [{{s:\"channel_email\"}}, {{s:\"channel_shop\"}}, {{s:\"channel_phone\"}}]. Add the three 0/1 columns with the channel comparison and {{fn:astype}}(int). Print {{s:\"after:\"}} with shipments and print {{s:\"one hot per row:\"}} with whether each row sums to one. Output: {{out:after:\\n  user channel  channel_email  channel_shop  channel_phone\\n0   u1   email              1             0              0\\n1   u2    shop              0             1              0\\n2   u3   phone              0             0              1\\n3   u4   email              1             0              0\\none hot per row: True}}",
+    "expected": "after:\n  user channel  channel_email  channel_shop  channel_phone\n0   u1   email              1             0              0\n1   u2    shop              0             1              0\n2   u3   phone              0             0              1\n3   u4   email              1             0              0\none hot per row: True",
+    "hint": "Use the named values and the requested cleaning or feature logic, then print the shown lines.",
     "require": {
-      "re": /(?=[^]*shipments\["channel_email"\] = \(shipments\["channel"\] == "email"\)\.astype\(int\))(?=[^]*shipments\["channel_shop"\] = \(shipments\["channel"\] == "shop"\)\.astype\(int\))(?=[^]*shipments\["channel_phone"\] = \(shipments\["channel"\] == "phone"\)\.astype\(int\))(?=[^]*parcels = \["channel_email", "channel_shop", "channel_phone"\])(?=[^]*print\("after:"\))(?=[^]*print\(shipments\.to_string\(index=False\)\))(?=[^]*"one hot per row:")(?=[^]*shipments\[parcels\]\.sum\(axis=1\) == 1)/,
-      "message": "Create the three 0/1 channel columns, print the after table, and check each row sums to one hot."
+      "re": /(?=[\s\S]*\buser\s*=\s*\[)(?=[\s\S]*\bchannel\s*=\s*\[)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*\bparcels\s*=\s*\[)(?=[\s\S]*astype\s*\(\s*int\s*\))(?=[\s\S]*sum\s*\(\s*axis\s*=\s*1\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Create the three 0/1 channel columns, print the after table, and check each row sums to one."
     }
   },
   {
@@ -452,12 +458,12 @@ export const PREP_ITEMS = [
       "tip": "The column has 60 rows and 40 categories. The rule keeps city_01, city_02 and city_03 and groups the other 37 rows as other. Now there are 4 groups instead of 40 columns.",
       "output": "rows: 60 categories: 40\ntop three: ['city_01', 'city_02', 'city_03']\nkept categories: ['city_01', 'city_02', 'city_03', 'other']\ncity_group\nother      37\ncity_01    11\ncity_02     7\ncity_03     5"
     },
-    "task": "Make {{n:40}} codes {{v:code_01}} through {{v:code_40}} with [f{{s:\"code_{i:02d}\"}} for i in: {{fn:range}}({{n:1}}, {{n:41}})], then add [{{s:\"code_01\"}}] * {{n:8}} + [{{s:\"code_02\"}}] * {{n:5}} + [{{s:\"code_03\"}}] * {{n:3}}. Put them in a column named code. Print {{s:\"rows:\"}}, {{fn:len}}(tickets), {{s:\"categories:\"}}, {{v:tickets}}[{{s:\"code\"}}].{{fn:nunique}}(). Set {{v:top3}} = {{v:tickets}}[{{s:\"code\"}}].{{fn:value_counts}}().{{fn:head}}({{n:3}}).{{fn:index.tolist}}(), set {{v:tickets}}[{{s:\"code_group\"}}] = {{v:tickets}}[{{s:\"code\"}}].{{fn:where}}({{v:tickets}}[{{s:\"code\"}}].{{fn:isin}}({{v:top3}}), {{s:\"other\"}}), print {{s:\"top three:\"}}, {{v:top3}}, print {{s:\"kept categories:\"}}, {{fn:sorted}}({{v:tickets}}[{{s:\"code_group\"}}].{{fn:unique}}().{{fn:tolist}}()), and print {{v:tickets}}[{{s:\"code_group\"}}].{{fn:value_counts}}().{{fn:to_string}}(). Output: {{out:rows: 56 categories: 40\\ntop three: ['code_01', 'code_02', 'code_03']\\nkept categories: ['code_01', 'code_02', 'code_03', 'other']\\ncode_group\\nother 37\\ncode_01 9\\ncode_02 6\\ncode_03 4}}",
-    "expected": "rows: 56 categories: 40\ntop three: ['code_01', 'code_02', 'code_03']\nkept categories: ['code_01', 'code_02', 'code_03', 'other']\ncode_group\nother 37\ncode_01 9\ncode_02 6\ncode_03 4",
-    "hint": "There are 56 rows and 40 categories. top3 is code_01, code_02, code_03; the kept groups are code_01, code_02, code_03 and other.",
+    "task": "Set {{v:n_codes}} = {{n:40}} and {{v:extra}} = [({{s:\"code_01\"}}, {{n:8}}), ({{s:\"code_02\"}}, {{n:5}}), ({{s:\"code_03\"}}, {{n:3}})]. Make values with code_01 through code_40 using a list comprehension over range(1, n_codes + 1), then add each code in extra repeated by its count. Put values in a DataFrame tickets with column code. Print {{s:\"rows:\"}} with the length, {{s:\"categories:\"}} with nunique. Set {{v:top3}} = the top three code value counts index, set tickets at {{s:\"code_group\"}} to the code where it is in top3 else {{s:\"other\"}}. Print {{s:\"top three:\"}} with top3, {{s:\"kept categories:\"}} with sorted unique code_group, then the code_group value counts. Output: {{out:rows: 56 categories: 40\\ntop three: ['code_01', 'code_02', 'code_03']\\nkept categories: ['code_01', 'code_02', 'code_03', 'other']\\ncode_group\\nother      37\\ncode_01     9\\ncode_02     6\\ncode_03     4}}",
+    "expected": "rows: 56 categories: 40\ntop three: ['code_01', 'code_02', 'code_03']\nkept categories: ['code_01', 'code_02', 'code_03', 'other']\ncode_group\nother      37\ncode_01     9\ncode_02     6\ncode_03     4",
+    "hint": "Use the named values and the requested cleaning or feature logic, then print the shown lines.",
     "require": {
-      "re": /(?=[^]*nunique\(\))(?=[^]*top3 = tickets\["code"\]\.value_counts\(\)\.head\(3\)\.index\.tolist\(\))(?=[^]*tickets\["code_group"\] = tickets\["code"\]\.where\(tickets\["code"\]\.isin\(top3\), "other"\))(?=[^]*"top three:", top3)(?=[^]*"kept categories:")(?=[^]*tickets\["code_group"\]\.value_counts\(\)\.to_string\(\))/,
-      "message": "Build the 40-category column, find the top three, group the rest as other, and print the result."
+      "re": /(?=[\s\S]*\bn_codes\s*=\s*\d+)(?=[\s\S]*\bextra\s*=\s*\[)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*nunique\s*\(\s*\))(?=[\s\S]*value_counts\s*\(\s*\)\.head\s*\(\s*3\s*\))(?=[\s\S]*\.where\s*\()(?=[\s\S]*isin\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Build the many-category column, find the top three, group the rest as other, and print the result."
     }
   },
   {
@@ -465,13 +471,13 @@ export const PREP_ITEMS = [
     "kind": "challenge",
     "title": "shelf stock, mapped and flagged",
     "intro": "Clean your own text prices, map tiers to numbers and add three one-hot columns.",
-    "task": "Make your own {{v:df}} with columns item, price and tier. Pick at least {{n:4}} items, text prices like {{s:\"$2\"}} and tiers from {{s:\"small\"}}, {{s:\"medium\"}} and {{s:\"large\"}}. Clean price with str.replace for {{s:\"$\"}} and convert to float. Map tier with tier_map = {\"small\": 0, \"medium\": 1, \"large\": 2} into tier_num. Add tier_small, tier_medium and tier_large as 0/1 columns. Print the table with {{fn:to_string}}(index=False), then {{s:\"unmapped:\"}}, {{s:\"mapping complete:\"}}, {{s:\"one hot per row:\"}} (flags sum to 1 per row) and {{s:\"average price:\"}} to 2 places. Use your own items, prices and tiers.",
-    "expected": "",
+    "task": "Make a DataFrame df with columns item, price and tier. Set {{v:items}} = [{{s:\"tea\"}}, {{s:\"cake\"}}, {{s:\"mug\"}}], {{v:prices}} = [{{s:\"$2\"}}, {{s:\"$5\"}}, {{s:\"$4\"}}] and {{v:tiers}} = [{{s:\"small\"}}, {{s:\"large\"}}, {{s:\"medium\"}}]. Clean price with str.replace for {{s:\"$\"}} and convert to float. Set {{v:tier_map}} = {{{s:\"small\"}}: {{n:0}}, {{s:\"medium\"}}: {{n:1}}, {{s:\"large\"}}: {{n:2}}} and map tier into tier_num. Add tier_small, tier_medium and tier_large as 0/1 columns. Print df with {{fn:to_string}}(index=False), then {{s:\"unmapped:\"}}, {{s:\"mapping complete:\"}}, {{s:\"one hot per row:\"}} and {{s:\"average price:\"}} rounded to {{n:2}} places. Output: {{out:item  price   tier  tier_num  tier_small  tier_medium  tier_large\\n tea    2.0  small         0           1            0           0\\ncake    5.0  large         2           0            0           1\\n mug    4.0 medium         1           0            1           0\\nunmapped: 0\\nmapping complete: True\\none hot per row: True\\naverage price: 3.67}}",
+    "expected": "item  price   tier  tier_num  tier_small  tier_medium  tier_large\n tea    2.0  small         0           1            0           0\ncake    5.0  large         2           0            0           1\n mug    4.0 medium         1           0            1           0\nunmapped: 0\nmapping complete: True\none hot per row: True\naverage price: 3.67",
     "require": {
-      "re": /(?=[\s\S]*tier_map\s*=\s*\{)(?=[\s\S]*\.map\s*\(\s*tier_map\s*\))(?=[\s\S]*==\s*"small"\s*\)\.astype\s*\(\s*int\s*\))(?=[\s\S]*==\s*"medium"\s*\)\.astype\s*\(\s*int\s*\))(?=[\s\S]*==\s*"large"\s*\)\.astype\s*\(\s*int\s*\))/,
+      "re": /(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*\bitems\s*=\s*\[)(?=[\s\S]*\bprices\s*=\s*\[)(?=[\s\S]*\btiers\s*=\s*\[)(?=[\s\S]*str\.replace\s*\(\s*["']\$["'])(?=[\s\S]*astype\s*\(\s*float\s*\))(?=[\s\S]*\btier_map\s*=\s*\{)(?=[\s\S]*\.map\s*\(\s*tier_map\s*\))(?=[\s\S]*tier_small)(?=[\s\S]*tier_medium)(?=[\s\S]*tier_large)(?=[\s\S]*\.sum\s*\(\s*axis\s*=\s*1\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Clean prices, map tier to numbers, add three 0/1 flag columns and print the checks."
     },
-    "open": true
+    "hint": "Use the named values and the requested cleaning or feature logic, then print the shown lines."
   },
   {
     "id": 19,

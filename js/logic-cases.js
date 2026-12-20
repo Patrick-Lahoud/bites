@@ -18743,6 +18743,827 @@ export const LOGIC_CASES = {
    }
   ]
  },
+ "features:1": {
+  "cases": [
+   {
+    "set": {
+     "items": [
+      "red",
+      "blue",
+      "green"
+     ],
+     "sales": [
+      100,
+      null,
+      300
+     ],
+     "rating": [
+      4.5,
+      4,
+      4.8
+     ],
+     "note": [
+      "new",
+      "sale",
+      null
+     ],
+     "cost": [
+      "$2",
+      "$3",
+      "$4"
+     ]
+    },
+    "expect": "    item  sales  rating  note cost\n0    red  100.0     4.5   new   $2\n1   blue    NaN     4.0  sale   $3\n2  green  300.0     4.8  None   $4\nrows: 3\n",
+    "label": "three other rows with missing values"
+   },
+   {
+    "set": {
+     "items": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ],
+     "sales": [
+      50,
+      60,
+      70,
+      80
+     ],
+     "rating": [
+      3.5,
+      4.5,
+      4,
+      4.2
+     ],
+     "note": [
+      null,
+      "new",
+      "sale",
+      "new"
+     ],
+     "cost": [
+      "$1",
+      "$2",
+      "$3",
+      "$4"
+     ]
+    },
+    "expect": "  item  sales  rating  note cost\n0    a     50     3.5  None   $1\n1    b     60     4.5   new   $2\n2    c     70     4.0  sale   $3\n3    d     80     4.2   new   $4\nrows: 4\n",
+    "label": "four rows with a missing note"
+   }
+  ]
+ },
+ "features:2": {
+  "cases": [
+   {
+    "set": {
+     "items": [
+      "a",
+      "b",
+      "c"
+     ],
+     "sales": [
+      10,
+      null,
+      30
+     ],
+     "rating": [
+      4,
+      4.5,
+      5
+     ],
+     "note": [
+      null,
+      "new",
+      "sale"
+     ],
+     "cost": [
+      "$1",
+      "$2",
+      "$3"
+     ]
+    },
+    "expect": "rows: 3\nmissing per column:\nitem      0\nsales     1\nrating    0\nnote      1\ncost      0\ntypes:\nitem       object\nsales     float64\nrating    float64\nnote       object\ncost       object\n",
+    "label": "three rows with missing sales and note"
+   },
+   {
+    "set": {
+     "items": [
+      "x",
+      "y",
+      "z",
+      "w"
+     ],
+     "sales": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "rating": [
+      3,
+      3.5,
+      4,
+      4.5
+     ],
+     "note": [
+      "new",
+      "sale",
+      "new",
+      "sale"
+     ],
+     "cost": [
+      "$2",
+      "$4",
+      "$6",
+      "$8"
+     ]
+    },
+    "expect": "rows: 4\nmissing per column:\nitem      0\nsales     0\nrating    0\nnote      0\ncost      0\ntypes:\nitem       object\nsales       int64\nrating    float64\nnote       object\ncost       object\n",
+    "label": "four rows with no missing values"
+   }
+  ]
+ },
+ "features:3": {
+  "cases": [
+   {
+    "set": {
+     "names": [
+      "p",
+      "q",
+      "r"
+     ],
+     "first": [
+      5,
+      5,
+      5
+     ],
+     "second": [
+      1,
+      9,
+      3
+     ],
+     "spread_note": "second spreads more"
+    },
+    "expect": "rows: 3\nfirst min and max: 5 5\nsecond min and max: 1 9\nsecond spreads more\n",
+    "label": "equal first values and a wider second column"
+   },
+   {
+    "set": {
+     "names": [
+      "x",
+      "y",
+      "z",
+      "w"
+     ],
+     "first": [
+      10,
+      0,
+      5,
+      8
+     ],
+     "second": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "spread_note": "first spreads more"
+    },
+    "expect": "rows: 4\nfirst min and max: 0 10\nsecond min and max: 2 5\nfirst spreads more\n",
+    "label": "four rows with another first spread"
+   }
+  ]
+ },
+ "features:4": {
+  "cases": [
+   {
+    "set": {
+     "car": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "age": [
+      5,
+      7,
+      null,
+      2
+     ]
+    },
+    "expect": "before: 4 after: 3\nmissing before: 1 after: 0\n  car  age\n0   A  5.0\n1   B  7.0\n3   D  2.0\n",
+    "label": "missing age in the third row"
+   },
+   {
+    "set": {
+     "car": [
+      "X",
+      "Y",
+      "Z"
+     ],
+     "age": [
+      null,
+      4,
+      null
+     ]
+    },
+    "expect": "before: 3 after: 1\nmissing before: 2 after: 0\n  car  age\n1   Y  4.0\n",
+    "label": "two missing ages in three rows"
+   }
+  ]
+ },
+ "features:5": {
+  "cases": [
+   {
+    "set": {
+     "month": [
+      "Jan",
+      "Feb",
+      "Mar"
+     ],
+     "sales": [
+      10,
+      null,
+      30
+     ]
+    },
+    "expect": "fill value: 20.0\nmissing after: 0\nmean after: 20.0\n",
+    "label": "three months with one missing sale"
+   },
+   {
+    "set": {
+     "month": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr"
+     ],
+     "sales": [
+      null,
+      20,
+      40,
+      60
+     ]
+    },
+    "expect": "fill value: 40.0\nmissing after: 0\nmean after: 40.0\n",
+    "label": "four months with the first sale missing"
+   }
+  ]
+ },
+ "features:6": {
+  "cases": [
+   {
+    "set": {
+     "items": [
+      "red",
+      "blue",
+      "green",
+      "gold"
+     ],
+     "units": [
+      2,
+      8,
+      null,
+      4
+     ],
+     "ratings": [
+      4,
+      null,
+      4.5,
+      3.5
+     ]
+    },
+    "expect": " item  units  rating\n  red    2.0     4.0\n blue    8.0     NaN\ngreen    NaN     4.5\n gold    4.0     3.5\nrows: 4\nitem      0\nunits     1\nrating    1\nunits type: float64\nunits min: 2.0 units max: 8.0\nunits fill value: 4.67\nmissing after units: 0\n",
+    "label": "other items with missing units in row three"
+   },
+   {
+    "set": {
+     "items": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+     ],
+     "units": [
+      null,
+      2,
+      3,
+      4,
+      5
+     ],
+     "ratings": [
+      4,
+      4.5,
+      null,
+      3,
+      5
+     ]
+    },
+    "expect": "item  units  rating\n   a    NaN     4.0\n   b    2.0     4.5\n   c    3.0     NaN\n   d    4.0     3.0\n   e    5.0     5.0\nrows: 5\nitem      0\nunits     1\nrating    1\nunits type: float64\nunits min: 2.0 units max: 5.0\nunits fill value: 3.5\nmissing after units: 0\n",
+    "label": "five items with missing units first"
+   }
+  ]
+ },
+ "features:7": {
+  "cases": [
+   {
+    "set": {
+     "claims": [
+      10,
+      12,
+      14,
+      16,
+      100,
+      null
+     ]
+    },
+    "expect": "drop rows: 5 mean: 30.4 median: 14.0\nmean fill value: 30.4 new mean: 30.400000000000002\nmedian fill value: 14.0 new mean: 27.67\nmedian is safer on skew\n",
+    "label": "another skewed set of claims"
+   },
+   {
+    "set": {
+     "claims": [
+      50,
+      50,
+      60,
+      70,
+      null
+     ]
+    },
+    "expect": "drop rows: 4 mean: 57.5 median: 55.0\nmean fill value: 57.5 new mean: 57.5\nmedian fill value: 55.0 new mean: 57.0\nmedian is safer on skew\n",
+    "label": "a shorter set with one missing claim"
+   }
+  ]
+ },
+ "features:8": {
+  "cases": [
+   {
+    "set": {
+     "order": [
+      "B1",
+      "B2",
+      "B3"
+     ],
+     "channel": [
+      null,
+      "shop",
+      "email"
+     ],
+     "amount": [
+      10,
+      20,
+      30
+     ]
+    },
+    "expect": "rows before: 3 after: 3\nunknown count: 1\norder channel  amount\n   B1 unknown      10\n   B2    shop      20\n   B3   email      30\n",
+    "label": "three rows with missing first channel"
+   },
+   {
+    "set": {
+     "order": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+     ],
+     "channel": [
+      "phone",
+      "phone",
+      null,
+      "shop"
+     ],
+     "amount": [
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    "expect": "rows before: 4 after: 4\nunknown count: 1\norder channel  amount\n   C1   phone       5\n   C2   phone       6\n   C3 unknown       7\n   C4    shop       8\n",
+    "label": "four rows with missing channel in row three"
+   }
+  ]
+ },
+ "features:9": {
+  "cases": [
+   {
+    "set": {
+     "code": [
+      "X",
+      "Y",
+      "X"
+     ],
+     "qty": [
+      1,
+      2,
+      1
+     ]
+    },
+    "expect": "duplicate rows: 1\n  code  qty\n2    X    1\nduplicate count: 1\n",
+    "label": "one repeated row"
+   },
+   {
+    "set": {
+     "code": [
+      "A",
+      "B",
+      "A",
+      "B",
+      "C"
+     ],
+     "qty": [
+      2,
+      3,
+      2,
+      3,
+      4
+     ]
+    },
+    "expect": "duplicate rows: 2\n  code  qty\n2    A    2\n3    B    3\nduplicate count: 2\n",
+    "label": "two repeated rows"
+   }
+  ]
+ },
+ "features:10": {
+  "cases": [
+   {
+    "set": {
+     "code": [
+      "X",
+      "Y",
+      "X"
+     ],
+     "qty": [
+      1,
+      2,
+      1
+     ]
+    },
+    "expect": "before: 3 after: 2\nremoved: 1\nduplicates left: 0\n  code  qty\n0    X    1\n1    Y    2\n",
+    "label": "one duplicate removed"
+   },
+   {
+    "set": {
+     "code": [
+      "A",
+      "B",
+      "A",
+      "B",
+      "C"
+     ],
+     "qty": [
+      2,
+      3,
+      2,
+      3,
+      4
+     ]
+    },
+    "expect": "before: 5 after: 3\nremoved: 2\nduplicates left: 0\n  code  qty\n0    A    2\n1    B    3\n2    C    4\n",
+    "label": "two duplicates removed"
+   }
+  ]
+ },
+ "features:11": {
+  "cases": [
+   {
+    "set": {
+     "items": [
+      "pen",
+      "book"
+     ],
+     "cost": [
+      "$2.50",
+      "$1,000.00"
+     ]
+    },
+    "expect": "item   cost\n pen    2.5\nbook 1000.0\ncost dtype: float64\ntotal: 1002.5\n",
+    "label": "two other text prices"
+   },
+   {
+    "set": {
+     "items": [
+      "a",
+      "b",
+      "c"
+     ],
+     "cost": [
+      "$0.50",
+      "$10.25",
+      "$20.00"
+     ]
+    },
+    "expect": "item  cost\n   a  0.50\n   b 10.25\n   c 20.00\ncost dtype: float64\ntotal: 30.75\n",
+    "label": "three smaller text prices"
+   }
+  ]
+ },
+ "features:12": {
+  "cases": [
+   {
+    "set": {
+     "tickets": [
+      5,
+      6,
+      5
+     ],
+     "fees": [
+      "$2",
+      "$3",
+      "$2"
+     ],
+     "amounts": [
+      4,
+      null,
+      4
+     ],
+     "lanes": [
+      "x",
+      null,
+      "x"
+     ]
+    },
+    "expect": " ticket  fee  amount    lane\n      5  2.0     4.0       x\n      6  3.0     4.0 unknown\nrows: 2\nmissing: 0\nunknown lanes: 1\nfee mean: 2.5\n",
+    "label": "one duplicate and shorter table"
+   },
+   {
+    "set": {
+     "tickets": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fees": [
+      "$10",
+      "$20",
+      "$30",
+      "$40"
+     ],
+     "amounts": [
+      null,
+      5,
+      15,
+      25
+     ],
+     "lanes": [
+      "a",
+      "a",
+      "b",
+      "c"
+     ]
+    },
+    "expect": " ticket  fee  amount lane\n      1 10.0    15.0    a\n      2 20.0     5.0    a\n      3 30.0    15.0    b\n      4 40.0    25.0    c\nrows: 4\nmissing: 0\nunknown lanes: 0\nfee mean: 25.0\n",
+    "label": "no duplicate but missing amount and clean lanes"
+   }
+  ]
+ },
+ "features:13": {
+  "cases": [
+   {
+    "set": {
+     "items": [
+      "pen",
+      "book"
+     ],
+     "cost": [
+      "$2.00",
+      "$10.50"
+     ],
+     "expected_min": 2,
+     "expected_max": 10.5
+    },
+    "expect": "numeric: pass\nno missing: pass\nmin: pass\nmax: pass\ntotal: 12.5\n",
+    "label": "two cheaper items with new expected bounds"
+   },
+   {
+    "set": {
+     "items": [
+      "a",
+      "b",
+      "c"
+     ],
+     "cost": [
+      "$0.50",
+      "$20.00",
+      "$5.25"
+     ],
+     "expected_min": 0.5,
+     "expected_max": 20
+    },
+    "expect": "numeric: pass\nno missing: pass\nmin: pass\nmax: pass\ntotal: 25.75\n",
+    "label": "three other prices and bounds"
+   }
+  ]
+ },
+ "features:14": {
+  "cases": [
+   {
+    "set": {
+     "labels": [
+      "hot",
+      "cold",
+      "warm",
+      "hot"
+     ],
+     "label_map": {
+      "hot": 1,
+      "cold": 2,
+      "warm": 3
+     }
+    },
+    "expect": "label  label_num\n  hot          1\n cold          2\n warm          3\n  hot          1\nunmapped: 0\nmapping complete: True\n",
+    "label": "other labels and a full map"
+   },
+   {
+    "set": {
+     "labels": [
+      "a",
+      "b",
+      "c",
+      "a"
+     ],
+     "label_map": {
+      "a": 10,
+      "b": 20
+     }
+    },
+    "expect": "label  label_num\n    a       10.0\n    b       20.0\n    c        NaN\n    a       10.0\nunmapped: 1\nmapping complete: False\n",
+    "label": "one label missing from the map"
+   }
+  ]
+ },
+ "features:15": {
+  "cases": [
+   {
+    "set": {
+     "user": [
+      "a",
+      "b",
+      "c"
+     ],
+     "channel": [
+      "web",
+      "shop",
+      "web"
+     ]
+    },
+    "expect": "before:\n  user channel\n0    a     web\n1    b    shop\n2    c     web\ncategories: ['shop', 'web']\n",
+    "label": "three users with two categories"
+   },
+   {
+    "set": {
+     "user": [
+      "u1",
+      "u2",
+      "u3",
+      "u4"
+     ],
+     "channel": [
+      "phone",
+      "phone",
+      "email",
+      "shop"
+     ]
+    },
+    "expect": "before:\n  user channel\n0   u1   phone\n1   u2   phone\n2   u3   email\n3   u4    shop\ncategories: ['email', 'phone', 'shop']\n",
+    "label": "four users with phone repeated"
+   }
+  ]
+ },
+ "features:16": {
+  "cases": [
+   {
+    "set": {
+     "user": [
+      "a",
+      "b",
+      "c"
+     ],
+     "channel": [
+      "shop",
+      "email",
+      "shop"
+     ]
+    },
+    "expect": "after:\n  user channel  channel_email  channel_shop  channel_phone\n0    a    shop              0             1              0\n1    b   email              1             0              0\n2    c    shop              0             1              0\none hot per row: True\n",
+    "label": "three users with shop repeated"
+   },
+   {
+    "set": {
+     "user": [
+      "u1",
+      "u2",
+      "u3",
+      "u4"
+     ],
+     "channel": [
+      "phone",
+      "shop",
+      "email",
+      "phone"
+     ]
+    },
+    "expect": "after:\n  user channel  channel_email  channel_shop  channel_phone\n0   u1   phone              0             0              1\n1   u2    shop              0             1              0\n2   u3   email              1             0              0\n3   u4   phone              0             0              1\none hot per row: True\n",
+    "label": "four users with phone first"
+   }
+  ]
+ },
+ "features:17": {
+  "cases": [
+   {
+    "set": {
+     "n_codes": 12,
+     "extra": [
+      [
+       "code_01",
+       5
+      ],
+      [
+       "code_02",
+       2
+      ],
+      [
+       "code_03",
+       1
+      ]
+     ]
+    },
+    "expect": "rows: 20 categories: 12\ntop three: ['code_01', 'code_02', 'code_03']\nkept categories: ['code_01', 'code_02', 'code_03', 'other']\ncode_group\nother      9\ncode_01    6\ncode_02    3\ncode_03    2\n",
+    "label": "twelve codes with smaller repeat counts"
+   },
+   {
+    "set": {
+     "n_codes": 20,
+     "extra": [
+      [
+       "code_02",
+       6
+      ],
+      [
+       "code_04",
+       4
+      ],
+      [
+       "code_05",
+       2
+      ]
+     ]
+    },
+    "expect": "rows: 32 categories: 20\ntop three: ['code_02', 'code_04', 'code_05']\nkept categories: ['code_02', 'code_04', 'code_05', 'other']\ncode_group\nother      17\ncode_02     7\ncode_04     5\ncode_05     3\n",
+    "label": "twenty codes with other top codes"
+   }
+  ]
+ },
+ "features:18": {
+  "cases": [
+   {
+    "set": {
+     "items": [
+      "pen",
+      "book"
+     ],
+     "prices": [
+      "$1",
+      "$4"
+     ],
+     "tiers": [
+      "medium",
+      "small"
+     ]
+    },
+    "expect": "item  price   tier  tier_num  tier_small  tier_medium  tier_large\n pen    1.0 medium         1           0            1           0\nbook    4.0  small         0           1            0           0\nunmapped: 0\nmapping complete: True\none hot per row: True\naverage price: 2.5\n",
+    "label": "two items with other prices and tiers"
+   },
+   {
+    "set": {
+     "items": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ],
+     "prices": [
+      "$3",
+      "$6",
+      "$9",
+      "$12"
+     ],
+     "tiers": [
+      "small",
+      "small",
+      "large",
+      "medium"
+     ]
+    },
+    "expect": "item  price   tier  tier_num  tier_small  tier_medium  tier_large\n   a    3.0  small         0           1            0           0\n   b    6.0  small         0           1            0           0\n   c    9.0  large         2           0            0           1\n   d   12.0 medium         1           0            1           0\nunmapped: 0\nmapping complete: True\none hot per row: True\naverage price: 7.5\n",
+    "label": "four items with small repeated"
+   }
+  ]
+ },
  "featuretable:5": {
   "cases": [
    {
