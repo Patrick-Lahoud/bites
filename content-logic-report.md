@@ -173,3 +173,11 @@ Items below stay output-only because the current grader cannot check their logic
 | joins | 30 | Free-choice challenge: learner picks their own seller and sales lists with a repeat and a miss, then writes a what-you-built line. | A choice of fixed seller and sales tables. |
 | joins | 36 | Free-choice challenge: learner picks their own customer and order lists with a missing customer, then writes a what-you-built line. | A choice of fixed tables and description. |
 | joins | 40 | Free-choice exit ticket: learner picks their own customer and order lists with a missing customer, then writes a what-you-built line. | A choice of fixed tables and description. |
+| simulate | 1 | Free-choice lesson: learner picks their own seed and coin flips. | A choice of fixed seed. |
+| simulate | 6 | Free-choice challenge: learner picks their own seed and coin outcomes, then writes a what-you-built line. | A choice of fixed seed, outcomes and description. |
+| simulate | 12 | Free-choice challenge: learner picks their own seed, roll count and word cards, then writes a what-you-built line. | A choice of fixed seed, rolls, cards and description. |
+| simulate | 14 | Free-choice lesson: learner picks their own seed and float count. | A choice of fixed seed and float count. |
+| simulate | 18 | Free-choice challenge: learner picks their own seed, arrival counts and chips, then writes a what-you-built line. | A choice of fixed seed, arrivals, chips and description. |
+| simulate | 24 | Free-choice challenge: learner picks their own numbers, groups and seeds, then writes a what-you-built line. | A choice of fixed numbers, groups, seeds and description. |
+| simulate | 30 | Free-choice challenge: learner picks their own seed for the arrivals, then writes a what-you-built line. | A choice of fixed seed and description. |
+| simulate | 36 | Free-choice challenge: learner picks their own weeks and two seeds, then writes a what-you-built line. | A choice of fixed weeks, seeds and description. |
