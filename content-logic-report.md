@@ -82,3 +82,10 @@ Items below stay output-only because the current grader cannot check their logic
 | sorting | 30 | Free-choice challenge: the learner picks a sorted number list and targets of their own. No input is fixed. | A choice of fixed list and targets. |
 | sorting | 36 | Free-choice challenge: the learner writes their own CSV items, zones and units. No input is fixed. | A choice of fixed CSV rows. |
 | sorting | 40 | Free-choice exit ticket: the learner picks their own names, scores and report data. No input or answer is fixed. | A choice of fixed CSV rows and report data. |
+| projects8 | 5 | Free-choice challenge: the learner picks their own sorted words and target. No input is fixed. | A choice of fixed word list and target. |
+| projects8 | 10 | Free-choice challenge: the learner writes their own CSV rows, names, groups and scores. No input is fixed. | A choice of fixed CSV rows. |
+| projects8 | 15 | Free-choice challenge: the learner writes their own shipment log lines and levels. No input is fixed. | A choice of fixed log lines. |
+| projects8 | 20 | Free-choice challenge: the learner picks their own secret word and guesses. No input is fixed. | A choice of fixed word and guesses. |
+| projects8 | 25 | Free-choice challenge: the learner picks their own pair of words. No input is fixed. | A choice of fixed word pair. |
+| projects8 | 28 | Free-choice lesson: the learner picks their own sorted word list and test targets. No input is fixed. | A choice of fixed word list and targets. |
+| projects8 | 30 | Free-choice exit ticket: the learner picks their own data for all six parts. No input or answer is fixed. | A choice of fixed data for all six parts. |

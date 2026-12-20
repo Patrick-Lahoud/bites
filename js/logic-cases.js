@@ -75385,6 +75385,237 @@ export const LOGIC_CASES = {
     "label": "same line with lower probabilities"
    }
   ]
+ },
+ "projects8:6": {
+  "cases": [
+   {
+    "set": {
+     "base": [
+      "lamp",
+      "kitchen",
+      8
+     ],
+     "new_score": 10
+    },
+    "expect": "row: Row(name='lamp', group='kitchen', score=8)\nas dict: {'name': 'lamp', 'group': 'kitchen', 'score': 8}\nchanged: Row(name='lamp', group='kitchen', score=10)\noriginal score: 8 changed score: 10\nfrozen error: frozeninstanceerror\nname   group  score\nlamp kitchen      8\nlamp kitchen     10\nnumpy: [8, 10]\n",
+    "label": "base lamp, kitchen, 8 and new score 10"
+   },
+   {
+    "set": {
+     "base": [
+      "book",
+      "study",
+      5
+     ],
+     "new_score": 9
+    },
+    "expect": "row: Row(name='book', group='study', score=5)\nas dict: {'name': 'book', 'group': 'study', 'score': 5}\nchanged: Row(name='book', group='study', score=9)\noriginal score: 5 changed score: 9\nfrozen error: frozeninstanceerror\nname group  score\nbook study      5\nbook study      9\nnumpy: [5, 9]\n",
+    "label": "base book, study, 5 and new score 9"
+   }
+  ]
+ },
+ "projects8:14": {
+  "cases": [
+   {
+    "set": {
+     "log_text": "info a\nwarn b\nerror c\ninfo d"
+    },
+    "expect": "log lines: 4\nlog counts: {'error': 1, 'info': 2, 'warn': 1}\nerror lines: ['error c']\nclosed: True\nsummary: {'lines': 4, 'levels': {'error': 1, 'info': 2, 'warn': 1}, 'errors': 1}\nsaved figure: True\nclosed figure: True\nlevel  lines\nerror      1\n info      2\n warn      1\nnumpy: [1, 2, 1]\n",
+    "label": "short four-line log"
+   },
+   {
+    "set": {
+     "log_text": "error x\nerror y\ndebug z\nwarn q\ninfo m"
+    },
+    "expect": "log lines: 5\nlog counts: {'debug': 1, 'error': 2, 'info': 1, 'warn': 1}\nerror lines: ['error x', 'error y']\nclosed: True\nsummary: {'lines': 5, 'levels': {'debug': 1, 'error': 2, 'info': 1, 'warn': 1}, 'errors': 2}\nsaved figure: True\nclosed figure: True\nlevel  lines\ndebug      1\nerror      2\n info      1\n warn      1\nnumpy: [1, 2, 1, 1]\n",
+    "label": "log with two errors and a debug line"
+   }
+  ]
+ },
+ "projects8:17": {
+  "cases": [
+   {
+    "set": {
+     "secret": "rocket",
+     "shown": [
+      "_",
+      "_",
+      "_",
+      "_",
+      "_",
+      "_"
+     ],
+     "letter": "o"
+    },
+    "expect": "o -> _ o _ _ _ _\n",
+    "label": "letter o in rocket"
+   },
+   {
+    "set": {
+     "secret": "yellow",
+     "shown": [
+      "_",
+      "_",
+      "_",
+      "_",
+      "_",
+      "_"
+     ],
+     "letter": "l"
+    },
+    "expect": "l -> _ _ l l _ _\n",
+    "label": "letter l in yellow"
+   }
+  ]
+ },
+ "projects8:18": {
+  "cases": [
+   {
+    "set": {
+     "secret": "rocket",
+     "shown": [
+      "r",
+      "o",
+      "_",
+      "_",
+      "_",
+      "t"
+     ],
+     "misses": 2,
+     "letter": "z"
+    },
+    "expect": "z -> miss, misses: 3 of 6\nstill in the game: True word: r o _ _ _ t\n",
+    "label": "miss at two misses"
+   },
+   {
+    "set": {
+     "secret": "python",
+     "shown": [
+      "p",
+      "_",
+      "_",
+      "_",
+      "_",
+      "_"
+     ],
+     "misses": 5,
+     "letter": "p"
+    },
+    "expect": "p -> hit\nstill in the game: True word: p _ _ _ _ _\n",
+    "label": "hit with p in python"
+   }
+  ]
+ },
+ "projects8:19": {
+  "cases": [
+   {
+    "set": {
+     "secret": "robot",
+     "guesses": [
+      "x",
+      "r",
+      "o",
+      "b",
+      "t"
+     ]
+    },
+    "expect": "x -> miss: 1 of 6, _ _ _ _ _\nr -> hit: r _ _ _ _\no -> hit: r o _ o _\nb -> hit: r o b o _\nt -> hit: r o b o t\nyou win! the word was robot\nhits: 4 misses: 1\n",
+    "label": "secret robot with one miss"
+   },
+   {
+    "set": {
+     "secret": "cat",
+     "guesses": [
+      "z",
+      "y",
+      "x",
+      "w",
+      "v",
+      "q"
+     ]
+    },
+    "expect": "z -> miss: 1 of 6, _ _ _\ny -> miss: 2 of 6, _ _ _\nx -> miss: 3 of 6, _ _ _\nw -> miss: 4 of 6, _ _ _\nv -> miss: 5 of 6, _ _ _\nq -> miss: 6 of 6, _ _ _\nyou lose! the word was cat\nhits: 0 misses: 6\n",
+    "label": "secret cat with six misses"
+   }
+  ]
+ },
+ "projects8:21": {
+  "cases": [
+   {
+    "set": {
+     "first_n": 3,
+     "other_n": 6
+    },
+    "expect": "first: 9\nrepeat: 9\nother: 36\nreal calls: 2\ncache size: 2\n n  result\n 3       9\n 6      36\nnumpy: [9, 36]\n",
+    "label": "first_n 3 and other_n 6"
+   },
+   {
+    "set": {
+     "first_n": 2,
+     "other_n": 7
+    },
+    "expect": "first: 4\nrepeat: 4\nother: 49\nreal calls: 2\ncache size: 2\n n  result\n 2       4\n 7      49\nnumpy: [4, 49]\n",
+    "label": "first_n 2 and other_n 7"
+   }
+  ]
+ },
+ "projects8:22": {
+  "cases": [
+   {
+    "set": {
+     "first_n": 4,
+     "other_n": 8
+    },
+    "expect": "results: [8, 8, 16]\nreal calls: 2\ncache size: 2\n call  value\n    1      8\n    2      8\n    3     16\nnumpy: [8, 8, 16]\n",
+    "label": "first_n 4 and other_n 8"
+   },
+   {
+    "set": {
+     "first_n": 5,
+     "other_n": 2
+    },
+    "expect": "results: [10, 10, 4]\nreal calls: 2\ncache size: 2\n call  value\n    1     10\n    2     10\n    3      4\nnumpy: [10, 10, 4]\n",
+    "label": "first_n 5 and other_n 2"
+   }
+  ]
+ },
+ "projects8:23": {
+  "cases": [
+   {
+    "set": {
+     "value": 5
+    },
+    "expect": "before: 15 calls: 1\ninside: 15 15 calls: 1 cache size: 1\nafter cache: {} calls: 1\nrecomputed: 15 calls: 2\n  step  value\nbefore     15\ninside     15\n after     15\nnumpy: [15]\n",
+    "label": "value 5"
+   },
+   {
+    "set": {
+     "value": 7
+    },
+    "expect": "before: 21 calls: 1\ninside: 21 21 calls: 1 cache size: 1\nafter cache: {} calls: 1\nrecomputed: 21 calls: 2\n  step  value\nbefore     21\ninside     21\n after     21\nnumpy: [21]\n",
+    "label": "value 7"
+   }
+  ]
+ },
+ "projects8:24": {
+  "cases": [
+   {
+    "set": {
+     "a": 5,
+     "b": 6
+    },
+    "expect": "first: 11\ninside: 11 11\nafter: 11\ncalls: 2\nhits: 2\ncache size: 1\nsaved figure: True\nclosed: True\n stage  value\n first     11\ninside     11\n after     11\nnumpy: [2, 2]\n",
+    "label": "a 5 and b 6"
+   },
+   {
+    "set": {
+     "a": 1,
+     "b": 2
+    },
+    "expect": "first: 3\ninside: 3 3\nafter: 3\ncalls: 2\nhits: 2\ncache size: 1\nsaved figure: True\nclosed: True\n stage  value\n first      3\ninside      3\n after      3\nnumpy: [2, 2]\n",
+    "label": "a 1 and b 2"
+   }
+  ]
  }
 };
 
