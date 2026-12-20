@@ -10141,6 +10141,308 @@ export const LOGIC_CASES = {
    }
   ]
  },
+ "data:10": {
+  "cases": [
+   {
+    "set": {
+     "lines": [
+      "bee,2",
+      "ash,5",
+      "elm,4"
+     ],
+     "stop_name": "ash"
+    },
+    "expect": "double: 10",
+    "label": "lines = [\"bee,2\", \"ash,5\", \"elm,4\"] and stop_name = \"ash\""
+   },
+   {
+    "set": {
+     "lines": [
+      "pea,1",
+      "mint,3",
+      "sage,7"
+     ],
+     "stop_name": "sage"
+    },
+    "expect": "double: 14",
+    "label": "lines = [\"pea,1\", \"mint,3\", \"sage,7\"] and stop_name = \"sage\""
+   }
+  ]
+ },
+ "data:16": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      {
+       "name": "bee",
+       "sizes": [
+        8,
+        1
+       ]
+      },
+      {
+       "name": "elm",
+       "sizes": [
+        2,
+        6
+       ]
+      },
+      {
+       "name": "fig",
+       "sizes": [
+        9,
+        3,
+        4,
+        5
+       ]
+      }
+     ]
+    },
+    "expect": "biggest: fig\nlast: 6\ncount: 4",
+    "label": "rows with names bee, elm and fig"
+   },
+   {
+    "set": {
+     "rows": [
+      {
+       "name": "pea",
+       "sizes": [
+        5,
+        2
+       ]
+      },
+      {
+       "name": "kale",
+       "sizes": [
+        1,
+        8,
+        4
+       ]
+      },
+      {
+       "name": "mint",
+       "sizes": [
+        3,
+        7
+       ]
+      }
+     ]
+    },
+    "expect": "biggest: kale\nlast: 4\ncount: 2",
+    "label": "rows with names pea, kale and mint"
+   }
+  ]
+ },
+ "data:22": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      {
+       "name": "oak",
+       "kind": "wood",
+       "size": 4
+      },
+      {
+       "name": "ash",
+       "kind": "wood",
+       "size": 2
+      },
+      {
+       "name": "pine",
+       "kind": "tree",
+       "size": 5
+      },
+      {
+       "name": "beech",
+       "kind": "tree",
+       "size": 6
+      }
+     ],
+     "kind": "tree"
+    },
+    "expect": "oak\npine\nbeech\nkind total: 11\ndropped: 1",
+    "label": "five rows with kind = \"tree\""
+   },
+   {
+    "set": {
+     "rows": [
+      {
+       "name": "kale",
+       "kind": "leaf",
+       "size": 5
+      },
+      {
+       "name": "beet",
+       "kind": "root",
+       "size": 2
+      },
+      {
+       "name": "mint",
+       "kind": "leaf",
+       "size": 4
+      }
+     ],
+     "kind": "leaf"
+    },
+    "expect": "kale\nmint\nkind total: 9\ndropped: 1",
+    "label": "three rows with kind = \"leaf\""
+   }
+  ]
+ },
+ "data:25": {
+  "cases": [
+   {
+    "set": {
+     "stock": 42000,
+     "rate": 0.5
+    },
+    "expect": "42,000\n50%\nthese numbers show the stock and the share.",
+    "label": "stock = 42000 and rate = 0.5"
+   },
+   {
+    "set": {
+     "stock": 1000,
+     "rate": 0.9
+    },
+    "expect": "1,000\n90%\nthese numbers show the stock and the share.",
+    "label": "stock = 1000 and rate = 0.9"
+   }
+  ]
+ },
+ "data:26": {
+  "cases": [
+   {
+    "set": {
+     "food": "kale",
+     "score": 3
+    },
+    "expect": "kale 3",
+    "label": "food = \"kale\" and score = 3"
+   },
+   {
+    "set": {
+     "food": "sweetcorn",
+     "score": 10
+    },
+    "expect": "sweetcorn 10",
+    "label": "food = \"sweetcorn\" and score = 10"
+   }
+  ]
+ },
+ "data:28": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      {
+       "name": "bee",
+       "kind": "b",
+       "size": 300
+      },
+      {
+       "name": "elm",
+       "kind": "b",
+       "size": 700
+      },
+      {
+       "name": "fig",
+       "kind": "f",
+       "size": 1000
+      }
+     ],
+     "kind": "b"
+    },
+    "expect": "total: 1,000\nbee 300\nelm 700\nfig 1000\nshare: 50%",
+    "label": "three rows with kind = \"b\""
+   },
+   {
+    "set": {
+     "rows": [
+      {
+       "name": "oak",
+       "kind": "w",
+       "size": 1500
+      },
+      {
+       "name": "ash",
+       "kind": "w",
+       "size": 500
+      },
+      {
+       "name": "pine",
+       "kind": "t",
+       "size": 3000
+      }
+     ],
+     "kind": "t"
+    },
+    "expect": "total: 3,000\noak 1500\nash 500\npine 3000\nshare: 60%",
+    "label": "three rows with kind = \"t\""
+   }
+  ]
+ },
+ "data:29": {
+  "cases": [
+   {
+    "set": {
+     "name": "kale",
+     "size": 5
+    },
+    "expect": "{\"name\": \"kale\", \"size\": 5}",
+    "label": "name = \"kale\" and size = 5"
+   },
+   {
+    "set": {
+     "name": "pea",
+     "size": 12
+    },
+    "expect": "{\"name\": \"pea\", \"size\": 12}",
+    "label": "name = \"pea\" and size = 12"
+   }
+  ]
+ },
+ "data:34": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      {
+       "name": "a",
+       "size": 2
+      },
+      {
+       "name": "b",
+       "size": 9
+      }
+     ]
+    },
+    "expect": "second: 9\ntotal: 11",
+    "label": "two records with sizes 2 and 9"
+   },
+   {
+    "set": {
+     "rows": [
+      {
+       "name": "x",
+       "size": 4
+      },
+      {
+       "name": "y",
+       "size": 6
+      },
+      {
+       "name": "z",
+       "size": 1
+      }
+     ]
+    },
+    "expect": "second: 6\ntotal: 11",
+    "label": "three records with sizes 4, 6 and 1"
+   }
+  ]
+ },
  "dataclasses:13": {
   "cases": [
    {

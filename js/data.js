@@ -248,13 +248,13 @@ export const DATA_ITEMS = [
     "kind": "challenge",
     "title": "badge records and a double count",
     "intro": "Parse your own lines into records with a double field and stop early.",
-    "task": "Make your own list of at least three lines in the form {{s:\"name,size\"}}, where size is a whole number. For each line, split it on the comma, store size as an integer with {{fn:int}}, and add a dictionary with {{s:\"name\"}}, {{s:\"size\"}} and {{s:\"double\"}} equal to size times {{n:2}} to a list called {{v:rows}}. Loop over {{v:rows}} and stop with {{fn:break}} at a name you choose. Print its double after {{s:\"double:\"}}. Pick your own names and sizes.",
-    "expected": "",
+    "task": "Set {{v:lines}} = [{{s:\"oak,3\"}}, {{s:\"pine,5\"}}, {{s:\"ash,4\"}}, {{s:\"elm,6\"}}] and {{v:stop_name}} = {{s:\"ash\"}}. For each line, split it on the comma, store size as an integer with int, and add a dictionary with \"name\", \"size\" and \"double\" equal to size times {{n:2}} to a list called {{v:rows}}. Loop over {{v:rows}} and stop with break at the row whose name equals {{v:stop_name}}. Print its double after {{s:\"double:\"}}.",
+    "expected": "double: 8",
     "require": {
-      "re": /(?=[\s\S]*\blines\s*=\s*\[)(?=[\s\S]*int\s*\()(?=[\s\S]*\.append\s*\(\s*\{)(?=[\s\S]*break)/,
-      "message": "Use int(), build record dictionaries with a double field, and stop with break."
+      "re": /(?=[\s\S]*\blines\s*=\s*\[)(?=[\s\S]*\bstop_name\s*=\s*["']ash["'])(?=[\s\S]*\bint\s*\()(?=[\s\S]*\.append\s*\(\s*\{)(?=[\s\S]*\bbreak\b)(?=[\s\S]*["']double:["'])(?=[\s\S]*print\s*\()/,
+      "message": "Use int(), build record dictionaries with a double field, and stop with break at stop_name."
     },
-    "open": true
+    "hint": "Split each line, use int(), append a dict with name, size and double, then loop over rows and break when the name equals stop_name."
   },
   {
     "id": 11,
@@ -406,13 +406,13 @@ export const DATA_ITEMS = [
     "kind": "challenge",
     "title": "widest shelf list",
     "intro": "Find the row with the biggest size using max with a key function.",
-    "task": "Make a list of at least three dictionaries called {{v:rows}}. Each dictionary needs a {{s:\"name\"}} you choose and a {{s:\"sizes\"}} list of at least two whole numbers. Use {{fn:max}} with a key function to find the row whose largest size is biggest and print its name after {{s:\"biggest:\"}}. Then print the last size of the middle row after {{s:\"last:\"}} and the number of sizes in the last row after {{s:\"count:\"}}. Pick your own names and sizes.",
-    "expected": "",
+    "task": "Set {{v:rows}} = [{\"name\": \"oak\", \"sizes\": [2, 4]}, {\"name\": \"pine\", \"sizes\": [3, 7, 5]}, {\"name\": \"ash\", \"sizes\": [1, 9]}]. Use max with a key function to find the row whose largest size is biggest and print its name after {{s:\"biggest:\"}}. Then print the last size of the middle row after {{s:\"last:\"}} and the number of sizes in the last row after {{s:\"count:\"}}.",
+    "expected": "biggest: ash\nlast: 5\ncount: 2",
     "require": {
-      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*max\s*\([^)]*key\s*=)(?=[\s\S]*\[["']sizes["']\])/,
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*max\s*\([^)]*key\s*=)(?=[\s\S]*\[["']sizes["']\])(?=[\s\S]*["']biggest:["'])(?=[\s\S]*["']last:["'])(?=[\s\S]*["']count:["'])(?=[\s\S]*print\s*\()/,
       "message": "Use max() with a key function and read the sizes lists."
     },
-    "open": true
+    "hint": "Use max(rows, key=lambda row: max(row[\"sizes\"])), then read rows[1][\"sizes\"][-1] and len(rows[2][\"sizes\"])."
   },
   {
     "id": 17,
@@ -564,13 +564,13 @@ export const DATA_ITEMS = [
     "kind": "challenge",
     "title": "leafy rows over three",
     "intro": "Filter your own rows and total sizes by kind with append() and get().",
-    "task": "Make a list of at least three dictionaries called {{v:rows}}. Each dictionary needs a {{s:\"name\"}}, a {{s:\"kind\"}} word and a whole-number {{s:\"size\"}}. Keep only rows with size more than {{n:3}}. Add each kept name to a list with {{fn:append}} and total sizes by kind in a dictionary using {{fn:get}}. Print each kept name, then the total for one kind you choose after {{s:\"kind total:\"}}, and how many rows were dropped after {{s:\"dropped:\"}}. Pick your own names, kinds and sizes.",
-    "expected": "",
+    "task": "Set {{v:rows}} = [{\"name\": \"oak\", \"kind\": \"wood\", \"size\": 4}, {\"name\": \"ash\", \"kind\": \"wood\", \"size\": 2}, {\"name\": \"pine\", \"kind\": \"tree\", \"size\": 5}, {\"name\": \"elm\", \"kind\": \"wood\", \"size\": 3}, {\"name\": \"beech\", \"kind\": \"tree\", \"size\": 6}] and {{v:kind}} = {{s:\"wood\"}}. Keep only rows with size more than {{n:3}}. Add each kept name to a list with append and total sizes by kind in a dictionary using get. Print each kept name, then the total for {{v:kind}} after {{s:\"kind total:\"}}, and how many rows were dropped after {{s:\"dropped:\"}}.",
+    "expected": "oak\npine\nbeech\nkind total: 4\ndropped: 2",
     "require": {
-      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*\.append\s*\()(?=[\s\S]*\.get\s*\()/,
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*\bkind\s*=\s*["']wood["'])(?=[\s\S]*\.append\s*\()(?=[\s\S]*\.get\s*\()(?=[\s\S]*["']kind total:["'])(?=[\s\S]*["']dropped:["'])(?=[\s\S]*print\s*\()/,
       "message": "Use append() for kept names and get() for the kind totals."
     },
-    "open": true
+    "hint": "Filter rows with size > 3, append kept names, total sizes by kind with get, then print the names, kind total and dropped count."
   },
   {
     "id": 23,
@@ -651,15 +651,14 @@ export const DATA_ITEMS = [
       "output": "kale    12,345   56%\ncourgette    9,876   44%\ntotal   22,221  100%",
       "tip": "The number is not changed. Only the way it looks."
     },
-    "task": "Choose your own whole number of {{n:1000}} or more and your own decimal between {{n:0}} and {{n:1}}. Print the whole number with thousands commas using an f-string format and print the decimal as a whole percent. Then print one short sentence that says what these numbers mean to you. Exact output is up to you.",
-    "expected": "",
+    "task": "Set {{v:stock}} = {{n:1250}} and {{v:rate}} = {{n:0.75}}. Print {{v:stock}} with thousands commas using an f-string format and print {{v:rate}} as a whole percent. Then print {{s:\"these numbers show the stock and the share.\"}}.",
+    "expected": "1,250\n75%\nthese numbers show the stock and the share.",
     "require": {
-      "re": /(?=[\s\S]*\bprint\s*\()(?=[\s\S]*:\s*,)(?=[\s\S]*\.0%)/,
-      "message": "Use f-string formats with , for thousands and .0% for a whole percent."
+      "re": /(?=[\s\S]*\bstock\s*=\s*1250\b)(?=[\s\S]*\brate\s*=\s*0\.75\b)(?=[\s\S]*:\s*,)(?=[\s\S]*\.0%)(?=[\s\S]*print\s*\()/,
+      "message": "Set stock and rate, then use f-string formats with , for thousands and .0% for a whole percent."
     },
-    "hint": "Write stock = 1250 and rate = 0.75, then print f\"{stock:,}\" and f\"{rate:.0%}\".",
-    "intro": "Free choice: pick your own numbers and show them in a friendly format.",
-    "open": true
+    "hint": "Set stock to 1250 and rate to 0.75, then print(f\"{stock:,}\"), print(f\"{rate:.0%}\") and the sentence.",
+    "intro": "Free choice: pick your own numbers and show them in a friendly format."
   },
   {
     "id": 26,
@@ -682,14 +681,13 @@ export const DATA_ITEMS = [
       "output": "chard     3  ###\nbroccoli    5  #####\nbake     2  ##",
       "tip": "Eight and four are only examples. Pick widths that fit your data."
     },
-    "task": "Print a two-column report row about your own favourite food using an f-string: put its name left-aligned in width {{n:8}} and a score from {{n:1}} to {{n:10}} right-aligned in width {{n:4}}.",
-    "expected": "",
+    "task": "Set {{v:food}} = {{s:\"lasagne\"}} and {{v:score}} = {{n:9}}. Print a two-column report row using an f-string: put {{v:food}} left-aligned in width {{n:8}} and {{v:score}} right-aligned in width {{n:4}}.",
+    "expected": "lasagne    9",
     "require": {
-      "re": /(?=[\s\S]*\bprint\s*\()(?=[\s\S]*:\s*<\s*8)(?=[\s\S]*:\s*>\s*4)/,
-      "message": "Use print() with an f-string and :<8 and :>4."
+      "re": /(?=[\s\S]*\bfood\s*=\s*["']lasagne["'])(?=[\s\S]*\bscore\s*=\s*9\b)(?=[\s\S]*:\s*<\s*8)(?=[\s\S]*:\s*>\s*4)(?=[\s\S]*print\s*\()/,
+      "message": "Set food and score, then print() with an f-string that uses :<8 and :>4."
     },
-    "hint": "Use print(f\"{'lasagne':<8}{9:>4}\") with your own food and score.",
-    "open": true
+    "hint": "Set food to \"lasagne\" and score to 9, then print(f\"{food:<8}{score:>4}\")."
   },
   {
     "id": 27,
@@ -725,13 +723,13 @@ export const DATA_ITEMS = [
     "kind": "challenge",
     "title": "shelf totals with commas",
     "intro": "Group your own rows and format totals with commas and padding.",
-    "task": "Make a list of at least three dictionaries called {{v:rows}}. Each dictionary needs a {{s:\"name\"}}, a {{s:\"kind\"}} word and a whole-number {{s:\"size\"}}. Build totals by kind with {{fn:get}} so at least one kind has two rows. Print the total for one kind you choose with thousands commas after {{s:\"total:\"}}. Print each row with its name left-aligned in width {{n:8}} and its size right-aligned in width {{n:4}}. Then print that kind's share of all sizes as a whole percent after {{s:\"share:\"}}. Pick your own names, kinds and sizes.",
-    "expected": "",
+    "task": "Set {{v:rows}} = [{\"name\": \"oak\", \"kind\": \"wood\", \"size\": 1200}, {\"name\": \"ash\", \"kind\": \"wood\", \"size\": 800}, {\"name\": \"pine\", \"kind\": \"tree\", \"size\": 500}] and {{v:kind}} = {{s:\"wood\"}}. Build totals by kind with get. Print the total for {{v:kind}} with thousands commas after {{s:\"total:\"}}. Print each row with its name left-aligned in width {{n:8}} and its size right-aligned in width {{n:4}}. Then print {{v:kind}} share of all sizes as a whole percent after {{s:\"share:\"}}.",
+    "expected": "total: 2,000\noak 1200\nash 800\npine 500\nshare: 80%",
     "require": {
-      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*\.get\s*\()(?=[\s\S]*:\s*,)(?=[\s\S]*:\s*[<>]\s*\d)/,
-      "message": "Use .get() for kind totals, commas in a format string, and padded report rows."
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*\bkind\s*=\s*["']wood["'])(?=[\s\S]*\.get\s*\()(?=[\s\S]*:\s*,)(?=[\s\S]*:\s*<\s*8)(?=[\s\S]*:\s*>\s*4)(?=[\s\S]*\.0%)(?=[\s\S]*total:)(?=[\s\S]*share:)(?=[\s\S]*print\s*\()/,
+      "message": "Use .get() for kind totals, commas and .0% in f-string formats, and padded report rows."
     },
-    "open": true
+    "hint": "Total by kind with get, print the kind total with commas, print each padded row, then print the share with .0%."
   },
   {
     "id": 29,
@@ -754,13 +752,13 @@ export const DATA_ITEMS = [
       "output": "{\"name\": \"beet\", \"size\": 3}\ntype: str\nopens with: {\nlength: 27",
       "tip": "Single quotes outside let you keep the double quotes inside."
     },
-    "task": "Make a text variable called {{v:text}} containing the JSON object with the key {{s:\"name\"}} set to {{s:\"beet\"}} and the key {{s:\"size\"}} set to {{n:3}}. Print it. Exact output: {{out:{\"name\": \"beet\", \"size\": 3} }}.",
+    "task": "Set {{v:name}} = {{s:\"beet\"}} and {{v:size}} = {{n:3}}. Make a text variable called {{v:text}} that holds a JSON object with {{s:\"name\"}} set to {{v:name}} and {{s:\"size\"}} set to {{v:size}}, using double quotes. Print {{v:text}}.",
     "expected": "{\"name\": \"beet\", \"size\": 3}",
     "require": {
-      "re": /["']name["']\s*:/,
-      "message": "Use double quotes around name, as JSON needs."
+      "re": /(?=[\s\S]*\bname\s*=\s*["']beet["'])(?=[\s\S]*\bsize\s*=\s*3\b)(?=[\s\S]*\btext\s*=)(?=[\s\S]*"name"\s*:)(?=[\s\S]*"size"\s*:)(?=[\s\S]*print\s*\()/,
+      "message": "Use double quotes around name and size, store the JSON text in text, and print it."
     },
-    "hint": "Use text = '{\"name\": \"beet\", \"size\": 3}' and print(text)."
+    "hint": "Set name to \"beet\" and size to 3, then build text with json.dumps or an f-string with double quotes and print(text)."
   },
   {
     "id": 30,
@@ -883,13 +881,13 @@ export const DATA_ITEMS = [
     "kind": "challenge",
     "title": "round trip through json text",
     "intro": "Take your own records through json.dumps() and back with json.loads().",
-    "task": "Make a list called {{v:rows}} with three dictionaries of your own. Each dictionary needs a {{s:\"name\"}} word and a whole-number {{s:\"size\"}}. Turn the list into JSON text with {{fn:json.dumps}}, load it straight back with {{fn:json.loads}}, and print the size of the second record after {{s:\"second:\"}} and the total of all sizes after {{s:\"total:\"}}. Pick your own names and sizes.",
-    "expected": "",
+    "task": "Set {{v:rows}} = [{\"name\": \"oak\", \"size\": 3}, {\"name\": \"pine\", \"size\": 5}, {\"name\": \"ash\", \"size\": 4}]. Turn the list into JSON text with json.dumps, load it straight back with json.loads, and print the size of the second record after {{s:\"second:\"}} and the total of all sizes after {{s:\"total:\"}}.",
+    "expected": "second: 5\ntotal: 12",
     "require": {
-      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*json\.dumps\s*\()(?=[\s\S]*json\.loads\s*\()/,
-      "message": "Use json.dumps() and json.loads() on your list of records."
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*json\.dumps\s*\()(?=[\s\S]*json\.loads\s*\()(?=[\s\S]*["']second:["'])(?=[\s\S]*["']total:["'])(?=[\s\S]*print\s*\()/,
+      "message": "Use json.dumps() and json.loads() on your list of records, then print second: and total:."
     },
-    "open": true
+    "hint": "Use text = json.dumps(rows), back = json.loads(text), then print back[1][\"size\"] and the sum of sizes."
   },
   {
     "id": 35,
