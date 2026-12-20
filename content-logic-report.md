@@ -315,3 +315,10 @@ Items below stay output-only because the current grader cannot check their logic
 | plots-explain | 36 | Free-choice challenge: learner picks four week labels and two lines of numbers for the two-line chart. | A choice of fixed labels and line values. |
 | plots-explain | 39 | Free-choice challenge: learner chooses one small dataset, draws one chart and writes why it helps a friend. | A choice of fixed dataset, chart and sentence. |
 | plots-explain | 40 | Free-choice exit ticket: learner picks all data for the four-chart report. | A choice of fixed data for all four charts. |
+| projects-six | 5 | Free-choice challenge: learner makes their own sales table and picks their own amount threshold. | A choice of fixed table rows and threshold. |
+| projects-six | 9 | Free-choice lesson: learner writes one plain reading sentence in their own words about the drink bar chart. | A choice of fixed sentence. |
+| projects-six | 10 | Free-choice challenge: learner makes their own sales table or arrays and builds three charts. | A choice of fixed sales data. |
+| projects-six | 15 | Free-choice challenge: learner makes their own orders table with bad date rows for parsing and gaps. | A choice of fixed order rows. |
+| projects-six | 20 | Free-choice challenge: learner edits the Wordle-lite guesses list with their own five-letter words. | A choice of fixed guesses and secret word. |
+| projects-six | 25 | Free-choice challenge: learner picks three categories and starting seeds for the text lines. | A choice of fixed categories and seeds. |
+| projects-six | 30 | Free-choice challenge: learner builds their own whole-unit check run with their own cases. | A choice of fixed check cases. |
