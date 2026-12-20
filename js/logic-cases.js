@@ -80862,6 +80862,28 @@ export const LOGIC_CASES = {
     "label": "all matched changes counts and totals"
    }
   ]
+ },
+ "neighbours:22": {
+  "cases": [
+   {
+    "set": {
+     "count": 96,
+     "width": 16,
+     "cut": 8
+    },
+    "expect": "count: 96\nfirst: {'x': 0, 'y': 0, 'label': 'low'}\nlast: {'x': 15, 'y': 5, 'label': 'high'}\nlow count: 48\nhigh count: 48\n",
+    "label": "96 points change count and last point"
+   },
+   {
+    "set": {
+     "count": 120,
+     "width": 12,
+     "cut": 6
+    },
+    "expect": "count: 120\nfirst: {'x': 0, 'y': 0, 'label': 'low'}\nlast: {'x': 11, 'y': 9, 'label': 'high'}\nlow count: 60\nhigh count: 60\n",
+    "label": "120 points change grid and label split"
+   }
+  ]
  }
 };
 

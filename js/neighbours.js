@@ -659,11 +659,11 @@ export const NEIGHBOURS_ITEMS = [
       "tip": "There are 200 points: 100 low on the left half and 100 high on the right half. The first point is (0, 0) low and the last is (19, 9) high. Every point comes from the loop index, so each run is identical.",
       "output": "points: 200\nfirst: {'x': 0, 'y': 0, 'label': 'low'}\nlast: {'x': 19, 'y': 9, 'label': 'high'}\nlow count: 100\nhigh count: 100\n"
     },
-    "task": "Build {{n:160}} points in a loop on a {{n:16}} by {{n:10}} grid: set {{v:x}} to the loop index remainder {{n:16}}, {{v:y}} to the index floor divided by {{n:16}}, and the label to low when x is under {{n:8}}, otherwise high. Print the count, first point, last point, low count and high count. {{out:count: 160\\nfirst: {'x': 0, 'y': 0, 'label': 'low'}\\nlast: {'x': 15, 'y': 9, 'label': 'high'}\\nlow count: 80\\nhigh count: 80}}",
+    "task": "Set {{v:count}} to {{n:160}}, {{v:width}} to {{n:16}} and {{v:cut}} to {{n:8}}. Build {{v:count}} points in a loop on a grid: set {{v:x}} to the loop index remainder {{v:width}}, {{v:y}} to the index floor divided by {{v:width}}, and the label to low when x is under {{v:cut}}, otherwise high. Print the count, first point, last point, low count and high count. {{out:count: 160\\nfirst: {'x': 0, 'y': 0, 'label': 'low'}\\nlast: {'x': 15, 'y': 9, 'label': 'high'}\\nlow count: 80\\nhigh count: 80}}",
     "expected": "count: 160\nfirst: {'x': 0, 'y': 0, 'label': 'low'}\nlast: {'x': 15, 'y': 9, 'label': 'high'}\nlow count: 80\nhigh count: 80",
     "hint": "Use for i in range(160), x = i % 16 and y = i // 16. The first point is at (0, 0) and the last is at (15, 9).",
     "require": {
-      "re": /^(?=[^]*print\()(?=[^]*for i in range\(160\):)(?=[^]*x = i % 16)(?=[^]*y = i \/\/ 16)(?=[^]*label = "low" if x < 8 else "high")(?=[^]*print\("count:", len\(points\)\))/,
+      "re": /for i in range\(count\):[\s\S]*points\.append[\s\S]*print/,
       "message": "Build a fixed table of loop-generated labelled points and print the count, ends and label totals.",
       "safe": {
         "re": /^(?![^]*(?:\brequests\b|\burllib\b|\bsocket\b|\bsubprocess\b|\bshutil\b|\bos\.|\bsys\.|\btime\.|\bdatetime\b|date\.today|\.now\s*\(|\.today\s*\(|\btoday\b|\bnow\b|https?:\/\/|\bopen\s*\(|\binput\s*\(|\beval\s*\(|\bexec\s*\(|sys\.stdout\s*=|\bpandas\b|\brandom\b|plt\.show))/,

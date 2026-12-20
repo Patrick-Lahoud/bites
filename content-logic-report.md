@@ -181,3 +181,11 @@ Items below stay output-only because the current grader cannot check their logic
 | simulate | 24 | Free-choice challenge: learner picks their own numbers, groups and seeds, then writes a what-you-built line. | A choice of fixed numbers, groups, seeds and description. |
 | simulate | 30 | Free-choice challenge: learner picks their own seed for the arrivals, then writes a what-you-built line. | A choice of fixed seed and description. |
 | simulate | 36 | Free-choice challenge: learner picks their own weeks and two seeds, then writes a what-you-built line. | A choice of fixed weeks, seeds and description. |
+| neighbours | 6 | Free-choice challenge: learner picks their own five points and query, then writes a what-you-built line. | A choice of fixed points, query and description. |
+| neighbours | 12 | Free-choice challenge: learner picks their own eight points and two queries, then writes a what-you-built line. | A choice of fixed points, queries and description. |
+| neighbours | 18 | Free-choice challenge: learner picks their own six rows and query, then compares raw and scaled answers. | A choice of fixed rows and query. |
+| neighbours | 24 | Free-choice challenge: learner picks their own four rows and query, then picks a grid size and writes a what-you-built line. | A choice of fixed rows, query and grid. |
+| neighbours | 30 | Free-choice challenge: learner picks their own training and held-out rows, then writes a what-you-built line. | A choice of fixed rows and description. |
+| neighbours | 33 | Free-choice lesson: learner picks their own query point on the lesson points. | A choice of fixed query point. |
+| neighbours | 35 | Free-choice lesson: learner makes their own ten points and chooses three queries of their own. | A choice of fixed points and queries. |
+| neighbours | 36 | Free-choice challenge: learner picks their own eight points and query, then writes a what-you-built line. | A choice of fixed points, query and description. |
