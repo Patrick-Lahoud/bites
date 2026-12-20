@@ -1,8 +1,11 @@
 // First-party traffic measurement. Sends one row per page view or key action
 // to Supabase. No cookies, no IP, no email, no user id. Fire-and-forget: a slow
-// or missing network never blocks or breaks the app. Do Not Track is respected.
+// or missing network never blocks or breaks the app. This module is loaded
+// only after the visitor allows visit counts (js/consent.js). Do Not Track is
+// respected as an automatic no.
 
-import { SUPABASE } from "./config.js?v=206";
+import { SUPABASE } from "./config.js?v=207";
+import { analyticsAllowed } from "./consent.js?v=207";
 
 const SESSION_KEY = "bytelette.analytics.sid.v1";
 const TIMEOUT = 2500;
@@ -10,20 +13,6 @@ const EVENTS = new Set(["open_daily", "start_signup", "signup_complete", "open_f
 
 let memorySid = "";
 let outboundInstalled = false;
-
-function doNotTrack() {
-  try {
-    const nav = window.navigator || {};
-    return (
-      nav.doNotTrack === "1" ||
-      nav.doNotTrack === "yes" ||
-      window.doNotTrack === "1" ||
-      nav.msDoNotTrack === "1"
-    );
-  } catch {
-    return false;
-  }
-}
 
 function sessionId() {
   if (memorySid) return memorySid;
@@ -115,7 +104,7 @@ function utm() {
 }
 
 function send(table, row) {
-  if (doNotTrack()) return;
+  if (!analyticsAllowed()) return;
   try {
     const controller = typeof AbortController === "function" ? new AbortController() : null;
     const timer = controller ? setTimeout(() => controller.abort(), TIMEOUT) : 0;
@@ -143,7 +132,7 @@ function send(table, row) {
 
 export function trackPageView() {
   try {
-    if (doNotTrack()) return;
+    if (!analyticsAllowed()) return;
     const { utm_source, utm_campaign } = utm();
     send("visits", {
       path: currentPath(),
@@ -160,7 +149,7 @@ export function trackPageView() {
 
 export function trackEvent(eventName, extra = {}) {
   try {
-    if (doNotTrack()) return;
+    if (!analyticsAllowed()) return;
     if (!EVENTS.has(eventName)) return;
     send("click_events", {
       event_name: eventName,

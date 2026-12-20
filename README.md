@@ -9,13 +9,13 @@ This manual covers how to run it, audit it, release it, and what privacy, delete
 The site is plain HTML, CSS and JavaScript. There is no build step or server code.
 
 ```sh
-python3 -m http.server 3000 --bind 0.0.0.0 --directory out/v2-b206
+python3 -m http.server 3000 --bind 0.0.0.0 --directory out/v2-b207
 ```
 
 Open `http://localhost:3000/`. Replace `v2-b206` with the build folder you want to test.
 
 - The landing page opens signed out. Lessons, Friends, Account and Byte for Byte need an account; Byte for Byte and Friends have a public view.
-- Python (Pyodide) is downloaded from jsDelivr the first time the learner runs code. Fonts come from Google Fonts. The rest of the site works offline after the first visit through `sw.js`.
+- Python (Pyodide) is downloaded from jsDelivr the first time the learner runs code. Fonts (Gabarito and JetBrains Mono) are served from `assets/fonts/` in the site files; no Google Fonts request is made. The rest of the site works offline after the first visit through `sw.js`.
 - Account calls use the Supabase URL and publishable key in `js/config.js`. Never put a service key or secret in site files.
 
 ## Project layout
@@ -25,6 +25,8 @@ Open `http://localhost:3000/`. Replace `v2-b206` with the build folder you want 
 - `js/brand.js`: `APP_BUILD`, the build number in the footer. Every import and asset tag uses `?v=<APP_BUILD>`.
 - `js/landing.js`, `js/app.js`, `js/flow.js`, `js/tabs/*.js`: page shells and screens.
 - `js/sound.js`, `js/motion.js`, `js/tour.js`: sound cues, canvas/confetti motion, first-run tour.
+- `js/consent.js`: visit count consent banner and settings; the analytics module loads only after "Allow visit counts". Do Not Track is an automatic no.
+- `privacy.html`, `terms.html`: public privacy notice and terms, linked in both footers and Account.
 - `js/niche-byte-tasks.js`, `js/daily.js`: Byte for Byte task bank and daily game.
 - `js/logic-cases.js`: generated hidden logic checks (do not edit by hand).
 - `sw.js`: service worker. `FILES` lists every shipped file except `sw.js`.
@@ -44,7 +46,7 @@ node tools/check-logic.mjs
 
 This scans every unit task, placement task and Byte for Byte task. It runs good and bad Python models with real `python3`, checks hidden alternative inputs, and catches output cheats (hardcoded prints, copied expected text, stub functions). It writes `js/logic-cases.js`, `tools/logic-coverage.json` and `tools/logic-coverage.md`.
 
-Current baseline (build 206): 1794/1794 unit logic specs verified, 7164/7164 unit cheat models caught, 16/16 placement specs verified, 64/64 placement cheat models caught, 0 problems. Fixed-print tasks stay output-only with a recorded reason.
+Current baseline (build 207): 1794/1794 unit logic specs verified, 7164/7164 unit cheat models caught, 16/16 placement specs verified, 64/64 placement cheat models caught, 0 problems. Fixed-print tasks stay output-only with a recorded reason.
 
 A full run takes about three minutes. For a fast check of one or more units:
 
@@ -57,14 +59,18 @@ The full run writes scratch files in the repo root; remove them before packaging
 ### 2. Release gate
 
 ```sh
-node tools/check-release.mjs out/v2-b206
+node tools/check-release.mjs out/v2-b207
 ```
 
 It fails with exit code 1 when:
 
 - `APP_BUILD` in `js/brand.js` and any `?v=` tag in a shipped file are out of step;
 - a shipped file is missing from `FILES` in `sw.js` (or `FILES` names a file that is not shipped);
-- an internal link, script source, module import or CSS `url()` points to a missing file;
+- an internal link, script source, module import or CSS `url()` points to a missing file, including links in both footers, Account, `privacy.html` and `terms.html`;
+- `privacy.html` or `terms.html` is missing, or a legal page or footer misses the contact email, last-updated date or required links;
+- a Google Fonts request is found, or the Gabarito/JetBrains Mono `@font-face` rules or self-hosted woff2 files are missing;
+- visit counts could load before consent (a direct analytics import or visit row endpoint outside `js/analytics.js` / `js/consent.js`), the banner buttons or no-cookies line are missing, or the consent settings are missing from Account or `privacy.html`;
+- any shipped JS writes `document.cookie`;
 - a secret is found: a Supabase secret or service role key, a JWT, a provider API token, a private key, or a hardcoded password/secret/token in the app shell.
 
 With no folder argument it checks the newest `out/v2-b<number>` folder.
@@ -82,6 +88,9 @@ Then test the changed screens in a real browser at **390x844** (phone) and **144
 - no horizontal overflow, buttons reachable, v2 dark/rounded/leaf look, no all-caps mini headings;
 - sound plays on actions, respects the Account sound switch, and never blocks;
 - reference sheet new entries land at the top of their tab;
+- no analytics request and no analytics tab id before consent; Allow, No thanks and Do Not Track behave as expected; the banner does not cover the phone Run button or bottom dock;
+- `document.cookie` is empty and no site cookie appears in the browser list, signed out and signed in;
+- no Google Fonts request is made and both self-hosted fonts load;
 - logic grading still passes for any task you touched.
 
 ## Release it
@@ -94,19 +103,21 @@ Then test the changed screens in a real browser at **390x844** (phone) and **144
 6. **Update the records.** Add the build to `out/FIX-REPORT.md`, mark the closed items in `plans/backlog.md` and `plans/backlog.json`.
 7. **Package.** Build `out/bytelette-build<next>/` with the site files, the updated `plans/` folder and this manual. Make `out/bytelette-build<next>.tar.gz` with a single top-level `bytelette-build<next>/` folder. Record the MD5 and test that the upload link returns the same bytes and checksum.
 8. **Apply database changes.** If `supabase/migrations/` gained a file for this build, run it once in the Supabase SQL editor (or with `supabase db push`) before learners use the feature.
-9. **Deploy the site folder** (for example to Surge). Deploy is a separate, manual step. After deploy, open the live site and check the footer build number, a lesson, sound, the reference sheet, Byte for Byte, Account and privacy.
+9. **Deploy the site folder** (for example to Surge). Deploy is a separate, manual step. After deploy, open the live site and check the footer build number and Privacy/Terms links, a lesson, sound, the reference sheet, Byte for Byte, Account, the visit count banner and settings, and both legal pages.
 10. **Commit to GitHub.** Keep `plans/`, `.env` and secrets out of the repository. The site source lives at the repo root of `Patrick-Lahoud/bites`.
 
 ## Privacy, delete and export
 
-The public notice is `privacy.html`, linked from the landing footer and the signed-in app footer. Keep it true when the data flow changes.
+The public notice is `privacy.html` and the terms are `terms.html`. Both are linked from the landing footer, the signed-in app footer and Account. Keep them true when the data flow changes.
+
+Bytelette sets no cookies at all. Keep it that way: do not add `document.cookie` writes or third-party scripts that set cookies. Visit counts are gated by `js/consent.js`; no visit request and no `bytelette.analytics.sid.v1` tab id may happen before the visitor chooses "Allow visit counts". Do Not Track is an automatic no. The choice lives in `bytelette.analytics.consent.v1` and can be changed in Account or on `privacy.html`.
 
 ### What is stored
 
-- **On the device:** the sign-in session in `localStorage` (account id, email, name, Supabase tokens; never the password), progress under `bytelette.v2` (lessons, streak, days, drafts, placement, daily history, activity, sound preference), small helpers (lesson position, analytics tab id, tour step).
+- **On the device:** the sign-in session in `localStorage` (account id, email, name, Supabase tokens; never the password), progress under `bytelette.v2` (lessons, streak, days, drafts, placement, daily history, activity, sound preference), the visit count choice (`bytelette.analytics.consent.v1`), small helpers (lesson position, sign-in progress, tour step), and the analytics tab id (`bytelette.analytics.sid.v1`) only after consent.
 - **In Supabase:** Auth users (email, display name, hashed password); `public.progress` (progress copy and name); `public.daily_scores`; `public.profiles` (username, friend code, streak, last active); `public.friend_requests`, `public.friendships`, `public.weekly_xp`, `public.friend_quests`, `public.weekly_results`.
-- **Visit counts:** `public.visits` and `public.click_events` hold path, referrer hostname, UTM tags, a random per-tab id, device class and outbound host. No IP, email, user id or cookies; Do Not Track is respected.
-- **Third parties:** Google Fonts and jsDelivr (Pyodide runtime) receive normal request details. Python code runs in the browser.
+- **Visit counts (consent only):** `public.visits` and `public.click_events` hold path, referrer hostname, UTM tags, a random per-tab id, device class and outbound host. No IP, email, user id or cookies; Do Not Track is an automatic no. Visit rows are kept for 12 months, then deleted.
+- **Third parties:** Supabase (database and sign-in; project database in Boardman, Oregon, United States), Surge (static host) and jsDelivr (Pyodide runtime) receive normal request details. Fonts are self-hosted; no Google Fonts request. Python code runs in the browser. Bytelette sells no data, shows no ads and sends no marketing email. Contact: Patrick Lahoud, Ontario, Canada, server.scripting.connect@gmail.com.
 
 Row level security limits each account's rows to that account and, for public friend fields, accepted friends. The browser uses only the publishable key in `js/config.js`.
 

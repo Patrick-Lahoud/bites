@@ -20,14 +20,14 @@ import {
   takeResetNotice,
   resetNoticeText,
   takeNextPage
-} from "./auth.js?v=206";
-import { EMAIL_CODE_LIVE } from "./config.js?v=206";
-import { bootSync, hasLocalProgress, savePlacement } from "./sync.js?v=206";
-import { EXPERIENCE_OPTIONS } from "./placement.js?v=206";
-import { brandMarkSvg } from "./brand.js?v=206";
-import { trackEvent } from "./analytics.js?v=206";
-import { burst } from "./motion.js?v=206";
-import { playSound, primeSound } from "./sound.js?v=206";
+} from "./auth.js?v=207";
+import { EMAIL_CODE_LIVE } from "./config.js?v=207";
+import { bootSync, hasLocalProgress, savePlacement } from "./sync.js?v=207";
+import { EXPERIENCE_OPTIONS } from "./placement.js?v=207";
+import { brandMarkSvg } from "./brand.js?v=207";
+import { trackEvent } from "./consent.js?v=207";
+import { burst } from "./motion.js?v=207";
+import { playSound, primeSound } from "./sound.js?v=207";
 
 const esc = (value) =>
   String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -1072,6 +1072,7 @@ export function renderJoin(host) {
         <div class="join-panel">
           <div class="join-body">${body()}</div>
           ${draft.step < STEPS.done ? nav() : ""}
+          <p class="join-legal">By creating an account you agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and the <a href="privacy.html" target="_blank" rel="noopener">Privacy notice</a>.</p>
         </div>
       </div>`;
 

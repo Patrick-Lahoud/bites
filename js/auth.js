@@ -2,7 +2,7 @@
 // straight to the auth and REST endpoints, so the app still opens with no
 // network. The session stays on the device. The password never does.
 
-import { SUPABASE } from "./config.js?v=206";
+import { SUPABASE } from "./config.js?v=207";
 import {
   SESSION_STORAGE_KEY,
   readSession,
@@ -10,7 +10,7 @@ import {
   currentAccount,
   isSignedIn,
   announceSession
-} from "./session.js?v=206";
+} from "./session.js?v=207";
 
 const RECOVERY_KEY = "bytelette.recovery.v1";
 const VERIFIER_KEY = "bytelette.recovery.pkce.v1";
@@ -86,6 +86,7 @@ export async function api(path, { method = "GET", body, token, extra } = {}) {
         ...(extra || {})
       },
       body: body === undefined ? undefined : JSON.stringify(body),
+      credentials: "omit",
       signal: controller.signal
     });
     const text = await res.text();

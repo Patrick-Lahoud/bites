@@ -1,10 +1,10 @@
 // The landing page. A real page, with live demos that run on their own.
 // It has one job: make someone press Start now.
 
-import { UNITS } from "./units.js?v=206";
-import { brandMarkSvg } from "./brand.js?v=206";
-import { countUp, reduceMotion, onceInView, cssToken } from "./motion.js?v=206";
-import { preload, runPython } from "./python.js?v=206";
+import { UNITS } from "./units.js?v=207";
+import { brandMarkSvg } from "./brand.js?v=207";
+import { countUp, reduceMotion, onceInView, cssToken } from "./motion.js?v=207";
+import { preload, runPython } from "./python.js?v=207";
 
 const esc = (value) =>
   String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -1105,7 +1105,7 @@ export function renderLanding(host) {
         <span class="brand-text">Bytelette</span>
       </span>
       <span class="land-tag">Learn to code, one byte at a time.</span>
-      <span class="land-fine">No install. Runs in your browser. · <a href="#/login">Sign in</a> · <a href="privacy.html">Privacy</a> · <span data-build></span></span>
+      <span class="land-fine">No install. Runs in your browser. · <a href="#/login">Sign in</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <span data-build></span></span>
     </footer>
   </div>`;
 

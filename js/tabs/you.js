@@ -1,11 +1,12 @@
 // The You (account) tab. Loaded only when the account screen opens.
 
-import { CATEGORIES } from "../course-meta.js?v=206";
-import { currentAccount, signOut, deleteOwnAccount } from "../auth.js?v=206";
-import { localProgress, purgeLocalData } from "../sync.js?v=206";
-import { APP_BUILD } from "../brand.js?v=206";
-import { replayTour } from "../tour.js?v=206";
-import { playSound, primeSound } from "../sound.js?v=206";
+import { CATEGORIES } from "../course-meta.js?v=207";
+import { currentAccount, signOut, deleteOwnAccount } from "../auth.js?v=207";
+import { localProgress, purgeLocalData } from "../sync.js?v=207";
+import { APP_BUILD } from "../brand.js?v=207";
+import { replayTour } from "../tour.js?v=207";
+import { playSound, primeSound } from "../sound.js?v=207";
+import { initConsentControls } from "../consent.js?v=207";
 import {
   view,
   state,
@@ -17,7 +18,7 @@ import {
   setActive,
   isCurrent,
   esc
-} from "../app.js?v=206";
+} from "../app.js?v=207";
 
 // Seven small bars, one per day.
 function weekRow() {
@@ -108,7 +109,17 @@ export async function render(hash, token) {
         </section>
         <section class="account-card account-data">
           <h2 class="account-sub">Your data</h2>
-          <p class="account-hint">Read how Bytelette stores your progress in the <a href="privacy.html">privacy notice</a>.</p>
+          <p class="account-hint">Read how Bytelette stores your progress in the <a href="privacy.html">privacy notice</a>, or read the <a href="terms.html">terms</a>.</p>
+          <div class="consent-settings account-consent" data-consent-settings>
+            <h3 class="consent-settings-title">Visit count settings</h3>
+            <p class="account-hint" data-consent-status>Visit counts are off until you choose.</p>
+            <div class="consent-actions">
+              <button class="btn btn--soft consent-btn" type="button" data-consent-choice="granted">Allow visit counts</button>
+              <button class="btn btn--soft consent-btn" type="button" data-consent-choice="denied">No thanks</button>
+            </div>
+            <p class="account-hint consent-dnt" data-consent-dnt hidden>Your browser sends Do Not Track, so visit counts stay off.</p>
+            <p class="account-hint consent-no-cookies">Bytelette sets no cookies.</p>
+          </div>
           <button class="btn btn--soft btn--block" id="account-export" type="button">Export my progress</button>
           <button class="btn btn--danger btn--block" id="account-delete" type="button" aria-expanded="false" aria-controls="account-confirm">Delete my account</button>
           <p class="account-msg" id="account-msg" role="status" hidden></p>
@@ -123,6 +134,8 @@ export async function render(hash, token) {
         </section>
       </div>
     </section>`;
+
+  initConsentControls(view);
 
   const msg = document.getElementById("account-msg");
   const showMsg = (text, bad = false) => {

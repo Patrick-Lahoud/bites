@@ -4,16 +4,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Privacy · Bytelette</title>
-  <meta name="description" content="What Bytelette keeps, why it keeps it, and how to export or delete your data." />
+  <meta name="description" content="What Bytelette keeps, why, how long, who receives it, and how to export or delete your data." />
   <meta name="theme-color" content="#130f0c" />
   <meta name="color-scheme" content="dark" />
-  <link rel="icon" href="assets/icons/favicon.svg?v=206" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=206" />
-  <link rel="stylesheet" href="css/front.css?v=206" />
-  <link rel="stylesheet" href="css/v2.css?v=206" />
+  <link rel="icon" href="assets/icons/favicon.svg?v=207" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/styles.css?v=207" />
+  <link rel="stylesheet" href="css/front.css?v=207" />
+  <link rel="stylesheet" href="css/v2.css?v=207" />
 </head>
 <body data-screen="privacy">
   <main class="privacy-page">
@@ -28,64 +25,153 @@
     <article class="privacy-card">
       <p class="privacy-kicker">Privacy notice</p>
       <h1 class="page-title">What Bytelette keeps, and why</h1>
-      <p class="page-lead">Bytelette keeps only what it needs to save your lessons, run the daily puzzle, show your friends, and count visits. This page says where each piece lives and how to export or delete it.</p>
+      <p class="page-lead">Bytelette is a small learn-to-code site. This notice says what data it keeps, why, how long, who receives it, and how you can see, export or delete it. It uses plain words.</p>
       <p class="privacy-updated">Last updated 20 December 2026 · <span data-build></span></p>
 
       <section class="privacy-section">
+        <h2>Who runs Bytelette</h2>
+        <p>Bytelette is run by <b>Patrick Lahoud</b>, in Ontario, Canada. For any privacy question or request, email <a href="mailto:server.scripting.connect@gmail.com">server.scripting.connect@gmail.com</a>.</p>
+        <p>By using Bytelette you agree to this notice and the <a href="terms.html">Terms of use</a>.</p>
+      </section>
+
+      <section class="privacy-section">
+        <h2>The short version</h2>
+        <ul>
+          <li><b>Bytelette sets no cookies at all.</b> It does not use advertising cookies or tracking pixels.</li>
+          <li><b>No ads, no selling.</b> Bytelette does not sell or rent your data, and shows no ads.</li>
+          <li><b>No marketing email.</b> Bytelette sends only account emails (sign-in, email confirmation and password reset). There is no pre-ticked marketing box and no newsletter.</li>
+          <li><b>Visit counts need your consent.</b> They run only after you choose <b>Allow visit counts</b>. Do Not Track counts as a No. The app works the same when visit counts are off.</li>
+          <li><b>You are in control.</b> Export your progress or delete your account in Account at any time.</li>
+        </ul>
+      </section>
+
+      <section class="privacy-section">
+        <h2>What Bytelette keeps, and why</h2>
+        <ul>
+          <li><b>Account email.</b> Used to sign you in, send sign-in and password reset emails, and contact you about your account. Bytelette sends no marketing email.</li>
+          <li><b>Display name.</b> Used to greet you and, if you add friends, to show your name to them.</li>
+          <li><b>Hashed password at Supabase.</b> Supabase Auth stores your password as a one-way hash to sign you in. Bytelette never sees or stores your plain password.</li>
+          <li><b>Progress</b> (<code>public.progress</code>): finished lessons, streak, active days, saved code drafts, placement result, daily history, first-finish times and your sound preference. Used to save your place and sync it across devices.</li>
+          <li><b>Daily scores</b> (<code>public.daily_scores</code>): the puzzle date, your answer, score, rarity and share percentages. Used to keep your Byte for Byte history and score.</li>
+          <li><b>Friends and weekly play</b>: your username, friend code, streak and last active day (<code>public.profiles</code>), friend requests (<code>public.friend_requests</code>), friendships (<code>public.friendships</code>), weekly XP (<code>public.weekly_xp</code>), friend quests (<code>public.friend_quests</code>) and weekly league results (<code>public.weekly_results</code>). Used to show friends, quests and weekly results.</li>
+          <li><b>Visit counts</b> (<code>public.visits</code> and <code>public.click_events</code>), only if you allow them: page path, the referring site's hostname, UTM tags, a random tab id, a device class (phone, tablet or desktop) and, for outbound clicks, the target site's hostname. Used to see which pages and links help learners. Bytelette does not store your IP address, email, account id or cookies in these rows, and does not link them to your account even when you are signed in.</li>
+        </ul>
+      </section>
+
+      <section class="privacy-section">
         <h2>On your device</h2>
-        <p>Bytelette saves this in your browser's local storage and session storage:</p>
+        <p>Bytelette sets no cookies. It saves these keys in your browser's local storage or session storage:</p>
         <ul>
-          <li><b>Your session</b> when you sign in: your account id, email, display name, and the Supabase access and refresh tokens. The password is never stored on the device.</li>
-          <li><b>Your progress</b> under <code>bytelette.v2</code>: finished lessons, streak, active days, saved code drafts, placement result, daily puzzle history, first-finish times, and your sound preference.</li>
-          <li><b>Small helpers</b>: the current slide or task in a lesson, a random tab id for visit counts, and the tour step.</li>
+          <li><code>bytelette.session.v1</code> (local): your signed-in session. It holds your account id, email, display name, and the Supabase access and refresh tokens. The password is never stored on the device.</li>
+          <li><code>bytelette.v2</code> (local): your progress, streak, active days, saved code drafts, placement result, daily history, first-finish times and sound preference. <code>bytelette.v2.previous</code> is a short-lived backup copy used while syncing progress.</li>
+          <li><code>bytelette.owner.v1</code> (local): the account id that owns the local progress.</li>
+          <li><code>bytelette.pending.v1</code> (local): marks that local progress has changes waiting to sync. <code>bytelette.daily.pending.v1</code> holds Byte for Byte scores waiting to sync.</li>
+          <li><code>bytelette.tour.v1</code> (local): your first-run tour step, kept per account.</li>
+          <li><code>bytelette.recovery.v1</code> and <code>bytelette.recovery.pkce.v1</code> (local): a temporary password reset session and its verifier while you reset your password.</li>
+          <li><code>bytelette.analytics.consent.v1</code> (local): your visit count choice, <code>granted</code> or <code>denied</code>.</li>
+          <li><code>bytelette.analytics.sid.v1</code> (session): a random tab id for visit counts, created only after you choose Allow and removed when you choose No.</li>
+          <li><code>bytelette.lesson.view.v1</code> (session): the current slide or task in a lesson. <code>bytelette.daily-draft.v1</code> (session) holds a Byte for Byte draft in this tab, if present.</li>
+          <li><code>bytelette.signin.v1</code>, <code>bytelette.afterauth.v1</code> and <code>bytelette.reset.notice.v1</code> (session): sign-in progress, the page to open after sign-in, and a notice about a reset link.</li>
+          <li><code>bytelette.reloaded-for</code> (session): a small guard that stops reload loops after an update.</li>
         </ul>
-        <p>You can clear all of it by clearing site data in your browser, or by using <b>Delete my account</b> in Account.</p>
+        <p>Clearing site data in your browser removes all of these. <b>Delete my account</b> in Account also removes every <code>bytelette.*</code> key from this device.</p>
       </section>
 
       <section class="privacy-section">
-        <h2>With a Bytelette account</h2>
-        <p>Accounts and saved progress use Supabase, a hosted database and sign-in service. When you create an account, Supabase Auth stores your email address, display name, and a hashed password. Bytelette never sees or stores your plain password.</p>
-        <p>Your account rows hold:</p>
+        <h2>Legal basis</h2>
+        <p><b>Contract.</b> Bytelette uses your account data (email, display name, hashed password, progress, daily scores, friends and weekly play) to give you the service you asked for: sign-in, saving and syncing progress, the daily game, and friends. If you do not give this data, Bytelette cannot run your account.</p>
+        <p><b>Consent.</b> Bytelette uses visit counts only with your consent. You can withdraw consent at any time in Account or in the visit count settings below. Withdrawal does not affect earlier visit counts and does not change how the app works for you.</p>
+        <p>Bytelette does not use your account data for advertising or marketing.</p>
+      </section>
+
+      <section class="privacy-section">
+        <h2>How long each piece is kept</h2>
         <ul>
-          <li><b>Progress</b> (<code>public.progress</code>): the same progress data listed above, plus your display name.</li>
-          <li><b>Daily scores</b> (<code>public.daily_scores</code>): the puzzle date, your answer, score, rarity and share percentages.</li>
-          <li><b>Friends</b>: your username, friend code, streak and last active day, your friend requests and friendships, and weekly XP, quest and league results.</li>
+          <li><b>Account, progress, daily scores, friends and weekly play:</b> until you delete your account. Delete my account removes your progress first, then your login and all linked rows straight away.</li>
+          <li><b>Visit count rows</b> (<code>visits</code> and <code>click_events</code>): kept for 12 months, then deleted.</li>
+          <li><b>Sign-in and security logs:</b> Supabase keeps its standard authentication logs for as long as its service keeps them.</li>
+          <li><b>Local device keys:</b> until you clear site data or delete your account.</li>
         </ul>
-        <p>Row level security keeps your rows private to you and, for the public friend fields, to you and your accepted friends. Bytelette sends sign-in and password reset emails through Supabase. Your learning data is not sold or used for advertising.</p>
       </section>
 
       <section class="privacy-section">
-        <h2>Visit counts</h2>
-        <p>Bytelette sends two kinds of usage rows to Supabase: page views and a few key clicks (opening Byte for Byte, starting sign-up, finishing sign-up, opening Friends, and outbound links). Each row holds the page path, the referring site's hostname, UTM tags, a random tab id, and a device class (phone, tablet or desktop). It also stores the outbound site's hostname for outbound clicks. Bytelette does not store your IP address, email, account id or cookies in these rows, and respects your browser's Do Not Track setting.</p>
+        <h2>Who receives it, and where</h2>
+        <p>Bytelette does not sell or rent your data and shows no ads. It shares data only with these providers, as needed to run the service:</p>
+        <ul>
+          <li><b>Supabase</b> (database and sign-in): stores your account, sign-in credential, progress, daily scores, friends, weekly play and visit count rows. This project's database is hosted in Boardman, Oregon, United States. Supabase also sends account emails.</li>
+          <li><b>Surge</b> (static web host): serves the Bytelette site files and keeps standard request logs, such as IP address, time and browser type.</li>
+          <li><b>jsDelivr</b> (content delivery network): your browser downloads the Python runtime (Pyodide) from jsDelivr the first time you run code. jsDelivr receives normal request details, such as your IP address and browser type. Your Python code runs in your browser and is not sent to Bytelette or jsDelivr.</li>
+        </ul>
+        <p>Fonts are served from Bytelette's own files, so the page makes no Google Fonts request. Bytelette shares no data with anyone else, unless the law requires it or you ask us to.</p>
+        <p><b>Transfers outside Canada.</b> Supabase, Surge and jsDelivr process data outside Canada, including in the United States and other countries where their servers operate. Privacy laws there may differ from Canadian law. Bytelette shares only what is needed for these services and uses the contractual protections required by law, such as standard contractual clauses where required. For Quebec users, this is notice that data may be transferred outside Quebec under Law 25; contact us for details.</p>
       </section>
 
       <section class="privacy-section">
-        <h2>Other services your browser contacts</h2>
-        <p>The page loads fonts from Google Fonts. The Python runtime (Pyodide) is downloaded from jsDelivr the first time you run code. Those services receive the usual request details, such as your IP address and browser type. Your Python code runs in your browser; it is not sent to Bytelette.</p>
+        <h2>Your rights</h2>
+        <p>Subject to the law where you live, you have the right to:</p>
+        <ul>
+          <li><b>Access</b> the personal data Bytelette holds about you.</li>
+          <li><b>Correct</b> data that is wrong or incomplete.</li>
+          <li><b>Delete</b> your account and data. You can do this yourself in Account.</li>
+          <li><b>Export</b> your progress in a portable JSON file. You can do this yourself in Account.</li>
+          <li><b>Withdraw consent</b> for visit counts at any time, in Account or below.</li>
+          <li><b>Object or ask to restrict</b> processing, where the law gives you that right.</li>
+          <li><b>Complain</b> to a privacy regulator.</li>
+        </ul>
+        <p>To use a right, email <a href="mailto:server.scripting.connect@gmail.com">server.scripting.connect@gmail.com</a>. Bytelette answers within 30 days. We may ask you to confirm that you own the account. These rights are free.</p>
+        <p>You can complain to the <a href="https://www.priv.gc.ca/" rel="noopener">Office of the Privacy Commissioner of Canada (OPC)</a>, the <a href="https://www.cai.gouv.qc.ca/" rel="noopener">Commission d'accès à l'information du Québec (CAI)</a> if you live in Quebec, or a data protection authority in the EU or the UK (in the UK, the <a href="https://ico.org.uk/" rel="noopener">Information Commissioner's Office</a>).</p>
+      </section>
+
+      <section class="privacy-section">
+        <h2>Age rule</h2>
+        <p>Bytelette is not for children under 13. In the European Economic Area (EEA) and the United Kingdom, you must be 16 or older to create an account. If you are under 16 in those places, do not create an account.</p>
+        <p>If a parent or guardian believes a child under 13 has made an account, email <a href="mailto:server.scripting.connect@gmail.com">server.scripting.connect@gmail.com</a> and we will delete it.</p>
+      </section>
+
+      <section class="privacy-section" id="visit-count-settings">
+        <h2>Visit count settings</h2>
+        <p>Visit counts are off until you choose Allow. Allow loads the small visit counter and a random tab id; No thanks never loads it. <b>Bytelette sets no cookies.</b> Your browser's Do Not Track setting turns visit counts off automatically.</p>
+        <div class="consent-settings" data-consent-settings>
+          <h3 class="consent-settings-title">Your choice</h3>
+          <p data-consent-status>Visit counts are off until you choose.</p>
+          <div class="consent-actions">
+            <button class="btn btn--soft consent-btn" type="button" data-consent-choice="granted" aria-pressed="false">Allow visit counts</button>
+            <button class="btn btn--soft consent-btn" type="button" data-consent-choice="denied" aria-pressed="false">No thanks</button>
+          </div>
+          <p class="consent-dnt" data-consent-dnt hidden>Your browser sends Do Not Track, so visit counts stay off.</p>
+          <p class="consent-no-cookies">Bytelette sets no cookies.</p>
+        </div>
       </section>
 
       <section class="privacy-section">
         <h2>Export and delete</h2>
-        <p><b>Export my progress</b> in Account downloads a JSON file to your device. It holds your account name and email, and your saved progress, daily history, drafts and preferences. It does not include your password.</p>
-        <p><b>Delete my account</b> in Account asks you to confirm first. It removes your Supabase user and their rows, including progress, daily scores, profile, friends, weekly XP, quests and league results, then signs you out and clears Bytelette data on this device. This cannot be undone. Export your progress first if you want a copy.</p>
+        <p><b>Export my progress</b> in Account downloads a JSON file to your device. It holds your account name and email, and your saved progress, daily history, drafts and preferences. It does not include your password or tokens.</p>
+        <p><b>Delete my account</b> in Account asks you to confirm first. It removes your Supabase user and their rows, including progress, daily scores, profile, friends, weekly XP, quests and league results. It then signs you out and clears Bytelette data on this device, including your visit count choice. This cannot be undone. Export your progress first if you want a copy. If you cannot sign in, email <a href="mailto:server.scripting.connect@gmail.com">server.scripting.connect@gmail.com</a> from the email on the account.</p>
       </section>
 
       <section class="privacy-section">
-        <h2>Questions</h2>
-        <p>If you have a question about your data, open an issue in the <a href="https://github.com/Patrick-Lahoud/bites/issues" rel="noopener">Bytelette GitHub repository</a>.</p>
+        <h2>Changes to this notice</h2>
+        <p>When this notice changes, the new version is posted on this page first, with a new "Last updated" date. If a change needs your consent under the law, Bytelette will ask for it.</p>
+      </section>
+
+      <section class="privacy-section">
+        <h2>Contact</h2>
+        <p>Patrick Lahoud, Ontario, Canada. Email <a href="mailto:server.scripting.connect@gmail.com">server.scripting.connect@gmail.com</a>. See also the <a href="terms.html">Terms of use</a>.</p>
       </section>
     </article>
 
     <footer class="privacy-foot">
-      <span>One lesson a day.</span>
-      <span><a href="index.html">Home</a> · <span data-build></span></span>
+      <span>Learn to code, one byte at a time.</span>
+      <span class="privacy-foot-links"><a href="index.html">Home</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <span data-build></span></span>
     </footer>
   </main>
   <script type="module">
-    import { APP_BUILD } from "./js/brand.js?v=206";
+    import { APP_BUILD } from "./js/brand.js?v=207";
+    import { initConsentControls } from "./js/consent.js?v=207";
     document.querySelectorAll("[data-build]").forEach((el) => {
       el.textContent = `Build ${APP_BUILD}`;
     });
+    initConsentControls(document);
   </script>
 </body>
 </html>

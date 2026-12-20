@@ -19,10 +19,14 @@ const ROOT = self.registration.scope;
 const at = (path) => new URL(path, ROOT).href;
 const SHELL = at("index.html");
 
-// Build 206 (B-053): every shipped file except this worker is in the list, so a
-// release check can prove the app works offline after the first visit.
+// Builds 206-207 (B-053): every shipped file except this worker is in the list,
+// so a release check can prove the app works offline after the first visit.
 const FILES = [
   "",
+  "assets/fonts/gabarito-latin-ext.woff2",
+  "assets/fonts/gabarito-latin.woff2",
+  "assets/fonts/jetbrains-mono-latin-ext.woff2",
+  "assets/fonts/jetbrains-mono-latin.woff2",
   "assets/icons/apple-touch-icon.png",
   "assets/icons/favicon.svg",
   "assets/icons/icon-192.png",
@@ -51,6 +55,7 @@ const FILES = [
   "js/clusters.js",
   "js/config.js",
   "js/confusion.js",
+  "js/consent.js",
   "js/course-meta.js",
   "js/daily.js",
   "js/data.js",
@@ -223,12 +228,13 @@ const FILES = [
   "js/weights.js",
   "js/words.js",
   "manifest.webmanifest",
-  "privacy.html"
+  "privacy.html",
+  "terms.html"
 ].map(at);
 
-// Icons and the og image: these never change inside a build.
+// Icons, fonts and the og image: these never change inside a build.
 function isPicture(url) {
-  return url.pathname.startsWith(new URL("assets/icons/", ROOT).pathname) || url.pathname === new URL("assets/og.png", ROOT).pathname;
+  return url.pathname.startsWith(new URL("assets/icons/", ROOT).pathname) || url.pathname.startsWith(new URL("assets/fonts/", ROOT).pathname) || url.pathname === new URL("assets/og.png", ROOT).pathname;
 }
 
 // Save each file on its own, so one slow or missing file cannot stop the install.
