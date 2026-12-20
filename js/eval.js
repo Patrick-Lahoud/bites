@@ -53,12 +53,12 @@ export const EVAL_ITEMS = [
       "tip": "The first 8 rows train the model and the last 2 rows test it. A hand slice is easy to read; the next lesson makes a split that stays the same when the row order changes.",
       "output": "train rows: 8 test rows: 2\ntrain sizes: [45.0, 50.0, 55.0, 60.0, 65.0, 70.0, 75.0, 80.0]\ntest sizes: [85.0, 90.0]"
     },
-    "task": "Make a table of {{n:10}} shops with {{v:hours}}[{{n:1}}, {{n:2}}, {{n:3}}, {{n:4}}, {{n:5}}, {{n:6}}, {{n:7}}, {{n:8}}, {{n:9}}, {{n:10}}] and {{v:sales}}[{{n:12}}, {{n:20}}, {{n:28}}, {{n:36}}, {{n:44}}, {{n:50}}, {{n:58}}, {{n:66}}, {{n:72}}, {{n:80}}]. Set {{v:train}} = df.{{v:iloc}}[:{{n:7}}] and {{v:test}} = df.{{v:iloc}}[{{n:7}}:]. Print the result shown below. Output: {{out:train rows: 7 test rows: 3\\ntrain hours: [1, 2, 3, 4, 5, 6, 7]\\ntest hours: [8, 9, 10]}}",
+    "task": "Make a table of {{n:10}} shops with {{v:hours}} = [{{n:1}}, {{n:2}}, {{n:3}}, {{n:4}}, {{n:5}}, {{n:6}}, {{n:7}}, {{n:8}}, {{n:9}}, {{n:10}}] and {{v:sales}} = [{{n:12}}, {{n:20}}, {{n:28}}, {{n:36}}, {{n:44}}, {{n:50}}, {{n:58}}, {{n:66}}, {{n:72}}, {{n:80}}]. Set {{v:split}} = {{n:7}}, {{v:train}} = df at {{v:iloc}} before split and {{v:test}} = df at iloc from split. Print {{s:\"train rows:\"}} and {{s:\"test rows:\"}} with the counts, {{s:\"train hours:\"}} with the train hours list, and {{s:\"test hours:\"}} with the test hours list. Output: {{out:train rows: 7 test rows: 3\\ntrain hours: [1, 2, 3, 4, 5, 6, 7]\\ntest hours: [8, 9, 10]}}",
     "expected": "train rows: 7 test rows: 3\ntrain hours: [1, 2, 3, 4, 5, 6, 7]\ntest hours: [8, 9, 10]",
-    "hint": "Use .iloc[:7] for train and .iloc[7:] for test. Print the row counts and the two hour lists.",
+    "hint": "Use the named values and the requested split or score logic, then print the shown lines.",
     "require": {
-      "re": /(?=[^]*train = df\.iloc\[:7\])(?=[^]*test = df\.iloc\[7:\])(?=[^]*"train rows:", len\(train\), "test rows:", len\(test\))(?=[^]*"train hours:")(?=[^]*"test hours:")/,
-      "message": "Slice the first 7 rows for train and the last 3 rows for test, then print counts and hour lists."
+      "re": /(?=[\s\S]*\bhours\s*=\s*\[)(?=[\s\S]*\bsales\s*=\s*\[)(?=[\s\S]*\bsplit\s*=\s*\d+)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*\.iloc\s*\[\s*:\s*split\s*\])(?=[\s\S]*\.iloc\s*\[\s*split\s*:\s*\])(?=[\s\S]*print\s*\()/,
+      "message": "Slice the first split rows for train and the rest for test, then print counts and hour lists."
     }
   },
   {
@@ -82,12 +82,12 @@ export const EVAL_ITEMS = [
       "tip": "Seed 7 gives the same train and test row numbers every run. same split again is True. Changing the seed changes the split; keeping the seed makes the score comparable.",
       "output": "train idx: [8, 0, 7, 1, 3, 6, 2]\ntest idx: [4, 5, 9]\nsame split again: True\ntrain rows: 7 test rows: 3"
     },
-    "task": "Make a table of {{n:12}} rows with x: {{fn:list}}({{fn:range}}({{n:12}})) and {{v:trial}}[{{n:2}}, {{n:4}}, {{n:5}}, {{n:7}}, {{n:9}}, {{n:10}}, {{n:12}}, {{n:14}}, {{n:15}}, {{n:17}}, {{n:19}}, {{n:20}}]. Set {{v:rng}} = {{fn:np.random.default_rng}}({{n:7}}), {{v:order}} = {{fn:rng.permutation}}({{fn:len}}(df)), {{v:n_train}} = {{fn:int}}({{fn:len}}(df) * {{n:0.7}}), {{v:train_idx}} = {{v:order}}[:n_train], {{v:test_idx}} = {{v:order}}[n_train:]. Print the result shown below. Output: {{out:train idx: [4, 6, 10, 0, 1, 3, 8, 7]\\ntest idx: [2, 5, 9, 11]\\nsame split again: true\\ntrain rows: 8 test rows: 4}}",
-    "expected": "train idx: [4, 6, 10, 0, 1, 3, 8, 7]\ntest idx: [2, 5, 9, 11]\nsame split again: true\ntrain rows: 8 test rows: 4",
-    "hint": "Use default_rng(7) twice. The two index lists match, so same split again is True.",
+    "task": "Set {{v:n_rows}} = {{n:12}}, {{v:trial}} = [{{n:2}}, {{n:4}}, {{n:5}}, {{n:7}}, {{n:9}}, {{n:10}}, {{n:12}}, {{n:14}}, {{n:15}}, {{n:17}}, {{n:19}}, {{n:20}}], {{v:seed}} = {{n:7}} and {{v:share}} = {{n:0.7}}. Make df with x = {{fn:list}}({{fn:range}}(n_rows)) and trial. Set {{v:rng}} = {{fn:np.random.default_rng}}(seed), {{v:order}} = rng.permutation(len(df)), {{v:n_train}} = {{fn:int}}(len(df) * share), {{v:train_idx}} = order[:n_train] and {{v:test_idx}} = order[n_train:]. Run a second rng with the same seed and set {{v:same}} to whether the train indices match again. Print {{s:\"train idx:\"}} and {{s:\"test idx:\"}} with the lists, {{s:\"same split again:\"}} with same, and {{s:\"train rows:\"}} and {{s:\"test rows:\"}} with the counts. Output: {{out:train idx: [4, 6, 10, 0, 1, 3, 8, 7]\\ntest idx: [2, 5, 9, 11]\\nsame split again: True\\ntrain rows: 8 test rows: 4}}",
+    "expected": "train idx: [4, 6, 10, 0, 1, 3, 8, 7]\ntest idx: [2, 5, 9, 11]\nsame split again: True\ntrain rows: 8 test rows: 4",
+    "hint": "Use the named values and the requested split or score logic, then print the shown lines.",
     "require": {
-      "re": /(?=[^]*np\.random\.default_rng\(7\))(?=[^]*order = rng\.permutation\(len\(df\)\))(?=[^]*n_train = int\(len\(df\) \* 0\.7\))(?=[^]*train_idx = order\[:n_train\])(?=[^]*test_idx = order\[n_train:\])(?=[^]*"train idx:")(?=[^]*"test idx:")(?=[^]*"same split again:")(?=[^]*"train rows:", len\(train_idx\), "test rows:", len\(test_idx\))/,
-      "message": "Use seed 7 to pick train and test rows, print both index lists, and confirm a second seed-7 run gives the same split."
+      "re": /(?=[\s\S]*\bn_rows\s*=\s*\d+)(?=[\s\S]*\btrial\s*=\s*\[)(?=[\s\S]*\bseed\s*=\s*\d+)(?=[\s\S]*\bshare\s*=\s*\d)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*np\.random\.default_rng\s*\(\s*seed\s*\))(?=[\s\S]*rng\.permutation\s*\()(?=[\s\S]*int\s*\(\s*len\s*\(\s*df\s*\)\s*\*\s*share\s*\))(?=[\s\S]*train_idx\s*=\s*order\s*\[\s*:\s*n_train\s*\])(?=[\s\S]*test_idx\s*=\s*order\s*\[\s*n_train\s*:\s*\])(?=[\s\S]*\bsame\s*=)(?=[\s\S]*print\s*\()/,
+      "message": "Use the seed to pick train and test rows, print both index lists, and confirm a second run with the same seed gives the same split."
     }
   },
   {
@@ -111,11 +111,11 @@ export const EVAL_ITEMS = [
       "tip": "The train MAE and test MAE are side by side. A higher test number means the model did worse on rows it did not learn from.",
       "output": "train MAE: 3.5 test MAE: 10.0\ngap: 6.5"
     },
-    "task": "Make df with {{v:hours}}[{{n:1}}, {{n:2}}, {{n:3}}, {{n:4}}, {{n:5}}, {{n:6}}, {{n:7}}, {{n:8}}, {{n:9}}, {{n:10}}] and {{v:sales}}[{{n:12}}, {{n:20}}, {{n:28}}, {{n:36}}, {{n:44}}, {{n:50}}, {{n:58}}, {{n:66}}, {{n:72}}, {{n:80}}]. Set {{v:train}} = df.{{v:iloc}}[:{{n:7}}] and {{v:test}} = df.{{v:iloc}}[{{n:7}}:]. Predict {{v:sales}} = {{n:8.0}} * hours + {{n:4.0}} on both parts. Compute {{v:train_mae}} = {{fn:np.abs}}(train_pred - {{v:train}}[{{s:\"sales\"}}].{{fn:to_numpy}}()).{{fn:mean}}() and {{v:test_mae}} = {{fn:np.abs}}(test_pred - {{v:test}}[{{s:\"sales\"}}].{{fn:to_numpy}}()).{{fn:mean}}(). Print the result shown below. Output: {{out:train mae: 0.57 test mae: 3.33}}",
+    "task": "Set {{v:hours}} = [{{n:1}}, {{n:2}}, {{n:3}}, {{n:4}}, {{n:5}}, {{n:6}}, {{n:7}}, {{n:8}}, {{n:9}}, {{n:10}}], {{v:sales}} = [{{n:12}}, {{n:20}}, {{n:28}}, {{n:36}}, {{n:44}}, {{n:50}}, {{n:58}}, {{n:66}}, {{n:72}}, {{n:80}}], {{v:split}} = {{n:7}}, {{v:slope}} = {{n:8.0}} and {{v:intercept}} = {{n:4.0}}. Make df with hours and sales. Set {{v:train}} = df at iloc before split and {{v:test}} = df at iloc from split. Predict sales = slope * hours + intercept on both parts. Compute {{v:train_mae}} and {{v:test_mae}} with {{fn:np.abs}}(prediction - sales).{{fn:mean}}(). Print {{s:\"train mae:\"}} and {{s:\"test mae:\"}} rounded to {{n:2}} places on one line. Output: {{out:train mae: 0.57 test mae: 3.33}}",
     "expected": "train mae: 0.57 test mae: 3.33",
-    "hint": "Score the same rule on both parts. Print the train MAE and the test MAE together.",
+    "hint": "Use the named values and the requested split or score logic, then print the shown lines.",
     "require": {
-      "re": /(?=[^]*train = df\.iloc\[:7\])(?=[^]*test = df\.iloc\[7:\])(?=[^]*train_mae = np\.abs\(train_pred - train\["sales"\]\.to_numpy\(\)\)\.mean\(\))(?=[^]*test_mae = np\.abs\(test_pred - test\["sales"\]\.to_numpy\(\)\)\.mean\(\))(?=[^]*"train MAE:", round\(float\(train_mae\), 2\), "test MAE:", round\(float\(test_mae\), 2\))/,
+      "re": /(?=[\s\S]*\bhours\s*=\s*\[)(?=[\s\S]*\bsales\s*=\s*\[)(?=[\s\S]*\bsplit\s*=\s*\d+)(?=[\s\S]*\bslope\s*=\s*\d)(?=[\s\S]*\bintercept\s*=\s*\d)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*\.iloc\s*\[\s*:\s*split\s*\])(?=[\s\S]*\.iloc\s*\[\s*split\s*:\s*\])(?=[\s\S]*np\.abs\s*\()(?=[\s\S]*\.mean\s*\(\s*\))(?=[\s\S]*train_mae)(?=[\s\S]*test_mae)(?=[\s\S]*print\s*\()/,
       "message": "Predict both parts with the same rule, compute MAE on each part, and print the two numbers side by side."
     }
   },
@@ -153,13 +153,13 @@ export const EVAL_ITEMS = [
     "kind": "challenge",
     "title": "seeded split with new line",
     "intro": "Make your own small table, split it with seed 11 and score your own straight line.",
-    "task": "Make your own {{v:df}} with {{v:x}} and {{v:y}} columns of at least {{n:10}} rows. Pick your own x and y values, then choose a straight line of your choice like {{n:3.0}} * x + {{n:2.0}}. Set {{v:rng}} = {{fn:np.random.default_rng}}({{n:11}}), {{v:order}} = {{fn:rng.permutation}}({{fn:len}}(df)), {{v:n_train}} = {{fn:int}}({{fn:len}}(df) * {{n:0.7}}), {{v:train_idx}} = {{v:order}}[:n_train], {{v:test_idx}} = {{v:order}}[n_train:]. Predict {{v:pred}} with your line for all rows. Compute train_mae and test_mae with {{fn:np.abs}}(y[idx] - pred[idx]).{{fn:mean}}(). Print {{s:\"train rows:\"}} and {{s:\"test rows:\"}} with the row counts, then {{s:\"train mae:\"}} and {{s:\"test mae:\"}} rounded to {{n:2}} places. Use your own x and y values.",
-    "expected": "",
+    "task": "Set {{v:x}} = [{{n:1}}, {{n:2}}, {{n:3}}, {{n:4}}, {{n:5}}, {{n:6}}, {{n:7}}, {{n:8}}, {{n:9}}, {{n:10}}, {{n:11}}, {{n:12}}] and {{v:y}} = [{{n:6.5}}, {{n:9.0}}, {{n:11.5}}, {{n:15.0}}, {{n:16.0}}, {{n:19.5}}, {{n:23.0}}, {{n:25.5}}, {{n:28.0}}, {{n:32.5}}, {{n:35.0}}, {{n:38.0}}]. Set {{v:slope}} = {{n:3.0}}, {{v:intercept}} = {{n:2.0}}, {{v:seed}} = {{n:11}} and {{v:share}} = {{n:0.7}}. Make {{v:df}} with x and y. Set {{v:rng}} = {{fn:np.random.default_rng}}(seed), {{v:order}} = rng.permutation(len(df)), {{v:n_train}} = int(len(df) * share), {{v:train_idx}} = order[:n_train] and {{v:test_idx}} = order[n_train:]. Set {{v:pred}} to slope * x + intercept for all rows. Compute train_mae and test_mae with {{fn:np.abs}}(y[idx] - pred[idx]).{{fn:mean}}(). Print {{s:\"train rows:\"}} and {{s:\"test rows:\"}} with the counts, then {{s:\"train mae:\"}} and {{s:\"test mae:\"}} rounded to {{n:2}} places. Output: {{out:train rows: 8 test rows: 4\\ntrain mae: 0.56 test mae: 0.75}}",
+    "expected": "train rows: 8 test rows: 4\ntrain mae: 0.56 test mae: 0.75",
     "require": {
-      "re": /(?=[\s\S]*default_rng\(\s*11\s*\))(?=[\s\S]*train_idx\s*=\s*order\[\s*:\s*n_train\s*\])(?=[\s\S]*test_idx\s*=\s*order\[\s*n_train\s*:\s*\])(?=[\s\S]*np\.abs\()(?=[\s\S]*["']train rows:["'])(?=[\s\S]*["']test mae:["'])/,
-      "message": "Split with seed 11, slice train_idx and test_idx, and compute both MAEs with np.abs()."
+      "re": /(?=[\s\S]*\bx\s*=\s*\[)(?=[\s\S]*\by\s*=\s*\[)(?=[\s\S]*\bslope\s*=\s*\d)(?=[\s\S]*\bintercept\s*=\s*\d)(?=[\s\S]*\bseed\s*=\s*\d+)(?=[\s\S]*\bshare\s*=\s*\d)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*np\.random\.default_rng\s*\(\s*seed\s*\))(?=[\s\S]*rng\.permutation\s*\()(?=[\s\S]*int\s*\(\s*len\s*\(\s*df\s*\)\s*\*\s*share\s*\))(?=[\s\S]*train_idx\s*=\s*order\s*\[\s*:\s*n_train\s*\])(?=[\s\S]*test_idx\s*=\s*order\s*\[\s*n_train\s*:\s*\])(?=[\s\S]*np\.abs\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Split with the seed, slice train_idx and test_idx, and compute both MAEs with np.abs()."
     },
-    "open": true
+    "hint": "Use the named values and the requested split or score logic, then print the shown lines."
   },
   {
     "id": 7,
@@ -311,13 +311,13 @@ export const EVAL_ITEMS = [
     "kind": "challenge",
     "title": "model against mean on fresh scores",
     "intro": "Compare your own predictions with the mean baseline using MAE, RMSE and R2.",
-    "task": "Pick your own {{v:actual}} list of at least {{n:5}} numbers and your own {{v:model}} list of predictions of the same length. Compare them with the mean baseline. Set {{v:baseline_pred}} = {{fn:np.full}}({{fn:len}}(actual), actual.{{fn:mean}}()). Compute {{v:model_gaps}} = model - actual and {{v:base_gaps}} = baseline_pred - actual. Set {{v:sse}} = (model_gaps ** {{n:2}}).{{fn:sum}}(), {{v:sst}} = (base_gaps ** {{n:2}}).{{fn:sum}}(), {{v:r2}} = {{n:1}} - sse / sst. Print {{s:\"model MAE:\"}} and the rounded model MAE, {{s:\"baseline MAE:\"}} and the rounded baseline MAE on line one, rounded model RMSE as {{s:\"model RMSE:\"}} on line two, rounded R2 as {{s:\"R2:\"}} on line three, and {{s:\"beats baseline:\"}} with whether the model MAE is lower on line four. Choose your own numbers and predictions.",
-    "expected": "",
+    "task": "Set {{v:actual}} = [{{n:10.0}}, {{n:12.0}}, {{n:15.0}}, {{n:18.0}}, {{n:22.0}}, {{n:25.0}}] and {{v:model}} = [{{n:11.0}}, {{n:13.0}}, {{n:14.0}}, {{n:19.0}}, {{n:21.0}}, {{n:26.0}}]. Compare them with the mean baseline. Set {{v:baseline_pred}} = {{fn:np.full}}(len(actual), mean of actual). Compute {{v:model_gaps}} = model - actual and {{v:base_gaps}} = baseline_pred - actual. Set {{v:sse}} = (model_gaps ** {{n:2}}).{{fn:sum}}(), {{v:sst}} = (base_gaps ** 2).sum(), {{v:r2}} = {{n:1}} - sse / sst. Print {{s:\"model MAE:\"}} and {{s:\"baseline MAE:\"}} rounded to 2 places on line one, {{s:\"model RMSE:\"}} rounded on line two, {{s:\"R2:\"}} rounded on line three, and {{s:\"beats baseline:\"}} with whether model MAE is lower on line four. Output: {{out:model MAE: 1.0 baseline MAE: 4.67\\nmodel RMSE: 1.0\\nR2: 0.96\\nbeats baseline: True}}",
+    "expected": "model MAE: 1.0 baseline MAE: 4.67\nmodel RMSE: 1.0\nR2: 0.96\nbeats baseline: True",
     "require": {
-      "re": /(?=[\s\S]*baseline_pred\s*=\s*np\.full\s*\(\s*len\s*\(\s*actual\s*\)\s*,\s*actual\.mean\s*\(\s*\)\s*\))(?=[\s\S]*model_gaps\s*=\s*model\s*-\s*actual)(?=[\s\S]*base_gaps\s*=\s*baseline_pred\s*-\s*actual)(?=[\s\S]*sse\s*=\s*\(\s*model_gaps\s*\*\*\s*2\s*\)\.sum\s*\(\s*\))(?=[\s\S]*sst\s*=\s*\(\s*base_gaps\s*\*\*\s*2\s*\)\.sum\s*\(\s*\))(?=[\s\S]*r2\s*=\s*1\s*-\s*sse\s*\/\s*sst)/,
+      "re": /(?=[\s\S]*\bactual\s*=\s*\[)(?=[\s\S]*\bmodel\s*=\s*\[)(?=[\s\S]*np\.full\s*\(\s*len\s*\(\s*actual\s*\))(?=[\s\S]*np\.array\s*\()(?=[\s\S]*\.mean\s*\(\s*\))(?=[\s\S]*model_gaps)(?=[\s\S]*base_gaps)(?=[\s\S]*\bsse\s*=)(?=[\s\S]*\bsst\s*=)(?=[\s\S]*\br2\s*=)(?=[\s\S]*\.sum\s*\(\s*\))(?=[\s\S]*np\.abs\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Use np.full for the mean baseline, compute both gap arrays, SSE, SST and R2, then print the scores."
     },
-    "open": true
+    "hint": "Use the named values and the requested split or score logic, then print the shown lines."
   },
   {
     "id": 13,
@@ -340,11 +340,11 @@ export const EVAL_ITEMS = [
       "tip": "The helper returns (1.0, 1.0, 0.95). Every model gets the same three numbers in the same order.",
       "output": "MAE: 1.0 RMSE: 1.0 R2: 0.95"
     },
-    "task": "Write: {{fn:score_model}}(y_true, y_pred) with the empty guard and the three numbers rounded to {{n:2}} decimals. Call it on {{v:actual}}[{{n:20.0}}, {{n:25.0}}, {{n:30.0}}, {{n:40.0}}] and {{v:pred}}[{{n:22.0}}, {{n:24.0}}, {{n:33.0}}, {{n:38.0}}]. Print the result shown below. Output: {{out:mae: 2.0 rmse: 2.12 r2: 0.92}}",
+    "task": "Write {{fn:score_model}}(y_true, y_pred) with an empty guard returning {{n:0.0}}, {{n:0.0}}, {{n:0.0}} and the three numbers rounded to {{n:2}} decimals. Set {{v:actual}} = [{{n:20.0}}, {{n:25.0}}, {{n:30.0}}, {{n:40.0}}] and {{v:pred}} = [{{n:22.0}}, {{n:24.0}}, {{n:33.0}}, {{n:38.0}}]. Call score_model(actual, pred) and print {{s:\"mae:\"}}, {{s:\"rmse:\"}} and {{s:\"r2:\"}} with the three numbers on one line. Output: {{out:mae: 2.0 rmse: 2.12 r2: 0.92}}",
     "expected": "mae: 2.0 rmse: 2.12 r2: 0.92",
-    "hint": "The three numbers are 2.0, 2.12 and 0.92. The helper returns them in the order MAE, RMSE, R squared.",
+    "hint": "Use the named values and the requested split or score logic, then print the shown lines.",
     "require": {
-      "re": /(?=[^]*def score_model\(y_true, y_pred\):)(?=[^]*if len\(y_true\) == 0:)(?=[^]*return 0\.0, 0\.0, 0\.0)(?=[^]*mae = np\.abs\(gaps\)\.mean\(\))(?=[^]*rmse = np\.sqrt\(\(gaps \*\* 2\)\.mean\(\)\))(?=[^]*ss_res = \(gaps \*\* 2\)\.sum\(\))(?=[^]*ss_tot = \(\(y_true - y_true\.mean\(\)\) \*\* 2\)\.sum\(\))(?=[^]*r2 = 1\.0 if ss_tot == 0 else 1\.0 - ss_res \/ ss_tot)(?=[^]*return round\(float\(mae\), 2\), round\(float\(rmse\), 2\), round\(float\(r2\), 2\))(?=[^]*print\("MAE:", mae, "RMSE:", rmse, "R2:", r2\))/,
+      "re": /(?=[\s\S]*def\s+score_model\s*\()(?=[\s\S]*if\s+len\s*\(\s*y_true\s*\)\s*==\s*0)(?=[\s\S]*return\s+0\.0\s*,\s*0\.0\s*,\s*0\.0)(?=[\s\S]*np\.abs\s*\()(?=[\s\S]*np\.sqrt\s*\()(?=[\s\S]*ss_res)(?=[\s\S]*ss_tot)(?=[\s\S]*\bactual\s*=\s*\[)(?=[\s\S]*\bpred\s*=\s*\[)(?=[\s\S]*score_model\s*\(\s*actual\s*,\s*pred\s*\))(?=[\s\S]*round\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Write the score_model helper with the empty guard, call it, and print MAE, RMSE and R squared."
     }
   },
@@ -369,11 +369,11 @@ export const EVAL_ITEMS = [
       "tip": "All five checks pass. Perfect answers return 0 error, one wrong answer returns MAE 1.67 and RMSE 2.89, and empty input returns (0.0, 0.0, 0.0) without a crash.",
       "output": "perfect: (0.0, 0.0, 1.0)\none wrong: (1.67, 2.89, 0.88)\nempty: (0.0, 0.0, 0.0)\nperfect mae 0: pass\nperfect r2 1: pass\none wrong mae: pass\none wrong rmse: pass\nempty safe: pass"
     },
-    "task": "Copy score_model with the empty guard. Set {{v:perfect}} = {{fn:score_model}}([{{n:5}}, {{n:10}}, {{n:15}}], [{{n:5}}, {{n:10}}, {{n:15}}]), {{v:one_wrong}} = {{fn:score_model}}([{{n:4}}, {{n:8}}, {{n:12}}], [{{n:4}}, {{n:10}}, {{n:12}}]), and {{v:empty}} = {{fn:score_model}}([], []). Write: {{fn:check}}(label, ok) printing pass or fail. Print the result shown below. Output: {{out:perfect: (0.0, 0.0, 1.0)\\none wrong: (0.67, 1.15, 0.88)\\nempty: (0.0, 0.0, 0.0)\\nperfect mae 0: pass\\nperfect r2 1: pass\\none wrong mae: pass\\none wrong rmse: pass\\nempty safe: pass}}",
+    "task": "Copy {{fn:score_model}} with the empty guard. Set {{v:perfect_y}} = [{{n:5.0}}, {{n:10.0}}, {{n:15.0}}], {{v:perfect_p}} = [{{n:5.0}}, {{n:10.0}}, {{n:15.0}}], {{v:wrong_y}} = [{{n:4.0}}, {{n:8.0}}, {{n:12.0}}] and {{v:wrong_p}} = [{{n:4.0}}, {{n:10.0}}, {{n:12.0}}]. Set {{v:perfect}} = score_model(perfect_y, perfect_p), {{v:one_wrong}} = score_model(wrong_y, wrong_p) and {{v:empty}} = score_model([], []). Write {{fn:check}}(label, ok) printing pass or fail. Print {{s:\"perfect:\"}}, {{s:\"one wrong:\"}} and {{s:\"empty:\"}} with the tuples, then check {{s:\"perfect mae 0:\"}}, {{s:\"perfect r2 1:\"}}, {{s:\"one wrong mae:\"}}, {{s:\"one wrong rmse:\"}} and {{s:\"empty safe:\"}}. Output: {{out:perfect: (0.0, 0.0, 1.0)\\none wrong: (0.67, 1.15, 0.88)\\nempty: (0.0, 0.0, 0.0)\\nperfect mae 0: pass\\nperfect r2 1: pass\\none wrong mae: pass\\none wrong rmse: pass\\nempty safe: pass}}",
     "expected": "perfect: (0.0, 0.0, 1.0)\none wrong: (0.67, 1.15, 0.88)\nempty: (0.0, 0.0, 0.0)\nperfect mae 0: pass\nperfect r2 1: pass\none wrong mae: pass\none wrong rmse: pass\nempty safe: pass",
-    "hint": "All five checks print pass. one wrong gives MAE 0.67 and RMSE 1.15, and empty stays safe.",
+    "hint": "Use the named values and the requested split or score logic, then print the shown lines.",
     "require": {
-      "re": /(?=[^]*def score_model\(y_true, y_pred\):)(?=[^]*if len\(y_true\) == 0:)(?=[^]*def check\(label, ok\):)(?=[^]*print\(label, "pass" if ok else "fail"\))(?=[^]*print\("perfect:", perfect\))(?=[^]*print\("one wrong:", one_wrong\))(?=[^]*print\("empty:", empty\))(?=[^]*"perfect mae 0:", perfect\[0\] == 0\.0)(?=[^]*"perfect r2 1:", perfect\[2\] == 1\.0)(?=[^]*"one wrong mae:", one_wrong\[0\] == 0\.67)(?=[^]*"one wrong rmse:", one_wrong\[1\] == 1\.15)(?=[^]*"empty safe:", empty == \(0\.0, 0\.0, 0\.0\))/,
+      "re": /(?=[\s\S]*def\s+score_model\s*\()(?=[\s\S]*if\s+len\s*\(\s*y_true\s*\)\s*==\s*0)(?=[\s\S]*return\s+0\.0\s*,\s*0\.0\s*,\s*0\.0)(?=[\s\S]*\bperfect_y\s*=\s*\[)(?=[\s\S]*\bperfect_p\s*=\s*\[)(?=[\s\S]*\bwrong_y\s*=\s*\[)(?=[\s\S]*\bwrong_p\s*=\s*\[)(?=[\s\S]*def\s+check\s*\()(?=[\s\S]*perfect\s*=\s*score_model\s*\()(?=[\s\S]*empty\s*=\s*score_model\s*\(\s*\[\s*\]\s*,\s*\[\s*\]\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Test the helper on perfect answers, one wrong answer and empty input, printing pass or fail for each."
     }
   },
@@ -398,11 +398,11 @@ export const EVAL_ITEMS = [
       "tip": "Each fold is held out once and scored once. The average fold MAE is the main number from cross-checking, and it does not depend on one lucky split.",
       "output": "fold 1 MAE: 0.36\nfold 2 MAE: 0.33\nfold 3 MAE: 0.68\naverage fold MAE: 0.45"
     },
-    "task": "Make {{n:9}} rows with {{v:probe}} = {{fn:np.arange}}({{n:1.0}}, {{n:10.0}}) and {{v:sample}} = {{fn:np.array}}([{{n:2.0}}, {{n:4.0}}, {{n:5.0}}, {{n:7.0}}, {{n:9.0}}, {{n:10.0}}, {{n:12.0}}, {{n:14.0}}, {{n:15.0}}]). Write: {{fn:fit_line}}(probe, sample) as shown in the lesson. For fold in: {{fn:range}}({{n:3}}), {{v:hold}} = {{v:audit}}[fold * {{n:3}}:(fold + {{n:1}}) * {{n:3}}], {{v:train}} = {{fn:np.setdiff1d}}(audit, hold), fit the line, compute MAE on hold, print {{s:\"fold\"}}, fold + {{n:1}}, {{s:\"MAE:\"}}, {{fn:round}}({{fn:float}}(mae), {{n:2}}). Print the result shown below. Output: {{out:fold 1 mae: 0.28\\nfold 2 mae: 0.22\\nfold 3 mae: 0.25\\naverage fold mae: 0.25}}",
+    "task": "Set {{v:probe}} = {{fn:np.arange}}({{n:1.0}}, {{n:10.0}}) and {{v:sample}} = {{fn:np.array}}([{{n:2.0}}, {{n:4.0}}, {{n:5.0}}, {{n:7.0}}, {{n:9.0}}, {{n:10.0}}, {{n:12.0}}, {{n:14.0}}, {{n:15.0}}]). Write {{fn:fit_line}}(probe, sample) as in the lesson. Set {{v:audit}} = np.arange(len(probe)). For {{v:fold}} in range(3), set {{v:hold}} = audit[fold * {{n:3}}:(fold + 1) * 3] and {{v:train}} = np.setdiff1d(audit, hold), fit the line on probe and sample at train, compute mae on hold, and print {{s:\"fold\"}}, fold + {{n:1}}, {{s:\"mae:\"}}, rounded mae to {{n:2}} places. Print {{s:\"average fold mae:\"}} with the mean error rounded to 2 places. Output: {{out:fold 1 mae: 0.28\\nfold 2 mae: 0.22\\nfold 3 mae: 0.25\\naverage fold mae: 0.25}}",
     "expected": "fold 1 mae: 0.28\nfold 2 mae: 0.22\nfold 3 mae: 0.25\naverage fold mae: 0.25",
-    "hint": "Each of the three folds gets a MAE and the average is printed last.",
+    "hint": "Use the named values and the requested split or score logic, then print the shown lines.",
     "require": {
-      "re": /(?=[^]*def fit_line\(probe, sample\):)(?=[^]*slope = \(\(probe - xm\) \* \(sample - ym\)\)\.sum\(\) \/ \(\(probe - xm\) \*\* 2\)\.sum\(\))(?=[^]*for fold in range\(3\):)(?=[^]*hold = audit\[fold \* 3:\(fold \+ 1\) \* 3\])(?=[^]*train = np\.setdiff1d\(audit, hold\))(?=[^]*"fold", fold \+ 1, "MAE:", round\(float\(mae\), 2\))(?=[^]*"average fold MAE:", round\(float\(np\.mean\(errors\)\), 2\))/,
+      "re": /(?=[\s\S]*import\s+numpy\s+as\s+np)(?=[\s\S]*def\s+fit_line\s*\()(?=[\s\S]*\bprobe\s*=\s*np\.arange\s*\()(?=[\s\S]*\bsample\s*=\s*np\.array\s*\()(?=[\s\S]*\baudit\s*=\s*np\.arange)(?=[\s\S]*for\s+fold\s+in\s+range\s*\(\s*3\s*\))(?=[\s\S]*hold\s*=\s*audit\s*\[)(?=[\s\S]*train\s*=\s*np\.setdiff1d\s*\()(?=[\s\S]*fit_line\s*\()(?=[\s\S]*np\.abs\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Fit the line on two folds, score the third, repeat three times, and print each fold and the average."
     }
   },
@@ -427,11 +427,11 @@ export const EVAL_ITEMS = [
       "tip": "The three errors show how much a fold can move. The average uses all three folds, so one lucky fold cannot carry the whole report.",
       "output": "fold errors: [0.7, 0.39, 0.49]\nbest fold: 0.39 worst fold: 0.7\nspread: 0.31\naverage: 0.53\none fold can be lucky; the average is safer"
     },
-    "task": "Use {{n:9}} rows {{v:review}} = {{fn:np.arange}}({{n:1.0}}, {{n:10.0}}) and {{v:exam}} = {{fn:np.array}}([{{n:2.0}}, {{n:4.0}}, {{n:7.0}}, {{n:9.0}}, {{n:10.0}}, {{n:13.0}}, {{n:15.0}}, {{n:16.0}}, {{n:19.0}}]). Use fit_line and three folds as in lesson {{n:15}}. Collect the errors in a numpy array fold_errors. Print the result shown below. Output: {{out:fold errors: [0.56, 0.5, 0.48]\\nbest fold: 0.48 worst fold: 0.56\\nspread: 0.08\\naverage: 0.51\\none fold can be lucky; the average is safer}}",
+    "task": "Set {{v:review}} = {{fn:np.arange}}({{n:1.0}}, {{n:10.0}}) and {{v:exam}} = {{fn:np.array}}([{{n:2.0}}, {{n:4.0}}, {{n:7.0}}, {{n:9.0}}, {{n:10.0}}, {{n:13.0}}, {{n:15.0}}, {{n:16.0}}, {{n:19.0}}]). Use fit_line and three folds as in task 15 with {{v:flags}} = np.arange(len(review)). Collect the errors in a numpy array {{v:fold_errors}}. Print {{s:\"fold errors:\"}} with rounded errors, {{s:\"best fold:\"}} and {{s:\"worst fold:\"}}, {{s:\"spread:\"}}, {{s:\"average:\"}}, then print {{s:\"one fold can be lucky; the average is safer\"}}. Output: {{out:fold errors: [0.56, 0.5, 0.48]\\nbest fold: 0.48 worst fold: 0.56\\nspread: 0.08\\naverage: 0.51\\none fold can be lucky; the average is safer}}",
     "expected": "fold errors: [0.56, 0.5, 0.48]\nbest fold: 0.48 worst fold: 0.56\nspread: 0.08\naverage: 0.51\none fold can be lucky; the average is safer",
-    "hint": "The three fold errors and their spread print first. The average prints last with the reminder that one fold can be lucky.",
+    "hint": "Use the named values and the requested split or score logic, then print the shown lines.",
     "require": {
-      "re": /(?=[^]*fold_errors = np\.array\(errors\))(?=[^]*"fold errors:")(?=[^]*"best fold:", round\(float\(fold_errors\.min\(\)\), 2\), "worst fold:", round\(float\(fold_errors\.max\(\)\), 2\))(?=[^]*"spread:", round\(float\(fold_errors\.max\(\) - fold_errors\.min\(\)\), 2\))(?=[^]*"average:", round\(float\(fold_errors\.mean\(\)\), 2\))(?=[^]*"one fold can be lucky; the average is safer")/,
+      "re": /(?=[\s\S]*import\s+numpy\s+as\s+np)(?=[\s\S]*def\s+fit_line\s*\()(?=[\s\S]*\breview\s*=\s*np\.arange\s*\()(?=[\s\S]*\bexam\s*=\s*np\.array\s*\()(?=[\s\S]*\bflags\s*=\s*np\.arange)(?=[\s\S]*for\s+fold\s+in\s+range\s*\(\s*3\s*\))(?=[\s\S]*hold\s*=\s*flags\s*\[)(?=[\s\S]*train\s*=\s*np\.setdiff1d\s*\()(?=[\s\S]*fit_line\s*\()(?=[\s\S]*fold_errors\s*=\s*np\.array\s*\()(?=[\s\S]*\.min\s*\(\s*\))(?=[\s\S]*\.max\s*\(\s*\))(?=[\s\S]*\.mean\s*\(\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Collect the three fold errors and print the list, best, worst, spread, average and the safer-average line."
     }
   },

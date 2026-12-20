@@ -17785,6 +17785,509 @@ export const LOGIC_CASES = {
    }
   ]
  },
+ "eval:2": {
+  "cases": [
+   {
+    "set": {
+     "hours": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "sales": [
+      10,
+      18,
+      26,
+      34,
+      42,
+      50
+     ],
+     "split": 4
+    },
+    "expect": "train rows: 4 test rows: 2\ntrain hours: [1, 2, 3, 4]\ntest hours: [5, 6]\n",
+    "label": "six shops with a split at four"
+   },
+   {
+    "set": {
+     "hours": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "sales": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40
+     ],
+     "split": 5
+    },
+    "expect": "train rows: 5 test rows: 3\ntrain hours: [1, 2, 3, 4, 5]\ntest hours: [6, 7, 8]\n",
+    "label": "eight shops with a split at five"
+   }
+  ]
+ },
+ "eval:3": {
+  "cases": [
+   {
+    "set": {
+     "n_rows": 10,
+     "trial": [
+      3,
+      5,
+      6,
+      8,
+      11,
+      13,
+      14,
+      16,
+      18,
+      21
+     ],
+     "seed": 3,
+     "share": 0.7
+    },
+    "expect": "train idx: [9, 6, 0, 2, 1, 4, 7]\ntest idx: [5, 3, 8]\nsame split again: True\ntrain rows: 7 test rows: 3\n",
+    "label": "ten rows with seed three"
+   },
+   {
+    "set": {
+     "n_rows": 15,
+     "trial": [
+      1,
+      2,
+      4,
+      6,
+      8,
+      9,
+      11,
+      13,
+      15,
+      16,
+      18,
+      20,
+      21,
+      23,
+      25
+     ],
+     "seed": 11,
+     "share": 0.7
+    },
+    "expect": "train idx: [2, 12, 6, 9, 1, 8, 5, 11, 4, 13]\ntest idx: [3, 10, 7, 0, 14]\nsame split again: True\ntrain rows: 10 test rows: 5\n",
+    "label": "fifteen rows with seed eleven"
+   }
+  ]
+ },
+ "eval:4": {
+  "cases": [
+   {
+    "set": {
+     "hours": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "sales": [
+      9,
+      17,
+      25,
+      33,
+      41,
+      49
+     ],
+     "split": 4,
+     "slope": 8,
+     "intercept": 1
+    },
+    "expect": "train mae: 0.0 test mae: 0.0\n",
+    "label": "six rows with another intercept"
+   },
+   {
+    "set": {
+     "hours": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "sales": [
+      7,
+      13,
+      19,
+      25,
+      31,
+      37,
+      43,
+      49
+     ],
+     "split": 5,
+     "slope": 6,
+     "intercept": 1
+    },
+    "expect": "train mae: 0.0 test mae: 0.0\n",
+    "label": "eight rows with a gentler line"
+   }
+  ]
+ },
+ "eval:6": {
+  "cases": [
+   {
+    "set": {
+     "x": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "y": [
+      5,
+      8,
+      12,
+      14,
+      18,
+      21,
+      24,
+      27,
+      31,
+      34
+     ],
+     "slope": 3,
+     "intercept": 1,
+     "seed": 5,
+     "share": 0.7
+    },
+    "expect": "train rows: 7 test rows: 3\ntrain mae: 1.57 test mae: 2.67\n",
+    "label": "ten rows with seed five and another line"
+   },
+   {
+    "set": {
+     "x": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "y": [
+      2,
+      4.5,
+      7,
+      9.5,
+      12,
+      14.5,
+      17,
+      19.5,
+      22,
+      24.5,
+      27,
+      29.5
+     ],
+     "slope": 2.5,
+     "intercept": 0,
+     "seed": 13,
+     "share": 0.7
+    },
+    "expect": "train rows: 8 test rows: 4\ntrain mae: 0.5 test mae: 0.5\n",
+    "label": "a flatter line with seed thirteen"
+   }
+  ]
+ },
+ "eval:12": {
+  "cases": [
+   {
+    "set": {
+     "actual": [
+      5,
+      7,
+      9,
+      11,
+      13
+     ],
+     "model": [
+      6,
+      8,
+      10,
+      12,
+      14
+     ]
+    },
+    "expect": "model MAE: 1.0 baseline MAE: 2.4\nmodel RMSE: 1.0\nR2: 0.88\nbeats baseline: True\n",
+    "label": "a model that is always one too high"
+   },
+   {
+    "set": {
+     "actual": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12
+     ],
+     "model": [
+      1,
+      5,
+      5,
+      9,
+      9,
+      13
+     ]
+    },
+    "expect": "model MAE: 1.0 baseline MAE: 3.0\nmodel RMSE: 1.0\nR2: 0.91\nbeats baseline: True\n",
+    "label": "a mixed model that misses more"
+   }
+  ]
+ },
+ "eval:13": {
+  "cases": [
+   {
+    "set": {
+     "actual": [
+      10,
+      20,
+      30
+     ],
+     "pred": [
+      12,
+      18,
+      33
+     ]
+    },
+    "expect": "mae: 2.33 rmse: 2.38 r2: 0.92\n",
+    "label": "three points with other errors"
+   },
+   {
+    "set": {
+     "actual": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "pred": [
+      4,
+      6,
+      5,
+      5
+     ]
+    },
+    "expect": "mae: 0.5 rmse: 0.71 r2: 1.0\n",
+    "label": "four points with a constant true value"
+   }
+  ]
+ },
+ "eval:14": {
+  "cases": [
+   {
+    "set": {
+     "perfect_y": [
+      2,
+      4,
+      6
+     ],
+     "perfect_p": [
+      2,
+      4,
+      6
+     ],
+     "wrong_y": [
+      3,
+      6,
+      9
+     ],
+     "wrong_p": [
+      3,
+      7,
+      9
+     ]
+    },
+    "expect": "perfect: (0.0, 0.0, 1.0)\none wrong: (0.33, 0.58, 0.94)\nempty: (0.0, 0.0, 0.0)\nperfect mae 0: pass\nperfect r2 1: pass\none wrong mae: pass\none wrong rmse: pass\nempty safe: pass\n",
+    "label": "other perfect and one-wrong values"
+   },
+   {
+    "set": {
+     "perfect_y": [
+      1,
+      5,
+      9,
+      13
+     ],
+     "perfect_p": [
+      1,
+      5,
+      9,
+      13
+     ],
+     "wrong_y": [
+      2,
+      6,
+      10,
+      14
+     ],
+     "wrong_p": [
+      2,
+      8,
+      10,
+      14
+     ]
+    },
+    "expect": "perfect: (0.0, 0.0, 1.0)\none wrong: (0.5, 1.0, 0.95)\nempty: (0.0, 0.0, 0.0)\nperfect mae 0: pass\nperfect r2 1: pass\none wrong mae: pass\none wrong rmse: pass\nempty safe: pass\n",
+    "label": "four values with one larger error"
+   }
+  ]
+ },
+ "eval:15": {
+  "cases": [
+   {
+    "set": {
+     "probe": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "sample": [
+      3,
+      5,
+      8,
+      9,
+      12,
+      14,
+      17,
+      18,
+      21
+     ]
+    },
+    "expect": "fold 1 mae: 0.58\nfold 2 mae: 0.33\nfold 3 mae: 0.53\naverage fold mae: 0.48\n",
+    "label": "another noisy line in nine rows"
+   },
+   {
+    "set": {
+     "probe": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "sample": [
+      4,
+      6.5,
+      9,
+      11.5,
+      14,
+      16.5,
+      19,
+      21.5,
+      24
+     ]
+    },
+    "expect": "fold 1 mae: 0.0\nfold 2 mae: 0.0\nfold 3 mae: 0.0\naverage fold mae: 0.0\n",
+    "label": "a cleaner line with other folds"
+   }
+  ]
+ },
+ "eval:16": {
+  "cases": [
+   {
+    "set": {
+     "review": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "exam": [
+      3,
+      5,
+      8,
+      10,
+      12,
+      14,
+      17,
+      19,
+      21
+     ]
+    },
+    "expect": "fold errors: [0.28, 0.24, 0.3]\nbest fold: 0.24 worst fold: 0.3\nspread: 0.07\naverage: 0.27\none fold can be lucky; the average is safer\n",
+    "label": "other reviewed values"
+   },
+   {
+    "set": {
+     "review": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "exam": [
+      4,
+      6,
+      9,
+      11,
+      13,
+      16,
+      18,
+      20,
+      23
+     ]
+    },
+    "expect": "fold errors: [0.28, 0.22, 0.25]\nbest fold: 0.22 worst fold: 0.28\nspread: 0.06\naverage: 0.25\none fold can be lucky; the average is safer\n",
+    "label": "another set of exam values"
+   }
+  ]
+ },
  "fastnp:15": {
   "cases": [
    {
