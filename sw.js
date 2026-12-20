@@ -230,6 +230,8 @@ const FILES = [
   "manifest.webmanifest",
   "privacy.html",
   "recap-task.json",
+  "robots.txt",
+  "sitemap.xml",
   "terms.html"
 ].map(at);
 

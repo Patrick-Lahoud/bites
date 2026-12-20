@@ -21,7 +21,7 @@ import { dirname, extname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ROOT, pickSiteDir } from "./site-dir.mjs";
 
-const TEXT_EXT = new Set([".html", ".js", ".mjs", ".css", ".json", ".webmanifest", ".svg", ".txt", ".md"]);
+const TEXT_EXT = new Set([".html", ".js", ".mjs", ".css", ".json", ".webmanifest", ".svg", ".txt", ".xml", ".md"]);
 
 function defaultSite() {
   return pickSiteDir(ROOT);
@@ -45,7 +45,7 @@ const fail = (kind, message) => problems.push({ kind, message });
 
 // Files and folders at the repo root that are not part of the shipped site.
 const ROOT_SKIP_DIRS = new Set(["tools", "plans", "supabase", "out", "node_modules", ".git", ".github"]);
-const ROOT_SKIP_FILES = new Set(["README.md", "CNAME", "robots.txt", "content-logic-report.md", ".gitignore"]);
+const ROOT_SKIP_FILES = new Set(["README.md", "CNAME", "content-logic-report.md", ".gitignore"]);
 
 function walk(dir) {
   const out = [];
@@ -193,6 +193,27 @@ for (const rel of files) {
     let m;
     while ((m = urlRe.exec(src))) checkTarget(m[1], rel, lineAt(src, m.index), "css");
   }
+}
+
+/* ---------- 3a. search engine files ---------- */
+
+for (const rel of ["robots.txt", "sitemap.xml"]) {
+  if (!files.includes(rel)) fail("search", `missing ${rel} at site root`);
+}
+if (files.includes("robots.txt")) {
+  const robots = text("robots.txt");
+  if (/^\s*Disallow\s*:/im.test(robots)) fail("search", "robots.txt has a Disallow line");
+  if (!/^\s*User-agent\s*:\s*\*\s*$/im.test(robots)) fail("search", "robots.txt does not allow all crawlers");
+  if (!/^\s*Sitemap\s*:\s*https:\/\/bytelette\.surge\.sh\/sitemap\.xml\s*$/im.test(robots)) {
+    fail("search", "robots.txt does not point to https://bytelette.surge.sh/sitemap.xml");
+  }
+}
+if (files.includes("sitemap.xml")) {
+  const sitemap = text("sitemap.xml");
+  if (!/<urlset\b[^>]*xmlns=["']http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9["']/.test(sitemap)) {
+    fail("search", "sitemap.xml misses the sitemap urlset");
+  }
+  if (!sitemap.includes("<loc>https://bytelette.surge.sh/</loc>")) fail("search", "sitemap.xml misses the home page URL");
 }
 
 /* ---------- 3b. legal pages, fonts, consent and cookies (build 207) ---------- */
@@ -394,6 +415,7 @@ if (problems.length) {
 console.log(`  OK build: APP_BUILD ${appBuild}, ${vCount} ?v= tags all match`);
 console.log(`  OK service worker: ${swEntries.length - 1} shipped files listed`);
 console.log(`  OK links: ${linkCount} internal references resolve`);
+console.log(`  OK search: robots.txt allows all crawlers and points to sitemap.xml; sitemap.xml lists the home page`);
 console.log(`  OK legal: privacy.html and terms.html, footers and Account links resolve`);
 console.log(`  OK fonts: self-hosted Gabarito and JetBrains Mono, ${googleFontHits} Google Fonts requests`);
 console.log(`  OK consent: analytics loads only after consent; 0 cookie writes`);

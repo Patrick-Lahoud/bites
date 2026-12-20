@@ -1,5 +1,5 @@
-# Bytelette is hosted on surge.sh.
-# surge.sh subdomains are not indexed by search engines.
-# https://surge.sh/docs/platform/search-indexing
+# Bytelette: all search crawlers may index the whole site.
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://bytelette.surge.sh/sitemap.xml

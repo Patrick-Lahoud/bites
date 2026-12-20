@@ -30,6 +30,7 @@ Open `http://localhost:3000/`. Replace `v2-b217` with the build folder you want 
 - `js/*.js` unit modules and `js/logic-cases.js`: lesson content and hidden logic checks. The content job owns these files; keep them byte-identical to main unless you are changing content.
 - `css/styles.css`: design tokens in `:root` (`--bg`, `--panel`, `--ink`, `--accent`, `--leaf`, `--bad`, `--brand-*` and the rest). Shell JavaScript, canvas drawing and the logo SVG read these tokens instead of hardcoded hex values.
 - `sw.js`: service worker. `FILES` lists every shipped file except `sw.js`.
+- `robots.txt`, `sitemap.xml`: crawler rules and the public URL list for search engines. Both ship at the site root.
 - `privacy.html`, `terms.html`: public privacy notice and terms, linked in both footers and Account.
 - `tools/`: the gates and helpers. `tools/README.md` lists the commands and options. `tools/` is not shipped in the site folder.
 - `supabase/migrations/`: SQL migrations for the database and server functions.
@@ -150,7 +151,7 @@ Test the changed screens in a real browser at 390x844 (phone) and 1440x900 (desk
 The site is static files. There is no server to build or restart.
 
 1. Finish the gates and build the shipped folder (`out/_site217` or `out/v2-b217`). Apply any new SQL file in `supabase/migrations/` in the Supabase SQL editor first.
-2. Deploy the shipped files to your static host (for example Surge: `npx surge out/v2-b217`). Deploy only the site files, not `README.md`, `plans/`, `tools/`, `supabase/`, `CNAME`, `robots.txt` or `content-logic-report.md`. Do not put secrets in the site folder.
+2. Deploy the shipped files to your static host (for example Surge: `npx surge out/v2-b217`). Deploy only the site files, not `README.md`, `plans/`, `tools/`, `supabase/`, `CNAME` or `content-logic-report.md`. Keep `robots.txt` and `sitemap.xml` at the site root. Do not put secrets in the site folder.
 3. Do not deploy from a normal build task unless the user asks. Deploy is a separate manual step.
 4. Open the live site after deploy and check: footer build number, Privacy/Terms links, a lesson and Run, sound, reference sheet, Byte for Byte, Account, the visit count banner and its settings, Friends, and the service worker reload to the new build.
 
