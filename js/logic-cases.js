@@ -46116,80 +46116,6 @@ export const LOGIC_CASES = {
    }
   ]
  },
- "plots:2": {
-  "cases": [
-   {
-    "set": {
-     "weeks": [
-      "Mon",
-      "Tue",
-      "Wed",
-      "Thu"
-     ],
-     "active": [
-      4,
-      6,
-      2,
-      9
-     ]
-    },
-    "expect": "chart: line\nchange: 5\npeak: Thu 9\nsaved in memory: True\n",
-    "label": "weeks Mon..Thu and active 4, 6, 2, 9"
-   },
-   {
-    "set": {
-     "active": [
-      10,
-      8,
-      12,
-      14
-     ]
-    },
-    "expect": "chart: line\nchange: 4\npeak: Week 4 14\nsaved in memory: True\n",
-    "label": "active 10, 8, 12, 14"
-   }
-  ]
- },
- "plots:10": {
-  "cases": [
-   {
-    "set": {
-     "arcs": [
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13,
-      14
-     ]
-    },
-    "expect": "chart: box plot\nlow fence: 0.5 high fence: 18.5\nwhiskers: 5 14\noutliers: [] count: 0\nsaved in memory: True\n",
-    "label": "arcs 5 to 14 with no outlier"
-   },
-   {
-    "set": {
-     "arcs": [
-      4,
-      8,
-      9,
-      10,
-      10,
-      11,
-      12,
-      12,
-      13,
-      40
-     ]
-    },
-    "expect": "chart: box plot\nlow fence: 5.12 high fence: 16.12\nwhiskers: 8 13\noutliers: [4, 40] count: 2\nsaved in memory: True\n",
-    "label": "arcs with a higher outlier"
-   }
-  ]
- },
  "plots:26": {
   "cases": [
    {
@@ -46264,6 +46190,384 @@ export const LOGIC_CASES = {
     },
     "expect": "chart: scatter and residuals stacked\nslope: 3.09\nmean residual: 0.0\nlargest absolute residual: 0.63\nstacked panels: 2\nsaved in memory: True\n",
     "label": "grapes 2..7 and olives 6..22"
+   }
+  ]
+ },
+ "plots:1": {
+  "cases": [
+   {
+    "set": {
+     "question": "How did signups change over four weeks?",
+     "signups": [
+      4,
+      6,
+      7,
+      12
+     ]
+    },
+    "expect": "question: How did signups change over four weeks?\nchart: line for change over time\nchange: 8\nsaved in memory: True\n",
+    "label": "a different question with a larger rise"
+   },
+   {
+    "set": {
+     "days": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "signups": [
+      10,
+      8,
+      11,
+      15
+     ]
+    },
+    "expect": "question: How did signups change over four days?\nchart: line for change over time\nchange: 5\nsaved in memory: True\n",
+    "label": "new days with a smaller rise"
+   }
+  ]
+ },
+ "plots:2": {
+  "cases": [
+   {
+    "set": {
+     "active": [
+      5,
+      9,
+      7,
+      10
+     ]
+    },
+    "expect": "chart: line\nchange: 5\npeak: Week 4 10\nsaved in memory: True\n",
+    "label": "new active counts with a middle peak"
+   },
+   {
+    "set": {
+     "weeks": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu"
+     ],
+     "active": [
+      4,
+      8,
+      6,
+      9
+     ]
+    },
+    "expect": "chart: line\nchange: 5\npeak: Thu 9\nsaved in memory: True\n",
+    "label": "new week names with a smaller peak"
+   }
+  ]
+ },
+ "plots:3": {
+  "cases": [
+   {
+    "set": {
+     "peaks": [
+      3,
+      1,
+      4,
+      2
+     ],
+     "valleys": [
+      25,
+      15,
+      35,
+      5
+     ]
+    },
+    "expect": "sorted x: [1, 2, 3, 4]\nsorted y: [15, 5, 25, 35]\norder matters: True\nsaved in memory: True\n",
+    "label": "new pairs with a different input order"
+   },
+   {
+    "set": {
+     "peaks": [
+      2,
+      5,
+      1,
+      3
+     ],
+     "valleys": [
+      20,
+      50,
+      10,
+      30
+     ]
+    },
+    "expect": "sorted x: [1, 2, 3, 5]\nsorted y: [10, 20, 30, 50]\norder matters: True\nsaved in memory: True\n",
+    "label": "unsorted peaks above a wider range"
+   }
+  ]
+ },
+ "plots:4": {
+  "cases": [
+   {
+    "set": {
+     "hours": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "marks": [
+      50,
+      58,
+      63,
+      69
+     ]
+    },
+    "expect": "chart: scatter\npairs: 4\ntrend: positive\ntop score: 69\nsaved in memory: True\n",
+    "label": "four pairs with a lower top score"
+   },
+   {
+    "set": {
+     "hours": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "marks": [
+      40,
+      52,
+      61,
+      70,
+      85
+     ]
+    },
+    "expect": "chart: scatter\npairs: 5\ntrend: positive\ntop score: 85\nsaved in memory: True\n",
+    "label": "five pairs with a higher top score"
+   }
+  ]
+ },
+ "plots:5": {
+  "cases": [
+   {
+    "set": {
+     "slopes": [
+      30,
+      24,
+      18,
+      12,
+      16
+     ]
+    },
+    "expect": "question: Which item sold most?\nbest item: Tea 30\nslices: 5\nbar wins: True\nsaved in memory: True\n",
+    "label": "tea takes the top spot"
+   },
+   {
+    "set": {
+     "labels": [
+      "Pie",
+      "Soup",
+      "Salad",
+      "Bread",
+      "Milk"
+     ],
+     "slopes": [
+      12,
+      28,
+      15,
+      20,
+      10
+     ]
+    },
+    "expect": "question: Which item sold most?\nbest item: Soup 28\nslices: 5\nbar wins: True\nsaved in memory: True\n",
+    "label": "new labels with soup on top"
+   }
+  ]
+ },
+ "plots:7": {
+  "cases": [
+   {
+    "set": {
+     "scores": [
+      2,
+      4,
+      4,
+      5,
+      5,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    },
+    "expect": "chart: histogram\nvalues: 10 mean: 5.5\nmedian: 5.0\nshape: one peak\nsaved in memory: True\n",
+    "label": "ten lower scores with a new mean"
+   },
+   {
+    "set": {
+     "scores": [
+      6,
+      6,
+      7,
+      7,
+      7,
+      8,
+      8,
+      8,
+      9,
+      10,
+      10,
+      11
+     ]
+    },
+    "expect": "chart: histogram\nvalues: 12 mean: 8.08\nmedian: 8.0\nshape: one peak\nsaved in memory: True\n",
+    "label": "twelve higher scores with a new count"
+   }
+  ]
+ },
+ "plots:8": {
+  "cases": [
+   {
+    "set": {
+     "wide_bins": 3,
+     "narrow_bins": 10
+    },
+    "expect": "chart: two histograms\nwide bins: 3 narrow bins: 10\nmessage: bin width changes the shape\nsaved in memory: True\n",
+    "label": "three wide bins and ten narrow bins"
+   },
+   {
+    "set": {
+     "wide_bins": 5,
+     "narrow_bins": 20
+    },
+    "expect": "chart: two histograms\nwide bins: 5 narrow bins: 20\nmessage: bin width changes the shape\nsaved in memory: True\n",
+    "label": "five wide bins and twenty narrow bins"
+   }
+  ]
+ },
+ "plots:9": {
+  "cases": [
+   {
+    "set": {
+     "slices": [
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14,
+      16,
+      30
+     ]
+    },
+    "expect": "chart: box plot\nq1: 7.25 median: 9.5 q3: 13.5\niqr: 6.25 max: 30\nsaved in memory: True\n",
+    "label": "ten lower slices with a new high value"
+   },
+   {
+    "set": {
+     "slices": [
+      20,
+      22,
+      23,
+      25,
+      26,
+      28,
+      30,
+      32,
+      34,
+      48
+     ]
+    },
+    "expect": "chart: box plot\nq1: 23.5 median: 27.0 q3: 31.5\niqr: 8.0 max: 48\nsaved in memory: True\n",
+    "label": "ten higher slices with a new spread"
+   }
+  ]
+ },
+ "plots:10": {
+  "cases": [
+   {
+    "set": {
+     "arcs": [
+      6,
+      7,
+      8,
+      8,
+      9,
+      10,
+      10,
+      11,
+      12,
+      30
+     ]
+    },
+    "expect": "chart: box plot\nlow fence: 3.88 high fence: 14.88\nwhiskers: 6 12\noutliers: [30] count: 1\nsaved in memory: True\n",
+    "label": "ten lower arcs with a new outlier"
+   },
+   {
+    "set": {
+     "arcs": [
+      15,
+      16,
+      17,
+      17,
+      18,
+      19,
+      19,
+      20,
+      21,
+      45
+     ]
+    },
+    "expect": "chart: box plot\nlow fence: 12.88 high fence: 23.88\nwhiskers: 15 21\noutliers: [45] count: 1\nsaved in memory: True\n",
+    "label": "ten higher arcs with a new fence"
+   }
+  ]
+ },
+ "plots:11": {
+  "cases": [
+   {
+    "set": {
+     "group_a": [
+      5,
+      7,
+      8,
+      10,
+      11,
+      13
+     ],
+     "group_b": [
+      9,
+      12,
+      14,
+      16,
+      19,
+      22
+     ]
+    },
+    "expect": "chart: two box plots\nmedian A: 9.0 median B: 15.0\nB higher by: 6.0\nspread A: 8 spread B: 13\nsaved in memory: True\n",
+    "label": "lower groups with a wider gap"
+   },
+   {
+    "set": {
+     "group_a": [
+      20,
+      22,
+      25,
+      27,
+      29,
+      31
+     ],
+     "group_b": [
+      18,
+      21,
+      23,
+      26,
+      28,
+      30
+     ]
+    },
+    "expect": "chart: two box plots\nmedian A: 26.0 median B: 24.5\nB higher by: -1.5\nspread A: 11 spread B: 12\nsaved in memory: True\n",
+    "label": "a group that sits below the other"
    }
   ]
  },
