@@ -74587,6 +74587,804 @@ export const LOGIC_CASES = {
     "label": "red fox pair and blue bird pair"
    }
   ]
+ },
+ "lm:1": {
+  "cases": [
+   {
+    "set": {
+     "scores": [
+      1,
+      3,
+      2
+     ]
+    },
+    "expect": "sun     1\nrain    3\nsnow    2\ntop token: rain\ntop score: 3\n",
+    "label": "scores 1.0, 3.0, 2.0"
+   },
+   {
+    "set": {
+     "scores": [
+      0,
+      1,
+      2.5
+     ]
+    },
+    "expect": "sun     0.0\nrain    1.0\nsnow    2.5\ntop token: snow\ntop score: 2.5\n",
+    "label": "scores 0.0, 1.0, 2.5"
+   }
+  ]
+ },
+ "lm:2": {
+  "cases": [
+   {
+    "set": {
+     "scores": [
+      1,
+      2,
+      0
+     ]
+    },
+    "expect": "      score   prob\nsun       1  0.245\nrain      2  0.665\nsnow      0  0.090\nprob sum: 1.0\ntop token: rain\n",
+    "label": "scores 1.0, 2.0, 0.0"
+   },
+   {
+    "set": {
+     "scores": [
+      0,
+      1,
+      2
+     ]
+    },
+    "expect": "      score   prob\nsun       0  0.090\nrain      1  0.245\nsnow      2  0.665\nprob sum: 1.0\ntop token: snow\n",
+    "label": "scores 0.0, 1.0, 2.0"
+   }
+  ]
+ },
+ "lm:4": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      [
+       "at dawn",
+       "sun",
+       1
+      ],
+      [
+       "at dusk",
+       "sun",
+       3
+      ],
+      [
+       "at dawn",
+       "rain",
+       1.5
+      ]
+     ]
+    },
+    "expect": "context next  score\nat dawn  sun    1.0\nat dusk  sun    3.0\nat dawn rain    1.5\nsun at dawn: 1.0\nsun at dusk: 3.0\n",
+    "label": "sun 1.0 at dawn and 3.0 at dusk"
+   },
+   {
+    "set": {
+     "rows": [
+      [
+       "at dawn",
+       "sun",
+       0.2
+      ],
+      [
+       "at dusk",
+       "sun",
+       0.1
+      ],
+      [
+       "at dawn",
+       "rain",
+       2
+      ]
+     ]
+    },
+    "expect": "context next  score\nat dawn  sun    0.2\nat dusk  sun    0.1\nat dawn rain    2.0\nsun at dawn: 0.2\nsun at dusk: 0.1\n",
+    "label": "sun 0.2 at dawn and 0.1 at dusk"
+   }
+  ]
+ },
+ "lm:5": {
+  "cases": [
+   {
+    "set": {
+     "words": [
+      1,
+      3,
+      6,
+      12
+     ],
+     "checks": [
+      2,
+      6,
+      12,
+      24
+     ]
+    },
+    "expect": " words  checks\n     1       2\n     3       6\n     6      12\n    12      24\nlonger context costs more: True\n",
+    "label": "words 1, 3, 6, 12 and checks 2, 6, 12, 24"
+   },
+   {
+    "set": {
+     "words": [
+      5,
+      10,
+      20,
+      40
+     ],
+     "checks": [
+      10,
+      20,
+      40,
+      80
+     ]
+    },
+    "expect": " words  checks\n     5      10\n    10      20\n    20      40\n    40      80\nlonger context costs more: True\n",
+    "label": "words 5, 10, 20, 40 and checks 10, 20, 40, 80"
+   }
+  ]
+ },
+ "lm:7": {
+  "cases": [
+   {
+    "set": {
+     "weights": [
+      0.5,
+      0.2,
+      1
+     ],
+     "prompt": [
+      2,
+      1,
+      3
+     ]
+    },
+    "expect": "     count  weight  part\nthe      2     0.5   1.0\ncat      1     0.2   0.2\nsat      3     1.0   3.0\nscore: 4.2\n",
+    "label": "weights 0.5, 0.2, 1.0 and prompt 2, 1, 3"
+   },
+   {
+    "set": {
+     "weights": [
+      1,
+      0.1,
+      0.5
+     ],
+     "prompt": [
+      0,
+      2,
+      2
+     ]
+    },
+    "expect": "     count  weight  part\nthe      0     1.0   0.0\ncat      2     0.1   0.2\nsat      2     0.5   1.0\nscore: 1.2\n",
+    "label": "weights 1.0, 0.1, 0.5 and prompt 0, 2, 2"
+   }
+  ]
+ },
+ "lm:9": {
+  "cases": [
+   {
+    "set": {
+     "weights": [
+      2,
+      1
+     ],
+     "real": "rain",
+     "step": 0.2
+    },
+    "expect": "      before  after\nsun      2.0    1.8\nrain     1.0    1.2\nweights moved: True\n",
+    "label": "weights 2.0, 1.0 with real rain and step 0.2"
+   },
+   {
+    "set": {
+     "weights": [
+      0.5,
+      0.5
+     ],
+     "real": "sun",
+     "step": 0.3
+    },
+    "expect": "      before  after\nsun      0.5    0.8\nrain     0.5    0.2\nweights moved: True\n",
+    "label": "weights 0.5, 0.5 with real sun and step 0.3"
+   }
+  ]
+ },
+ "lm:10": {
+  "cases": [
+   {
+    "set": {
+     "rounds": [
+      1,
+      2,
+      3
+     ],
+     "losses": [
+      1.5,
+      1,
+      0.6
+     ]
+    },
+    "expect": " round  loss\n     1   1.5\n     2   1.0\n     3   0.6\nloss goes down: True\n",
+    "label": "losses 1.5, 1.0, 0.6"
+   },
+   {
+    "set": {
+     "rounds": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "losses": [
+      2,
+      1.4,
+      0.9,
+      0.5
+     ]
+    },
+    "expect": " round  loss\n     1   2.0\n     2   1.4\n     3   0.9\n     4   0.5\nloss goes down: True\n",
+    "label": "four rounds down to 0.5"
+   }
+  ]
+ },
+ "lm:11": {
+  "cases": [
+   {
+    "set": {
+     "examples": [
+      5,
+      50,
+      500,
+      5000
+     ],
+     "losses": [
+      1.5,
+      0.95,
+      0.7,
+      0.68
+     ]
+    },
+    "expect": " examples  loss\n        5  1.50\n       50  0.95\n      500  0.70\n     5000  0.68\nmore data helps: True\nthen stops: True\n",
+    "label": "examples 5, 50, 500, 5000"
+   },
+   {
+    "set": {
+     "examples": [
+      20,
+      200,
+      2000,
+      20000
+     ],
+     "losses": [
+      1.1,
+      0.8,
+      0.6,
+      0.58
+     ]
+    },
+    "expect": " examples  loss\n       20  1.10\n      200  0.80\n     2000  0.60\n    20000  0.58\nmore data helps: True\nthen stops: True\n",
+    "label": "examples 20, 200, 2000, 20000"
+   }
+  ]
+ },
+ "lm:15": {
+  "cases": [
+   {
+    "set": {
+     "context": "the sun",
+     "prompts": [
+      "the sun rose",
+      "the sun rose in the east"
+     ]
+    },
+    "expect": "context              with prompt\nthe sun             the sun rose\nthe sun the sun rose in the east\nprompt adds context: True\n",
+    "label": "context the sun"
+   },
+   {
+    "set": {
+     "context": "the cat",
+     "prompts": [
+      "the cat sat",
+      "the cat sat on the mat"
+     ]
+    },
+    "expect": "context            with prompt\nthe cat            the cat sat\nthe cat the cat sat on the mat\nprompt adds context: True\n",
+    "label": "context the cat"
+   }
+  ]
+ },
+ "lm:16": {
+  "cases": [
+   {
+    "set": {
+     "tokens": [
+      2,
+      6,
+      18,
+      54
+     ],
+     "work": [
+      4,
+      12,
+      36,
+      108
+     ]
+    },
+    "expect": " tokens  work\n      2     4\n      6    12\n     18    36\n     54   108\nlong context costs more: True\n",
+    "label": "tokens 2, 6, 18, 54 and work 4, 12, 36, 108"
+   },
+   {
+    "set": {
+     "tokens": [
+      4,
+      12,
+      36,
+      108
+     ],
+     "work": [
+      8,
+      24,
+      72,
+      216
+     ]
+    },
+    "expect": " tokens  work\n      4     8\n     12    24\n     36    72\n    108   216\nlong context costs more: True\n",
+    "label": "tokens 4, 12, 36, 108 and work 8, 24, 72, 216"
+   }
+  ]
+ },
+ "lm:17": {
+  "cases": [
+   {
+    "set": {
+     "prompts": [
+      "name one blue fruit",
+      "tell me about many things that could be blue"
+     ],
+     "words": [
+      5,
+      8
+     ],
+     "kinds": [
+      "clear",
+      "vague"
+     ]
+    },
+    "expect": "                                      prompt  words  kind\n                         name one blue fruit      5 clear\ntell me about many things that could be blue      8 vague\nshort clear wins: True\n",
+    "label": "blue prompts with 5 and 8 words"
+   },
+   {
+    "set": {
+     "prompts": [
+      "write one line about a fox",
+      "write something about anything for a while"
+     ],
+     "words": [
+      6,
+      7
+     ],
+     "kinds": [
+      "clear",
+      "vague"
+     ]
+    },
+    "expect": "                                    prompt  words  kind\n                write one line about a fox      6 clear\nwrite something about anything for a while      7 vague\nshort clear wins: True\n",
+    "label": "fox prompts with 6 and 7 words"
+   }
+  ]
+ },
+ "lm:20": {
+  "cases": [
+   {
+    "set": {
+     "question": "who built the sea",
+     "reason": "outside the small text",
+     "action": "refuse"
+    },
+    "expect": "         question                 reason action\nwho built the sea outside the small text refuse\nrefusal is a result: True\n",
+    "label": "question who built the sea"
+   },
+   {
+    "set": {
+     "question": "who won the race",
+     "reason": "outside the mini text",
+     "action": "refuse"
+    },
+    "expect": "        question                reason action\nwho won the race outside the mini text refuse\nrefusal is a result: True\n",
+    "label": "question who won the race"
+   }
+  ]
+ },
+ "lm:21": {
+  "cases": [
+   {
+    "set": {
+     "line": "the sun is a planet",
+     "prob": 0.88,
+     "fact": "true"
+    },
+    "expect": "               line  prob fact\nthe sun is a planet  0.88 true\nconfidence is not truth: True\n",
+    "label": "line the sun is a planet, prob 0.88, fact true"
+   },
+   {
+    "set": {
+     "line": "the cat flew to the moon",
+     "prob": 0.92,
+     "fact": "false"
+    },
+    "expect": "                    line  prob  fact\nthe cat flew to the moon  0.92 false\nconfidence is not truth: True\n",
+    "label": "line the cat flew to the moon, prob 0.92"
+   }
+  ]
+ },
+ "lm:22": {
+  "cases": [
+   {
+    "set": {
+     "contexts": [
+      "the moon",
+      "the sea"
+     ],
+     "states": [
+      "unknown",
+      "known"
+     ]
+    },
+    "expect": " context   state\nthe moon unknown\n the sea   known\naction for unknown: refuse\n",
+    "label": "the moon unknown and the sea known"
+   },
+   {
+    "set": {
+     "contexts": [
+      "the cat",
+      "the dog"
+     ],
+     "states": [
+      "known",
+      "known"
+     ]
+    },
+    "expect": "context state\nthe cat known\nthe dog known\naction for unknown: refuse\n",
+    "label": "the cat and the dog known"
+   }
+  ]
+ },
+ "lm:26": {
+  "cases": [
+   {
+    "set": {
+     "text": "the cat sat . the cat ran . the dog sat ."
+    },
+    "expect": "context next  count\n  . the  cat      1\n  . the  dog      1\ncat ran    .      1\ncat sat    .      1\ndog sat    .      1\n  ran .  the      1\n  sat .  the      1\nthe cat  ran      1\nthe cat  sat      1\nthe dog  sat      1\n",
+    "label": "cat, ran and dog mini text"
+   },
+   {
+    "set": {
+     "text": "red fish swam . red fish ate . blue fish swam ."
+    },
+    "expect": "  context next  count\n   . blue fish      1\n    . red fish      1\n    ate . blue      1\nblue fish swam      1\n fish ate    .      1\nfish swam    .      2\n red fish  ate      1\n red fish swam      1\n   swam .  red      1\n",
+    "label": "red and blue fish mini text"
+   }
+  ]
+ },
+ "lm:27": {
+  "cases": [
+   {
+    "set": {
+     "context": "the sun",
+     "counts": {
+      "rose": 3,
+      "set": 1
+     }
+    },
+    "expect": "context next  count  prob\nthe sun rose      3  0.75\nthe sun  set      1  0.25\ntotal: 4\nprob sum: 1.0\n",
+    "label": "rose 3, set 1"
+   },
+   {
+    "set": {
+     "context": "the moon",
+     "counts": {
+      "rose": 2,
+      "set": 2
+     }
+    },
+    "expect": " context next  count  prob\nthe moon rose      2   0.5\nthe moon  set      2   0.5\ntotal: 4\nprob sum: 1.0\n",
+    "label": "the moon rose 2, set 2"
+   }
+  ]
+ },
+ "lm:29": {
+  "cases": [
+   {
+    "set": {
+     "picks": [
+      "red",
+      "fish",
+      "swam",
+      "ran",
+      ".",
+      "end"
+     ],
+     "probs": [
+      1,
+      0.8,
+      0.6,
+      0.5,
+      0.9,
+      1
+     ]
+    },
+    "expect": "add: red prob: 1\nadd: fish prob: 0.8\nadd: swam prob: 0.6\nadd: ran prob: 0.5\nadd: . prob: 0.9\nline: red fish swam ran .\n",
+    "label": "long picks that stop at the full stop"
+   },
+   {
+    "set": {
+     "picks": [
+      "one",
+      "two",
+      "."
+     ],
+     "probs": [
+      0.4,
+      0.7,
+      1
+     ]
+    },
+    "expect": "add: one prob: 0.4\nadd: two prob: 0.7\nadd: . prob: 1\nline: one two .\n",
+    "label": "three picks ending in a full stop"
+   }
+  ]
+ },
+ "lm:31": {
+  "cases": [
+   {
+    "set": {
+     "tokens": [
+      "a",
+      "b",
+      "c"
+     ],
+     "probs": [
+      0.5,
+      1,
+      0.75
+     ]
+    },
+    "expect": "token  prob\n    a  0.50\n    b  1.00\n    c  0.75\nmin: 0.5\nmean: 0.75\n",
+    "label": "tokens a, b, c with probs 0.5, 1.0, 0.75"
+   },
+   {
+    "set": {
+     "tokens": [
+      "red",
+      "fish",
+      "swam",
+      "."
+     ],
+     "probs": [
+      0.8,
+      0.4,
+      1,
+      0.6
+     ]
+    },
+    "expect": "token  prob\n  red   0.8\n fish   0.4\n swam   1.0\n    .   0.6\nmin: 0.4\nmean: 0.7\n",
+    "label": "red fish swam full stop"
+   }
+  ]
+ },
+ "lm:32": {
+  "cases": [
+   {
+    "set": {
+     "probs": [
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "expect": " step  prob\n    1   0.5\n    2   0.5\n    3   0.5\n    4   0.5\nproduct: 0.062\nmean: 0.5\n",
+    "label": "four probabilities of 0.5"
+   },
+   {
+    "set": {
+     "probs": [
+      0.9,
+      0.8,
+      1,
+      0.5
+     ]
+    },
+    "expect": " step  prob\n    1   0.9\n    2   0.8\n    3   1.0\n    4   0.5\nproduct: 0.36\nmean: 0.8\n",
+    "label": "probabilities 0.9, 0.8, 1.0, 0.5"
+   }
+  ]
+ },
+ "lm:33": {
+  "cases": [
+   {
+    "set": {
+     "contexts": [
+      "the sea",
+      "the moon",
+      "the river"
+     ],
+     "states": [
+      "unknown",
+      "known",
+      "unknown"
+     ]
+    },
+    "expect": "  context   state\n  the sea unknown\n the moon   known\nthe river unknown\nknown: 1\nunknown: 2\n",
+    "label": "one known and two unknown contexts"
+   },
+   {
+    "set": {
+     "contexts": [
+      "the sun",
+      "the cat",
+      "the dog"
+     ],
+     "states": [
+      "known",
+      "known",
+      "known"
+     ]
+    },
+    "expect": "context state\nthe sun known\nthe cat known\nthe dog known\nknown: 3\nunknown: 0\n",
+    "label": "three known contexts"
+   }
+  ]
+ },
+ "lm:34": {
+  "cases": [
+   {
+    "set": {
+     "prompts": [
+      "the dog sat",
+      "the dog ran"
+     ],
+     "nexts": [
+      "down",
+      "home"
+     ]
+    },
+    "expect": "     prompt next\nthe dog sat down\nthe dog ran home\nprompt steers: True\n",
+    "label": "prompts about the dog"
+   },
+   {
+    "set": {
+     "prompts": [
+      "a red fox ran",
+      "a red fox sat"
+     ],
+     "nexts": [
+      "fast",
+      "still"
+     ]
+    },
+    "expect": "       prompt  next\na red fox ran  fast\na red fox sat still\nprompt steers: True\n",
+    "label": "prompts about a red fox"
+   }
+  ]
+ },
+ "lm:35": {
+  "cases": [
+   {
+    "set": {
+     "values": [
+      12,
+      8,
+      5,
+      0.875
+     ]
+    },
+    "expect": "       part  value\ntext tokens 12.000\n      vocab  8.000\nline tokens  5.000\n  mean prob  0.875\nline: the sun rose in the east .\ndata limit: the mini text only\n",
+    "label": "values 12, 8, 5, 0.875"
+   },
+   {
+    "set": {
+     "values": [
+      20,
+      9,
+      6,
+      0.625
+     ]
+    },
+    "expect": "       part  value\ntext tokens 20.000\n      vocab  9.000\nline tokens  6.000\n  mean prob  0.625\nline: the sun rose in the east .\ndata limit: the mini text only\n",
+    "label": "values 20, 9, 6, 0.625"
+   }
+  ]
+ },
+ "lm:37": {
+  "cases": [
+   {
+    "set": {
+     "text": "the cat sat . the cat ran . the dog sat ."
+    },
+    "expect": "context next  count\n  . the  cat      1\n  . the  dog      1\ncat ran    .      1\ncat sat    .      1\ndog sat    .      1\n  ran .  the      1\n  sat .  the      1\nthe cat  ran      1\nthe cat  sat      1\nthe dog  sat      1\ntoken count: 12\nvocab size: 6\n",
+    "label": "cat, ran and dog mini text"
+   },
+   {
+    "set": {
+     "text": "red fish swam . red fish ate . blue fish swam ."
+    },
+    "expect": "  context next  count\n   . blue fish      1\n    . red fish      1\n    ate . blue      1\nblue fish swam      1\n fish ate    .      1\nfish swam    .      2\n red fish  ate      1\n red fish swam      1\n   swam .  red      1\ntoken count: 12\nvocab size: 6\n",
+    "label": "red and blue fish mini text"
+   }
+  ]
+ },
+ "lm:38": {
+  "cases": [
+   {
+    "set": {
+     "text": "the sun rose . the sun rose . the sun set ."
+    },
+    "expect": "context next  count  prob\nthe sun rose      2 0.667\nthe sun  set      1 0.333\npick: rose\nline: the sun set .\n",
+    "label": "the sun rose twice and set once"
+   },
+   {
+    "set": {
+     "text": "the sun rose . the sun set . the sun set ."
+    },
+    "expect": "context next  count  prob\nthe sun rose      1 0.333\nthe sun  set      2 0.667\npick: set\nline: the sun set .\n",
+    "label": "the sun rose once and set twice"
+   }
+  ]
+ },
+ "lm:39": {
+  "cases": [
+   {
+    "set": {
+     "line": [
+      "the",
+      "moon",
+      "rose",
+      "in",
+      "the",
+      "east",
+      "."
+     ],
+     "probs_list": [
+      0.8,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "expect": "token  prob\n rose   0.8\n   in   1.0\n  the   1.0\n east   1.0\n    .   1.0\nline: the moon rose in the east .\nmean: 0.96\ndata limit: the mini text only\n",
+    "label": "line the moon rose in the east ."
+   },
+   {
+    "set": {
+     "line": [
+      "the",
+      "sun",
+      "set",
+      "in",
+      "the",
+      "west",
+      "."
+     ],
+     "probs_list": [
+      0.5,
+      0.6,
+      1,
+      1,
+      0.9
+     ]
+    },
+    "expect": "token  prob\n  set   0.5\n   in   0.6\n  the   1.0\n west   1.0\n    .   0.9\nline: the sun set in the west .\nmean: 0.8\ndata limit: the mini text only\n",
+    "label": "same line with lower probabilities"
+   }
+  ]
  }
 };
 

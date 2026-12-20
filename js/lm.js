@@ -111,7 +111,7 @@ export const LM_ITEMS = [
       "tip": "Sat is a good next token after the cat, but a weaker one after the dog. The context did that.",
       "output": "context next  score\nthe cat  sat    2.0\nthe dog  sat    0.5\nthe cat  ran    1.0\nsat after the cat: 2.0\nsat after the dog: 0.5"
     },
-    "task": "Make a table with context {{s:\"at dawn\"}} and next {{s:\"sun\"}} at score {{n:2.0}}, {{s:\"at dusk\"}} and {{s:\"sun\"}} at {{n:0.5}}, and {{s:\"at dawn\"}} and {{s:\"rain\"}} at {{n:1.5}}. Print the table and the sun score after each context to show {{out:context next score\\nat dawn sun 2.0\\nat dusk sun 0.5\\nat dawn rain 1.5\\nsun at dawn: 2.0\\nsun at dusk: 0.5}}.",
+    "task": "Set {{v:rows}} to [({{s:\"at dawn\"}}, {{s:\"sun\"}}, {{n:2.0}}), ({{s:\"at dusk\"}}, {{s:\"sun\"}}, {{n:0.5}}), ({{s:\"at dawn\"}}, {{s:\"rain\"}}, {{n:1.5}})] and make a table from the rows. Print the table and the sun score after each context to show {{out:context next score\\nat dawn sun 2.0\\nat dusk sun 0.5\\nat dawn rain 1.5\\nsun at dawn: 2.0\\nsun at dusk: 0.5}}.",
     "expected": "context next score\nat dawn sun 2.0\nat dusk sun 0.5\nat dawn rain 1.5\nsun at dawn: 2.0\nsun at dusk: 0.5",
     "hint": "Filter the table for context and next, take the score with .iloc[0], and print the two lookups.",
     "require": {
@@ -140,7 +140,7 @@ export const LM_ITEMS = [
       "tip": "This table is a simple picture, not a full cost model. The point is that length adds work.",
       "output": " words  checks\n     1       1\n     2       2\n     4       4\n     8       8\nlonger context costs more: True"
     },
-    "task": "Make a table with word counts {{n:2}}, {{n:4}}, {{n:8}} and {{n:16}} and check counts {{n:4}}, {{n:8}}, {{n:16}} and {{n:32}}. Print the table and {{s:\"longer context costs more: true\"}} to show {{out:words checks\\n2 4\\n4 8\\n8 16\\n16 32\\nlonger context costs more: true}}.",
+    "task": "Set {{v:words}} to [{{n:2}}, {{n:4}}, {{n:8}}, {{n:16}}] and {{v:checks}} to [{{n:4}}, {{n:8}}, {{n:16}}, {{n:32}}], then make a table with these word counts and check counts. Print the table and {{s:\"longer context costs more: true\"}} to show {{out:words checks\\n2 4\\n4 8\\n8 16\\n16 32\\nlonger context costs more: true}}.",
     "expected": "words checks\n2 4\n4 8\n8 16\n16 32\nlonger context costs more: true",
     "hint": "Pass two lists under the columns words and checks to pd.DataFrame.",
     "require": {
@@ -240,7 +240,7 @@ export const LM_ITEMS = [
       "tip": "The real token goes up by 0.1. The other token goes down by 0.1. The step is small on purpose.",
       "output": "     before  after\nsat     1.0    1.1\nran     1.0    0.9\nweights moved: True"
     },
-    "task": "Start with weights {{n:1.0}} for {{s:\"sun\"}} and {{n:1.0}} for {{s:\"rain\"}}. The real next token is {{s:\"sun\"}} and the step is {{n:0.1}}. Copy the weights, add the step to the real token and subtract it from the other, then print the before and after table and the moved line to show {{out:before after\\nsun 1.0 1.1\\nrain 1.0 0.9\\nweights moved: true}}.",
+    "task": "Set {{v:weights}} to ({{n:1.0}}, {{n:1.0}}) for {{s:\"sun\"}} and {{s:\"rain\"}}. The real next token is {{v:real}} = {{s:\"sun\"}} and the step is {{v:step}} = {{n:0.1}}. Copy the weights, add the step to the real token and subtract it from the other, then print the before and after table and the moved line to show {{out:before after\\nsun 1.0 1.1\\nrain 1.0 0.9\\nweights moved: true}}.",
     "expected": "before after\nsun 1.0 1.1\nrain 1.0 0.9\nweights moved: true",
     "hint": "Use weights.copy(), update after[real] and after[\"rain\"], then make a DataFrame with before and after columns.",
     "require": {
@@ -269,7 +269,7 @@ export const LM_ITEMS = [
       "tip": "The numbers are hand-made for the example. A real training run computes them from the data.",
       "output": " round  loss\n     1   0.9\n     2   0.6\n     3   0.3\nloss goes down: True"
     },
-    "task": "Make a table with round {{n:1}} at loss {{n:1.1}}, round {{n:2}} at {{n:0.7}} and round {{n:3}} at {{n:0.4}}. Print the table and the loss-goes-down line to show {{out:round loss\\n1 1.1\\n2 0.7\\n3 0.4\\nloss goes down: true}}.",
+    "task": "Set {{v:rounds}} to [{{n:1}}, {{n:2}}, {{n:3}}] and {{v:losses}} to [{{n:1.1}}, {{n:0.7}}, {{n:0.4}}], then make a table with these rounds and losses. Print the table and the loss-goes-down line to show {{out:round loss\\n1 1.1\\n2 0.7\\n3 0.4\\nloss goes down: true}}.",
     "expected": "round loss\n1 1.1\n2 0.7\n3 0.4\nloss goes down: true",
     "hint": "Pass rows of two numbers under the round and loss column names.",
     "require": {
@@ -298,7 +298,7 @@ export const LM_ITEMS = [
       "tip": "The last step from 1000 to 10000 examples gives only a small drop. That is the flat part.",
       "output": " examples  loss\n       10  1.20\n      100  0.80\n     1000  0.60\n    10000  0.58\nmore data helps: True\nthen stops: True"
     },
-    "task": "Make a data table with examples {{n:10}}, {{n:100}}, {{n:1000}} and {{n:10000}}, and losses {{n:1.30}}, {{n:0.85}}, {{n:0.65}} and {{n:0.63}}. Print the table and the two notes about more data and stopping to show {{out:examples loss\\n10 1.30\\n100 0.85\\n1000 0.65\\n10000 0.63\\nmore data helps: true\\nthen stops: true}}.",
+    "task": "Set {{v:examples}} to [{{n:10}}, {{n:100}}, {{n:1000}}, {{n:10000}}] and {{v:losses}} to [{{n:1.30}}, {{n:0.85}}, {{n:0.65}}, {{n:0.63}}], then make a data table from them. Print the table and the two notes about more data and stopping to show {{out:examples loss\\n10 1.30\\n100 0.85\\n1000 0.65\\n10000 0.63\\nmore data helps: true\\nthen stops: true}}.",
     "expected": "examples loss\n10 1.30\n100 0.85\n1000 0.65\n10000 0.63\nmore data helps: true\nthen stops: true",
     "hint": "The losses fall at first and then barely move; print both notes as given.",
     "require": {
@@ -397,7 +397,7 @@ export const LM_ITEMS = [
       "tip": "The prompt does not teach the model a new fact. It changes the words the model sees before the next token.",
       "output": "context            with prompt\nthe cat            the cat sat\nthe cat the cat sat on the mat\nprompt adds context: True"
     },
-    "task": "Make a table with context {{s:\"the bird\"}} and two prompts: {{s:\"the bird sang\"}} and {{s:\"the bird sang in the tree\"}}. Print the table and {{s:\"prompt adds context: true\"}} to show {{out:context with prompt\\nthe bird the bird sang\\nthe bird the bird sang in the tree\\nprompt adds context: true}}.",
+    "task": "Set {{v:context}} to {{s:\"the bird\"}} and {{v:prompts}} to [{{s:\"the bird sang\"}}, {{s:\"the bird sang in the tree\"}}], then make a table from them. Print the table and {{s:\"prompt adds context: true\"}} to show {{out:context with prompt\\nthe bird the bird sang\\nthe bird the bird sang in the tree\\nprompt adds context: true}}.",
     "expected": "context with prompt\nthe bird the bird sang\nthe bird the bird sang in the tree\nprompt adds context: true",
     "hint": "Use columns context and with prompt with two rows.",
     "require": {
@@ -426,7 +426,7 @@ export const LM_ITEMS = [
       "tip": "The table is a simple picture. The exact cost depends on the machine, but the direction is clear.",
       "output": " tokens  work\n      4     4\n     16    16\n     64    64\n    256   256\nlong context costs more: True"
     },
-    "task": "Make a table with token counts {{n:3}}, {{n:9}}, {{n:27}} and {{n:81}} and work {{n:6}}, {{n:18}}, {{n:54}} and {{n:162}}. Print the table and {{s:\"long context costs more: true\"}} to show {{out:tokens work\\n3 6\\n9 18\\n27 54\\n81 162\\nlong context costs more: true}}.",
+    "task": "Set {{v:tokens}} to [{{n:3}}, {{n:9}}, {{n:27}}, {{n:81}}] and {{v:work}} to [{{n:6}}, {{n:18}}, {{n:54}}, {{n:162}}], then make a table from them. Print the table and {{s:\"long context costs more: true\"}} to show {{out:tokens work\\n3 6\\n9 18\\n27 54\\n81 162\\nlong context costs more: true}}.",
     "expected": "tokens work\n3 6\n9 18\n27 54\n81 162\nlong context costs more: true",
     "hint": "Use columns tokens and work with four rows.",
     "require": {
@@ -455,7 +455,7 @@ export const LM_ITEMS = [
       "tip": "The clear prompt is not always shorter, but it gives a clear job. That is the win.",
       "output": "                                    prompt  words  kind\n                write one line about a cat      6 clear\nwrite something about anything for a while      7 vague\nshort clear wins: True"
     },
-    "task": "Make a prompt table with {{s:\"name one indigo fruit\"}} as {{n:4}} words and clear, and {{s:\"tell me about many things that could be indigo\"}} as {{n:8}} words and vague. Print the table and {{s:\"short clear wins: true\"}} to show {{out:prompt words kind\\nname one indigo fruit 4 clear\\ntell me about many things that could be indigo 8 vague\\nshort clear wins: true}}.",
+    "task": "Set {{v:prompts}} to [{{s:\"name one indigo fruit\"}}, {{s:\"tell me about many things that could be indigo\"}}], {{v:words}} to [{{n:4}}, {{n:8}}] and {{v:kinds}} to [{{s:\"clear\"}}, {{s:\"vague\"}}], then make a prompt table. Print the table and {{s:\"short clear wins: true\"}} to show {{out:prompt words kind\\nname one indigo fruit 4 clear\\ntell me about many things that could be indigo 8 vague\\nshort clear wins: true}}.",
     "expected": "prompt words kind\nname one indigo fruit 4 clear\ntell me about many things that could be indigo 8 vague\nshort clear wins: true",
     "hint": "Use columns prompt, words and kind, then print the two rows without an index.",
     "require": {
@@ -526,7 +526,7 @@ export const LM_ITEMS = [
       "tip": "The action is refuse, not guess. The reason is the small text, not the person.",
       "output": "        question                reason action\nwho won the race outside the mini text refuse\nrefusal is a result: True"
     },
-    "task": "Make a one-row table with question {{s:\"who painted the moon\"}}, reason {{s:\"outside the mini text\"}} and action {{s:\"refuse\"}}. Print the table and {{s:\"refusal is a result: true\"}} to show {{out:question reason action\\nwho painted the moon outside the mini text refuse\\nrefusal is a result: true}}.",
+    "task": "Set {{v:question}} to {{s:\"who painted the moon\"}}, {{v:reason}} to {{s:\"outside the mini text\"}} and {{v:action}} to {{s:\"refuse\"}}, then make a one-row table. Print the table and {{s:\"refusal is a result: true\"}} to show {{out:question reason action\\nwho painted the moon outside the mini text refuse\\nrefusal is a result: true}}.",
     "expected": "question reason action\nwho painted the moon outside the mini text refuse\nrefusal is a result: true",
     "hint": "Use columns question, reason and action.",
     "require": {
@@ -555,7 +555,7 @@ export const LM_ITEMS = [
       "tip": "The model can be very sure and still wrong. The probability only says how likely the words are.",
       "output": "                    line  prob  fact\nthe cat flew to the moon  0.92 false\nconfidence is not truth: True"
     },
-    "task": "Make a one-row table with line {{s:\"the moon is cheese\"}}, probability {{n:0.95}} and fact {{s:\"false\"}}. Print the table and {{s:\"confidence is not truth: true\"}} to show {{out:line prob fact\\nthe moon is cheese 0.95 false\\nconfidence is not truth: true}}.",
+    "task": "Set {{v:line}} to {{s:\"the moon is cheese\"}}, {{v:prob}} to {{n:0.95}} and {{v:fact}} to {{s:\"false\"}}, then make a one-row table. Print the table and {{s:\"confidence is not truth: true\"}} to show {{out:line prob fact\\nthe moon is cheese 0.95 false\\nconfidence is not truth: true}}.",
     "expected": "line prob fact\nthe moon is cheese 0.95 false\nconfidence is not truth: true",
     "hint": "Use columns line, prob and fact.",
     "require": {
@@ -584,7 +584,7 @@ export const LM_ITEMS = [
       "tip": "The model can only score a context it has seen. The moon is outside its small text.",
       "output": " context   state\n the cat   known\nthe moon unknown\naction for unknown: refuse"
     },
-    "task": "Make a table with contexts {{s:\"the sun\"}} as known and {{s:\"the volcano\"}} as unknown. Print the table and {{s:\"action for unknown: refuse\"}} to show {{out:context state\\nthe sun known\\nthe volcano unknown\\naction for unknown: refuse}}.",
+    "task": "Set {{v:contexts}} to [{{s:\"the sun\"}}, {{s:\"the volcano\"}}] and {{v:states}} to [{{s:\"known\"}}, {{s:\"unknown\"}}], then make a table with the contexts and states. Print the table and {{s:\"action for unknown: refuse\"}} to show {{out:context state\\nthe sun known\\nthe volcano unknown\\naction for unknown: refuse}}.",
     "expected": "context state\nthe sun known\nthe volcano unknown\naction for unknown: refuse",
     "hint": "Use columns context and state with two rows.",
     "require": {
@@ -684,7 +684,7 @@ export const LM_ITEMS = [
       "tip": "The table has one row per context and next token. A count of 2 means that pair happened twice.",
       "output": " context next  count\n   . the  cat      1\n   . the  dog      2\n cat ran   to      1\n cat sat   on      1\n dog ran   to      1\n dog sat   on      1\n  door .  the      1\n   mat .  the      2\n  on the  mat      2\n  ran to  the      2\n  sat on  the      2\n the cat  ran      1\n the cat  sat      1\n the dog  ran      1\n the dog  sat      1\nthe door    .      2\n the mat    .      2\n  to the door      2\ncontexts: 15"
     },
-    "task": "Use the mini text {{s:\"the sun rose in the east . the sun set in the west .\"}}. Split it, build every context/next row, and count equal pairs with {{fn:groupby}} and {{fn:size}}. Print the count table to show {{out:context next count\\n. the sun 1\\neast . the 1\\nin the east 1\\nin the west 1\\nrose in the 1\\nset in the 1\\nsun rose in 1\\nsun set in 1\\nthe east . 1\\nthe sun rose 1\\nthe sun set 1\\nthe west . 1}}.",
+    "task": "Set {{v:text}} to {{s:\"the sun rose in the east . the sun set in the west .\"}}. Split it, build every context/next row, and count equal pairs with {{fn:groupby}} and {{fn:size}}. Print the count table to show {{out:context next count\\n. the sun 1\\neast . the 1\\nin the east 1\\nin the west 1\\nrose in the 1\\nset in the 1\\nsun rose in 1\\nsun set in 1\\nthe east . 1\\nthe sun rose 1\\nthe sun set 1\\nthe west . 1}}.",
     "expected": "context next count\n. the sun 1\neast . the 1\nin the east 1\nin the west 1\nrose in the 1\nset in the 1\nsun rose in 1\nsun set in 1\nthe east . 1\nthe sun rose 1\nthe sun set 1\nthe west . 1",
     "hint": "Use rows from tokens[i - 1] and tokens[i] as context, with tokens[i + 1] as next.",
     "require": {
@@ -713,7 +713,7 @@ export const LM_ITEMS = [
       "tip": "The two next tokens each have a count of 1, so each probability is 0.5. They add to 1.",
       "output": "      count  prob\nnext             \nran       1   0.5\nsat       1   0.5\nprob sum: 1.0"
     },
-    "task": "Make a follow table for {{s:\"the sun\"}} with next {{s:\"rose\"}} at {{n:1}} and {{s:\"set\"}} at {{n:3}}. Turn the counts into probabilities of the context total, then print the table, the total and the probability sum to show {{out:context next count prob\\nthe sun rose 1 0.25\\nthe sun set 3 0.75\\ntotal: 4\\nprob sum: 1.0}}.",
+    "task": "Set {{v:context}} to {{s:\"the sun\"}} and make a follow table with {{v:counts}} = {rose: 1, set: 3}. Turn the counts into probabilities of the context total, then print the table, the total and the probability sum to show {{out:context next count prob\\nthe sun rose 1 0.25\\nthe sun set 3 0.75\\ntotal: 4\\nprob sum: 1.0}}.",
     "expected": "context next count prob\nthe sun rose 1 0.25\nthe sun set 3 0.75\ntotal: 4\nprob sum: 1.0",
     "hint": "Divide each count by df[\"count\"].sum(), round to three places, and put it in a prob column.",
     "require": {
@@ -771,7 +771,7 @@ export const LM_ITEMS = [
       "tip": "The loop has a hard limit of 8 steps, so it cannot run forever. The full stop stops it sooner.",
       "output": "line: the cat ran to the door .\ntokens: 7"
     },
-    "task": "Use the fixed picks {{s:\"crimson\"}}, {{s:\"fish\"}}, {{s:\"swam\"}} and {{s:\".\"}} with probabilities {{n:1.0}}, {{n:1.0}}, {{n:0.5}} and {{n:0.9}}. Add each pick to a line and stop after the full stop. Print each added token and the final line to show {{out:add: crimson prob: 1.0\\nadd: fish prob: 1.0\\nadd: swam prob: 0.5\\nadd: . prob: 0.9\\nline: crimson fish swam .}}.",
+    "task": "Set {{v:picks}} to [{{s:\"crimson\"}}, {{s:\"fish\"}}, {{s:\"swam\"}}, {{s:\".\"}}] and {{v:probs}} to [{{n:1.0}}, {{n:1.0}}, {{n:0.5}}, {{n:0.9}}]. Add each pick to a line and stop after the full stop. Print each added token and the final line to show {{out:add: crimson prob: 1.0\\nadd: fish prob: 1.0\\nadd: swam prob: 0.5\\nadd: . prob: 0.9\\nline: crimson fish swam .}}.",
     "expected": "add: crimson prob: 1.0\nadd: fish prob: 1.0\nadd: swam prob: 0.5\nadd: . prob: 0.9\nline: crimson fish swam .",
     "hint": "Loop with range over the picks, append each token, print it, and break when the token is a full stop.",
     "require": {
@@ -813,7 +813,7 @@ export const LM_ITEMS = [
       "tip": "A probability of 1.0 means the model saw only one possible next token in its data. 0.5 means two choices.",
       "output": "token  prob\n  the   1.0\n  cat   1.0\n  sat   0.5\n   on   1.0\n  the   1.0\n  mat   1.0\n    .   1.0\nmin: 0.5 mean: 0.929"
     },
-    "task": "Make a per-token table with tokens {{s:\"the\"}}, {{s:\"cat\"}}, {{s:\"sat\"}}, {{s:\".\"}} and probabilities {{n:1.0}}, {{n:1.0}}, {{n:0.5}}, {{n:1.0}}. Print the table, the minimum probability and the rounded mean probability to show {{out:token prob\\nthe 1.0\\ncat 1.0\\nsat 0.5\\n. 1.0\\nmin: 0.5\\nmean: 0.875}}.",
+    "task": "Set {{v:tokens}} to [{{s:\"the\"}}, {{s:\"cat\"}}, {{s:\"sat\"}}, {{s:\".\"}}] and {{v:probs}} to [{{n:1.0}}, {{n:1.0}}, {{n:0.5}}, {{n:1.0}}], then make a per-token table. Print the table, the minimum probability and the rounded mean probability to show {{out:token prob\\nthe 1.0\\ncat 1.0\\nsat 0.5\\n. 1.0\\nmin: 0.5\\nmean: 0.875}}.",
     "expected": "token prob\nthe 1.0\ncat 1.0\nsat 0.5\n. 1.0\nmin: 0.5\nmean: 0.875",
     "hint": "Use columns token and prob, then df[\"prob\"].min() and df[\"prob\"].mean().",
     "require": {
@@ -842,7 +842,7 @@ export const LM_ITEMS = [
       "tip": "The product is 0.5 because one token had a 0.5 chance. The mean is 0.875.",
       "output": " step  prob\n    1   1.0\n    2   1.0\n    3   0.5\n    4   1.0\nproduct: 0.5\nmean: 0.875"
     },
-    "task": "Make a probability Series with values {{n:1.0}}, {{n:1.0}}, {{n:0.5}} and {{n:1.0}}. Build a step table from one to four, then print the table, the rounded product and the rounded mean to show {{out:step prob\\n1 1.0\\n2 1.0\\n3 0.5\\n4 1.0\\nproduct: 0.5\\nmean: 0.875}}.",
+    "task": "Make {{v:probs}} as a probability Series with values {{n:1.0}}, {{n:1.0}}, {{n:0.5}} and {{n:1.0}}. Build a step table from one to four, then print the table, the rounded product and the rounded mean to show {{out:step prob\\n1 1.0\\n2 1.0\\n3 0.5\\n4 1.0\\nproduct: 0.5\\nmean: 0.875}}.",
     "expected": "step prob\n1 1.0\n2 1.0\n3 0.5\n4 1.0\nproduct: 0.5\nmean: 0.875",
     "hint": "Use probs.prod() and probs.mean(), and range(1, len(probs) + 1) for the step numbers.",
     "require": {
@@ -871,7 +871,7 @@ export const LM_ITEMS = [
       "tip": "The moon is outside the mini text. The machine has no row for it, so it cannot score a next token.",
       "output": " context   state\n the cat   known\n the dog   known\nthe moon unknown\nknown: 2\nunknown: 1\ndata sets the limit: True"
     },
-    "task": "Make a table with contexts {{s:\"the sun\"}} and {{s:\"the moon\"}} as known, and {{s:\"the volcano\"}} as unknown. Print the table, the known count and the unknown count to show {{out:context state\\nthe sun known\\nthe moon known\\nthe volcano unknown\\nknown: 2\\nunknown: 1}}.",
+    "task": "Set {{v:contexts}} to [{{s:\"the sun\"}}, {{s:\"the moon\"}}, {{s:\"the volcano\"}}] and {{v:states}} to [{{s:\"known\"}}, {{s:\"known\"}}, {{s:\"unknown\"}}], then make a table with the contexts and states. Print the table, the known count and the unknown count to show {{out:context state\\nthe sun known\\nthe moon known\\nthe volcano unknown\\nknown: 2\\nunknown: 1}}.",
     "expected": "context state\nthe sun known\nthe moon known\nthe volcano unknown\nknown: 2\nunknown: 1",
     "hint": "Use columns context and state, then compare each count with (df[\"state\"] == \"known\").sum().",
     "require": {
@@ -900,7 +900,7 @@ export const LM_ITEMS = [
       "tip": "The words sat and ran lead to different next tokens. The prompt chose which context the model sees.",
       "output": "     prompt next\nthe cat sat   on\nthe cat ran   to\nprompt steers: True"
     },
-    "task": "Make a table with prompt {{s:\"the cat sat\"}} leading to {{s:\"on\"}}, and prompt {{s:\"the cat ran\"}} leading to {{s:\"to\"}}. Print the table and {{s:\"prompt steers: true\"}} to show {{out:prompt next\\nthe cat sat on\\nthe cat ran to\\nprompt steers: true}}.",
+    "task": "Set {{v:prompts}} to [{{s:\"the cat sat\"}}, {{s:\"the cat ran\"}}] and {{v:nexts}} to [{{s:\"on\"}}, {{s:\"to\"}}], then make a table with prompt and next columns. Print the table and {{s:\"prompt steers: true\"}} to show {{out:prompt next\\nthe cat sat on\\nthe cat ran to\\nprompt steers: true}}.",
     "expected": "prompt next\nthe cat sat on\nthe cat ran to\nprompt steers: true",
     "hint": "Use columns prompt and next.",
     "require": {
@@ -929,7 +929,7 @@ export const LM_ITEMS = [
       "tip": "The report does not claim more than the machine can do. It names the mini text as the limit.",
       "output": "       part  value\ntext tokens 24.000\n      vocab 10.000\nline tokens  7.000\n  mean prob  0.929\nline: the cat sat on the mat .\ndata limit: the mini text only"
     },
-    "task": "Make a report table with text tokens {{n:18}}, vocabulary {{n:7}}, line tokens {{n:5}} and mean probability {{n:0.875}}. Print the table, the line {{s:\"the sun rose in the east .\"}} and the data limit line to show {{out:part value\\ntext tokens 18.000\\nvocab 7.000\\nline tokens 5.000\\nmean prob 0.875\\nline: the sun rose in the east .\\ndata limit: the mini text only}}.",
+    "task": "Set {{v:values}} to [{{n:18}}, {{n:7}}, {{n:5}}, {{n:0.875}}] for the parts text tokens, vocab, line tokens and mean prob, then make a report table. Print the table, the line {{s:\"the sun rose in the east .\"}} and the data limit line to show {{out:part value\\ntext tokens 18.000\\nvocab 7.000\\nline tokens 5.000\\nmean prob 0.875\\nline: the sun rose in the east .\\ndata limit: the mini text only}}.",
     "expected": "part value\ntext tokens 18.000\nvocab 7.000\nline tokens 5.000\nmean prob 0.875\nline: the sun rose in the east .\ndata limit: the mini text only",
     "hint": "Use columns part and value, then print the two summary lines.",
     "require": {
@@ -971,7 +971,7 @@ export const LM_ITEMS = [
       "tip": "The full stop is a token, so the stop rule can find it later.",
       "output": " context next  count\n   . the  cat      1\n   . the  dog      2\n cat ran   to      1\n cat sat   on      1\n dog ran   to      1\n dog sat   on      1\n  door .  the      1\n   mat .  the      2\n  on the  mat      2\n  ran to  the      2\n  sat on  the      2\n the cat  ran      1\n the cat  sat      1\n the dog  ran      1\n the dog  sat      1\nthe door    .      2\n the mat    .      2\n  to the door      2\nvocab size: 10"
     },
-    "task": "For the mini text {{s:\"the sun rose in the east . the sun set in the west .\"}}, split it, build the vocabulary and count equal context/next pairs. Print the count table, the token count and the vocabulary size to show {{out:context next count\\n. the sun 1\\neast . the 1\\nin the east 1\\nin the west 1\\nrose in the 1\\nset in the 1\\nsun rose in 1\\nsun set in 1\\nthe east . 1\\nthe sun rose 1\\nthe sun set 1\\nthe west . 1\\ntoken count: 14\\nvocab size: 8}}.",
+    "task": "Set {{v:text}} to {{s:\"the sun rose in the east . the sun set in the west .\"}}. Split it, build the vocabulary and count equal context/next pairs. Print the count table, the token count and the vocabulary size to show {{out:context next count\\n. the sun 1\\neast . the 1\\nin the east 1\\nin the west 1\\nrose in the 1\\nset in the 1\\nsun rose in 1\\nsun set in 1\\nthe east . 1\\nthe sun rose 1\\nthe sun set 1\\nthe west . 1\\ntoken count: 14\\nvocab size: 8}}.",
     "expected": "context next count\n. the sun 1\neast . the 1\nin the east 1\nin the west 1\nrose in the 1\nset in the 1\nsun rose in 1\nsun set in 1\nthe east . 1\nthe sun rose 1\nthe sun set 1\nthe west . 1\ntoken count: 14\nvocab size: 8",
     "hint": "Build context from tokens[i - 1] and tokens[i], next from tokens[i + 1], then groupby and size.",
     "require": {
@@ -1000,7 +1000,7 @@ export const LM_ITEMS = [
       "tip": "The hard limit of 8 steps keeps the loop safe. The full stop ends the line sooner.",
       "output": "line: the cat ran to the door .\nprobs: [0.5, 1.0, 1.0, 1.0, 1.0]"
     },
-    "task": "For the mini text {{s:\"the sun rose in the east . the sun set in the west .\"}}, count follow pairs and build probabilities for the context {{s:\"the sun\"}}. Pick the next token by the largest count and print the choice table, the pick and the compiled line {{s:\"the sun set .\"}} to show {{out:context next count prob\\nthe sun rose 1 0.5\\nthe sun set 1 0.5\\npick: rose\\nline: the sun set .}}.",
+    "task": "Set {{v:text}} to {{s:\"the sun rose in the east . the sun set in the west .\"}}. Count follow pairs and build probabilities for the context {{s:\"the sun\"}}. Pick the next token by the largest count and print the choice table, the pick and the compiled line {{s:\"the sun set .\"}} to show {{out:context next count prob\\nthe sun rose 1 0.5\\nthe sun set 1 0.5\\npick: rose\\nline: the sun set .}}.",
     "expected": "context next count prob\nthe sun rose 1 0.5\nthe sun set 1 0.5\npick: rose\nline: the sun set .",
     "hint": "Filter counts for context the sun, divide count by the total, then use idxmax for the pick.",
     "require": {
@@ -1029,7 +1029,7 @@ export const LM_ITEMS = [
       "tip": "The line is short and follows the mini text. The report says that, and it also says the data limit.",
       "output": "token  prob\n  sat   0.5\n   on   1.0\n  the   1.0\n  mat   1.0\n    .   1.0\nline: the cat sat on the mat .\nmean: 0.9\ndata limit: the mini text only\nhuman check: the line follows the mini text: True"
     },
-    "task": "Use the line {{s:\"the sun set in the west .\"}} with probabilities {{n:0.9}}, {{n:1.0}}, {{n:1.0}}, {{n:1.0}} and {{n:1.0}}. Print the token and probability table for the picked tokens after the prompt, the full line, the rounded mean probability and the data limit line to show {{out:token prob\\nset 0.9\\nin 1.0\\nthe 1.0\\nwest 1.0\\n. 1.0\\nline: the sun set in the west .\\nmean: 0.98\\ndata limit: the mini text only}}.",
+    "task": "Set {{v:line}} to {{s:\"the sun set in the west .\"}} split into tokens and {{v:probs_list}} to [{{n:0.9}}, {{n:1.0}}, {{n:1.0}}, {{n:1.0}}, {{n:1.0}}]. Print the token and probability table for the picked tokens after the prompt, the full line, the rounded mean probability and the data limit line to show {{out:token prob\\nset 0.9\\nin 1.0\\nthe 1.0\\nwest 1.0\\n. 1.0\\nline: the sun set in the west .\\nmean: 0.98\\ndata limit: the mini text only}}.",
     "expected": "token prob\nset 0.9\nin 1.0\nthe 1.0\nwest 1.0\n. 1.0\nline: the sun set in the west .\nmean: 0.98\ndata limit: the mini text only",
     "hint": "The table tokens are line[2:] and they match the five probabilities; use pd.Series(probs_list).mean() for the mean.",
     "require": {

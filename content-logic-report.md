@@ -45,3 +45,12 @@ Items below stay output-only because the current grader cannot check their logic
 | words | 35 | The score levels 0.0, 0.5 and 1.0 and their three printed label lines are fixed teaching values. Changing the numbers breaks the meaning of each label, so hidden inputs cannot catch a fixed print. | A score-to-label lookup check on fixed pairs. |
 | words | 36 | Free-choice challenge: the learner picks three sentences of their own. No input is fixed. | A choice of fixed sentences. |
 | words | 40 | Free-choice exit ticket: the learner picks four sentences and writes their own report lines. No input or answer is fixed. | A choice of fixed sentences and fixed report lines. |
+| lm | 6 | Free-choice challenge: the learner picks three tokens, scores and a seed of their own. No input is fixed. | A choice of fixed tokens, scores and seed. |
+| lm | 12 | Free-choice challenge: the learner picks three training rounds and losses of their own. No input is fixed. | A choice of fixed rounds and losses. |
+| lm | 13 | Free-choice lesson: the learner writes their own smooth but false line. No input or answer is fixed. | A choice of fixed line. |
+| lm | 14 | Free-choice lesson: the learner picks their own claim, outside check and result. No input or answer is fixed. | A choice of fixed claim, check and result. |
+| lm | 18 | Free-choice challenge: the learner picks a context phrase and two prompts of their own. No input is fixed. | A choice of fixed context and prompts. |
+| lm | 24 | Free-choice challenge: the learner picks two known lines and two questions of their own. No input is fixed. | A choice of fixed known lines and questions. |
+| lm | 30 | Free-choice challenge: the learner picks a context phrase and three next tokens with counts of their own. No input is fixed. | A choice of fixed context and follow rows. |
+| lm | 36 | Free-choice challenge: the learner picks a line of tokens and probabilities of their own. No input is fixed. | A choice of fixed line and probabilities. |
+| lm | 40 | Free-choice exit ticket: the learner picks a mini text, a prompt and report lines of their own. No input or answer is fixed. | A choice of fixed mini text and fixed report lines. |
