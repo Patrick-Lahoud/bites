@@ -1,37 +1,31 @@
-// First-run tour (B-055). It waits for real actions: opening a lesson, reaching
-// the task, running code, finishing a lesson and opening the reference sheet.
-// No "Next" button. The learner can skip it, and replay it from Account.
+// First-run tour (B-055). A short card that waits for real actions:
+// finishing the first slide, answering the first challenge and opening the
+// reference sheet. There is no Next button; the learner moves at their own
+// pace, can skip the tour, and can replay it from Account.
+// One record per account lives in localStorage `bytelette.tour.v1` (v: 2).
+// Returning learners and old v1 records never see the tour again.
 
-import { sessionUser } from "./session.js?v=214";
-import { playSound } from "./sound.js?v=214";
+import { sessionUser } from "./session.js?v=215";
+import { playSound } from "./sound.js?v=215";
 
 const TOUR_KEY = "bytelette.tour.v1";
 const STORE_KEY = "bytelette.v2";
-const STEPS = [
+const TOUR_VERSION = 2;
+export const TOUR_STEPS = [
   {
-    action: "lesson-open",
-    title: "Open your first lesson",
-    text: "Go to Path and tap a lesson. That opens its short slides."
+    action: "slide-done",
+    title: "Finish the first slide",
+    text: "Open the first lesson from Path. Read the slide, then tap Next."
   },
   {
-    action: "task-open",
-    title: "Start the task",
-    text: "Read the slides, then go to the code task when you are ready."
-  },
-  {
-    action: "run",
-    title: "Run your code",
-    text: "Type your answer in the editor and press Run to check it."
-  },
-  {
-    action: "complete",
-    title: "Finish the lesson",
-    text: "Keep fixing your code until it passes. Finished lessons turn green."
+    action: "challenge-done",
+    title: "Answer the first challenge",
+    text: "Go to the task, write your code, then press Run. Keep going until it passes."
   },
   {
     action: "sheet-open",
-    title: "Open your reference sheet",
-    text: "Tap Sheet to see everything you have learned so far. This card will close on its own."
+    title: "Open the reference sheet",
+    text: "Tap Sheet to see what you learned so far. This card closes on its own."
   }
 ];
 
@@ -41,15 +35,27 @@ let textEl = null;
 let stepEl = null;
 let skipEl = null;
 let finishTimer = 0;
+let escapeBound = false;
 
 function loadRecord() {
   try {
     const raw = JSON.parse(localStorage.getItem(TOUR_KEY) || "null");
     if (!raw || typeof raw !== "object") return null;
+    // Any record from the old five-step tour counts as already seen: do not
+    // show an existing learner a second tour or block their screen.
+    if (raw.v !== TOUR_VERSION) {
+      return {
+        v: TOUR_VERSION,
+        userId: typeof raw.userId === "string" ? raw.userId : "",
+        step: 0,
+        done: true,
+        skipped: raw.skipped === true
+      };
+    }
     return {
-      v: 1,
+      v: TOUR_VERSION,
       userId: typeof raw.userId === "string" ? raw.userId : "",
-      step: Math.max(0, Math.min(STEPS.length - 1, Math.round(Number(raw.step) || 0))),
+      step: Math.max(0, Math.min(TOUR_STEPS.length - 1, Math.round(Number(raw.step) || 0))),
       done: raw.done === true,
       skipped: raw.skipped === true
     };
@@ -66,13 +72,43 @@ function saveRecord(rec) {
   }
 }
 
-function completedCount() {
+function returningLearner() {
   try {
     const raw = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
-    return raw && Array.isArray(raw.completed) ? raw.completed.length : 0;
+    if (!raw || typeof raw !== "object") return false;
+    const list = (value) => (Array.isArray(value) ? value : []);
+    const object = (value) => (value && typeof value === "object" && !Array.isArray(value) ? value : {});
+    return (
+      list(raw.completed).length > 0 ||
+      list(raw.days).length > 0 ||
+      Object.keys(object(raw.activity)).length > 0 ||
+      Object.keys(object(raw.daily)).length > 0 ||
+      Object.keys(object(raw.drafts)).length > 0 ||
+      Number(raw.streak) > 0 ||
+      (typeof raw.lastActive === "string" && raw.lastActive.length > 0) ||
+      (typeof raw.lastCat === "string" && raw.lastCat.length > 0)
+    );
   } catch {
-    return 0;
+    return false;
   }
+}
+
+function hideCard() {
+  if (card) card.hidden = true;
+}
+
+function skipTour() {
+  const rec = loadRecord();
+  const user = sessionUser();
+  if (rec && user && rec.userId === user.id) {
+    rec.done = true;
+    rec.skipped = true;
+    saveRecord(rec);
+  }
+  window.clearTimeout(finishTimer);
+  finishTimer = 0;
+  hideCard();
+  playSound("close");
 }
 
 function ensureCard() {
@@ -82,11 +118,13 @@ function ensureCard() {
   card.className = "tour-card";
   card.hidden = true;
   card.setAttribute("role", "region");
-  card.setAttribute("aria-label", "First-run tour");
+  card.setAttribute("aria-labelledby", "tour-title");
+  card.setAttribute("aria-describedby", "tour-text");
+  card.setAttribute("tabindex", "-1");
   card.innerHTML = `
     <div class="tour-card-head">
       <span class="tour-step" id="tour-step"></span>
-      <button class="tour-skip" id="tour-skip" type="button" data-no-sound>Skip tour</button>
+      <button class="btn btn--soft btn--sm tour-skip" id="tour-skip" type="button" data-no-sound>Skip tour</button>
     </div>
     <h2 class="tour-title" id="tour-title"></h2>
     <p class="tour-text" id="tour-text" aria-live="polite"></p>`;
@@ -97,17 +135,33 @@ function ensureCard() {
   skipEl = card.querySelector("#tour-skip");
   if (skipEl) {
     skipEl.addEventListener("click", () => {
-      const rec = loadRecord();
-      const user = sessionUser();
-      if (rec && user) {
-        rec.done = true;
-        rec.skipped = true;
-        saveRecord(rec);
+      if (card && card.classList.contains("is-done")) {
+        window.clearTimeout(finishTimer);
+        finishTimer = 0;
+        hideCard();
+        playSound("close");
+        return;
       }
-      window.clearTimeout(finishTimer);
-      finishTimer = 0;
-      card.hidden = true;
-      playSound("close");
+      skipTour();
+    });
+  }
+  if (!escapeBound) {
+    escapeBound = true;
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      if (!card || card.hidden) return;
+      if (event.defaultPrevented) return;
+      const drawer = document.getElementById("drawer");
+      if (drawer && !drawer.hidden) return;
+      event.preventDefault();
+      if (card.classList.contains("is-done")) {
+        window.clearTimeout(finishTimer);
+        finishTimer = 0;
+        hideCard();
+        playSound("close");
+      } else {
+        skipTour();
+      }
     });
   }
   return card;
@@ -115,35 +169,44 @@ function ensureCard() {
 
 function renderStep(rec) {
   ensureCard();
-  const step = STEPS[rec.step] || STEPS[0];
-  stepEl.textContent = `Step ${rec.step + 1} of ${STEPS.length}`;
+  const step = TOUR_STEPS[rec.step] || TOUR_STEPS[0];
+  stepEl.textContent = `Step ${rec.step + 1} of ${TOUR_STEPS.length}`;
   titleEl.textContent = step.title;
   textEl.textContent = step.text;
-  if (skipEl) skipEl.hidden = false;
+  if (skipEl) {
+    skipEl.hidden = false;
+    skipEl.textContent = "Skip tour";
+  }
   card.classList.remove("is-done");
   card.hidden = false;
 }
 
 function finishTour(rec) {
   ensureCard();
+  rec.v = TOUR_VERSION;
   rec.done = true;
-  rec.step = STEPS.length - 1;
+  rec.skipped = false;
+  rec.step = TOUR_STEPS.length - 1;
   saveRecord(rec);
   stepEl.textContent = "Tour complete";
   titleEl.textContent = "You know your way around";
   textEl.textContent = "Open Sheet any time. You can replay this tour from Account.";
-  if (skipEl) skipEl.hidden = true;
+  if (skipEl) {
+    skipEl.hidden = false;
+    skipEl.textContent = "Close tour";
+  }
   card.classList.add("is-done");
   card.hidden = false;
   window.clearTimeout(finishTimer);
   finishTimer = window.setTimeout(() => {
     finishTimer = 0;
-    if (card) card.hidden = true;
-  }, 2600);
+    hideCard();
+  }, 3200);
 }
 
 // Start the tour for a signed-in learner on first run. Existing learners with
-// saved work are marked done, so the update does not add a card to their screen.
+// saved work and old tour records are marked done, so the update does not add
+// a card to their screen and the tour never shows twice.
 export function startTourSession() {
   const user = sessionUser();
   if (!user) {
@@ -152,11 +215,11 @@ export function startTourSession() {
   }
   let rec = loadRecord();
   if (!rec || rec.userId !== user.id) {
-    rec = { v: 1, userId: user.id, step: 0, done: completedCount() > 0, skipped: false };
+    rec = { v: TOUR_VERSION, userId: user.id, step: 0, done: returningLearner(), skipped: false };
     saveRecord(rec);
   }
   if (rec.done || rec.skipped) {
-    if (card) card.hidden = true;
+    hideCard();
     return;
   }
   renderStep(rec);
@@ -167,7 +230,7 @@ export function startTourSession() {
 export function stopTourSession() {
   window.clearTimeout(finishTimer);
   finishTimer = 0;
-  if (card) card.hidden = true;
+  hideCard();
 }
 
 // Called by the lesson, sheet and route code when a real action happens.
@@ -176,9 +239,9 @@ export function tourAction(action) {
   if (!rec || rec.done || rec.skipped) return;
   const user = sessionUser();
   if (!user || rec.userId !== user.id) return;
-  const step = STEPS[rec.step];
+  const step = TOUR_STEPS[rec.step];
   if (!step || step.action !== action) return;
-  if (rec.step >= STEPS.length - 1) {
+  if (rec.step >= TOUR_STEPS.length - 1) {
     finishTour(rec);
     return;
   }
@@ -194,8 +257,9 @@ export function replayTour() {
   if (!user) return;
   window.clearTimeout(finishTimer);
   finishTimer = 0;
-  const rec = { v: 1, userId: user.id, step: 0, done: false, skipped: false };
+  const rec = { v: TOUR_VERSION, userId: user.id, step: 0, done: false, skipped: false };
   saveRecord(rec);
   renderStep(rec);
   // No cue here: the step from the account button to Path plays one nav cue.
+  if (card) card.focus({ preventScroll: true });
 }

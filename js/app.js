@@ -1,9 +1,9 @@
-import { CATEGORIES, loadUnitMeta, prefetchCategory } from "./course-meta.js?v=214";
-import { startAutoRefresh } from "./auth.js?v=214";
-import { bootSync, installSync, queueProgress, migrateLegacyProjects } from "./sync.js?v=214";
-import { cleanActivity } from "./weekly.js?v=214";
-import { installTapSounds, playSound } from "./sound.js?v=214";
-import { startTourSession, stopTourSession, tourAction } from "./tour.js?v=214";
+import { CATEGORIES, loadUnitMeta, prefetchCategory } from "./course-meta.js?v=215";
+import { startAutoRefresh } from "./auth.js?v=215";
+import { bootSync, installSync, queueProgress, migrateLegacyProjects } from "./sync.js?v=215";
+import { cleanActivity } from "./weekly.js?v=215";
+import { installTapSounds, playSound } from "./sound.js?v=215";
+import { startTourSession, stopTourSession } from "./tour.js?v=215";
 
 const STORE_KEY = "bytelette.v2";
 export const view = document.getElementById("view");
@@ -429,7 +429,7 @@ const tabPromises = new Map();
 
 export function prefetchTab(name) {
   if (!tabPromises.has(name)) {
-    const job = import(`./tabs/${name}.js?v=214`).catch((err) => {
+    const job = import(`./tabs/${name}.js?v=215`).catch((err) => {
       tabPromises.delete(name);
       throw err;
     });
@@ -457,7 +457,7 @@ let sheetWanted = 0;
 function ensureSheet() {
   if (sheetMod) return Promise.resolve(sheetMod);
   if (!sheetJob) {
-    sheetJob = import("./tabs/sheet.js?v=214")
+    sheetJob = import("./tabs/sheet.js?v=215")
       .then((mod) => {
         sheetMod = mod;
         return mod;
@@ -501,7 +501,6 @@ async function routeApp(hash) {
   const lessonMatch = hash.match(/^#\/lesson\/([a-z-]+)\/(\d+)$/);
   const catMatch = hash.match(/^#\/category\/([a-z-]+)$/);
   if (!lessonMatch) activeItem = null;
-  if (lessonMatch) tourAction("lesson-open");
 
   if (lessonMatch) {
     const mod = await loadTab("lesson", token);
@@ -549,12 +548,12 @@ async function routeApp(hash) {
     }
     pageCleanup = typeof cleanup === "function" ? cleanup : null;
   } else if (hash === "#/daily") {
-    const mod = await import("./daily.js?v=214");
+    const mod = await import("./daily.js?v=215");
     if (token !== routeSeq) return;
     mod.installDailySync();
     pageCleanup = mod.renderDaily(view, { getDaily: dailyRecords, saveDailyRecord, mergeDailyRecords });
   } else if (hash === "#/friends") {
-    const mod = await import("./friends.js?v=214");
+    const mod = await import("./friends.js?v=215");
     if (token !== routeSeq) return;
     pageCleanup = mod.renderFriends(view, { getActivity: () => state.activity, getStreak: currentStreak, waitForSync: () => syncReady });
   }
@@ -602,7 +601,7 @@ function installDailyPendingRetry() {
   };
   const retry = () => {
     if (!hasPending()) return;
-    import("./daily.js?v=214")
+    import("./daily.js?v=215")
       .then((mod) => mod.flushDailyPending())
       .catch(() => {});
   };

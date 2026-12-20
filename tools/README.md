@@ -58,7 +58,7 @@ node tools/check-logic-specs.mjs --only=basics,numbers
 node tools/check-content-full.mjs
 node tools/check-content-full.mjs --units=1,2 --no-python
 
-# Byte for Byte task bank.
+# Byte for Byte task bank and deterministic-daily proof (B-054).
 node tools/check-daily.mjs
 
 # Headless lesson audit (real grader, real worker Python, seeded cheats).
@@ -67,6 +67,6 @@ node tools/audit-lessons.mjs --seed=212 --workers=4 --json
 
 # Release gate (static checks + headless audit).
 node tools/check-release.mjs
-node tools/check-release.mjs out/v2-b214
+node tools/check-release.mjs out/v2-b215
 node tools/check-release.mjs --no-audit
 ```

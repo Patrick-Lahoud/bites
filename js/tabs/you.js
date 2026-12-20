@@ -1,12 +1,12 @@
 // The You (account) tab. Loaded only when the account screen opens.
 
-import { CATEGORIES } from "../course-meta.js?v=214";
-import { currentAccount, signOut, deleteOwnAccount } from "../auth.js?v=214";
-import { localProgress, purgeLocalData } from "../sync.js?v=214";
-import { APP_BUILD } from "../brand.js?v=214";
-import { replayTour } from "../tour.js?v=214";
-import { playSound, primeSound } from "../sound.js?v=214";
-import { initConsentControls } from "../consent.js?v=214";
+import { CATEGORIES } from "../course-meta.js?v=215";
+import { currentAccount, signOut, deleteOwnAccount } from "../auth.js?v=215";
+import { localProgress, purgeLocalData } from "../sync.js?v=215";
+import { APP_BUILD } from "../brand.js?v=215";
+import { replayTour } from "../tour.js?v=215";
+import { playSound, primeSound } from "../sound.js?v=215";
+import { initConsentControls } from "../consent.js?v=215";
 import {
   view,
   state,
@@ -18,7 +18,7 @@ import {
   setActive,
   isCurrent,
   esc
-} from "../app.js?v=214";
+} from "../app.js?v=215";
 
 // Seven small bars, one per day.
 function weekRow() {
@@ -120,7 +120,7 @@ export async function render(hash, token) {
           <p class="account-hint" id="sound-volume-hint">${soundOn ? "Tap Preview to hear the current level." : "Turn sound effects on to preview the level."}</p>
           <p class="account-hint">Saved with your account, so it follows you to other devices.</p>
           <button class="btn btn--soft btn--block account-tour" id="account-tour" type="button" data-no-sound>Replay the tour</button>
-          <p class="account-hint">See the first-run steps on the Path again.</p>
+          <p class="account-hint">See the three first-run steps on the Path again.</p>
         </section>
         <section class="account-card account-data">
           <h2 class="account-sub">Your data</h2>

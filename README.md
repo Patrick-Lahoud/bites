@@ -9,10 +9,10 @@ This manual covers how to run it, audit it, release it, and what privacy, delete
 The site is plain HTML, CSS and JavaScript. There is no build step or server code.
 
 ```sh
-python3 -m http.server 3000 --bind 0.0.0.0 --directory out/v2-b214
+python3 -m http.server 3000 --bind 0.0.0.0 --directory out/v2-b215
 ```
 
-Open `http://localhost:3000/`. Replace `v2-b214` with the build folder you want to test.
+Open `http://localhost:3000/`. Replace `v2-b215` with the build folder you want to test.
 
 - The landing page opens signed out. Lessons, Friends, Account and Byte for Byte need an account; Byte for Byte and Friends have a public view.
 - Python (Pyodide) is downloaded from jsDelivr the first time the learner runs code. Fonts (Gabarito and JetBrains Mono) are served from `assets/fonts/` in the site files; no Google Fonts request is made. The rest of the site works offline after the first visit through `sw.js`.
@@ -24,10 +24,10 @@ Open `http://localhost:3000/`. Replace `v2-b214` with the build folder you want 
 - `out/bytelette-build2XX/`: the packaged folder for a release, plus its `.tar.gz`.
 - `js/brand.js`: `APP_BUILD`, the build number in the footer. Every import and asset tag uses `?v=<APP_BUILD>`.
 - `js/landing.js`, `js/app.js`, `js/flow.js`, `js/tabs/*.js`: page shells and screens.
-- `js/sound.js`, `js/motion.js`, `js/tour.js`: procedural Web Audio cues (no audio files) with saved mute and volume (`prefs.sound`, `prefs.volume`, B-056), canvas/confetti motion, first-run tour.
+- `js/sound.js`, `js/motion.js`, `js/tour.js`: procedural Web Audio cues (no audio files) with saved mute and volume (`prefs.sound`, `prefs.volume`, B-056), canvas/confetti motion, three-step first-run tour (B-055).
 - `js/consent.js`: visit count consent banner and settings; the analytics module loads only after "Allow visit counts". Do Not Track is an automatic no.
 - `privacy.html`, `terms.html`: public privacy notice and terms, linked in both footers and Account.
-- `js/niche-byte-tasks.js`, `js/daily.js`: Byte for Byte task bank and daily game.
+- `js/niche-byte-tasks.js`, `js/daily.js`: Byte for Byte task bank and daily game. The daily task comes only from the learner's local calendar date (`localDateKey` → `taskForDate` / `taskForKey`), not chance: the same date gives the same task on reload, on another device and in any time zone, and the task resets at local midnight (B-054, proved by `tools/check-daily.mjs`).
 - `js/grader.js`: output, require-rule and hidden-logic grading (hardened in build 212, B-052).
 - `js/course-meta.js`: unit catalog, content loaders and `logicCasesFor` (category id first, then the content module name; build 213, B-084).
 - `js/logic-cases.js`: generated hidden logic checks (do not edit by hand; in builds 212-214 the content job owns this file).
@@ -49,9 +49,9 @@ node tools/check-logic-specs.mjs
 
 This scans every unit task, placement task and Byte for Byte task. It runs good and bad Python models with real `python3`, checks hidden alternative inputs, and catches output cheats (hardcoded prints, copied expected text, stub functions). It writes `js/logic-cases.js`, `tools/logic-coverage.json` and `tools/logic-coverage.md`.
 
-Current baseline (build 214): 1794/1794 unit logic specs verified, 7164/7164 unit cheat models caught, 16/16 placement specs verified, 64/64 placement cheat models caught, 0 problems. Fixed-print tasks stay output-only with a recorded reason.
+Current baseline (build 215): 1794/1794 unit logic specs verified, 7164/7164 unit cheat models caught, 16/16 placement specs verified, 64/64 placement cheat models caught, 0 problems. Fixed-print tasks stay output-only with a recorded reason.
 
-In builds 212-214 the content job owns `js/logic-cases.js`, so run the full checker with `--no-write` unless you changed the specs yourself: it verifies the specs without rewriting the bank's hidden cases. The headless lesson audit below covers every logic-checked item in the bank (2391 unit + 16 placement).
+In builds 212-215 the content job owns `js/logic-cases.js`, so run the full checker with `--no-write` unless you changed the specs yourself: it verifies the specs without rewriting the bank's hidden cases. The headless lesson audit below covers every logic-checked item in the bank.
 
 A full run takes about three minutes. For a fast check of one or more units:
 
@@ -64,7 +64,7 @@ The full run writes scratch files in the repo root; remove them before packaging
 ### 2. Headless lesson audit
 
 ```sh
-node tools/audit-lessons.mjs out/v2-b214
+node tools/audit-lessons.mjs out/v2-b215
 ```
 
 This drives the real grading engine from the site folder: `js/grader.js` and the Python `WRAPPER` and `LOGIC_RUNNER` taken straight from `js/python-worker.js`, run in real `python3`. For every logic-checked item (unit items in `js/logic-cases.js` and placement tasks in `PLACEMENT_LOGIC`) it runs two seeded tests:
@@ -74,12 +74,12 @@ This drives the real grading engine from the site folder: `js/grader.js` and the
 
 Options: `--seed=<n>` (default 212, the runs are reproducible), `--workers=<n>`, `--json`. Verdict bands: `logic` (the cheat passed output and the require rule and hidden logic caught it), `rule` (the cheat gave the right output and the require rule caught it), `fail` (anything uncaught or malformed). It also runs 8 grader hardening self-tests: missing item or rule, stateful regex, missing expected output, malformed logic case, empty has/lacks needle, missing worker result and empty expected output. Since build 213 (B-084) it also runs the real `logicCasesFor` lookup from `js/course-meta.js` for every category id, prints a count for every unit, and fails if any category id resolves to no hidden cases, any unit logic key is unreachable, or any placement logic key is unreached. Exit 1 on any failure.
 
-Current baseline (build 214): 2432/2432 logic-checked items (2416 unit + 16 placement), wrong-output rejected 2432/2432, right-output cheat rejected 2432/2432, bands logic 27 / rule 2405 / fail 0, grader self-test 8/8, lookup 77/77 category ids (26 units use module-name keys, 2412/2412 unit logic items, placement 16/16), about 10-20 s with 4 workers. It also runs inside the release gate.
+Current baseline (build 215): 2461/2461 logic-checked items (2445 unit + 16 placement), wrong-output rejected 2461/2461, right-output cheat rejected 2461/2461, bands logic 27 / rule 2434 / fail 0, grader self-test 8/8, lookup 77/77 category ids (26 units use module-name keys, 2441/2441 unit logic items, placement 16/16), about 10-20 s with 4 workers. It also runs inside the release gate.
 
 ### 3. Release gate
 
 ```sh
-node tools/check-release.mjs out/v2-b214
+node tools/check-release.mjs out/v2-b215
 ```
 
 Pass `--no-audit` to skip the headless lesson audit for a quick static check.
@@ -106,10 +106,11 @@ node tools/check-content-full.mjs
 node tools/check-daily.mjs
 ```
 
-`check-content` (main's plain gate, with `tools/legacy-issues.json` baseline) runs every lesson demo in real Python and checks markup and output; it passes with 0 errors and records the legacy issues. `check-content-full` is the older full checker whose recorded build baseline is compared against clean main (it reports the same baseline failures on both). `check-daily` checks the Byte for Byte task bank, scoring and date determinism.
+`check-content` (main's plain gate, with `tools/legacy-issues.json` baseline) runs every lesson demo in real Python and checks markup and output; it passes with 0 errors and records the legacy issues. `check-content-full` is the older full checker whose recorded build baseline is compared against clean main (it reports the same baseline failures on both). `check-daily` checks the Byte for Byte task bank, scoring and the B-054 deterministic-daily proof: all 60 days at 7 times of day, repeated calls, a fresh module import, local-midnight reset and child Node processes in 7 time zones (UTC, America/Toronto, Europe/London, Asia/Kolkata, Asia/Tokyo, Pacific/Honolulu, Pacific/Kiritimati) all give the same task for the same local date; it also checks `js/daily.js` picks with `taskForDate(now)` and not `Math.random`.
 
 Then test the changed screens in a real browser at **390x844** (phone) and **1440x900** (desktop). Check:
 - no horizontal overflow, buttons reachable, v2 dark/rounded/leaf look, no all-caps mini headings;
+- first-run tour (B-055) waits for real actions — finish the first slide, answer the first challenge, open the reference sheet — with no Next button, a big Skip tour button, Escape to skip, and Account → Replay the tour restarts at step 1; a returning learner sees no card, an old v1 tour record counts as done, and the card fits 390px and keyboard use;
 - sound plays on actions, respects the Account sound switch and saved volume, and never blocks; Preview plays at the saved level only when sound is on; the sound switch, sheet tabs and other switches or toggles play exactly one cue per click;
 - reference sheet new entries land at the top of their tab, and every entry has a plain readable line and text (no empty, single-character or raw-symbol entries);
 - no analytics request and no analytics tab id before consent; Allow, No thanks and Do Not Track behave as expected; the banner does not cover the phone Run button or bottom dock;
@@ -140,7 +141,7 @@ Bytelette sets no cookies at all. Keep it that way: do not add `document.cookie`
 
 ### What is stored
 
-- **On the device:** the sign-in session in `localStorage` (account id, email, name, Supabase tokens; never the password), progress under `bytelette.v2` (lessons, streak, days, drafts, placement, daily history, activity, sound preference and volume), the visit count choice (`bytelette.analytics.consent.v1`), small helpers (lesson position, sign-in progress, tour step), and the analytics tab id (`bytelette.analytics.sid.v1`) only after consent.
+- **On the device:** the sign-in session in `localStorage` (account id, email, name, Supabase tokens; never the password), progress under `bytelette.v2` (lessons, streak, days, drafts, placement, daily history, activity, sound preference and volume), the visit count choice (`bytelette.analytics.consent.v1`), small helpers (lesson position, sign-in progress, tour record), and the analytics tab id (`bytelette.analytics.sid.v1`) only after consent.
 - **In Supabase:** Auth users (email, display name, hashed password); `public.progress` (progress copy and name); `public.daily_scores`; `public.profiles` (username, friend code, streak, last active); `public.friend_requests`, `public.friendships`, `public.weekly_xp`, `public.friend_quests`, `public.weekly_results`.
 - **Visit counts (consent only):** `public.visits` and `public.click_events` hold path, referrer hostname, UTM tags, a random per-tab id, device class and outbound host. No IP, email, user id or cookies; Do Not Track is an automatic no. Visit rows are kept for 12 months, then deleted.
 - **Third parties:** Supabase (database and sign-in; project database in Boardman, Oregon, United States), Surge (static host) and jsDelivr (Pyodide runtime) receive normal request details. Fonts are self-hosted; no Google Fonts request. Python code runs in the browser. Bytelette sells no data, shows no ads and sends no marketing email. Contact: Patrick Lahoud, Ontario, Canada, server.scripting.connect@gmail.com.

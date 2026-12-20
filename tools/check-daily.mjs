@@ -2,6 +2,7 @@
 // Run: node tools/check-daily.mjs
 
 import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { ROOT, pickSiteDir } from "./site-dir.mjs";
@@ -448,6 +449,88 @@ if (taskIndexForDate(new Date(2026, 0, 1, 12)) !== taskIndexForDate(new Date(202
 }
 if (scoreForWeight(10) !== 900 || scoreForWeight(60) !== 400) fail("scoreForWeight formula wrong");
 
+// B-054 deterministic daily proof: the daily task is a pure function of the
+// learner's local calendar date. Time of day, reloads, module reloads and the
+// device time zone cannot change which task a date gives. Local midnight moves
+// to the next calendar day's task. js/daily.js must call taskForDate(now) and
+// must not use Math.random for task selection.
+const proofChecks = { times: 0, days: 0, zones: 0, reloads: 0 };
+const proofFail = (message) => fail(`daily proof (B-054): ${message}`);
+const totalTasks = TASKS.length;
+for (let day = 0; day < totalTasks; day += 1) {
+  const key = localDateKey(new Date(2026, 0, 1 + day, 12, 0, 0, 0));
+  const expected = taskForKey(key);
+  proofChecks.days += 1;
+  for (const [h, m, s, ms] of [
+    [0, 0, 0, 0],
+    [0, 0, 0, 1],
+    [6, 30, 0, 0],
+    [12, 0, 0, 0],
+    [18, 45, 12, 250],
+    [23, 59, 59, 500],
+    [23, 59, 59, 999]
+  ]) {
+    const got = taskForDate(new Date(2026, 0, 1 + day, h, m, s, ms));
+    proofChecks.times += 1;
+    if (got.dateKey !== key || got.task.id !== expected.task.id || got.index !== expected.index) {
+      proofFail(`time ${h}:${m}:${s}.${ms} on ${key} gave ${got.task.id}/${got.dateKey}, expected ${expected.task.id}/${key}`);
+    }
+  }
+  for (let n = 0; n < 4; n += 1) {
+    const again = taskForDate(new Date(2026, 0, 1 + day, 12, 0, 0, 0));
+    proofChecks.reloads += 1;
+    if (again.task.id !== expected.task.id || again.index !== expected.index || again.dateKey !== key) {
+      proofFail(`repeated call ${n + 1} changed the task on ${key}`);
+    }
+  }
+  const before = taskForDate(new Date(2026, 0, 1 + day, 23, 59, 59, 999));
+  const after = taskForDate(new Date(2026, 0, 2 + day, 0, 0, 0, 0));
+  const nextIndex = (expected.index + 1) % totalTasks;
+  if (before.task.id !== expected.task.id || before.dateKey !== key) {
+    proofFail(`23:59:59.999 on ${key} gave ${before.task.id}/${before.dateKey}`);
+  }
+  if (after.dateKey === key || after.index !== nextIndex || after.task.id !== TASKS[nextIndex].id) {
+    proofFail(`local midnight after ${key} gave ${after.task.id}/${after.dateKey} (index ${after.index}), expected ${TASKS[nextIndex].id}/next date (index ${nextIndex})`);
+  }
+}
+const tasksUrl = pathToFileURL(join(SITE, "js/niche-byte-tasks.js")).href;
+const freshTasks = await import(`${tasksUrl}?daily_proof=${Date.now()}`);
+const fixedExpected = taskForKey("2026-12-20");
+const freshGot = freshTasks.taskForDate(new Date(2026, 11, 20, 12, 0, 0, 0));
+proofChecks.reloads += 1;
+if (freshGot.task.id !== fixedExpected.task.id || freshGot.index !== fixedExpected.index || freshGot.dateKey !== "2026-12-20") {
+  proofFail(`fresh module import gave ${freshGot.task.id}/${freshGot.dateKey}, expected ${fixedExpected.task.id}/2026-12-20`);
+}
+const proofZones = ["UTC", "America/Toronto", "Europe/London", "Asia/Kolkata", "Asia/Tokyo", "Pacific/Honolulu", "Pacific/Kiritimati"];
+for (const zone of proofZones) {
+  const script = `import {localDateKey,taskForDate,taskForKey} from ${JSON.stringify(tasksUrl)}; const d = new Date(2026, 11, 20, 12, 0, 0, 0); const r = taskForDate(d); const k = taskForKey("2026-12-20"); console.log(JSON.stringify({ key: localDateKey(d), dateKey: r.dateKey, id: r.task.id, index: r.index, keyId: k.task.id }));`;
+  const run = spawnSync(process.execPath, ["--input-type=module", "-e", script], {
+    encoding: "utf8",
+    env: { ...process.env, TZ: zone },
+    timeout: 15000
+  });
+  if (run.status !== 0) {
+    proofFail(`time zone ${zone} could not run: ${(run.stderr || "").trim()}`);
+    continue;
+  }
+  let got = null;
+  try {
+    got = JSON.parse(String(run.stdout || "").trim().split("\n").pop());
+  } catch {
+    proofFail(`time zone ${zone} gave unreadable output`);
+    continue;
+  }
+  proofChecks.zones += 1;
+  if (got.key !== "2026-12-20" || got.dateKey !== "2026-12-20" || got.id !== fixedExpected.task.id || got.index !== fixedExpected.index || got.keyId !== fixedExpected.task.id) {
+    proofFail(`time zone ${zone} gave ${got.id}/${got.dateKey} (index ${got.index}), expected ${fixedExpected.task.id}/2026-12-20 (index ${fixedExpected.index})`);
+  }
+}
+const dailySrc = readFileSync(join(SITE, "js/daily.js"), "utf8");
+if (!dailySrc.includes("taskForDate(now)")) proofFail("js/daily.js must pick the daily task with taskForDate(now)");
+if (/Math\.random/.test(dailySrc)) proofFail("js/daily.js must not pick a task from Math.random");
+const dailySrcNoComments = dailySrc.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+if (/Date\.now\(\s*\)\s*%/.test(dailySrcNoComments)) proofFail("js/daily.js must not pick a task from clock milliseconds");
+
 if (errors.length) {
   console.error(`FAIL: ${errors.length} problem${errors.length === 1 ? "" : "s"}`);
   for (const error of errors) console.error(" - " + error);
@@ -459,3 +542,4 @@ const testCount = TASKS.reduce((n, t) => n + t.tests.length, 0);
 console.log(`PASS: ${TASKS.length} daily tasks, ${approachCount} listed approaches, ${testCount} hidden tests.`);
 console.log(`Python verified every reference, every approach classification, the fallback default and ${antiCases.length} anti-cheat or failure cases.`);
 console.log(`Rotation covered all ${TASKS.length} days; weights sum to 100 on every task.`);
+console.log(`Deterministic daily proof (B-054): ${proofChecks.days} days x 7 times of day, ${proofChecks.reloads} repeat/reload checks, ${proofChecks.zones} time zones and local-midnight resets passed.`);

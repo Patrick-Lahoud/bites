@@ -1,15 +1,15 @@
 // Lesson slides and the challenge editor. Loaded only when a lesson opens.
 
-import { preload, isPythonReady, runPython } from "../python.js?v=214";
-import { renderQuestion } from "../question.js?v=214";
-import { sameOutput, gradeOutput, isOpenTask, firstLogicFailure, logicFailText, logicFailCompare } from "../grader.js?v=214";
-import { LOGIC_CASES } from "../logic-cases.js?v=214";
-import { playSound, primeSound } from "../sound.js?v=214";
-import { tourAction } from "../tour.js?v=214";
-import { syncMyWeeklyXp } from "../weekly-sync.js?v=214";
-import { cleanActivity } from "../weekly.js?v=214";
-import { burst, reduceMotion, CHALLENGE_PAPER } from "../motion.js?v=214";
-import { CATEGORIES, loadCategory, logicCasesFor } from "../course-meta.js?v=214";
+import { preload, isPythonReady, runPython } from "../python.js?v=215";
+import { renderQuestion } from "../question.js?v=215";
+import { sameOutput, gradeOutput, isOpenTask, firstLogicFailure, logicFailText, logicFailCompare } from "../grader.js?v=215";
+import { LOGIC_CASES } from "../logic-cases.js?v=215";
+import { playSound, primeSound } from "../sound.js?v=215";
+import { tourAction } from "../tour.js?v=215";
+import { syncMyWeeklyXp } from "../weekly-sync.js?v=215";
+import { cleanActivity } from "../weekly.js?v=215";
+import { burst, reduceMotion, CHALLENGE_PAPER } from "../motion.js?v=215";
+import { CATEGORIES, loadCategory, logicCasesFor } from "../course-meta.js?v=215";
 import {
   view,
   state,
@@ -36,7 +36,7 @@ import {
   openDrawer,
   closeDrawer,
   trapModal
-} from "../app.js?v=214";
+} from "../app.js?v=215";
 
 let alive = false;
 let activeCat = null;
@@ -300,7 +300,6 @@ export async function renderLesson(catId, id, token) {
 
   view.innerHTML = '<div id="stage"></div>';
   renderStage();
-  if (stage === "code") tourAction("task-open");
   return () => {
     alive = false;
     clearView(cat.id, item.id);
@@ -434,15 +433,18 @@ function goSlide(delta) {
   if (!activeItem || stage !== "slides") return;
   const next = slideIndex + delta;
   if (next < 0) return;
+  const leftFirstSlide = delta > 0 && slideIndex === 0;
   if (next >= slides.length) {
     playSound("start");
     startChallenge();
+    if (leftFirstSlide) tourAction("slide-done");
     return;
   }
   playSound(delta > 0 ? "next" : "back");
   slideIndex = next;
   saveView();
   renderStage();
+  if (leftFirstSlide) tourAction("slide-done");
 }
 
 function startChallenge() {
@@ -451,7 +453,6 @@ function startChallenge() {
   stage = "code";
   saveView();
   renderStage();
-  tourAction("task-open");
   window.scrollTo(0, 0);
 }
 
@@ -988,7 +989,6 @@ function renderChallenge(host) {
       return;
     }
 
-    tourAction("run");
     consoleState.textContent = "Done";
     outputEl.textContent = result.output || "(no output)";
 
@@ -1021,7 +1021,7 @@ function renderChallenge(host) {
     }
 
     const doneInfo = markItemDone(cat.id, item.id);
-    if (doneInfo.fresh) tourAction("complete");
+    tourAction("challenge-done");
 
     // Buffer time (B-049 / B-064): keep the output on screen for 0.2 seconds
     // after a correct Run, then show the acceptance screen. Build 210 uses the
