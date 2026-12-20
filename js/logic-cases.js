@@ -21780,6 +21780,220 @@ export const LOGIC_CASES = {
    }
   ]
  },
+ "generators:2": {
+  "cases": [
+   {
+    "set": {
+     "values": [
+      "up",
+      "walk",
+      "eat"
+     ]
+    },
+    "expect": "up\nwalk\neat\nend\n",
+    "label": "three other steps"
+   },
+   {
+    "set": {
+     "values": [
+      "one",
+      "two",
+      "three",
+      "four"
+     ]
+    },
+    "expect": "one\ntwo\nthree\nfour\nend\n",
+    "label": "four steps"
+   }
+  ]
+ },
+ "generators:3": {
+  "cases": [
+   {
+    "set": {
+     "values": [
+      1,
+      2
+     ]
+    },
+    "expect": "return gives: [1, 2] list\nyield gives: generator\n1\n2\n",
+    "label": "two other numbers"
+   },
+   {
+    "set": {
+     "values": [
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    "expect": "return gives: [7, 8, 9, 10] list\nyield gives: generator\n7\n8\n9\n10\n",
+    "label": "four larger numbers"
+   }
+  ]
+ },
+ "generators:4": {
+  "cases": [
+   {
+    "set": {
+     "letters_in": [
+      "a",
+      "b",
+      "c"
+     ]
+    },
+    "expect": "a\nb\nc\ncaught: done\n",
+    "label": "three other letters"
+   },
+   {
+    "set": {
+     "letters_in": [
+      "m",
+      "n",
+      "o"
+     ]
+    },
+    "expect": "m\nn\no\ncaught: done\n",
+    "label": "a second set of three letters"
+   }
+  ]
+ },
+ "generators:5": {
+  "cases": [
+   {
+    "set": {
+     "values": [
+      "red",
+      "blue"
+     ]
+    },
+    "expect": "red\nblue\ncount: 2\n",
+    "label": "two other colors"
+   },
+   {
+    "set": {
+     "values": [
+      "red",
+      "blue",
+      "green",
+      "gold"
+     ]
+    },
+    "expect": "red\nblue\ngreen\ngold\ncount: 4\n",
+    "label": "four colors"
+   }
+  ]
+ },
+ "generators:11": {
+  "cases": [
+   {
+    "set": {
+     "start": "begin",
+     "first_value": "x",
+     "mid": "between",
+     "second_value": "y",
+     "stop": "finish"
+    },
+    "expect": "created\nbegin\nfirst: x\nbetween\nsecond: y\nfinish\ncaught\n",
+    "label": "other messages and letters"
+   },
+   {
+    "set": {
+     "start": "go",
+     "first_value": "one",
+     "mid": "then",
+     "second_value": "two",
+     "stop": "done"
+    },
+    "expect": "created\ngo\nfirst: one\nthen\nsecond: two\ndone\ncaught\n",
+    "label": "word values and other messages"
+   }
+  ]
+ },
+ "generators:25": {
+  "cases": [
+   {
+    "set": {
+     "path": "gen-extra.txt",
+     "values": [
+      "one",
+      "two",
+      "three"
+     ]
+    },
+    "expect": "written: 3\n",
+    "label": "three lines in another file"
+   },
+   {
+    "set": {
+     "path": "gen-two.txt",
+     "values": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+     ]
+    },
+    "expect": "written: 5\n",
+    "label": "five lines in a second file"
+   }
+  ]
+ },
+ "generators:26": {
+  "cases": [
+   {
+    "set": {
+     "path": "read-extra.txt",
+     "values": [
+      "red",
+      "blue"
+     ]
+    },
+    "expect": "red\nblue\ncount: 2\n",
+    "label": "two values in another file"
+   },
+   {
+    "set": {
+     "path": "read-two.txt",
+     "values": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ]
+    },
+    "expect": "a\nb\nc\nd\ncount: 4\n",
+    "label": "four values in a second file"
+   }
+  ]
+ },
+ "generators:31": {
+  "cases": [
+   {
+    "set": {
+     "values": [
+      "a",
+      "b"
+     ]
+    },
+    "expect": "first: ['a', 'b']\nsecond: []\nempty on the second pass\n",
+    "label": "two other values"
+   },
+   {
+    "set": {
+     "values": [
+      "one",
+      "two",
+      "three"
+     ]
+    },
+    "expect": "first: ['one', 'two', 'three']\nsecond: []\nempty on the second pass\n",
+    "label": "three word values"
+   }
+  ]
+ },
  "gradient:3": {
   "cases": [
    {

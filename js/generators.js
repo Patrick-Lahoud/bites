@@ -54,12 +54,12 @@ export const GEN_ITEMS = [
       "tip": "The function pauses at yield and resumes there on the next request. It never builds a list of both values.",
       "output": "1\n2\ndone"
     },
-    "task": "Define a generator {{fn:steps}} that yields {{s:\"wake\"}}, {{s:\"work\"}} and {{s:\"rest\"}}. Loop over it and print each value, then print {{s:\"end\"}}.\nThe output is:\n{{out:wake\\nwork\\nrest\\nend}}",
+    "task": "Define a generator {{fn:steps}} that yields each value in {{v:values}}. Set {{v:values}} = [{{s:\"wake\"}}, {{s:\"work\"}}, {{s:\"rest\"}}]. Loop over steps(values) and print each value, then print {{s:\"end\"}}. Output: {{out:wake\\nwork\\nrest\\nend}}",
     "expected": "wake\nwork\nrest\nend",
-    "hint": "Use yield once for each word. Then loop over steps() and print each value before the end line.",
+    "hint": "Use the named values and generator steps, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*def steps\(\):)(?=[\s\S]*yield "wake")(?=[\s\S]*yield "work")(?=[\s\S]*yield "rest")(?=[\s\S]*for \w+ in steps\(\):)(?=[\s\S]*print\("end"\))/,
-      "message": "Write steps() with three yield lines, loop over it to print each value, then print end."
+      "re": /(?=[\s\S]*def\s+steps\s*\()(?=[\s\S]*yield\s+value)(?=[\s\S]*\bvalues\s*=\s*\[)(?=[\s\S]*for\s+\w+\s+in\s+steps\s*\(\s*values\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Write steps() with yield, loop over it to print each value, then print end."
     }
   },
   {
@@ -83,11 +83,11 @@ export const GEN_ITEMS = [
       "tip": "A function with yield always returns a generator object, even before you loop over it.",
       "output": "return gives: [1, 2, 3] list\nyield gives: generator\n1\n2\n3"
     },
-    "task": "Define {{fn:numbers_return}} that returns the list {{s:\"[4, 5, 6]\"}} and {{fn:numbers_yield}} that yields {{n:4}}, {{n:5}} and {{n:6}}. Print {{s:\"return gives:\"}} with the list and {{fn:type}} of the return value name, print {{s:\"yield gives:\"}} with the generator type name, then loop over {{fn:numbers_yield}} and print each number.\nThe output is:\n{{out:return gives: [4, 5, 6] list\\nyield gives: generator\\n4\\n5\\n6}}",
+    "task": "Define {{fn:numbers_return}} that returns the list {{v:values}} and {{fn:numbers_yield}} that yields each value in values. Set {{v:values}} = [{{n:4}}, {{n:5}}, {{n:6}}]. Print {{s:\"return gives:\"}} with numbers_return(values) and its type name, print {{s:\"yield gives:\"}} with the generator type name, then loop over numbers_yield(values) and print each number. Output: {{out:return gives: [4, 5, 6] list\\nyield gives: generator\\n4\\n5\\n6}}",
     "expected": "return gives: [4, 5, 6] list\nyield gives: generator\n4\n5\n6",
-    "hint": "return gives a list and its type name is list. yield gives a generator. Use type(value).__name__ for both names, then print the yielded values.",
+    "hint": "Use the named values and generator steps, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*def numbers_return\(\):)(?=[\s\S]*return \[4, 5, 6\])(?=[\s\S]*def numbers_yield\(\):)(?=[\s\S]*yield 4)(?=[\s\S]*yield 6)(?=[\s\S]*type\(numbers_return\(\)\)\.__name__)(?=[\s\S]*type\(numbers_yield\(\)\)\.__name__)(?=[\s\S]*for n in numbers_yield\(\):)/,
+      "re": /(?=[\s\S]*def\s+numbers_return\s*\()(?=[\s\S]*return\s+values)(?=[\s\S]*def\s+numbers_yield\s*\()(?=[\s\S]*yield\s+value)(?=[\s\S]*\bvalues\s*=\s*\[)(?=[\s\S]*type\s*\()(?=[\s\S]*__name__)(?=[\s\S]*for\s+\w+\s+in\s+gen)(?=[\s\S]*print\s*\()/,
       "message": "Write both functions, print each type name, then loop over the generator and print its values."
     }
   },
@@ -112,11 +112,11 @@ export const GEN_ITEMS = [
       "tip": "After the last yield, the next call raises StopIteration. You do not need to catch it when you use a for loop.",
       "output": "a\nb\ncaught StopIteration"
     },
-    "task": "Define a generator {{fn:letters}} that yields {{s:\"p\"}}, {{s:\"q\"}} and {{s:\"r\"}}. Set {{v:stream}} to a generator from {{fn:letters}}. Print {{fn:next}} of {{v:stream}} three times. Then call {{fn:next}} once more inside a try block, catch {{fn:StopIteration}}, and print {{s:\"caught: done\"}}.\nThe output is:\n{{out:p\\nq\\nr\\ncaught: done}}",
+    "task": "Define a generator {{fn:letters}} that yields each value in {{v:letters_in}}. Set {{v:letters_in}} = [{{s:\"p\"}}, {{s:\"q\"}}, {{s:\"r\"}}] and {{v:stream}} to a generator from letters(letters_in). Print {{fn:next}} of stream three times. Then call {{fn:next}} once more inside a try block, catch {{fn:StopIteration}}, and print {{s:\"caught: done\"}}. Output: {{out:p\\nq\\nr\\ncaught: done}}",
     "expected": "p\nq\nr\ncaught: done",
-    "hint": "Make stream = letters(). Print three next(stream) calls. Put the fourth next(stream) inside try and catch StopIteration, then print the caught line.",
+    "hint": "Use the named values and generator steps, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*def letters\(\):)(?=[\s\S]*yield "p")(?=[\s\S]*yield "r")(?=[\s\S]*stream = letters\(\))(?=[\s\S]*print\(next\(stream\)\))(?=[\s\S]*except StopIteration:)(?=[\s\S]*"caught: done")/,
+      "re": /(?=[\s\S]*def\s+letters\s*\()(?=[\s\S]*yield\s+value)(?=[\s\S]*\bletters_in\s*=\s*\[)(?=[\s\S]*\bstream\s*=\s*letters\s*\()(?=[\s\S]*next\s*\(\s*stream\s*\))(?=[\s\S]*try\s*:)(?=[\s\S]*except\s+StopIteration)(?=[\s\S]*print\s*\()/,
       "message": "Yield three letters, call next four times, and catch StopIteration on the last call."
     }
   },
@@ -141,12 +141,12 @@ export const GEN_ITEMS = [
       "tip": "The for loop handles StopIteration for you. That keeps the code short and safe.",
       "output": "['a', 'b']\ncount: 2"
     },
-    "task": "Define a generator {{fn:colors}} that yields {{s:\"crimson\"}}, {{s:\"green\"}} and {{s:\"indigo\"}}. Use a loop to print each color and count how many values it yields. Print {{s:\"count:\"}} with the count.\nThe output is:\n{{out:crimson\\ngreen\\nindigo\\ncount: 3}}",
+    "task": "Define a generator {{fn:colors}} that yields each value in {{v:values}}. Set {{v:values}} = [{{s:\"crimson\"}}, {{s:\"green\"}}, {{s:\"indigo\"}}]. Use a loop to print each color and count how many values it yields. Print {{s:\"count:\"}} with the count. Output: {{out:crimson\\ngreen\\nindigo\\ncount: 3}}",
     "expected": "crimson\ngreen\nindigo\ncount: 3",
-    "hint": "Set count = 0 before the loop and add 1 for each color. Print each color, then print count: with the total.",
+    "hint": "Use the named values and generator steps, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*def colors\(\):)(?=[\s\S]*yield "crimson")(?=[\s\S]*yield "indigo")(?=[\s\S]*for \w+ in colors\(\):)(?=[\s\S]*count = count \+ 1)(?=[\s\S]*"count:")/,
-      "message": "Write colors() with three yields, loop over it to print each color, and count the values."
+      "re": /(?=[\s\S]*def\s+colors\s*\()(?=[\s\S]*yield\s+value)(?=[\s\S]*\bvalues\s*=\s*\[)(?=[\s\S]*for\s+\w+\s+in\s+colors\s*\(\s*values\s*\))(?=[\s\S]*count\s*\+=\s*1)(?=[\s\S]*print\s*\()/,
+      "message": "Write colors() with yield, loop over it to print each color, and count the values."
     }
   },
   {
@@ -297,11 +297,11 @@ export const GEN_ITEMS = [
       "tip": "No generator print appears until the first next. Each next runs only to the next yield.",
       "output": "before make\nmade generator\ngenerator: start\nfirst: 1\ngenerator: after 1\nsecond: 2\ngenerator: after 2\nthird: 3\ngenerator: done\ncaught StopIteration"
     },
-    "task": "Write a generator {{fn:letters}} that prints {{s:\"start\"}} then yields {{s:\"a\"}}, prints {{s:\"mid\"}} then yields {{s:\"b\"}}, and prints {{s:\"stop\"}} after the second yield. Set {{v:g}} to a generator from {{fn:letters}} and print {{s:\"created\"}}. Print {{s:\"first:\"}} with {{fn:next}} of {{v:g}} and {{s:\"second:\"}} with {{fn:next}} of {{v:g}}. Try one more {{fn:next}} inside a try block, catch {{fn:StopIteration}}, and print {{s:\"caught\"}}.\nThe output is:\n{{out:created\\nstart\\nfirst: a\\nmid\\nsecond: b\\nstop\\ncaught}}",
+    "task": "Write a generator {{fn:letters}} that prints {{v:start}} then yields {{v:first_value}}, prints {{v:mid}} then yields {{v:second_value}}, and prints {{v:stop}} after the second yield. Set {{v:start}} = {{s:\"start\"}}, {{v:first_value}} = {{s:\"a\"}}, {{v:mid}} = {{s:\"mid\"}}, {{v:second_value}} = {{s:\"b\"}} and {{v:stop}} = {{s:\"stop\"}}. Set {{v:g}} to letters(start, first_value, mid, second_value, stop) and print {{s:\"created\"}}. Print {{s:\"first:\"}} with next(g) and {{s:\"second:\"}} with next(g). Try one more {{fn:next}} inside a try block, catch {{fn:StopIteration}}, and print {{s:\"caught\"}}. Output: {{out:created\\nstart\\nfirst: a\\nmid\\nsecond: b\\nstop\\ncaught}}",
     "expected": "created\nstart\nfirst: a\nmid\nsecond: b\nstop\ncaught",
-    "hint": "Making g does not run the body. The first next prints start and returns a. The second prints mid and returns b. The third next runs to the end, prints stop and raises StopIteration.",
+    "hint": "Use the named values and generator steps, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*def letters\(\):)(?=[\s\S]*print\("start"\))(?=[\s\S]*yield "a")(?=[\s\S]*print\("mid"\))(?=[\s\S]*yield "b")(?=[\s\S]*print\("stop"\))(?=[\s\S]*g = letters\(\))(?=[\s\S]*"first:", next\(g\))(?=[\s\S]*"second:", next\(g\))(?=[\s\S]*except StopIteration:)(?=[\s\S]*print\("caught"\))/,
+      "re": /(?=[\s\S]*def\s+letters\s*\()(?=[\s\S]*yield\s+first_value)(?=[\s\S]*yield\s+second_value)(?=[\s\S]*\bstart\s*=\s*["'])(?=[\s\S]*\bfirst_value\s*=\s*["'])(?=[\s\S]*\bmid\s*=\s*["'])(?=[\s\S]*\bsecond_value\s*=\s*["'])(?=[\s\S]*\bstop\s*=\s*["'])(?=[\s\S]*\bg\s*=\s*letters\s*\()(?=[\s\S]*next\s*\(\s*g\s*\))(?=[\s\S]*except\s+StopIteration)(?=[\s\S]*print\s*\()/,
       "message": "Write the generator with messages around the yields, create it, pull two values, then catch StopIteration."
     }
   },
@@ -656,11 +656,11 @@ export const GEN_ITEMS = [
       "tip": "Each pass writes one line. The file is closed when the with block ends.",
       "output": "written: 4"
     },
-    "task": "Define a generator {{fn:rows}} yielding {{s:\"line a\"}}, {{s:\"line b\"}}, {{s:\"line c\"}} and {{s:\"line d\"}}. Open {{s:\"gen_write_task.txt\"}} in write mode and loop over {{fn:rows}}, writing each line plus a newline and adding {{n:1}} to {{v:written}}. Print {{s:\"written:\"}} with the count.\nThe output is:\n{{out:written: 4}}",
+    "task": "Define a generator {{fn:rows}} yielding each value in {{v:values}}. Set {{v:path}} = {{s:\"gen_write_task.txt\"}} and {{v:values}} = [{{s:\"line a\"}}, {{s:\"line b\"}}, {{s:\"line c\"}}, {{s:\"line d\"}}]. Open path in write mode and loop over rows(values), writing each line plus a newline and adding {{n:1}} to {{v:written}}. Print {{s:\"written:\"}} with written. Output: {{out:written: 4}}",
     "expected": "written: 4",
-    "hint": "Open the file with mode w. Write line + \"\\n\" each time and add 1 to written. Print written: with the total.",
+    "hint": "Use the named values and generator steps, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*def rows\(\):)(?=[\s\S]*yield "line a")(?=[\s\S]*yield "line d")(?=[\s\S]*written = 0)(?=[\s\S]*with open\("gen_write_task\.txt", "w"\) as f:)(?=[\s\S]*for line in rows\(\):)(?=[\s\S]*f\.write\(line \+ "\\n"\))(?=[\s\S]*written = written \+ 1)(?=[\s\S]*"written:")/,
+      "re": /(?=[\s\S]*def\s+rows\s*\()(?=[\s\S]*yield\s+value)(?=[\s\S]*\bpath\s*=\s*["'])(?=[\s\S]*\bvalues\s*=\s*\[)(?=[\s\S]*open\s*\(\s*path\s*,\s*["']w["'])(?=[\s\S]*for\s+\w+\s+in\s+rows\s*\(\s*values\s*\))(?=[\s\S]*written\s*\+=\s*1)(?=[\s\S]*print\s*\()/,
       "message": "Write the rows generator and the file loop, count the written lines, and print written."
     }
   },
@@ -685,11 +685,11 @@ export const GEN_ITEMS = [
       "tip": "The file holds three lines, so count is 3. Reading line by line keeps memory small too.",
       "output": "a\nb\nc\ncount: 3"
     },
-    "task": "Define a generator {{fn:rows}} yielding {{s:\"scarlet\"}}, {{s:\"green\"}} and {{s:\"teal\"}}. Write its values one per line to {{s:\"gen_read_task.txt\"}}. Open the file in read mode, loop over its lines, print each stripped line and count it, then print {{s:\"count:\"}} with the count.\nThe output is:\n{{out:scarlet\\ngreen\\nteal\\ncount: 3}}",
+    "task": "Define a generator {{fn:rows}} yielding each value in {{v:values}}. Set {{v:path}} = {{s:\"gen_read_task.txt\"}} and {{v:values}} = [{{s:\"scarlet\"}}, {{s:\"green\"}}, {{s:\"teal\"}}]. Write rows(values) one per line to path. Open path in read mode, loop over its lines, print each stripped line and count it, then print {{s:\"count:\"}} with the count. Output: {{out:scarlet\\ngreen\\nteal\\ncount: 3}}",
     "expected": "scarlet\ngreen\nteal\ncount: 3",
-    "hint": "Write each value with line + a newline character. When reading, strip removes the newline, then add 1 to count for every line.",
+    "hint": "Use the named values and generator steps, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*def rows\(\):)(?=[\s\S]*yield "scarlet")(?=[\s\S]*yield "teal")(?=[\s\S]*with open\("gen_read_task\.txt", "w"\) as f:)(?=[\s\S]*f\.write\(line \+ "\\n"\))(?=[\s\S]*with open\("gen_read_task\.txt", "r"\) as f:)(?=[\s\S]*for line in f:)(?=[\s\S]*print\(line\.strip\(\)\))(?=[\s\S]*count = count \+ 1)(?=[\s\S]*"count:")/,
+      "re": /(?=[\s\S]*def\s+rows\s*\()(?=[\s\S]*yield\s+value)(?=[\s\S]*\bpath\s*=\s*["'])(?=[\s\S]*\bvalues\s*=\s*\[)(?=[\s\S]*open\s*\(\s*path\s*,\s*["']w["'])(?=[\s\S]*open\s*\(\s*path\s*,\s*["']r["'])(?=[\s\S]*for\s+line\s+in\s+f)(?=[\s\S]*line\.strip\s*\(\s*\))(?=[\s\S]*count\s*\+=\s*1)(?=[\s\S]*print\s*\()/,
       "message": "Write the generator values to the file, read the file back line by line, print each stripped line, and count them."
     }
   },
@@ -814,11 +814,11 @@ export const GEN_ITEMS = [
       "tip": "The generator keeps its place and then finishes. Once finished, it has no more values to give.",
       "output": "first pass: [1, 2, 3]\nsecond pass: []\nsecond pass is empty"
     },
-    "task": "Define a generator {{fn:letters}} yielding {{s:\"x\"}}, {{s:\"y\"}} and {{s:\"z\"}}. Set {{v:chime}} to a generator from {{fn:letters}}. Print {{s:\"first:\"}} with {{fn:list}} of {{v:chime}}, then {{s:\"second:\"}} with {{fn:list}} of {{v:chime}} again. Print {{s:\"empty on the second pass\"}}.\nThe output is:\n{{out:first: ['x', 'y', 'z']\\nsecond: []\\nempty on the second pass}}",
+    "task": "Define a generator {{fn:letters}} yielding each value in {{v:values}}. Set {{v:values}} = [{{s:\"x\"}}, {{s:\"y\"}}, {{s:\"z\"}}] and {{v:chime}} to a generator from letters(values). Print {{s:\"first:\"}} with {{fn:list}} of chime, then {{s:\"second:\"}} with list of chime again. Print {{s:\"empty on the second pass\"}}. Output: {{out:first: ['x', 'y', 'z']\\nsecond: []\\nempty on the second pass}}",
     "expected": "first: ['x', 'y', 'z']\nsecond: []\nempty on the second pass",
-    "hint": "The first list(chime) gives x, y, z and uses the generator up. The second list(chime) gives an empty list.",
+    "hint": "Use the named values and generator steps, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*def letters\(\):)(?=[\s\S]*yield "x")(?=[\s\S]*yield "z")(?=[\s\S]*chime = letters\(\))(?=[\s\S]*print\("first:", list\(chime\)\))(?=[\s\S]*print\("second:", list\(chime\)\))(?=[\s\S]*"empty on the second pass")/,
+      "re": /(?=[\s\S]*def\s+letters\s*\()(?=[\s\S]*yield\s+value)(?=[\s\S]*\bvalues\s*=\s*\[)(?=[\s\S]*\bchime\s*=\s*letters\s*\(\s*values\s*\))(?=[\s\S]*list\s*\(\s*chime\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Make the generator variable, print its list twice, and print the empty-on-the-second-pass line."
     }
   },
