@@ -397,7 +397,7 @@ export const CACHE_ITEMS = [
       "tip": "FIFO removes a because it arrived first. LRU keeps a because the read marked it as recently used, and removes b instead.",
       "output": "rule       keys\nFIFO ['b', 'c']\n LRU ['a', 'c']\nfifo keeps a: False lru keeps a: True\nsame keys: False"
     },
-    "task": "Compare FIFO and LRU on a size-{{n:2}} cache using {{fn:OrderedDict}}. Add keys {{s:\"a\"}}, {{s:\"b\"}}, read {{s:\"a\"}}, then add {{s:\"c\"}}. Print the FIFO and LRU key tables, whether FIFO keeps {{s:\"a\"}}, whether LRU keeps {{s:\"a\"}} and whether the key lists are the same.\nShow the output:\n{{out:rule keys\\nfifo ['b', 'c']\\nlru ['a', 'c']\\nfifo keeps a: false lru keeps a: true\\nsame keys: false}}",
+    "task": "Set {{v:size}} = {{n:2}}, {{v:first_key}} = {{s:\"a\"}}, {{v:second_key}} = {{s:\"b\"}}, {{v:third_key}} = {{s:\"c\"}} and {{v:read_key}} = {{s:\"a\"}}. Compare FIFO and LRU on a cache of size {{v:size}} using {{fn:OrderedDict}}. Add {{v:first_key}}, {{v:second_key}}, read {{v:read_key}}, then add {{v:third_key}}. Print the FIFO and LRU key tables, whether FIFO keeps {{v:read_key}}, whether LRU keeps {{v:read_key}} and whether the key lists are the same.\nShow the output:\n{{out:rule keys\\nfifo ['b', 'c']\\nlru ['a', 'c']\\nfifo keeps a: false lru keeps a: true\\nsame keys: false}}",
     "expected": "rule keys\nfifo ['b', 'c']\nlru ['a', 'c']\nfifo keeps a: false lru keeps a: true\nsame keys: false",
     "hint": "Use two OrderedDict stores and move a used key to the end only in the LRU store. Use the demo as a guide and match every printed line shown.",
     "require": {
@@ -555,7 +555,7 @@ export const CACHE_ITEMS = [
       "tip": "The matrix X is made once before the two score passes. Both weight vectors use the same rows, so the build count stays 1.",
       "output": "feature builds: 1 X shape: (4, 2)\nw1 shape: (2,) w2 shape: (2,)\nscores 1: [1. 2. 3. 4.]\nscores 2: [1.5 1.5 3.5 3.5]\nfeature matrix reused: True\npandas view:  s1  s2\n1.0 1.5\n2.0 1.5\n3.0 3.5\n4.0 3.5"
     },
-    "task": "Build a table with {{s:\"x\"}} values {{n:1.0}} to {{n:4.0}} and {{s:\"y\"}} values {{n:2.0}}, {{n:1.0}}, {{n:4.0}}, {{n:3.0}}. Write {{fn:get_features}} to build and record the feature matrix once, then score it with two weight vectors: {{n:1.0}}, {{n:0.0}} and {{n:0.5}}, {{n:0.5}}. Print build count, matrix shape, both weight shapes, both score lists, the reuse check and the Pandas view of both score columns.\nShow the output:\n{{out:feature builds: 1 x shape: (4, 2)\\nw1 shape: (2,) w2 shape: (2,)\\nscores 1: [1. 2. 3. 4.]\\nscores 2: [1.5 1.5 3.5 3.5]\\nfeature matrix reused: true\\npandas view: s1 s2\\n1.0 1.5\\n2.0 1.5\\n3.0 3.5\\n4.0 3.5}}",
+    "task": "Set {{v:x_values}} = [{{n:1.0}}, {{n:2.0}}, {{n:3.0}}, {{n:4.0}}], {{v:y_values}} = [{{n:2.0}}, {{n:1.0}}, {{n:4.0}}, {{n:3.0}}], {{v:w1_values}} = [{{n:1.0}}, {{n:0.0}}] and {{v:w2_values}} = [{{n:0.5}}, {{n:0.5}}]. Build a table with {{s:\"x\"}} values {{v:x_values}} and {{s:\"y\"}} values {{v:y_values}}. Write {{fn:get_features}} to build and record the feature matrix once, then score it with two weight vectors: {{v:w1_values}} and {{v:w2_values}}. Print build count, matrix shape, both weight shapes, both score lists, the reuse check and the Pandas view of both score columns.\nShow the output:\n{{out:feature builds: 1 x shape: (4, 2)\\nw1 shape: (2,) w2 shape: (2,)\\nscores 1: [1. 2. 3. 4.]\\nscores 2: [1.5 1.5 3.5 3.5]\\nfeature matrix reused: true\\npandas view: s1 s2\\n1.0 1.5\\n2.0 1.5\\n3.0 3.5\\n4.0 3.5}}",
     "expected": "feature builds: 1 x shape: (4, 2)\nw1 shape: (2,) w2 shape: (2,)\nscores 1: [1. 2. 3. 4.]\nscores 2: [1.5 1.5 3.5 3.5]\nfeature matrix reused: true\npandas view: s1 s2\n1.0 1.5\n2.0 1.5\n3.0 3.5\n4.0 3.5",
     "hint": "Write get_features(df) that appends one build and returns the two columns as a float array. Use the demo as a guide and match every printed line shown.",
     "require": {
@@ -584,7 +584,7 @@ export const CACHE_ITEMS = [
       "tip": "The wrong cache key is only data, so it returns 6 after the table changes to [10, 20, 30]. The versioned key misses and returns the fresh sum 60.",
       "output": "    case  total\n      v1      6\nv2 wrong      6\nv2 right     60\nwrong is stale: True\nright is fresh: True\nnumpy sum: 60"
     },
-    "task": "Compare caching by name alone with caching by version. Use a table with {{s:\"x\"}} values {{n:1}}, {{n:2}}, {{n:3}} and sum it; cache the sum under the name {{s:\"data\"}} and under the pair {{s:\"v1\"}}, {{s:\"data\"}}. Change the values to {{n:10}}, {{n:20}}, {{n:30}} and call again with versions {{s:\"v1\"}} and {{s:\"v2\"}}. Print the table, whether the wrong cache is stale, whether the right cache is fresh and the NumPy sum of the new values.\nShow the output:\n{{out:case total\\nv1 6\\nv2 wrong 6\\nv2 right 60\\nwrong is stale: true\\nright is fresh: true\\nnumpy sum: 60}}",
+    "task": "Set {{v:old_values}} = [{{n:1}}, {{n:2}}, {{n:3}}], {{v:new_values}} = [{{n:10}}, {{n:20}}, {{n:30}}], {{v:base_version}} = {{s:\"v1\"}} and {{v:new_version}} = {{s:\"v2\"}}. Compare caching by name alone with caching by version. Use a table with {{s:\"x\"}} values {{v:old_values}} and sum it; cache the sum under the name {{s:\"data\"}} and under the pair {{v:base_version}}, {{s:\"data\"}}. Change the values to {{v:new_values}} and call again with versions {{v:base_version}} and {{v:new_version}}. Print the table, whether the wrong cache is stale, whether the right cache is fresh and the NumPy sum of the new values.\nShow the output:\n{{out:case total\\nv1 6\\nv2 wrong 6\\nv2 right 60\\nwrong is stale: true\\nright is fresh: true\\nnumpy sum: 60}}",
     "expected": "case total\nv1 6\nv2 wrong 6\nv2 right 60\nwrong is stale: true\nright is fresh: true\nnumpy sum: 60",
     "hint": "Key the right cache by version and show the stale result from the name-only key. Use the demo as a guide and match every printed line shown.",
     "require": {
@@ -613,11 +613,11 @@ export const CACHE_ITEMS = [
       "tip": "The inside version builds the matrix five times. The outside version builds it once and reuses the same X for all five rounds.",
       "output": "       place  calls  total\n inside loop      5   21.0\noutside loop      1   21.0\nsame total: True\nnumpy shape: (3, 2)"
     },
-    "task": "Build a table with {{s:\"x\"}} values {{n:1}}, {{n:2}}, {{n:3}} and {{s:\"y\"}} values {{n:4}}, {{n:5}}, {{n:6}}, recording each builder call. Build the feature matrix inside a loop of {{n:5}} rounds, save the call count, then build it once outside the loop after clearing the calls. Print the table of calls and total for inside and outside loop, whether the totals are equal, and the matrix shape.\nShow the output:\n{{out:place calls total\\ninside loop 5 21.0\\noutside loop 1 21.0\\nsame total: true\\nnumpy shape: (3, 2)}}",
+    "task": "Set {{v:x_values}} = [{{n:1}}, {{n:2}}, {{n:3}}], {{v:y_values}} = [{{n:4}}, {{n:5}}, {{n:6}}] and {{v:rounds}} = {{n:5}}. Build a table with {{s:\"x\"}} values {{v:x_values}} and {{s:\"y\"}} values {{v:y_values}}, recording each builder call. Build the feature matrix inside a loop of {{v:rounds}} rounds, save the call count, then build it once outside the loop after clearing the calls. Print the table of calls and total for inside and outside loop, whether the totals are equal, and the matrix shape.\nShow the output:\n{{out:place calls total\\ninside loop 5 21.0\\noutside loop 1 21.0\\nsame total: true\\nnumpy shape: (3, 2)}}",
     "expected": "place calls total\ninside loop 5 21.0\noutside loop 1 21.0\nsame total: true\nnumpy shape: (3, 2)",
     "hint": "Loop over range(5) for the inside-loop calls and build once outside. Use the demo as a guide and match every printed line shown.",
     "require": {
-      "re": /for\s+\w+\s+in\s+range\s*\(\s*5\s*\)/,
+      "re": /(?=[\s\S]*def\s+features\s*\()(?=[\s\S]*for\s+\w+\s+in\s+range\s*\(\s*(?:rounds|\d+)\s*\))/,
       "message": "Loop over range(5) for the inside-loop calls and build once outside."
     }
   },
@@ -813,7 +813,7 @@ export const CACHE_ITEMS = [
       "tip": "The cached call returns the stored answer, so it does far less work. The output prints only a bucket, not a raw time, so the result stays stable on any machine.",
       "output": "   run    result  same\n plain 199990000  True\ncached 199990000  True\ncache size: 1\ncached faster: True\nbucket: much faster\nnumpy check: 1"
     },
-    "task": "Time plain work against cached work. Write {{fn:work}} to sum the numbers from {{n:0}} to {{v:tray}}, cache it with {{fn:cached_work}}, warm the cache with {{n:20000}}, and time both with {{fn:perf_counter}} over repeats. Print the result table, cache size, faster check, ratio bucket and NumPy check.\nShow the output:\n{{out:run result same\\nplain 199990000 true\\ncached 199990000 true\\ncache size: 1\\ncached faster: true\\nbucket: much faster\\nnumpy check: 1}}",
+    "task": "Set {{v:tray}} = {{n:20000}}, {{v:warm_n}} = {{n:20000}} and {{v:repeats}} = {{n:5}}. Time plain work against cached work. Write {{fn:work}} to sum the numbers from {{n:0}} to {{v:tray}}, cache it with {{fn:cached_work}}, warm the cache with {{v:warm_n}}, and time both with {{fn:perf_counter}} over {{v:repeats}} repeats. Print the result table, cache size, faster check, ratio bucket and NumPy check.\nShow the output:\n{{out:run result same\\nplain 199990000 true\\ncached 199990000 true\\ncache size: 1\\ncached faster: true\\nbucket: much faster\\nnumpy check: 1}}",
     "expected": "run result same\nplain 199990000 true\ncached 199990000 true\ncache size: 1\ncached faster: true\nbucket: much faster\nnumpy check: 1",
     "hint": "Time the two versions with time.perf_counter(). Use the demo as a guide and match every printed line shown.",
     "require": {

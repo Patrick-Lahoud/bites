@@ -94340,6 +94340,184 @@ export const LOGIC_CASES = {
     "label": "falling sales and new messages"
    }
   ]
+ },
+ "caching-memoizing:15": {
+  "cases": [
+   {
+    "set": {
+     "size": 3,
+     "first_key": "x",
+     "second_key": "y",
+     "third_key": "z",
+     "read_key": "x"
+    },
+    "expect": "rule            keys\nFIFO ['x', 'y', 'z']\n LRU ['y', 'x', 'z']\nfifo keeps x: True lru keeps x: True\nsame keys: False\n",
+    "label": "larger cache keeps all three keys"
+   },
+   {
+    "set": {
+     "size": 2,
+     "first_key": "p",
+     "second_key": "q",
+     "third_key": "r",
+     "read_key": "q"
+    },
+    "expect": "rule       keys\nFIFO ['q', 'r']\n LRU ['q', 'r']\nfifo keeps q: True lru keeps q: True\nsame keys: True\n",
+    "label": "reading second key makes both rules agree"
+   }
+  ]
+ },
+ "caching-memoizing:21": {
+  "cases": [
+   {
+    "set": {
+     "x_values": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "y_values": [
+      1,
+      3,
+      5,
+      7
+     ],
+     "w1_values": [
+      0.5,
+      0.5
+     ],
+     "w2_values": [
+      2,
+      -1
+     ]
+    },
+    "expect": "feature builds: 1 X shape: (4, 2)\nw1 shape: (2,) w2 shape: (2,)\nscores 1: [1.5 3.5 5.5 7.5]\nscores 2: [3. 5. 7. 9.]\nfeature matrix reused: True\npandas view:  s1  s2\n1.5 3.0\n3.5 5.0\n5.5 7.0\n7.5 9.0\n",
+    "label": "new rows and new weights"
+   },
+   {
+    "set": {
+     "x_values": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "y_values": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "w1_values": [
+      2,
+      2
+     ],
+     "w2_values": [
+      1,
+      3
+     ]
+    },
+    "expect": "feature builds: 1 X shape: (4, 2)\nw1 shape: (2,) w2 shape: (2,)\nscores 1: [2. 2. 2. 2.]\nscores 2: [3. 1. 3. 1.]\nfeature matrix reused: True\npandas view:  s1  s2\n2.0 3.0\n2.0 1.0\n2.0 3.0\n2.0 1.0\n",
+    "label": "binary rows and integer weights"
+   }
+  ]
+ },
+ "caching-memoizing:22": {
+  "cases": [
+   {
+    "set": {
+     "old_values": [
+      2,
+      4,
+      6
+     ],
+     "new_values": [
+      100,
+      200
+     ],
+     "base_version": "a",
+     "new_version": "b"
+    },
+    "expect": "   case  total\n      a     12\nb wrong     12\nb right    300\nwrong is stale: True\nright is fresh: True\nnumpy sum: 300\n",
+    "label": "different old and new totals with new version tags"
+   },
+   {
+    "set": {
+     "old_values": [
+      5,
+      5
+     ],
+     "new_values": [
+      7,
+      8,
+      9
+     ],
+     "base_version": "v0",
+     "new_version": "v9"
+    },
+    "expect": "    case  total\n      v0     10\nv9 wrong     10\nv9 right     24\nwrong is stale: True\nright is fresh: True\nnumpy sum: 24\n",
+    "label": "two old rows and three new rows"
+   }
+  ]
+ },
+ "caching-memoizing:23": {
+  "cases": [
+   {
+    "set": {
+     "x_values": [
+      2,
+      3,
+      4
+     ],
+     "y_values": [
+      1,
+      2,
+      3
+     ],
+     "rounds": 3
+    },
+    "expect": "       place  calls  total\n inside loop      3   15.0\noutside loop      1   15.0\nsame total: True\nnumpy shape: (3, 2)\n",
+    "label": "three rounds and new row values"
+   },
+   {
+    "set": {
+     "x_values": [
+      10,
+      20
+     ],
+     "y_values": [
+      1,
+      2
+     ],
+     "rounds": 2
+    },
+    "expect": "       place  calls  total\n inside loop      2   33.0\noutside loop      1   33.0\nsame total: True\nnumpy shape: (2, 2)\n",
+    "label": "two rows and two rounds"
+   }
+  ]
+ },
+ "caching-memoizing:31": {
+  "cases": [
+   {
+    "set": {
+     "tray": 30000,
+     "warm_n": 30000,
+     "repeats": 3
+    },
+    "expect": "   run    result  same\n plain 449985000  True\ncached 449985000  True\ncache size: 1\ncached faster: True\nbucket: much faster\nnumpy check: 1\n",
+    "label": "larger sum and three repeats"
+   },
+   {
+    "set": {
+     "tray": 40000,
+     "warm_n": 40000,
+     "repeats": 2
+    },
+    "expect": "   run    result  same\n plain 799980000  True\ncached 799980000  True\ncache size: 1\ncached faster: True\nbucket: much faster\nnumpy check: 1\n",
+    "label": "larger sum and two repeats"
+   }
+  ]
  }
 };
 
