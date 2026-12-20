@@ -156,13 +156,13 @@ export const NUMPY_ITEMS = [
     "kind": "challenge",
     "title": "two arrays, shape and ends",
     "intro": "No new words. Your own grid and list, read shape, type and ends.",
-    "task": "Make {{v:chart}} with {{fn:np.array}} from your own grid of two rows and three whole numbers each, and {{v:temps}} with {{fn:np.array}} from four whole numbers of your choice. Print {{v:chart}}.shape and {{v:chart}}.ndim after {{s:\"chart:\"}}, then {{v:chart}}.size and {{v:temps}}.dtype after {{s:\"types:\"}}, then {{v:temps}}[{{n:1}}] and {{v:temps}}[{{n:-1}}] after {{s:\"ends:\"}}. Pick your own numbers.",
-    "expected": "",
+    "task": "Set {{v:chart_data}} = [[2, 4, 6], [1, 3, 5]] and {{v:temps_data}} = [7, 8, 9, 10]. Make chart with np.array(chart_data) and temps with np.array(temps_data). Print chart.shape and chart.ndim after {{s:\"chart:\"}}, then chart.size and temps.dtype after {{s:\"types:\"}}, then temps[1] and temps[-1] after {{s:\"ends:\"}}.",
+    "expected": "chart: (2, 3) 2\ntypes: 6 int64\nends: 8 10",
     "require": {
-      "re": /(?=[\s\S]*np\.array\s*\()(?=[\s\S]*\.shape\b)(?=[\s\S]*\.ndim\b)(?=[\s\S]*\.size\b)(?=[\s\S]*\.dtype\b)(?=[\s\S]*\[\s*1\s*\])(?=[\s\S]*\[\s*-1\s*\])(?=[\s\S]*print\s*\()/,
-      "message": "Use np.array, then read .shape, .ndim, .size and .dtype and index both ends."
+      "re": /(?=[\s\S]*\bchart_data\s*=\s*\[)(?=[\s\S]*\btemps_data\s*=\s*\[)(?=[\s\S]*np\.array\s*\(\s*chart_data\s*\))(?=[\s\S]*np\.array\s*\(\s*temps_data\s*\))(?=[\s\S]*\.shape\b)(?=[\s\S]*\.ndim\b)(?=[\s\S]*\.size\b)(?=[\s\S]*\.dtype\b)(?=[\s\S]*\btemps\s*\[\s*1\s*\])(?=[\s\S]*\btemps\s*\[\s*-1\s*\])(?=[\s\S]*chart:)(?=[\s\S]*types:)(?=[\s\S]*ends:)(?=[\s\S]*print\s*\()/,
+      "message": "Set chart_data and temps_data, use np.array, then read .shape, .ndim, .size and .dtype and index both ends."
     },
-    "open": true
+    "hint": "Make chart and temps with np.array, then print shape, ndim, size, dtype, temps[1] and temps[-1] with their labels."
   },
   {
     "id": 7,
@@ -243,15 +243,14 @@ export const NUMPY_ITEMS = [
       "output": "[2 4 6]\n[11 12 13]",
       "tip": "This is called broadcasting. The single number spreads over the array's shape."
     },
-    "task": "Make {{v:a}} with {{fn:np.array}} from at least {{n:3}} numbers you choose. Pick your own whole number {{v:factor}} and your own offset {{v:shift}}. Print {{v:a}} * {{v:factor}}, then {{v:a}} + {{v:shift}}, then one short sentence that says what you chose.",
-    "expected": "",
-    "hint": "Write a = np.array([...]) with your own numbers, pick factor and shift, then print(a * factor) and print(a + shift).",
+    "task": "Set {{v:values}} = [1, 2, 3, 4], {{v:factor}} = {{n:3}}, and {{v:shift}} = {{n:10}}. Make a with np.array(values). Print a times factor, then a plus shift, then one short sentence that names factor and shift.",
+    "expected": "[ 3 6 9 12]\n[11 12 13 14]\nfactor 3 shift 10",
+    "hint": "Make a with np.array(values), print(a * factor), print(a + shift), then print(\"factor\", factor, \"shift\", shift).",
     "require": {
-      "re": /^(?=[\s\S]*\ba\s*=\s*np\.array\s*\()(?=[\s\S]*\bfactor\s*=)(?=[\s\S]*\bshift\s*=)(?=[\s\S]*\*)(?=[\s\S]*\+)(?=[\s\S]*print\s*\()/,
-      "message": "Make a with np.array, set factor and shift, then print a * factor, a + shift and a sentence."
+      "re": /(?=[\s\S]*\bvalues\s*=\s*\[)(?=[\s\S]*\bfactor\s*=\s*3\b)(?=[\s\S]*\bshift\s*=\s*10\b)(?=[\s\S]*\ba\s*=\s*np\.array\s*\(\s*values\s*\))(?=[\s\S]*\ba\s*\*\s*factor\b)(?=[\s\S]*\ba\s*\+\s*shift\b)(?=[\s\S]*print\s*\([^)]*\bfactor\b)(?=[\s\S]*print\s*\([^)]*\bshift\b)/,
+      "message": "Set values, factor and shift, make a with np.array, print a * factor and a + shift, and name factor and shift in a sentence."
     },
-    "intro": "Choose your own numbers and two scalars, then print the results.",
-    "open": true
+    "intro": "Choose your own numbers and two scalars, then print the results."
   },
   {
     "id": 10,
@@ -316,13 +315,13 @@ export const NUMPY_ITEMS = [
     "kind": "challenge",
     "title": "slice, scale and ones",
     "intro": "No new words. Your own arrays with a slice, sums and zeros.",
-    "task": "Make {{v:levels}} with {{fn:np.array}} from six whole numbers of your choice, and {{v:offset}} from six smaller whole numbers. Print the slice {{v:levels}}[{{n:1}}:{{n:5}}] after {{s:\"slice:\"}}, then {{v:levels}} + {{v:offset}} after {{s:\"sum:\"}}, then {{v:levels}} * {{n:2}} after {{s:\"double:\"}}, then the shape of {{fn:np.zeros}} with {{n:2}} rows and {{n:3}} columns after {{s:\"zeros:\"}}, then a row of {{n:3}} ones from {{fn:np.ones}} after {{s:\"ones:\"}}. Pick your own numbers.",
-    "expected": "",
+    "task": "Set {{v:levels_data}} = [1, 2, 3, 4, 5, 6], {{v:offset_data}} = [1, 1, 1, 1, 1, 1], {{v:double_factor}} = {{n:2}}, {{v:rows}} = {{n:2}}, and {{v:cols}} = {{n:3}}. Make levels and offset with np.array. Print levels[1:5] after {{s:\"slice:\"}}, then levels + offset after {{s:\"sum:\"}}, then levels times double_factor after {{s:\"double:\"}}, then the shape of np.zeros with rows and cols after {{s:\"zeros:\"}}, then np.ones(cols) after {{s:\"ones:\"}}.",
+    "expected": "slice: [2 3 4 5]\nsum: [2 3 4 5 6 7]\ndouble: [ 2 4 6 8 10 12]\nzeros: (2, 3)\nones: [1. 1. 1.]",
     "require": {
-      "re": /(?=[\s\S]*np\.array\s*\()(?=[\s\S]*\[\s*1\s*:\s*5\s*\])(?=[\s\S]*np\.zeros\s*\()(?=[\s\S]*np\.ones\s*\()(?=[\s\S]*\+)(?=[\s\S]*\*)(?=[\s\S]*print\s*\()/,
-      "message": "Use arrays, a slice from 1 to 5, element maths, np.zeros and np.ones."
+      "re": /(?=[\s\S]*\blevels_data\s*=\s*\[)(?=[\s\S]*\boffset_data\s*=\s*\[)(?=[\s\S]*\bdouble_factor\s*=\s*2\b)(?=[\s\S]*\brows\s*=\s*2\b)(?=[\s\S]*\bcols\s*=\s*3\b)(?=[\s\S]*np\.array\s*\(\s*levels_data\s*\))(?=[\s\S]*np\.array\s*\(\s*offset_data\s*\))(?=[\s\S]*levels\s*\[\s*1\s*:\s*5\s*\])(?=[\s\S]*np\.zeros\s*\([^)]*rows[^)]*cols)(?=[\s\S]*np\.ones\s*\(\s*cols\s*\))(?=[\s\S]*slice:)(?=[\s\S]*sum:)(?=[\s\S]*double:)(?=[\s\S]*zeros:)(?=[\s\S]*ones:)(?=[\s\S]*print\s*\()/,
+      "message": "Set the arrays and sizes, use a slice from 1 to 5, element maths, np.zeros and np.ones, and print all labels."
     },
-    "open": true
+    "hint": "Make the two arrays, print the slice from 1 to 5, the sum, the doubled array, np.zeros((rows, cols)).shape and np.ones(cols)."
   },
   {
     "id": 13,
@@ -474,13 +473,13 @@ export const NUMPY_ITEMS = [
     "kind": "challenge",
     "title": "arange grid, axis stats",
     "intro": "No new words. Start your own grid, then read totals, means and spread.",
-    "task": "Pick your own start whole number and make {{v:grid}} by reshaping {{fn:np.arange}} over twelve numbers from your start into {{n:4}} rows and {{n:3}} columns. Print {{v:grid}} after {{s:\"grid:\"}}, then the column totals with axis {{n:0}} after {{s:\"cols:\"}}, then the row means with axis {{n:1}} rounded to {{n:2}} places after {{s:\"means:\"}}, then the minimum and maximum on one line after {{s:\"ends:\"}}, then the standard deviation rounded to {{n:2}} places after {{s:\"spread:\"}}.",
-    "expected": "",
+    "task": "Set {{v:start}} = {{n:1}}. Make grid by reshaping np.arange over twelve numbers from start into 4 rows and 3 columns. Print grid after {{s:\"grid:\"}}, then the column totals with axis 0 after {{s:\"cols:\"}}, then the row means with axis 1 rounded to 2 places after {{s:\"means:\"}}, then the minimum and maximum on one line after {{s:\"ends:\"}}, then the standard deviation rounded to 2 places after {{s:\"spread:\"}}.",
+    "expected": "grid: [[ 1 2 3]\n[ 4 5 6]\n[ 7 8 9]\n[10 11 12]]\ncols: [22 26 30]\nmeans: [ 2. 5. 8. 11.]\nends: 1 12\nspread: 3.45",
     "require": {
-      "re": /(?=[\s\S]*np\.arange\s*\()(?=[\s\S]*reshape\s*\()(?=[\s\S]*axis\s*=\s*0)(?=[\s\S]*axis\s*=\s*1)(?=[\s\S]*mean\s*\()(?=[\s\S]*\.min\s*\()(?=[\s\S]*\.max\s*\()(?=[\s\S]*std\s*\()(?=[\s\S]*print\s*\()/,
-      "message": "Use arange, reshape, sum with axis=0, mean with axis=1 and std."
+      "re": /(?=[\s\S]*\bstart\s*=\s*1\b)(?=[\s\S]*np\.arange\s*\(\s*start\s*,\s*start\s*\+\s*12\s*\))(?=[\s\S]*reshape\s*\(\s*4\s*,\s*3\s*\))(?=[\s\S]*axis\s*=\s*0)(?=[\s\S]*axis\s*=\s*1)(?=[\s\S]*mean\s*\([^)]*\))(?=[\s\S]*\.min\s*\(\s*\))(?=[\s\S]*\.max\s*\(\s*\))(?=[\s\S]*std\s*\()(?=[\s\S]*grid:)(?=[\s\S]*cols:)(?=[\s\S]*means:)(?=[\s\S]*ends:)(?=[\s\S]*spread:)(?=[\s\S]*print\s*\()/,
+      "message": "Set start, use arange and reshape, sum with axis=0, mean with axis=1, then min, max and std with all labels."
     },
-    "open": true
+    "hint": "Use np.arange(start, start + 12).reshape(4, 3), sum(axis=0), mean(axis=1), min, max and std."
   },
   {
     "id": 19,
@@ -632,13 +631,13 @@ export const NUMPY_ITEMS = [
     "kind": "challenge",
     "title": "mask, picks and rank order",
     "intro": "No new words. Your own seven numbers, threshold and picks.",
-    "task": "Make {{v:numbers}} with {{fn:np.array}} from seven whole numbers of your choice and pick your own threshold whole number. Print the mask for values at least your threshold after {{s:\"mask:\"}}, then only the passing values after {{s:\"keep:\"}}, then those passing values sorted with {{fn:np.sort}} after {{s:\"sorted:\"}}, then three values at positions of your choice after {{s:\"picks:\"}}, then the order of positions from {{fn:np.argsort}} after {{s:\"order:\"}}. Pick your own numbers, threshold and positions.",
-    "expected": "",
+    "task": "Set {{v:numbers_data}} = [5, 2, 8, 1, 9, 4, 7], {{v:threshold}} = {{n:5}}, and {{v:positions}} = [0, 2, 4]. Make numbers with np.array(numbers_data). Print the mask for values at least threshold after {{s:\"mask:\"}}, then only the passing values after {{s:\"keep:\"}}, then those passing values sorted with np.sort after {{s:\"sorted:\"}}, then the values at positions after {{s:\"picks:\"}}, then the order of positions from np.argsort after {{s:\"order:\"}}.",
+    "expected": "mask: [ True False True False True False True]\nkeep: [5 8 9 7]\nsorted: [5 7 8 9]\npicks: [5 8 9]\norder: [3 1 5 0 6 2 4]",
     "require": {
-      "re": /(?=[\s\S]*np\.array\s*\()(?=[\s\S]*>=)(?=[\s\S]*np\.sort\s*\()(?=[\s\S]*np\.argsort\s*\()(?=[\s\S]*print\s*\()/,
-      "message": "Make an array, compare with >=, then use np.sort and np.argsort."
+      "re": /(?=[\s\S]*\bnumbers_data\s*=\s*\[)(?=[\s\S]*\bthreshold\s*=\s*5\b)(?=[\s\S]*\bpositions\s*=\s*\[)(?=[\s\S]*np\.array\s*\(\s*numbers_data\s*\))(?=[\s\S]*>=)(?=[\s\S]*np\.sort\s*\()(?=[\s\S]*np\.argsort\s*\()(?=[\s\S]*mask:)(?=[\s\S]*keep:)(?=[\s\S]*sorted:)(?=[\s\S]*picks:)(?=[\s\S]*order:)(?=[\s\S]*print\s*\()/,
+      "message": "Set numbers_data, threshold and positions, compare with >=, then use np.sort and np.argsort and print all labels."
     },
-    "open": true
+    "hint": "Make numbers, use numbers >= threshold, numbers[mask], np.sort(keep), numbers[positions] and np.argsort(numbers)."
   },
   {
     "id": 25,
@@ -790,13 +789,13 @@ export const NUMPY_ITEMS = [
     "kind": "challenge",
     "title": "join, stack and seeded draws",
     "intro": "No new words. Your own arrays, a stack and your own seed.",
-    "task": "Make {{v:left}} with {{fn:np.array}} from three whole numbers of your choice and {{v:right}} from three more. Print {{fn:np.concatenate}} on [{{v:left}}, {{v:right}}] after {{s:\"joined:\"}}, then print the table from {{fn:np.stack}} on [{{v:left}}, {{v:right}}] after {{s:\"table:\"}}, then column at position {{n:1}} of that table after {{s:\"column:\"}}, then make {{v:rng}} with {{fn:np.random.default_rng}} and a seed of your choice and print {{n:5}} whole numbers from {{v:rng}} from {{n:2}} up to but not including {{n:9}} after {{s:\"draws:\"}}. Pick your own numbers and seed.",
-    "expected": "",
+    "task": "Set {{v:left_data}} = [1, 2, 3], {{v:right_data}} = [4, 5, 6], and {{v:seed}} = {{n:7}}. Make left and right with np.array. Print np.concatenate on [left, right] after {{s:\"joined:\"}}, then the table from np.stack on [left, right] after {{s:\"table:\"}}, then column 1 of that table after {{s:\"column:\"}}, then make rng with np.random.default_rng(seed) and print 5 whole numbers from rng.integers(2, 9, 5) after {{s:\"draws:\"}}.",
+    "expected": "joined: [1 2 3 4 5 6]\ntable: [[1 2 3]\n[4 5 6]]\ncolumn: [2 5]\ndraws: [8 6 6 8 6]",
     "require": {
-      "re": /(?=[\s\S]*np\.concatenate\s*\()(?=[\s\S]*np\.stack\s*\()(?=[\s\S]*default_rng\s*\()(?=[\s\S]*integers\s*\()(?=[\s\S]*\[\s*:\s*,\s*1\s*\])(?=[\s\S]*print\s*\()/,
-      "message": "Use np.concatenate, np.stack, np.random.default_rng and rng.integers."
+      "re": /(?=[\s\S]*\bleft_data\s*=\s*\[)(?=[\s\S]*\bright_data\s*=\s*\[)(?=[\s\S]*\bseed\s*=\s*7\b)(?=[\s\S]*np\.array\s*\(\s*left_data\s*\))(?=[\s\S]*np\.array\s*\(\s*right_data\s*\))(?=[\s\S]*np\.concatenate\s*\()(?=[\s\S]*np\.stack\s*\()(?=[\s\S]*:\s*,\s*1\s*\])(?=[\s\S]*default_rng\s*\(\s*seed\s*\))(?=[\s\S]*integers\s*\(\s*2\s*,\s*9\s*,\s*5\s*\))(?=[\s\S]*joined:)(?=[\s\S]*table:)(?=[\s\S]*column:)(?=[\s\S]*draws:)(?=[\s\S]*print\s*\()/,
+      "message": "Set left_data, right_data and seed, use np.concatenate, np.stack, table[:, 1], default_rng and integers, and print all labels."
     },
-    "open": true
+    "hint": "Use np.concatenate, np.stack, table[:, 1], np.random.default_rng(seed) and rng.integers(2, 9, 5)."
   },
   {
     "id": 31,
@@ -919,13 +918,13 @@ export const NUMPY_ITEMS = [
     "kind": "challenge",
     "title": "csv clamp, save and reload",
     "intro": "No new words. Your own two-row CSV, clamp, save and load back.",
-    "task": "Write {{s:\"river.csv\"}} with two rows of your own, each a pair of whole numbers joined by a comma. Read it with {{fn:np.loadtxt}} as whole numbers and a comma delimiter into {{v:flow}}. Pick your own threshold whole number and print {{fn:np.where}} on {{v:flow}} greater than your threshold with the matches kept and smaller values set to {{n:1}}, after {{s:\"clamped:\"}}. Save {{v:flow}} as {{s:\"river.npy\"}} with {{fn:np.save}} and print the array loaded back with {{fn:np.load}} after {{s:\"loaded:\"}}. Pick your own numbers and threshold.",
-    "expected": "",
+    "task": "Set {{v:rows}} = [[4, 9], [2, 6]] and {{v:threshold}} = {{n:5}}. Write {{s:\"river.csv\"}} with one row per pair in rows, each pair joined by a comma. Read it with np.loadtxt as whole numbers and a comma delimiter into flow. Print np.where on flow greater than threshold with matches kept and smaller values set to -1 after {{s:\"clamped:\"}}. Save flow as {{s:\"river.npy\"}} with np.save and print the array loaded back with np.load after {{s:\"loaded:\"}}.",
+    "expected": "clamped: [[-1 9]\n[-1 6]]\nloaded: [[4 9]\n[2 6]]",
     "require": {
-      "re": /(?=[\s\S]*np\.loadtxt\s*\()(?=[\s\S]*np\.where\s*\()(?=[\s\S]*np\.save\s*\()(?=[\s\S]*np\.load\s*\()(?=[\s\S]*delimiter)(?=[\s\S]*print\s*\()/,
-      "message": "Use np.loadtxt, np.where, np.save and np.load."
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*\bthreshold\s*=\s*5\b)(?=[\s\S]*np\.loadtxt\s*\([^)]*delimiter\s*=\s*["'],["'][^)]*dtype\s*=\s*int|np\.loadtxt\s*\([^)]*dtype\s*=\s*int[^)]*delimiter\s*=\s*["'],["'])(?=[\s\S]*np\.where\s*\([^)]*flow\s*>\s*threshold[^)]*flow\s*,\s*-1\s*\))(?=[\s\S]*np\.save\s*\(\s*["']river\.npy["'])(?=[\s\S]*np\.load\s*\(\s*["']river\.npy["'])(?=[\s\S]*clamped:)(?=[\s\S]*loaded:)(?=[\s\S]*print\s*\()/,
+      "message": "Set rows and threshold, write the CSV, use np.loadtxt with a comma delimiter and int dtype, np.where, np.save and np.load, and print clamped: and loaded:."
     },
-    "open": true
+    "hint": "Write the CSV from rows, load it with delimiter=\",\" and dtype=int, use np.where(flow > threshold, flow, -1), then np.save and np.load."
   },
   {
     "id": 36,
@@ -1035,26 +1034,25 @@ export const NUMPY_ITEMS = [
       "output": "[20 40]\n30.0",
       "tip": "This is where data science starts: a file of numbers becomes an array, and a column becomes an answer."
     },
-    "task": "Write your own CSV file with two number columns and at least {{n:3}} rows. Load it with {{fn:np.loadtxt}} and a comma delimiter, take column {{n:1}} into {{v:speeds}}, then print a short sentence with your column and its mean, for example {{out:my column mean is 12.5}}.",
-    "expected": "",
+    "task": "Set {{v:rows}} = [[1, 10], [2, 20], [3, 30]] and {{v:label}} = {{s:\"my column mean is\"}}. Write {{s:\"scores.csv\"}} with one row per pair in rows, each pair joined by a comma. Load it with np.loadtxt and a comma delimiter, take column 1 into speeds, then print {{v:label}} and the mean of speeds.",
+    "expected": "my column mean is 20.0",
     "require": {
-      "re": /(?=[\s\S]*np\.loadtxt\s*\()(?=[\s\S]*delimiter)(?=[\s\S]*:\s*,\s*1)(?=[\s\S]*\.mean\s*\()(?=[\s\S]*print\s*\()/,
-      "message": "Load a CSV with np.loadtxt, take column 1, find its mean and print a sentence."
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*\blabel\s*=\s*["']my column mean is["'])(?=[\s\S]*np\.loadtxt\s*\([^)]*delimiter)(?=[\s\S]*\bspeeds\s*=\s*\w+\s*\[\s*:\s*,\s*1\s*\])(?=[\s\S]*\.mean\s*\(\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Set rows and label, load the CSV with np.loadtxt and a delimiter, take column 1 into speeds, then print label and speeds.mean()."
     },
-    "hint": "Write a short CSV such as rows 1,10 and 2,20 and 3,30, load it with np.loadtxt(..., delimiter=\",\", dtype=int), set speeds = data[:, 1], then print(\"my column mean is\", speeds.mean()).",
-    "open": true
+    "hint": "Write the CSV from rows, load with np.loadtxt(..., delimiter=\",\", dtype=int), set speeds = data[:, 1], then print(label, speeds.mean())."
   },
   {
     "id": 40,
     "kind": "exit",
     "title": "field readings full pipeline",
     "intro": "One numpy task. Your own CSV with a gap, cleaned, saved and loaded.",
-    "task": "Write {{s:\"field.csv\"}} with three rows of your own, each two values joined by a comma, with one row holding {{s:\"nan\"}} in the first column. Load it with {{fn:np.loadtxt}} and a comma delimiter into {{v:data}}. Print {{v:data}} after {{s:\"data:\"}}, take column {{n:0}} into {{v:col}} and print its missing-value mask with {{fn:np.isnan}} after {{s:\"missing:\"}}, then print {{v:col}} with the missing values removed using ~ after {{s:\"clean:\"}}, its mean after {{s:\"mean:\"}}, the rows where column {{n:1}} is over your chosen threshold after {{s:\"rows:\"}}, and the shape of {{v:clean}} saved with {{fn:np.save}} as {{s:\"clean.npy\"}} and loaded back with {{fn:np.load}} after {{s:\"shape:\"}}. Pick your own numbers and threshold.",
-    "expected": "",
+    "task": "Set {{v:rows}} = [[\"nan\", 5], [2, 7], [3, 9]] and {{v:threshold}} = {{n:6}}. Write {{s:\"field.csv\"}} with one row per pair in rows, each pair joined by a comma. Load it with np.loadtxt and a comma delimiter into data. Print data after {{s:\"data:\"}}, take column 0 into col and print its missing-value mask with np.isnan after {{s:\"missing:\"}}, then print col with the missing values removed using ~ after {{s:\"clean:\"}}, its mean after {{s:\"mean:\"}}, the rows where column 1 is over threshold after {{s:\"rows:\"}}, and the shape of clean saved with np.save as {{s:\"clean.npy\"}} and loaded back with np.load after {{s:\"shape:\"}}.",
+    "expected": "data: [[nan 5.]\n[ 2. 7.]\n[ 3. 9.]]\nmissing: [ True False False]\nclean: [2. 3.]\nmean: 2.5\nrows: [[2. 7.]\n[3. 9.]]\nshape: (2,)",
     "require": {
-      "re": /(?=[\s\S]*np\.loadtxt\s*\()(?=[\s\S]*np\.isnan\s*\()(?=[\s\S]*~)(?=[\s\S]*np\.save\s*\()(?=[\s\S]*np\.load\s*\()(?=[\s\S]*\.mean\s*\()(?=[\s\S]*>\s*)(?=[\s\S]*print\s*\()/,
-      "message": "Use np.loadtxt, np.isnan with ~, a row filter, np.save and np.load."
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*\bthreshold\s*=\s*6\b)(?=[\s\S]*np\.loadtxt\s*\([^)]*delimiter)(?=[\s\S]*np\.isnan\s*\([^)]*col\s*\))(?=[\s\S]*~)(?=[\s\S]*\.mean\s*\(\s*\))(?=[\s\S]*\bdata\s*\[\s*:\s*,\s*1\s*\]\s*>\s*threshold)(?=[\s\S]*np\.save\s*\([^)]*clean\.npy)(?=[\s\S]*np\.load\s*\([^)]*clean\.npy)(?=[\s\S]*data:)(?=[\s\S]*missing:)(?=[\s\S]*clean:)(?=[\s\S]*mean:)(?=[\s\S]*rows:)(?=[\s\S]*shape:)(?=[\s\S]*print\s*\()/,
+      "message": "Set rows and threshold, use np.loadtxt, np.isnan with ~, a row filter over threshold, np.save and np.load, and print all labels."
     },
-    "open": true
+    "hint": "Write field.csv from rows, load with np.loadtxt and a comma delimiter, use np.isnan(col) and col[~np.isnan(col)], filter data[:, 1] > threshold, then save and load clean."
   }
 ];

@@ -34296,6 +34296,350 @@ export const LOGIC_CASES = {
    }
   ]
  },
+ "numpy:6": {
+  "cases": [
+   {
+    "set": {
+     "chart_data": [
+      [
+       1,
+       1,
+       1
+      ],
+      [
+       2,
+       2,
+       2
+      ]
+     ],
+     "temps_data": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    "expect": "chart: (2, 3) 2\ntypes: 6 int64\nends: 4 6",
+    "label": "other 2 by 3 grid and [3, 4, 5, 6]"
+   },
+   {
+    "set": {
+     "chart_data": [
+      [
+       9,
+       8,
+       7
+      ],
+      [
+       6,
+       5,
+       4
+      ]
+     ],
+     "temps_data": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "expect": "chart: (2, 3) 2\ntypes: 6 int64\nends: 2 4",
+    "label": "other 2 by 3 grid and [1, 2, 3, 4]"
+   }
+  ]
+ },
+ "numpy:9": {
+  "cases": [
+   {
+    "set": {
+     "values": [
+      5,
+      6,
+      7
+     ],
+     "factor": 2,
+     "shift": 1
+    },
+    "expect": "[10 12 14]\n[6 7 8]\nfactor 2 shift 1",
+    "label": "values = [5, 6, 7], factor = 2 and shift = 1"
+   },
+   {
+    "set": {
+     "values": [
+      2,
+      4,
+      6
+     ],
+     "factor": 4,
+     "shift": 3
+    },
+    "expect": "[ 8 16 24]\n[5 7 9]\nfactor 4 shift 3",
+    "label": "values = [2, 4, 6], factor = 4 and shift = 3"
+   }
+  ]
+ },
+ "numpy:12": {
+  "cases": [
+   {
+    "set": {
+     "levels_data": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60
+     ],
+     "offset_data": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "double_factor": 3,
+     "rows": 4,
+     "cols": 2
+    },
+    "expect": "slice: [20 30 40 50]\nsum: [11 22 33 44 55 66]\ndouble: [ 30 60 90 120 150 180]\nzeros: (4, 2)\nones: [1. 1.]",
+    "label": "other levels, offset, double_factor = 3, rows = 4 and cols = 2"
+   },
+   {
+    "set": {
+     "levels_data": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12
+     ],
+     "offset_data": [
+      2,
+      0,
+      2,
+      0,
+      2,
+      0
+     ],
+     "double_factor": 2,
+     "rows": 3,
+     "cols": 4
+    },
+    "expect": "slice: [ 4 6 8 10]\nsum: [ 4 4 8 8 12 12]\ndouble: [ 4 8 12 16 20 24]\nzeros: (3, 4)\nones: [1. 1. 1. 1.]",
+    "label": "other levels, offset, rows = 3 and cols = 4"
+   }
+  ]
+ },
+ "numpy:18": {
+  "cases": [
+   {
+    "set": {
+     "start": 10
+    },
+    "expect": "grid: [[10 11 12]\n[13 14 15]\n[16 17 18]\n[19 20 21]]\ncols: [58 62 66]\nmeans: [11. 14. 17. 20.]\nends: 10 21\nspread: 3.45",
+    "label": "start = 10"
+   }
+  ]
+ },
+ "numpy:24": {
+  "cases": [
+   {
+    "set": {
+     "numbers_data": [
+      3,
+      7,
+      1,
+      5,
+      2,
+      6,
+      4
+     ],
+     "threshold": 4,
+     "positions": [
+      1,
+      3,
+      5
+     ]
+    },
+    "expect": "mask: [False True False True False True True]\nkeep: [7 5 6 4]\nsorted: [4 5 6 7]\npicks: [7 5 6]\norder: [2 4 0 6 3 5 1]",
+    "label": "other numbers, threshold = 4 and positions = [1, 3, 5]"
+   }
+  ]
+ },
+ "numpy:30": {
+  "cases": [
+   {
+    "set": {
+     "left_data": [
+      10,
+      20,
+      30
+     ],
+     "right_data": [
+      40,
+      50,
+      60
+     ],
+     "seed": 11
+    },
+    "expect": "joined: [10 20 30 40 50 60]\ntable: [[10 20 30]\n[40 50 60]]\ncolumn: [20 50]\ndraws: [2 2 7 5 6]",
+    "label": "left = [10, 20, 30], right = [40, 50, 60] and seed = 11"
+   },
+   {
+    "set": {
+     "left_data": [
+      2,
+      4,
+      6
+     ],
+     "right_data": [
+      1,
+      3,
+      5
+     ],
+     "seed": 3
+    },
+    "expect": "joined: [2 4 6 1 3 5]\ntable: [[2 4 6]\n[1 3 5]]\ncolumn: [4 3]\ndraws: [7 2 3 3 3]",
+    "label": "left = [2, 4, 6], right = [1, 3, 5] and seed = 3"
+   }
+  ]
+ },
+ "numpy:35": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      [
+       1,
+       7
+      ],
+      [
+       8,
+       3
+      ]
+     ],
+     "threshold": 4
+    },
+    "expect": "clamped: [[-1 7]\n[ 8 -1]]\nloaded: [[1 7]\n[8 3]]",
+    "label": "rows = [[1, 7], [8, 3]] and threshold = 4"
+   },
+   {
+    "set": {
+     "rows": [
+      [
+       10,
+       2
+      ],
+      [
+       5,
+       5
+      ]
+     ],
+     "threshold": 3
+    },
+    "expect": "clamped: [[10 -1]\n[ 5 5]]\nloaded: [[10 2]\n[ 5 5]]",
+    "label": "rows = [[10, 2], [5, 5]] and threshold = 3"
+   }
+  ]
+ },
+ "numpy:39": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      [
+       2,
+       5
+      ],
+      [
+       4,
+       10
+      ],
+      [
+       6,
+       15
+      ]
+     ],
+     "label": "average speed is"
+    },
+    "expect": "average speed is 10.0",
+    "label": "other rows and label = average speed is"
+   },
+   {
+    "set": {
+     "rows": [
+      [
+       1,
+       4
+      ],
+      [
+       3,
+       8
+      ],
+      [
+       5,
+       12
+      ],
+      [
+       7,
+       16
+      ]
+     ],
+     "label": "mean:"
+    },
+    "expect": "mean: 10.0",
+    "label": "other rows and label = mean:"
+   }
+  ]
+ },
+ "numpy:40": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      [
+       "nan",
+       1
+      ],
+      [
+       5,
+       8
+      ],
+      [
+       7,
+       3
+      ]
+     ],
+     "threshold": 4
+    },
+    "expect": "data: [[nan 1.]\n[ 5. 8.]\n[ 7. 3.]]\nmissing: [ True False False]\nclean: [5. 7.]\nmean: 6.0\nrows: [[5. 8.]]\nshape: (2,)",
+    "label": "rows = [[\"nan\", 1], [5, 8], [7, 3]] and threshold = 4"
+   },
+   {
+    "set": {
+     "rows": [
+      [
+       "nan",
+       2
+      ],
+      [
+       4,
+       6
+      ],
+      [
+       8,
+       10
+      ]
+     ],
+     "threshold": 5
+    },
+    "expect": "data: [[nan 2.]\n[ 4. 6.]\n[ 8. 10.]]\nmissing: [ True False False]\nclean: [4. 8.]\nmean: 6.0\nrows: [[ 4. 6.]\n[ 8. 10.]]\nshape: (2,)",
+    "label": "rows = [[\"nan\", 2], [4, 6], [8, 10]] and threshold = 5"
+   }
+  ]
+ },
  "objects:3": {
   "cases": [
    {
