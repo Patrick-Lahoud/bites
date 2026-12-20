@@ -153,13 +153,13 @@ export const REC_ITEMS = [
     "kind": "challenge",
     "title": "tick, ground and lift trace",
     "intro": "No new words. Trace your own recursive countdown with tick, ground and lift.",
-    "task": "Define {{fn:countdown_echo}} with {{v:k}} to print {{s:\"tick\"}} and {{v:k}}. When {{v:k}} is {{n:0}}, print {{s:\"ground\"}} and return. Otherwise call {{fn:countdown_echo}} with {{v:k}} minus {{n:1}}, then print {{s:\"lift\"}} and {{v:k}}. Pick your own starting whole number of at least {{n:2}}, call {{fn:countdown_echo}} with it, then print {{s:\"clear\"}}. Pick your own start number.",
-    "expected": "",
+    "task": "Define {{fn:countdown_echo}} with {{v:k}} to print {{s:\"tick\"}} and k. When k is {{n:0}}, print {{s:\"ground\"}} and return. Otherwise call countdown_echo with k minus {{n:1}}, then print {{s:\"lift\"}} and k. Set {{v:start}} = {{n:3}}, call countdown_echo(start), then print {{s:\"clear\"}}. Output: {{out:tick 3\\ntick 2\\ntick 1\\ntick 0\\nground\\nlift 1\\nlift 2\\nlift 3\\nclear}}",
+    "expected": "tick 3\ntick 2\ntick 1\ntick 0\nground\nlift 1\nlift 2\nlift 3\nclear",
     "require": {
-      "re": /(?=[\s\S]*def\s+countdown_echo\s*\(\s*\w+\s*\))(?=[\s\S]*==\s*0)(?=[\s\S]*"tick")(?=[\s\S]*"ground")(?=[\s\S]*countdown_echo\s*\(\s*\w+\s*-\s*1\s*\))(?=[\s\S]*"lift")(?=[\s\S]*countdown_echo\s*\(\s*\d+\s*\))(?=[\s\S]*"clear")/,
+      "re": /(?=[\s\S]*def\s+countdown_echo\s*\()(?=[\s\S]*if\s+k\s*==\s*0\s*:)(?=[\s\S]*print\s*\(\s*["']tick["'])(?=[\s\S]*print\s*\(\s*["']ground["'])(?=[\s\S]*countdown_echo\s*\(\s*k\s*-\s*1\s*\))(?=[\s\S]*print\s*\(\s*["']lift["'])(?=[\s\S]*\bstart\s*=\s*\d+)(?=[\s\S]*countdown_echo\s*\(\s*start\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Use a base case at zero, print tick before the call and lift after it, then print clear."
     },
-    "open": true
+    "hint": "Use the named values and the requested recursive logic, then print the shown lines."
   },
   {
     "id": 7,
@@ -312,13 +312,13 @@ export const REC_ITEMS = [
     "kind": "challenge",
     "title": "product both ways with list sum",
     "intro": "No new words. Compare your own recursive product, loop product and list sum.",
-    "task": "Define {{fn:prod}} to return {{n:1}} at {{n:0}} and otherwise multiply {{v:m}} by {{fn:prod}} of {{v:m}} minus {{n:1}}. Define {{fn:prod_loop}} with a running product from {{n:2}} through {{v:m}}. Define {{fn:add_list}} to return {{n:0}} for an empty list and otherwise add the first number to {{fn:add_list}} of the rest. Pick your own whole number of at least {{n:2}} and print {{s:\"prod:\"}} with {{fn:prod}} of it and {{s:\"loop:\"}} with {{fn:prod_loop}} of it on the same line. Then pick your own list of three whole numbers and print {{s:\"sum:\"}} with {{fn:add_list}} of it and {{s:\"empty:\"}} with {{fn:add_list}} of an empty list. Pick your own numbers.",
-    "expected": "",
+    "task": "Define {{fn:prod}} to return {{n:1}} at {{n:0}} and otherwise multiply {{v:m}} by prod(m - 1). Define {{fn:prod_loop}} with a running product from {{n:2}} through {{v:m}}. Define {{fn:add_list}} to return {{n:0}} for an empty list and otherwise add the first number to add_list of the rest. Set {{v:number}} = {{n:5}} and {{v:nums}} = [{{n:2}}, {{n:4}}, {{n:6}}]. Print {{s:\"prod:\"}} with prod(number) and {{s:\"loop:\"}} with prod_loop(number) on the same line. Print {{s:\"sum:\"}} with add_list(nums) and {{s:\"empty:\"}} with add_list of an empty list. Output: {{out:prod: 120 loop: 120\\nsum: 12 empty: 0}}",
+    "expected": "prod: 120 loop: 120\nsum: 12 empty: 0",
     "require": {
-      "re": /(?=[\s\S]*def\s+prod\s*\([^)]*\):)(?=[\s\S]*def\s+prod_loop\s*\([^)]*\):)(?=[\s\S]*def\s+add_list\s*\([^)]*\):)(?=[\s\S]*range\s*\(\s*2\s*,)(?=[\s\S]*"prod:")(?=[\s\S]*"loop:")(?=[\s\S]*"sum:")(?=[\s\S]*"empty:")/,
+      "re": /(?=[\s\S]*def\s+prod\s*\()(?=[\s\S]*return\s+m\s*\*\s*prod\s*\(\s*m\s*-\s*1\s*\))(?=[\s\S]*def\s+prod_loop\s*\()(?=[\s\S]*for\s+n\s+in\s+range\s*\(\s*2\s*,\s*m\s*\+\s*1\s*\))(?=[\s\S]*def\s+add_list\s*\()(?=[\s\S]*return\s+nums\s*\[\s*0\s*\]\s*\+\s*add_list\s*\(\s*nums\s*\[\s*1\s*:\s*\]\s*\))(?=[\s\S]*\bnumber\s*=\s*\d+)(?=[\s\S]*\bnums\s*=\s*\[)(?=[\s\S]*print\s*\()/,
       "message": "Write prod, prod_loop and add_list, then print both products and the sums."
     },
-    "open": true
+    "hint": "Use the named values and the requested recursive logic, then print the shown lines."
   },
   {
     "id": 13,
@@ -399,15 +399,14 @@ export const REC_ITEMS = [
       "tip": "text[1:] is the word without its first letter. Each call removes one letter, so the base case is reached.",
       "output": "a -> a\nleek -> hsam\nfennel -> tsaor"
     },
-    "task": "Define {{fn:rev}} to return {{v:text}} unchanged when its length is at most {{n:1}}, and otherwise put the first letter after {{fn:rev}} of the rest. Pick any word you like, set {{v:choice}} to it, and print {{s:\"reversed: \"}} followed by {{fn:rev}}({{v:choice}}). Then print one short sentence about your word. Use {{fn:print}}.",
-    "expected": "",
-    "hint": "Write def rev(text): return text if len(text) <= 1 else rev(text[1:]) + text[0], then print it for your own word.",
+    "task": "Define {{fn:rev}} to return {{v:text}} unchanged when its length is at most {{n:1}}, and otherwise put the first letter after rev of the rest. Set {{v:choice}} = {{s:\"straw\"}} and print {{s:\"reversed:\"}} followed by rev(choice). Then print a short sentence about choice and rev(choice). Output: {{out:reversed: warts\\nthe word straw reads warts backwards}}",
+    "expected": "reversed: warts\nthe word straw reads warts backwards",
+    "hint": "Use the named values and the requested recursive logic, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*def\s+rev\s*\()(?=[\s\S]*print\s*\()/,
+      "re": /(?=[\s\S]*def\s+rev\s*\()(?=[\s\S]*len\s*\(\s*text\s*\)\s*<=\s*1)(?=[\s\S]*rev\s*\(\s*text\s*\[\s*1\s*:\s*\]\s*\)\s*\+\s*text\s*\[\s*0\s*\])(?=[\s\S]*\bchoice\s*=\s*["'])(?=[\s\S]*print\s*\()/,
       "message": "Write a recursive rev function and print your reversed word."
     },
-    "intro": "Free choice. Pick a word you like and reverse it with recursion.",
-    "open": true
+    "intro": "Free choice. Pick a word you like and reverse it with recursion."
   },
   {
     "id": 16,
@@ -472,13 +471,13 @@ export const REC_ITEMS = [
     "kind": "challenge",
     "title": "loop sum, flip and mirror stack",
     "intro": "No new words. Try your own sum, word flip, mirror check and stack trace.",
-    "task": "Define {{fn:sum_loop}} to add every number in a list with a loop. Define {{fn:flip}} to return a word unchanged when its length is at most {{n:1}} and otherwise put its first letter after the flipped rest. Define {{fn:mirror}} to return true when a word reads the same both ways and false otherwise, using recursion. Define {{fn:stack_trace}} to print {{s:\"open\"}} and {{v:depth}}, call itself with {{v:depth}} plus {{n:1}} while {{v:depth}} is below a limit you pick of at least {{n:1}}, then print {{s:\"close\"}} and {{v:depth}}. Pick your own list of whole numbers, your own word for {{fn:flip}}, one word that reads the same both ways, one word that does not, and your own stack limit. Print {{s:\"sum:\"}} with {{fn:sum_loop}} of your list, {{s:\"flip:\"}} with {{fn:flip}} of your word, {{s:\"yes:\"}} with {{fn:mirror}} of your same-both-ways word, {{s:\"no:\"}} with {{fn:mirror}} of your other word, then call {{fn:stack_trace}} with {{n:0}}.",
-    "expected": "",
+    "task": "Define {{fn:sum_loop}} to add every number in a list with a loop. Define {{fn:flip}} to return a word unchanged when its length is at most {{n:1}} and otherwise put its first letter after the flipped rest. Define {{fn:mirror}} to return true when a word reads the same both ways and false otherwise, using recursion. Define {{fn:stack_trace}} to print {{s:\"open\"}} and {{v:depth}}, call itself with depth plus {{n:1}} while depth is below {{v:limit}}, then print {{s:\"close\"}} and depth. Set {{v:nums}} = [{{n:1}}, {{n:2}}, {{n:3}}], {{v:word}} = {{s:\"star\"}}, {{v:same}} = {{s:\"level\"}}, {{v:other}} = {{s:\"river\"}}, {{v:limit}} = {{n:2}} and {{v:depth}} = {{n:0}}. Print {{s:\"sum:\"}} with sum_loop(nums), {{s:\"flip:\"}} with flip(word), {{s:\"yes:\"}} with mirror(same) and same, {{s:\"no:\"}} with mirror(other) and other, then call stack_trace(depth, limit). Output: {{out:sum: 6\\nflip: rats\\nyes: True level\\nno: False river\\nopen 0\\nopen 1\\nopen 2\\nclose 2\\nclose 1\\nclose 0}}",
+    "expected": "sum: 6\nflip: rats\nyes: True level\nno: False river\nopen 0\nopen 1\nopen 2\nclose 2\nclose 1\nclose 0",
     "require": {
-      "re": /(?=[\s\S]*def\s+sum_loop\s*\()(?=[\s\S]*def\s+flip\s*\()(?=[\s\S]*def\s+mirror\s*\()(?=[\s\S]*def\s+stack_trace\s*\()(?=[\s\S]*stack_trace\s*\(\s*\w+\s*\+\s*1\s*\))(?=[\s\S]*"sum:")(?=[\s\S]*"flip:")(?=[\s\S]*"yes:")(?=[\s\S]*"no:")/,
+      "re": /(?=[\s\S]*def\s+sum_loop\s*\()(?=[\s\S]*for\s+n\s+in\s+nums)(?=[\s\S]*def\s+flip\s*\()(?=[\s\S]*flip\s*\(\s*word\s*\[\s*1\s*:\s*\]\s*\))(?=[\s\S]*def\s+mirror\s*\()(?=[\s\S]*mirror\s*\(\s*word\s*\[\s*1\s*:\s*-1\s*\]\s*\))(?=[\s\S]*def\s+stack_trace\s*\()(?=[\s\S]*print\s*\(\s*["']open["'])(?=[\s\S]*if\s+depth\s*<\s*limit)(?=[\s\S]*stack_trace\s*\(\s*depth\s*\+\s*1\s*,\s*limit\s*\))(?=[\s\S]*print\s*\(\s*["']close["'])(?=[\s\S]*\bnums\s*=\s*\[)(?=[\s\S]*\bword\s*=\s*["'])(?=[\s\S]*\bsame\s*=\s*["'])(?=[\s\S]*\bother\s*=\s*["'])(?=[\s\S]*\blimit\s*=\s*\d+)(?=[\s\S]*\bdepth\s*=\s*\d+)(?=[\s\S]*print\s*\()/,
       "message": "Write all four functions, then print the sum, flip, palindrome checks and trace."
     },
-    "open": true
+    "hint": "Use the named values and the requested recursive logic, then print the shown lines."
   },
   {
     "id": 19,
@@ -501,11 +500,11 @@ export const REC_ITEMS = [
       "tip": "The limit is a safety net. It stops a runaway recursion before it uses all memory.",
       "output": "default limit: 1000"
     },
-    "task": "Import {{v:sys}}, then use {{fn:print}} to show the recursion limit as {{out:limit: 1000}} and the caution {{out:leave room for calls}} on the next line.",
+    "task": "Import {{v:sys}}. Set {{v:prefix}} = {{s:\"limit:\"}} and {{v:caution}} = {{s:\"leave room for calls\"}}. Use {{fn:print}} to show prefix with the recursion limit on the first line, then caution on the next line. Output: {{out:limit: 1000\\nleave room for calls}}",
     "expected": "limit: 1000\nleave room for calls",
-    "hint": "Write import sys, then print(\"limit:\", sys.getrecursionlimit()) and print(\"leave room for calls\").",
+    "hint": "Use the named values and the requested recursive logic, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*import\s+sys)(?=[\s\S]*print\s*\(\s*["']limit:["']\s*,\s*sys\.getrecursionlimit\s*\(\s*\)\s*\))(?=[\s\S]*print\s*\(\s*["']leave room for calls["']\s*\))/,
+      "re": /(?=[\s\S]*import\s+sys)(?=[\s\S]*\bprefix\s*=\s*["'])(?=[\s\S]*\bcaution\s*=\s*["'])(?=[\s\S]*sys\.getrecursionlimit\s*\(\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Import sys, print the recursion limit, then print the caution line."
     }
   },
@@ -630,13 +629,13 @@ export const REC_ITEMS = [
     "kind": "challenge",
     "title": "fibonacci ticks and safe sink",
     "intro": "No new words. Compare your own slow and fast Fibonacci and catch a sink.",
-    "task": "Set {{v:ticks}} to {{n:0}}. Define {{fn:fib_slow}} to add {{n:1}} to the global {{v:ticks}}, return {{n:0}} at {{n:0}}, return {{n:1}} at {{n:1}}, and otherwise add {{fn:fib_slow}} of {{v:k}} minus {{n:1}} and {{fn:fib_slow}} of {{v:k}} minus {{n:2}}. Define {{fn:fib_fast}} with two starting values and a loop. Define {{fn:sink}} with {{v:k}} that returns {{fn:sink}} of {{v:k}} minus {{n:1}}. Pick your own whole number {{v:k}} of at least {{n:2}}. Print {{s:\"slow:\"}} with {{fn:fib_slow}}({{v:k}}), {{s:\"ticks:\"}} with {{v:ticks}}, {{s:\"fast:\"}} with {{fn:fib_fast}}({{v:k}}). Call {{fn:sink}}({{n:0}}) in a try block, catch {{fn:RecursionError}} and print {{s:\"safe\"}}. Pick your own number.",
-    "expected": "",
+    "task": "Set {{v:ticks}} to {{n:0}}. Define {{fn:fib_slow}} to add {{n:1}} to the global ticks, return {{n:0}} at {{n:0}}, return {{n:1}} at {{n:1}}, and otherwise add fib_slow(k - 1) and fib_slow(k - 2). Define {{fn:fib_fast}} with two starting values and a loop. Define {{fn:sink}} with {{v:k}} that returns sink(k - 1). Set {{v:k}} = {{n:6}}. Print {{s:\"slow:\"}} with fib_slow(k), {{s:\"ticks:\"}} with ticks, {{s:\"fast:\"}} with fib_fast(k). Call sink({{n:0}}) in a try block, catch {{fn:RecursionError}} and print {{s:\"safe\"}}. Output: {{out:slow: 8\\nticks: 25\\nfast: 8\\nsafe}}",
+    "expected": "slow: 8\nticks: 25\nfast: 8\nsafe",
     "require": {
-      "re": /(?=[\s\S]*global\s+ticks)(?=[\s\S]*def\s+fib_slow\s*\()(?=[\s\S]*def\s+fib_fast\s*\()(?=[\s\S]*def\s+sink\s*\()(?=[\s\S]*except\s+RecursionError)(?=[\s\S]*"slow:")(?=[\s\S]*"ticks:")(?=[\s\S]*"fast:")(?=[\s\S]*"safe")/,
+      "re": /(?=[\s\S]*\bticks\s*=\s*0)(?=[\s\S]*def\s+fib_slow\s*\()(?=[\s\S]*global\s+ticks)(?=[\s\S]*ticks\s*\+=\s*1)(?=[\s\S]*fib_slow\s*\(\s*k\s*-\s*1\s*\)\s*\+\s*fib_slow\s*\(\s*k\s*-\s*2\s*\))(?=[\s\S]*def\s+fib_fast\s*\()(?=[\s\S]*for\s+\w+\s+in\s+range\s*\(\s*k\s*\))(?=[\s\S]*def\s+sink\s*\()(?=[\s\S]*\bk\s*=\s*\d+)(?=[\s\S]*try\s*:)(?=[\s\S]*except\s+RecursionError)(?=[\s\S]*print\s*\()/,
       "message": "Count calls in fib_slow, write fib_fast with a loop, and catch RecursionError from sink."
     },
-    "open": true
+    "hint": "Use the named values and the requested recursive logic, then print the shown lines."
   },
   {
     "id": 25,
@@ -788,13 +787,13 @@ export const REC_ITEMS = [
     "kind": "challenge",
     "title": "nested bark groups and flatten",
     "intro": "No new words. Flatten your own nested words and group your own pairs.",
-    "task": "Define {{fn:flatten}} to turn nested lists into one flat list with a result list, extend for inner lists and append for plain items. Define {{fn:group_pairs}} with {{v:pairs}}, an index starting at {{n:0}} and a result starting as {{v:None}}, using {{fn:setdefault}} and stopping at the end of the pairs. Pick your own nested list of words with at least two inner lists, and your own list of at least three word pairs where one first word appears twice. Print {{s:\"flat:\"}} with {{fn:flatten}} of your nested list, {{s:\"groups:\"}} with {{fn:group_pairs}} of your pairs, and {{s:\"count:\"}} with the length of {{fn:flatten}} of a small nested list you choose. Pick your own words.",
-    "expected": "",
+    "task": "Define {{fn:flatten}} to turn nested lists into one flat list with a result list, extend for inner lists and append for plain items. Define {{fn:group_pairs}} with {{v:pairs}}, an index starting at {{n:0}} and a result starting as {{v:None}}, using {{fn:setdefault}} and stopping at the end of pairs. Set {{v:nested}} = [[{{s:\"a\"}}, {{s:\"b\"}}], [{{s:\"c\"}}], [{{s:\"d\"}}, {{s:\"e\"}}]], {{v:pairs}} = [({{s:\"red\"}}, {{n:1}}), ({{s:\"blue\"}}, {{n:2}}), ({{s:\"red\"}}, {{n:3}})] and {{v:small}} = [[{{s:\"x\"}}], [{{s:\"y\"}}, {{s:\"z\"}}]]. Print {{s:\"flat:\"}} with flatten(nested), {{s:\"groups:\"}} with group_pairs(pairs), and {{s:\"count:\"}} with the length of flatten(small). Output: {{out:flat: ['a', 'b', 'c', 'd', 'e']\\ngroups: {'red': [1, 3], 'blue': [2]}\\ncount: 3}}",
+    "expected": "flat: ['a', 'b', 'c', 'd', 'e']\ngroups: {'red': [1, 3], 'blue': [2]}\ncount: 3",
     "require": {
-      "re": /(?=[\s\S]*def\s+flatten\s*\()(?=[\s\S]*def\s+group_pairs\s*\()(?=[\s\S]*setdefault\s*\()(?=[\s\S]*"flat:")(?=[\s\S]*"groups:")(?=[\s\S]*"count:")/,
+      "re": /(?=[\s\S]*def\s+flatten\s*\()(?=[\s\S]*result\.extend\s*\()(?=[\s\S]*result\.append\s*\()(?=[\s\S]*def\s+group_pairs\s*\()(?=[\s\S]*setdefault\s*\()(?=[\s\S]*group_pairs\s*\(\s*pairs\s*,\s*index\s*\+\s*1)(?=[\s\S]*\bnested\s*=\s*\[)(?=[\s\S]*\bpairs\s*=\s*\[)(?=[\s\S]*\bsmall\s*=\s*\[)(?=[\s\S]*print\s*\()/,
       "message": "Write flatten and group_pairs with setdefault, then print the flat list, groups and count."
     },
-    "open": true
+    "hint": "Use the named values and the requested recursive logic, then print the shown lines."
   },
   {
     "id": 31,
@@ -946,13 +945,13 @@ export const REC_ITEMS = [
     "kind": "challenge",
     "title": "guarded ladder and climbing pegs",
     "intro": "No new words. Guard your own recursion, catch it, and test your own pegs.",
-    "task": "Define {{fn:ladder}} with {{v:k}} and {{v:depth}} starting at {{n:0}}: when {{v:depth}} is above a limit you pick of at least {{n:1}}, raise a {{fn:RuntimeError}} with a message you write; otherwise return {{v:k}} plus {{fn:ladder}} of {{v:k}} minus {{n:1}} and {{v:depth}} plus {{n:1}}. Call {{fn:ladder}} with your own whole number of at least {{n:2}} in a try block and catch {{fn:RuntimeError}} as {{v:err}} to print {{s:\"caught:\"}} and {{v:err}}. Define {{fn:pegs}} to return {{n:1}} when {{v:k}} is at most {{n:1}} and otherwise add {{fn:pegs}} of {{v:k}} minus {{n:1}} and {{fn:pegs}} of {{v:k}} minus {{n:2}}. Define {{fn:test_pegs}} with assertions for {{fn:pegs}} at {{n:0}}, {{n:1}} and {{n:2}}, call it, print {{s:\"pegs:\"}} with {{fn:pegs}} of a whole number you pick of at least {{n:3}}, then print {{s:\"tests: pass\"}}. Pick your own limit, message and numbers.",
-    "expected": "",
+    "task": "Define {{fn:ladder}} with {{v:k}} and {{v:depth}} starting at {{n:0}}: when depth is above {{v:limit}}, raise a {{fn:RuntimeError}} with {{v:message}}; otherwise return k plus ladder(k - 1, depth + 1). Set {{v:k}} = {{n:4}}, {{v:limit}} = {{n:5}} and {{v:message}} = {{s:\"ladder went too deep\"}}. Call ladder(k) in a try block and catch RuntimeError as {{v:err}} to print {{s:\"caught:\"}} and err. Define {{fn:pegs}} to return {{n:1}} when k is at most {{n:1}} and otherwise add pegs(k - 1) and pegs(k - 2). Define {{fn:test_pegs}} with assertions for pegs at {{n:0}}, {{n:1}} and {{n:2}}, call it. Set {{v:peg_number}} = {{n:5}}, print {{s:\"pegs:\"}} with pegs(peg_number), then print {{s:\"tests: pass\"}}. Output: {{out:caught: ladder went too deep\\npegs: 8\\ntests: pass}}",
+    "expected": "caught: ladder went too deep\npegs: 8\ntests: pass",
     "require": {
-      "re": /(?=[\s\S]*def\s+ladder\s*\()(?=[\s\S]*RuntimeError)(?=[\s\S]*except\s+RuntimeError)(?=[\s\S]*def\s+pegs\s*\()(?=[\s\S]*def\s+test_pegs\s*\()(?=[\s\S]*assert\b)(?=[\s\S]*"pegs:")(?=[\s\S]*"tests: pass")/,
+      "re": /(?=[\s\S]*def\s+ladder\s*\()(?=[\s\S]*if\s+depth\s*>\s*limit)(?=[\s\S]*raise\s+RuntimeError\s*\(\s*message\s*\))(?=[\s\S]*ladder\s*\(\s*k\s*-\s*1\s*,\s*depth\s*\+\s*1\s*\))(?=[\s\S]*def\s+pegs\s*\()(?=[\s\S]*def\s+test_pegs\s*\()(?=[\s\S]*assert\s+pegs\s*\(\s*0\s*\)\s*==\s*1)(?=[\s\S]*assert\s+pegs\s*\(\s*2\s*\)\s*==\s*2)(?=[\s\S]*\bk\s*=\s*\d+)(?=[\s\S]*\blimit\s*=\s*\d+)(?=[\s\S]*\bmessage\s*=\s*["'])(?=[\s\S]*\bpeg_number\s*=\s*\d+)(?=[\s\S]*try\s*:)(?=[\s\S]*except\s+RuntimeError\s+as\s+err)(?=[\s\S]*print\s*\()/,
       "message": "Guard ladder, catch RuntimeError, then define pegs with its assertions and print your pegs value."
     },
-    "open": true
+    "hint": "Use the named values and the requested recursive logic, then print the shown lines."
   },
   {
     "id": 37,
@@ -1046,12 +1045,12 @@ export const REC_ITEMS = [
     "kind": "exit",
     "title": "recursion report complete",
     "intro": "No new words. Build your own full recursion report with numbers and words you pick.",
-    "task": "Define {{fn:rocket}} with {{v:k}}: return {{n:0}} at {{n:0}}; else print {{s:\"down:\"}} and {{v:k}}, set {{v:bottom}} to {{fn:rocket}}({{v:k}} minus {{n:1}}), print {{s:\"up:\"}} and {{v:k}}, and return {{v:bottom}} plus {{n:1}}. Pick your own starting whole number of at least {{n:1}} and call {{fn:rocket}} with it. Define {{fn:fac}} and {{fn:fac_loop}}; pick your own whole number of at least {{n:2}} and print {{s:\"rec:\"}} with {{fn:fac}} of it and {{s:\"loop:\"}} with {{fn:fac_loop}} of it. Define {{fn:leaf_count}} to count plain items and pick your own nested list of numbers; print {{s:\"leaves:\"}} with {{fn:leaf_count}} of it. Set {{v:data}} to a nested dict and list of your choice that holds a key and value you choose. Define {{fn:find_key}} to search dicts and lists and return the path tuple or {{v:None}}; print {{s:\"path:\"}} with {{fn:find_key}} of your data and your key. Define {{fn:test_fac}} with assertions for {{fn:fac}} at {{n:0}}, {{n:1}} and {{n:3}}; call it, print {{s:\"tests ok\"}}, then print {{s:\"recursion exit done\"}}. Pick your own numbers, words, data and key.",
-    "expected": "",
+    "task": "Define {{fn:rocket}} with {{v:k}}: return {{n:0}} at {{n:0}}; else print {{s:\"down:\"}} and k, set {{v:bottom}} to rocket(k - 1), print {{s:\"up:\"}} and k, and return bottom plus {{n:1}}. Set {{v:start}} = {{n:3}} and call rocket(start). Define {{fn:fac}} and {{fn:fac_loop}}; set {{v:number}} = {{n:5}} and print {{s:\"rec:\"}} with fac(number) and {{s:\"loop:\"}} with fac_loop(number). Define {{fn:leaf_count}} to count plain items. Set {{v:nested}} = [{{n:1}}, [{{n:2}}, {{n:3}}], [{{n:4}}, [{{n:5}}]]] and print {{s:\"leaves:\"}} with leaf_count(nested). Set {{v:data}} = {{s:'{\"a\": [{\"target\": \"tea\"}, {\"other\": 2}], \"b\": 3}'}} and {{v:key}} = {{s:\"target\"}}. Define {{fn:find_key}} to search dicts and lists and return the path tuple or {{v:None}}; print {{s:\"path:\"}} with find_key(data, key). Define {{fn:test_fac}} with assertions for fac at {{n:0}}, {{n:1}} and {{n:3}}; call it, print {{s:\"tests ok\"}}, then print {{s:\"recursion exit done\"}}. Output: {{out:down: 3\\ndown: 2\\ndown: 1\\nup: 1\\nup: 2\\nup: 3\\nrec: 120 loop: 120\\nleaves: 5\\npath: ('a', 0)\\ntests ok\\nrecursion exit done}}",
+    "expected": "down: 3\ndown: 2\ndown: 1\nup: 1\nup: 2\nup: 3\nrec: 120 loop: 120\nleaves: 5\npath: ('a', 0)\ntests ok\nrecursion exit done",
     "require": {
-      "re": /(?=[\s\S]*def\s+rocket\s*\()(?=[\s\S]*"down:")(?=[\s\S]*"up:")(?=[\s\S]*def\s+fac\s*\()(?=[\s\S]*def\s+fac_loop\s*\()(?=[\s\S]*def\s+leaf_count\s*\()(?=[\s\S]*def\s+find_key\s*\()(?=[\s\S]*"path:")(?=[\s\S]*def\s+test_fac\s*\()(?=[\s\S]*assert\b)(?=[\s\S]*"tests ok")/,
+      "re": /(?=[\s\S]*def\s+rocket\s*\()(?=[\s\S]*print\s*\(\s*["']down:["'])(?=[\s\S]*bottom\s*=\s*rocket\s*\(\s*k\s*-\s*1\s*\))(?=[\s\S]*print\s*\(\s*["']up:["'])(?=[\s\S]*return\s+bottom\s*\+\s*1)(?=[\s\S]*def\s+fac\s*\()(?=[\s\S]*def\s+fac_loop\s*\()(?=[\s\S]*def\s+leaf_count\s*\()(?=[\s\S]*def\s+find_key\s*\()(?=[\s\S]*def\s+test_fac\s*\()(?=[\s\S]*assert\s+fac\s*\(\s*3\s*\)\s*==\s*6)(?=[\s\S]*\bstart\s*=\s*\d+)(?=[\s\S]*\bnumber\s*=\s*\d+)(?=[\s\S]*\bnested\s*=\s*\[)(?=[\s\S]*\bdata\s*=\s*\{)(?=[\s\S]*\bkey\s*=\s*["'])(?=[\s\S]*rocket\s*\(\s*start\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Write the countdown, factorials, leaf count, key search and tests, then print the report."
     },
-    "open": true
+    "hint": "Use the named values and the requested recursive logic, then print the shown lines."
   }
 ];

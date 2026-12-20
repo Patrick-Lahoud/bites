@@ -49935,6 +49935,310 @@ export const LOGIC_CASES = {
    }
   ]
  },
+ "recursion:6": {
+  "cases": [
+   {
+    "set": {
+     "start": 2
+    },
+    "expect": "tick 2\ntick 1\ntick 0\nground\nlift 1\nlift 2\nclear\n",
+    "label": "a shorter countdown"
+   },
+   {
+    "set": {
+     "start": 4
+    },
+    "expect": "tick 4\ntick 3\ntick 2\ntick 1\ntick 0\nground\nlift 1\nlift 2\nlift 3\nlift 4\nclear\n",
+    "label": "a longer countdown"
+   }
+  ]
+ },
+ "recursion:12": {
+  "cases": [
+   {
+    "set": {
+     "number": 4,
+     "nums": [
+      1,
+      3,
+      5
+     ]
+    },
+    "expect": "prod: 24 loop: 24\nsum: 9 empty: 0\n",
+    "label": "four factorial and other list"
+   },
+   {
+    "set": {
+     "number": 6,
+     "nums": [
+      10,
+      20,
+      30
+     ]
+    },
+    "expect": "prod: 720 loop: 720\nsum: 60 empty: 0\n",
+    "label": "six factorial and a larger list"
+   }
+  ]
+ },
+ "recursion:15": {
+  "cases": [
+   {
+    "set": {
+     "choice": "planet"
+    },
+    "expect": "reversed: tenalp\nthe word planet reads tenalp backwards\n",
+    "label": "the word planet"
+   },
+   {
+    "set": {
+     "choice": "code"
+    },
+    "expect": "reversed: edoc\nthe word code reads edoc backwards\n",
+    "label": "the word code"
+   }
+  ]
+ },
+ "recursion:18": {
+  "cases": [
+   {
+    "set": {
+     "nums": [
+      4,
+      5,
+      6
+     ],
+     "word": "moon",
+     "same": "civic",
+     "other": "tiger",
+     "limit": 1,
+     "depth": 0
+    },
+    "expect": "sum: 15\nflip: noom\nyes: True civic\nno: False tiger\nopen 0\nopen 1\nclose 1\nclose 0\n",
+    "label": "other numbers, words and a smaller stack limit"
+   },
+   {
+    "set": {
+     "nums": [
+      10,
+      20
+     ],
+     "word": "tea",
+     "same": "radar",
+     "other": "bread",
+     "limit": 3,
+     "depth": 0
+    },
+    "expect": "sum: 30\nflip: aet\nyes: True radar\nno: False bread\nopen 0\nopen 1\nopen 2\nopen 3\nclose 3\nclose 2\nclose 1\nclose 0\n",
+    "label": "two numbers, another word and a deeper limit"
+   }
+  ]
+ },
+ "recursion:19": {
+  "cases": [
+   {
+    "set": {
+     "prefix": "depth:",
+     "caution": "keep calls shallow"
+    },
+    "expect": "depth: 1000\nkeep calls shallow\n",
+    "label": "other label and caution"
+   },
+   {
+    "set": {
+     "prefix": "max:",
+     "caution": "guard your base case"
+    },
+    "expect": "max: 1000\nguard your base case\n",
+    "label": "a second label and caution"
+   }
+  ]
+ },
+ "recursion:24": {
+  "cases": [
+   {
+    "set": {
+     "k": 5
+    },
+    "expect": "slow: 5\nticks: 15\nfast: 5\nsafe\n",
+    "label": "five steps of fibonacci"
+   },
+   {
+    "set": {
+     "k": 7
+    },
+    "expect": "slow: 13\nticks: 41\nfast: 13\nsafe\n",
+    "label": "seven steps of fibonacci"
+   }
+  ]
+ },
+ "recursion:30": {
+  "cases": [
+   {
+    "set": {
+     "nested": [
+      [
+       "p",
+       "q"
+      ],
+      [
+       "r"
+      ],
+      [
+       "s"
+      ]
+     ],
+     "pairs": [
+      [
+       "cat",
+       1
+      ],
+      [
+       "dog",
+       2
+      ],
+      [
+       "cat",
+       4
+      ]
+     ],
+     "small": [
+      [
+       "m"
+      ],
+      [
+       "n"
+      ]
+     ]
+    },
+    "expect": "flat: ['p', 'q', 'r', 's']\ngroups: {'cat': [1, 4], 'dog': [2]}\ncount: 2\n",
+    "label": "other words, pairs and small list"
+   },
+   {
+    "set": {
+     "nested": [
+      [
+       "one",
+       "two"
+      ],
+      [
+       "three"
+      ]
+     ],
+     "pairs": [
+      [
+       "red",
+       5
+      ],
+      [
+       "red",
+       6
+      ],
+      [
+       "blue",
+       7
+      ]
+     ],
+     "small": [
+      [
+       "a"
+      ],
+      [
+       "b"
+      ],
+      [
+       "c"
+      ]
+     ]
+    },
+    "expect": "flat: ['one', 'two', 'three']\ngroups: {'red': [5, 6], 'blue': [7]}\ncount: 3\n",
+    "label": "two inner lists, repeated red and three small words"
+   }
+  ]
+ },
+ "recursion:36": {
+  "cases": [
+   {
+    "set": {
+     "k": 3,
+     "limit": 4,
+     "message": "too many ladder steps",
+     "peg_number": 6
+    },
+    "expect": "caught: too many ladder steps\npegs: 13\ntests: pass\n",
+    "label": "another start, guard, message and pegs number"
+   },
+   {
+    "set": {
+     "k": 5,
+     "limit": 3,
+     "message": "stop the ladder",
+     "peg_number": 7
+    },
+    "expect": "caught: stop the ladder\npegs: 21\ntests: pass\n",
+    "label": "a lower guard and larger pegs number"
+   }
+  ]
+ },
+ "recursion:40": {
+  "cases": [
+   {
+    "set": {
+     "start": 2,
+     "number": 4,
+     "nested": [
+      [
+       "a"
+      ],
+      [
+       "b",
+       [
+        "c"
+       ]
+      ]
+     ],
+     "data": {
+      "x": [
+       {
+        "k": "v"
+       }
+      ],
+      "y": 1
+     },
+     "key": "v"
+    },
+    "expect": "down: 2\ndown: 1\nup: 1\nup: 2\nrec: 24 loop: 24\nleaves: 3\npath: ('x', 0, 'k')\ntests ok\nrecursion exit done\n",
+    "label": "shorter rocket, other factorial and a nested key"
+   },
+   {
+    "set": {
+     "start": 4,
+     "number": 6,
+     "nested": [
+      1,
+      2,
+      [
+       3,
+       [
+        4,
+        [
+         5
+        ]
+       ]
+      ]
+     ],
+     "data": {
+      "row": {
+       "find": "gold"
+      }
+     },
+     "key": "gold"
+    },
+    "expect": "down: 4\ndown: 3\ndown: 2\ndown: 1\nup: 1\nup: 2\nup: 3\nup: 4\nrec: 720 loop: 720\nleaves: 5\npath: ('row', 'find')\ntests ok\nrecursion exit done\n",
+    "label": "longer rocket, larger factorial and deeper path"
+   }
+  ]
+ },
  "regextext:1": {
   "cases": [
    {
