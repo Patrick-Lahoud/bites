@@ -95293,6 +95293,836 @@ export const LOGIC_CASES = {
     "label": "flat grid with one on-pixel count"
    }
   ]
+ },
+ "speed-of-code:1": {
+  "cases": [
+   {
+    "set": {
+     "timer": 40,
+     "clock": 5,
+     "small_rows": 8,
+     "small_cols": 4
+    },
+    "expect": "big cells: 200\nsmall cells: 32\nratio: 6\n rows  cols  cells\n    8     4     32\n   40     5    200\nnumpy: 200\n",
+    "label": "smaller tables change cells and ratio"
+   },
+   {
+    "set": {
+     "timer": 90,
+     "clock": 9,
+     "small_rows": 15,
+     "small_cols": 6
+    },
+    "expect": "big cells: 810\nsmall cells: 90\nratio: 9\n rows  cols  cells\n   15     6     90\n   90     9    810\nnumpy: 810\n",
+    "label": "larger tables change cells and ratio"
+   }
+  ]
+ },
+ "speed-of-code:2": {
+  "cases": [
+   {
+    "set": {
+     "limit": 4
+    },
+    "expect": "n: 4 steps: 16 total: 30 steps per item: 4\n item\n    1\n    2\n    3\n    4\nnumpy total: 30\n",
+    "label": "four passes change steps, total and table"
+   },
+   {
+    "set": {
+     "limit": 6
+    },
+    "expect": "n: 6 steps: 24 total: 91 steps per item: 4\n item\n    1\n    2\n    3\n    4\n    5\n    6\nnumpy total: 91\n",
+    "label": "six passes change steps, total and table"
+   }
+  ]
+ },
+ "speed-of-code:3": {
+  "cases": [
+   {
+    "set": {
+     "n": 100
+    },
+    "expect": "quadratic slow: 10000\nquadratic fast: 5000\nlinear slow: 100\ndesign wins: True\n          plan  steps\nquadratic slow  10000\nquadratic fast   5000\n   linear slow    100\nnumpy min: 100\n",
+    "label": "smaller n changes plan steps and min"
+   },
+   {
+    "set": {
+     "n": 4
+    },
+    "expect": "quadratic slow: 16\nquadratic fast: 8\nlinear slow: 4\ndesign wins: False\n          plan  steps\nquadratic slow     16\nquadratic fast      8\n   linear slow      4\nnumpy min: 4\n",
+    "label": "tiny n makes design wins false"
+   }
+  ]
+ },
+ "speed-of-code:4": {
+  "cases": [
+   {
+    "set": {
+     "stopwatch": 6
+    },
+    "expect": "n: 6 steps: 12 hand formula: 12 matches: True total: 91\n n  steps  formula\n 6     12       12\nnumpy sum: 91\n",
+    "label": "six passes change steps and total"
+   },
+   {
+    "set": {
+     "stopwatch": 12
+    },
+    "expect": "n: 12 steps: 24 hand formula: 24 matches: True total: 650\n n  steps  formula\n12     24       24\nnumpy sum: 650\n",
+    "label": "twelve passes change steps and total"
+   }
+  ]
+ },
+ "speed-of-code:5": {
+  "cases": [
+   {
+    "set": {
+     "ns": [
+      4,
+      8,
+      16
+     ]
+    },
+    "expect": " n  linear  quadratic  log\n 4       4         16    2\n 8       8         64    3\n16      16        256    4\nlast quad over linear: 16\nnumpy log steps: [2, 3, 4]\n",
+    "label": "new sizes change table, ratio and logs"
+   },
+   {
+    "set": {
+     "ns": [
+      5,
+      10,
+      20
+     ]
+    },
+    "expect": " n  linear  quadratic  log\n 5       5         25    2\n10      10        100    3\n20      20        400    4\nlast quad over linear: 20\nnumpy log steps: [2, 3, 4]\n",
+    "label": "other sizes change table, ratio and logs"
+   }
+  ]
+ },
+ "speed-of-code:7": {
+  "cases": [
+   {
+    "set": {
+     "n": 5
+    },
+    "expect": "n: 5 inner steps: 25 pairs: 25 n squared: 25 matches: True\n n  steps\n 5     25\nnumpy pairs: 25\n",
+    "label": "five rows give twenty-five pairs"
+   },
+   {
+    "set": {
+     "n": 9
+    },
+    "expect": "n: 9 inner steps: 81 pairs: 81 n squared: 81 matches: True\n n  steps\n 9     81\nnumpy pairs: 81\n",
+    "label": "nine rows give eighty-one pairs"
+   }
+  ]
+ },
+ "speed-of-code:8": {
+  "cases": [
+   {
+    "set": {
+     "meter": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "target": 10
+    },
+    "expect": "first scan steps: 10 found: True\nsecond scan steps: 10 found: True\ntotal steps: 20 label: still cheap\n run  steps\n   1     10\n   2     10\nnumpy values: 10\n",
+    "label": "short list finds target at end"
+   },
+   {
+    "set": {
+     "meter": [
+      10,
+      20,
+      30,
+      40,
+      50
+     ],
+     "target": 25
+    },
+    "expect": "first scan steps: 5 found: False\nsecond scan steps: 5 found: False\ntotal steps: 10 label: still cheap\n run  steps\n   1      5\n   2      5\nnumpy values: 5\n",
+    "label": "missing target scans full short list"
+   }
+  ]
+ },
+ "speed-of-code:11": {
+  "cases": [
+   {
+    "set": {
+     "dial": 25
+    },
+    "expect": "append loop steps: 25\ndirect build appends: 0\nsame list: True\nsteps saved: 25\n      build  steps\nappend loop     25\n     direct      0\nnumpy same: True\n",
+    "label": "twenty-five appends change steps and table"
+   },
+   {
+    "set": {
+     "dial": 10
+    },
+    "expect": "append loop steps: 10\ndirect build appends: 0\nsame list: True\nsteps saved: 10\n      build  steps\nappend loop     10\n     direct      0\nnumpy same: True\n",
+    "label": "ten appends change steps and table"
+   }
+  ]
+ },
+ "speed-of-code:13": {
+  "cases": [
+   {
+    "set": {
+     "thread": 8
+    },
+    "expect": "loop steps: 16\ncomprehension steps: 8\nsame result: True\nlabel: comprehension cheaper\n        style  steps\n         loop     16\ncomprehension      8\nnumpy squares: [1, 4, 9, 16, 25, 36, 49, 64]\n",
+    "label": "eight values change steps and square list"
+   },
+   {
+    "set": {
+     "thread": 5
+    },
+    "expect": "loop steps: 10\ncomprehension steps: 5\nsame result: True\nlabel: comprehension cheaper\n        style  steps\n         loop     10\ncomprehension      5\nnumpy squares: [1, 4, 9, 16, 25]\n",
+    "label": "five values change steps and square list"
+   }
+  ]
+ },
+ "speed-of-code:14": {
+  "cases": [
+   {
+    "set": {
+     "n": 8
+    },
+    "expect": "loop copied pieces: 36\njoin copied pieces: 8\nsame text: True\npieces saved: 28\n  method  pieces\nadd loop      36\n    join       8\nnumpy total pieces: 44\n",
+    "label": "eight pieces change counts and table"
+   },
+   {
+    "set": {
+     "n": 5
+    },
+    "expect": "loop copied pieces: 15\njoin copied pieces: 5\nsame text: True\npieces saved: 10\n  method  pieces\nadd loop      15\n    join       5\nnumpy total pieces: 20\n",
+    "label": "five pieces change counts and table"
+   }
+  ]
+ },
+ "speed-of-code:15": {
+  "cases": [
+   {
+    "set": {
+     "wire": 10
+    },
+    "expect": "inside loop steps: 400\noutside loop steps: 40\nsaved steps: 360\nlabel: move it out\n  place  steps\n inside    400\noutside     40\nnumpy first value: 820\n",
+    "label": "ten rows change inside and saved steps"
+   },
+   {
+    "set": {
+     "wire": 20
+    },
+    "expect": "inside loop steps: 800\noutside loop steps: 40\nsaved steps: 760\nlabel: move it out\n  place  steps\n inside    800\noutside     40\nnumpy first value: 820\n",
+    "label": "twenty rows change inside and saved steps"
+   }
+  ]
+ },
+ "speed-of-code:16": {
+  "cases": [
+   {
+    "set": {
+     "chain": [
+      5,
+      2,
+      7,
+      2,
+      9
+     ]
+    },
+    "expect": "list checks: 6\nset checks: 4\ndup: 2\nsame dup: True\nlabel: set cheaper\nmethod  checks\n  list       6\n   set       4\nnumpy unique: [2, 5, 7, 9]\n",
+    "label": "new list finds duplicate two later"
+   },
+   {
+    "set": {
+     "chain": [
+      1,
+      1,
+      2
+     ]
+    },
+    "expect": "list checks: 1\nset checks: 2\ndup: 1\nsame dup: True\nlabel: close\nmethod  checks\n  list       1\n   set       2\nnumpy unique: [1, 2]\n",
+    "label": "early duplicate makes set checks not cheaper"
+   }
+  ]
+ },
+ "speed-of-code:17": {
+  "cases": [
+   {
+    "set": {
+     "n": 10
+    },
+    "expect": "sort once steps: 40\nsort inside loop steps: 400\nlabel: much cheaper\nsorted first: 0 last: 21\n     plan  steps\n     once     40\neach time    400\nnumpy sorted: [0, 3, 5, 7, 10, 12, 14, 17, 19, 21]\n",
+    "label": "ten records change steps and sorted list"
+   },
+   {
+    "set": {
+     "n": 16
+    },
+    "expect": "sort once steps: 64\nsort inside loop steps: 1024\nlabel: much cheaper\nsorted first: 0 last: 22\n     plan  steps\n     once     64\neach time   1024\nnumpy sorted: [0, 1, 3, 5, 6, 7, 8, 10, 12, 13, 14, 15, 17, 19, 21, 22]\n",
+    "label": "sixteen records change steps and sorted list"
+   }
+  ]
+ },
+ "speed-of-code:19": {
+  "cases": [
+   {
+    "set": {
+     "pace": 10
+    },
+    "expect": "loop steps: 10\narray steps: 1\nsame result: True\nlabel: close\nmethod  steps\n  loop     10\n array      1\nnumpy result: 285\n",
+    "label": "ten values"
+   },
+   {
+    "set": {
+     "pace": 40
+    },
+    "expect": "loop steps: 40\narray steps: 1\nsame result: True\nlabel: close\nmethod  steps\n  loop     40\n array      1\nnumpy result: 20540\n",
+    "label": "forty values"
+   }
+  ]
+ },
+ "speed-of-code:20": {
+  "cases": [
+   {
+    "set": {
+     "tempo": 12
+    },
+    "expect": "per-row steps: 12\nvector steps: 1\nsame result: True\nlabel: vector faster\n method  steps\nper-row     12\n vector      1\nnumpy sum: 100\n",
+    "label": "twelve rows"
+   },
+   {
+    "set": {
+     "tempo": 25
+    },
+    "expect": "per-row steps: 25\nvector steps: 1\nsame result: True\nlabel: vector faster\n method  steps\nper-row     25\n vector      1\nnumpy sum: 375\n",
+    "label": "twenty-five rows"
+   }
+  ]
+ },
+ "speed-of-code:21": {
+  "cases": [
+   {
+    "set": {
+     "loop": 12,
+     "step": 4
+    },
+    "expect": "copy cells: 48\nread cells: 12\nsame values: True\nlabel: avoid extra copies\n     action  cells\n copy table     48\nread column     12\nnumpy read: 66\n",
+    "label": "twelve rows and four columns"
+   },
+   {
+    "set": {
+     "loop": 25,
+     "step": 2
+    },
+    "expect": "copy cells: 50\nread cells: 25\nsame values: True\nlabel: avoid extra copies\n     action  cells\n copy table     50\nread column     25\nnumpy read: 300\n",
+    "label": "twenty-five rows and two columns"
+   }
+  ]
+ },
+ "speed-of-code:22": {
+  "cases": [
+   {
+    "set": {
+     "scores": [
+      5,
+      8,
+      12,
+      7,
+      9
+     ],
+     "threshold": 8
+    },
+    "expect": "iterrows steps: 5\nloc steps: 1\nloop total: 21 loc total: 21\nsame total: True\nlabel: loc fewer steps\n  method  steps\niterrows      5\n     loc      1\nnumpy sum: 21\n",
+    "label": "two scores above eight"
+   },
+   {
+    "set": {
+     "scores": [
+      10,
+      2,
+      15,
+      20,
+      1,
+      6
+     ],
+     "threshold": 6
+    },
+    "expect": "iterrows steps: 6\nloc steps: 1\nloop total: 45 loc total: 45\nsame total: True\nlabel: loc fewer steps\n  method  steps\niterrows      6\n     loc      1\nnumpy sum: 45\n",
+    "label": "three scores above six"
+   }
+  ]
+ },
+ "speed-of-code:23": {
+  "cases": [
+   {
+    "set": {
+     "values": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "expect": "mean: 2.5\nsame: True\ncompute steps: 4 uncached steps: 8\nhits: 1 misses: 1\nlabel: cache saves work\n call  value\n    1    2.5\n    2    2.5\nnumpy mean: 2.5\n",
+    "label": "four values"
+   },
+   {
+    "set": {
+     "values": [
+      10,
+      20,
+      30,
+      40,
+      50
+     ]
+    },
+    "expect": "mean: 30.0\nsame: True\ncompute steps: 5 uncached steps: 10\nhits: 1 misses: 1\nlabel: cache saves work\n call  value\n    1   30.0\n    2   30.0\nnumpy mean: 30.0\n",
+    "label": "five larger values"
+   }
+  ]
+ },
+ "speed-of-code:25": {
+  "cases": [
+   {
+    "set": {
+     "row_count": 6,
+     "multiplier": 5
+    },
+    "expect": "full cells: 30\nneeded cells: 6\nfewer by: 5\nsame score sum: True\nlabel: read fewer columns\n      read  cells\n      full     30\nscore only      6\nnumpy sum: 105\n",
+    "label": "six rows and score times five"
+   },
+   {
+    "set": {
+     "row_count": 12,
+     "multiplier": 3
+    },
+    "expect": "full cells: 60\nneeded cells: 12\nfewer by: 5\nsame score sum: True\nlabel: read fewer columns\n      read  cells\n      full     60\nscore only     12\nnumpy sum: 234\n",
+    "label": "twelve rows and score times three"
+   }
+  ]
+ },
+ "speed-of-code:27": {
+  "cases": [
+   {
+    "set": {
+     "records": [
+      {
+       "id": 1,
+       "score": 3
+      },
+      {
+       "id": 2,
+       "score": 6
+      },
+      {
+       "id": 3,
+       "score": 9
+      },
+      {
+       "id": 4,
+       "score": 12
+      },
+      {
+       "id": 5,
+       "score": 15
+      }
+     ],
+     "queries": [
+      1,
+      4,
+      1,
+      2,
+      1,
+      4,
+      1,
+      2,
+      1,
+      4,
+      1,
+      2
+     ]
+    },
+    "expect": "build steps: 5\nlookup steps: 12 scan steps: 60\nsame result: True\nlabel: lookup table wins\n     method  steps\ndict lookup     12\n  scan each     60\nnumpy first five: [3, 12, 3, 6, 3]\n",
+    "label": "five records and twelve queries"
+   },
+   {
+    "set": {
+     "records": [
+      {
+       "id": 1,
+       "score": 5
+      },
+      {
+       "id": 2,
+       "score": 10
+      },
+      {
+       "id": 3,
+       "score": 15
+      },
+      {
+       "id": 4,
+       "score": 20
+      },
+      {
+       "id": 5,
+       "score": 25
+      },
+      {
+       "id": 6,
+       "score": 30
+      },
+      {
+       "id": 7,
+       "score": 35
+      },
+      {
+       "id": 8,
+       "score": 40
+      }
+     ],
+     "queries": [
+      8,
+      2,
+      5,
+      8,
+      2,
+      5
+     ]
+    },
+    "expect": "build steps: 8\nlookup steps: 6 scan steps: 48\nsame result: True\nlabel: lookup table wins\n     method  steps\ndict lookup      6\n  scan each     48\nnumpy first five: [40, 10, 25, 40, 10]\n",
+    "label": "eight records and six queries"
+   }
+  ]
+ },
+ "speed-of-code:29": {
+  "cases": [
+   {
+    "set": {
+     "my_clock": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "expect": "two passes steps: 8\none pass steps: 4\ncount: 4 total: 10\none pass saves: True\n passes  steps\n      2      8\n      1      4\nnumpy check: True\n",
+    "label": "four clock values"
+   },
+   {
+    "set": {
+     "my_clock": [
+      2,
+      4,
+      6
+     ]
+    },
+    "expect": "two passes steps: 6\none pass steps: 3\ncount: 3 total: 12\none pass saves: True\n passes  steps\n      2      6\n      1      3\nnumpy check: True\n",
+    "label": "three even clock values"
+   }
+  ]
+ },
+ "speed-of-code:31": {
+  "cases": [
+   {
+    "set": {
+     "ns": [
+      10,
+      70
+     ]
+    },
+    "expect": " n  linear  quadratic  log\n10      10        100    4\n70      70       4900    7\nlinear growth: 7\nquadratic growth: 49\nlog added steps: 3\nlabel: quadratic grows fastest\nnumpy quadratic: [100, 4900]\n",
+    "label": "ten and seventy"
+   },
+   {
+    "set": {
+     "ns": [
+      8,
+      40
+     ]
+    },
+    "expect": " n  linear  quadratic  log\n 8       8         64    3\n40      40       1600    6\nlinear growth: 5\nquadratic growth: 25\nlog added steps: 3\nlabel: close\nnumpy quadratic: [64, 1600]\n",
+    "label": "eight and forty"
+   }
+  ]
+ },
+ "speed-of-code:32": {
+  "cases": [
+   {
+    "set": {
+     "my_metronome": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    "expect": "slow steps: 8\nfast lookup steps: 1\nbucket: close\ntimers are numbers: True\n     method  steps\n  slow scan      8\ndict lookup      1\nnumpy size: 8\n",
+    "label": "eight values"
+   },
+   {
+    "set": {
+     "my_metronome": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149
+     ]
+    },
+    "expect": "slow steps: 150\nfast lookup steps: 1\nbucket: much faster\ntimers are numbers: True\n     method  steps\n  slow scan    150\ndict lookup      1\nnumpy size: 150\n",
+    "label": "one hundred fifty values"
+   }
+  ]
+ },
+ "speed-of-code:35": {
+  "cases": [
+   {
+    "set": {
+     "slow_list": [
+      50,
+      20,
+      30
+     ],
+     "fast_list": [
+      5,
+      4,
+      10
+     ]
+    },
+    "expect": "       trick  slow_steps  fast_steps  saved\n dict lookup          50           5     45\n   join text          20           4     16\nfilter first          30          10     20\nbiggest saving: dict lookup\ntotal saved: 81\nnumpy max saved: 45\n",
+    "label": "smaller step counts"
+   },
+   {
+    "set": {
+     "slow_list": [
+      10,
+      80,
+      25
+     ],
+     "fast_list": [
+      5,
+      10,
+      20
+     ]
+    },
+    "expect": "       trick  slow_steps  fast_steps  saved\n dict lookup          10           5      5\n   join text          80          10     70\nfilter first          25          20      5\nbiggest saving: join text\ntotal saved: 80\nnumpy max saved: 70\n",
+    "label": "join text has biggest saving"
+   }
+  ]
+ },
+ "speed-of-code:37": {
+  "cases": [
+   {
+    "set": {
+     "my_ticker": [
+      1,
+      2,
+      3,
+      2
+     ]
+    },
+    "expect": "slow steps: 6 fast steps: 4\nslow dup: 2 fast dup: 2 same: True\nlabel: faster\nversion  steps\n   slow      6\n   fast      4\nnumpy last value: 2\n",
+    "label": "short ticker with duplicate two"
+   },
+   {
+    "set": {
+     "my_ticker": [
+      5,
+      7,
+      9,
+      5,
+      1
+     ]
+    },
+    "expect": "slow steps: 6 fast steps: 4\nslow dup: 5 fast dup: 5 same: True\nlabel: faster\nversion  steps\n   slow      6\n   fast      4\nnumpy last value: 1\n",
+    "label": "duplicate five before extra one"
+   }
+  ]
+ },
+ "speed-of-code:38": {
+  "cases": [
+   {
+    "set": {
+     "my_gauge": [
+      1,
+      2,
+      3,
+      2
+     ]
+    },
+    "expect": "slow steps: 6 fast steps: 4\nlabel: faster\nsaved figure: True\nversion  steps\n   slow      6\n   fast      4\nnumpy max steps: 6\n",
+    "label": "short gauge with duplicate two"
+   },
+   {
+    "set": {
+     "my_gauge": [
+      9,
+      8,
+      9
+     ]
+    },
+    "expect": "slow steps: 3 fast steps: 3\nlabel: same\nsaved figure: True\nversion  steps\n   slow      3\n   fast      3\nnumpy max steps: 3\n",
+    "label": "duplicate nine at end"
+   }
+  ]
  }
 };
 

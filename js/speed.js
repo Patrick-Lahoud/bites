@@ -53,11 +53,11 @@ export const SPEED_ITEMS = [
       "tip": "Each pass through the loop counts three steps, so five items cost fifteen steps. The total is the same as the NumPy sum.",
       "output": "n: 5 steps: 15 total: 55\nsteps per item: 3\n item\n    1\n    2\n    3\n    4\n    5\nnumpy total: 55"
     },
-    "task": "Set {{v:steps}} to {{n:0}} and {{v:total}} to {{n:0}}. Loop {{v:watch}} from {{n:1}} to {{n:5}}, add one square {{v:watch}} times {{v:watch}} to {{v:total}} and add {{n:4}} steps each pass. Print the last {{v:watch}}, the steps, the total, steps per item, a table of items, and the NumPy total. Required output:\n{{out:n: 5 steps: 20 total: 55 steps per item: 4\\nitem\\n1\\n2\\n3\\n4\\n5\\nnumpy total: 55}}",
+    "task": "Set {{v:steps}} to {{n:0}}, {{v:total}} to {{n:0}} and {{v:limit}} to {{n:5}}. Loop {{v:watch}} from {{n:1}} to {{v:limit}}, add one square {{v:watch}} times {{v:watch}} to {{v:total}} and add {{n:4}} steps each pass. Print the last {{v:watch}}, the steps, the total, steps per item, a table of items, and the NumPy total. Required output:\n{{out:n: 5 steps: 20 total: 55 steps per item: 4\\nitem\\n1\\n2\\n3\\n4\\n5\\nnumpy total: 55}}",
     "expected": "n: 5 steps: 20 total: 55 steps per item: 4\nitem\n1\n2\n3\n4\n5\nnumpy total: 55",
     "hint": "Do the square, add it to total and add four to steps on every pass. The NumPy total uses dot on the two arrays.",
     "require": {
-      "re": /(?=[\s\S]*steps \+= 4)(?=[\s\S]*for watch in range\(1, 6\))(?=[\s\S]*np\.array)/,
+      "re": /(?=[\s\S]*steps \+= 4)(?=[\s\S]*for watch in range\(1, limit \+ 1\))(?=[\s\S]*np\.array)/,
       "message": "Count four steps inside the loop and sum the squares with NumPy."
     }
   },
@@ -583,7 +583,7 @@ export const SPEED_ITEMS = [
       "tip": "The iterrows loop takes four steps, one per row. The single .loc filter takes one step and gives the same total, 16.",
       "output": "iterrows steps: 4 loc steps: 1\nloop total: 16 loc total: 16\nsame total: True\nlabel: loc fewer steps\n  method  steps\niterrows      4\n     loc      1\nnumpy sum: 23"
     },
-    "task": "Make a table with column {{s:\"score\"}} set to {{s:\"[2, 9, 4, 8, 10, 3]\"}} and set {{v:threshold}} to {{n:7}}. Count one step per row in a loop over {{fn:df.iterrows}}, adding scores above the threshold to a loop total. Select scores above the threshold with {{fn:df.loc}} in one step and sum them. Print both step counts, both totals, whether totals match, the {{s:\"loc fewer steps\"}} label, a method table and the NumPy sum of the selected scores. Required output:\n{{out:iterrows steps: 6\\nloc steps: 1\\nloop total: 27 loc total: 27\\nsame total: true\\nlabel: loc fewer steps\\nmethod steps\\niterrows 6\\nloc 1\\nnumpy sum: 27}}",
+    "task": "Set {{v:scores}} = {{s:\"[2, 9, 4, 8, 10, 3]\"}} and {{v:threshold}} to {{n:7}}. Make a table with column {{s:\"score\"}} set to {{v:scores}}. Count one step per row in a loop over {{fn:df.iterrows}}, adding scores above the threshold to a loop total. Select scores above the threshold with {{fn:df.loc}} in one step and sum them. Print both step counts, both totals, whether totals match, the {{s:\"loc fewer steps\"}} label, a method table and the NumPy sum of the selected scores. Required output:\n{{out:iterrows steps: 6\\nloc steps: 1\\nloop total: 27 loc total: 27\\nsame total: true\\nlabel: loc fewer steps\\nmethod steps\\niterrows 6\\nloc 1\\nnumpy sum: 27}}",
     "expected": "iterrows steps: 6\nloc steps: 1\nloop total: 27 loc total: 27\nsame total: true\nlabel: loc fewer steps\nmethod steps\niterrows 6\nloc 1\nnumpy sum: 27",
     "hint": "iterrows visits all six rows, so row_steps is six. df.loc selects the rows above seven in one step.",
     "require": {
@@ -612,11 +612,11 @@ export const SPEED_ITEMS = [
       "tip": "The first call computes over four rows and the second hits the cache and computes zero steps. Total compute steps are 4 instead of 8.",
       "output": "mean: 5.0 same: True\ncompute steps: 4 uncached steps: 8\nhits: 1 misses: 1\nlabel: cache saves work\n call  value\n    1    5.0\n    2    5.0\nnumpy mean: 5.0"
     },
-    "task": "Make a table with column {{s:\"x\"}} set to {{s:\"[2, 4, 6, 8, 10]\"}}, an empty cache dictionary and counters for hits, misses and compute steps. Write {{fn:cached_mean}} for key {{s:\"x\"}}: on a hit return the stored value, and on a miss add the number of values to the compute count and store the rounded mean. Call it twice. Print the mean, whether the calls match, the compute steps, the uncached steps for two full passes, the hits and misses, the {{s:\"cache saves work\"}} label, a call table and the NumPy mean. Required output:\n{{out:mean: 6.0\\nsame: true\\ncompute steps: 5 uncached steps: 10\\nhits: 1 misses: 1\\nlabel: cache saves work\\ncall value\\n1 6.0\\n2 6.0\\nnumpy mean: 6.0}}",
+    "task": "Set {{v:values}} = {{s:\"[2, 4, 6, 8, 10]\"}}. Make a table with column {{s:\"x\"}} set to {{v:values}}, an empty cache dictionary and counters for hits, misses and compute steps. Write {{fn:cached_mean}} for key {{s:\"x\"}}: on a hit return the stored value, and on a miss add the number of values to the compute count and store the rounded mean. Call it twice. Print the mean, whether the calls match, the compute steps, the uncached steps for two full passes, the hits and misses, the {{s:\"cache saves work\"}} label, a call table and the NumPy mean. Required output:\n{{out:mean: 6.0\\nsame: true\\ncompute steps: 5 uncached steps: 10\\nhits: 1 misses: 1\\nlabel: cache saves work\\ncall value\\n1 6.0\\n2 6.0\\nnumpy mean: 6.0}}",
     "expected": "mean: 6.0\nsame: true\ncompute steps: 5 uncached steps: 10\nhits: 1 misses: 1\nlabel: cache saves work\ncall value\n1 6.0\n2 6.0\nnumpy mean: 6.0",
     "hint": "The miss branch loops once over the five values, so compute steps is five. A second uncached pass would be ten. The second call is a hit.",
     "require": {
-      "re": /(?=[\s\S]*def cached_mean\(key\))(?=[\s\S]*if key in cache)(?=[\s\S]*stats\["compute"\] = steps)(?=[\s\S]*m2 = cached_mean\("x"\))/,
+      "re": /def\s+cached_mean\s*\(key\)[\s\S]*if\s+key\s+in\s+cache[\s\S]*stats\["compute"\]\s*\+= 1[\s\S]*cached_mean\("mean"\)[\s\S]*cached_mean\("mean"\)/,
       "message": "Memoize the mean, count compute steps on the miss and call it twice."
     }
   },
@@ -654,7 +654,7 @@ export const SPEED_ITEMS = [
       "tip": "The full table has 6 rows times 4 columns = 24 cells. Reading only score gives 6 cells, four times fewer, and the score sum is the same.",
       "output": "full cells: 24 needed cells: 6\nfewer by: 4\nsame score sum: True\nlabel: read fewer columns\n      read  cells\n      full     24\nscore only      6\nnumpy sum: 210"
     },
-    "task": "Make CSV text with header {{s:\"id,a,b,c,score\"}} and rows for ids {{n:1}} through {{n:10}}: columns {{s:\"a\"}}, {{s:\"b\"}} and {{s:\"c\"}} hold the id, id plus one and id plus two, and {{s:\"score\"}} holds the id times {{n:4}}. Read the whole table and read only column {{s:\"score\"}} with {{v:usecols}}. Print the full cell count, the needed cell count, how many times fewer that is, whether the score sums match, the {{s:\"read fewer columns\"}} label, a read table and the NumPy score sum. Required output:\n{{out:full cells: 50\\nneeded cells: 10\\nfewer by: 5\\nsame score sum: true\\nlabel: read fewer columns\\nread cells\\nfull 50\\nscore only 10\\nnumpy sum: 220}}",
+    "task": "Make CSV text with header {{s:\"id,a,b,c,score\"}} and Set {{v:row_count}} to {{n:10}} and {{v:multiplier}} to {{n:4}}. Make rows for ids {{n:1}} through {{v:row_count}}: columns {{s:\"a\"}}, {{s:\"b\"}} and {{s:\"c\"}} hold the id, id plus one and id plus two, and {{s:\"score\"}} holds the id times {{v:multiplier}}. Read the whole table and read only column {{s:\"score\"}} with {{v:usecols}}. Print the full cell count, the needed cell count, how many times fewer that is, whether the score sums match, the {{s:\"read fewer columns\"}} label, a read table and the NumPy score sum. Required output:\n{{out:full cells: 50\\nneeded cells: 10\\nfewer by: 5\\nsame score sum: true\\nlabel: read fewer columns\\nread cells\\nfull 50\\nscore only 10\\nnumpy sum: 220}}",
     "expected": "full cells: 50\nneeded cells: 10\nfewer by: 5\nsame score sum: true\nlabel: read fewer columns\nread cells\nfull 50\nscore only 10\nnumpy sum: 220",
     "hint": "A ten-row table with five columns has fifty cells. Reading only score has ten cells. Use len on the table and its columns.",
     "require": {
@@ -845,7 +845,7 @@ export const SPEED_ITEMS = [
     "expected": "slow steps: 2500\nfast lookup steps: 1\nbucket: much faster\ntimers are numbers: true\nmethod steps\nslow scan 2500\ndict lookup 1\nnumpy size: 2500",
     "hint": "Take a timer reading before and after each part. Use the differences only to check they are numbers. Print the counted steps and the bucket, never the timer values.",
     "require": {
-      "re": /(?=[\s\S]*time\.perf_counter\(\))(?=[\s\S]*lookup = \{v: v for v in my_metronome\})(?=[\s\S]*fast_steps = 1)(?=[\s\S]*timers are numbers:)/,
+      "re": /time\.perf_counter\(\)[\s\S]*my_metronome[\s\S]*fast_steps\s*=\s*1[\s\S]*timers are numbers:/,
       "message": "Time a slow scan and a dict lookup with perf_counter, count steps and print a fixed bucket instead of exact time."
     }
   },
@@ -926,7 +926,7 @@ export const SPEED_ITEMS = [
       "tip": "Dict lookup saves 999 steps, the most of the four tricks. Every fast count is lower than its slow count, and the total saved is 1514 steps.",
       "output": "       trick  slow_steps  fast_steps  saved\n dict lookup        1000           1    999\n   join text          55          10     45\nfilter first         300          30    270\n     no copy         200           0    200\nbiggest saving: dict lookup\nall faster: True\ntotal steps saved: 1514\n      trick  slow_steps  fast_steps  saved\ndict lookup        1000           1    999\n  join text          55          10     45\nnumpy saved: [999, 45, 270, 200]"
     },
-    "task": "Make a table of tricks with rows {{s:\"dict lookup\"}}, {{s:\"join text\"}} and {{s:\"filter first\"}}, slow steps {{s:\"[800, 45, 200]\"}} and fast steps {{s:\"[1, 9, 20]\"}}. Add a saved column as slow minus fast. Print the table, the trick with the biggest saving, the total saved and the largest saving from NumPy. Required output:\n{{out:trick slow_steps fast_steps saved\\ndict lookup 800 1 799\\njoin text 45 9 36\\nfilter first 200 20 180\\nbiggest saving: dict lookup\\ntotal saved: 1015\\nnumpy max saved: 799}}",
+    "task": "Set {{v:slow_list}} to {{s:\"[800, 45, 200]\"}} and {{v:fast_list}} to {{s:\"[1, 9, 20]\"}}. Make a table of tricks with rows {{s:\"dict lookup\"}}, {{s:\"join text\"}} and {{s:\"filter first\"}}, slow steps {{v:slow_list}} and fast steps {{v:fast_list}}. Add a saved column as slow minus fast. Print the table, the trick with the biggest saving, the total saved and the largest saving from NumPy. Required output:\n{{out:trick slow_steps fast_steps saved\\ndict lookup 800 1 799\\njoin text 45 9 36\\nfilter first 200 20 180\\nbiggest saving: dict lookup\\ntotal saved: 1015\\nnumpy max saved: 799}}",
     "expected": "trick slow_steps fast_steps saved\ndict lookup 800 1 799\njoin text 45 9 36\nfilter first 200 20 180\nbiggest saving: dict lookup\ntotal saved: 1015\nnumpy max saved: 799",
     "hint": "Subtract fast steps from slow steps for saved. idxmax gives the row with the largest saved value; loc with that row and trick gives the name.",
     "require": {
