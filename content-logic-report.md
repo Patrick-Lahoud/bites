@@ -237,3 +237,9 @@ Items below stay output-only because the current grader cannot check their logic
 | backtest | 6 | Free-choice challenge: learner picks ten dated rows with their own dates, counts and labels. | A choice of fixed dated rows. |
 | backtest | 11 | Free-choice lesson: learner makes their own dated rows with labels of their choice. | A choice of fixed dated rows and labels. |
 | backtest | 12 | Free-choice challenge: learner picks ten dated rows with their own dates, counts and labels. | A choice of fixed dated rows. |
+| savedmodel | 2 | Free-choice lesson: learner picks their own limit and count and writes a short note. | A choice of fixed limit, count and note. |
+| savedmodel | 6 | Free-choice challenge: learner picks their own model, four fresh rows and date and count values. | A choice of fixed model and rows. |
+| savedmodel | 12 | Free-choice challenge: learner makes eight of their own rows, a trained date and saves and reloads their model. | A choice of fixed rows, date and model text. |
+| savedmodel | 18 | Free-choice challenge: learner makes eight of their own rows, a trained date and validates their model. | A choice of fixed rows, date and model. |
+| savedmodel | 22 | Free-choice lesson: learner picks their own three counts. | A choice of fixed count list. |
+| savedmodel | 24 | Free-choice challenge: learner picks their own model and five rows with one missing count. | A choice of fixed model and rows. |

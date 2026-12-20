@@ -89636,6 +89636,1630 @@ export const LOGIC_CASES = {
     "label": "other window changes cuts and rolling steps"
    }
   ]
+ },
+ "savedmodel:8": {
+  "cases": [
+   {
+    "set": {
+     "trunk": "kind=threshold\nlimit=30.5\nbelow=0\nabove=1\ntrained_on=12"
+    },
+    "expect": "model: {'kind': 'threshold', 'limit': 30.5, 'below': 0, 'above': 1, 'trained_on': 12}\nlimit: 30.5 float\ntrained_on: 12 int\nkind: threshold\n",
+    "label": "new trunk changes limit and trained_on"
+   },
+   {
+    "set": {
+     "trunk": "kind=threshold\nlimit=18\nbelow=0\nabove=1\ntrained_on=6"
+    },
+    "expect": "model: {'kind': 'threshold', 'limit': 18, 'below': 0, 'above': 1, 'trained_on': 6}\nlimit: 18 int\ntrained_on: 6 int\nkind: threshold\n",
+    "label": "whole-number limit changes parse type"
+   }
+  ]
+ },
+ "savedmodel:9": {
+  "cases": [
+   {
+    "set": {
+     "model": {
+      "kind": "threshold",
+      "limit": 30.5,
+      "below": 0,
+      "above": 1,
+      "trained_on": 12
+     }
+    },
+    "expect": "text lines: 5\nloaded equals model: True\nloaded limit: 30.5\n",
+    "label": "new model changes loaded limit"
+   },
+   {
+    "set": {
+     "model": {
+      "kind": "threshold",
+      "limit": 18,
+      "below": 0,
+      "above": 1,
+      "trained_on": 6
+     }
+    },
+    "expect": "text lines: 5\nloaded equals model: True\nloaded limit: 18\n",
+    "label": "other model changes loaded limit"
+   }
+  ]
+ },
+ "savedmodel:10": {
+  "cases": [
+   {
+    "set": {
+     "version": "v2",
+     "trained_date": "2026-05-01"
+    },
+    "expect": "version: v2\ntrained_date: 2026-05-01\nversion names the rule and schema\ntrained date says when the training rows were read\nboth are written by hand, never from the clock\n",
+    "label": "new version and date change both lines"
+   },
+   {
+    "set": {
+     "version": "v9",
+     "trained_date": "2026-06-15"
+    },
+    "expect": "version: v9\ntrained_date: 2026-06-15\nversion names the rule and schema\ntrained date says when the training rows were read\nboth are written by hand, never from the clock\n",
+    "label": "other version and date change both lines"
+   }
+  ]
+ },
+ "savedmodel:11": {
+  "cases": [
+   {
+    "set": {
+     "cabinet": [
+      {
+       "date": "2026-11-01",
+       "count": 8,
+       "label": 0
+      },
+      {
+       "date": "2026-11-02",
+       "count": 9,
+       "label": 0
+      },
+      {
+       "date": "2026-11-03",
+       "count": 10,
+       "label": 0
+      },
+      {
+       "date": "2026-11-04",
+       "count": 11,
+       "label": 0
+      },
+      {
+       "date": "2026-11-05",
+       "count": 12,
+       "label": 0
+      },
+      {
+       "date": "2026-11-06",
+       "count": 14,
+       "label": 1
+      },
+      {
+       "date": "2026-11-07",
+       "count": 15,
+       "label": 1
+      },
+      {
+       "date": "2026-11-08",
+       "count": 16,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "model: {'kind': 'threshold', 'limit': 12.5, 'below': 0, 'above': 1, 'trained_on': 8}\nlimit: 12.5\ntrained_on: 8\n",
+    "label": "eight new rows change limit and trained_on"
+   },
+   {
+    "set": {
+     "cabinet": [
+      {
+       "date": "2026-05-01",
+       "count": 10,
+       "label": 0
+      },
+      {
+       "date": "2026-05-02",
+       "count": 12,
+       "label": 0
+      },
+      {
+       "date": "2026-05-03",
+       "count": 20,
+       "label": 1
+      },
+      {
+       "date": "2026-05-04",
+       "count": 22,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "model: {'kind': 'threshold', 'limit': 16.0, 'below': 0, 'above': 1, 'trained_on': 4}\nlimit: 16.0\ntrained_on: 4\n",
+    "label": "four rows change model limit"
+   }
+  ]
+ },
+ "savedmodel:13": {
+  "cases": [
+   {
+    "set": {
+     "rows_a": [
+      {
+       "date": "2026-11-01",
+       "count": 8,
+       "label": 0
+      },
+      {
+       "date": "2026-11-02",
+       "count": 9,
+       "label": 0
+      },
+      {
+       "date": "2026-11-03",
+       "count": 10,
+       "label": 0
+      },
+      {
+       "date": "2026-11-04",
+       "count": 11,
+       "label": 0
+      },
+      {
+       "date": "2026-11-05",
+       "count": 12,
+       "label": 0
+      },
+      {
+       "date": "2026-11-06",
+       "count": 14,
+       "label": 1
+      },
+      {
+       "date": "2026-11-07",
+       "count": 15,
+       "label": 1
+      },
+      {
+       "date": "2026-11-08",
+       "count": 16,
+       "label": 1
+      }
+     ],
+     "rows_b": [
+      {
+       "date": "2026-04-01",
+       "count": 20,
+       "label": 0
+      },
+      {
+       "date": "2026-04-02",
+       "count": 21,
+       "label": 0
+      },
+      {
+       "date": "2026-04-03",
+       "count": 22,
+       "label": 0
+      },
+      {
+       "date": "2026-04-04",
+       "count": 23,
+       "label": 0
+      },
+      {
+       "date": "2026-04-05",
+       "count": 24,
+       "label": 0
+      },
+      {
+       "date": "2026-04-06",
+       "count": 26,
+       "label": 1
+      },
+      {
+       "date": "2026-04-07",
+       "count": 27,
+       "label": 1
+      },
+      {
+       "date": "2026-04-08",
+       "count": 28,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "model a limit: 12.5 trained_on: 8\nmodel b limit: 24.5 trained_on: 8\nsame function, two models: True\n",
+    "label": "swapped datasets change both model lines"
+   },
+   {
+    "set": {
+     "rows_a": [
+      {
+       "date": "2026-05-01",
+       "count": 5,
+       "label": 0
+      },
+      {
+       "date": "2026-05-02",
+       "count": 8,
+       "label": 0
+      },
+      {
+       "date": "2026-05-03",
+       "count": 14,
+       "label": 1
+      },
+      {
+       "date": "2026-05-04",
+       "count": 18,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "model a limit: 11.25 trained_on: 4\nmodel b limit: 25.5 trained_on: 10\nsame function, two models: True\n",
+    "label": "short dataset changes model a"
+   }
+  ]
+ },
+ "savedmodel:14": {
+  "cases": [
+   {
+    "set": {
+     "model": {
+      "kind": "threshold",
+      "limit": 24.5,
+      "below": 0,
+      "above": 1
+     }
+    },
+    "expect": "kind present: True\nlimit present: True\nbelow present: True\nabove present: True\ntrained_on present: False\nall required keys present: False\n",
+    "label": "missing trained_on changes checks"
+   },
+   {
+    "set": {
+     "model": {
+      "limit": 24.5,
+      "below": 0,
+      "above": 1,
+      "trained_on": 8
+     }
+    },
+    "expect": "kind present: False\nlimit present: True\nbelow present: True\nabove present: True\ntrained_on present: True\nall required keys present: False\n",
+    "label": "missing kind changes checks"
+   }
+  ]
+ },
+ "savedmodel:15": {
+  "cases": [
+   {
+    "set": {
+     "model": {
+      "kind": "threshold",
+      "limit": "big",
+      "below": 0,
+      "above": 1,
+      "trained_on": 8
+     }
+    },
+    "expect": "kind is text: True\nlimit is number: False\nbelow is whole number: True\nabove is whole number: True\ntrained_on is whole number: True\n",
+    "label": "text limit changes number check"
+   },
+   {
+    "set": {
+     "model": {
+      "kind": 7,
+      "limit": 24.5,
+      "below": 0,
+      "above": 1.5,
+      "trained_on": 8
+     }
+    },
+    "expect": "kind is text: False\nlimit is number: True\nbelow is whole number: True\nabove is whole number: False\ntrained_on is whole number: True\n",
+    "label": "wrong types change three checks"
+   }
+  ]
+ },
+ "savedmodel:21": {
+  "cases": [
+   {
+    "set": {
+     "new_rows": [
+      {
+       "date": "2026-05-01",
+       "count": 10
+      },
+      {
+       "date": "2026-05-02",
+       "count": 30
+      },
+      {
+       "date": "2026-05-03",
+       "count": 24
+      }
+     ]
+    },
+    "expect": "predictions: [0, 1, 0]\n",
+    "label": "new rows change predictions"
+   },
+   {
+    "set": {
+     "new_rows": [
+      {
+       "date": "2026-05-01",
+       "count": 25
+      },
+      {
+       "date": "2026-05-02",
+       "count": 25
+      },
+      {
+       "date": "2026-05-03",
+       "count": 20
+      },
+      {
+       "date": "2026-05-04",
+       "count": 21
+      }
+     ]
+    },
+    "expect": "predictions: [1, 1, 0, 0]\n",
+    "label": "other rows change predictions"
+   }
+  ]
+ },
+ "savedmodel:25": {
+  "cases": [
+   {
+    "set": {
+     "rows_a": [
+      {
+       "date": "2026-11-01",
+       "count": 8,
+       "label": 0
+      },
+      {
+       "date": "2026-11-02",
+       "count": 9,
+       "label": 0
+      },
+      {
+       "date": "2026-11-03",
+       "count": 10,
+       "label": 0
+      },
+      {
+       "date": "2026-11-04",
+       "count": 11,
+       "label": 0
+      },
+      {
+       "date": "2026-11-05",
+       "count": 12,
+       "label": 0
+      },
+      {
+       "date": "2026-11-06",
+       "count": 14,
+       "label": 1
+      },
+      {
+       "date": "2026-11-07",
+       "count": 15,
+       "label": 1
+      },
+      {
+       "date": "2026-11-08",
+       "count": 16,
+       "label": 1
+      }
+     ],
+     "rows_b": [
+      {
+       "date": "2026-04-01",
+       "count": 20,
+       "label": 0
+      },
+      {
+       "date": "2026-04-02",
+       "count": 21,
+       "label": 0
+      },
+      {
+       "date": "2026-04-03",
+       "count": 22,
+       "label": 0
+      },
+      {
+       "date": "2026-04-04",
+       "count": 23,
+       "label": 0
+      },
+      {
+       "date": "2026-04-05",
+       "count": 24,
+       "label": 0
+      },
+      {
+       "date": "2026-04-06",
+       "count": 26,
+       "label": 1
+      },
+      {
+       "date": "2026-04-07",
+       "count": 27,
+       "label": 1
+      },
+      {
+       "date": "2026-04-08",
+       "count": 28,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "limit: 12.5 -> 24.5\nchanged keys: ['limit']\n",
+    "label": "swapped datasets change changed values"
+   },
+   {
+    "set": {
+     "rows_b": [
+      {
+       "date": "2026-05-11",
+       "count": 20,
+       "label": 0
+      },
+      {
+       "date": "2026-05-12",
+       "count": 21,
+       "label": 0
+      },
+      {
+       "date": "2026-05-13",
+       "count": 27,
+       "label": 1
+      },
+      {
+       "date": "2026-05-14",
+       "count": 28,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "limit: 24.5 -> 24.0\ntrained_on: 8 -> 4\nchanged keys: ['limit', 'trained_on']\n",
+    "label": "smaller second set changes trained_on and limit"
+   }
+  ]
+ },
+ "savedmodel:27": {
+  "cases": [
+   {
+    "set": {
+     "model": {
+      "kind": "threshold",
+      "limit": 24.5,
+      "below": 0,
+      "above": 1,
+      "trained_on": 12
+     }
+    },
+    "expect": "trained_on: 12\ntest_score: 0.75\na saved model is only as honest as the rows it was trained on, so keep the training-node count and the test score beside it.\n",
+    "label": "new trained_on changes count"
+   },
+   {
+    "set": {
+     "model": {
+      "kind": "threshold",
+      "limit": 24.5,
+      "below": 0,
+      "above": 1,
+      "trained_on": 20
+     }
+    },
+    "expect": "trained_on: 20\ntest_score: 0.75\na saved model is only as honest as the rows it was trained on, so keep the training-node count and the test score beside it.\n",
+    "label": "other count changes first line"
+   }
+  ]
+ },
+ "savedmodel:28": {
+  "cases": [
+   {
+    "set": {
+     "test_rows": [
+      {
+       "date": "2026-05-09",
+       "count": 25,
+       "label": 0
+      },
+      {
+       "date": "2026-05-10",
+       "count": 30,
+       "label": 1
+      },
+      {
+       "date": "2026-05-11",
+       "count": 10,
+       "label": 1
+      },
+      {
+       "date": "2026-05-12",
+       "count": 20,
+       "label": 0
+      }
+     ]
+    },
+    "expect": "test rows: 4\ntest score: 0.5\ntrained_on: 8\ntest score sits beside the model\n",
+    "label": "new test rows change score"
+   },
+   {
+    "set": {
+     "memo": [
+      {
+       "date": "2026-11-11",
+       "count": 20,
+       "label": 0
+      },
+      {
+       "date": "2026-11-12",
+       "count": 21,
+       "label": 0
+      },
+      {
+       "date": "2026-11-13",
+       "count": 22,
+       "label": 0
+      },
+      {
+       "date": "2026-11-14",
+       "count": 23,
+       "label": 0
+      },
+      {
+       "date": "2026-11-15",
+       "count": 24,
+       "label": 0
+      },
+      {
+       "date": "2026-11-16",
+       "count": 25,
+       "label": 0
+      },
+      {
+       "date": "2026-11-17",
+       "count": 27,
+       "label": 1
+      },
+      {
+       "date": "2026-11-18",
+       "count": 28,
+       "label": 1
+      },
+      {
+       "date": "2026-11-19",
+       "count": 29,
+       "label": 1
+      },
+      {
+       "date": "2026-11-20",
+       "count": 30,
+       "label": 1
+      }
+     ],
+     "test_rows": [
+      {
+       "date": "2026-04-09",
+       "count": 25,
+       "label": 1
+      },
+      {
+       "date": "2026-04-10",
+       "count": 24,
+       "label": 0
+      },
+      {
+       "date": "2026-04-11",
+       "count": 23,
+       "label": 1
+      },
+      {
+       "date": "2026-04-12",
+       "count": 27,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "test rows: 4\ntest score: 0.5\ntrained_on: 10\ntest score sits beside the model\n",
+    "label": "new training rows change limit and score"
+   }
+  ]
+ },
+ "savedmodel:29": {
+  "cases": [
+   {
+    "set": {
+     "rows_a": [
+      {
+       "date": "2026-11-01",
+       "count": 8,
+       "label": 0
+      },
+      {
+       "date": "2026-11-02",
+       "count": 9,
+       "label": 0
+      },
+      {
+       "date": "2026-11-03",
+       "count": 10,
+       "label": 0
+      },
+      {
+       "date": "2026-11-04",
+       "count": 11,
+       "label": 0
+      },
+      {
+       "date": "2026-11-05",
+       "count": 12,
+       "label": 0
+      },
+      {
+       "date": "2026-11-06",
+       "count": 14,
+       "label": 1
+      },
+      {
+       "date": "2026-11-07",
+       "count": 15,
+       "label": 1
+      },
+      {
+       "date": "2026-11-08",
+       "count": 16,
+       "label": 1
+      }
+     ],
+     "rows_b": [
+      {
+       "date": "2026-04-01",
+       "count": 20,
+       "label": 0
+      },
+      {
+       "date": "2026-04-02",
+       "count": 21,
+       "label": 0
+      },
+      {
+       "date": "2026-04-03",
+       "count": 22,
+       "label": 0
+      },
+      {
+       "date": "2026-04-04",
+       "count": 23,
+       "label": 0
+      },
+      {
+       "date": "2026-04-05",
+       "count": 24,
+       "label": 0
+      },
+      {
+       "date": "2026-04-06",
+       "count": 26,
+       "label": 1
+      },
+      {
+       "date": "2026-04-07",
+       "count": 27,
+       "label": 1
+      },
+      {
+       "date": "2026-04-08",
+       "count": 28,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "model a trained_on: 8 test_score: 0.75\nmodel b trained_on: 8 test_score: 0.75\na saved model is only as honest as the rows it was trained on, so keep the training-node count and the test score beside it.\n",
+    "label": "new training sets change both scores"
+   },
+   {
+    "set": {
+     "test_rows": [
+      {
+       "date": "2026-05-09",
+       "count": 25,
+       "label": 0
+      },
+      {
+       "date": "2026-05-10",
+       "count": 20,
+       "label": 1
+      },
+      {
+       "date": "2026-05-11",
+       "count": 10,
+       "label": 1
+      },
+      {
+       "date": "2026-05-12",
+       "count": 30,
+       "label": 0
+      }
+     ]
+    },
+    "expect": "model a trained_on: 8 test_score: 0.0\nmodel b trained_on: 10 test_score: 0.25\na saved model is only as honest as the rows it was trained on, so keep the training-node count and the test score beside it.\n",
+    "label": "new test rows change both scores"
+   }
+  ]
+ },
+ "savedmodel:31": {
+  "cases": [
+   {
+    "set": {
+     "card": [
+      {
+       "date": "2026-11-11",
+       "count": 20,
+       "label": 0
+      },
+      {
+       "date": "2026-11-12",
+       "count": 21,
+       "label": 0
+      },
+      {
+       "date": "2026-11-13",
+       "count": 22,
+       "label": 0
+      },
+      {
+       "date": "2026-11-14",
+       "count": 23,
+       "label": 0
+      },
+      {
+       "date": "2026-11-15",
+       "count": 24,
+       "label": 0
+      },
+      {
+       "date": "2026-11-16",
+       "count": 25,
+       "label": 0
+      },
+      {
+       "date": "2026-11-17",
+       "count": 27,
+       "label": 1
+      },
+      {
+       "date": "2026-11-18",
+       "count": 28,
+       "label": 1
+      },
+      {
+       "date": "2026-11-19",
+       "count": 29,
+       "label": 1
+      },
+      {
+       "date": "2026-11-20",
+       "count": 30,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "rows: 10\nmodel: {'kind': 'threshold', 'limit': 25.5, 'below': 0, 'above': 1, 'trained_on': 10}\nlimit: 25.5 trained_on: 10\n",
+    "label": "ten new rows change limit and trained_on"
+   },
+   {
+    "set": {
+     "card": [
+      {
+       "date": "2026-05-01",
+       "count": 6,
+       "label": 0
+      },
+      {
+       "date": "2026-05-02",
+       "count": 8,
+       "label": 0
+      },
+      {
+       "date": "2026-05-03",
+       "count": 16,
+       "label": 1
+      },
+      {
+       "date": "2026-05-04",
+       "count": 18,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "rows: 4\nmodel: {'kind': 'threshold', 'limit': 12.0, 'below': 0, 'above': 1, 'trained_on': 4}\nlimit: 12.0 trained_on: 4\n",
+    "label": "four rows change model limit"
+   }
+  ]
+ },
+ "savedmodel:32": {
+  "cases": [
+   {
+    "set": {
+     "badge": [
+      {
+       "date": "2026-11-11",
+       "count": 20,
+       "label": 0
+      },
+      {
+       "date": "2026-11-12",
+       "count": 21,
+       "label": 0
+      },
+      {
+       "date": "2026-11-13",
+       "count": 22,
+       "label": 0
+      },
+      {
+       "date": "2026-11-14",
+       "count": 23,
+       "label": 0
+      },
+      {
+       "date": "2026-11-15",
+       "count": 24,
+       "label": 0
+      },
+      {
+       "date": "2026-11-16",
+       "count": 25,
+       "label": 0
+      },
+      {
+       "date": "2026-11-17",
+       "count": 27,
+       "label": 1
+      },
+      {
+       "date": "2026-11-18",
+       "count": 28,
+       "label": 1
+      },
+      {
+       "date": "2026-11-19",
+       "count": 29,
+       "label": 1
+      },
+      {
+       "date": "2026-11-20",
+       "count": 30,
+       "label": 1
+      }
+     ],
+     "test_rows": [
+      {
+       "date": "2026-11-21",
+       "count": 13,
+       "label": 1
+      },
+      {
+       "date": "2026-11-22",
+       "count": 12,
+       "label": 0
+      },
+      {
+       "date": "2026-11-23",
+       "count": 11,
+       "label": 1
+      },
+      {
+       "date": "2026-11-24",
+       "count": 15,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "saved lines: 8\nloaded equals model: True\nvalid: True\nloaded limit: 25.5 trained_on: 10 test_score: 0.25\n",
+    "label": "new badge changes loaded limit and test score"
+   },
+   {
+    "set": {
+     "test_rows": [
+      {
+       "date": "2026-05-21",
+       "count": 13,
+       "label": 0
+      },
+      {
+       "date": "2026-05-22",
+       "count": 12,
+       "label": 1
+      },
+      {
+       "date": "2026-05-23",
+       "count": 11,
+       "label": 0
+      },
+      {
+       "date": "2026-05-24",
+       "count": 15,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "saved lines: 8\nloaded equals model: True\nvalid: True\nloaded limit: 12.5 trained_on: 8 test_score: 0.5\n",
+    "label": "new test labels change test score"
+   }
+  ]
+ },
+ "savedmodel:33": {
+  "cases": [
+   {
+    "set": {
+     "new_rows": [
+      {
+       "date": "2026-05-25",
+       "count": 8
+      },
+      {
+       "date": "2026-05-26",
+       "count": 20
+      },
+      {
+       "date": "2026-05-27",
+       "count": 9
+      },
+      {
+       "date": "2026-05-28",
+       "count": 21
+      }
+     ]
+    },
+    "expect": "date         count  pred\n2026-05-25       8     0\n2026-05-26      20     1\n2026-05-27       9     0\nones: 2 zeros: 2\n",
+    "label": "new rows change labels and counts"
+   },
+   {
+    "set": {
+     "my_carton": [
+      {
+       "date": "2026-11-11",
+       "count": 20,
+       "label": 0
+      },
+      {
+       "date": "2026-11-12",
+       "count": 21,
+       "label": 0
+      },
+      {
+       "date": "2026-11-13",
+       "count": 22,
+       "label": 0
+      },
+      {
+       "date": "2026-11-14",
+       "count": 23,
+       "label": 0
+      },
+      {
+       "date": "2026-11-15",
+       "count": 24,
+       "label": 0
+      },
+      {
+       "date": "2026-11-16",
+       "count": 25,
+       "label": 0
+      },
+      {
+       "date": "2026-11-17",
+       "count": 27,
+       "label": 1
+      },
+      {
+       "date": "2026-11-18",
+       "count": 28,
+       "label": 1
+      },
+      {
+       "date": "2026-11-19",
+       "count": 29,
+       "label": 1
+      },
+      {
+       "date": "2026-11-20",
+       "count": 30,
+       "label": 1
+      }
+     ],
+     "new_rows": [
+      {
+       "date": "2026-11-25",
+       "count": 10
+      },
+      {
+       "date": "2026-11-26",
+       "count": 13
+      },
+      {
+       "date": "2026-11-27",
+       "count": 12
+      },
+      {
+       "date": "2026-11-28",
+       "count": 16
+      }
+     ]
+    },
+    "expect": "date         count  pred\n2026-11-25      10     0\n2026-11-26      13     0\n2026-11-27      12     0\nones: 0 zeros: 4\n",
+    "label": "new training rows change predictions"
+   }
+  ]
+ },
+ "savedmodel:34": {
+  "cases": [
+   {
+    "set": {
+     "alt_rows": [
+      {
+       "date": "2026-11-01",
+       "count": 8,
+       "label": 0
+      },
+      {
+       "date": "2026-11-02",
+       "count": 9,
+       "label": 0
+      },
+      {
+       "date": "2026-11-03",
+       "count": 10,
+       "label": 0
+      },
+      {
+       "date": "2026-11-04",
+       "count": 11,
+       "label": 0
+      },
+      {
+       "date": "2026-11-05",
+       "count": 12,
+       "label": 0
+      },
+      {
+       "date": "2026-11-06",
+       "count": 14,
+       "label": 1
+      },
+      {
+       "date": "2026-11-07",
+       "count": 15,
+       "label": 1
+      },
+      {
+       "date": "2026-11-08",
+       "count": 16,
+       "label": 1
+      }
+     ],
+     "test_rows": [
+      {
+       "date": "2026-11-21",
+       "count": 13,
+       "label": 1
+      },
+      {
+       "date": "2026-11-22",
+       "count": 12,
+       "label": 0
+      },
+      {
+       "date": "2026-11-23",
+       "count": 11,
+       "label": 1
+      },
+      {
+       "date": "2026-11-24",
+       "count": 15,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "version: v1 -> v2\ntrained_date: 2026-11-29 -> 2026-11-21\n",
+    "label": "swapped second dataset changes changed keys"
+   },
+   {
+    "set": {
+     "test_rows": [
+      {
+       "date": "2026-05-21",
+       "count": 13,
+       "label": 0
+      },
+      {
+       "date": "2026-05-22",
+       "count": 12,
+       "label": 1
+      },
+      {
+       "date": "2026-05-23",
+       "count": 11,
+       "label": 0
+      },
+      {
+       "date": "2026-05-24",
+       "count": 15,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "limit: 12.5 -> 25.5\ntrained_on: 8 -> 10\nversion: v1 -> v2\ntrained_date: 2026-11-29 -> 2026-11-21\n",
+    "label": "new test labels change test scores"
+   }
+  ]
+ },
+ "savedmodel:35": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      {
+       "date": "2026-11-01",
+       "count": 8,
+       "label": 0
+      },
+      {
+       "date": "2026-11-02",
+       "count": 9,
+       "label": 0
+      },
+      {
+       "date": "2026-11-03",
+       "count": 10,
+       "label": 0
+      },
+      {
+       "date": "2026-11-04",
+       "count": 11,
+       "label": 0
+      },
+      {
+       "date": "2026-11-05",
+       "count": 12,
+       "label": 0
+      },
+      {
+       "date": "2026-11-06",
+       "count": 14,
+       "label": 1
+      },
+      {
+       "date": "2026-11-07",
+       "count": 15,
+       "label": 1
+      },
+      {
+       "date": "2026-11-08",
+       "count": 16,
+       "label": 1
+      }
+     ],
+     "alt_rows": [
+      {
+       "date": "2026-11-01",
+       "count": 8,
+       "label": 0
+      },
+      {
+       "date": "2026-11-02",
+       "count": 9,
+       "label": 0
+      },
+      {
+       "date": "2026-11-03",
+       "count": 10,
+       "label": 0
+      },
+      {
+       "date": "2026-11-04",
+       "count": 11,
+       "label": 0
+      },
+      {
+       "date": "2026-11-05",
+       "count": 12,
+       "label": 0
+      },
+      {
+       "date": "2026-11-06",
+       "count": 14,
+       "label": 1
+      },
+      {
+       "date": "2026-11-07",
+       "count": 15,
+       "label": 1
+      },
+      {
+       "date": "2026-11-08",
+       "count": 16,
+       "label": 1
+      }
+     ],
+     "test_rows": [
+      {
+       "date": "2026-11-21",
+       "count": 13,
+       "label": 1
+      },
+      {
+       "date": "2026-11-22",
+       "count": 12,
+       "label": 0
+      },
+      {
+       "date": "2026-11-23",
+       "count": 11,
+       "label": 1
+      },
+      {
+       "date": "2026-11-24",
+       "count": 15,
+       "label": 1
+      }
+     ],
+     "new_rows": [
+      {
+       "date": "2026-11-25",
+       "count": 10
+      },
+      {
+       "date": "2026-11-26",
+       "count": 13
+      },
+      {
+       "date": "2026-11-27",
+       "count": 12
+      },
+      {
+       "date": "2026-11-28",
+       "count": 16
+      }
+     ]
+    },
+    "expect": "rows: 8\nmodel limit: 12.5 trained_on: 8 test_score: 0.75\nloaded equals model: True\nvalid: True\nones: 2 zeros: 2\nchanged keys: ['version', 'trained_date']\na saved model is only as honest as the rows it was trained on, so keep the training-node count and the test score beside it.\n",
+    "label": "new rows change model report"
+   },
+   {
+    "set": {
+     "test_rows": [
+      {
+       "date": "2026-05-21",
+       "count": 13,
+       "label": 0
+      },
+      {
+       "date": "2026-05-22",
+       "count": 12,
+       "label": 1
+      },
+      {
+       "date": "2026-05-23",
+       "count": 11,
+       "label": 0
+      },
+      {
+       "date": "2026-05-24",
+       "count": 15,
+       "label": 1
+      }
+     ],
+     "new_rows": [
+      {
+       "date": "2026-05-25",
+       "count": 8
+      },
+      {
+       "date": "2026-05-26",
+       "count": 20
+      },
+      {
+       "date": "2026-05-27",
+       "count": 9
+      },
+      {
+       "date": "2026-05-28",
+       "count": 21
+      }
+     ]
+    },
+    "expect": "rows: 8\nmodel limit: 12.5 trained_on: 8 test_score: 0.5\nloaded equals model: True\nvalid: True\nones: 2 zeros: 2\nchanged keys: ['limit', 'trained_on', 'version', 'trained_date']\na saved model is only as honest as the rows it was trained on, so keep the training-node count and the test score beside it.\n",
+    "label": "new test and new row predictions change outputs"
+   }
+  ]
+ },
+ "savedmodel:37": {
+  "cases": [
+   {
+    "set": {
+     "new_rows": [
+      {
+       "date": "2026-05-25",
+       "count": 8
+      },
+      {
+       "date": "2026-05-26",
+       "count": 20
+      },
+      {
+       "date": "2026-05-27",
+       "count": 9
+      },
+      {
+       "date": "2026-05-28",
+       "count": 21
+      }
+     ]
+    },
+    "expect": "rows: 8\nmodel: {'kind': 'threshold', 'limit': 12.5, 'below': 0, 'above': 1, 'trained_on': 8, 'version': 'v1', 'trained_date': '2026-11-29', 'test_score': 0.75}\nsaved lines: 8\nloaded equals model: True\nvalid: True\ndate         count  pred\n2026-05-25       8     0\n2026-05-26      20     1\n2026-05-27       9     0\nones: 2 zeros: 2\nlimit: 12.5 -> 25.5\ntrained_on: 8 -> 10\nversion: v1 -> v2\ntrained_date: 2026-11-29 -> 2026-11-21\ntest_score: 0.75 -> 0.25\na saved model is only as honest as the rows it was trained on, so keep the training-node count and the test score beside it.\n",
+    "label": "new rows change full report"
+   },
+   {
+    "set": {
+     "test_rows": [
+      {
+       "date": "2026-05-21",
+       "count": 13,
+       "label": 0
+      },
+      {
+       "date": "2026-05-22",
+       "count": 12,
+       "label": 1
+      },
+      {
+       "date": "2026-05-23",
+       "count": 11,
+       "label": 0
+      },
+      {
+       "date": "2026-05-24",
+       "count": 15,
+       "label": 1
+      }
+     ],
+     "new_rows": [
+      {
+       "date": "2026-05-25",
+       "count": 8
+      },
+      {
+       "date": "2026-05-26",
+       "count": 20
+      },
+      {
+       "date": "2026-05-27",
+       "count": 9
+      },
+      {
+       "date": "2026-05-28",
+       "count": 21
+      }
+     ]
+    },
+    "expect": "rows: 8\nmodel: {'kind': 'threshold', 'limit': 12.5, 'below': 0, 'above': 1, 'trained_on': 8, 'version': 'v1', 'trained_date': '2026-11-29', 'test_score': 0.5}\nsaved lines: 8\nloaded equals model: True\nvalid: True\ndate         count  pred\n2026-05-25       8     0\n2026-05-26      20     1\n2026-05-27       9     0\nones: 2 zeros: 2\nlimit: 12.5 -> 25.5\ntrained_on: 8 -> 10\nversion: v1 -> v2\ntrained_date: 2026-11-29 -> 2026-11-21\na saved model is only as honest as the rows it was trained on, so keep the training-node count and the test score beside it.\n",
+    "label": "new test and new rows change report"
+   }
+  ]
+ },
+ "savedmodel:38": {
+  "cases": [
+   {
+    "set": {
+     "new_rows": [
+      {
+       "date": "2026-05-25",
+       "count": 8
+      },
+      {
+       "date": "2026-05-26",
+       "count": 20
+      },
+      {
+       "date": "2026-05-27",
+       "count": 9
+      },
+      {
+       "date": "2026-05-28",
+       "count": 21
+      }
+     ]
+    },
+    "expect": "date         count  pred\n2026-05-25       8     0\n2026-05-26      20     1\n2026-05-27       9     0\nones: 2 zeros: 2\ntrained_on: 8 test_score: 0.75\na saved model is only as honest as the rows it was trained on, so keep the training-node count and the test score beside it.\n",
+    "label": "new rows change aligned report"
+   },
+   {
+    "set": {
+     "rows": [
+      {
+       "date": "2026-11-11",
+       "count": 20,
+       "label": 0
+      },
+      {
+       "date": "2026-11-12",
+       "count": 21,
+       "label": 0
+      },
+      {
+       "date": "2026-11-13",
+       "count": 22,
+       "label": 0
+      },
+      {
+       "date": "2026-11-14",
+       "count": 23,
+       "label": 0
+      },
+      {
+       "date": "2026-11-15",
+       "count": 24,
+       "label": 0
+      },
+      {
+       "date": "2026-11-16",
+       "count": 25,
+       "label": 0
+      },
+      {
+       "date": "2026-11-17",
+       "count": 27,
+       "label": 1
+      },
+      {
+       "date": "2026-11-18",
+       "count": 28,
+       "label": 1
+      },
+      {
+       "date": "2026-11-19",
+       "count": 29,
+       "label": 1
+      },
+      {
+       "date": "2026-11-20",
+       "count": 30,
+       "label": 1
+      }
+     ],
+     "test_rows": [
+      {
+       "date": "2026-05-21",
+       "count": 13,
+       "label": 0
+      },
+      {
+       "date": "2026-05-22",
+       "count": 12,
+       "label": 1
+      },
+      {
+       "date": "2026-05-23",
+       "count": 11,
+       "label": 0
+      },
+      {
+       "date": "2026-05-24",
+       "count": 15,
+       "label": 1
+      }
+     ],
+     "new_rows": [
+      {
+       "date": "2026-05-25",
+       "count": 8
+      },
+      {
+       "date": "2026-05-26",
+       "count": 20
+      },
+      {
+       "date": "2026-05-27",
+       "count": 9
+      },
+      {
+       "date": "2026-05-28",
+       "count": 21
+      }
+     ]
+    },
+    "expect": "date         count  pred\n2026-05-25       8     0\n2026-05-26      20     0\n2026-05-27       9     0\nones: 0 zeros: 4\ntrained_on: 10 test_score: 0.5\na saved model is only as honest as the rows it was trained on, so keep the training-node count and the test score beside it.\n",
+    "label": "new training rows and test labels change report"
+   }
+  ]
+ },
+ "savedmodel:39": {
+  "cases": [
+   {
+    "set": {
+     "new_rows": [
+      {
+       "date": "2026-05-25",
+       "count": 8
+      },
+      {
+       "date": "2026-05-26",
+       "count": 20
+      },
+      {
+       "date": "2026-05-27",
+       "count": 9
+      },
+      {
+       "date": "2026-05-28",
+       "count": 21
+      }
+     ]
+    },
+    "expect": "rows: 8\nsaved lines: 8\nloaded equals model: True\nvalid: True\ndate         count  pred\n2026-05-25       8     0\n2026-05-26      20     1\n2026-05-27       9     0\nones: 2 zeros: 2\nlimit: 12.5 -> 25.5\ntrained_on: 8 -> 10\nversion: v1 -> v2\ntrained_date: 2026-11-29 -> 2026-11-21\ntest_score: 0.75 -> 0.25\nround trip ok: True\nmodel valid: True\npredictions counted: True\nchanged keys found: True\na saved model is only as honest as the rows it was trained on, so keep the training-node count and the test score beside it.\n",
+    "label": "new rows change final report"
+   },
+   {
+    "set": {
+     "test_rows": [
+      {
+       "date": "2026-05-21",
+       "count": 13,
+       "label": 0
+      },
+      {
+       "date": "2026-05-22",
+       "count": 12,
+       "label": 1
+      },
+      {
+       "date": "2026-05-23",
+       "count": 11,
+       "label": 0
+      },
+      {
+       "date": "2026-05-24",
+       "count": 15,
+       "label": 1
+      }
+     ],
+     "new_rows": [
+      {
+       "date": "2026-05-25",
+       "count": 8
+      },
+      {
+       "date": "2026-05-26",
+       "count": 20
+      },
+      {
+       "date": "2026-05-27",
+       "count": 9
+      },
+      {
+       "date": "2026-05-28",
+       "count": 21
+      }
+     ]
+    },
+    "expect": "rows: 8\nsaved lines: 8\nloaded equals model: True\nvalid: True\ndate         count  pred\n2026-05-25       8     0\n2026-05-26      20     1\n2026-05-27       9     0\nones: 2 zeros: 2\nlimit: 12.5 -> 25.5\ntrained_on: 8 -> 10\nversion: v1 -> v2\ntrained_date: 2026-11-29 -> 2026-11-21\nround trip ok: True\nmodel valid: True\npredictions counted: True\nchanged keys found: True\na saved model is only as honest as the rows it was trained on, so keep the training-node count and the test score beside it.\n",
+    "label": "new test and new rows change final report"
+   }
+  ]
  }
 };
 
