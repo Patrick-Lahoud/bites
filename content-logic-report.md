@@ -201,3 +201,10 @@ Items below stay output-only because the current grader cannot check their logic
 | tuning | 33 | Free-choice lesson: learner picks their own correct and total counts and writes a short sentence. | A choice of fixed counts and sentence. |
 | tuning | 34 | Free-choice lesson: learner picks their own training and test settings, scores and note. | A choice of fixed settings, scores and note. |
 | tuning | 36 | Free-choice challenge: learner picks their own score table, then writes a what-you-built line. | A choice of fixed score table and description. |
+| featuretable | 4 | Free-choice lesson: learner picks two or three categories and at least four rows, then writes a sentence about the flags. | A choice of fixed categories, rows and sentence. |
+| featuretable | 6 | Free-choice challenge: learner picks five raw rows, then writes a what-you-built line. | A choice of fixed raw rows and description. |
+| featuretable | 12 | Free-choice challenge: learner picks six dated rows, then writes a what-you-built line. | A choice of fixed dated rows and description. |
+| featuretable | 18 | Free-choice challenge: learner picks eight rows with two missing values, then writes a what-you-built line. | A choice of fixed rows and description. |
+| featuretable | 24 | Free-choice challenge: learner picks four rows, then writes a what-you-built line. | A choice of fixed rows and description. |
+| featuretable | 32 | Free-choice lesson: learner picks three channel names and three rows, then writes a sentence about the table. | A choice of fixed channels, rows and sentence. |
+| featuretable | 40 | Free-choice exit ticket: learner picks seven rows and seven labels, then writes a what-you-built line. | A choice of fixed rows, labels and description. |
