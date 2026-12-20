@@ -19,7 +19,7 @@ const ROOT = self.registration.scope;
 const at = (path) => new URL(path, ROOT).href;
 const SHELL = at("index.html");
 
-// Builds 206-216 (B-053, B-063, B-064, B-065, B-058, B-052, B-084, B-056, B-054, B-055, B-058b, B-059): every shipped file except this worker is in the list,
+// Builds 206-217 (B-053, B-063, B-064, B-065, B-058, B-052, B-084, B-056, B-054, B-055, B-058b, B-059): every shipped file except this worker is in the list,
 // so a release check can prove the app works offline after the first visit.
 const FILES = [
   "",

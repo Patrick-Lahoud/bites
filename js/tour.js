@@ -5,8 +5,8 @@
 // One record per account lives in localStorage `bytelette.tour.v1` (v: 2).
 // Returning learners and old v1 records never see the tour again.
 
-import { sessionUser } from "./session.js?v=216";
-import { playSound } from "./sound.js?v=216";
+import { sessionUser } from "./session.js?v=217";
+import { playSound } from "./sound.js?v=217";
 
 const TOUR_KEY = "bytelette.tour.v1";
 const STORE_KEY = "bytelette.v2";
