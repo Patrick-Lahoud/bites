@@ -37679,6 +37679,263 @@ export const LOGIC_CASES = {
    }
   ]
  },
+ "practice:7": {
+  "cases": [
+   {
+    "set": {
+     "title": "list",
+     "width": 6
+    },
+    "expect": "list\n------",
+    "label": "title = \"list\" and width = 6"
+   },
+   {
+    "set": {
+     "title": "shop",
+     "width": 4
+    },
+    "expect": "shop\n----",
+    "label": "title = \"shop\" and width = 4"
+   }
+  ]
+ },
+ "practice:10": {
+  "cases": [
+   {
+    "set": {
+     "n": 9,
+     "rate": 0.5
+    },
+    "expect": "36\n50%",
+    "label": "n = 9 and rate = 0.5"
+   },
+   {
+    "set": {
+     "n": 4,
+     "rate": 0.2
+    },
+    "expect": "16\n20%",
+    "label": "n = 4 and rate = 0.2"
+   }
+  ]
+ },
+ "practice:15": {
+  "cases": [
+   {
+    "set": {
+     "first": "sweep",
+     "second": "mop"
+    },
+    "expect": "sweep",
+    "label": "first = \"sweep\" and second = \"mop\""
+   },
+   {
+    "set": {
+     "first": "fold",
+     "second": "pack"
+    },
+    "expect": "fold",
+    "label": "first = \"fold\" and second = \"pack\""
+   }
+  ]
+ },
+ "practice:16": {
+  "cases": [
+   {
+    "set": {
+     "words": [
+      "branch",
+      "maple",
+      "fig",
+      "kale"
+     ]
+    },
+    "expect": "count: 4\nshort: fig\nlong: branch\nvowels: 1",
+    "label": "words = [\"branch\", \"maple\", \"fig\", \"kale\"]"
+   },
+   {
+    "set": {
+     "words": [
+      "pea",
+      "corn",
+      "beet",
+      "fig"
+     ]
+    },
+    "expect": "count: 4\nshort: pea\nlong: corn\nvowels: 1",
+    "label": "words = [\"pea\", \"corn\", \"beet\", \"fig\"]"
+   }
+  ]
+ },
+ "practice:22": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      1,
+      2,
+      5
+     ],
+     "start": 10
+    },
+    "expect": "18\n3",
+    "label": "rows = [1, 2, 5] and start = 10"
+   },
+   {
+    "set": {
+     "rows": [
+      7,
+      8
+     ],
+     "start": 0
+    },
+    "expect": "15\n2",
+    "label": "rows = [7, 8] and start = 0"
+   }
+  ]
+ },
+ "practice:23": {
+  "cases": [
+   {
+    "set": {
+     "sizes": [
+      "4",
+      "6"
+     ]
+    },
+    "expect": "10",
+    "label": "sizes = [\"4\", \"6\"]"
+   },
+   {
+    "set": {
+     "sizes": [
+      "10",
+      "2",
+      "3"
+     ]
+    },
+    "expect": "15",
+    "label": "sizes = [\"10\", \"2\", \"3\"]"
+   }
+  ]
+ },
+ "practice:25": {
+  "cases": [
+   {
+    "set": {
+     "numbers": [
+      4,
+      6
+     ]
+    },
+    "expect": "10",
+    "label": "numbers = [4, 6]"
+   },
+   {
+    "set": {
+     "numbers": [
+      1,
+      2,
+      3
+     ]
+    },
+    "expect": "6",
+    "label": "numbers = [1, 2, 3]"
+   }
+  ]
+ },
+ "practice:28": {
+  "cases": [
+   {
+    "set": {
+     "heights": [
+      "1",
+      "4"
+     ]
+    },
+    "expect": "*\n****\ntotal: 5",
+    "label": "heights = [\"1\", \"4\"]"
+   },
+   {
+    "set": {
+     "heights": [
+      "2",
+      "2",
+      "3"
+     ]
+    },
+    "expect": "**\n**\n***\ntotal: 7",
+    "label": "heights = [\"2\", \"2\", \"3\"]"
+   }
+  ]
+ },
+ "practice:34": {
+  "cases": [
+   {
+    "set": {
+     "menu": {
+      "tea": 1,
+      "cake": 2
+     },
+     "word": "cake"
+    },
+    "expect": "TEA\nCAKE\n4",
+    "label": "menu with tea and cake, word = \"cake\""
+   },
+   {
+    "set": {
+     "menu": {
+      "pea": 4,
+      "mint": 1,
+      "kale": 2
+     },
+     "word": "pea"
+    },
+    "expect": "PEA\nMINT\nKALE\n3",
+    "label": "menu with pea, mint and kale, word = \"pea\""
+   }
+  ]
+ },
+ "practice:37": {
+  "cases": [
+   {
+    "set": {
+     "heading": "menu",
+     "closing": "end"
+    },
+    "expect": "menu\n\nend",
+    "label": "heading = \"menu\" and closing = \"end\""
+   },
+   {
+    "set": {
+     "heading": "top",
+     "closing": "bottom"
+    },
+    "expect": "top\n\nbottom",
+    "label": "heading = \"top\" and closing = \"bottom\""
+   }
+  ]
+ },
+ "practice:38": {
+  "cases": [
+   {
+    "set": {
+     "label": "size",
+     "value": 3
+    },
+    "expect": "size 3",
+    "label": "label = \"size\" and value = 3"
+   },
+   {
+    "set": {
+     "label": "total",
+     "value": 12
+    },
+    "expect": "total 12",
+    "label": "label = \"total\" and value = 12"
+   }
+  ]
+ },
  "probability:39": {
   "cases": [
    {

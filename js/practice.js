@@ -182,13 +182,13 @@ export const PRACTICE_ITEMS = [
       "output": "   turnips    \n------------\nleek       3\nfennel      5",
       "tip": "The width is a count of letters. The spaces fill the rest."
     },
-    "task": "Print the word menu centered in {{n:10}}, then a rule of {{n:10}} dashes, as {{out:menu\\n----------}}.",
+    "task": "Set {{v:title}} = {{s:\"menu\"}} and {{v:width}} = {{n:10}}. Print {{v:title}} centered in width {{v:width}}, then a rule of {{v:width}} dashes.",
     "expected": "menu\n----------",
     "require": {
-      "re": /(?=[\s\S]*:\s*\^)(?=[\s\S]*["']-["']\s*\*\s*10)/,
-      "message": "Center menu with :^10 and print ten dashes with \"-\" * 10."
+      "re": /(?=[\s\S]*\btitle\s*=\s*["']menu["'])(?=[\s\S]*\bwidth\s*=\s*10\b)(?=[\s\S]*(?::\s*\^|\.center\s*\())(?=[\s\S]*(?:["']-["']\s*\*\s*width|width\s*\*\s*["']-["']))(?=[\s\S]*print\s*\()/,
+      "message": "Set title and width, center title with :^ or .center(), and print a rule of width dashes."
     },
-    "hint": "print(f\"{'menu':^10}\") then print(\"-\" * 10)."
+    "hint": "Set title to \"menu\" and width to 10, then print(f\"{title:^{width}}\") and print(\"-\" * width)."
   },
   {
     "id": 8,
@@ -253,12 +253,13 @@ export const PRACTICE_ITEMS = [
     "kind": "challenge",
     "title": "multiply and percent",
     "intro": "No new words. Read a short program and predict its two lines.",
-    "task": "Read this program: {{v:n}} starts at {{n:7}}. The program prints {{v:n}} times {{n:4}}, then prints {{n:0.35}} as a whole percent. Predict both lines. Write only {{fn:print}} lines that show them, as {{out:28\\n35%}}.",
+    "task": "Set {{v:n}} = {{n:7}} and {{v:rate}} = {{n:0.35}}. Print {{v:n}} times {{n:4}}, then print {{v:rate}} as a whole percent.",
     "expected": "28\n35%",
     "require": {
-      "re": /^(\s*print\([^\n]*\)\s*)+$/,
-      "message": "Write only print lines, with the answer inside."
-    }
+      "re": /(?=[\s\S]*\bn\s*=\s*7\b)(?=[\s\S]*\brate\s*=\s*0\.35\b)(?=[\s\S]*(?:n\s*\*\s*4|4\s*\*\s*n))(?=[\s\S]*\.0%)(?=[\s\S]*print\s*\()/,
+      "message": "Set n and rate, print n times 4, and print rate as a whole percent."
+    },
+    "hint": "Set n to 7 and rate to 0.35, then print(n * 4) and print(f\"{rate:.0%}\")."
   },
   {
     "id": 11,
@@ -397,27 +398,26 @@ export const PRACTICE_ITEMS = [
       "output": "left:\n- carrot\n- pepper\nafter pepper:\n- carrot",
       "tip": "pop() takes out the last job and gives it back to you."
     },
-    "task": "Start with an empty list called {{v:todos}}. Add two jobs of your own with {{fn:append}}, then take the last one out with {{fn:pop}}. Print what is left with a loop.",
-    "expected": "",
+    "task": "Set {{v:todos}} = [] and {{v:first}} = {{s:\"wash\"}} and {{v:second}} = {{s:\"dry\"}}. Add {{v:first}} and {{v:second}} with append, then take the last one out with pop. Print what is left with a loop.",
+    "expected": "wash",
     "require": {
-      "re": /(?=[\s\S]*\.append\s*\()(?=[\s\S]*\.pop\s*\(\s*\))(?=[\s\S]*for\s+\w+\s+in\s+todos)(?=[\s\S]*print\s*\()/,
-      "message": "Use append, pop() and a loop over todos."
+      "re": /(?=[\s\S]*\btodos\s*=\s*\[\s*\])(?=[\s\S]*\bfirst\s*=\s*["']wash["'])(?=[\s\S]*\bsecond\s*=\s*["']dry["'])(?=[\s\S]*\.append\s*\(\s*first\s*\))(?=[\s\S]*\.append\s*\(\s*second\s*\))(?=[\s\S]*\.pop\s*\(\s*\))(?=[\s\S]*for\s+\w+\s+in\s+todos)(?=[\s\S]*print\s*\()/,
+      "message": "Start with todos = [], append first and second, call pop(), then loop over todos and print each job."
     },
-    "hint": "Start with todos = []. Append two jobs, call todos.pop(), then loop over todos and print each job.",
-    "open": true
+    "hint": "Append first and second to todos, call todos.pop(), then loop over todos and print each job."
   },
   {
     "id": 16,
     "kind": "challenge",
     "title": "shortest, longest, vowels",
     "intro": "Compare words you pick and count vowels in the longest.",
-    "task": "Make a list of four words of your choice. Print how many words there are after {{s:\"count:\"}}, then the shortest word after {{s:\"short:\"}}, then the longest word after {{s:\"long:\"}}, then how many vowels the longest word has after {{s:\"vowels:\"}}. Pick your own words.",
-    "expected": "",
+    "task": "Set {{v:words}} = [{{s:\"leek\"}}, {{s:\"beetroot\"}}, {{s:\"pea\"}}, {{s:\"kale\"}}]. Print how many words there are after {{s:\"count:\"}}, then the shortest word after {{s:\"short:\"}}, then the longest word after {{s:\"long:\"}}, then how many vowels the longest word has after {{s:\"vowels:\"}}.",
+    "expected": "count: 4\nshort: pea\nlong: beetroot\nvowels: 4",
     "require": {
-      "re": /(?=[\s\S]*\bwords\s*=\s*\[)(?=[\s\S]*len\s*\()(?=[\s\S]*for\s+\w+\s+in\s+\w+)(?=[\s\S]*in\s+["']aeiou["'])/,
-      "message": "Use len, loops with trackers for shortest and longest, and a loop over the vowels."
+      "re": /(?=[\s\S]*\bwords\s*=\s*\[)(?=[\s\S]*\blen\s*\()(?=[\s\S]*(?:min\s*\([^)]*words|for\s+\w+\s+in\s+words))(?=[\s\S]*(?:max\s*\([^)]*words|for\s+\w+\s+in\s+words))(?=[\s\S]*["']aeiou["'])(?=[\s\S]*["']count:["'])(?=[\s\S]*["']short:["'])(?=[\s\S]*["']long:["'])(?=[\s\S]*["']vowels:["'])(?=[\s\S]*print\s*\()/,
+      "message": "Use len, find the shortest and longest words, and count the vowels in the longest word."
     },
-    "open": true
+    "hint": "Use len(words), find the shortest and longest with min and max or loops, then count vowels in the longest."
   },
   {
     "id": 17,
@@ -569,12 +569,13 @@ export const PRACTICE_ITEMS = [
     "kind": "challenge",
     "title": "predict the record total",
     "intro": "No new words. Read the program and write its two lines.",
-    "task": "Read this program: {{v:rows}} holds three records with sizes {{n:4}}, {{n:6}} and {{n:3}}. The program starts {{v:total}} at {{n:2}}, loops over the records and adds each record size to the total, then prints the total and the number of records. Predict both lines. Write only {{fn:print}} lines that show them, as {{out:15\\n3}}.",
+    "task": "Set {{v:rows}} = [{{n:4}}, {{n:6}}, {{n:3}}] and {{v:start}} = {{n:2}}. Set {{v:total}} = {{v:start}}, loop over {{v:rows}} and add each record size to {{v:total}}, then print {{v:total}} and the number of records.",
     "expected": "15\n3",
     "require": {
-      "re": /^(\s*print\([^\n]*\)\s*)+$/,
-      "message": "Write only print lines, with the answer inside."
-    }
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*\bstart\s*=\s*2\b)(?=[\s\S]*\btotal\s*=\s*start\b)(?=[\s\S]*\bfor\b)(?=[\s\S]*(?:total\s*=\s*total\s*\+|total\s*\+=))(?=[\s\S]*print\s*\()/,
+      "message": "Start total at start, loop over rows to add each size, then print the total and the number of records."
+    },
+    "hint": "Set rows and start, set total = start, loop over rows and add each size, then print total and len(rows)."
   },
   {
     "id": 23,
@@ -597,13 +598,13 @@ export const PRACTICE_ITEMS = [
       "output": "TypeError: int + str\nfix: int(size)\ntotal 8",
       "tip": "int(\"3\") is the number 3. \"3\" is text."
     },
-    "task": "The demo above stops with a TypeError on line {{n:4}} because the list holds text. Fix the sum loop so the program prints {{out:8}}.",
+    "task": "Set {{v:sizes}} = [{{s:\"3\"}}, {{s:\"5\"}}]. Loop over {{v:sizes}}, change each size to a number with int, and add it to {{v:total}} that starts at {{n:0}}. Print {{v:total}}.",
     "expected": "8",
     "require": {
-      "re": /(?=[\s\S]*\bfor\b)(?=[\s\S]*\bint\s*\()(?=[\s\S]*\bprint\s*\()/,
-      "message": "Turn the text into a number with int()."
+      "re": /(?=[\s\S]*\bsizes\s*=\s*\[)(?=[\s\S]*\bfor\b)(?=[\s\S]*\bint\s*\()(?=[\s\S]*(?:total\s*=\s*total\s*\+|total\s*\+=))(?=[\s\S]*print\s*\()/,
+      "message": "Loop over sizes, turn each text into a number with int(), add it to total, and print total."
     },
-    "hint": "Change total = total + size to total = total + int(size)."
+    "hint": "Start total at 0, loop over sizes, add int(size) each turn, then print(total)."
   },
   {
     "id": 24,
@@ -655,13 +656,13 @@ export const PRACTICE_ITEMS = [
       "output": "NameError: totl is not defined\nfix: use the name total\ntotal 8",
       "tip": "Names are exact. total and totl are two different names."
     },
-    "task": "The demo above stops with a NameError because the name is spelled two ways. Fix the name so the loop prints {{out:8}}.",
+    "task": "Set {{v:numbers}} = [{{n:3}}, {{n:5}}] and {{v:total}} = {{n:0}}. Loop over {{v:numbers}} and add each number to {{v:total}} with total = total + number. Print {{v:total}}.",
     "expected": "8",
     "require": {
-      "re": /^(?![\s\S]*\btotl\b)(?=[\s\S]*\btotal\b)(?=[\s\S]*(?:total\s*=\s*total\s*\+|total\s*\+=))(?=[\s\S]*\bfor\b)(?=[\s\S]*\bprint\s*\()/,
-      "message": "Use the name total in every place."
+      "re": /(?=[\s\S]*\bnumbers\s*=\s*\[)(?=[\s\S]*\btotal\s*=\s*0\b)(?=[\s\S]*\bfor\b)(?=[\s\S]*(?:total\s*=\s*total\s*\+|total\s*\+=))(?=[\s\S]*print\s*\()/,
+      "message": "Loop over numbers, add each number to total, and print total."
     },
-    "hint": "Change totl to total on both lines inside the loop."
+    "hint": "Start total at 0, loop over numbers, add each number to total, then print(total)."
   },
   {
     "id": 26,
@@ -726,13 +727,13 @@ export const PRACTICE_ITEMS = [
     "kind": "challenge",
     "title": "text heights to stars",
     "intro": "Turn number texts you pick into star bars and a labelled total.",
-    "task": "Pick your own list called {{v:heights}} holding at least three texts that are whole numbers. Loop over the list, change each item to a number with {{fn:int}}, and print a bar of stars with one star per point. Then print the total after the label {{s:\"total:\"}}. Choose your own numbers.",
-    "expected": "",
+    "task": "Set {{v:heights}} = [{{s:\"3\"}}, {{s:\"5\"}}, {{s:\"2\"}}]. Loop over {{v:heights}}, change each item to a number with int, and print a bar of stars with one star per point. Then print the total after the label {{s:\"total:\"}}.",
+    "expected": "***\n*****\n**\ntotal: 10",
     "require": {
-      "re": /(?=[\s\S]*\bheights\s*=\s*\[)(?=[\s\S]*int\s*\()(?=[\s\S]*["']\*["']\s*\*)/,
-      "message": "Turn each text value into a number with int() and print \"*\" * value."
+      "re": /(?=[\s\S]*\bheights\s*=\s*\[)(?=[\s\S]*\bint\s*\()(?=[\s\S]*["']\*["']\s*\*(?:\s*\w+|\s*int\s*\())(?=[\s\S]*total:)(?=[\s\S]*print\s*\()/,
+      "message": "Turn each text into a number with int(), print a bar with \"*\" times the value, then print the total."
     },
-    "open": true
+    "hint": "Loop over heights, use value = int(text), print(\"*\" * value), add value to total, then print(\"total:\", total)."
   },
   {
     "id": 29,
@@ -884,12 +885,13 @@ export const PRACTICE_ITEMS = [
     "kind": "challenge",
     "title": "read keys and length",
     "intro": "No new words. Read the program and write its three lines.",
-    "task": "Read this program: {{v:menu}} has keys {{s:\"bread\"}} and {{s:\"jam\"}}. The program prints each key in capitals, then prints the length of the word {{s:\"jam\"}}. Predict all lines. Write only {{fn:print}} lines that show them, as {{out:BREAD\\nJAM\\n3}}.",
+    "task": "Set {{v:menu}} = {\"bread\": 2, \"jam\": 3} and {{v:word}} = {{s:\"jam\"}}. Print each key in capitals, then print the length of {{v:word}}.",
     "expected": "BREAD\nJAM\n3",
     "require": {
-      "re": /^(\s*print\([^\n]*\)\s*)+$/,
-      "message": "Write only print lines, with the answer inside."
-    }
+      "re": /(?=[\s\S]*\bmenu\s*=\s*\{)(?=[\s\S]*\bword\s*=\s*["']jam["'])(?=[\s\S]*for\s+\w+\s+in\s+menu(?:\s*\.\s*keys\s*\(\s*\))?)(?=[\s\S]*\.upper\s*\(\s*\))(?=[\s\S]*len\s*\(\s*word\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Loop over menu, print each key in capitals, and print len(word)."
+    },
+    "hint": "Loop over menu and print key.upper(), then print(len(word))."
   },
   {
     "id": 35,
@@ -970,14 +972,13 @@ export const PRACTICE_ITEMS = [
       "output": "squashes\ncelery 3\n\naubergine 5\ndone",
       "tip": "The empty line still counts as a line of output."
     },
-    "task": "Print a heading of your own, then an empty line with {{fn:print}}, then a closing line of your own.",
-    "expected": "",
+    "task": "Set {{v:heading}} = {{s:\"today\"}} and {{v:closing}} = {{s:\"done\"}}. Print {{v:heading}}, then an empty line with print, then print {{v:closing}}.",
+    "expected": "today\n\ndone",
     "require": {
-      "re": /(?=[\s\S]*print\s*\(\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Make an empty line with print() between two print lines."
+      "re": /(?=[\s\S]*\bheading\s*=\s*["']today["'])(?=[\s\S]*\bclosing\s*=\s*["']done["'])(?=[\s\S]*print\s*\(\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Set heading and closing, print heading, print an empty line with print(), then print closing."
     },
-    "hint": "Print your heading, then print() with nothing inside, then print your closing line.",
-    "open": true
+    "hint": "Set heading and closing, then print(heading), print(), print(closing)."
   },
   {
     "id": 38,
@@ -1000,13 +1001,13 @@ export const PRACTICE_ITEMS = [
       "output": "parsnip sizes\nsquash 3\ncourgette 5",
       "tip": "print(\"size\" + 3) fails. A comma is the easy way to mix text and numbers."
     },
-    "task": "Print the word score and the number {{n:9}} in one {{fn:print}} call with a comma, as {{out:score 9}}.",
+    "task": "Set {{v:label}} = {{s:\"score\"}} and {{v:value}} = {{n:9}}. Print {{v:label}} and {{v:value}} in one print call with a comma.",
     "expected": "score 9",
     "require": {
-      "re": /print\s*\(\s*["'][^"']+["']\s*,/,
-      "message": "Put a comma between the text and the number."
+      "re": /(?=[\s\S]*\blabel\s*=\s*["']score["'])(?=[\s\S]*\bvalue\s*=\s*9\b)(?=[\s\S]*print\s*\([^)]*\blabel\b[^)]*,[^)]*\bvalue\b[^)]*\))/,
+      "message": "Set label and value, then put a comma between them in one print call."
     },
-    "hint": "print(\"score\", 9)."
+    "hint": "Set label to \"score\" and value to 9, then print(label, value)."
   },
   {
     "id": 39,

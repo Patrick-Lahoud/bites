@@ -8,3 +8,4 @@ Items below stay output-only because the current grader cannot check their logic
 | basics | 2 | Second print lesson: the task asks for two fixed lines with two quote styles. There is no input to change. | None; output matching plus the quote rule is the whole skill. |
 | basics | 3 | Comment lesson: the task asks for one fixed line and a comment. There is no input to change. | None; output matching plus the comment rule is the whole skill. |
 | objects | 24 | The docstring is a class-body literal. A changed input cannot reach it, so hidden cases cannot test the value. | A structural check that reads `Rock.__doc__` or the class body in the Python worker. |
+| practice | 1 | Reading a traceback lesson: the task asks for the fixed error name shown in the sample traceback. There is no input to change. | None; output matching plus the fixed error name is the whole skill. |
