@@ -93988,6 +93988,24 @@ export const LOGIC_CASES = {
     "label": "other doc text changes output"
    }
   ]
+ },
+ "practice:1": {
+  "cases": [
+   {
+    "set": {
+     "error_name": "ValueError"
+    },
+    "expect": "valueerror\n",
+    "label": "new error name changes output"
+   },
+   {
+    "set": {
+     "error_name": "KeyError"
+    },
+    "expect": "keyerror\n",
+    "label": "other error name changes output"
+   }
+  ]
  }
 };
 

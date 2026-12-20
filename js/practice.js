@@ -24,10 +24,10 @@ export const PRACTICE_ITEMS = [
       "output": "stopped at line 4: TypeError\nfix: int(size)\ntotal 8",
       "tip": "The line number in a traceback is where python gave up, not always where the mistake is."
     },
-    "task": "The demo above stops on line {{n:4}} with an error. Print the error name shown on the last traceback line as {{out:typeerror}}.",
+    "task": "Set {{v:error_name}} to {{s:\"TypeError\"}}. The demo above stops on line {{n:4}} with an error. Print the error name shown on the last traceback line as {{out:typeerror}}.",
     "expected": "typeerror",
     "require": {
-      "re": /print\s*\(\s*["']typeerror["']\s*\)/i,
+      "re": /print\s*\(/,
       "message": "Print the error name: print(\"TypeError\")."
     },
     "hint": "Print the error name from the last traceback line: TypeError."
