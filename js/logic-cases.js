@@ -45571,6 +45571,1099 @@ export const LOGIC_CASES = {
    }
   ]
  },
+ "projects3:1": {
+  "cases": [
+   {
+    "set": {
+     "size": [
+      50,
+      65,
+      80
+     ],
+     "age": [
+      8,
+      4,
+      1
+     ],
+     "price": [
+      105,
+      155,
+      198
+     ]
+    },
+    "expect": "rows: 3\ncolumns: ['size', 'age', 'price']\n   size  age  price\n0    50    8    105\n1    65    4    155\n",
+    "label": "other flat rows"
+   },
+   {
+    "set": {
+     "size": [
+      40,
+      55,
+      70
+     ],
+     "age": [
+      9,
+      6,
+      3
+     ],
+     "price": [
+      88,
+      122,
+      160
+     ]
+    },
+    "expect": "rows: 3\ncolumns: ['size', 'age', 'price']\n   size  age  price\n0    40    9     88\n1    55    6    122\n",
+    "label": "smaller flat rows"
+   }
+  ]
+ },
+ "projects3:2": {
+  "cases": [
+   {
+    "set": {
+     "seed": 3,
+     "train_share": 0.7
+    },
+    "expect": "train rows: 9 test rows: 5\ntrain means: [62.3  6.6]\ntrain spreads: [10.9  4.3]\n",
+    "label": "seed 3 with a 0.7 train share"
+   },
+   {
+    "set": {
+     "seed": 7,
+     "train_share": 0.8
+    },
+    "expect": "train rows: 11 test rows: 3\ntrain means: [61.5  7.5]\ntrain spreads: [9.4 3.8]\n",
+    "label": "seed 7 with a 0.8 train share"
+   }
+  ]
+ },
+ "projects3:3": {
+  "cases": [
+   {
+    "set": {
+     "seed": 3,
+     "steps": 300,
+     "lr": 0.05
+    },
+    "expect": "weights: [23.53 -7.  ]\nbias: 139.3\ntest error: 3.17\n",
+    "label": "shorter run with seed 3 and a smaller rate"
+   },
+   {
+    "set": {
+     "seed": 7,
+     "steps": 400,
+     "lr": 0.2
+    },
+    "expect": "weights: [21.57 -7.09]\nbias: 136.9\ntest error: 3.06\n",
+    "label": "larger rate with the same steps"
+   }
+  ]
+ },
+ "projects3:4": {
+  "cases": [
+   {
+    "set": {
+     "new_size": 75,
+     "new_age": 2
+    },
+    "expect": "test error: 3.06\nnew flat size 75, age 2\npredicted price: 176.8\n",
+    "label": "new flat closer to the top end"
+   },
+   {
+    "set": {
+     "seed": 3,
+     "new_size": 55,
+     "new_age": 6
+    },
+    "expect": "test error: 3.17\nnew flat size 55, age 6\npredicted price: 125.5\n",
+    "label": "another seed and smaller new flat"
+   }
+  ]
+ },
+ "projects3:5": {
+  "cases": [
+   {
+    "set": {
+     "seed": 3,
+     "steps": 500,
+     "lr": 0.02,
+     "new_rows": [
+      [
+       70,
+       5
+      ],
+      [
+       100,
+       2
+      ]
+     ],
+     "filename": "lofts-extra.csv"
+    },
+    "expect": "train rows: 4 test rows: 2\nweights: [41.3, -25.39]\nbias: 219.5\ntest error: 94.84\npredicted prices: [180.7, 256.7]\n",
+    "label": "other seed, rate, new rows and file"
+   },
+   {
+    "set": {
+     "seed": 7,
+     "train_share": 0.8,
+     "steps": 600,
+     "new_rows": [
+      [
+       50,
+       10
+      ],
+      [
+       110,
+       3
+      ]
+     ],
+     "filename": "lofts-two.csv"
+    },
+    "expect": "train rows: 4 test rows: 2\nweights: [46.93, -33.26]\nbias: 209.5\ntest error: 17.8\npredicted prices: [113.9, 265.5]\n",
+    "label": "another split, new rows and file"
+   }
+  ]
+ },
+ "projects3:6": {
+  "cases": [
+   {
+    "set": {
+     "wins": [
+      2,
+      1,
+      4,
+      1
+     ],
+     "labels": [
+      "spam",
+      "spam",
+      "spam",
+      "ok"
+     ]
+    },
+    "expect": "           message  win  meeting label\n0      win win win    2        0  spam\n1          win win    1        0  spam\n2  meeting meeting    4        2  spam\n3          meeting    1        1    ok\nlabel\nspam    3\nok      1\nName: count, dtype: int64\n",
+    "label": "three spam labels and other counts"
+   },
+   {
+    "set": {
+     "wins": [
+      1,
+      1,
+      0,
+      3
+     ],
+     "meetings": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "labels": [
+      "ok",
+      "ok",
+      "spam",
+      "spam"
+     ]
+    },
+    "expect": "           message  win  meeting label\n0      win win win    1        1    ok\n1          win win    1        0    ok\n2  meeting meeting    0        2  spam\n3          meeting    3        3  spam\nlabel\nok      2\nspam    2\nName: count, dtype: int64\n",
+    "label": "two of each label with other counts"
+   }
+  ]
+ },
+ "projects3:7": {
+  "cases": [
+   {
+    "set": {
+     "train_rows": 6
+    },
+    "expect": "weights: [ 2.5 -1.5]\n",
+    "label": "six training rows change the means"
+   },
+   {
+    "set": {
+     "wins": [
+      4,
+      1,
+      5,
+      2,
+      0,
+      2,
+      0,
+      2,
+      5,
+      0,
+      0,
+      2
+     ],
+     "meetings": [
+      1,
+      0,
+      2,
+      1,
+      2,
+      3,
+      1,
+      4,
+      0,
+      2,
+      3,
+      2
+     ]
+    },
+    "expect": "weights: [ 2.  -1.5]\n",
+    "label": "other word counts change the weights"
+   }
+  ]
+ },
+ "projects3:8": {
+  "cases": [
+   {
+    "set": {
+     "train_rows": 6
+    },
+    "expect": "scores: [-1.5 -2.  10.   1.  -4.5 -0.5]\npredictions: ['ok' 'ok' 'spam' 'spam' 'ok' 'ok']\nactual: ['ok' 'ok' 'spam' 'ok' 'ok' 'ok']\n",
+    "label": "six training rows change scores and labels"
+   },
+   {
+    "set": {
+     "wins": [
+      4,
+      1,
+      5,
+      2,
+      0,
+      2,
+      0,
+      2,
+      5,
+      0,
+      0,
+      2
+     ],
+     "meetings": [
+      1,
+      0,
+      2,
+      1,
+      2,
+      3,
+      1,
+      4,
+      0,
+      2,
+      3,
+      2
+     ]
+    },
+    "expect": "scores: [10.  -3.  -4.5  1. ]\npredictions: ['spam' 'ok' 'ok' 'spam']\nactual: ['spam' 'ok' 'ok' 'ok']\n",
+    "label": "other counts change the test report"
+   }
+  ]
+ },
+ "projects3:9": {
+  "cases": [
+   {
+    "set": {
+     "train_rows": 6,
+     "new_win": 4,
+     "new_meeting": 0
+    },
+    "expect": "right: 5 of 6\naccuracy: 0.83\nnew message label: spam\n",
+    "label": "six training rows and a spam new message"
+   },
+   {
+    "set": {
+     "wins": [
+      4,
+      1,
+      5,
+      2,
+      0,
+      2,
+      0,
+      2,
+      5,
+      0,
+      0,
+      2
+     ],
+     "new_win": 0,
+     "new_meeting": 4
+    },
+    "expect": "right: 3 of 4\naccuracy: 0.75\nnew message label: ok\n",
+    "label": "other counts and an ok new message"
+   }
+  ]
+ },
+ "projects3:10": {
+  "cases": [
+   {
+    "set": {
+     "sale": [
+      6,
+      5,
+      6,
+      5,
+      4,
+      1,
+      1,
+      1,
+      2,
+      0
+     ],
+     "meeting": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      4,
+      3,
+      5,
+      4,
+      5
+     ],
+     "new_rows": [
+      [
+       0,
+       4
+      ],
+      [
+       5,
+       0
+      ]
+     ]
+    },
+    "expect": "weights: [4.2, -3.1]\nright: 3 of 3\naccuracy: 1.0\nnew labels: ['inbox', 'promo']\n",
+    "label": "other counts and swapped new messages"
+   },
+   {
+    "set": {
+     "sale": [
+      4,
+      4,
+      5,
+      4,
+      3,
+      1,
+      1,
+      1,
+      1,
+      0
+     ],
+     "meeting": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      3,
+      3,
+      4,
+      4,
+      4
+     ],
+     "train_rows": 7,
+     "new_rows": [
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       3
+      ]
+     ]
+    },
+    "expect": "weights: [3.0, -2.6]\nright: 3 of 3\naccuracy: 1.0\nnew labels: ['promo', 'inbox']\n",
+    "label": "second table with two new messages"
+   }
+  ]
+ },
+ "projects3:11": {
+  "cases": [
+   {
+    "set": {
+     "species": [
+      "daisy",
+      "daisy",
+      "tulip"
+     ],
+     "petal_length": [
+      1.3,
+      1.5,
+      5.9
+     ],
+     "petal_width": [
+      0.2,
+      0.3,
+      2
+     ]
+    },
+    "expect": "  species  petal_length  petal_width\n0   daisy           1.3          0.2\n1   daisy           1.5          0.3\n2   tulip           5.9          2.0\nspecies\ndaisy    2\ntulip    1\nName: count, dtype: int64\n",
+    "label": "two daisies and one tulip"
+   },
+   {
+    "set": {
+     "species": [
+      "rose",
+      "rose",
+      "rose"
+     ],
+     "petal_length": [
+      3.8,
+      4,
+      4.2
+     ],
+     "petal_width": [
+      1,
+      1.2,
+      1.4
+     ]
+    },
+    "expect": "  species  petal_length  petal_width\n0    rose           3.8          1.0\n1    rose           4.0          1.2\n2    rose           4.2          1.4\nspecies\nrose    3\nName: count, dtype: int64\n",
+    "label": "three rose rows"
+   }
+  ]
+ },
+ "projects3:12": {
+  "cases": [
+   {
+    "set": {
+     "species": [
+      "daisy",
+      "daisy",
+      "daisy",
+      "rose",
+      "rose",
+      "rose",
+      "rose",
+      "rose",
+      "tulip",
+      "tulip",
+      "tulip",
+      "tulip"
+     ]
+    },
+    "expect": "predictions: ['daisy' 'rose' 'tulip']\nactual: ['rose' 'rose' 'tulip']\n",
+    "label": "test row 3 has a different label so actual changes"
+   },
+   {
+    "set": {
+     "species": [
+      "tulip",
+      "tulip",
+      "tulip",
+      "tulip",
+      "daisy",
+      "daisy",
+      "daisy",
+      "daisy",
+      "rose",
+      "rose",
+      "rose",
+      "rose"
+     ]
+    },
+    "expect": "predictions: ['tulip' 'daisy' 'rose']\nactual: ['tulip' 'daisy' 'rose']\n",
+    "label": "species names rotate across the three clusters"
+   }
+  ]
+ },
+ "projects3:15": {
+  "cases": [
+   {
+    "set": {
+     "guesses": [
+      "daisy",
+      "rose",
+      "tulip"
+     ]
+    },
+    "expect": "mystery 1 [1.3, 0.25]: you said daisy, model says daisy, right\nmystery 2 [3.9, 1.15]: you said rose, model says rose, right\nmystery 3 [5.9, 2.05]: you said tulip, model says tulip, right\nscore: 3 of 3\naccuracy: 1.0\nyou win!\n",
+    "label": "all three guesses are right"
+   },
+   {
+    "set": {
+     "mystery": [
+      [
+       1.3,
+       0.25
+      ],
+      [
+       5.8,
+       2.1
+      ],
+      [
+       3.9,
+       1.15
+      ]
+     ],
+     "guesses": [
+      "daisy",
+      "rose",
+      "rose"
+     ]
+    },
+    "expect": "mystery 1 [1.3, 0.25]: you said daisy, model says daisy, right\nmystery 2 [5.8, 2.1]: you said rose, model says tulip, wrong\nmystery 3 [3.9, 1.15]: you said rose, model says rose, right\nscore: 2 of 3\naccuracy: 0.67\ntry again.\n",
+    "label": "different mystery order changes each line"
+   }
+  ]
+ },
+ "projects3:17": {
+  "cases": [
+   {
+    "set": {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "sales": [
+      40,
+      48,
+      55,
+      60,
+      66,
+      74
+     ],
+     "filename": "sales-extra.png"
+    },
+    "expect": "saved sales-extra.png\n",
+    "label": "other sales and file name"
+   },
+   {
+    "set": {
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "sales": [
+      50,
+      55,
+      53,
+      62,
+      68,
+      70,
+      75
+     ],
+     "filename": "sales-two.png"
+    },
+    "expect": "saved sales-two.png\n",
+    "label": "seven months with another file name"
+   }
+  ]
+ },
+ "projects3:20": {
+  "cases": [
+   {
+    "set": {
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "signups": [
+      18,
+      20,
+      21,
+      24,
+      26,
+      28,
+      30,
+      31
+     ],
+     "target": 50,
+     "filename": "signups-extra.png"
+    },
+    "expect": "slope: 1.95\nintercept: 15.96\nforecast week 9: 33.5\nforecast week 10: 35.5\nbeats target: False False\nsaved signups-extra.png\n",
+    "label": "slower growth misses a higher target"
+   },
+   {
+    "set": {
+     "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "signups": [
+      10,
+      14,
+      19,
+      23,
+      28,
+      32,
+      37,
+      41,
+      46,
+      50
+     ],
+     "target": 50,
+     "filename": "signups-two.png"
+    },
+    "expect": "slope: 4.48\nintercept: 5.33\nforecast week 11: 54.7\nforecast week 12: 59.2\nbeats target: True True\nsaved signups-two.png\n",
+    "label": "ten weeks with a steeper line"
+   }
+  ]
+ },
+ "projects3:21": {
+  "cases": [
+   {
+    "set": {
+     "temp": [
+      1,
+      null,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    },
+    "expect": "rows: 12\nmissing temps: 1\nmissing jan: 1\nmissing feb: 0\n",
+    "label": "one missing January temperature only"
+   },
+   {
+    "set": {
+     "month": [
+      "Jan",
+      "Jan",
+      "Jan",
+      "Jan",
+      "Jan",
+      "Feb",
+      "Feb",
+      "Feb",
+      "Feb",
+      "Feb",
+      "Feb",
+      "Feb"
+     ],
+     "temp": [
+      4.5,
+      3,
+      7,
+      null,
+      6,
+      5.5,
+      8,
+      null,
+      10.5,
+      9,
+      7.5,
+      null
+     ]
+    },
+    "expect": "rows: 12\nmissing temps: 3\nmissing jan: 1\nmissing feb: 2\n",
+    "label": "five January rows and three missing values"
+   }
+  ]
+ },
+ "projects3:22": {
+  "cases": [
+   {
+    "set": {
+     "temp": [
+      1,
+      null,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    },
+    "expect": "mean fill: 6.91\nmissing after: 0\njan rows: 6\nfeb rows: 6\n",
+    "label": "one missing value changes the mean fill"
+   },
+   {
+    "set": {
+     "month": [
+      "Jan",
+      "Jan",
+      "Jan",
+      "Jan",
+      "Jan",
+      "Feb",
+      "Feb",
+      "Feb",
+      "Feb",
+      "Feb",
+      "Feb",
+      "Feb"
+     ]
+    },
+    "expect": "mean fill: 7.1\nmissing after: 0\njan rows: 5\nfeb rows: 7\n",
+    "label": "five January rows and seven February rows"
+   }
+  ]
+ },
+ "projects3:23": {
+  "cases": [
+   {
+    "set": {
+     "bins": 3,
+     "filename": "weather-extra.png"
+    },
+    "expect": "jan mean: 5.35\nfeb mean: 8.85\nbins: 3\nsaved weather-extra.png\n",
+    "label": "three bins and another file name"
+   },
+   {
+    "set": {
+     "temp": [
+      1,
+      null,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "bins": 4,
+     "filename": "weather-two.png"
+    },
+    "expect": "jan mean: 4.32\nfeb mean: 9.5\nbins: 4\nsaved weather-two.png\n",
+    "label": "other temperatures, four bins and another file name"
+   }
+  ]
+ },
+ "projects3:24": {
+  "cases": [
+   {
+    "set": {
+     "temp": [
+      1,
+      null,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "filename": "weather-report-two.txt"
+    },
+    "expect": "January mean 4.32 C, February mean 9.50 C. Hottest: 2026-02-25 at 12.0 C. Coldest: 2026-01-03 at 1.0 C.\nsaved weather-report-two.txt\n",
+    "label": "other temperatures and another report file"
+   },
+   {
+    "set": {
+     "temp": [
+      4.5,
+      null,
+      9,
+      2,
+      6,
+      5.5,
+      8,
+      null,
+      10.5,
+      9,
+      7.5,
+      14
+     ],
+     "filename": "weather-report-three.txt"
+    },
+    "expect": "January mean 5.77 C, February mean 9.43 C. Hottest: 2026-02-25 at 14.0 C. Coldest: 2026-01-18 at 2.0 C.\nsaved weather-report-three.txt\n",
+    "label": "hotter last day and another file name"
+   }
+  ]
+ },
+ "projects3:25": {
+  "cases": [
+   {
+    "set": {
+     "days": [
+      "2026-04-01",
+      "2026-04-09",
+      "2026-04-17",
+      "2026-04-25",
+      "2026-05-02",
+      "2026-05-11",
+      "2026-05-19",
+      "2026-05-27"
+     ],
+     "missing_index": 2,
+     "rain": [
+      2,
+      4,
+      0,
+      6,
+      1,
+      5,
+      3,
+      2
+     ],
+     "bins": 3,
+     "filename": "rain-extra.png"
+    },
+    "expect": "apr mean: 3.82\nmay mean: 2.75\nwettest: 2026-04-25 6.0\ndriest: 2026-05-02 1.0\nabove mean: 3\nsaved rain-extra.png\n",
+    "label": "other rain days, missing index, bins and file"
+   },
+   {
+    "set": {
+     "missing_index": 6,
+     "rain": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      5,
+      0,
+      2
+     ],
+     "bins": 4,
+     "filename": "rain-two.png"
+    },
+    "expect": "apr mean: 2.5\nmay mean: 4.07\nwettest: 2026-05-03 6.0\ndriest: 2026-04-02 1.0\nabove mean: 3\nsaved rain-two.png\n",
+    "label": "another missing index and file name"
+   }
+  ]
+ },
+ "projects3:27": {
+  "cases": [
+   {
+    "set": {
+     "k": 1,
+     "filename": "flower-model-two.json"
+    },
+    "expect": "accuracy: 1.0\nk: 1\nrows: 9\nsaved flower-model-two.json\n",
+    "label": "one neighbour and another model file"
+   },
+   {
+    "set": {
+     "train_idx": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8
+     ],
+     "test_idx": [
+      7,
+      9,
+      10,
+      11
+     ],
+     "filename": "flower-model-three.json"
+    },
+    "expect": "accuracy: 0.25\nk: 3\nrows: 8\nsaved flower-model-three.json\n",
+    "label": "eight training rows and four test rows"
+   }
+  ]
+ },
+ "projects3:29": {
+  "cases": [
+   {
+    "set": {
+     "new_rows": [
+      [
+       6,
+       2
+      ],
+      [
+       1.2,
+       0.2
+      ],
+      [
+       4,
+       1.1
+      ]
+     ],
+     "filename": "flower-model-two.json"
+    },
+    "expect": "loaded k: 3\n[6, 2] -> tulip\n[1.2, 0.2] -> daisy\n[4, 1.1] -> rose\n",
+    "label": "three different new flowers and another file"
+   },
+   {
+    "set": {
+     "k": 1,
+     "new_rows": [
+      [
+       1.3,
+       0.2
+      ],
+      [
+       4,
+       1.2
+      ],
+      [
+       5.9,
+       2
+      ]
+     ],
+     "filename": "flower-model-three.json"
+    },
+    "expect": "loaded k: 1\n[1.3, 0.2] -> daisy\n[4, 1.2] -> rose\n[5.9, 2] -> tulip\n",
+    "label": "one neighbour and another file name"
+   }
+  ]
+ },
+ "projects3:30": {
+  "cases": [
+   {
+    "set": {
+     "flat_size": [
+      40,
+      55,
+      70,
+      85
+     ],
+     "flat_age": [
+      9,
+      6,
+      3,
+      1
+     ],
+     "flat_price": [
+      88,
+      125,
+      165,
+      205
+     ],
+     "flat_new": [
+      60,
+      4
+     ],
+     "lr": 0.01,
+     "steps": 400,
+     "flat_filename": "lofts-extra.csv",
+     "new_flower": [
+      2.2,
+      0.6
+     ],
+     "model_filename": "toolbox-extra.json",
+     "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "sales": [
+      40,
+      46,
+      51,
+      58,
+      64,
+      70
+     ],
+     "weather_temp": [
+      2,
+      0,
+      5,
+      7,
+      0,
+      11
+     ],
+     "weather_filename": "weather-extra.png"
+    },
+    "expect": "flat rows: 4\nflat weights: [15.72, -15.72]\nflat price: 145.2\nflower accuracy: 1.0\nnew flower: daisy\nloaded k: 3\nmonth slope: 6.03\nnext forecast: 75.9\njan mean: 4.42\nfeb mean: 8.08\nsaved weather-extra.png\nprojects complete\n",
+    "label": "other flat, flower, month and weather values with new file names"
+   },
+   {
+    "set": {
+     "flower_species": [
+      "rose",
+      "rose",
+      "rose",
+      "daisy",
+      "daisy",
+      "daisy"
+     ],
+     "petal_length": [
+      3.9,
+      4.1,
+      4,
+      1.2,
+      1.4,
+      1.1
+     ],
+     "petal_width": [
+      1.1,
+      1.2,
+      1,
+      0.2,
+      0.3,
+      0.2
+     ],
+     "train_idx": [
+      0,
+      1,
+      3,
+      4
+     ],
+     "test_idx": [
+      2,
+      5
+     ],
+     "new_flower": [
+      3,
+      0.8
+     ],
+     "model_filename": "toolbox-two.json",
+     "weather_month": [
+      "Jan",
+      "Jan",
+      "Feb",
+      "Feb",
+      "Feb",
+      "Feb"
+     ],
+     "missing_one": 0,
+     "missing_two": 3,
+     "bins": 3,
+     "weather_filename": "weather-two.png"
+    },
+    "expect": "flat rows: 4\nflat weights: [18.01, -15.99]\nflat price: 153.1\nflower accuracy: 1.0\nnew flower: rose\nloaded k: 3\nmonth slope: 4.23\nnext forecast: 74.5\njan mean: 2.0\nfeb mean: 5.0\nsaved weather-two.png\nprojects complete\n",
+    "label": "swapped flower labels and other weather months"
+   }
+  ]
+ },
  "projects4:1": {
   "cases": [
    {

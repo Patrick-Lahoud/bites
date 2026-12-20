@@ -25,11 +25,11 @@ export const PROJECTS3_ITEMS = [
       "tip": "The CSV file is plain text. read_csv() turns it back into a table with the same columns.",
       "output": "rows: 14\ncolumns: ['size', 'age', 'price']\n   size   age  price\n0  45.0  12.0   93.0\n1  52.0   8.0  114.0\n2  60.0   5.0  139.5"
     },
-    "task": "Build a table of three flats with columns {{s:\"size\"}}, {{s:\"age\"}} and {{s:\"price\"}}: sizes {{n:45.0}}, {{n:60.0}} and {{n:75.0}}; ages {{n:10.0}}, {{n:5.0}} and {{n:2.0}}; prices {{n:94.0}}, {{n:140.0}} and {{n:178.0}}. Save it to {{s:\"flats_task.csv\"}} with {{fn:df.to_csv}} without the index, read it back with {{fn:pd.read_csv}}, then print the row count, the column list and the first {{n:2}} rows: {{out:rows: 3\\ncolumns: ['size', 'age', 'price']\\nsize age price\\n0 45.0 10.0 94.0\\n1 60.0 5.0 140.0}}",
+    "task": "Set {{v:size}} = [{{n:45.0}}, {{n:60.0}}, {{n:75.0}}], {{v:age}} = [{{n:10.0}}, {{n:5.0}}, {{n:2.0}}] and {{v:price}} = [{{n:94.0}}, {{n:140.0}}, {{n:178.0}}]. Build a table with columns {{s:\"size\"}}, {{s:\"age\"}} and {{s:\"price\"}}, save it to {{s:\"flats_task.csv\"}} with {{fn:df.to_csv}} without the index, read it back with {{fn:pd.read_csv}}, then print the row count, the column list and the first {{n:2}} rows: {{out:rows: 3\\ncolumns: ['size', 'age', 'price']\\nsize age price\\n0 45.0 10.0 94.0\\n1 60.0 5.0 140.0}}.",
     "expected": "rows: 3\ncolumns: ['size', 'age', 'price']\nsize age price\n0 45.0 10.0 94.0\n1 60.0 5.0 140.0",
-    "hint": "Create the DataFrame, save it with df.to_csv(\"flats_task.csv\", index=False), read it with pd.read_csv, and print the row count, columns and head(2).",
+    "hint": "Set size, age and price, build the DataFrame, save it with to_csv(index=False), read it with read_csv, then print the row count, columns and head(2).",
     "require": {
-      "re": /(?=[\s\S]*to_csv\s*\()(?=[\s\S]*read_csv\s*\()/,
+      "re": /(?=[\s\S]*\bsize\s*=\s*\[)(?=[\s\S]*\bage\s*=\s*\[)(?=[\s\S]*\bprice\s*=\s*\[)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*to_csv\s*\(\s*["']flats_task\.csv["'])(?=[\s\S]*pd\.read_csv\s*\(\s*["']flats_task\.csv["']\s*\))(?=[\s\S]*head\s*\(\s*2\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Write the CSV with to_csv(), then read it with read_csv()."
     }
   },
@@ -54,11 +54,11 @@ export const PROJECTS3_ITEMS = [
       "tip": "Use the train mean and spread on the test rows too. That keeps the test rows like new data.",
       "output": "train rows: 10 test rows: 4\ntrain means: [61.6  7.7]\ntrain spreads: [9.8 3.8]"
     },
-    "task": "Use the {{n:14}} flats from the lesson demo, written to {{s:\"flats.csv\"}}. Build {{v:X}} from the {{s:\"size\"}} and {{s:\"age\"}} columns and {{v:briefing}} from {{s:\"price\"}}. Shuffle with {{fn:np.random.default_rng}} and seed {{n:7}}, split off {{n:75}} percent for training, then scale both sets with the training mean {{v:mean}} and spread {{v:spread}}. Print the train and test row counts and the training means and spreads: {{out:train rows: 10 test rows: 4\\ntrain means: [61.6 7.7]\\ntrain spreads: [9.8 3.8]}}",
+    "task": "Set {{v:sizes}} = [{{n:45.0}}, {{n:52.0}}, {{n:60.0}}, {{n:68.0}}, {{n:75.0}}, {{n:48.0}}, {{n:55.0}}, {{n:63.0}}, {{n:70.0}}, {{n:78.0}}, {{n:50.0}}, {{n:58.0}}, {{n:66.0}}, {{n:72.0}}], {{v:ages}} = [{{n:12.0}}, {{n:8.0}}, {{n:5.0}}, {{n:9.0}}, {{n:3.0}}, {{n:15.0}}, {{n:6.0}}, {{n:4.0}}, {{n:10.0}}, {{n:2.0}}, {{n:11.0}}, {{n:7.0}}, {{n:13.0}}, {{n:1.0}}], {{v:prices}} = [{{n:93.0}}, {{n:114.0}}, {{n:139.5}}, {{n:147.0}}, {{n:176.0}}, {{n:96.0}}, {{n:124.5}}, {{n:148.0}}, {{n:150.0}}, {{n:181.5}}, {{n:106.5}}, {{n:129.0}}, {{n:138.0}}, {{n:172.0}}], {{v:seed}} = {{n:7}} and {{v:train_share}} = {{n:0.75}}. Save the table to {{s:\"flats.csv\"}} and read it back. Build {{v:X}} from size and age and {{v:y}} from price. Shuffle with {{fn:np.random.default_rng}} and split, then scale both sets with the training mean {{v:mean}} and spread {{v:spread}}. Print the train and test row counts and the training means and spreads rounded to {{n:1}} place: {{out:train rows: 10 test rows: 4\\ntrain means: [61.6 7.7]\\ntrain spreads: [9.8 3.8]}}.",
     "expected": "train rows: 10 test rows: 4\ntrain means: [61.6 7.7]\ntrain spreads: [9.8 3.8]",
-    "hint": "Get mean and spread from X_train along axis 0, scale both sets, and print the row counts and training statistics.",
+    "hint": "Set the flat arrays, seed and share, save and read flats.csv, build X and y, split with rng.permutation, scale with the train mean and std along axis 0, then print counts and rounded means and spreads.",
     "require": {
-      "re": /(?=[\s\S]*mean\s*=\s*X_train\.mean\s*\(\s*axis\s*=\s*0\s*\))(?=[\s\S]*spread\s*=\s*X_train\.std\s*\(\s*axis\s*=\s*0\s*\))/,
+      "re": /(?=[\s\S]*\bsizes\s*=\s*\[)(?=[\s\S]*\bages\s*=\s*\[)(?=[\s\S]*\bprices\s*=\s*\[)(?=[\s\S]*\bseed\s*=\s*\d)(?=[\s\S]*\btrain_share\s*=\s*\d)(?=[\s\S]*to_csv\s*\(\s*["']flats\.csv["'])(?=[\s\S]*pd\.read_csv\s*\(\s*["']flats\.csv["']\s*\))(?=[\s\S]*default_rng\s*\(\s*seed\s*\))(?=[\s\S]*rng\.permutation\s*\()(?=[\s\S]*int\s*\([^\n]*train_share)(?=[\s\S]*\.mean\s*\(\s*axis\s*=\s*0\s*\))(?=[\s\S]*\.std\s*\(\s*axis\s*=\s*0\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Get the mean and spread from X_train along axis=0."
     }
   },
@@ -83,12 +83,12 @@ export const PROJECTS3_ITEMS = [
       "tip": "The test rows were not used in the updates. The test error shows how the line works on new flats.",
       "output": "weights: [21.57 -7.09]\nbias: 136.9\ntest error: 3.06"
     },
-    "task": "Use the same {{n:14}} flats, seed {{n:7}} split and training scaling as the previous lesson. Start with weights {{v:digest}} from {{fn:np.zeros}} of length {{n:2}} and bias {{v:bulletin}} set to {{n:0.0}}. Run {{n:400}} gradient-descent steps with learning rate {{n:0.1}} using predictions {{v:preds}} and errors {{v:miss}}. Score the test rows and print the weights, bias and test error: {{out:weights: [21.57 -7.09]\\nbias: 136.9\\ntest error: 3.06}}",
+    "task": "Use the same {{n:14}} flat arrays {{v:sizes}}, {{v:ages}} and {{v:prices}}, {{v:seed}} = {{n:7}}, {{v:train_share}} = {{n:0.75}}, {{v:steps}} = {{n:400}} and {{v:lr}} = {{n:0.1}} from the scaling lesson. Start with weights {{v:w}} = {{fn:np.zeros}} of length {{n:2}} and bias {{v:b}} = {{n:0.0}}. Run {{v:steps}} gradient-descent steps using predictions {{v:preds}} and errors {{v:miss}}. Score the test rows with the scaling and print the weights, bias and test error, rounded to {{n:2}} places except bias to {{n:1}}: {{out:weights: [21.57 -7.09]\\nbias: 136.9\\ntest error: 3.06}}.",
     "expected": "weights: [21.57 -7.09]\nbias: 136.9\ntest error: 3.06",
-    "hint": "Use the same split and scale, run 400 gradient steps with lr = 0.1, then score the test rows.",
+    "hint": "Set the flat arrays, seed, share, steps and lr, save and read flats.csv, split and scale, then run the gradient loop with @, X_train_s.T @ miss and mean, and print weights, bias and test error.",
     "require": {
-      "re": /(?=[\s\S]*@\s*digest)(?=[\s\S]*test_error)/,
-      "message": "Predict with matrix multiplication and digest, then report test_error."
+      "re": /(?=[\s\S]*\bsizes\s*=\s*\[)(?=[\s\S]*\bages\s*=\s*\[)(?=[\s\S]*\bprices\s*=\s*\[)(?=[\s\S]*\bseed\s*=\s*\d)(?=[\s\S]*\btrain_share\s*=\s*\d)(?=[\s\S]*\bsteps\s*=\s*\d)(?=[\s\S]*\blr\s*=\s*\d)(?=[\s\S]*np\.zeros\s*\(\s*2\s*\))(?=[\s\S]*@\s*w\s*\+\s*b)(?=[\s\S]*X_train_s\.T\s*@\s*miss)(?=[\s\S]*\bmean\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Predict with matrix multiplication and w, then report test_error."
     }
   },
   {
@@ -112,11 +112,11 @@ export const PROJECTS3_ITEMS = [
       "tip": "Scale the new flat exactly as you scaled the train flats. Then the fitted weights mean the same thing.",
       "output": "test error: 3.06\nnew flat size 62, age 6\npredicted price: 140.9"
     },
-    "task": "Use the same {{n:14}} flats, seed {{n:7}} split, scaling and {{n:400}}-step fit from the previous lesson. Scale the new flat {{v:new_row}} with size {{n:65.0}} and age {{n:4.0}} using the training mean and spread, then predict its price using the scaled row, {{v:w}} and {{v:b}}. Print the test error, the new flat line and its predicted price: {{out:test error: 3.06\\nnew flat size 65, age 4\\npredicted price: 151.2}}",
+    "task": "Use the same flat arrays {{v:sizes}}, {{v:ages}}, {{v:prices}}, {{v:seed}} = {{n:7}}, {{v:train_share}} = {{n:0.75}}, {{v:steps}} = {{n:400}} and {{v:lr}} = {{n:0.1}}. Fit the line as in the previous lesson, then scale the new flat {{v:new_size}} = {{n:65.0}} and {{v:new_age}} = {{n:4.0}} with the training mean and spread. Predict its price with the scaled row, {{v:w}} and {{v:b}}. Print the test error, the new flat line and its predicted price rounded to {{n:1}} place: {{out:test error: 3.06\\nnew flat size 65, age 4\\npredicted price: 151.2}}.",
     "expected": "test error: 3.06\nnew flat size 65, age 4\npredicted price: 151.2",
-    "hint": "Scale new_row with mean and spread, then multiply by w and add b.",
+    "hint": "Set the flat arrays, seed, share, steps, lr, new_size and new_age, fit the line, scale the new row with the train mean and spread, predict with new_s @ w + b, then print the three lines.",
     "require": {
-      "re": /(?=[\s\S]*new_s\s*=\s*\(\s*new_row\s*-\s*mean\s*\)\s*\/\s*spread)(?=[\s\S]*new_s\s*@\s*w)/,
+      "re": /(?=[\s\S]*\bsizes\s*=\s*\[)(?=[\s\S]*\bages\s*=\s*\[)(?=[\s\S]*\bprices\s*=\s*\[)(?=[\s\S]*\bseed\s*=\s*\d)(?=[\s\S]*\btrain_share\s*=\s*\d)(?=[\s\S]*\bsteps\s*=\s*\d)(?=[\s\S]*\blr\s*=\s*\d)(?=[\s\S]*\bnew_size\s*=\s*\d)(?=[\s\S]*\bnew_age\s*=\s*\d)(?=[\s\S]*X_train_s\.T\s*@\s*miss)(?=[\s\S]*new_s\s*@\s*w\s*\+\s*b)(?=[\s\S]*print\s*\()/,
       "message": "Scale the new row with the train mean and spread, then predict with new_s @ w + b."
     }
   },
@@ -125,13 +125,13 @@ export const PROJECTS3_ITEMS = [
     "kind": "challenge",
     "title": "two loft prices from one fit",
     "intro": "Pick your own loft table, split it, train a line and predict prices for two new lofts.",
-    "task": "Start your own loft price project. Pick your own at least six rows with columns {{s:\"size\"}}, {{s:\"age\"}} and {{s:\"price\"}} for {{v:df}}. Save it to {{s:\"lofts.csv\"}} with {{fn:df.to_csv}} without the index and read it back with {{fn:pd.read_csv}}. Pick a seed, a training share, a learning rate and a step count; split with {{fn:rng.permutation}}, scale with the training mean and spread, and run gradient descent. Pick two new lofts to predict. Print the train and test row counts, final weights, bias, test error and both predicted prices.",
-    "expected": "",
+    "task": "Set {{v:sizes}} = [{{n:45.0}}, {{n:60.0}}, {{n:75.0}}, {{n:90.0}}, {{n:105.0}}, {{n:120.0}}], {{v:ages}} = [{{n:12.0}}, {{n:9.0}}, {{n:6.0}}, {{n:4.0}}, {{n:2.0}}, {{n:1.0}}], {{v:prices}} = [{{n:95.0}}, {{n:135.0}}, {{n:178.0}}, {{n:220.0}}, {{n:260.0}}, {{n:305.0}}], {{v:seed}} = {{n:5}}, {{v:train_share}} = {{n:0.75}}, {{v:steps}} = {{n:600}}, {{v:lr}} = {{n:0.01}}, {{v:new_rows}} = [[{{n:65.0}}, {{n:4.0}}], [{{n:85.0}}, {{n:3.0}}]] and {{v:filename}} = {{s:\"lofts.csv\"}}. Build {{v:df}} with columns {{s:\"size\"}}, {{s:\"age\"}} and {{s:\"price\"}}, save it to {{v:filename}} without the index, read it back, split with {{fn:rng.permutation}}, scale with the training mean and spread, and run gradient descent with {{s:\"@\"}} and {{fn:X_train_s.T}}. Predict the two new lofts and print the train and test row counts, final weights, bias, test error and both predicted prices: {{out:train rows: 4 test rows: 2\\nweights: [24.46, -22.2]\\nbias: 198.2\\ntest error: 165.4\\npredicted prices: [183.5, 221.2]}}.",
+    "expected": "train rows: 4 test rows: 2\nweights: [24.46, -22.2]\nbias: 198.2\ntest error: 165.4\npredicted prices: [183.5, 221.2]",
     "require": {
-      "re": /(?=[\s\S]*to_csv\s*\()(?=[\s\S]*read_csv\s*\()(?=[\s\S]*@\s*w)/,
+      "re": /(?=[\s\S]*\bsizes\s*=\s*\[)(?=[\s\S]*\bages\s*=\s*\[)(?=[\s\S]*\bprices\s*=\s*\[)(?=[\s\S]*\bseed\s*=\s*\d)(?=[\s\S]*\btrain_share\s*=\s*\d)(?=[\s\S]*\bsteps\s*=\s*\d)(?=[\s\S]*\blr\s*=\s*\d)(?=[\s\S]*\bnew_rows\s*=\s*\[)(?=[\s\S]*\bfilename\s*=\s*["'])(?=[\s\S]*to_csv\s*\(\s*filename)(?=[\s\S]*pd\.read_csv\s*\(\s*filename\s*\))(?=[\s\S]*rng\.permutation\s*\()(?=[\s\S]*@\s*w\s*\+\s*b)(?=[\s\S]*X_train_s\.T\s*@\s*miss)(?=[\s\S]*print\s*\()/,
       "message": "Write and read the CSV, run gradient descent with @, and predict your two new lofts."
     },
-    "open": true
+    "hint": "Set the loft arrays, seed, share, steps, lr, new rows and filename, save and read the CSV, split and scale, run the gradient loop with @ key and X_train_s.T, predict the new rows and print the five lines."
   },
   {
     "id": 6,
@@ -154,11 +154,11 @@ export const PROJECTS3_ITEMS = [
       "tip": "Each row is one message. The two count columns are the features, and the label is what we want to predict.",
       "output": "                        message  win  meeting label\n0                   win win win    3        0  spam\n1                       win win    2        0  spam\n2       win win win win meeting    4        1  spam\n3           win win win meeting    3        1  spam\n4               meeting meeting    0        2    ok\n5           win meeting meeting    1        2    ok\n6                       meeting    0        1    ok\n7   win meeting meeting meeting    1        3    ok\n8               win win win win    4        0  spam\n9                   win meeting    1        1    ok\n10      meeting meeting meeting    0        3    ok\n11          win meeting meeting    1        2    ok\nlabel\nok      7\nspam    5\nName: count, dtype: int64"
     },
-    "task": "Build a message table with {{n:4}} rows using the columns {{s:\"message\"}}, {{s:\"win\"}}, {{s:\"meeting\"}} and {{s:\"label\"}}. The rows are {{s:\"win win win\"}} with {{n:3}} wins, {{n:0}} meetings and label {{s:\"spam\"}}; {{s:\"win win\"}} with {{n:2}}, {{n:0}} and {{s:\"spam\"}}; {{s:\"meeting meeting\"}} with {{n:0}}, {{n:2}} and {{s:\"ok\"}}; and {{s:\"meeting\"}} with {{n:0}}, {{n:1}} and {{s:\"ok\"}}. Print the table and the counts of {{s:\"label\"}} with {{fn:value_counts}}: {{out:message win meeting label\\n0 win win win 3 0 spam\\n1 win win 2 0 spam\\n2 meeting meeting 0 2 ok\\n3 meeting 0 1 ok\\nlabel\\nspam 2\\nok 2\\nname: count, dtype: int64}}",
+    "task": "Set {{v:messages}} = [{{s:\"win win win\"}}, {{s:\"win win\"}}, {{s:\"meeting meeting\"}}, {{s:\"meeting\"}}], {{v:wins}} = [{{n:3}}, {{n:2}}, {{n:0}}, {{n:0}}], {{v:meetings}} = [{{n:0}}, {{n:0}}, {{n:2}}, {{n:1}}] and {{v:labels}} = [{{s:\"spam\"}}, {{s:\"spam\"}}, {{s:\"ok\"}}, {{s:\"ok\"}}]. Build the table with columns {{s:\"message\"}}, {{s:\"win\"}}, {{s:\"meeting\"}} and {{s:\"label\"}}. Print the table and the counts of {{s:\"label\"}} with {{fn:value_counts}}: {{out:message win meeting label\\n0 win win win 3 0 spam\\n1 win win 2 0 spam\\n2 meeting meeting 0 2 ok\\n3 meeting 0 1 ok\\nlabel\\nspam 2\\nok 2\\nname: count, dtype: int64}}.",
     "expected": "message win meeting label\n0 win win win 3 0 spam\n1 win win 2 0 spam\n2 meeting meeting 0 2 ok\n3 meeting 0 1 ok\nlabel\nspam 2\nok 2\nname: count, dtype: int64",
-    "hint": "Put the messages, counts and labels in one DataFrame, print it, then print df[\"label\"].value_counts().",
+    "hint": "Set messages, wins, meetings and labels, build the DataFrame with those four columns, print it, then print value_counts on the label column.",
     "require": {
-      "re": /(?=[\s\S]*DataFrame\s*\()(?=[\s\S]*value_counts\s*\(\s*\))/,
+      "re": /(?=[\s\S]*\bmessages\s*=\s*\[)(?=[\s\S]*\bwins\s*=\s*\[)(?=[\s\S]*\bmeetings\s*=\s*\[)(?=[\s\S]*\blabels\s*=\s*\[)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*value_counts\s*\(\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Build the table with pd.DataFrame() and count labels with value_counts()."
     }
   },
@@ -183,11 +183,11 @@ export const PROJECTS3_ITEMS = [
       "tip": "The last 4 messages are not used to learn the weights. Keep them for the accuracy check.",
       "output": "weights: [ 2.5 -1.5]"
     },
-    "task": "Use the {{n:12}} messages from the lesson demo. Set {{v:train}} to the first {{n:8}} rows and {{v:test}} to the last {{n:4}} rows. Compute {{v:spam_means}} and {{v:ok_means}} for {{s:\"win\"}} and {{s:\"meeting\"}} with {{fn:mean}}, set {{v:weights}} to the spam means minus the ok means with {{fn:np.array}}, and print the weights: {{out:weights: [ 2.5 -1.5]}}",
+    "task": "Set {{v:messages}}, {{v:wins}}, {{v:meetings}} and {{v:labels}} to the twelve demo rows, and set {{v:train_rows}} = {{n:8}}. Set {{v:train}} to the first {{v:train_rows}} rows and {{v:test}} to the rest. Compute {{v:spam_means}} and {{v:ok_means}} for {{s:\"win\"}} and {{s:\"meeting\"}} with {{fn:mean}}, set {{v:weights}} to the spam means minus the ok means with {{fn:np.array}}, and print the weights: {{out:weights: [ 2.5 -1.5]}}.",
     "expected": "weights: [ 2.5 -1.5]",
-    "hint": "Filter train by label, pick the two count columns, call .mean(), subtract, and print the weights.",
+    "hint": "Set the message rows and train_rows, build the table, take the mean counts for spam and ok on the training rows, subtract to get weights, then print weights.",
     "require": {
-      "re": /(?=[\s\S]*\.mean\s*\(\s*\))(?=[\s\S]*weights)/,
+      "re": /(?=[\s\S]*\bmessages\s*=\s*\[)(?=[\s\S]*\bwins\s*=\s*\[)(?=[\s\S]*\bmeetings\s*=\s*\[)(?=[\s\S]*\blabels\s*=\s*\[)(?=[\s\S]*\btrain_rows\s*=\s*\d)(?=[\s\S]*\.iloc\s*\[\s*:\s*train_rows\s*\])(?=[\s\S]*\.mean\s*\(\s*\))(?=[\s\S]*np\.array\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Take the mean counts for each label, then subtract to get weights."
     }
   },
@@ -212,11 +212,11 @@ export const PROJECTS3_ITEMS = [
       "tip": "The score is one number per message. Zero is the dividing line between the two labels.",
       "output": "scores: [10.   1.  -4.5 -0.5]\npredictions: ['spam' 'spam' 'ok' 'ok']\nactual:      ['spam' 'ok' 'ok' 'ok']"
     },
-    "task": "Use the {{n:12}} messages from the lesson demo with the first {{n:8}} for training and the last {{n:4}} for testing. Compute the word weights as in the previous lesson, build {{v:X_test}} from {{s:\"win\"}} and {{s:\"meeting\"}}, score the test rows with {{v:X_test}} multiplied by {{v:weights}}, and choose labels with {{fn:np.where}} so a score above {{n:0}} is {{s:\"spam\"}} and anything else is {{s:\"ok\"}}. Print the scores, predictions and actual labels: {{out:scores: [10. 1. -4.5 -0.5]\\npredictions: ['spam' 'spam' 'ok' 'ok']\\nactual: ['spam' 'ok' 'ok' 'ok']}}",
+    "task": "Use the same {{v:messages}}, {{v:wins}}, {{v:meetings}}, {{v:labels}} and {{v:train_rows}} = {{n:8}}. Compute the word weights as in the previous lesson, build {{v:X_test}} from {{s:\"win\"}} and {{s:\"meeting\"}}, score the test rows with {{v:X_test}} multiplied by {{v:weights}}, and choose labels with {{fn:np.where}} so a score above {{n:0}} is {{s:\"spam\"}} and anything else is {{s:\"ok\"}}. Print the scores, predictions and actual labels: {{out:scores: [10. 1. -4.5 -0.5]\\npredictions: ['spam' 'spam' 'ok' 'ok']\\nactual: ['spam' 'ok' 'ok' 'ok']}}.",
     "expected": "scores: [10. 1. -4.5 -0.5]\npredictions: ['spam' 'spam' 'ok' 'ok']\nactual: ['spam' 'ok' 'ok' 'ok']",
-    "hint": "Build X_test from the two count columns, multiply by weights, then use np.where(scores > 0, \"spam\", \"ok\").",
+    "hint": "Set the message rows and train_rows, fit the mean weights, build X_test, score with @ weights, pick labels with np.where(scores > 0, spam, ok), then print scores, predictions and actual.",
     "require": {
-      "re": /(?=[\s\S]*@\s*weights)(?=[\s\S]*np\.where\s*\()/,
+      "re": /(?=[\s\S]*\bmessages\s*=\s*\[)(?=[\s\S]*\bwins\s*=\s*\[)(?=[\s\S]*\bmeetings\s*=\s*\[)(?=[\s\S]*\blabels\s*=\s*\[)(?=[\s\S]*\btrain_rows\s*=\s*\d)(?=[\s\S]*@\s*weights)(?=[\s\S]*np\.where\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Score the test rows with matrix multiplication and weights, and pick labels with np.where()."
     }
   },
@@ -241,11 +241,11 @@ export const PROJECTS3_ITEMS = [
       "tip": "Accuracy is only measured on rows the model did not learn from. The new message is also unseen.",
       "output": "right: 3 of 4\naccuracy: 0.75\nnew message label: spam"
     },
-    "task": "Use the {{n:12}} messages from the lesson demo with the first {{n:8}} for training and the last {{n:4}} for testing. Fit the word weights, predict the test rows, count correct answers with {{fn:sum}}, and compute accuracy. Then score a new message with {{n:1.0}} {{s:\"win\"}} and {{n:3.0}} {{s:\"meeting\"}}, choosing {{s:\"spam\"}} when its score is above {{n:0}} and {{s:\"ok\"}} otherwise. Print the right count out of the test row count, the accuracy and the new message label: {{out:right: 3 of 4\\naccuracy: 0.75\\nnew message label: ok}}",
+    "task": "Use the same {{v:messages}}, {{v:wins}}, {{v:meetings}}, {{v:labels}} and {{v:train_rows}} = {{n:8}}. Fit the word weights, predict the test rows, count correct answers with {{fn:sum}}, and compute accuracy. Score a new message with {{v:new_win}} = {{n:1.0}} and {{v:new_meeting}} = {{n:3.0}}, choosing {{s:\"spam\"}} when its score is above {{n:0}} and {{s:\"ok\"}} otherwise. Print the right count out of the test row count, the accuracy and the new message label: {{out:right: 3 of 4\\naccuracy: 0.75\\nnew message label: ok}}.",
     "expected": "right: 3 of 4\naccuracy: 0.75\nnew message label: ok",
-    "hint": "Fit weights, predict test, count matches, print accuracy, then score the new counts with np.where and print its label.",
+    "hint": "Set the message rows, train_rows, new_win and new_meeting, fit the weights, predict test labels with np.where, count matches with .sum(), score the new row with @ weights, then print the three lines.",
     "require": {
-      "re": /(?=[\s\S]*right\s*=)(?=[\s\S]*\.sum\s*\(\s*\))(?=[\s\S]*np\.where\s*\()/,
+      "re": /(?=[\s\S]*\bmessages\s*=\s*\[)(?=[\s\S]*\bwins\s*=\s*\[)(?=[\s\S]*\bmeetings\s*=\s*\[)(?=[\s\S]*\blabels\s*=\s*\[)(?=[\s\S]*\btrain_rows\s*=\s*\d)(?=[\s\S]*\bnew_win\s*=\s*\d)(?=[\s\S]*\bnew_meeting\s*=\s*\d)(?=[\s\S]*@\s*weights)(?=[\s\S]*sum\s*\()(?=[\s\S]*np\.where\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Count matches with .sum(), divide by the test count, and label the new message with np.where()."
     }
   },
@@ -254,13 +254,13 @@ export const PROJECTS3_ITEMS = [
     "kind": "challenge",
     "title": "promo or inbox on new counts",
     "intro": "Pick your own messages table, learn label means and classify two new messages you choose.",
-    "task": "Pick your own table of {{n:10}} messages with columns {{s:\"sale\"}}, {{s:\"meeting\"}} and {{s:\"label\"}} for {{v:df}}. Use labels {{s:\"promo\"}} and {{s:\"inbox\"}}, with at least two of each label in the first seven rows. Use rows 1-7 for training and the last {{n:3}} for testing. Learn weights from the mean counts for each label, score the test rows with {{v:X_test}} multiplied by {{v:weights}}, and choose {{s:\"promo\"}} when a score is above {{n:0}}, otherwise {{s:\"inbox\"}}. Count right answers and accuracy. Classify two new messages with count pairs you choose. Print the weights, right count and test count, accuracy and both labels.",
-    "expected": "",
+    "task": "Set {{v:sale}} = [{{n:5}}, {{n:4}}, {{n:6}}, {{n:5}}, {{n:4}}, {{n:1}}, {{n:1}}, {{n:1}}, {{n:1}}, {{n:0}}], {{v:meeting}} = [{{n:0}}, {{n:1}}, {{n:0}}, {{n:0}}, {{n:1}}, {{n:4}}, {{n:3}}, {{n:4}}, {{n:5}}, {{n:5}}], {{v:labels}} = [{{s:\"promo\"}}, {{s:\"promo\"}}, {{s:\"promo\"}}, {{s:\"promo\"}}, {{s:\"promo\"}}, {{s:\"inbox\"}}, {{s:\"inbox\"}}, {{s:\"inbox\"}}, {{s:\"inbox\"}}, {{s:\"inbox\"}}], {{v:train_rows}} = {{n:7}} and {{v:new_rows}} = [[{{n:3.0}}, {{n:0.0}}], [{{n:1.0}}, {{n:2.0}}]]. Build {{v:df}} with columns {{s:\"sale\"}}, {{s:\"meeting\"}} and {{s:\"label\"}}, use the first {{v:train_rows}} rows for training and the rest for testing. Learn weights from the mean counts for {{s:\"promo\"}} and {{s:\"inbox\"}}, score the test rows with {{s:\"@\"}} and {{v:weights}}, and choose {{s:\"promo\"}} above {{n:0}}, otherwise {{s:\"inbox\"}}. Count right answers and accuracy, classify {{v:new_rows}}, and print the weights, right count and test count, accuracy and both labels: {{out:weights: [3.8, -3.1]\\nright: 3 of 3\\naccuracy: 1.0\\nnew labels: ['promo', 'inbox']}}.",
+    "expected": "weights: [3.8, -3.1]\nright: 3 of 3\naccuracy: 1.0\nnew labels: ['promo', 'inbox']",
     "require": {
-      "re": /(?=[\s\S]*train\s*=\s*df\.iloc\s*\[\s*:\s*7\s*\])(?=[\s\S]*@\s*weights)(?=[\s\S]*np\.where\s*\()/,
-      "message": "Use the first 7 rows as train, score with @ weights, and pick labels with np.where()."
+      "re": /(?=[\s\S]*\bsale\s*=\s*\[)(?=[\s\S]*\bmeeting\s*=\s*\[)(?=[\s\S]*\blabels\s*=\s*\[)(?=[\s\S]*\btrain_rows\s*=\s*\d)(?=[\s\S]*\bnew_rows\s*=\s*\[)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*\.iloc\s*\[\s*:\s*train_rows\s*\])(?=[\s\S]*\.mean\s*\(\s*\))(?=[\s\S]*@\s*weights)(?=[\s\S]*np\.where\s*\()(?=[\s\S]*sum\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Use the first train_rows as train, score with @ weights, and pick labels with np.where()."
     },
-    "open": true
+    "hint": "Set sale, meeting, labels, train_rows and new_rows, build the table, take label means on the training rows, subtract to get weights, score test and new rows with @ weights and np.where, then print the four lines."
   },
   {
     "id": 11,
@@ -283,11 +283,11 @@ export const PROJECTS3_ITEMS = [
       "tip": "There are 4 rows for each species. The two measurements are the features; the species is the label.",
       "output": "   species  petal_length  petal_width\n0    daisy           1.2         0.20\n1    daisy           1.4         0.30\n2    daisy           1.1         0.20\n3    daisy           1.3         0.25\n4     rose           3.8         1.10\n5     rose           4.0         1.30\n6     rose           3.6         1.00\n7     rose           4.2         1.20\n8    tulip           5.8         2.00\n9    tulip           6.0         2.20\n10   tulip           5.5         1.80\n11   tulip           6.2         2.10\nspecies\ndaisy    4\nrose     4\ntulip    4\nName: count, dtype: int64"
     },
-    "task": "Build a flower table with {{v:species}} values {{s:\"daisy\"}}, {{s:\"rose\"}} and {{s:\"tulip\"}}, {{v:petal_length}} values {{n:1.4}}, {{n:4.0}} and {{n:6.0}}, and {{v:petal_width}} values {{n:0.3}}, {{n:1.2}} and {{n:2.1}}. Print the table and the counts of {{s:\"species\"}} with {{fn:value_counts}}: {{out:species petal_length petal_width\\n0 daisy 1.4 0.3\\n1 rose 4.0 1.2\\n2 tulip 6.0 2.1\\nspecies\\ndaisy 1\\nrose 1\\ntulip 1\\nname: count, dtype: int64}}",
+    "task": "Set {{v:species}} = [{{s:\"daisy\"}}, {{s:\"rose\"}}, {{s:\"tulip\"}}], {{v:petal_length}} = [{{n:1.4}}, {{n:4.0}}, {{n:6.0}}] and {{v:petal_width}} = [{{n:0.3}}, {{n:1.2}}, {{n:2.1}}]. Build the flower table with columns {{s:\"species\"}}, {{s:\"petal_length\"}} and {{s:\"petal_width\"}}. Print the table and the counts of {{s:\"species\"}} with {{fn:value_counts}}: {{out:species petal length petal width\\n0 daisy 1.4 0.3\\n1 rose 4.0 1.2\\n2 tulip 6.0 2.1\\nspecies\\ndaisy 1\\nrose 1\\ntulip 1\\nname: count, dtype: int64}}.",
     "expected": "species petal_length petal_width\n0 daisy 1.4 0.3\n1 rose 4.0 1.2\n2 tulip 6.0 2.1\nspecies\ndaisy 1\nrose 1\ntulip 1\nname: count, dtype: int64",
-    "hint": "Put the three lists in a DataFrame, print the table, then print df[\"species\"].value_counts().",
+    "hint": "Set species, petal_length and petal_width, build the DataFrame with those three columns, print it, then print value_counts on species.",
     "require": {
-      "re": /(?=[\s\S]*DataFrame\s*\()(?=[\s\S]*value_counts\s*\(\s*\))/,
+      "re": /(?=[\s\S]*\bspecies\s*=\s*\[)(?=[\s\S]*\bpetal_length\s*=\s*\[)(?=[\s\S]*\bpetal_width\s*=\s*\[)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*value_counts\s*\(\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Build the table with pd.DataFrame() and count species with value_counts()."
     }
   },
@@ -312,11 +312,11 @@ export const PROJECTS3_ITEMS = [
       "tip": "k = 3 means three neighbours vote. The label that appears most often among those three wins.",
       "output": "predictions: ['daisy' 'rose' 'tulip']\nactual:      ['daisy' 'rose' 'tulip']"
     },
-    "task": "Use the {{n:12}} flowers from the lesson demo with columns {{s:\"species\"}}, {{s:\"petal_length\"}} and {{s:\"petal_width\"}}. Build {{v:X}} and {{v:dossier}}, use train rows {{n:0}}, {{n:1}}, {{n:2}}, {{n:4}}, {{n:5}}, {{n:6}}, {{n:8}}, {{n:9}}, {{n:10}} and test rows {{n:3}}, {{n:7}}, {{n:11}}, then predict with {{fn:knn_predict}} using {{n:3}} neighbours. Print the predictions and the actual labels: {{out:predictions: ['daisy' 'rose' 'tulip']\\nactual: ['daisy' 'rose' 'tulip']}}",
+    "task": "Set {{v:species}}, {{v:petal_length}} and {{v:petal_width}} to the twelve demo flowers, {{v:train_idx}} = [{{n:0}}, {{n:1}}, {{n:2}}, {{n:4}}, {{n:5}}, {{n:6}}, {{n:8}}, {{n:9}}, {{n:10}}], {{v:test_idx}} = [{{n:3}}, {{n:7}}, {{n:11}}] and {{v:k}} = {{n:3}}. Build {{v:X}} and {{v:y}}, define {{fn:knn_predict}} with distances along axis {{n:1}}, {{fn:np.argsort}} and a majority vote with {{fn:np.unique}}, then predict the test rows. Print the predictions and the actual labels: {{out:predictions: ['daisy' 'rose' 'tulip']\\nactual: ['daisy' 'rose' 'tulip']}}.",
     "expected": "predictions: ['daisy' 'rose' 'tulip']\nactual: ['daisy' 'rose' 'tulip']",
-    "hint": "Use the train and test row lists, sort the distances along axis 1, take the first 3, and vote with np.unique.",
+    "hint": "Set the flower columns, train_idx, test_idx and k, build X and y, define knn_predict using np.argsort on axis 1 and np.unique votes, then print predictions and actual labels.",
     "require": {
-      "re": /(?=[\s\S]*np\.argsort\s*\()(?=[\s\S]*axis\s*=\s*1)(?=[\s\S]*np\.unique\s*\()/,
+      "re": /(?=[\s\S]*\bspecies\s*=\s*\[)(?=[\s\S]*\bpetal_length\s*=\s*\[)(?=[\s\S]*\bpetal_width\s*=\s*\[)(?=[\s\S]*\btrain_idx\s*=\s*\[)(?=[\s\S]*\btest_idx\s*=\s*\[)(?=[\s\S]*\bk\s*=\s*\d)(?=[\s\S]*def knn_predict\s*\()(?=[\s\S]*np\.argsort\s*\([^)]*axis\s*=\s*1)(?=[\s\S]*np\.unique\s*\()(?=[\s\S]*argmax\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Use np.argsort along axis=1 for the 2D distances and np.unique() to count the 3 votes."
     }
   },
@@ -383,13 +383,13 @@ export const PROJECTS3_ITEMS = [
     "kind": "challenge",
     "title": "play Flower Detective",
     "intro": "Pick any three flower labels for the model to check. Each guess prints its answer and right or wrong, then your score, accuracy and win line.",
-    "task": "Change {{v:guesses}} to any three flower labels and press Run to play {{s:\"Flower Detective\"}}. Use the {{n:9}} train flowers, {{n:3}} nearest neighbours and {{fn:knn_predict}} to get each model answer, print whether each guess is right, then print the score, accuracy and {{s:\"you win!\"}} only when all three are right. Change {{v:guesses}} and run again to try for a perfect score.",
-    "expected": "",
-    "open": true,
+    "task": "Set the twelve flower rows in {{v:species}}, {{v:petal_length}} and {{v:petal_width}}, {{v:train_idx}} = [{{n:0}}, {{n:1}}, {{n:2}}, {{n:4}}, {{n:5}}, {{n:6}}, {{n:8}}, {{n:9}}, {{n:10}}], {{v:k}} = {{n:3}}, {{v:mystery}} = [[{{n:1.3}}, {{n:0.25}}], [{{n:3.9}}, {{n:1.15}}], [{{n:5.9}}, {{n:2.05}}]] and {{v:guesses}} = [{{s:\"daisy\"}}, {{s:\"rose\"}}, {{s:\"rose\"}}]. Use {{fn:knn_predict}} to get each model answer, print whether each guess is right, then print the score, accuracy and the result line for {{s:\"Flower Detective\"}}: {{out:mystery 1 [1.3, 0.25]: you said daisy, model says daisy, right\\nmystery 2 [3.9, 1.15]: you said rose, model says rose, right\\nmystery 3 [5.9, 2.05]: you said rose, model says tulip, wrong\\nscore: 2 of 3\\naccuracy: 0.67\\ntry again.}}.",
+    "expected": "mystery 1 [1.3, 0.25]: you said daisy, model says daisy, right\nmystery 2 [3.9, 1.15]: you said rose, model says rose, right\nmystery 3 [5.9, 2.05]: you said rose, model says tulip, wrong\nscore: 2 of 3\naccuracy: 0.67\ntry again.",
     "require": {
-      "re": /(?=[\s\S]*knn_predict\s*\()(?=[\s\S]*guesses\s*=)(?=[\s\S]*print\s*\()/,
+      "re": /(?=[\s\S]*\bspecies\s*=\s*\[)(?=[\s\S]*\bpetal_length\s*=\s*\[)(?=[\s\S]*\bpetal_width\s*=\s*\[)(?=[\s\S]*\btrain_idx\s*=\s*\[)(?=[\s\S]*\bk\s*=\s*\d)(?=[\s\S]*\bguesses\s*=\s*\[)(?=[\s\S]*\bmystery\s*=\s*\[)(?=[\s\S]*def knn_predict\s*\()(?=[\s\S]*np\.argsort\s*\([^)]*axis\s*=\s*1)(?=[\s\S]*np\.unique\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Keep the kNN vote and print the answer, score and result for your guesses."
-    }
+    },
+    "hint": "Set the flower rows, train_idx, k, mystery and guesses, define knn_predict with np.argsort and np.unique, loop over guesses to print each result, then print score, accuracy and the win or try again line."
   },
   {
     "id": 16,
@@ -441,11 +441,11 @@ export const PROJECTS3_ITEMS = [
       "tip": "The chart shows the trend. You can open the saved file and see the same line.",
       "output": "saved sales-line.png"
     },
-    "task": "Build the {{n:6}}-month sales table from the previous lesson: months {{n:1}} to {{n:6}} and sales {{n:50.0}}, {{n:55.0}}, {{n:53.0}}, {{n:62.0}}, {{n:68.0}} and {{n:70.0}}. Draw a line chart of {{s:\"sales\"}} against {{s:\"month\"}} with {{fn:plt.plot}}, label the axes and add the title {{s:\"Monthly sales\"}}, save it as {{s:\"sales-task.png\"}}, close the figure, and print the saved filename: {{out:saved sales-task.png}}",
+    "task": "Set {{v:months}} = [{{n:1}}, {{n:2}}, {{n:3}}, {{n:4}}, {{n:5}}, {{n:6}}], {{v:sales}} = [{{n:50.0}}, {{n:55.0}}, {{n:53.0}}, {{n:62.0}}, {{n:68.0}}, {{n:70.0}}] and {{v:filename}} = {{s:\"sales-task.png\"}}. Build the sales table with columns {{s:\"month\"}} and {{s:\"sales\"}}. Draw a line chart of {{s:\"sales\"}} against {{s:\"month\"}} with {{fn:plt.plot}}, label the axes, add the title {{s:\"Monthly sales\"}}, save it as {{v:filename}}, close the figure, and print the saved filename: {{out:saved sales-task.png}}.",
     "expected": "saved sales-task.png",
-    "hint": "Build the 6-month table, plot month against sales with labels and title, save sales-task.png, and close.",
+    "hint": "Set months, sales and filename, build the DataFrame, draw plt.plot(month, sales), add xlabel, ylabel and title, savefig(filename), close and print saved filename.",
     "require": {
-      "re": /(?=[\s\S]*plt\.plot\s*\()(?=[\s\S]*plt\.savefig\s*\()(?=[\s\S]*plt\.close\s*\(\s*\))/,
+      "re": /(?=[\s\S]*\bmonths\s*=\s*\[)(?=[\s\S]*\bsales\s*=\s*\[)(?=[\s\S]*\bfilename\s*=\s*["'])(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*plt\.plot\s*\()(?=[\s\S]*xlabel\s*\()(?=[\s\S]*ylabel\s*\()(?=[\s\S]*title\s*\()(?=[\s\S]*plt\.savefig\s*\(\s*filename\s*\))(?=[\s\S]*plt\.close\s*\([^)]*\))(?=[\s\S]*print\s*\()/,
       "message": "Draw with plt.plot(), save with plt.savefig(), and close with plt.close()."
     }
   },
@@ -512,13 +512,13 @@ export const PROJECTS3_ITEMS = [
     "kind": "challenge",
     "title": "two-week signup forecast",
     "intro": "Pick your own weekly signups, fit a line, forecast the next two weeks and save a chart.",
-    "task": "Pick your own weeks from {{n:1}} to at least {{n:6}} and your own signup counts for {{v:df}}. Fit a least-squares line, forecast the next two weeks and check whether each forecast reaches a target you choose. Draw the real signups and fitted line with a legend, save the chart as {{s:\"signups-fit.png\"}}, close it, and print the slope, intercept, both forecasts, whether each beats the target and the saved filename.",
-    "expected": "",
+    "task": "Set {{v:weeks}} = [{{n:1}}, {{n:2}}, {{n:3}}, {{n:4}}, {{n:5}}, {{n:6}}, {{n:7}}, {{n:8}}], {{v:signups}} = [{{n:20.0}}, {{n:24.0}}, {{n:23.0}}, {{n:29.0}}, {{n:32.0}}, {{n:36.0}}, {{n:39.0}}, {{n:44.0}}], {{v:target}} = {{n:45.0}} and {{v:filename}} = {{s:\"signups-fit.png\"}}. Build {{v:df}} with columns {{s:\"week\"}} and {{s:\"signups\"}}. Fit a least-squares line, forecast the next two weeks and check whether each forecast reaches {{v:target}}. Draw the real signups and fitted line with a legend, save the chart as {{v:filename}}, close it, and print the slope, intercept, both forecasts, whether each beats the target and the saved filename: {{out:slope: 3.39\\nintercept: 15.61\\nforecast week 9: 46.1\\nforecast week 10: 49.5\\nbeats target: true true\\nsaved signups-fit.png}}.",
+    "expected": "slope: 3.39\nintercept: 15.61\nforecast week 9: 46.1\nforecast week 10: 49.5\nbeats target: true true\nsaved signups-fit.png",
     "require": {
-      "re": /(?=[\s\S]*slope\s*=)(?=[\s\S]*savefig\s*\()(?=[\s\S]*plt\.legend\s*\()/,
+      "re": /(?=[\s\S]*\bweeks\s*=\s*\[)(?=[\s\S]*\bsignups\s*=\s*\[)(?=[\s\S]*\btarget\s*=\s*\d)(?=[\s\S]*\bfilename\s*=\s*["'])(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*(?:np\.polyfit\s*\(|np\.sum\s*\())(?=[\s\S]*\bslope\b)(?=[\s\S]*\bintercept\b)(?=[\s\S]*>=)(?=[\s\S]*plt\.plot\s*\()(?=[\s\S]*legend\s*\()(?=[\s\S]*plt\.savefig\s*\(\s*filename\s*\))(?=[\s\S]*plt\.close\s*\([^)]*\))(?=[\s\S]*print\s*\()/,
       "message": "Fit the line, forecast your next two weeks, and save the chart with a legend."
     },
-    "open": true
+    "hint": "Set weeks, signups, target and filename, fit with np.polyfit, forecast next_week and next_week + 1, compare with target using >=, plot real and fitted lines with labels and legend, savefig(filename), close and print the report lines."
   },
   {
     "id": 21,
@@ -541,11 +541,11 @@ export const PROJECTS3_ITEMS = [
       "tip": "An empty cell in a CSV becomes NaN in Pandas. isna() marks each missing value as True.",
       "output": "           day month  temp\n0   2026-01-03   Jan   4.5\n1   2026-01-07   Jan   NaN\n2   2026-01-12   Jan   7.0\n3   2026-01-18   Jan   2.0\n4   2026-01-24   Jan   6.0\n5   2026-01-29   Jan   5.5\n6   2026-02-02   Feb   8.0\n7   2026-02-06   Feb   NaN\n8   2026-02-11   Feb  10.5\n9   2026-02-15   Feb   9.0\n10  2026-02-19   Feb   7.5\n11  2026-02-25   Feb  11.0\nrows: 12\nmissing temps: 2"
     },
-    "task": "Use the {{n:12}}-day weather table from the lesson demo with columns {{s:\"day\"}}, {{s:\"month\"}} and {{s:\"temp\"}}, including the two missing temperatures. Save it to {{s:\"weather.csv\"}} with {{fn:df.to_csv}} without the index, read it back with {{fn:pd.read_csv}}, and print the row count, the missing temperature count, the missing January count and the missing February count using {{fn:isna}}: {{out:rows: 12\\nmissing temps: 2\\nmissing jan: 1\\nmissing feb: 1}}",
+    "task": "Set {{v:day}}, {{v:month}} and {{v:temp}} to the twelve weather rows, with the two missing temperatures. Build {{v:df}} with columns {{s:\"day\"}}, {{s:\"month\"}} and {{s:\"temp\"}}, save it to {{s:\"weather.csv\"}} without the index, read it back with {{fn:pd.read_csv}}, and print the row count, the missing temperature count, the missing January count and the missing February count using {{fn:isna}}: {{out:rows: 12\\nmissing temps: 2\\nmissing jan: 1\\nmissing feb: 1}}.",
     "expected": "rows: 12\nmissing temps: 2\nmissing jan: 1\nmissing feb: 1",
-    "hint": "Write weather.csv with to_csv and no index, read it back, and count missing temperatures with isna().sum().",
+    "hint": "Set day, month and temp, build the table, write weather.csv with to_csv(index=False), read it with read_csv, then print row count and the three isna sums.",
     "require": {
-      "re": /(?=[\s\S]*to_csv\s*\()(?=[\s\S]*read_csv\s*\()(?=[\s\S]*isna\s*\(\s*\))/,
+      "re": /(?=[\s\S]*\bday\s*=\s*\[)(?=[\s\S]*\bmonth\s*=\s*\[)(?=[\s\S]*\btemp\s*=\s*\[)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*to_csv\s*\(\s*["']weather\.csv["'])(?=[\s\S]*pd\.read_csv\s*\(\s*["']weather\.csv["']\s*\))(?=[\s\S]*isna\s*\(\s*\))(?=[\s\S]*sum\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Write and read weather.csv, then count missing temperatures with isna()."
     }
   },
@@ -570,11 +570,11 @@ export const PROJECTS3_ITEMS = [
       "tip": "fillna() puts one value into every missing spot. The mean uses the temperatures that are present.",
       "output": "mean fill: 7.1\nmissing after: 0\n           day month  temp\n0   2026-01-03   Jan   4.5\n1   2026-01-07   Jan   7.1\n2   2026-01-12   Jan   7.0\n3   2026-01-18   Jan   2.0\n4   2026-01-24   Jan   6.0\n5   2026-01-29   Jan   5.5\n6   2026-02-02   Feb   8.0\n7   2026-02-06   Feb   7.1\n8   2026-02-11   Feb  10.5\n9   2026-02-15   Feb   9.0\n10  2026-02-19   Feb   7.5\n11  2026-02-25   Feb  11.0"
     },
-    "task": "Use the {{n:12}}-day weather table from the lesson demo saved as {{s:\"weather.csv\"}}. Compute {{v:mean_temp}} from {{s:\"temp\"}} with {{fn:mean}} and fill the missing temperatures with {{fn:fillna}}. Print the mean used, the missing count after filling, the January row count and the February row count: {{out:mean fill: 7.1\\nmissing after: 0\\njan rows: 6\\nfeb rows: 6}}",
+    "task": "Set {{v:day}}, {{v:month}} and {{v:temp}} to the twelve weather rows, with the two missing temperatures, and save and read {{s:\"weather.csv\"}}. Compute {{v:mean_temp}} from {{s:\"temp\"}} with {{fn:mean}} and fill the missing temperatures with {{fn:fillna}}. Print the mean used rounded to {{n:2}} places, the missing count after filling, the January row count and the February row count: {{out:mean fill: 7.1\\nmissing after: 0\\njan rows: 6\\nfeb rows: 6}}.",
     "expected": "mean fill: 7.1\nmissing after: 0\njan rows: 6\nfeb rows: 6",
-    "hint": "Compute mean_temp from the temp column, fill missing values with it, and print the four summary lines.",
+    "hint": "Set day, month and temp, write and read weather.csv, compute mean_temp with .mean(), fill missing values with fillna(mean_temp), then print the four lines.",
     "require": {
-      "re": /(?=[\s\S]*\.mean\s*\(\s*\))(?=[\s\S]*fillna\s*\()/,
+      "re": /(?=[\s\S]*\bday\s*=\s*\[)(?=[\s\S]*\bmonth\s*=\s*\[)(?=[\s\S]*\btemp\s*=\s*\[)(?=[\s\S]*to_csv\s*\(\s*["']weather\.csv["'])(?=[\s\S]*pd\.read_csv\s*\(\s*["']weather\.csv["']\s*\))(?=[\s\S]*\.mean\s*\(\s*\))(?=[\s\S]*fillna\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Get the mean temperature and fill missing values with fillna()."
     }
   },
@@ -599,11 +599,11 @@ export const PROJECTS3_ITEMS = [
       "tip": "The monthly means tell you which month was warmer. The histogram shows the spread of all the daily temperatures.",
       "output": "Jan mean: 5.35\nFeb mean: 8.85\nbins: 5\nsaved weather-hist.png"
     },
-    "task": "Use the {{n:12}}-day weather table from the lesson demo saved as {{s:\"weather.csv\"}} and fill missing temperatures with the column mean. Compute monthly means with {{fn:df.groupby}} and print the January and February means. Draw a histogram of {{s:\"temp\"}} with {{n:5}} bins using {{fn:plt.hist}}, save it as {{s:\"weather-task-hist.png\"}}, close the figure, and print the bin count and saved filename: {{out:jan mean: 5.35\\nfeb mean: 8.85\\nbins: 5\\nsaved weather-task-hist.png}}",
+    "task": "Set {{v:day}}, {{v:month}} and {{v:temp}} to the twelve weather rows, {{v:bins}} = {{n:5}} and {{v:filename}} = {{s:\"weather-task-hist.png\"}}. Save and read {{s:\"weather.csv\"}}, fill missing temperatures with the column mean, compute monthly means with {{fn:df.groupby}}, and print the January and February means rounded to {{n:2}} places. Draw a histogram of {{s:\"temp\"}} with {{v:bins}} bins using {{fn:plt.hist}}, save it as {{v:filename}}, close the figure, and print the bin count and saved filename: {{out:jan mean: 5.35\\nfeb mean: 8.85\\nbins: 5\\nsaved weather-task-hist.png}}.",
     "expected": "jan mean: 5.35\nfeb mean: 8.85\nbins: 5\nsaved weather-task-hist.png",
-    "hint": "Clean the table, print the two monthly means from groupby, then draw and save a 5-bin histogram.",
+    "hint": "Set the weather columns, bins and filename, write and read weather.csv, fill missing temps with mean, groupby month for means, print Jan and Feb means, draw plt.hist with bins, savefig(filename), close and print bins and saved filename.",
     "require": {
-      "re": /(?=[\s\S]*groupby\s*\(\s*"month"\s*\))(?=[\s\S]*plt\.hist\s*\()(?=[\s\S]*plt\.savefig\s*\()/,
+      "re": /(?=[\s\S]*\bday\s*=\s*\[)(?=[\s\S]*\bmonth\s*=\s*\[)(?=[\s\S]*\btemp\s*=\s*\[)(?=[\s\S]*\bbins\s*=\s*\d)(?=[\s\S]*\bfilename\s*=\s*["'])(?=[\s\S]*to_csv\s*\(\s*["']weather\.csv["'])(?=[\s\S]*pd\.read_csv\s*\(\s*["']weather\.csv["']\s*\))(?=[\s\S]*fillna\s*\()(?=[\s\S]*groupby\s*\()(?=[\s\S]*plt\.hist\s*\([^)]*bins\s*=\s*bins)(?=[\s\S]*plt\.savefig\s*\(\s*filename\s*\))(?=[\s\S]*plt\.close\s*\([^)]*\))(?=[\s\S]*print\s*\()/,
       "message": "Use groupby on month for monthly means and plt.hist() for the histogram."
     }
   },
@@ -628,11 +628,11 @@ export const PROJECTS3_ITEMS = [
       "tip": "A summary tells the reader the main result in a few words. The saved text file keeps that result.",
       "output": "January mean 5.35 C, February mean 8.85 C. Hottest: 2026-02-25 at 11.0 C. Coldest: 2026-01-18 at 2.0 C.\nsaved weather-report.txt"
     },
-    "task": "Use the {{n:12}}-day weather table from the lesson demo saved as {{s:\"weather.csv\"}} and fill missing temperatures with the column mean. Compute monthly means with {{fn:df.groupby}}, find the hottest and coldest rows with {{fn:sort_values}} and {{fn:iloc}}, and build a summary sentence with January mean, February mean, hottest day and temperature, and coldest day and temperature. Print the summary, save it to {{s:\"weather-task-report.txt\"}} with {{fn:f.write}}, and print the saved filename: {{out:january mean 5.35 c, february mean 8.85 c. hottest: 2026-02-25 at 11.0 c. coldest: 2026-01-18 at 2.0 c.\\nsaved weather-task-report.txt}}",
+    "task": "Set {{v:day}}, {{v:month}} and {{v:temp}} to the twelve weather rows and {{v:filename}} = {{s:\"weather-task-report.txt\"}}. Save and read {{s:\"weather.csv\"}}, fill missing temperatures with the column mean, compute monthly means with {{fn:df.groupby}}, and find the hottest and coldest rows with {{fn:sort_values}} and {{fn:iloc}}. Build a summary sentence with January mean, February mean, hottest day and temperature, and coldest day and temperature. Print the summary, save it to {{v:filename}} with {{fn:f.write}}, and print the saved filename: {{out:january mean 5.35 c, february mean 8.85 c. hottest: 2026-02-25 at 11.0 c. coldest: 2026-01-18 at 2.0 c.\\nsaved weather-task-report.txt}}.",
     "expected": "january mean 5.35 c, february mean 8.85 c. hottest: 2026-02-25 at 11.0 c. coldest: 2026-01-18 at 2.0 c.\nsaved weather-task-report.txt",
-    "hint": "Clean the table, get monthly means, sort by temp both ways, build the summary f-string, print it, and write it to the report file.",
+    "hint": "Set the weather columns and filename, clean and group the table, sort for hottest and coldest with .iloc[0], build the summary, print it, write it with f.write in a with open block, and print saved filename.",
     "require": {
-      "re": /(?=[\s\S]*sort_values\s*\(\s*"temp")(?=[\s\S]*\.iloc\s*\[\s*0\s*\])(?=[\s\S]*f\.write\s*\()/,
+      "re": /(?=[\s\S]*\bday\s*=\s*\[)(?=[\s\S]*\bmonth\s*=\s*\[)(?=[\s\S]*\btemp\s*=\s*\[)(?=[\s\S]*\bfilename\s*=\s*["'])(?=[\s\S]*to_csv\s*\(\s*["']weather\.csv["'])(?=[\s\S]*pd\.read_csv\s*\(\s*["']weather\.csv["']\s*\))(?=[\s\S]*fillna\s*\()(?=[\s\S]*groupby\s*\()(?=[\s\S]*sort_values\s*\()(?=[\s\S]*\.iloc\s*\[\s*0\s*\])(?=[\s\S]*open\s*\(\s*filename)(?=[\s\S]*\.write\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Find hottest and coldest with sort_values() and .iloc[0], then save the summary with f.write()."
     }
   },
@@ -641,13 +641,13 @@ export const PROJECTS3_ITEMS = [
     "kind": "challenge",
     "title": "rainfall month report with a hist",
     "intro": "Pick your own days and rain values, save and reload the table, fill gaps and report the two monthly means.",
-    "task": "Pick your own eight days in two months with your own rain values, including at least one missing value. Use the month labels {{s:\"Apr\"}} and {{s:\"May\"}} with four rows each. Save the table to {{s:\"rain-challenge.csv\"}} with {{fn:df.to_csv}} without the index and read it back. Fill the missing rain with the column mean, compute monthly means with {{fn:df.groupby}} and print both month means. Find the wettest and driest rows with {{fn:sort_values}} and {{fn:iloc}}, then print a summary with both means and each day with its rain. Count days above the overall mean, draw a histogram of {{s:\"rain\"}} with {{n:4}} bins, save it as {{s:\"rain-challenge.png\"}}, close it, and print the count and saved filename.",
-    "expected": "",
+    "task": "Set {{v:days}}, {{v:months}} and {{v:rain}} to the eight rainy-day rows, with {{v:missing_index}} = {{n:1}} marking one missing value, {{v:bins}} = {{n:4}} and {{v:filename}} = {{s:\"rain-challenge.png\"}}. Set rain[missing_index] to {{fn:np.nan}}. Build {{v:df}} with columns {{s:\"day\"}}, {{s:\"month\"}} and {{s:\"rain\"}}, save it to {{s:\"rain-challenge.csv\"}} without the index and read it back. Fill missing rain with the column mean, compute monthly means with {{fn:df.groupby}}, find the wettest and driest rows with {{fn:sort_values}} and {{fn:iloc}}, and count days above the overall mean. Draw a histogram of {{s:\"rain\"}} with {{v:bins}} bins, save it as {{v:filename}}, close it, and print both monthly means, the wettest and driest lines, the count and saved filename: {{out:apr mean: 4.06\\nmay mean: 3.0\\nwettest: 2026-05-10 6.0\\ndriest: 2026-05-17 0.5\\nabove mean: 3\\nsaved rain-challenge.png}}.",
+    "expected": "apr mean: 4.06\nmay mean: 3.0\nwettest: 2026-05-10 6.0\ndriest: 2026-05-17 0.5\nabove mean: 3\nsaved rain-challenge.png",
     "require": {
-      "re": /(?=[\s\S]*fillna\s*\()(?=[\s\S]*groupby\s*\(\s*[\"']month[\"']\s*\))(?=[\s\S]*plt\.hist\s*\()(?=[\s\S]*plt\.savefig\s*\()/,
+      "re": /(?=[\s\S]*\bdays\s*=\s*\[)(?=[\s\S]*\bmonths\s*=\s*\[)(?=[\s\S]*\brain\s*=\s*\[)(?=[\s\S]*\bmissing_index\s*=\s*\d)(?=[\s\S]*\bbins\s*=\s*\d)(?=[\s\S]*\bfilename\s*=\s*["'])(?=[\s\S]*rain\s*\[\s*missing_index\s*\]\s*=\s*np\.nan)(?=[\s\S]*to_csv\s*\(\s*["']rain-challenge\.csv["'])(?=[\s\S]*pd\.read_csv\s*\(\s*["']rain-challenge\.csv["']\s*\))(?=[\s\S]*\.mean\s*\(\s*\))(?=[\s\S]*fillna\s*\()(?=[\s\S]*groupby\s*\()(?=[\s\S]*sort_values\s*\()(?=[\s\S]*plt\.hist\s*\([^)]*bins\s*=\s*bins)(?=[\s\S]*plt\.savefig\s*\(\s*filename\s*\))(?=[\s\S]*plt\.close\s*\([^)]*\))(?=[\s\S]*print\s*\()/,
       "message": "Clean with fillna(), use groupby on month for means, and save the histogram with plt.hist() and plt.savefig()."
     },
-    "open": true
+    "hint": "Set days, months, rain, missing_index, bins and filename, set rain[missing_index] = np.nan, build and round-trip the CSV, fill with mean, groupby month, sort for wettest and driest, draw plt.hist with bins, savefig(filename), close, then print the six lines."
   },
   {
     "id": 26,
@@ -699,11 +699,11 @@ export const PROJECTS3_ITEMS = [
       "tip": "tolist() turns a NumPy array into a plain list, so json.dump() can write it into the file.",
       "output": "accuracy: 1.0\nk: 3\nrows: 9\nsaved flower-model.json"
     },
-    "task": "Use the {{n:12}} flowers from the lesson demo with {{n:3}} nearest neighbours. Train and predict, compute the accuracy, build a model dictionary with keys {{s:\"k\"}}, {{s:\"train_X\"}}, {{s:\"train_y\"}} and {{s:\"accuracy\"}}, and save it to {{s:\"flower-model.json\"}} with {{fn:json.dump}}. Convert the arrays with {{fn:tolist}} and print the accuracy, k, training row count and saved filename: {{out:accuracy: 1.0\\nk: 3\\nrows: 9\\nsaved flower-model.json}}",
+    "task": "Set the twelve flower rows in {{v:species}}, {{v:petal_length}} and {{v:petal_width}}, {{v:train_idx}} = [{{n:0}}, {{n:1}}, {{n:2}}, {{n:4}}, {{n:5}}, {{n:6}}, {{n:8}}, {{n:9}}, {{n:10}}], {{v:test_idx}} = [{{n:3}}, {{n:7}}, {{n:11}}], {{v:k}} = {{n:3}} and {{v:filename}} = {{s:\"flower-model.json\"}}. Train and predict with {{fn:knn_predict}}, compute the accuracy, build a model dictionary with keys {{s:\"k\"}}, {{s:\"train_X\"}}, {{s:\"train_y\"}} and {{s:\"accuracy\"}}, and save it to {{v:filename}} with {{fn:json.dump}}. Convert the arrays with {{fn:tolist}} and print the accuracy, k, training row count and saved filename: {{out:accuracy: 1.0\\nk: 3\\nrows: 9\\nsaved flower-model.json}}.",
     "expected": "accuracy: 1.0\nk: 3\nrows: 9\nsaved flower-model.json",
-    "hint": "Train the flower model, make the dictionary with k and the two lists, then open flower-model.json and json.dump(model, f).",
+    "hint": "Set the flower columns, train_idx, test_idx, k and filename, train with knn_predict, compute accuracy, build the model dict with tolist arrays, save with json.dump, then print accuracy, k, rows and saved filename.",
     "require": {
-      "re": /(?=[\s\S]*json\.dump\s*\()(?=[\s\S]*\.tolist\s*\(\s*\))/,
+      "re": /(?=[\s\S]*\bspecies\s*=\s*\[)(?=[\s\S]*\bpetal_length\s*=\s*\[)(?=[\s\S]*\bpetal_width\s*=\s*\[)(?=[\s\S]*\btrain_idx\s*=\s*\[)(?=[\s\S]*\btest_idx\s*=\s*\[)(?=[\s\S]*\bk\s*=\s*\d)(?=[\s\S]*\bfilename\s*=\s*["'])(?=[\s\S]*def knn_predict\s*\()(?=[\s\S]*np\.argsort\s*\([^)]*axis\s*=\s*1)(?=[\s\S]*np\.unique\s*\()(?=[\s\S]*tolist\s*\()(?=[\s\S]*json\.dump\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Save the dict with json.dump() and convert the arrays with .tolist()."
     }
   },
@@ -757,26 +757,25 @@ export const PROJECTS3_ITEMS = [
       "tip": "The predictions use only the numbers stored in flower-model.json and the three new rows.",
       "output": "loaded k: 3\n[1.4, 0.3] -> daisy\n[4.1, 1.2] -> rose\n[5.9, 2.0] -> tulip"
     },
-    "task": "Use the {{n:3}}-neighbour flower model from the lesson demo. Train it, save it to {{s:\"flower-model.json\"}} with {{fn:json.dump}}, then load it with {{fn:json.load}} and predict labels for three new flowers of your own choice with two features each. Print the loaded neighbour count and each new flower with its predicted label.",
-    "expected": "",
-    "hint": "Save the model, define a function that loads the file and runs the k = 3 vote, then predict your three new rows and print each row with its label.",
+    "task": "Set the twelve flower rows in {{v:species}}, {{v:petal_length}} and {{v:petal_width}}, {{v:train_idx}} = [{{n:0}}, {{n:1}}, {{n:2}}, {{n:4}}, {{n:5}}, {{n:6}}, {{n:8}}, {{n:9}}, {{n:10}}], {{v:test_idx}} = [{{n:3}}, {{n:7}}, {{n:11}}], {{v:k}} = {{n:3}}, {{v:filename}} = {{s:\"flower-model.json\"}} and {{v:new_rows}} = [[{{n:1.4}}, {{n:0.3}}], [{{n:4.1}}, {{n:1.2}}], [{{n:5.9}}, {{n:2.0}}]]. Train the {{v:k}}-neighbour flower model with {{fn:knn_predict}}, save it to {{v:filename}} with {{fn:json.dump}}, then load it with {{fn:json.load}} and predict labels for {{v:new_rows}}. Print the loaded neighbour count and each new flower with its predicted label: {{out:loaded k: 3\\n[1.4, 0.3] -> daisy\\n[4.1, 1.2] -> rose\\n[5.9, 2.0] -> tulip}}.",
+    "expected": "loaded k: 3\n[1.4, 0.3] -> daisy\n[4.1, 1.2] -> rose\n[5.9, 2.0] -> tulip",
+    "hint": "Set the flower columns, indices, k, filename and new_rows, train with knn_predict, save the model dict with json.dump, load it with json.load, predict new_rows with knn_predict, then print loaded k and each row to label line.",
     "require": {
-      "re": /(?=[\s\S]*json\.dump\s*\()(?=[\s\S]*json\.load\s*\()(?=[\s\S]*np\.argsort\s*\()(?=[\s\S]*print\s*\()/,
+      "re": /(?=[\s\S]*\bspecies\s*=\s*\[)(?=[\s\S]*\bpetal_length\s*=\s*\[)(?=[\s\S]*\bpetal_width\s*=\s*\[)(?=[\s\S]*\btrain_idx\s*=\s*\[)(?=[\s\S]*\btest_idx\s*=\s*\[)(?=[\s\S]*\bk\s*=\s*\d)(?=[\s\S]*\bfilename\s*=\s*["'])(?=[\s\S]*\bnew_rows\s*=\s*\[)(?=[\s\S]*def knn_predict\s*\()(?=[\s\S]*np\.argsort\s*\([^)]*axis\s*=\s*1)(?=[\s\S]*json\.dump\s*\()(?=[\s\S]*json\.load\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Save with json.dump, load with json.load, predict with np.argsort, and print the results."
-    },
-    "open": true
+    }
   },
   {
     "id": 30,
     "kind": "exit",
     "title": "toolkit report on fresh tables",
-    "task": "Build your own projects III report from tables you design. Flats: pick your own four rows of size, age and price; save and read {{s:\"lofts-final.csv\"}} with {{fn:df.to_csv}} and {{fn:pd.read_csv}} and print the row count. Train on your first three rows with scaling and gradient descent using a learning rate and step count you choose, print the flat weights and the price for a loft you choose. Flowers: pick your own six flowers with species, petal_length and petal_width; use four rows for training and two for testing with {{n:3}} neighbours. Print the accuracy and the label for a new flower you choose. Save k, train_X, train_y and accuracy to {{s:\"toolbox-model.json\"}} with {{fn:json.dump}}, load it with {{fn:json.load}} and print the loaded k. Months: pick your own six months and sales; fit a line and print the slope and the forecast for the next month. Weather: pick your own six days in two months with some missing temperatures; fill missing values with the mean, print both month means, save a 4-bin histogram as {{s:\"weather-final.png\"}}, print it and {{s:\"projects complete\"}}.",
-    "expected": "",
+    "task": "Build the full report. Set {{v:flat_size}} = [{{n:45.0}}, {{n:60.0}}, {{n:75.0}}, {{n:90.0}}], {{v:flat_age}} = [{{n:10.0}}, {{n:5.0}}, {{n:2.0}}, {{n:1.0}}], {{v:flat_price}} = [{{n:95.0}}, {{n:140.0}}, {{n:178.0}}, {{n:210.0}}], {{v:flat_new}} = [{{n:65.0}}, {{n:4.0}}], {{v:lr}} = {{n:0.02}}, {{v:steps}} = {{n:500}} and {{v:flat_filename}} = {{s:\"lofts-final.csv\"}}. Save and read the flat CSV, print its row count, train on the first three rows with scaling and gradient descent using {{s:\"@\"}} and {{v:lr}}, and print the flat weights and price for {{v:flat_new}}. Set {{v:flower_species}} = [{{s:\"daisy\"}}, {{s:\"daisy\"}}, {{s:\"daisy\"}}, {{s:\"rose\"}}, {{s:\"rose\"}}, {{s:\"rose\"}}], {{v:petal_length}} = [{{n:1.2}}, {{n:1.4}}, {{n:1.1}}, {{n:3.9}}, {{n:4.1}}, {{n:4.0}}], {{v:petal_width}} = [{{n:0.2}}, {{n:0.3}}, {{n:0.2}}, {{n:1.1}}, {{n:1.2}}, {{n:1.0}}], {{v:train_idx}} = [{{n:0}}, {{n:1}}, {{n:3}}, {{n:4}}], {{v:test_idx}} = [{{n:2}}, {{n:5}}], {{v:k}} = {{n:3}}, {{v:new_flower}} = [{{n:2.0}}, {{n:0.5}}] and {{v:model_filename}} = {{s:\"toolbox-model.json\"}}. Train the flower model with {{fn:knn_predict}}, print the accuracy and the label for {{v:new_flower}}, save k, train features, train labels and accuracy to {{v:model_filename}}, load it and print the loaded k. Set {{v:months}} = [{{n:1}}, {{n:2}}, {{n:3}}, {{n:4}}, {{n:5}}, {{n:6}}] and {{v:sales}} = [{{n:50.0}}, {{n:55.0}}, {{n:53.0}}, {{n:62.0}}, {{n:68.0}}, {{n:70.0}}], fit a line and print the slope and next-month forecast. Set {{v:weather_day}}, {{v:weather_month}} and {{v:weather_temp}} with missing temperatures at {{v:missing_one}} = {{n:1}} and {{v:missing_two}} = {{n:4}}, {{v:bins}} = {{n:4}} and {{v:weather_filename}} = {{s:\"weather-final.png\"}}. Fill missing values with the mean, print both month means, save a histogram with {{v:bins}} bins, close it, print the saved filename and {{s:\"projects complete\"}}: {{out:flat rows: 4\\nflat weights: [18.01, -15.99]\\nflat price: 153.1\\nflower accuracy: 1.0\\nnew flower: daisy\\nloaded k: 3\\nmonth slope: 4.23\\nnext forecast: 74.5\\njan mean: 5.67\\nfeb mean: 8.33\\nsaved weather-final.png\\nprojects complete}}.",
+    "expected": "flat rows: 4\nflat weights: [18.01, -15.99]\nflat price: 153.1\nflower accuracy: 1.0\nnew flower: daisy\nloaded k: 3\nmonth slope: 4.23\nnext forecast: 74.5\njan mean: 5.67\nfeb mean: 8.33\nsaved weather-final.png\nprojects complete",
     "require": {
-      "re": /(?=[\s\S]*to_csv\s*\()(?=[\s\S]*read_csv\s*\()(?=[\s\S]*@\s*w)(?=[\s\S]*np\.argsort\s*\()(?=[\s\S]*fillna\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*json\.dump\s*\()(?=[\s\S]*json\.load\s*\()/,
+      "re": /(?=[\s\S]*\bflat_size\s*=\s*\[)(?=[\s\S]*\bflat_age\s*=\s*\[)(?=[\s\S]*\bflat_price\s*=\s*\[)(?=[\s\S]*\bflat_new\s*=\s*\[)(?=[\s\S]*\blr\s*=\s*\d)(?=[\s\S]*\bsteps\s*=\s*\d)(?=[\s\S]*\bflat_filename\s*=\s*["'])(?=[\s\S]*\bflower_species\s*=\s*\[)(?=[\s\S]*\bpetal_length\s*=\s*\[)(?=[\s\S]*\bpetal_width\s*=\s*\[)(?=[\s\S]*\btrain_idx\s*=\s*\[)(?=[\s\S]*\btest_idx\s*=\s*\[)(?=[\s\S]*\bk\s*=\s*\d)(?=[\s\S]*\bnew_flower\s*=\s*\[)(?=[\s\S]*\bmodel_filename\s*=\s*["'])(?=[\s\S]*\bmonths\s*=\s*\[)(?=[\s\S]*\bsales\s*=\s*\[)(?=[\s\S]*\bweather_day\s*=\s*\[)(?=[\s\S]*\bweather_month\s*=\s*\[)(?=[\s\S]*\bweather_temp\s*=\s*\[)(?=[\s\S]*\bmissing_one\s*=\s*\d)(?=[\s\S]*\bmissing_two\s*=\s*\d)(?=[\s\S]*\bbins\s*=\s*\d)(?=[\s\S]*\bweather_filename\s*=\s*["'])(?=[\s\S]*to_csv\s*\(\s*flat_filename)(?=[\s\S]*pd\.read_csv\s*\(\s*flat_filename\s*\))(?=[\s\S]*@\s*w\s*\+\s*b)(?=[\s\S]*X_train_s\.T\s*@\s*miss)(?=[\s\S]*def knn_predict\s*\()(?=[\s\S]*np\.argsort\s*\([^)]*axis\s*=\s*1)(?=[\s\S]*np\.unique\s*\()(?=[\s\S]*json\.dump\s*\()(?=[\s\S]*json\.load\s*\()(?=[\s\S]*np\.polyfit\s*\()(?=[\s\S]*fillna\s*\()(?=[\s\S]*groupby\s*\()(?=[\s\S]*plt\.hist\s*\([^)]*bins\s*=\s*bins)(?=[\s\S]*plt\.savefig\s*\(\s*weather_filename\s*\))(?=[\s\S]*plt\.close\s*\([^)]*\))(?=[\s\S]*print\s*\()/,
       "message": "Use CSV read and write, gradient descent with @, kNN with np.argsort, fillna(), a saved chart, json.dump and json.load."
     },
     "intro": "Build your own end-of-unit toolkit report from fresh flat, flower, month and weather tables you design.",
-    "open": true
+    "hint": "Set all inputs, write and read the flat CSV, run gradient descent with @, train and save/load the flower model with json, fit the sales line, fill weather gaps by setting missing indices to np.nan, save the histogram, then print the report lines."
   }
 ];
