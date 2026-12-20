@@ -63,3 +63,13 @@ Items below stay output-only because the current grader cannot check their logic
 | decorators | 30 | Free-choice challenge: the learner picks their own function name and values. No input is fixed. | A choice of fixed function call and values. |
 | decorators | 36 | Free-choice challenge: the learner picks their own word and list with None. No input is fixed. | A choice of fixed list and word. |
 | decorators | 40 | Free-choice exit ticket: the learner picks their own words, layer names and docstring. No input or answer is fixed. | A choice of fixed words, layer names and docstring. |
+| iterators | 4 | The two printed lines are identity checks that always print true and false for any list: an iterator returns itself, and a list makes a new iterator. Hidden list values do not change the output, so they cannot catch a fixed print. | A check that runs the identity test on a fixed iterator object. |
+| iterators | 6 | Free-choice challenge: the learner picks three words of their own. No input is fixed. | A choice of three fixed words. |
+| iterators | 10 | Free-choice lesson: the learner picks their own words, start number and closing sentence. No input or answer is fixed. | A choice of fixed list and start number. |
+| iterators | 12 | Free-choice challenge: the learner picks their own limits, steps, words and numbers. No input is fixed. | A choice of fixed limits, steps, words and numbers. |
+| iterators | 18 | Free-choice challenge: the learner writes their own four lines of text. No input is fixed. | A choice of four fixed lines. |
+| iterators | 24 | Free-choice challenge: the learner picks their own log words and printed words. No input is fixed. | A choice of fixed log and printed words. |
+| iterators | 27 | Free-choice lesson: the learner picks two section names and prints their own lines. No input or answer is fixed. | A choice of two fixed section names. |
+| iterators | 30 | Free-choice challenge: the learner picks the limit for Fixed. No input is fixed. | A choice of fixed limit. |
+| iterators | 36 | Free-choice challenge: the learner writes their own CSV parts, quantities and tag. No input is fixed. | A choice of fixed CSV rows and tag. |
+| iterators | 40 | Free-choice exit ticket: the learner picks their own items, values and tag words. No input or answer is fixed. | A choice of fixed items, values and tag words. |
