@@ -141,3 +141,12 @@ Items below stay output-only because the current grader cannot check their logic
 | bagwords | 30 | Free-choice challenge: learner picks their own three words, three docs and a query, then describes what they built. | A choice of fixed words, docs and query. |
 | bagwords | 36 | Free-choice challenge: learner picks their own three docs and query, then describes what they built. | A choice of fixed docs and query. |
 | bagwords | 40 | Free-choice exit ticket: learner chooses their own five reviews, stop set and query, then writes a summary line. | A choice of fixed reviews, stop set and query. |
+| splits | 6 | Free-choice challenge: learner picks their own rising number list and seed, then writes a summary line. | A choice of fixed number list and seed. |
+| splits | 10 | Free-choice lesson: learner chooses their own actual and predicted labels and writes a sensible report. | A choice of fixed label lists. |
+| splits | 12 | Free-choice challenge: learner picks their own actual and predicted numbers and labels, then writes a summary line. | A choice of fixed numbers, labels and guesses. |
+| splits | 18 | Free-choice challenge: learner picks their own six actual and predicted labels, then writes a summary line. | A choice of fixed label lists. |
+| splits | 24 | Free-choice challenge: learner picks their own error table of five rows and writes a summary line. | A choice of fixed error table. |
+| splits | 25 | Free-choice lesson: learner makes their own list of test rows. | A choice of fixed test rows. |
+| splits | 30 | Free-choice challenge: learner picks their own three model names, validation scores and test scores, then writes a summary line. | A choice of fixed model names and scores. |
+| splits | 36 | Free-choice challenge: learner picks their own seed, fourteen rows and threshold, then writes a summary line. | A choice of fixed seed, rows and threshold. |
+| splits | 40 | Free-choice exit ticket: learner picks their own 24 study rows, seed and threshold, then writes a summary line. | A choice of fixed rows, seed and threshold. |
