@@ -268,7 +268,6 @@ Items below stay output-only because the current grader cannot check their logic
 | gradient | 12 | Free-choice challenge: learner makes their own rows, start weights and rate, then writes a summary line. | A choice of fixed rows, weights, rate and summary. |
 | gradient | 24 | Free-choice challenge: learner makes their own rows and picks starting weights, intercept and rate. | A choice of fixed rows, weights, intercept and rate. |
 | gradient | 33 | Free-choice lesson: learner picks their own rows and rate, then writes a short sentence. | A choice of fixed rows, rate and sentence. |
-| more-ml | 39 | Free-choice lesson: learner writes their own short sentence about their favourite thing a model can predict. | A choice of fixed sentence. |
 | text-regex | 6 | Free-choice challenge: learner sets their own label text with parcel tags and a number after each. | A choice of fixed label text. |
 | text-regex | 12 | Free-choice challenge: learner sets their own short code of lowercase letters and digits. | A choice of fixed code text. |
 | text-regex | 13 | Free-choice challenge: learner writes their own short message with digit runs. | A choice of fixed message text. |
@@ -278,12 +277,10 @@ Items below stay output-only because the current grader cannot check their logic
 | text-regex | 32 | Free-choice challenge: learner writes their own shopping line with at least three prices. | A choice of fixed shopping line. |
 | text-regex | 36 | Free-choice challenge: learner sets their own receipt line with a price and date. | A choice of fixed receipt line. |
 | text-regex | 40 | Free-choice challenge: learner sets their own receipt line with a price and reference. | A choice of fixed receipt line. |
-| recursion | 8 | Free-choice lesson: learner writes one printed line naming a job for a loop and a job for recursion. | A choice of fixed sentence. |
 | classes | 6 | Free-choice challenge: learner picks their own two owner names and book counts for two lockers. | A choice of fixed owner names and counts. |
 | classes | 12 | Free-choice challenge: learner picks their own notebook owner and page counts to test the page rule. | A choice of fixed owner and page counts. |
 | classes | 17 | Free-choice challenge: learner picks their own prices and extra price for the basket. | A choice of fixed price list. |
 | classes | 18 | Free-choice challenge: learner picks their own water amounts for the tank fill and drain. | A choice of fixed amounts. |
-| classes | 20 | Free-choice lesson: learner writes one printed line naming a job for plain functions and a job for a class. | A choice of fixed sentence. |
 | classes | 24 | Free-choice challenge: learner picks their own three books with title, genre and pages. | A choice of fixed book rows. |
 | classes | 30 | Free-choice challenge: learner picks their own four runner names and distances. | A choice of fixed runner rows. |
 | classes | 36 | Free-choice challenge: learner picks their own item word for the shared-list bug check. | A choice of fixed item word. |
@@ -304,3 +301,4 @@ Items below stay output-only because the current grader cannot check their logic
 | generators | 30 | Free-choice challenge: learner picks their own tag prefix and limit for the tag generator. | A choice of fixed prefix and limit. |
 | generators | 36 | Free-choice challenge: learner picks three direction words for the compass generator. | A choice of fixed direction words. |
 | generators | 40 | Free-choice exit ticket: learner builds their own generator report with limits and chunks. | A choice of fixed report values. |
+| classes | 20 | Free-choice lesson: learner writes one printed line naming a job for plain functions and a job for a class. | A choice of fixed sentence. |
