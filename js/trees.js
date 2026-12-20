@@ -153,13 +153,13 @@ export const TREES_ITEMS = [
     "kind": "challenge",
     "title": "orchard cut beats average",
     "intro": "Find the best split on your own x and y values and compare it with the overall mean.",
-    "task": "Pick your own {{v:x}} list of at least {{n:6}} sorted numbers and {{v:y}} list of the same length with two clear groups. Write {{fn:best_split}} to skip empty sides and return the best cut and error. Predict every row with its group mean at the best cut. Compute the split error and the overall mean error. Print {{s:\"best threshold:\"}}, {{s:\"split error:\"}}, {{s:\"overall error:\"}} and {{s:\"split is better:\"}} with whether the split error is lower. Choose your own x and y values.",
-    "expected": "",
+    "task": "Set {{v:x}} = [{{n:1.0}}, {{n:2.0}}, {{n:3.0}}, {{n:4.0}}, {{n:5.0}}, {{n:6.0}}, {{n:7.0}}, {{n:8.0}}] and {{v:y}} = [{{n:2.0}}, {{n:3.0}}, {{n:4.0}}, {{n:5.0}}, {{n:20.0}}, {{n:21.0}}, {{n:22.0}}, {{n:23.0}}]. Write {{fn:best_split}}(x, y) to skip empty sides and return the best cut and error. Predict every row with its group mean at the best cut. Compute the split error and the overall mean error. Print {{s:\"best threshold:\"}}, {{s:\"split error:\"}}, {{s:\"overall error:\"}} rounded to 2 places, and {{s:\"split is better:\"}} with whether the split error is lower. Output: {{out:best threshold: 4.5\\nsplit error: 1.0\\noverall error: 9.0\\nsplit is better: True}}",
+    "expected": "best threshold: 4.5\nsplit error: 1.0\noverall error: 9.0\nsplit is better: True",
     "require": {
-      "re": /(?=[\s\S]*def\s+best_split)(?=[\s\S]*np\.abs)(?=[\s\S]*\.mean)(?=[\s\S]*["']best threshold:["'])(?=[\s\S]*["']overall error:["'])/,
+      "re": /(?=[\s\S]*import\s+numpy\s+as\s+np)(?=[\s\S]*\bx\s*=\s*\[)(?=[\s\S]*\by\s*=\s*\[)(?=[\s\S]*def\s+best_split\s*\()(?=[\s\S]*np\.abs\s*\()(?=[\s\S]*\.mean\s*\(\s*\))(?=[\s\S]*np\.where\s*\()(?=[\s\S]*split_error)(?=[\s\S]*overall_error)(?=[\s\S]*print\s*\()/,
       "message": "Write best_split with np.abs and mean, compare the split error with the overall mean error, and print the result."
     },
-    "open": true
+    "hint": "Use the named values and the requested tree logic, then print the shown lines."
   },
   {
     "id": 7,
@@ -311,13 +311,13 @@ export const TREES_ITEMS = [
     "kind": "challenge",
     "title": "two-question tree paths",
     "intro": "Fit your own root stump, ask a second question on each side and print both paths.",
-    "task": "Pick your own {{v:x}} list of at least {{n:8}} sorted numbers and {{v:y}} list of the same length with two clear groups. Write {{fn:best_split}} and a {{fn:Stump}} class with {{fn:fit}} and {{fn:predict}}. Fit the root stump, then ask a second question inside each side to build a depth-two tree dict. Print {{s:\"root threshold:\"}}, {{s:\"root left mean:\"}} and {{s:\"root right mean:\"}}, {{s:\"left question:\"}} and {{s:\"right question:\"}}, then the path and prediction for two rows of your choice. Use your own values and rows.",
-    "expected": "",
+    "task": "Set {{v:x}} = [{{n:1.0}}, {{n:2.0}}, {{n:3.0}}, {{n:4.0}}, {{n:5.0}}, {{n:6.0}}, {{n:7.0}}, {{n:8.0}}], {{v:y}} = [{{n:2.0}}, {{n:3.0}}, {{n:4.0}}, {{n:5.0}}, {{n:20.0}}, {{n:21.0}}, {{n:22.0}}, {{n:23.0}}], {{v:query1}} = {{n:2.0}} and {{v:query2}} = {{n:7.0}}. Write {{fn:best_split}} and a {{fn:Stump}} class with {{fn:fit}} and {{fn:predict}}. Fit the root stump, then ask a second question inside each side to build a depth-two tree dict. Print {{s:\"root threshold:\"}}, {{s:\"root left mean:\"}} and {{s:\"root right mean:\"}} rounded to 2 places, {{s:\"left question:\"}} and {{s:\"right question:\"}}, then the path and prediction for query1 and query2. Output: {{out:root threshold: 4.5\\nroot left mean: 3.5\\nroot right mean: 21.5\\nleft question: 1.5\\nright question: 5.5\\nquery 2.0 path: left -> right -> leaf 4.0 prediction: 4.0\\nquery 7.0 path: right -> right -> leaf 22.0 prediction: 22.0}}",
+    "expected": "root threshold: 4.5\nroot left mean: 3.5\nroot right mean: 21.5\nleft question: 1.5\nright question: 5.5\nquery 2.0 path: left -> right -> leaf 4.0 prediction: 4.0\nquery 7.0 path: right -> right -> leaf 22.0 prediction: 22.0",
     "require": {
-      "re": /(?=[\s\S]*def\s+best_split)(?=[\s\S]*class\s+Stump)(?=[\s\S]*def\s+fit)(?=[\s\S]*def\s+predict)(?=[\s\S]*def\s+walk)(?=[\s\S]*["\x27]root threshold:["\x27])/,
+      "re": /(?=[\s\S]*import\s+numpy\s+as\s+np)(?=[\s\S]*\bx\s*=\s*\[)(?=[\s\S]*\by\s*=\s*\[)(?=[\s\S]*\bquery1\s*=)(?=[\s\S]*\bquery2\s*=)(?=[\s\S]*def\s+best_split\s*\()(?=[\s\S]*class\s+Stump)(?=[\s\S]*def\s+fit\s*\()(?=[\s\S]*def\s+predict\s*\()(?=[\s\S]*def\s+walk\s*\()(?=[\s\S]*tree\s*=)(?=[\s\S]*print\s*\()/,
       "message": "Write best_split, Stump with fit and predict, and walk; build the depth-two tree and print both paths and predictions."
     },
-    "open": true
+    "hint": "Use the named values and the requested tree logic, then print the shown lines."
   },
   {
     "id": 13,
@@ -369,14 +369,13 @@ export const TREES_ITEMS = [
       "tip": "The printed tree reads from top to bottom. The root asks size <= 4.5. Below it, two indented questions ask size <= 3.5 on the left and size <= 5.5 on the right, with one guess under each branch.",
       "output": "if size <= 4.5:\n  if size <= 3.5:\n    guess 6.0\n  else:\n    guess 9.0\nelse:\n  if size <= 5.5:\n    guess 20.0\n  else:\n    guess 24.0"
     },
-    "task": "Build your own small tree with thresholds {{n:4.5}} at the root, {{n:3.5}} on the left and {{n:5.5}} on the right, choosing any sensible leaf numbers. Print it with a recursive {{fn:show}} function using two-space indents. [[OUT]]",
-    "expected": "",
-    "hint": "Have show print guess and the leaf number for a leaf. For a dict, print the if line, indent the left branch by two spaces, print else, then indent the right branch.",
+    "task": "Set {{v:root_threshold}} = {{n:4.5}}, {{v:left_threshold}} = {{n:3.5}}, {{v:right_threshold}} = {{n:5.5}}, {{v:leaf_ll}} = {{n:6.0}}, {{v:leaf_lr}} = {{n:9.0}}, {{v:leaf_rl}} = {{n:20.0}} and {{v:leaf_rr}} = {{n:24.0}}. Build tree with feature {{s:\"size\"}}, threshold root_threshold, left child with threshold left_threshold and leaves leaf_ll and leaf_lr, and right child with threshold right_threshold and leaves leaf_rl and leaf_rr. Print it with a recursive {{fn:show}}(node, space=\"\") function using two-space indents. Output: {{out:if size <= 4.5:\\n  if size <= 3.5:\\n    guess 6.0\\n  else:\\n    guess 9.0\\nelse:\\n  if size <= 5.5:\\n    guess 20.0\\n  else:\\n    guess 24.0}}",
+    "expected": "if size <= 4.5:\n  if size <= 3.5:\n    guess 6.0\n  else:\n    guess 9.0\nelse:\n  if size <= 5.5:\n    guess 20.0\n  else:\n    guess 24.0",
+    "hint": "Use the named values and the requested tree logic, then print the shown lines.",
     "require": {
-      "re": /def\s+show\s*\([\s\S]*print\s*\([\s\S]*show\s*\(\s*tree\s*\)/,
+      "re": /(?=[\s\S]*\broot_threshold\s*=)(?=[\s\S]*\bleft_threshold\s*=)(?=[\s\S]*\bright_threshold\s*=)(?=[\s\S]*\bleaf_ll\s*=)(?=[\s\S]*\bleaf_lr\s*=)(?=[\s\S]*\bleaf_rl\s*=)(?=[\s\S]*\bleaf_rr\s*=)(?=[\s\S]*\btree\s*=\s*\{)(?=[\s\S]*def\s+show\s*\()(?=[\s\S]*isinstance\s*\(\s*node\s*,\s*dict\s*\))(?=[\s\S]*show\s*\(\s*tree\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Write show so it prints the question lines, indents the left and right branches, prints leaves, and call show on the tree."
-    },
-    "open": true
+    }
   },
   {
     "id": 15,
@@ -470,13 +469,13 @@ export const TREES_ITEMS = [
     "kind": "challenge",
     "title": "small groups stop the tree",
     "intro": "Build a tree on your own x and y values with a smallest group size stop and predict two rows.",
-    "task": "Pick your own {{v:x}} list of at least {{n:8}} sorted numbers and {{v:y}} list of the same length with two clear groups. Write {{fn:best_split}}, {{fn:build_tree}}, {{fn:count_leaves}} and {{fn:predict_tree}}. Build with max depth {{n:3}} and min group size {{n:2}}. Print the leaf count, the min group size, and predictions for two rows of your choice. Use your own values and rows.",
-    "expected": "",
+    "task": "Set {{v:x}} = [{{n:1.0}}, {{n:2.0}}, {{n:3.0}}, {{n:4.0}}, {{n:5.0}}, {{n:6.0}}, {{n:7.0}}, {{n:8.0}}], {{v:y}} = [{{n:2.0}}, {{n:3.0}}, {{n:4.0}}, {{n:5.0}}, {{n:20.0}}, {{n:21.0}}, {{n:22.0}}, {{n:23.0}}], {{v:max_depth}} = {{n:3}}, {{v:min_rows}} = {{n:2}}, {{v:query1}} = {{n:2.0}} and {{v:query2}} = {{n:7.0}}. Write {{fn:best_split}}, {{fn:build_tree}}, {{fn:count_leaves}} and {{fn:predict_tree}}. Build with max_depth and min_rows. Print {{s:\"leaf count:\"}}, {{s:\"min group size:\"}} and predictions for query1 and query2 rounded to 2 places. Output: {{out:leaf count: 4\\nmin group size: 2\\nquery 2.0 prediction: 2.5\\nquery 7.0 prediction: 22.5}}",
+    "expected": "leaf count: 4\nmin group size: 2\nquery 2.0 prediction: 2.5\nquery 7.0 prediction: 22.5",
     "require": {
-      "re": /(?=[\s\S]*def\s+best_split)(?=[\s\S]*def\s+build_tree)(?=[\s\S]*min_rows)(?=[\s\S]*count_leaves)(?=[\s\S]*predict_tree)/,
+      "re": /(?=[\s\S]*import\s+numpy\s+as\s+np)(?=[\s\S]*\bx\s*=\s*\[)(?=[\s\S]*\by\s*=\s*\[)(?=[\s\S]*\bmax_depth\s*=)(?=[\s\S]*\bmin_rows\s*=)(?=[\s\S]*\bquery1\s*=)(?=[\s\S]*\bquery2\s*=)(?=[\s\S]*def\s+best_split\s*\()(?=[\s\S]*def\s+build_tree\s*\()(?=[\s\S]*\bmin_rows\b)(?=[\s\S]*def\s+count_leaves\s*\()(?=[\s\S]*def\s+predict_tree\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Write best_split, build_tree with min_rows, count_leaves and predict_tree, then print the leaves and predictions."
     },
-    "open": true
+    "hint": "Use the named values and the requested tree logic, then print the shown lines."
   },
   {
     "id": 19,
@@ -628,13 +627,13 @@ export const TREES_ITEMS = [
     "kind": "challenge",
     "title": "class score and stump roots",
     "intro": "Score your own pass predictions and grow seeded bootstrap stumps on your own x and y values.",
-    "task": "Pick your own table with at least {{n:8}} rows: hours of your choice, {{s:\"pass\"}} or {{s:\"fail\"}} labels of your choice, and a threshold of your choice. Predict pass when {{v:hours}} is above your threshold. Print right and wrong counts, and precision and recall for pass rounded to {{n:2}} places. Then pick your own {{v:x}} and {{v:y}} lists of at least {{n:8}} numbers. Grow {{n:7}} depth-{{n:1}} stumps on bootstrap slices with {{v:rng}} seeded at {{n:11}} and print the stump count and distinct roots. Use your own rows, labels, threshold and values.",
-    "expected": "",
+    "task": "Set {{v:hours}} = [{{n:1.0}}, {{n:2.0}}, {{n:3.0}}, {{n:4.0}}, {{n:5.0}}, {{n:6.0}}, {{n:7.0}}, {{n:8.0}}], {{v:labels}} = [{{s:\"fail\"}}, {{s:\"fail\"}}, {{s:\"fail\"}}, {{s:\"pass\"}}, {{s:\"fail\"}}, {{s:\"pass\"}}, {{s:\"pass\"}}, {{s:\"pass\"}}], {{v:threshold}} = {{n:4.0}}, {{v:x}} = [{{n:1.0}}, {{n:2.0}}, {{n:3.0}}, {{n:4.0}}, {{n:5.0}}, {{n:6.0}}, {{n:7.0}}, {{n:8.0}}], {{v:y}} = [{{n:2.0}}, {{n:3.0}}, {{n:4.0}}, {{n:5.0}}, {{n:20.0}}, {{n:21.0}}, {{n:22.0}}, {{n:23.0}}], {{v:seed}} = {{n:11}} and {{v:n_stumps}} = {{n:7}}. Predict pass when hours is above threshold with {{fn:np.where}}. Print right and wrong counts, and precision and recall for pass rounded to 2 places. Write {{fn:best_split}}, grow n_stumps depth-1 stumps on bootstrap slices with {{v:rng}} = {{fn:np.random.default_rng}}(seed), and print {{s:\"stump count:\"}} and {{s:\"distinct roots:\"}} with the unique rounded best thresholds. Output: {{out:right: 6 wrong: 2\\nprecision: 0.75 recall: 0.75\\nstump count: 7\\ndistinct roots: [4.0, 4.5, 5.0]}}",
+    "expected": "right: 6 wrong: 2\nprecision: 0.75 recall: 0.75\nstump count: 7\ndistinct roots: [4.0, 4.5, 5.0]",
     "require": {
-      "re": /(?=[\s\S]*best_split)(?=[\s\S]*np\.where)(?=[\s\S]*precision)(?=[\s\S]*recall)(?=[\s\S]*default_rng\s*\(\s*11\s*\))/,
+      "re": /(?=[\s\S]*import\s+numpy\s+as\s+np)(?=[\s\S]*\bhours\s*=\s*\[)(?=[\s\S]*\blabels\s*=\s*\[)(?=[\s\S]*\bthreshold\s*=)(?=[\s\S]*\bx\s*=\s*\[)(?=[\s\S]*\by\s*=\s*\[)(?=[\s\S]*\bseed\s*=\s*\d+)(?=[\s\S]*\bn_stumps\s*=\s*\d+)(?=[\s\S]*np\.where\s*\()(?=[\s\S]*precision)(?=[\s\S]*recall)(?=[\s\S]*def\s+best_split\s*\()(?=[\s\S]*np\.random\.default_rng\s*\(\s*seed\s*\))(?=[\s\S]*rng\.integers\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Score your pass predictions with np.where, precision and recall, then grow seven seeded bootstrap stumps with best_split."
     },
-    "open": true
+    "hint": "Use the named values and the requested tree logic, then print the shown lines."
   },
   {
     "id": 25,
@@ -715,15 +714,14 @@ export const TREES_ITEMS = [
       "tip": "The single tree average miss is 2.8, but the average error is 0.0 because the plus and minus errors cancel. The averaged prediction is exactly 20.0, the truth.",
       "output": "tree errors: [4.0, -4.0, 3.0, -3.0, 0.0]\nsingle tree average miss: 2.8\naverage error: 0.0\naveraged prediction: 20.0\nthey cancel out: True"
     },
-    "task": "Pick a true value of your choice and five small errors that add up to zero. Set {{v:truth}} to your value, build a list of the five errors, and make predictions by adding each error to {{v:truth}}. Print the errors, the single tree's mean absolute miss, the mean error and the averaged prediction. Any sensible choice is accepted.",
-    "expected": "",
-    "hint": "Pick errors that cancel, like 4, -4, 2, -2 and 0. Add each to your true value and print the averages.",
+    "task": "Set {{v:truth}} = {{n:20.0}} and {{v:errors}} = [{{n:4.0}}, {{n:-4.0}}, {{n:3.0}}, {{n:-3.0}}, {{n:0.0}}], five small errors that add up to zero. Make predictions by adding each error to truth. Print {{s:\"tree errors:\"}} with the errors, {{s:\"single tree average miss:\"}}, {{s:\"average error:\"}} and {{s:\"averaged prediction:\"}} rounded to 2 places. Output: {{out:tree errors: [4.0, -4.0, 3.0, -3.0, 0.0]\\nsingle tree average miss: 2.8\\naverage error: 0.0\\naveraged prediction: 20.0}}",
+    "expected": "tree errors: [4.0, -4.0, 3.0, -3.0, 0.0]\nsingle tree average miss: 2.8\naverage error: 0.0\naveraged prediction: 20.0",
+    "hint": "Use the named values and the requested tree logic, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*\btruth\s*=)(?=[\s\S]*\berrors\s*=\s*\[)(?=[\s\S]*(?:\.mean\s*\(|mean\s*\(|sum\s*\())(?=[\s\S]*print\s*\()/,
+      "re": /(?=[\s\S]*import\s+numpy\s+as\s+np)(?=[\s\S]*\btruth\s*=)(?=[\s\S]*\berrors\s*=\s*\[)(?=[\s\S]*np\.abs\s*\()(?=[\s\S]*\.mean\s*\(\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Set truth and a list of five errors, then print their mean absolute miss, mean error and averaged prediction."
     },
-    "intro": "Choose your own true value and five errors that cancel out, then average the predictions.",
-    "open": true
+    "intro": "Choose your own true value and five errors that cancel out, then average the predictions."
   },
   {
     "id": 28,
@@ -788,13 +786,13 @@ export const TREES_ITEMS = [
     "kind": "challenge",
     "title": "bootstrap stumps on two queries",
     "intro": "Find the best split on your own x and y values and average seven seeded bootstrap stumps.",
-    "task": "Pick your own {{v:x}} list of at least {{n:8}} sorted numbers and {{v:y}} list of the same length with two clear groups. Write {{fn:best_split}} that skips empty sides, then print the best threshold, group sizes and split error. Grow {{n:7}} bootstrap stumps with {{v:rng}} seeded at {{n:5}} and average their predictions at two values of your choice, rounded to {{n:2}} decimals. Choose your own values and query points.",
-    "expected": "",
+    "task": "Set {{v:x}} = [{{n:1.0}}, {{n:2.0}}, {{n:3.0}}, {{n:4.0}}, {{n:5.0}}, {{n:6.0}}, {{n:7.0}}, {{n:8.0}}], {{v:y}} = [{{n:2.0}}, {{n:3.0}}, {{n:4.0}}, {{n:5.0}}, {{n:20.0}}, {{n:21.0}}, {{n:22.0}}, {{n:23.0}}], {{v:query1}} = {{n:2.0}}, {{v:query2}} = {{n:7.0}}, {{v:seed}} = {{n:5}} and {{v:n_stumps}} = {{n:7}}. Write {{fn:best_split}} that skips empty sides. Print {{s:\"best threshold:\"}}, {{s:\"group sizes:\"}}, {{s:\"split error:\"}}. Grow n_stumps bootstrap stumps with {{v:rng}} = {{fn:np.random.default_rng}}(seed) and print the average prediction at query1 and query2 rounded to 2 decimals. Output: {{out:best threshold: 4.5\\ngroup sizes: 4 4\\nsplit error: 1.0\\nquery 2.0 average: 3.4\\nquery 7.0 average: 21.71}}",
+    "expected": "best threshold: 4.5\ngroup sizes: 4 4\nsplit error: 1.0\nquery 2.0 average: 3.4\nquery 7.0 average: 21.71",
     "require": {
-      "re": /(?=[\s\S]*def\s+best_split)(?=[\s\S]*default_rng\s*\(\s*5\s*\))(?=[\s\S]*\.mean)/,
+      "re": /(?=[\s\S]*import\s+numpy\s+as\s+np)(?=[\s\S]*\bx\s*=\s*\[)(?=[\s\S]*\by\s*=\s*\[)(?=[\s\S]*\bquery1\s*=)(?=[\s\S]*\bquery2\s*=)(?=[\s\S]*\bseed\s*=\s*\d+)(?=[\s\S]*\bn_stumps\s*=\s*\d+)(?=[\s\S]*def\s+best_split\s*\()(?=[\s\S]*np\.random\.default_rng\s*\(\s*seed\s*\))(?=[\s\S]*rng\.integers\s*\()(?=[\s\S]*np\.mean\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Write best_split, grow seven bootstrap stumps with default_rng(5), average their predictions and print the labels."
     },
-    "open": true
+    "hint": "Use the named values and the requested tree logic, then print the shown lines."
   },
   {
     "id": 31,
@@ -946,13 +944,13 @@ export const TREES_ITEMS = [
     "kind": "challenge",
     "title": "save and reload a homes stump",
     "intro": "Find the best cut on your own rooms and rents, save the tree, load it and walk a row.",
-    "task": "Pick your own list of at least {{n:6}} rooms numbers and {{v:rent}} values of the same length. Find the best rooms cut with {{fn:best_split}}, build a one-question {{s:\"rooms\"}} tree, save it to {{s:\"homes_tree.json\"}} with {{fn:json.dump}}, load it back with {{fn:json.load}}, and walk a room number of your choice. Print {{s:\"saved homes_tree.json\"}}, the best threshold, split error, path, prediction and whether the loaded prediction matches the original. Use your own rooms, rents and query.",
-    "expected": "",
+    "task": "Set {{v:rooms}} = [{{n:1.0}}, {{n:2.0}}, {{n:3.0}}, {{n:4.0}}, {{n:5.0}}, {{n:6.0}}], {{v:rent}} = [{{n:400.0}}, {{n:420.0}}, {{n:450.0}}, {{n:900.0}}, {{n:950.0}}, {{n:1000.0}}] and {{v:query}} = {{n:2.0}}. Write {{fn:best_split}} and {{fn:walk}}. Find the best rooms cut, build a one-question tree with feature {{s:\"rooms\"}}, threshold, left and right means, save it to {{s:\"homes_tree.json\"}} with {{fn:json.dump}}, and load it back with {{fn:json.load}}. Print {{s:\"saved homes_tree.json\"}}, {{s:\"best threshold:\"}}, {{s:\"split error:\"}}, {{s:\"path:\"}}, {{s:\"prediction:\"}} and {{s:\"loaded matches:\"}} with whether the loaded prediction matches the original. Output: {{out:saved homes_tree.json\\nbest threshold: 3.5\\nsplit error: 25.56\\npath: left\\nprediction: 423.33\\nloaded matches: True}}",
+    "expected": "saved homes_tree.json\nbest threshold: 3.5\nsplit error: 25.56\npath: left\nprediction: 423.33\nloaded matches: True",
     "require": {
-      "re": /(?=[\s\S]*def\s+best_split)(?=[\s\S]*json\.dump)(?=[\s\S]*json\.load)(?=[\s\S]*def\s+walk)(?=[\s\S]*["\x27]saved homes_tree.json["\x27])/,
+      "re": /(?=[\s\S]*import\s+numpy\s+as\s+np)(?=[\s\S]*import\s+json)(?=[\s\S]*\brooms\s*=\s*\[)(?=[\s\S]*\brent\s*=\s*\[)(?=[\s\S]*\bquery\s*=)(?=[\s\S]*def\s+best_split\s*\()(?=[\s\S]*def\s+walk\s*\()(?=[\s\S]*\btree\s*=)(?=[\s\S]*json\.dump\s*\()(?=[\s\S]*json\.load\s*\()(?=[\s\S]*open\s*\(\s*"homes_tree\.json")(?=[\s\S]*print\s*\()/,
       "message": "Write best_split and walk, save and load the tree JSON, then print the saved line, threshold, path, prediction and match."
     },
-    "open": true
+    "hint": "Use the named values and the requested tree logic, then print the shown lines."
   },
   {
     "id": 37,

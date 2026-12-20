@@ -68049,6 +68049,379 @@ export const LOGIC_CASES = {
    }
   ]
  },
+ "trees:6": {
+  "cases": [
+   {
+    "set": {
+     "y": [
+      1,
+      2,
+      3,
+      5,
+      30,
+      32,
+      33,
+      34
+     ]
+    },
+    "expect": "best threshold: 4.5\nsplit error: 1.25\noverall error: 14.75\nsplit is better: True\n",
+    "label": "two wider groups"
+   },
+   {
+    "set": {
+     "x": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "y": [
+      10,
+      11,
+      12,
+      13,
+      15,
+      16,
+      17,
+      18
+     ]
+    },
+    "expect": "best threshold: 4.5\nsplit error: 1.0\noverall error: 2.5\nsplit is better: True\n",
+    "label": "two closer groups"
+   }
+  ]
+ },
+ "trees:12": {
+  "cases": [
+   {
+    "set": {
+     "y": [
+      4,
+      5,
+      6,
+      7,
+      30,
+      31,
+      32,
+      33
+     ],
+     "query1": 2,
+     "query2": 7
+    },
+    "expect": "root threshold: 4.5\nroot left mean: 5.5\nroot right mean: 31.5\nleft question: 1.5\nright question: 5.5\nquery 2 path: left -> right -> leaf 6.0 prediction: 6.0\nquery 7 path: right -> right -> leaf 32.0 prediction: 32.0\n",
+    "label": "two higher groups with the same queries"
+   },
+   {
+    "set": {
+     "x": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "y": [
+      1,
+      3,
+      5,
+      7,
+      15,
+      17,
+      19,
+      21
+     ],
+     "query1": 3,
+     "query2": 6
+    },
+    "expect": "root threshold: 4.5\nroot left mean: 4.0\nroot right mean: 18.0\nleft question: 1.5\nright question: 5.5\nquery 3 path: left -> right -> leaf 5.0 prediction: 5.0\nquery 6 path: right -> right -> leaf 19.0 prediction: 19.0\n",
+    "label": "wider low group with new queries"
+   }
+  ]
+ },
+ "trees:14": {
+  "cases": [
+   {
+    "set": {
+     "root_threshold": 5,
+     "left_threshold": 4,
+     "right_threshold": 6.5,
+     "leaf_ll": 5,
+     "leaf_lr": 8,
+     "leaf_rl": 18,
+     "leaf_rr": 22
+    },
+    "expect": "if size <= 5:\n  if size <= 4:\n    guess 5\n  else:\n    guess 8\nelse:\n  if size <= 6.5:\n    guess 18\n  else:\n    guess 22\n",
+    "label": "other thresholds and leaves"
+   },
+   {
+    "set": {
+     "root_threshold": 3.5,
+     "left_threshold": 2.5,
+     "right_threshold": 4.5,
+     "leaf_ll": 7,
+     "leaf_lr": 10,
+     "leaf_rl": 21,
+     "leaf_rr": 25
+    },
+    "expect": "if size <= 3.5:\n  if size <= 2.5:\n    guess 7\n  else:\n    guess 10\nelse:\n  if size <= 4.5:\n    guess 21\n  else:\n    guess 25\n",
+    "label": "a lower root with other leaves"
+   }
+  ]
+ },
+ "trees:18": {
+  "cases": [
+   {
+    "set": {
+     "y": [
+      4,
+      5,
+      6,
+      7,
+      30,
+      31,
+      32,
+      33
+     ],
+     "query1": 2,
+     "query2": 7
+    },
+    "expect": "leaf count: 4\nmin group size: 2\nquery 2 prediction: 4.5\nquery 7 prediction: 32.5\n",
+    "label": "two higher groups"
+   },
+   {
+    "set": {
+     "x": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "y": [
+      1,
+      4,
+      4,
+      5,
+      14,
+      16,
+      16,
+      20
+     ],
+     "query1": 3,
+     "query2": 6
+    },
+    "expect": "leaf count: 4\nmin group size: 2\nquery 3 prediction: 4.5\nquery 6 prediction: 15.0\n",
+    "label": "noisy groups with new queries"
+   }
+  ]
+ },
+ "trees:24": {
+  "cases": [
+   {
+    "set": {
+     "labels": [
+      "fail",
+      "fail",
+      "pass",
+      "pass",
+      "fail",
+      "pass",
+      "pass",
+      "pass"
+     ],
+     "threshold": 3,
+     "y": [
+      3,
+      4,
+      5,
+      6,
+      24,
+      25,
+      26,
+      27
+     ]
+    },
+    "expect": "right: 6 wrong: 2\nprecision: 0.8 recall: 0.8\nstump count: 7\ndistinct roots: [4.0, 4.5, 5.0]\n",
+    "label": "another label set and shifted stumps"
+   },
+   {
+    "set": {
+     "hours": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "labels": [
+      "fail",
+      "fail",
+      "fail",
+      "fail",
+      "fail",
+      "pass",
+      "pass",
+      "pass"
+     ],
+     "threshold": 5.5,
+     "y": [
+      1,
+      2,
+      3,
+      4,
+      15,
+      16,
+      17,
+      18
+     ]
+    },
+    "expect": "right: 8 wrong: 0\nprecision: 1.0 recall: 1.0\nstump count: 7\ndistinct roots: [4.0, 4.5, 5.0]\n",
+    "label": "a higher cut and lower groups"
+   }
+  ]
+ },
+ "trees:27": {
+  "cases": [
+   {
+    "set": {
+     "truth": 12,
+     "errors": [
+      5,
+      -5,
+      2,
+      -2,
+      0
+     ]
+    },
+    "expect": "tree errors: [5.0, -5.0, 2.0, -2.0, 0.0]\nsingle tree average miss: 2.8\naverage error: 0.0\naveraged prediction: 12.0\n",
+    "label": "another truth with different canceling errors"
+   },
+   {
+    "set": {
+     "truth": 50,
+     "errors": [
+      6,
+      -2,
+      -4,
+      3,
+      -3
+     ]
+    },
+    "expect": "tree errors: [6.0, -2.0, -4.0, 3.0, -3.0]\nsingle tree average miss: 3.6\naverage error: 0.0\naveraged prediction: 50.0\n",
+    "label": "a larger truth with another zero-sum list"
+   }
+  ]
+ },
+ "trees:30": {
+  "cases": [
+   {
+    "set": {
+     "y": [
+      4,
+      5,
+      6,
+      7,
+      30,
+      31,
+      32,
+      33
+     ],
+     "query1": 2,
+     "query2": 7
+    },
+    "expect": "best threshold: 4.5\ngroup sizes: 4 4\nsplit error: 1.0\nquery 2 average: 5.4\nquery 7 average: 31.71\n",
+    "label": "two higher groups"
+   },
+   {
+    "set": {
+     "x": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "y": [
+      1,
+      2,
+      5,
+      6,
+      15,
+      16,
+      18,
+      20
+     ],
+     "query1": 3,
+     "query2": 6,
+     "seed": 9
+    },
+    "expect": "best threshold: 4.5\ngroup sizes: 4 4\nsplit error: 1.88\nquery 3 average: 5.3\nquery 6 average: 17.77\n",
+    "label": "noisy groups with new queries and seed"
+   }
+  ]
+ },
+ "trees:36": {
+  "cases": [
+   {
+    "set": {
+     "rent": [
+      350,
+      390,
+      410,
+      800,
+      860,
+      920
+     ],
+     "query": 5
+    },
+    "expect": "saved homes_tree.json\nbest threshold: 3.5\nsplit error: 31.11\npath: right\nprediction: 860.0\nloaded matches: True\n",
+    "label": "lower rents with a right query"
+   },
+   {
+    "set": {
+     "rooms": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "rent": [
+      300,
+      310,
+      320,
+      330,
+      700,
+      720,
+      740,
+      760
+     ],
+     "query": 8
+    },
+    "expect": "saved homes_tree.json\nbest threshold: 4.5\nsplit error: 15.0\npath: right\nprediction: 730.0\nloaded matches: True\n",
+    "label": "eight homes with another query"
+   }
+  ]
+ },
  "tuning:3": {
   "cases": [
    {
