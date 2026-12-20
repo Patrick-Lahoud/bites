@@ -1,0 +1,10 @@
+{
+ "items": {
+  "8": "no-hidden-input",
+  "14": "no-hidden-input",
+  "15": "no-hidden-input",
+  "16": "no-hidden-input",
+  "32": "require-lock",
+  "22": "require-lock"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "items": {
+  "1": "print-only",
+  "7": "require-lock",
+  "10": "print-only",
+  "15": "open-choice",
+  "16": "open-choice",
+  "22": "print-only",
+  "23": "no-hidden-input",
+  "25": "no-hidden-input",
+  "28": "open-choice",
+  "34": "print-only",
+  "37": "open-choice",
+  "38": "print-only"
+ }
+}

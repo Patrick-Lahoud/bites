@@ -42,3 +42,31 @@ It also runs every lesson demo (`item.lesson.code`) in real `python3` and fails 
 ## Legacy issues baseline
 
 `tools/legacy-issues.json` records old issues already present before these gates were added. The gates report them as known legacy issues and fail only on new errors. After fixing old content, run a gate with `--update-baseline` to shrink the list. Do not use `--update-baseline` to hide new errors.
+
+
+## Full release tools
+
+These extra tools drive the same content gates plus the release checks. They need only Node and `python3`. From the repo root the site lives at the root; in a release workspace the tools pick the newest `out/v2-b<number>` folder, or you can pass a site folder.
+
+```sh
+# Full logic-spec verifier (writes js/logic-cases.js and coverage unless --no-write).
+node tools/check-logic-specs.mjs
+node tools/check-logic-specs.mjs --no-write
+node tools/check-logic-specs.mjs --only=basics,numbers
+
+# Full content checker (markup, demos and the recorded baseline).
+node tools/check-content-full.mjs
+node tools/check-content-full.mjs --units=1,2 --no-python
+
+# Byte for Byte task bank.
+node tools/check-daily.mjs
+
+# Headless lesson audit (real grader, real worker Python, seeded cheats).
+node tools/audit-lessons.mjs
+node tools/audit-lessons.mjs --seed=212 --workers=4 --json
+
+# Release gate (static checks + headless audit).
+node tools/check-release.mjs
+node tools/check-release.mjs out/v2-b214
+node tools/check-release.mjs --no-audit
+```

@@ -1,12 +1,12 @@
 // The You (account) tab. Loaded only when the account screen opens.
 
-import { CATEGORIES } from "../course-meta.js?v=213";
-import { currentAccount, signOut, deleteOwnAccount } from "../auth.js?v=213";
-import { localProgress, purgeLocalData } from "../sync.js?v=213";
-import { APP_BUILD } from "../brand.js?v=213";
-import { replayTour } from "../tour.js?v=213";
-import { playSound, primeSound } from "../sound.js?v=213";
-import { initConsentControls } from "../consent.js?v=213";
+import { CATEGORIES } from "../course-meta.js?v=214";
+import { currentAccount, signOut, deleteOwnAccount } from "../auth.js?v=214";
+import { localProgress, purgeLocalData } from "../sync.js?v=214";
+import { APP_BUILD } from "../brand.js?v=214";
+import { replayTour } from "../tour.js?v=214";
+import { playSound, primeSound } from "../sound.js?v=214";
+import { initConsentControls } from "../consent.js?v=214";
 import {
   view,
   state,
@@ -18,7 +18,7 @@ import {
   setActive,
   isCurrent,
   esc
-} from "../app.js?v=213";
+} from "../app.js?v=214";
 
 // Seven small bars, one per day.
 function weekRow() {
@@ -71,6 +71,10 @@ export async function render(hash, token) {
   const streak = currentStreak();
   const completeCount = CATEGORIES.filter(categoryComplete).length;
   const soundOn = !(state.prefs && state.prefs.sound === false);
+  const soundVolume = (() => {
+    const value = Number(state.prefs && state.prefs.volume);
+    return Number.isFinite(value) ? Math.max(0, Math.min(100, Math.round(value))) : 70;
+  })();
 
   view.innerHTML = `
     <section class="screen account-screen">
@@ -103,6 +107,17 @@ export async function render(hash, token) {
             <span class="switch-text"><b>Sound effects</b><span>Soft sounds when you run code and finish lessons.</span></span>
             <span class="switch-track" aria-hidden="true"><span class="switch-dot"></span></span>
           </button>
+          <div class="volume-row" id="sound-volume-row">
+            <div class="volume-head">
+              <label for="sound-volume"><b>Volume</b></label>
+              <span class="volume-value" id="sound-volume-value" aria-live="polite">${soundVolume}%</span>
+            </div>
+            <div class="volume-controls">
+              <input class="volume-range" id="sound-volume" type="range" min="0" max="100" step="5" value="${soundVolume}" aria-valuetext="${soundVolume}%" aria-label="Sound volume">
+              <button class="btn btn--soft btn--sm volume-preview" id="sound-preview" type="button" data-no-sound${soundOn ? "" : " disabled"}>Preview</button>
+            </div>
+          </div>
+          <p class="account-hint" id="sound-volume-hint">${soundOn ? "Tap Preview to hear the current level." : "Turn sound effects on to preview the level."}</p>
           <p class="account-hint">Saved with your account, so it follows you to other devices.</p>
           <button class="btn btn--soft btn--block account-tour" id="account-tour" type="button" data-no-sound>Replay the tour</button>
           <p class="account-hint">See the first-run steps on the Path again.</p>
@@ -146,6 +161,27 @@ export async function render(hash, token) {
   };
 
   const soundToggle = document.getElementById("sound-toggle");
+  const volumeRange = document.getElementById("sound-volume");
+  const volumeValue = document.getElementById("sound-volume-value");
+  const previewBtn = document.getElementById("sound-preview");
+  const volumeHint = document.getElementById("sound-volume-hint");
+  let soundOnState = soundOn;
+  const clampVolume = (value) => {
+    const n = Number(value);
+    return Number.isFinite(n) ? Math.max(0, Math.min(100, Math.round(n))) : 70;
+  };
+  const paintVolume = (value, save) => {
+    const level = clampVolume(value);
+    if (volumeValue) volumeValue.textContent = `${level}%`;
+    if (volumeRange) {
+      volumeRange.value = String(level);
+      volumeRange.setAttribute("aria-valuetext", `${level}%`);
+    }
+    if (save) {
+      state.prefs = { ...(state.prefs || {}), sound: soundOnState, volume: level, updatedAt: Date.now() };
+      saveState();
+    }
+  };
   if (soundToggle) {
     soundToggle.addEventListener("click", () => {
       const next = soundToggle.getAttribute("aria-checked") !== "true";
@@ -156,12 +192,28 @@ export async function render(hash, token) {
         playSound("tap");
       }
       soundToggle.setAttribute("aria-checked", next ? "true" : "false");
-      state.prefs = { sound: next, updatedAt: Date.now() };
+      soundOnState = next;
+      state.prefs = { ...(state.prefs || {}), sound: next, volume: clampVolume(state.prefs && state.prefs.volume), updatedAt: Date.now() };
       saveState();
+      if (previewBtn) previewBtn.disabled = !next;
+      if (volumeHint) {
+        volumeHint.textContent = next ? "Tap Preview to hear the current level." : "Turn sound effects on to preview the level.";
+      }
       if (next) {
         primeSound();
         playSound("switch");
       }
+    });
+  }
+  if (volumeRange) {
+    volumeRange.addEventListener("input", () => paintVolume(volumeRange.value, true));
+    volumeRange.addEventListener("change", () => paintVolume(volumeRange.value, true));
+  }
+  if (previewBtn) {
+    previewBtn.addEventListener("click", () => {
+      if (!soundOnState) return;
+      primeSound();
+      playSound("preview");
     });
   }
 

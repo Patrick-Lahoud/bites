@@ -1,9 +1,9 @@
-import { CATEGORIES, loadUnitMeta, prefetchCategory } from "./course-meta.js?v=213";
-import { startAutoRefresh } from "./auth.js?v=213";
-import { bootSync, installSync, queueProgress, migrateLegacyProjects } from "./sync.js?v=213";
-import { cleanActivity } from "./weekly.js?v=213";
-import { installTapSounds, playSound } from "./sound.js?v=213";
-import { startTourSession, stopTourSession, tourAction } from "./tour.js?v=213";
+import { CATEGORIES, loadUnitMeta, prefetchCategory } from "./course-meta.js?v=214";
+import { startAutoRefresh } from "./auth.js?v=214";
+import { bootSync, installSync, queueProgress, migrateLegacyProjects } from "./sync.js?v=214";
+import { cleanActivity } from "./weekly.js?v=214";
+import { installTapSounds, playSound } from "./sound.js?v=214";
+import { startTourSession, stopTourSession, tourAction } from "./tour.js?v=214";
 
 const STORE_KEY = "bytelette.v2";
 export const view = document.getElementById("view");
@@ -72,12 +72,19 @@ function cleanDaily(value) {
   return out;
 }
 
-// Learner preferences that follow the account (build 203).
+// Learner preferences that follow the account (build 203; volume in build 214).
 // sound: soft effects on or off. Default on when signed in.
+// volume: 0-100, default 70. Mute wins over volume.
+function cleanVolume(value) {
+  const n = Number(value);
+  return Number.isFinite(n) ? Math.max(0, Math.min(100, Math.round(n))) : 70;
+}
+
 export function cleanPrefs(value) {
   const raw = value && typeof value === "object" && !Array.isArray(value) ? value : {};
   return {
     sound: raw.sound !== false,
+    volume: cleanVolume(raw.volume),
     updatedAt: Number.isFinite(Number(raw.updatedAt)) ? Number(raw.updatedAt) : 0
   };
 }
@@ -422,7 +429,7 @@ const tabPromises = new Map();
 
 export function prefetchTab(name) {
   if (!tabPromises.has(name)) {
-    const job = import(`./tabs/${name}.js?v=213`).catch((err) => {
+    const job = import(`./tabs/${name}.js?v=214`).catch((err) => {
       tabPromises.delete(name);
       throw err;
     });
@@ -450,7 +457,7 @@ let sheetWanted = 0;
 function ensureSheet() {
   if (sheetMod) return Promise.resolve(sheetMod);
   if (!sheetJob) {
-    sheetJob = import("./tabs/sheet.js?v=213")
+    sheetJob = import("./tabs/sheet.js?v=214")
       .then((mod) => {
         sheetMod = mod;
         return mod;
@@ -542,12 +549,12 @@ async function routeApp(hash) {
     }
     pageCleanup = typeof cleanup === "function" ? cleanup : null;
   } else if (hash === "#/daily") {
-    const mod = await import("./daily.js?v=213");
+    const mod = await import("./daily.js?v=214");
     if (token !== routeSeq) return;
     mod.installDailySync();
     pageCleanup = mod.renderDaily(view, { getDaily: dailyRecords, saveDailyRecord, mergeDailyRecords });
   } else if (hash === "#/friends") {
-    const mod = await import("./friends.js?v=213");
+    const mod = await import("./friends.js?v=214");
     if (token !== routeSeq) return;
     pageCleanup = mod.renderFriends(view, { getActivity: () => state.activity, getStreak: currentStreak, waitForSync: () => syncReady });
   }
@@ -595,7 +602,7 @@ function installDailyPendingRetry() {
   };
   const retry = () => {
     if (!hasPending()) return;
-    import("./daily.js?v=213")
+    import("./daily.js?v=214")
       .then((mod) => mod.flushDailyPending())
       .catch(() => {});
   };

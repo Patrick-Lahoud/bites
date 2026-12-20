@@ -9,10 +9,10 @@ This manual covers how to run it, audit it, release it, and what privacy, delete
 The site is plain HTML, CSS and JavaScript. There is no build step or server code.
 
 ```sh
-python3 -m http.server 3000 --bind 0.0.0.0 --directory out/v2-b213
+python3 -m http.server 3000 --bind 0.0.0.0 --directory out/v2-b214
 ```
 
-Open `http://localhost:3000/`. Replace `v2-b213` with the build folder you want to test.
+Open `http://localhost:3000/`. Replace `v2-b214` with the build folder you want to test.
 
 - The landing page opens signed out. Lessons, Friends, Account and Byte for Byte need an account; Byte for Byte and Friends have a public view.
 - Python (Pyodide) is downloaded from jsDelivr the first time the learner runs code. Fonts (Gabarito and JetBrains Mono) are served from `assets/fonts/` in the site files; no Google Fonts request is made. The rest of the site works offline after the first visit through `sw.js`.
@@ -24,15 +24,16 @@ Open `http://localhost:3000/`. Replace `v2-b213` with the build folder you want 
 - `out/bytelette-build2XX/`: the packaged folder for a release, plus its `.tar.gz`.
 - `js/brand.js`: `APP_BUILD`, the build number in the footer. Every import and asset tag uses `?v=<APP_BUILD>`.
 - `js/landing.js`, `js/app.js`, `js/flow.js`, `js/tabs/*.js`: page shells and screens.
-- `js/sound.js`, `js/motion.js`, `js/tour.js`: sound cues, canvas/confetti motion, first-run tour.
+- `js/sound.js`, `js/motion.js`, `js/tour.js`: procedural Web Audio cues (no audio files) with saved mute and volume (`prefs.sound`, `prefs.volume`, B-056), canvas/confetti motion, first-run tour.
 - `js/consent.js`: visit count consent banner and settings; the analytics module loads only after "Allow visit counts". Do Not Track is an automatic no.
 - `privacy.html`, `terms.html`: public privacy notice and terms, linked in both footers and Account.
 - `js/niche-byte-tasks.js`, `js/daily.js`: Byte for Byte task bank and daily game.
 - `js/grader.js`: output, require-rule and hidden-logic grading (hardened in build 212, B-052).
 - `js/course-meta.js`: unit catalog, content loaders and `logicCasesFor` (category id first, then the content module name; build 213, B-084).
-- `js/logic-cases.js`: generated hidden logic checks (do not edit by hand; in builds 212-213 the content job owns this file).
+- `js/logic-cases.js`: generated hidden logic checks (do not edit by hand; in builds 212-214 the content job owns this file).
+- Sound: `js/sound.js` makes every cue in code (sine/triangle Web Audio, no audio files) and scales it by `prefs.volume` (0-100, default 70) after `prefs.sound` (mute wins). Account has the mute switch, a volume slider and a Preview button. Signed-out pages stay silent. Reduced motion plays one soft note per cue. Build 214 (B-056) shortens and softens the cue set and adds a gentle low-pass and master bus.
 - `sw.js`: service worker. `FILES` lists every shipped file except `sw.js`.
-- `tools/`: checkers, logic specs, the Python logic runner and the headless lesson audit (`tools/audit-lessons.mjs`).
+- `tools/`: committed to the repo since build 214. `tools/check-logic.mjs` and `tools/check-content.mjs` are the plain content gates from main (`tools/legacy-issues.json` holds their legacy baseline); the full release suite is `tools/check-logic-specs.mjs`, `tools/check-content-full.mjs`, `tools/check-daily.mjs`, `tools/audit-lessons.mjs` and `tools/check-release.mjs`, with the specs, Python runners and `tools/content-baseline.json`. `tools/README.md` lists the commands.
 - `supabase/migrations/`: SQL migrations for the database and server functions.
 - `plans/`: backlog and status (not part of the site source on GitHub).
 
@@ -43,27 +44,27 @@ Run these gates before packaging. A build is ready when all pass.
 ### 1. Logic grading gate
 
 ```sh
-node tools/check-logic.mjs
+node tools/check-logic-specs.mjs
 ```
 
 This scans every unit task, placement task and Byte for Byte task. It runs good and bad Python models with real `python3`, checks hidden alternative inputs, and catches output cheats (hardcoded prints, copied expected text, stub functions). It writes `js/logic-cases.js`, `tools/logic-coverage.json` and `tools/logic-coverage.md`.
 
-Current baseline (build 213): 1794/1794 unit logic specs verified, 7164/7164 unit cheat models caught, 16/16 placement specs verified, 64/64 placement cheat models caught, 0 problems. Fixed-print tasks stay output-only with a recorded reason.
+Current baseline (build 214): 1794/1794 unit logic specs verified, 7164/7164 unit cheat models caught, 16/16 placement specs verified, 64/64 placement cheat models caught, 0 problems. Fixed-print tasks stay output-only with a recorded reason.
 
-In builds 212-213 the content job owns `js/logic-cases.js`, so run the checker with `--no-write` unless you changed the specs yourself: it verifies the specs without rewriting the bank's hidden cases. The headless lesson audit below covers every logic-checked item in the bank (2289 unit + 16 placement).
+In builds 212-214 the content job owns `js/logic-cases.js`, so run the full checker with `--no-write` unless you changed the specs yourself: it verifies the specs without rewriting the bank's hidden cases. The headless lesson audit below covers every logic-checked item in the bank (2391 unit + 16 placement).
 
 A full run takes about three minutes. For a fast check of one or more units:
 
 ```sh
-node tools/check-logic.mjs --only=basics,numbers
+node tools/check-logic-specs.mjs --only=basics,numbers
 ```
 
-The full run writes scratch files in the repo root; remove them before packaging.
+The full run writes scratch files in the repo root; remove them before packaging. (The committed `tools/check-logic.mjs` is also main's plain content gate; it checks `js/logic-cases.js` keys and inputs with the `tools/legacy-issues.json` baseline.)
 
 ### 2. Headless lesson audit
 
 ```sh
-node tools/audit-lessons.mjs out/v2-b213
+node tools/audit-lessons.mjs out/v2-b214
 ```
 
 This drives the real grading engine from the site folder: `js/grader.js` and the Python `WRAPPER` and `LOGIC_RUNNER` taken straight from `js/python-worker.js`, run in real `python3`. For every logic-checked item (unit items in `js/logic-cases.js` and placement tasks in `PLACEMENT_LOGIC`) it runs two seeded tests:
@@ -73,12 +74,12 @@ This drives the real grading engine from the site folder: `js/grader.js` and the
 
 Options: `--seed=<n>` (default 212, the runs are reproducible), `--workers=<n>`, `--json`. Verdict bands: `logic` (the cheat passed output and the require rule and hidden logic caught it), `rule` (the cheat gave the right output and the require rule caught it), `fail` (anything uncaught or malformed). It also runs 8 grader hardening self-tests: missing item or rule, stateful regex, missing expected output, malformed logic case, empty has/lacks needle, missing worker result and empty expected output. Since build 213 (B-084) it also runs the real `logicCasesFor` lookup from `js/course-meta.js` for every category id, prints a count for every unit, and fails if any category id resolves to no hidden cases, any unit logic key is unreachable, or any placement logic key is unreached. Exit 1 on any failure.
 
-Current baseline (build 213): 2305/2305 logic-checked items (2289 unit + 16 placement), wrong-output rejected 2305/2305, right-output cheat rejected 2305/2305, bands logic 26 / rule 2279 / fail 0, grader self-test 8/8, lookup 77/77 category ids (27 units use module-name keys, 2289/2289 unit logic keys, placement 16/16), about 10-20 s with 4 workers. It also runs inside the release gate.
+Current baseline (build 214): 2432/2432 logic-checked items (2416 unit + 16 placement), wrong-output rejected 2432/2432, right-output cheat rejected 2432/2432, bands logic 27 / rule 2405 / fail 0, grader self-test 8/8, lookup 77/77 category ids (26 units use module-name keys, 2412/2412 unit logic items, placement 16/16), about 10-20 s with 4 workers. It also runs inside the release gate.
 
 ### 3. Release gate
 
 ```sh
-node tools/check-release.mjs out/v2-b213
+node tools/check-release.mjs out/v2-b214
 ```
 
 Pass `--no-audit` to skip the headless lesson audit for a quick static check.
@@ -101,14 +102,15 @@ With no folder argument it checks the newest `out/v2-b<number>` folder.
 
 ```sh
 node tools/check-content.mjs
+node tools/check-content-full.mjs
 node tools/check-daily.mjs
 ```
 
-`check-content` runs every lesson demo in real Python and checks markup and output. `check-daily` checks the Byte for Byte task bank, scoring and date determinism.
+`check-content` (main's plain gate, with `tools/legacy-issues.json` baseline) runs every lesson demo in real Python and checks markup and output; it passes with 0 errors and records the legacy issues. `check-content-full` is the older full checker whose recorded build baseline is compared against clean main (it reports the same baseline failures on both). `check-daily` checks the Byte for Byte task bank, scoring and date determinism.
 
 Then test the changed screens in a real browser at **390x844** (phone) and **1440x900** (desktop). Check:
 - no horizontal overflow, buttons reachable, v2 dark/rounded/leaf look, no all-caps mini headings;
-- sound plays on actions, respects the Account sound switch, and never blocks; the sound switch, sheet tabs and other switches or toggles play exactly one cue per click;
+- sound plays on actions, respects the Account sound switch and saved volume, and never blocks; Preview plays at the saved level only when sound is on; the sound switch, sheet tabs and other switches or toggles play exactly one cue per click;
 - reference sheet new entries land at the top of their tab, and every entry has a plain readable line and text (no empty, single-character or raw-symbol entries);
 - no analytics request and no analytics tab id before consent; Allow, No thanks and Do Not Track behave as expected; the banner does not cover the phone Run button or bottom dock;
 - `document.cookie` is empty and no site cookie appears in the browser list, signed out and signed in;
@@ -121,8 +123,8 @@ Then test the changed screens in a real browser at **390x844** (phone) and **144
 
 1. **Copy the last build.** Copy `out/v2-b<last>` to `out/v2-b<next>`. Do not edit the live build folder.
 2. **Bump the build number.** Set `APP_BUILD = "<next>"` in `js/brand.js`. Replace every `?v=<last>` in the new folder with `?v=<next>`; also check for stale older values with `grep -rhoE '\?v=[0-9]+' out/v2-b<next> | sort | uniq -c`. The release gate catches any mismatch.
-3. **Update the bank and logic checks** if tasks changed. Run `node tools/check-logic.mjs` when you own the specs; when the content job owns `js/logic-cases.js`, run `node tools/check-logic.mjs --no-write` and keep the bank's hidden cases.
-4. **Run all gates.** `node tools/check-logic.mjs` (or `--no-write`), `node tools/check-release.mjs out/v2-b<next>` (includes the headless lesson audit; `--no-audit` skips it), `node tools/check-content.mjs` and `node tools/check-daily.mjs` must pass.
+3. **Update the bank and logic checks** if tasks changed. Run `node tools/check-logic-specs.mjs` when you own the specs; when the content job owns `js/logic-cases.js`, run `node tools/check-logic-specs.mjs --no-write` and keep the bank's hidden cases. Also run the plain content gates `node tools/check-logic.mjs` and `node tools/check-content.mjs`.
+4. **Run all gates.** `node tools/check-logic-specs.mjs` (or `--no-write`), `node tools/check-logic.mjs`, `node tools/check-content.mjs`, `node tools/check-release.mjs out/v2-b<next>` (includes the headless lesson audit; `--no-audit` skips it), `node tools/check-content-full.mjs` (compare baseline with clean main) and `node tools/check-daily.mjs` must pass.
 5. **Browser test** the new features at 390x844 and 1440x900. Take screenshots of new UI when useful.
 6. **Update the records.** Add the build to `out/FIX-REPORT.md`, mark the closed items in `plans/backlog.md` and `plans/backlog.json`.
 7. **Package.** Build `out/bytelette-build<next>/` with the site files, the updated `plans/` folder and this manual. Make `out/bytelette-build<next>.tar.gz` with a single top-level `bytelette-build<next>/` folder. Record the MD5 and test that the upload link returns the same bytes and checksum.
@@ -138,7 +140,7 @@ Bytelette sets no cookies at all. Keep it that way: do not add `document.cookie`
 
 ### What is stored
 
-- **On the device:** the sign-in session in `localStorage` (account id, email, name, Supabase tokens; never the password), progress under `bytelette.v2` (lessons, streak, days, drafts, placement, daily history, activity, sound preference), the visit count choice (`bytelette.analytics.consent.v1`), small helpers (lesson position, sign-in progress, tour step), and the analytics tab id (`bytelette.analytics.sid.v1`) only after consent.
+- **On the device:** the sign-in session in `localStorage` (account id, email, name, Supabase tokens; never the password), progress under `bytelette.v2` (lessons, streak, days, drafts, placement, daily history, activity, sound preference and volume), the visit count choice (`bytelette.analytics.consent.v1`), small helpers (lesson position, sign-in progress, tour step), and the analytics tab id (`bytelette.analytics.sid.v1`) only after consent.
 - **In Supabase:** Auth users (email, display name, hashed password); `public.progress` (progress copy and name); `public.daily_scores`; `public.profiles` (username, friend code, streak, last active); `public.friend_requests`, `public.friendships`, `public.weekly_xp`, `public.friend_quests`, `public.weekly_results`.
 - **Visit counts (consent only):** `public.visits` and `public.click_events` hold path, referrer hostname, UTM tags, a random per-tab id, device class and outbound host. No IP, email, user id or cookies; Do Not Track is an automatic no. Visit rows are kept for 12 months, then deleted.
 - **Third parties:** Supabase (database and sign-in; project database in Boardman, Oregon, United States), Surge (static host) and jsDelivr (Pyodide runtime) receive normal request details. Fonts are self-hosted; no Google Fonts request. Python code runs in the browser. Bytelette sells no data, shows no ads and sends no marketing email. Contact: Patrick Lahoud, Ontario, Canada, server.scripting.connect@gmail.com.
@@ -160,7 +162,7 @@ The browser never holds a service key. If the migration has not been applied, th
 
 ### Export my progress
 
-Account → **Export my progress** builds a JSON file on the device from the local progress copy and downloads it as `bytelette-progress-YYYY-MM-DD.json`. It contains `app`, `build`, `exportedAt`, `account` (name and email) and `progress` (completed lessons, streak, days, drafts, placement, daily history, activity, sound preference). It makes no network call and never includes a password or token.
+Account → **Export my progress** builds a JSON file on the device from the local progress copy and downloads it as `bytelette-progress-YYYY-MM-DD.json`. It contains `app`, `build`, `exportedAt`, `account` (name and email) and `progress` (completed lessons, streak, days, drafts, placement, daily history, activity, sound preference and volume). It makes no network call and never includes a password or token.
 
 ## Niche Byte scoring note
 

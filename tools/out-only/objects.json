@@ -1,0 +1,7 @@
+{
+ "items": {
+  "1": "print-only",
+  "2": "require-lock",
+  "24": "require-lock"
+ }
+}

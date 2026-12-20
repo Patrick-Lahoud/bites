@@ -1,0 +1,31 @@
+{
+ "items": {
+  "1": "no-hidden-input",
+  "3": "no-hidden-input",
+  "4": "no-hidden-input",
+  "6": "open-choice",
+  "7": "require-lock",
+  "12": "open-choice",
+  "14": "no-hidden-input",
+  "16": "no-hidden-input",
+  "17": "no-hidden-input",
+  "18": "open-choice",
+  "19": "no-hidden-input",
+  "20": "no-hidden-input",
+  "23": "open-choice",
+  "24": "open-choice",
+  "25": "no-hidden-input",
+  "26": "open-choice",
+  "27": "no-hidden-input",
+  "30": "open-choice",
+  "31": "no-hidden-input",
+  "32": "no-hidden-input",
+  "34": "no-hidden-input",
+  "35": "no-hidden-input",
+  "36": "open-choice",
+  "37": "no-hidden-input",
+  "38": "no-hidden-input",
+  "39": "no-hidden-input",
+  "40": "open-choice"
+ }
+}

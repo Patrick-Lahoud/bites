@@ -2,21 +2,27 @@
 // The device copy is always the fast one. The server copy is merged in, never
 // swapped in, so a person never loses work because another copy is behind.
 
-import { api, getToken, isSignedIn, refreshSession, sessionUser } from "./auth.js?v=213";
-import { cleanActivity } from "./weekly.js?v=213";
+import { api, getToken, isSignedIn, refreshSession, sessionUser } from "./auth.js?v=214";
+import { cleanActivity } from "./weekly.js?v=214";
 
 const STORE_KEY = "bytelette.v2";
 const OWNER_KEY = "bytelette.owner.v1";
 const PENDING_KEY = "bytelette.pending.v1";
 const WAIT = 1600;
 
-const empty = () => ({ completed: [], streak: 0, lastActive: null, drafts: {}, days: [], lastCat: null, placement: null, daily: {}, activity: {}, prefs: { sound: true, updatedAt: 0 } });
+const empty = () => ({ completed: [], streak: 0, lastActive: null, drafts: {}, days: [], lastCat: null, placement: null, daily: {}, activity: {}, prefs: { sound: true, volume: 70, updatedAt: 0 } });
 
 // Preferences follow the account, like progress. Newer change wins.
+function cleanVolume(value) {
+  const n = Number(value);
+  return Number.isFinite(n) ? Math.max(0, Math.min(100, Math.round(n))) : 70;
+}
+
 function cleanPrefs(value) {
   const raw = value && typeof value === "object" && !Array.isArray(value) ? value : {};
   return {
     sound: raw.sound !== false,
+    volume: cleanVolume(raw.volume),
     updatedAt: Number.isFinite(Number(raw.updatedAt)) ? Number(raw.updatedAt) : 0
   };
 }

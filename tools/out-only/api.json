@@ -1,0 +1,22 @@
+{
+ "items": {
+  "6": "open-choice",
+  "12": "open-choice",
+  "18": "open-choice",
+  "19": "require-lock",
+  "20": "require-lock",
+  "21": "open-choice",
+  "22": "require-lock",
+  "24": "open-choice",
+  "27": "require-lock",
+  "28": "require-lock",
+  "29": "open-choice",
+  "30": "open-choice",
+  "31": "require-lock",
+  "32": "require-lock",
+  "36": "open-choice",
+  "37": "require-lock",
+  "38": "require-lock",
+  "40": "open-choice"
+ }
+}

@@ -1,9 +1,9 @@
 // Reference sheet drawer. Loaded only when the sheet opens.
 
-import { CATEGORIES, loadCategory, loadUnitMeta } from "../course-meta.js?v=213";
-import { playSound } from "../sound.js?v=213";
-import { tourAction } from "../tour.js?v=213";
-import { state, activeCat, findCat, openCats, isDone, isActiveItem, esc, isMounted, trapModal } from "../app.js?v=213";
+import { CATEGORIES, loadCategory, loadUnitMeta } from "../course-meta.js?v=214";
+import { playSound } from "../sound.js?v=214";
+import { tourAction } from "../tour.js?v=214";
+import { state, activeCat, findCat, openCats, isDone, isActiveItem, esc, isMounted, trapModal } from "../app.js?v=214";
 
 const drawer = document.getElementById("drawer");
 const drawerBody = document.getElementById("drawer-body");
@@ -123,7 +123,7 @@ function renderSheet() {
       if (seq !== sheetSeq || drawer.hidden) return;
     }
     renderSheet();
-    if (changed) playSound("nav");
+    if (changed) playSound("tab");
     if (focusAfter) focusSheetTab([...drawerBody.querySelectorAll(".sheet-tab")].find((tab) => tab.dataset.tab === sheetTab));
   }
 

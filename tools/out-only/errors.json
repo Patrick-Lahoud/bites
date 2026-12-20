@@ -1,0 +1,19 @@
+{
+ "items": {
+  "3": "print-only",
+  "4": "print-only",
+  "5": "open-choice",
+  "8": "require-lock",
+  "10": "open-choice",
+  "15": "open-choice",
+  "20": "open-choice",
+  "25": "open-choice",
+  "26": "require-lock",
+  "30": "open-choice",
+  "34": "require-lock",
+  "35": "open-choice",
+  "37": "open-choice",
+  "39": "open-choice",
+  "40": "open-choice"
+ }
+}

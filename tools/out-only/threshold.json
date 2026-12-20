@@ -1,0 +1,29 @@
+{
+ "items": {
+  "4": "require-lock",
+  "5": "open-choice",
+  "6": "open-choice",
+  "12": "open-choice",
+  "13": "require-lock",
+  "14": "require-lock",
+  "15": "require-lock",
+  "16": "require-lock",
+  "17": "require-lock",
+  "19": "require-lock",
+  "21": "require-lock",
+  "22": "require-lock",
+  "23": "require-lock",
+  "24": "open-choice",
+  "25": "require-lock",
+  "26": "require-lock",
+  "27": "require-lock",
+  "29": "require-lock",
+  "31": "require-lock",
+  "32": "require-lock",
+  "33": "require-lock",
+  "34": "open-choice",
+  "35": "require-lock",
+  "37": "require-lock",
+  "39": "require-lock"
+ }
+}
