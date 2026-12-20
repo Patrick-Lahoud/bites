@@ -33212,6 +33212,994 @@ export const LOGIC_CASES = {
    }
   ]
  },
+ "ml2:1": {
+  "cases": [
+   {
+    "set": {
+     "grams": [
+      10,
+      20,
+      30
+     ],
+     "pieces": [
+      1,
+      2,
+      3
+     ]
+    },
+    "expect": "shape: (3, 2)\n",
+    "label": "three snack rows give shape (3, 2)"
+   },
+   {
+    "set": {
+     "grams": [
+      5,
+      10,
+      15,
+      20,
+      25
+     ],
+     "pieces": [
+      1,
+      1,
+      2,
+      2,
+      3
+     ]
+    },
+    "expect": "shape: (5, 2)\n",
+    "label": "five snack rows give shape (5, 2)"
+   }
+  ]
+ },
+ "ml2:6": {
+  "cases": [
+   {
+    "set": {
+     "crates": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "stops": [
+      1,
+      1,
+      2,
+      2
+     ],
+     "charge": [
+      12,
+      16,
+      22,
+      26
+     ],
+     "weights": [
+      2,
+      1
+     ],
+     "bias": 0.5,
+     "lr": 0.02
+    },
+    "expect": "predictions: [5.5, 7.5, 10.5, 12.5]\nerror before: 107.25\nerror after: 107.25\nerror fell: False\n",
+    "label": "other van rows, start weights and learning rate"
+   },
+   {
+    "set": {
+     "crates": [
+      1,
+      2,
+      4,
+      5
+     ],
+     "stops": [
+      3,
+      2,
+      1,
+      1
+     ],
+     "charge": [
+      9,
+      17,
+      26,
+      30
+     ],
+     "weights": [
+      1.5,
+      2.5
+     ],
+     "bias": 0,
+     "lr": 0.01
+    },
+    "expect": "predictions: [9.0, 8.0, 8.5, 10.0]\nerror before: 196.81\nerror after: 196.81\nerror fell: False\n",
+    "label": "second van table with a different step"
+   }
+  ]
+ },
+ "ml2:17": {
+  "cases": [
+   {
+    "set": {
+     "seed": 4,
+     "row_count": 36,
+     "threshold": 5,
+     "noise_rate": 0.1,
+     "train_size": 20,
+     "val_size": 8,
+     "k_values": [
+      1,
+      3,
+      5
+     ]
+    },
+    "expect": "validation 1: 0.75\nvalidation 3: 0.75\nvalidation 5: 0.75\nchosen k: 1\ntest accuracy: 0.62\n",
+    "label": "larger split with less noise and other k values"
+   },
+   {
+    "set": {
+     "seed": 2,
+     "row_count": 40,
+     "threshold": 6,
+     "noise_rate": 0.2,
+     "train_size": 24,
+     "val_size": 8,
+     "k_values": [
+      1,
+      5,
+      7
+     ]
+    },
+    "expect": "validation 1: 0.62\nvalidation 5: 0.75\nvalidation 7: 0.75\nchosen k: 5\ntest accuracy: 0.88\n",
+    "label": "higher threshold with more noise"
+   }
+  ]
+ },
+ "ml2:18": {
+  "cases": [
+   {
+    "set": {
+     "distance": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19
+     ],
+     "rooms": [
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5,
+      5
+     ],
+     "seed": 3,
+     "train_size": 4,
+     "val_size": 3,
+     "test_size": 3
+    },
+    "expect": "scaled distance mean: -0.0\nscaled distance spread: 1.0\nscaled rooms mean: 0.0\nscaled rooms spread: 1.0\norder: [9, 6, 0, 2, 1, 4, 7, 5, 3, 8]\ntrain rows: 4\nvalidation rows: 3\ntest rows: 3\nall rows used once: True\nfirst scaled row: [-1.57, -1.41]\n",
+    "label": "other ten rows and a 4/3/3 split"
+   },
+   {
+    "set": {
+     "distance": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40
+     ],
+     "rooms": [
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5,
+      5,
+      6
+     ],
+     "seed": 10,
+     "train_size": 6,
+     "val_size": 2,
+     "test_size": 2
+    },
+    "expect": "scaled distance mean: -0.0\nscaled distance spread: 1.0\nscaled rooms mean: -0.0\nscaled rooms spread: 1.0\norder: [1, 3, 2, 4, 7, 9, 5, 6, 0, 8]\ntrain rows: 6\nvalidation rows: 2\ntest rows: 2\nall rows used once: True\nfirst scaled row: [-1.57, -1.18]\n",
+    "label": "scaled larger rows and a 6/2/2 split"
+   }
+  ]
+ },
+ "ml2:21": {
+  "cases": [
+   {
+    "set": {
+     "seed": 7,
+     "test_size": 200,
+     "train_size": 50,
+     "threshold": 5,
+     "noise_rate": 0.2,
+     "k_values": [
+      1,
+      3,
+      7
+     ]
+    },
+    "expect": "k=1: 0.76\nk=3: 0.91\nk=7: 0.93\nk=7 steadier: True\n",
+    "label": "other seed, sizes and noise with three k values"
+   },
+   {
+    "set": {
+     "seed": 5,
+     "test_size": 250,
+     "train_size": 80,
+     "threshold": 6,
+     "noise_rate": 0.1,
+     "k_values": [
+      1,
+      5,
+      9
+     ]
+    },
+    "expect": "k=1: 0.9\nk=5: 0.98\nk=9: 0.98\nk=9 steadier: True\n",
+    "label": "higher threshold and k values up to 9"
+   }
+  ]
+ },
+ "ml2:24": {
+  "cases": [
+   {
+    "set": {
+     "x_train": [
+      2,
+      3,
+      4,
+      7,
+      8,
+      9,
+      12,
+      13,
+      14
+     ],
+     "y_train": [
+      "fox",
+      "fox",
+      "owl",
+      "owl",
+      "owl",
+      "bat",
+      "bat",
+      "bat",
+      "fox"
+     ],
+     "test_x": [
+      3.5,
+      8.5,
+      12.5
+     ],
+     "test_y": [
+      "fox",
+      "owl",
+      "bat"
+     ]
+    },
+    "expect": "predictions: ['fox' 'owl' 'bat']\n     bat  fox  owl\nbat    1    0    0\nfox    0    1    0\nowl    0    0    1\nright: 3\naccuracy: 1.0\n",
+    "label": "shifted training points still vote correctly"
+   },
+   {
+    "set": {
+     "x_train": [
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      11,
+      12,
+      13
+     ],
+     "y_train": [
+      "bat",
+      "bat",
+      "bat",
+      "fox",
+      "fox",
+      "fox",
+      "owl",
+      "owl",
+      "owl"
+     ],
+     "test_x": [
+      2.5,
+      7.5,
+      11.5
+     ],
+     "test_y": [
+      "fox",
+      "owl",
+      "bat"
+     ]
+    },
+    "expect": "predictions: ['bat' 'fox' 'owl']\n     bat  fox  owl\nbat    0    0    1\nfox    1    0    0\nowl    0    1    0\nright: 0\naccuracy: 0.0\n",
+    "label": "three neighbours all miss so accuracy is 0.0"
+   }
+  ]
+ },
+ "ml2:30": {
+  "cases": [
+   {
+    "set": {
+     "tp": 10,
+     "fp": 5,
+     "fn": 2,
+     "tn": 20,
+     "weights": [
+      1,
+      2
+     ],
+     "bias": -0.5,
+     "filename": "spam-extra.json",
+     "X_new": [
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       1
+      ]
+     ]
+    },
+    "expect": "precision: 0.67\nrecall: 0.83\nweights: [1, 2]\npredictions: [7.5, 5.5]\n",
+    "label": "other counts, weights and file name"
+   },
+   {
+    "set": {
+     "tp": 3,
+     "fp": 1,
+     "fn": 6,
+     "tn": 12,
+     "weights": [
+      0.5,
+      1.5
+     ],
+     "bias": 1,
+     "filename": "spam-two.json",
+     "X_new": [
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       2
+      ]
+     ]
+    },
+    "expect": "precision: 0.75\nrecall: 0.33\nweights: [0.5, 1.5]\npredictions: [3.0, 5.5]\n",
+    "label": "lower recall with another saved model"
+   }
+  ]
+ },
+ "ml2:31": {
+  "cases": [
+   {
+    "set": {
+     "hours": [
+      1,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5,
+      7,
+      8
+     ],
+     "attendance": [
+      50,
+      65,
+      85,
+      60,
+      75,
+      70,
+      80,
+      90,
+      92,
+      95
+     ],
+     "passed": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "expect": "rows: 10\ncolumns: ['hours', 'attendance', 'passed']\nfeatures: hours, attendance; label: passed\nx shape: (10, 2)\n hours  attendance  passed\n     1          50       0\n     2          65       0\n     2          85       1\n",
+    "label": "other study values with the same columns"
+   },
+   {
+    "set": {
+     "hours": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "attendance": [
+      55,
+      58,
+      62,
+      66,
+      70,
+      74,
+      78,
+      82,
+      86,
+      90
+     ],
+     "passed": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "expect": "rows: 10\ncolumns: ['hours', 'attendance', 'passed']\nfeatures: hours, attendance; label: passed\nx shape: (10, 2)\n hours  attendance  passed\n     2          55       0\n     3          58       0\n     4          62       0\n",
+    "label": "ten study rows with later hours"
+   }
+  ]
+ },
+ "ml2:32": {
+  "cases": [
+   {
+    "set": {
+     "hours": [
+      1,
+      1.5,
+      2,
+      2.5,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9
+     ],
+     "attendance": [
+      55,
+      60,
+      90,
+      55,
+      70,
+      65,
+      75,
+      85,
+      95,
+      90
+     ],
+     "passed": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     "seed": 3,
+     "train_share": 0.6,
+     "val_share": 0.2
+    },
+    "expect": "order: [9 6 0 2 1 4 7 5 3 8]\ntrain rows: 6\nvalidation rows: 2\ntest rows: 2\nall rows used once: True\n",
+    "label": "same study table with seed 3"
+   },
+   {
+    "set": {
+     "hours": [
+      1,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5,
+      7,
+      8
+     ],
+     "attendance": [
+      50,
+      65,
+      85,
+      60,
+      75,
+      70,
+      80,
+      90,
+      92,
+      95
+     ],
+     "passed": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     "seed": 7,
+     "train_share": 0.7,
+     "val_share": 0.2
+    },
+    "expect": "order: [8 0 7 1 3 6 2 4 5 9]\ntrain rows: 7\nvalidation rows: 2\ntest rows: 1\nall rows used once: True\n",
+    "label": "other rows with a 7/2/1 split"
+   }
+  ]
+ },
+ "ml2:34": {
+  "cases": [
+   {
+    "set": {
+     "hours": [
+      1,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5,
+      7,
+      8
+     ],
+     "attendance": [
+      50,
+      65,
+      85,
+      60,
+      75,
+      70,
+      80,
+      90,
+      92,
+      95
+     ],
+     "passed": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     "seed": 7,
+     "train_share": 0.6,
+     "val_share": 0.2,
+     "k_values": [
+      1,
+      3,
+      5
+     ]
+    },
+    "expect": "chosen k: 1\ntest accuracy: 1.0\nbaseline accuracy: 0.5\nbeats baseline: True\nmeaning: hours and attendance help predict passing\n",
+    "label": "other study rows and seed 7"
+   },
+   {
+    "set": {
+     "hours": [
+      1,
+      1.5,
+      2,
+      2.5,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9
+     ],
+     "attendance": [
+      55,
+      60,
+      90,
+      55,
+      70,
+      65,
+      75,
+      85,
+      95,
+      90
+     ],
+     "passed": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     "seed": 11,
+     "train_share": 0.6,
+     "val_share": 0.2,
+     "k_values": [
+      1,
+      3,
+      5
+     ]
+    },
+    "expect": "chosen k: 1\ntest accuracy: 1.0\nbaseline accuracy: 0.5\nbeats baseline: True\nmeaning: hours and attendance help predict passing\n",
+    "label": "same study table with seed 11"
+   }
+  ]
+ },
+ "ml2:35": {
+  "cases": [
+   {
+    "set": {
+     "hours": [
+      1,
+      1.5,
+      2,
+      2.5,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9
+     ],
+     "attendance": [
+      55,
+      60,
+      90,
+      55,
+      70,
+      65,
+      75,
+      85,
+      95,
+      90
+     ],
+     "passed": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     "seed": 7,
+     "train_share": 0.6,
+     "val_share": 0.2,
+     "k_values": [
+      1,
+      3,
+      5
+     ],
+     "new_hours": 2,
+     "new_attendance": 55,
+     "filename": "study-model-two.json"
+    },
+    "expect": "saved k: 3\nfeatures: ['hours', 'attendance']\nprediction for [2, 55]: 0\npredicts pass: False\n",
+    "label": "new learner with low hours is not predicted to pass"
+   },
+   {
+    "set": {
+     "hours": [
+      1,
+      1.5,
+      2,
+      2.5,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9
+     ],
+     "attendance": [
+      55,
+      60,
+      90,
+      55,
+      70,
+      65,
+      75,
+      85,
+      95,
+      90
+     ],
+     "passed": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     "seed": 3,
+     "train_share": 0.6,
+     "val_share": 0.2,
+     "k_values": [
+      1,
+      3,
+      5
+     ],
+     "new_hours": 7.5,
+     "new_attendance": 88,
+     "filename": "study-model-three.json"
+    },
+    "expect": "saved k: 1\nfeatures: ['hours', 'attendance']\nprediction for [7.5, 88]: 1\npredicts pass: True\n",
+    "label": "same learner with another seed and file name"
+   }
+  ]
+ },
+ "ml2:36": {
+  "cases": [
+   {
+    "set": {
+     "minutes": [
+      12,
+      17,
+      22,
+      27,
+      32,
+      37,
+      42,
+      47,
+      52,
+      57
+     ],
+     "stops": [
+      1,
+      2,
+      2,
+      3,
+      1,
+      2,
+      3,
+      4,
+      1,
+      2
+     ],
+     "on_time": [
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0
+     ],
+     "seed": 7,
+     "train_size": 6,
+     "val_size": 2,
+     "test_size": 2,
+     "k_values": [
+      1,
+      3
+     ]
+    },
+    "expect": "chosen k: 1\nfinal train rows: 8\ntest accuracy: 0.0\nbaseline accuracy: 0.5\nbeats baseline: False\n",
+    "label": "other routes with seed 7"
+   },
+   {
+    "set": {
+     "minutes": [
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55
+     ],
+     "stops": [
+      2,
+      1,
+      3,
+      2,
+      4,
+      1,
+      3,
+      2,
+      5,
+      1
+     ],
+     "on_time": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1
+     ],
+     "seed": 2,
+     "train_size": 5,
+     "val_size": 3,
+     "test_size": 2,
+     "k_values": [
+      1,
+      5
+     ]
+    },
+    "expect": "chosen k: 1\nfinal train rows: 8\ntest accuracy: 0.5\nbaseline accuracy: 0.5\nbeats baseline: False\n",
+    "label": "same routes with seed 2 and k up to 5"
+   }
+  ]
+ },
+ "ml2:40": {
+  "cases": [
+   {
+    "set": {
+     "size": [
+      2,
+      4,
+      6
+     ],
+     "age": [
+      4,
+      8,
+      12
+     ],
+     "price": [
+      30,
+      50,
+      75
+     ],
+     "weights": [
+      5,
+      3
+     ],
+     "bias": 2,
+     "train_x": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "train_y": [
+      "ash",
+      "elm",
+      "elm",
+      "elm",
+      "elm"
+     ],
+     "x_new": 4.5,
+     "tp": 6,
+     "fp": 1,
+     "fn": 4,
+     "filename": "pocket-extra.json",
+     "new_row": [
+      2,
+      9
+     ]
+    },
+    "expect": "mse: 33.67\nscaled age mean: 0.0\nscaled age spread: 1.0\nprediction: elm\nprecision: 0.86\nrecall: 0.6\nsaved weights: [5, 3]\nnew prediction: [39]\nunit 17 complete\n",
+    "label": "other pocket rows, counts and saved model"
+   },
+   {
+    "set": {
+     "size": [
+      1,
+      2,
+      3
+     ],
+     "age": [
+      5,
+      10,
+      15
+     ],
+     "price": [
+      15,
+      28,
+      43
+     ],
+     "weights": [
+      4,
+      1
+     ],
+     "bias": 0.5,
+     "train_x": [
+      10,
+      20,
+      30,
+      40,
+      50
+     ],
+     "train_y": [
+      "elm",
+      "elm",
+      "elm",
+      "elm",
+      "elm"
+     ],
+     "x_new": 20,
+     "tp": 9,
+     "fp": 3,
+     "fn": 1,
+     "filename": "pocket-two.json",
+     "new_row": [
+      3,
+      6
+     ]
+    },
+    "expect": "mse: 120.25\nscaled age mean: 0.0\nscaled age spread: 1.0\nprediction: elm\nprecision: 0.75\nrecall: 0.9\nsaved weights: [4, 1]\nnew prediction: [18.5]\nunit 17 complete\n",
+    "label": "all elm labels with lower counts"
+   }
+  ]
+ },
  "modules:9": {
   "cases": [
    {
