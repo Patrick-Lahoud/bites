@@ -27,7 +27,7 @@ export const MANYFILES_ITEMS = [
       "tip": "The loop body is the one-file job. The loop repeats it without more code for each file.",
       "output": "files: ['east.csv', 'north.csv', 'south.csv', 'west.csv']\ncount: 4\n"
     },
-    "task": "Make a temporary folder and write three files, {{s:\"beta.csv\"}}, {{s:\"alpha.csv\"}} and {{s:\"gamma.csv\"}}, each with a short two-line text. Print {{s:\"files:\"}} with the sorted file names and {{s:\"count:\"}} with the number of files. Show {{out:files: ['alpha.csv', 'beta.csv', 'gamma.csv']\\ncount: 3}}.",
+    "task": "Set {{v:file_names}} to {{s:\"beta.csv\"}}, {{s:\"alpha.csv\"}} and {{s:\"gamma.csv\"}}. Make a temporary folder and write three files named in {{v:file_names}}, each with a short two-line text. Print {{s:\"files:\"}} with the sorted file names and {{s:\"count:\"}} with the number of files. Show {{out:files: ['alpha.csv', 'beta.csv', 'gamma.csv']\\ncount: 3}}.",
     "expected": "files: ['alpha.csv', 'beta.csv', 'gamma.csv']\ncount: 3",
     "hint": "The loop repeats one small write job for each name. Sort the names before printing them.",
     "require": {
@@ -85,11 +85,11 @@ export const MANYFILES_ITEMS = [
       "tip": "The suffix includes the dot. The stem leaves the dot and suffix out. The parent is the folder Path.",
       "output": "name: notes.txt\nsuffix: .txt\nstem: notes\nparent is root: True\niterdir: ['notes.txt']\n"
     },
-    "task": "Make a temporary folder and a file named {{s:\"summary.csv\"}} with two lines. Set {{v:path}} to that file. Print {{s:\"name:\"}}, {{s:\"suffix:\"}} and {{s:\"stem:\"}} from {{v:path}}, {{s:\"parent is root:\"}} with a check that its parent equals {{v:root}}, and {{s:\"iterdir:\"}} with sorted names from {{fn:iterdir}}. Show {{out:name: summary.csv\\nsuffix: .csv\\nstem: summary\\nparent is root: true\\niterdir: ['summary.csv']}}.",
+    "task": "Set {{v:file_name}} to {{s:\"summary.csv\"}}. Make a temporary folder and a file named {{v:file_name}} with two lines. Set {{v:path}} to that file. Print {{s:\"name:\"}}, {{s:\"suffix:\"}} and {{s:\"stem:\"}} from {{v:path}}, {{s:\"parent is root:\"}} with a check that its parent equals {{v:root}}, and {{s:\"iterdir:\"}} with sorted names from {{fn:iterdir}}. Show {{out:name: summary.csv\\nsuffix: .csv\\nstem: summary\\nparent is root: true\\niterdir: ['summary.csv']}}.",
     "expected": "name: summary.csv\nsuffix: .csv\nstem: summary\nparent is root: true\niterdir: ['summary.csv']",
     "hint": "A Path knows its name, suffix, stem and parent. Do not print the full temporary path.",
     "require": {
-      "re": /path\s*=\s*root\s*\/\s*"summary\.csv"[\s\S]*path\.name[\s\S]*path\.suffix[\s\S]*path\.stem[\s\S]*path\.parent\s*==\s*root[\s\S]*iterdir/,
+      "re": /path\s*=\s*root\s*\/[\s\S]*path\.name[\s\S]*iterdir/,
       "message": "Read the name, suffix, stem and parent from the fixed Path and list the folder with iterdir."
     }
   },
@@ -114,7 +114,7 @@ export const MANYFILES_ITEMS = [
       "tip": "The pattern is a filter, not a read. glob returns paths; you still choose what to do with each one.",
       "output": "csv: ['m.csv', 'z.csv']\nall: ['m.csv', 'readme.md', 'z.csv']\n"
     },
-    "task": "Make a temporary folder with {{s:\"report.csv\"}}, {{s:\"notes.txt\"}} and {{s:\"data.csv\"}}. Print {{s:\"csv:\"}} with sorted names from {{fn:glob}} using {{s:\"*.csv\"}}, and {{s:\"all:\"}} with sorted names from {{fn:iterdir}}. Show {{out:csv: ['data.csv', 'report.csv']\\nall: ['data.csv', 'notes.txt', 'report.csv']}}.",
+    "task": "Set {{v:names}} to {{s:\"report.csv\"}}, {{s:\"notes.txt\"}} and {{s:\"data.csv\"}}. Make a temporary folder with the files in {{v:names}}. Print {{s:\"csv:\"}} with sorted names from {{fn:glob}} using {{s:\"*.csv\"}}, and {{s:\"all:\"}} with sorted names from {{fn:iterdir}}. Show {{out:csv: ['data.csv', 'report.csv']\\nall: ['data.csv', 'notes.txt', 'report.csv']}}.",
     "expected": "csv: ['data.csv', 'report.csv']\nall: ['data.csv', 'notes.txt', 'report.csv']",
     "hint": "The glob pattern matches only names that end in .csv. iterdir lists every entry.",
     "require": {
@@ -185,11 +185,11 @@ export const MANYFILES_ITEMS = [
       "tip": "The stem is orders. The new name is orders_summary.txt. The input file stays where it was.",
       "output": "source: orders.csv\noutput: orders_summary.txt\nsame folder: True\n"
     },
-    "task": "Make a temporary folder and a file named {{s:\"sales.csv\"}}. Set {{v:output}} with {{fn:with_name}} from the stem of {{v:source}} plus {{s:\"_report.txt\"}}. Write {{s:\"rows: 2\"}} to {{v:output}}. Print {{s:\"source:\"}} with the input name, {{s:\"output:\"}} with the new name, and {{s:\"same folder:\"}} with a check that both share the folder. Show {{out:source: sales.csv\\noutput: sales_report.txt\\nsame folder: true}}.",
+    "task": "Set {{v:source_name}} to {{s:\"sales.csv\"}} and {{v:suffix_text}} to {{s:\"_report.txt\"}}. Make a temporary folder and a file named {{v:source_name}}. Set {{v:output}} with {{fn:with_name}} from the stem of {{v:source}} plus {{v:suffix_text}}. Write {{s:\"rows: 2\"}} to {{v:output}}. Print {{s:\"source:\"}} with the input name, {{s:\"output:\"}} with the new name, and {{s:\"same folder:\"}} with a check that both share the folder. Show {{out:source: sales.csv\\noutput: sales_report.txt\\nsame folder: true}}.",
     "expected": "source: sales.csv\noutput: sales_report.txt\nsame folder: true",
     "hint": "with_name keeps the parent folder and replaces only the last part of the path.",
     "require": {
-      "re": /source\s*=\s*root\s*\/\s*"sales\.csv"[\s\S]*output\s*=\s*source\.with_name\s*\(\s*source\.stem\s*\+\s*"_report\.txt"\s*\)[\s\S]*output\.write_text[\s\S]*output\.parent\s*==\s*root/,
+      "re": /with_name[\s\S]*output\.write_text[\s\S]*output\.parent == root/,
       "message": "Build the fixed output name from the input stem, write it and print both names."
     }
   },
@@ -372,11 +372,11 @@ export const MANYFILES_ITEMS = [
       "tip": "Without exist_ok=True, the second mkdir raises FileExistsError. The flag turns that error into a safe no-op.",
       "output": "folder: reports\nexists: True\nfiles: ['summary.txt']\n"
     },
-    "task": "In a temporary folder, make an output folder named {{s:\"results\"}} with {{fn:mkdir}} and {{s:\"exist_ok=True\"}} twice. Write {{s:\"ready\"}} to {{s:\"status.txt\"}} inside it. Print {{s:\"folder:\"}} with the folder name, {{s:\"exists:\"}} with a folder check, and {{s:\"files:\"}} with sorted names in that folder. Show {{out:folder: results\\nexists: true\\nfiles: ['status.txt']}}.",
+    "task": "Set {{v:folder_name}} to {{s:\"results\"}} and {{v:status_text}} to {{s:\"ready\"}}. In a temporary folder, make an output folder named {{v:folder_name}} with {{fn:mkdir}} and {{s:\"exist_ok=True\"}} twice. Write {{v:status_text}} to {{s:\"status.txt\"}} inside it. Print {{s:\"folder:\"}} with the folder name, {{s:\"exists:\"}} with a folder check, and {{s:\"files:\"}} with sorted names in that folder. Show {{out:folder: results\\nexists: true\\nfiles: ['status.txt']}}.",
     "expected": "folder: results\nexists: true\nfiles: ['status.txt']",
     "hint": "Calling mkdir twice with exist_ok=True is safe. The second call does nothing.",
     "require": {
-      "re": /out\s*=\s*root\s*\/\s*"results"[\s\S]*mkdir\s*\(\s*exist_ok=True\s*\)[\s\S]*mkdir\s*\(\s*exist_ok=True\s*\)[\s\S]*status\.txt[\s\S]*is_dir\s*\(\s*\)/,
+      "re": /mkdir\s*\(\s*exist_ok=True\s*\)[\s\S]*mkdir[\s\S]*is_dir/,
       "message": "Create the fixed folder twice with exist_ok=True, write a file and print the folder state."
     }
   },
@@ -430,11 +430,11 @@ export const MANYFILES_ITEMS = [
       "tip": "shutil.copy copies the file contents. The backup is a separate file with its own name.",
       "output": "source: green\nbackup: scarlet\nteal\nbackup exists: True\n"
     },
-    "task": "Make {{s:\"draft.txt\"}} with the text {{s:\"old draft\"}}. Copy it to {{s:\"draft.bak.txt\"}} with {{fn:shutil.copy}}, then change {{v:source}} to {{s:\"new draft\"}}. Print {{s:\"source:\"}} with the stripped source text, {{s:\"backup:\"}} with the stripped backup text, and {{s:\"backup exists:\"}} with a check that the backup is there. Show {{out:source: new draft\\nbackup: old draft\\nbackup exists: true}}.",
+    "task": "Set {{v:old_text}} to {{s:\"old draft\"}} and {{v:new_text}} to {{s:\"new draft\"}}. Make {{s:\"draft.txt\"}} with the text {{v:old_text}}. Copy it to {{s:\"draft.bak.txt\"}} with {{fn:shutil.copy}}, then change {{v:source}} to {{v:new_text}}. Print {{s:\"source:\"}} with the stripped source text, {{s:\"backup:\"}} with the stripped backup text, and {{s:\"backup exists:\"}} with a check that the backup is there. Show {{out:source: new draft\\nbackup: old draft\\nbackup exists: true}}.",
     "expected": "source: new draft\nbackup: old draft\nbackup exists: true",
     "hint": "Copy before the change. A backup made after the edit would hold the new text.",
     "require": {
-      "re": /shutil\.copy\s*\(\s*source\s*,\s*backup\s*\)[\s\S]*source\.write_text\s*\(\s*"new draft\\n"\s*\)[\s\S]*backup\.read_text\s*\(\s*\)\.strip[\s\S]*backup\.exists\s*\(\s*\)/,
+      "re": /shutil\.copy[\s\S]*write_text[\s\S]*backup\.read_text[\s\S]*backup\.exists/,
       "message": "Copy the fixed file to a backup, change the source and print both texts."
     }
   },
@@ -459,7 +459,7 @@ export const MANYFILES_ITEMS = [
       "tip": "move changes the location. copy leaves the first file in place and makes a second one.",
       "output": "source exists: False\ntarget: b.txt\nout files: ['b.txt']\n"
     },
-    "task": "Make {{s:\"note.txt\"}} in a temporary folder and a folder named {{s:\"moved\"}}. Move the file into that folder with {{fn:shutil.move}}. Print {{s:\"source exists:\"}} with a check on the old path, {{s:\"target:\"}} with the moved file name, and {{s:\"out files:\"}} with sorted names in the folder. Show {{out:source exists: false\\ntarget: note.txt\\nout files: ['note.txt']}}.",
+    "task": "Set {{v:file_name}} to {{s:\"note.txt\"}} and {{v:folder_name}} to {{s:\"moved\"}}. Make {{v:file_name}} in a temporary folder and a folder named {{v:folder_name}}. Move the file into that folder with {{fn:shutil.move}}. Print {{s:\"source exists:\"}} with a check on the old path, {{s:\"target:\"}} with the moved file name, and {{s:\"out files:\"}} with sorted names in the folder. Show {{out:source exists: false\\ntarget: note.txt\\nout files: ['note.txt']}}.",
     "expected": "source exists: false\ntarget: note.txt\nout files: ['note.txt']",
     "hint": "The destination folder must exist before the move. After the move the old path is gone.",
     "require": {
@@ -501,7 +501,7 @@ export const MANYFILES_ITEMS = [
       "tip": "The try block covers one file, not the whole loop. The next file still gets its turn.",
       "output": "counts: {'good.txt': 1}\nerrors: ['bad.txt']\nkept going: True\n"
     },
-    "task": "Make {{s:\"clean.txt\"}} with two lines and {{s:\"broken.txt\"}} with one invalid byte using {{fn:write_bytes}}. Loop over sorted text files: try to store the line count in {{v:folder}}; catch {{fn:UnicodeDecodeError}} and add the file name to {{v:errors}}. Print {{s:\"counts:\"}}, {{v:folder}}, {{s:\"errors:\"}}, {{v:errors}}, and {{s:\"kept going:\"}} with a check that one file was counted. Show {{out:counts: {'clean.txt': 2}\\nerrors: ['broken.txt']\\nkept going: true}}.",
+    "task": "Set {{v:good_name}} to {{s:\"clean.txt\"}} and {{v:bad_name}} to {{s:\"broken.txt\"}}. Make {{v:good_name}} with two lines and {{v:bad_name}} with one invalid byte using {{fn:write_bytes}}. Loop over sorted text files: try to store the line count in {{v:folder}}; catch {{fn:UnicodeDecodeError}} and add the file name to {{v:errors}}. Print {{s:\"counts:\"}}, {{v:folder}}, {{s:\"errors:\"}}, {{v:errors}}, and {{s:\"kept going:\"}} with a check that one file was counted. Show {{out:counts: {'clean.txt': 2}\\nerrors: ['broken.txt']\\nkept going: true}}.",
     "expected": "counts: {'clean.txt': 2}\nerrors: ['broken.txt']\nkept going: true",
     "hint": "Put the try inside the loop so the next file still gets a turn. Catch only the decode error.",
     "require": {
@@ -530,7 +530,7 @@ export const MANYFILES_ITEMS = [
       "tip": "The :03d format pads the number to three digits. part_001 sorts before part_010.",
       "output": "old: ['m.txt', 'z.txt']\nnew: ['part_001.txt', 'part_002.txt']\n"
     },
-    "task": "Make {{s:\"q.txt\"}} and {{s:\"p.txt\"}} in a temporary folder. For each sorted text file, use {{fn:enumerate}} starting at {{n:1}} to build a new name with {{s:\"doc_\"}}, a three-digit number and the same suffix. Print {{s:\"old:\"}} with the sorted names and {{s:\"new:\"}} with the planned names. Show {{out:old: ['p.txt', 'q.txt']\\nnew: ['doc_001.txt', 'doc_002.txt']}}.",
+    "task": "Set {{v:names}} to {{s:\"q.txt\"}} and {{s:\"p.txt\"}}. Make the files in {{v:names}} in a temporary folder. For each sorted text file, use {{fn:enumerate}} starting at {{n:1}} to build a new name with {{s:\"doc_\"}}, a three-digit number and the same suffix. Print {{s:\"old:\"}} with the sorted names and {{s:\"new:\"}} with the planned names. Show {{out:old: ['p.txt', 'q.txt']\\nnew: ['doc_001.txt', 'doc_002.txt']}}.",
     "expected": "old: ['p.txt', 'q.txt']\nnew: ['doc_001.txt', 'doc_002.txt']",
     "hint": "enumerate with a start value of 1 numbers the files in sorted order. Keep the suffix so the type stays clear.",
     "require": {
@@ -660,7 +660,7 @@ export const MANYFILES_ITEMS = [
       "tip": "The header is row zero. The data starts at row one. Keep the two separate.",
       "output": "a.csv header: ['name', 'qty'] data: [['tea', '2'], ['mug', '3']]\nb.csv header: ['name', 'qty'] data: [['cup', '1']]\n"
     },
-    "task": "Make {{s:\"north.csv\"}} with header {{s:\"item,qty\"}} and rows {{s:\"pen,3\"}} and {{s:\"pad,2\"}}. Make {{s:\"south.csv\"}} with the same header and row {{s:\"ink,4\"}}. For each sorted csv file, read rows with {{fn:csv.reader}} and print the file name, {{s:\"header:\"}} with the first row and {{s:\"data:\"}} with the remaining rows. Show {{out:north.csv header: ['item', 'qty'] data: [['pen', '3'], ['pad', '2']]\\nsouth.csv header: ['item', 'qty'] data: [['ink', '4']]}}.",
+    "task": "Set {{v:files}} to a dict of file name and text: {{s:\"north.csv\"}} has header {{s:\"item,qty\"}} and rows {{s:\"pen,3\"}} and {{s:\"pad,2\"}}; {{s:\"south.csv\"}} has the same header and row {{s:\"ink,4\"}}. Make the files in {{v:files}}. For each sorted csv file, read rows with {{fn:csv.reader}} and print the file name, {{s:\"header:\"}} with the first row and {{s:\"data:\"}} with the remaining rows. Show {{out:north.csv header: ['item', 'qty'] data: [['pen', '3'], ['pad', '2']]\\nsouth.csv header: ['item', 'qty'] data: [['ink', '4']]}}.",
     "expected": "north.csv header: ['item', 'qty'] data: [['pen', '3'], ['pad', '2']]\nsouth.csv header: ['item', 'qty'] data: [['ink', '4']]",
     "hint": "Pass the split lines to csv.reader. Row zero is the header and the rest are data.",
     "require": {
@@ -716,7 +716,7 @@ export const MANYFILES_ITEMS = [
       "tip": "Catch the errors that a bad row can cause. Do not catch every error; a typo in your own code should still show.",
       "output": "counts: {'a.csv': 10, 'b.csv': 10}\nskipped: ['bad.csv']\n"
     },
-    "task": "Make {{s:\"a.csv\"}} with amounts {{n:6}} and {{n:4}}, {{s:\"broken.csv\"}} with one amount that is not a number, and {{s:\"c.csv\"}} with amounts {{n:25}} and {{n:5}}. Loop over sorted csv files: try to store the total in {{v:archive}}; catch {{fn:ValueError}} or {{fn:IndexError}} and add the name to {{v:skipped}}. Print {{s:\"counts:\"}}, {{v:archive}}, and {{s:\"skipped:\"}}, {{v:skipped}}. Show {{out:counts: {'a.csv': 10, 'c.csv': 30}\\nskipped: ['broken.csv']}}.",
+    "task": "Set {{v:files}} to a dict of file name and text: {{s:\"a.csv\"}} with amounts {{n:6}} and {{n:4}}, {{s:\"broken.csv\"}} with one amount that is not a number, and {{s:\"c.csv\"}} with amounts {{n:25}} and {{n:5}}. Make the files in {{v:files}}. Loop over sorted csv files: try to store the total in {{v:archive}}; catch {{fn:ValueError}} or {{fn:IndexError}} and add the name to {{v:skipped}}. Print {{s:\"counts:\"}}, {{v:archive}}, and {{s:\"skipped:\"}}, {{v:skipped}}. Show {{out:counts: {'a.csv': 10, 'c.csv': 30}\\nskipped: ['broken.csv']}}.",
     "expected": "counts: {'a.csv': 10, 'c.csv': 30}\nskipped: ['broken.csv']",
     "hint": "Catch the two errors a bad row can cause. Put the try inside the loop so the good files still get totals.",
     "require": {
@@ -816,11 +816,11 @@ export const MANYFILES_ITEMS = [
       "tip": "The source parent is raw. The target parent is out. The names are short and stable.",
       "output": "source parent: raw\ntarget: orders_summary.txt\ntarget parent: out\n"
     },
-    "task": "Make folders named {{s:\"input\"}} and {{s:\"reports\"}} in a temporary folder. Put {{s:\"sales.csv\"}} in {{s:\"input\"}}. Set {{v:target}} in the reports folder using the source stem plus {{s:\"_by_file.txt\"}} and write {{s:\"rows: 1\"}} to it. Print {{s:\"source parent:\"}} with the input folder name, {{s:\"target:\"}} with the target file name, and {{s:\"target parent:\"}} with the reports folder name. Show {{out:source parent: input\\ntarget: sales_by_file.txt\\ntarget parent: reports}}.",
+    "task": "Set {{v:input_folder}} to {{s:\"input\"}}, {{v:output_folder}} to {{s:\"reports\"}}, {{v:source_name}} to {{s:\"sales.csv\"}} and {{v:target_suffix}} to {{s:\"_by_file.txt\"}}. Make folders named {{v:input_folder}} and {{v:output_folder}} in a temporary folder. Put {{v:source_name}} in {{v:input_folder}}. Set {{v:target}} in the output folder using the source stem plus {{v:target_suffix}} and write {{s:\"rows: 1\"}} to it. Print {{s:\"source parent:\"}} with the input folder name, {{s:\"target:\"}} with the target file name, and {{s:\"target parent:\"}} with the reports folder name. Show {{out:source parent: input\\ntarget: sales_by_file.txt\\ntarget parent: reports}}.",
     "expected": "source parent: input\ntarget: sales_by_file.txt\ntarget parent: reports",
     "hint": "The source parent is the input folder. The target parent is the reports folder. Print only the short folder names.",
     "require": {
-      "re": /data\s*=\s*root\s*\/\s*"input"[\s\S]*out\s*=\s*root\s*\/\s*"reports"[\s\S]*target\s*=\s*out\s*\/\s*\(\s*source\.stem\s*\+\s*"_by_file\.txt"\s*\)[\s\S]*source\.parent\.name[\s\S]*target\.parent\.name/,
+      "re": /source\.parent\.name[\s\S]*target\.parent\.name/,
       "message": "Build the fixed reports folder and target name from the source path, then print the parts."
     }
   },
@@ -845,11 +845,11 @@ export const MANYFILES_ITEMS = [
       "tip": "The pattern is the rule. Change the pattern to change the set of files, not the loop body.",
       "output": "*.csv ['x.csv', 'z.csv']\n*.txt ['y.txt']\n"
     },
-    "task": "Make {{s:\"one.csv\"}}, {{s:\"two.txt\"}}, {{s:\"three.csv\"}} and {{s:\"four.md\"}}. For each pattern in {{s:\"*.csv\"}} and {{s:\"*.txt\"}}, print the pattern and the sorted matching names from {{fn:glob}}. Show {{out:*.csv ['one.csv', 'three.csv']\\n*.txt ['two.txt']}}.",
+    "task": "Set {{v:names}} to {{s:\"one.csv\"}}, {{s:\"two.txt\"}}, {{s:\"three.csv\"}} and {{s:\"four.md\"}} and {{v:patterns}} to {{s:\"*.csv\"}} and {{s:\"*.txt\"}}. Make the files in {{v:names}}. For each pattern in {{v:patterns}}, print the pattern and the sorted matching names from {{fn:glob}}. Show {{out:*.csv ['one.csv', 'three.csv']\\n*.txt ['two.txt']}}.",
     "expected": "*.csv ['one.csv', 'three.csv']\n*.txt ['two.txt']",
     "hint": "Each glob call returns only the matches for its pattern. Sort the names before printing.",
     "require": {
-      "re": /for\s+pattern\s+in\s*\[\s*"\*\.csv"\s*,\s*"\*\.txt"\s*\][\s\S]*print\s*\(\s*pattern\s*,\s*sorted\s*\(\s*p\.name\s+for\s+p\s+in\s+root\.glob\s*\(\s*pattern\s*\)\s*\)\s*\)/,
+      "re": /for\s+pattern\s+in\s+patterns[\s\S]*root\.glob\s*\(\s*pattern\s*\)/,
       "message": "Use the two fixed glob patterns on a temporary folder and print each sorted match list."
     }
   },
@@ -903,7 +903,7 @@ export const MANYFILES_ITEMS = [
       "tip": "copytree needs a destination that does not exist yet. It creates the destination folder for you.",
       "output": "src files: ['a.txt', 'b.txt']\ndst files: ['a.txt', 'b.txt']\nsame text: True\n"
     },
-    "task": "Make a {{s:\"src\"}} folder with {{s:\"note.txt\"}} containing {{s:\"hello\"}} and {{s:\"data.txt\"}} containing two lines. Copy the whole folder to {{s:\"dst\"}} with {{fn:shutil.copytree}}. Change {{s:\"note.txt\"}} in the copy to {{s:\"changed\"}}. Print {{s:\"src files:\"}} with sorted names in the source, {{s:\"dst files:\"}} with sorted names in the copy, {{s:\"src text:\"}} with the stripped source note, and {{s:\"dst text:\"}} with the stripped copy note. Show {{out:src files: ['data.txt', 'note.txt']\\ndst files: ['data.txt', 'note.txt']\\nsrc text: hello\\ndst text: changed}}.",
+    "task": "Set {{v:src_name}} to {{s:\"src\"}}, {{v:dst_name}} to {{s:\"dst\"}}, {{v:note_text}} to {{s:\"hello\"}} and {{v:changed_text}} to {{s:\"changed\"}}. Make a {{v:src_name}} folder with {{s:\"note.txt\"}} containing {{v:note_text}} and {{s:\"data.txt\"}} containing two lines. Copy the whole folder to {{v:dst_name}} with {{fn:shutil.copytree}}. Change {{s:\"note.txt\"}} in the copy to {{v:changed_text}}. Print {{s:\"src files:\"}} with sorted names in the source, {{s:\"dst files:\"}} with sorted names in the copy, {{s:\"src text:\"}} with the stripped source note, and {{s:\"dst text:\"}} with the stripped copy note. Show {{out:src files: ['data.txt', 'note.txt']\\ndst files: ['data.txt', 'note.txt']\\nsrc text: hello\\ndst text: changed}}.",
     "expected": "src files: ['data.txt', 'note.txt']\ndst files: ['data.txt', 'note.txt']\nsrc text: hello\ndst text: changed",
     "hint": "copytree makes a separate copy. A change in the copy should not change the source.",
     "require": {
@@ -932,11 +932,11 @@ export const MANYFILES_ITEMS = [
       "tip": "The copy keeps the old text under the old name. The move changes only the source folder.",
       "output": "dst files: ['b.txt']\nsrc files: ['old_b.txt']\ndst text: two\n"
     },
-    "task": "Make {{s:\"src\"}} and {{s:\"dst\"}} folders. Write {{s:\"memo.txt\"}} with the text {{s:\"final\"}} in {{s:\"src\"}}. Copy it to {{s:\"dst\"}} with {{fn:shutil.copy}}, then move the original to {{s:\"old_memo.txt\"}} in {{s:\"src\"}} with {{fn:shutil.move}}. Print {{s:\"dst files:\"}} with sorted names in the copy folder, {{s:\"src files:\"}} with sorted names in the source folder, and {{s:\"dst text:\"}} with the stripped copy text. Show {{out:dst files: ['memo.txt']\\nsrc files: ['old_memo.txt']\\ndst text: final}}.",
+    "task": "Set {{v:src_name}} to {{s:\"src\"}}, {{v:dst_name}} to {{s:\"dst\"}}, {{v:memo_name}} to {{s:\"memo.txt\"}}, {{v:moved_name}} to {{s:\"old_memo.txt\"}} and {{v:memo_text}} to {{s:\"final\"}}. Make {{v:src_name}} and {{v:dst_name}} folders. Write {{v:memo_name}} with the text {{v:memo_text}} in {{v:src_name}}. Copy it to {{s:\"dst\"}} with {{fn:shutil.copy}}, then move the original to {{s:\"old_memo.txt\"}} in {{s:\"src\"}} with {{fn:shutil.move}}. Print {{s:\"dst files:\"}} with sorted names in the copy folder, {{s:\"src files:\"}} with sorted names in the source folder, and {{s:\"dst text:\"}} with the stripped copy text. Show {{out:dst files: ['memo.txt']\\nsrc files: ['old_memo.txt']\\ndst text: final}}.",
     "expected": "dst files: ['memo.txt']\nsrc files: ['old_memo.txt']\ndst text: final",
     "hint": "Copy before move so the copy still sits in the output folder. The move renames the source file.",
     "require": {
-      "re": /shutil\.copy\s*\(\s*source\s*,\s*dst\s*\/\s*"memo\.txt"\s*\)[\s\S]*shutil\.move\s*\(\s*str\s*\(\s*source\s*\)[\s\S]*old_memo\.txt[\s\S]*dst\s*\/\s*"memo\.txt"\s*\)\.read_text/,
+      "re": /shutil\.copy[\s\S]*shutil\.move[\s\S]*dst[\s\S]*read_text/,
       "message": "Copy the fixed file to an output folder, move the source and print both folders."
     }
   },
@@ -974,7 +974,7 @@ export const MANYFILES_ITEMS = [
       "tip": "The data folder is separate from the report. That keeps the input clean.",
       "output": "a.csv rows: 1\nb.csv rows: 2\n"
     },
-    "task": "Make a {{s:\"data\"}} folder with {{s:\"first.csv\"}} containing two data rows and {{s:\"second.csv\"}} containing three data rows. For each sorted csv file, read the rows and print the file name and {{s:\"rows:\"}} with the data row count, not counting the header. Show {{out:first.csv rows: 2\\nsecond.csv rows: 3}}.",
+    "task": "Set {{v:files}} to a dict of file name and text: {{s:\"first.csv\"}} containing two data rows and {{s:\"second.csv\"}} containing three data rows. Make a {{s:\"data\"}} folder with the files in {{v:files}}. For each sorted csv file, read the rows and print the file name and {{s:\"rows:\"}} with the data row count, not counting the header. Show {{out:first.csv rows: 2\\nsecond.csv rows: 3}}.",
     "expected": "first.csv rows: 2\nsecond.csv rows: 3",
     "hint": "The header is one row. Subtract one from the row count to get only the data rows.",
     "require": {
@@ -1003,7 +1003,7 @@ export const MANYFILES_ITEMS = [
       "tip": "The total is per file. Do not add the totals together unless the report asks for a grand total.",
       "output": "a.csv total: 10\nb.csv total: 30\n"
     },
-    "task": "Make a {{s:\"data\"}} folder with {{s:\"east.csv\"}} amounts {{n:5}} and {{n:15}}, and {{s:\"west.csv\"}} amounts {{n:8}} and {{n:2}}. For each sorted csv file, read the rows and print the file name and {{s:\"total:\"}} with the sum of the second column after the header. Show {{out:east.csv total: 20\\nwest.csv total: 10}}.",
+    "task": "Set {{v:files}} to a dict of file name and text: {{s:\"east.csv\"}} with amounts {{n:5}} and {{n:15}}, and {{s:\"west.csv\"}} with amounts {{n:8}} and {{n:2}}. Make a {{s:\"data\"}} folder with the files in {{v:files}}. For each sorted csv file, read the rows and print the file name and {{s:\"total:\"}} with the sum of the second column after the header. Show {{out:east.csv total: 20\\nwest.csv total: 10}}.",
     "expected": "east.csv total: 20\nwest.csv total: 10",
     "hint": "The amount is the second field. Sum it over the data rows for each file separately.",
     "require": {
@@ -1032,11 +1032,11 @@ export const MANYFILES_ITEMS = [
       "tip": "The report is in the root, not in the data folder. The input folder stays as it was.",
       "output": "file,total\na.csv,10\nb.csv,10\nskipped,bad.csv\n"
     },
-    "task": "Make a {{s:\"data\"}} folder with {{s:\"a.csv\"}} amounts {{n:6}} and {{n:4}}, {{s:\"bad.csv\"}} one non-number amount, and {{s:\"c.csv\"}} amounts {{n:12}} and {{n:8}}. Start {{v:parcel}} with {{s:\"file,total\"}} and {{v:skipped}} empty. Loop over sorted csv files in the data folder: add good totals; catch {{fn:ValueError}} or {{fn:IndexError}} and record the bad name. Add a final skipped line and write {{s:\"report.csv\"}} in the root folder. Print the stripped report text. Show {{out:file,total\\na.csv,10\\nc.csv,20\\nskipped,bad.csv}}.",
+    "task": "Set {{v:files}} to a dict of file name and text: {{s:\"a.csv\"}} with amounts {{n:6}} and {{n:4}}, {{s:\"bad.csv\"}} with one non-number amount, and {{s:\"c.csv\"}} with amounts {{n:12}} and {{n:8}}. Set {{v:report_name}} to {{s:\"report.csv\"}}. Make a {{s:\"data\"}} folder with the files in {{v:files}}. Start {{v:parcel}} with {{s:\"file,total\"}} and {{v:skipped}} empty. Loop over sorted csv files in the data folder: add good totals; catch {{fn:ValueError}} or {{fn:IndexError}} and record the bad name. Add a final skipped line and write {{v:report_name}} in the root folder. Print the stripped report text. Show {{out:file,total\\na.csv,10\\nc.csv,20\\nskipped,bad.csv}}.",
     "expected": "file,total\na.csv,10\nc.csv,20\nskipped,bad.csv",
     "hint": "The report sits in the root, not in the data folder. Add the skipped line last so the good totals stay together.",
     "require": {
-      "re": /data\s*=\s*root\s*\/\s*"data"[\s\S]*parcel\s*=\s*\[\s*"file,total"\s*\][\s\S]*except\s*\(\s*ValueError\s*,\s*IndexError\s*\)[\s\S]*parcel\.append\s*\(\s*"skipped,"[\s\S]*report\s*=\s*root\s*\/\s*"report\.csv"[\s\S]*report\.read_text\s*\(\s*\)\.strip/,
+      "re": /parcel\s*=\s*\[\s*"file,total"\s*\][\s\S]*except\s*\(\s*ValueError\s*,\s*IndexError\s*\)[\s\S]*parcel\.append\s*\(\s*"skipped,"[\s\S]*report\.read_text\s*\(\s*\)\.strip/,
       "message": "Build the fixed folder report, skip the bad file, write the report and print it."
     }
   },

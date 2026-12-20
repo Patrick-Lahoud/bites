@@ -76653,6 +76653,422 @@ export const LOGIC_CASES = {
     "label": "still empty first wallet and different pair"
    }
   ]
+ },
+ "manyfiles:1": {
+  "cases": [
+   {
+    "set": {
+     "file_names": [
+      "z.csv",
+      "m.csv",
+      "a.csv"
+     ]
+    },
+    "expect": "files: ['a.csv', 'm.csv', 'z.csv']\ncount: 3\n",
+    "label": "three new names sorted"
+   },
+   {
+    "set": {
+     "file_names": [
+      "two.csv",
+      "one.csv"
+     ]
+    },
+    "expect": "files: ['one.csv', 'two.csv']\ncount: 2\n",
+    "label": "two names change count"
+   }
+  ]
+ },
+ "manyfiles:3": {
+  "cases": [
+   {
+    "set": {
+     "file_name": "notes.txt"
+    },
+    "expect": "name: notes.txt\nsuffix: .txt\nstem: notes\nparent is root: True\niterdir: ['notes.txt']\n",
+    "label": "text file changes suffix and stem"
+   },
+   {
+    "set": {
+     "file_name": "data.csv"
+    },
+    "expect": "name: data.csv\nsuffix: .csv\nstem: data\nparent is root: True\niterdir: ['data.csv']\n",
+    "label": "different csv name"
+   }
+  ]
+ },
+ "manyfiles:4": {
+  "cases": [
+   {
+    "set": {
+     "names": [
+      "b.csv",
+      "a.csv",
+      "readme.md"
+     ]
+    },
+    "expect": "csv: ['a.csv', 'b.csv']\nall: ['a.csv', 'b.csv', 'readme.md']\n",
+    "label": "new two csv and one markdown"
+   },
+   {
+    "set": {
+     "names": [
+      "x.txt",
+      "y.csv",
+      "z.csv",
+      "w.csv"
+     ]
+    },
+    "expect": "csv: ['w.csv', 'y.csv', 'z.csv']\nall: ['w.csv', 'x.txt', 'y.csv', 'z.csv']\n",
+    "label": "three csv and one text"
+   }
+  ]
+ },
+ "manyfiles:7": {
+  "cases": [
+   {
+    "set": {
+     "source_name": "orders.csv",
+     "suffix_text": "_summary.txt"
+    },
+    "expect": "source: orders.csv\noutput: orders_summary.txt\nsame folder: True\n",
+    "label": "new source and suffix"
+   },
+   {
+    "set": {
+     "source_name": "data.csv",
+     "suffix_text": "_out.txt"
+    },
+    "expect": "source: data.csv\noutput: data_out.txt\nsame folder: True\n",
+    "label": "another source name"
+   }
+  ]
+ },
+ "manyfiles:14": {
+  "cases": [
+   {
+    "set": {
+     "folder_name": "reports",
+     "status_text": "done"
+    },
+    "expect": "folder: reports\nexists: True\nfiles: ['status.txt']\n",
+    "label": "new folder and status text"
+   },
+   {
+    "set": {
+     "folder_name": "out",
+     "status_text": "ok"
+    },
+    "expect": "folder: out\nexists: True\nfiles: ['status.txt']\n",
+    "label": "short folder and status"
+   }
+  ]
+ },
+ "manyfiles:16": {
+  "cases": [
+   {
+    "set": {
+     "old_text": "first copy",
+     "new_text": "second copy"
+    },
+    "expect": "source: second copy\nbackup: first copy\nbackup exists: True\n",
+    "label": "different old and new text"
+   },
+   {
+    "set": {
+     "old_text": "keep me",
+     "new_text": "fresh"
+    },
+    "expect": "source: fresh\nbackup: keep me\nbackup exists: True\n",
+    "label": "another pair of texts"
+   }
+  ]
+ },
+ "manyfiles:17": {
+  "cases": [
+   {
+    "set": {
+     "file_name": "memo.txt",
+     "folder_name": "archive"
+    },
+    "expect": "source exists: False\ntarget: memo.txt\nout files: ['memo.txt']\n",
+    "label": "new file and folder names"
+   },
+   {
+    "set": {
+     "file_name": "data.csv",
+     "folder_name": "old"
+    },
+    "expect": "source exists: False\ntarget: data.csv\nout files: ['data.csv']\n",
+    "label": "csv file moved into old"
+   }
+  ]
+ },
+ "manyfiles:19": {
+  "cases": [
+   {
+    "set": {
+     "good_name": "ok.txt",
+     "bad_name": "bad.txt"
+    },
+    "expect": "counts: {'ok.txt': 2}\nerrors: ['bad.txt']\nkept going: True\n",
+    "label": "new good and broken names"
+   },
+   {
+    "set": {
+     "good_name": "data.txt",
+     "bad_name": "crash.txt"
+    },
+    "expect": "counts: {'data.txt': 2}\nerrors: ['crash.txt']\nkept going: True\n",
+    "label": "another pair of names"
+   }
+  ]
+ },
+ "manyfiles:20": {
+  "cases": [
+   {
+    "set": {
+     "names": [
+      "b.txt",
+      "a.txt"
+     ]
+    },
+    "expect": "old: ['a.txt', 'b.txt']\nnew: ['doc_001.txt', 'doc_002.txt']\n",
+    "label": "new names sorted before rename"
+   },
+   {
+    "set": {
+     "names": [
+      "two.txt",
+      "one.txt"
+     ]
+    },
+    "expect": "old: ['one.txt', 'two.txt']\nnew: ['doc_001.txt', 'doc_002.txt']\n",
+    "label": "another pair of file names"
+   }
+  ]
+ },
+ "manyfiles:25": {
+  "cases": [
+   {
+    "set": {
+     "files": {
+      "east.csv": "item,qty\nbox,1\n",
+      "west.csv": "item,qty\ncup,5\nmug,2\n"
+     }
+    },
+    "expect": "east.csv header: ['item', 'qty'] data: [['box', '1']]\nwest.csv header: ['item', 'qty'] data: [['cup', '5'], ['mug', '2']]\n",
+    "label": "new csv names and rows"
+   },
+   {
+    "set": {
+     "files": {
+      "only.csv": "item,qty\npen,4\n"
+     }
+    },
+    "expect": "only.csv header: ['item', 'qty'] data: [['pen', '4']]\n",
+    "label": "one csv file"
+   }
+  ]
+ },
+ "manyfiles:27": {
+  "cases": [
+   {
+    "set": {
+     "files": {
+      "a.csv": "name,amount\nx,10\n",
+      "bad.csv": "name,amount\nbad,no\n",
+      "c.csv": "name,amount\nz,7\n"
+     }
+    },
+    "expect": "counts: {'a.csv': 10, 'c.csv': 7}\nskipped: ['bad.csv']\n",
+    "label": "new bad name and different totals"
+   },
+   {
+    "set": {
+     "files": {
+      "first.csv": "name,amount\na,3\n",
+      "second.csv": "name,amount\nb,4\n"
+     }
+    },
+    "expect": "counts: {'first.csv': 3, 'second.csv': 4}\nskipped: []\n",
+    "label": "all good files change output"
+   }
+  ]
+ },
+ "manyfiles:31": {
+  "cases": [
+   {
+    "set": {
+     "input_folder": "raw",
+     "output_folder": "out",
+     "source_name": "orders.csv",
+     "target_suffix": "_summary.txt"
+    },
+    "expect": "source parent: raw\ntarget: orders_summary.txt\ntarget parent: out\n",
+    "label": "new folder, source and suffix"
+   },
+   {
+    "set": {
+     "source_name": "data.csv",
+     "target_suffix": "_report.txt"
+    },
+    "expect": "source parent: input\ntarget: data_report.txt\ntarget parent: reports\n",
+    "label": "new source and suffix only"
+   }
+  ]
+ },
+ "manyfiles:32": {
+  "cases": [
+   {
+    "set": {
+     "names": [
+      "a.csv",
+      "b.txt",
+      "c.csv"
+     ],
+     "patterns": [
+      "*.csv",
+      "*.txt"
+     ]
+    },
+    "expect": "*.csv ['a.csv', 'c.csv']\n*.txt ['b.txt']\n",
+    "label": "new file names with same patterns"
+   },
+   {
+    "set": {
+     "names": [
+      "x.csv",
+      "y.txt",
+      "z.md"
+     ],
+     "patterns": [
+      "*.md",
+      "*.csv"
+     ]
+    },
+    "expect": "*.md ['z.md']\n*.csv ['x.csv']\n",
+    "label": "new patterns order"
+   }
+  ]
+ },
+ "manyfiles:34": {
+  "cases": [
+   {
+    "set": {
+     "src_name": "source",
+     "dst_name": "copy",
+     "note_text": "fresh",
+     "changed_text": "edited"
+    },
+    "expect": "src files: ['data.txt', 'note.txt']\ndst files: ['data.txt', 'note.txt']\nsrc text: fresh\ndst text: edited\n",
+    "label": "new folders and note texts"
+   },
+   {
+    "set": {
+     "note_text": "one",
+     "changed_text": "two"
+    },
+    "expect": "src files: ['data.txt', 'note.txt']\ndst files: ['data.txt', 'note.txt']\nsrc text: one\ndst text: two\n",
+    "label": "different note texts"
+   }
+  ]
+ },
+ "manyfiles:35": {
+  "cases": [
+   {
+    "set": {
+     "memo_name": "note.txt",
+     "moved_name": "old_note.txt",
+     "memo_text": "hold"
+    },
+    "expect": "dst files: ['note.txt']\nsrc files: ['old_note.txt']\ndst text: hold\n",
+    "label": "new memo, moved name and text"
+   },
+   {
+    "set": {
+     "src_name": "from",
+     "dst_name": "to",
+     "memo_text": "copy"
+    },
+    "expect": "dst files: ['memo.txt']\nsrc files: ['old_memo.txt']\ndst text: copy\n",
+    "label": "new folders and text"
+   }
+  ]
+ },
+ "manyfiles:37": {
+  "cases": [
+   {
+    "set": {
+     "files": {
+      "a.csv": "h\n1\n",
+      "b.csv": "h\n1\n2\n3\n4\n"
+     }
+    },
+    "expect": "a.csv rows: 1\nb.csv rows: 4\n",
+    "label": "new file names and row counts"
+   },
+   {
+    "set": {
+     "files": {
+      "one.csv": "h\n1\n2\n",
+      "two.csv": "h\n1\n"
+     }
+    },
+    "expect": "one.csv rows: 2\ntwo.csv rows: 1\n",
+    "label": "two different row counts"
+   }
+  ]
+ },
+ "manyfiles:38": {
+  "cases": [
+   {
+    "set": {
+     "files": {
+      "east.csv": "name,amount\na,10\nb,20\n",
+      "west.csv": "name,amount\nc,1\nd,3\n"
+     }
+    },
+    "expect": "east.csv total: 30\nwest.csv total: 4\n",
+    "label": "same files with new totals"
+   },
+   {
+    "set": {
+     "files": {
+      "north.csv": "name,amount\na,7\n",
+      "south.csv": "name,amount\nb,4\n"
+     }
+    },
+    "expect": "north.csv total: 7\nsouth.csv total: 4\n",
+    "label": "new file names and totals"
+   }
+  ]
+ },
+ "manyfiles:39": {
+  "cases": [
+   {
+    "set": {
+     "files": {
+      "a.csv": "name,amount\nx,1\ny,2\n",
+      "bad.csv": "name,amount\nbad,x\n",
+      "c.csv": "name,amount\nz,3\n"
+     },
+     "report_name": "summary.csv"
+    },
+    "expect": "file,total\na.csv,3\nc.csv,3\nskipped,bad.csv\n",
+    "label": "new totals and report name"
+   },
+   {
+    "set": {
+     "files": {
+      "one.csv": "name,amount\nx,5\n",
+      "two.csv": "name,amount\ny,7\n"
+     }
+    },
+    "expect": "file,total\none.csv,5\ntwo.csv,7\nskipped,\n",
+    "label": "no bad file changes report"
+   }
+  ]
  }
 };
 

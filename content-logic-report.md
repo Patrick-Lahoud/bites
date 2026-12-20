@@ -109,3 +109,12 @@ Items below stay output-only because the current grader cannot check their logic
 | numbers | 35 | Free-choice lesson: the learner picks their own large number, whole number and share. No input is fixed. | A choice of fixed value, whole and share. |
 | numbers | 36 | Free-choice challenge: the learner picks their own large number and share for the report. No input is fixed. | A choice of fixed number and share. |
 | numbers | 40 | Free-choice exit ticket: the learner picks their own three items, prices and tax rate. No input is fixed. | A choice of fixed item list and tax rate. |
+| manyfiles | 6 | Free-choice challenge: the learner makes their own five files with their own names. No input is fixed. | A choice of fixed file names. |
+| manyfiles | 12 | Free-choice challenge: the learner picks their own three text files and line counts. No input is fixed. | A choice of fixed file names and line counts. |
+| manyfiles | 18 | Free-choice challenge: the learner picks their own text files and line counts for the manifest. No input is fixed. | A choice of fixed text files and line counts. |
+| manyfiles | 23 | Free-choice lesson: the learner writes their own short explanation about sorted keys and the clock. No sentence is fixed. | A choice of fixed explanation text. |
+| manyfiles | 24 | Free-choice challenge: the learner picks their own file names and two-digit start number for the rename plan. No input is fixed. | A choice of fixed file names and start number. |
+| manyfiles | 26 | Free-choice lesson: the learner writes their own two CSV files with their own amounts and report text. No input is fixed. | A choice of fixed amounts and file names. |
+| manyfiles | 30 | Free-choice challenge: the learner writes their own ledger CSV files, amounts and bad file. No input is fixed. | A choice of fixed ledger files and amounts. |
+| manyfiles | 36 | Free-choice challenge: the learner picks their own source files, line counts and new name for the archive. No input is fixed. | A choice of fixed source files and new name. |
+| manyfiles | 40 | Free-choice exit ticket: the learner writes their own inbox CSV files, amounts and report. No input is fixed. | A choice of fixed inbox files and amounts. |
