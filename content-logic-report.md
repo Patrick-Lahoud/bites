@@ -189,3 +189,7 @@ Items below stay output-only because the current grader cannot check their logic
 | neighbours | 33 | Free-choice lesson: learner picks their own query point on the lesson points. | A choice of fixed query point. |
 | neighbours | 35 | Free-choice lesson: learner makes their own ten points and chooses three queries of their own. | A choice of fixed points and queries. |
 | neighbours | 36 | Free-choice challenge: learner picks their own eight points and query, then writes a what-you-built line. | A choice of fixed points, query and description. |
+| anonymise | 6 | Free-choice challenge: learner picks their own three fake rows and emails, then writes a what-you-built line. | A choice of fixed rows, emails and description. |
+| anonymise | 12 | Free-choice challenge: learner picks their own three rows and salt text, then writes a what-you-built line. | A choice of fixed rows, salt and description. |
+| anonymise | 17 | Free-choice lesson: learner writes their own list of privacy rules. | A choice of fixed rule list. |
+| anonymise | 18 | Free-choice challenge: learner picks their own city rows, seed, shuffled cities and privacy rules, then writes a what-you-built line. | A choice of fixed rows, seed, rules and description. |
