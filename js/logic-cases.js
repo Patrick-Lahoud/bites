@@ -94094,6 +94094,252 @@ export const LOGIC_CASES = {
     "label": "new values change postal and phone results"
    }
   ]
+ },
+ "plots:14": {
+  "cases": [
+   {
+    "set": {
+     "week": [
+      "M1",
+      "M2",
+      "M3",
+      "M4"
+     ],
+     "hours": [
+      9,
+      8,
+      6,
+      4
+     ],
+     "title_text": "Maths hours fell from 9 to 4",
+     "x_label": "Day",
+     "y_label": "Minutes"
+    },
+    "expect": "title says: Maths hours fell from 9 to 4\nx label: Day\ny label: Minutes\nchart: line\nsaved in memory: True\n",
+    "label": "new week, hours and labels"
+   },
+   {
+    "set": {
+     "week": [
+      "S1",
+      "S2",
+      "S3",
+      "S4"
+     ],
+     "hours": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "title_text": "Reading time stayed near 5",
+     "x_label": "Session",
+     "y_label": "Time (minutes)"
+    },
+    "expect": "title says: Reading time stayed near 5\nx label: Session\ny label: Time (minutes)\nchart: line\nsaved in memory: True\n",
+    "label": "flat reading hours and new labels"
+   }
+  ]
+ },
+ "plots:37": {
+  "cases": [
+   {
+    "set": {
+     "days": [
+      "D1",
+      "D2",
+      "D3",
+      "D4"
+     ],
+     "sales": [
+      10,
+      20,
+      30,
+      40
+     ],
+     "basket": [
+      1,
+      2,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "stores": [
+      "X",
+      "Y",
+      "Z"
+     ],
+     "store_sales": [
+      5,
+      6,
+      7
+     ],
+     "visitors": [
+      100,
+      110,
+      120,
+      130
+     ],
+     "q1": "Did sales fall?",
+     "q2": "Are baskets uneven?",
+     "q3": "Did store C win?",
+     "q4": "Are visitors falling?"
+    },
+    "expect": "question 1: Did sales fall?\nquestion 2: Are baskets uneven?\nquestion 3: Did store C win?\nquestion 4: Are visitors falling?\nchart: 2 by 2 four questions panels: 4\nsaved in memory: True\n",
+    "label": "new arrays and new questions"
+   },
+   {
+    "set": {
+     "days": [
+      "P1",
+      "P2",
+      "P3",
+      "P4"
+     ],
+     "sales": [
+      90,
+      80,
+      70,
+      60
+     ],
+     "basket": [
+      2,
+      4,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14
+     ],
+     "stores": [
+      "M",
+      "N",
+      "O"
+     ],
+     "store_sales": [
+      30,
+      20,
+      10
+     ],
+     "visitors": [
+      300,
+      280,
+      260,
+      240
+     ],
+     "q1": "Which week fell most?",
+     "q2": "What is the basket spread?",
+     "q3": "Which store closed?",
+     "q4": "Do fewer visitors match lower sales?"
+    },
+    "expect": "question 1: Which week fell most?\nquestion 2: What is the basket spread?\nquestion 3: Which store closed?\nquestion 4: Do fewer visitors match lower sales?\nchart: 2 by 2 four questions panels: 4\nsaved in memory: True\n",
+    "label": "falling sales and different questions"
+   }
+  ]
+ },
+ "plots:38": {
+  "cases": [
+   {
+    "set": {
+     "days": [
+      "D1",
+      "D2",
+      "D3",
+      "D4"
+     ],
+     "sales": [
+      10,
+      20,
+      30,
+      40
+     ],
+     "basket": [
+      1,
+      2,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "stores": [
+      "X",
+      "Y",
+      "Z"
+     ],
+     "store_sales": [
+      5,
+      6,
+      7
+     ],
+     "visitors": [
+      100,
+      110,
+      120,
+      130
+     ],
+     "q1": "Sales fell from 40 to 10",
+     "q2": "Baskets peak near 5",
+     "q3": "Z led with 7",
+     "q4": "Fewer visitors match lower sales"
+    },
+    "expect": "q1: Sales fell from 40 to 10\nq2: Baskets peak near 5\nq3: Z led with 7\nq4: Fewer visitors match lower sales\nchart: four charts with messages panels: 4\nsaved in memory: True\n",
+    "label": "new arrays and new messages"
+   },
+   {
+    "set": {
+     "days": [
+      "P1",
+      "P2",
+      "P3",
+      "P4"
+     ],
+     "sales": [
+      90,
+      80,
+      70,
+      60
+     ],
+     "basket": [
+      2,
+      4,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14
+     ],
+     "stores": [
+      "M",
+      "N",
+      "O"
+     ],
+     "store_sales": [
+      30,
+      20,
+      10
+     ],
+     "visitors": [
+      300,
+      280,
+      260,
+      240
+     ],
+     "q1": "Sales dropped from 90 to 60",
+     "q2": "Baskets peak near 8",
+     "q3": "M led with 30",
+     "q4": "Lower sales match fewer visitors"
+    },
+    "expect": "q1: Sales dropped from 90 to 60\nq2: Baskets peak near 8\nq3: M led with 30\nq4: Lower sales match fewer visitors\nchart: four charts with messages panels: 4\nsaved in memory: True\n",
+    "label": "falling sales and new messages"
+   }
+  ]
  }
 };
 

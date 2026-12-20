@@ -306,3 +306,12 @@ Items below stay output-only because the current grader cannot check their logic
 | shipping | 12 | Free-choice challenge: learner picks their own distances, fares, unit word, date text and three refusal rows. | A choice of fixed data and rows. |
 | shipping | 16 | Free-choice lesson: learner chooses any sensible prediction value and gap, then prints their own honest sentence. | A choice of fixed value and gap. |
 | shipping | 20 | Free-choice lesson: learner picks their own model values and sizes, then writes their own sentence about repeat checks. | A choice of fixed model values and sentence. |
+| plots-explain | 6 | Free-choice challenge: learner picks four or five store names and their own sales numbers for the sorted bar chart. | A choice of fixed store names and sales values. |
+| plots-explain | 12 | Free-choice challenge: learner picks eleven numbers for dots and chooses an optional outlier for the box plot. | A choice of fixed dot values. |
+| plots-explain | 13 | Free-choice challenge: learner chooses four labels and four sales values for the leading-bar chart. | A choice of fixed labels and sales values. |
+| plots-explain | 18 | Free-choice challenge: learner picks four date labels and four sales values for the labelled bar chart. | A choice of fixed dates and sales values. |
+| plots-explain | 24 | Free-choice challenge: learner picks four group names and four weeks of numbers for the panel story. | A choice of fixed group names and values. |
+| plots-explain | 30 | Free-choice challenge: learner picks six x values and six rising y values for the fit and error panel. | A choice of fixed x and y values. |
+| plots-explain | 36 | Free-choice challenge: learner picks four week labels and two lines of numbers for the two-line chart. | A choice of fixed labels and line values. |
+| plots-explain | 39 | Free-choice challenge: learner chooses one small dataset, draws one chart and writes why it helps a friend. | A choice of fixed dataset, chart and sentence. |
+| plots-explain | 40 | Free-choice exit ticket: learner picks all data for the four-chart report. | A choice of fixed data for all four charts. |
