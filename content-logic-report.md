@@ -35,3 +35,13 @@ Items below stay output-only because the current grader cannot check their logic
 | dates | 30 | Free-choice challenge: the learner picks their own dated amounts across two months. No input is fixed. | A choice of fixed date and amount rows. |
 | dates | 36 | Free-choice challenge: the learner picks two offset timestamps and two target zones of their own. No input is fixed. | A choice of fixed timestamps and zones. |
 | dates | 40 | Free-choice exit ticket: the learner picks their own order table, weekday to highlight and chart, and prints their own report lines. No input or answer is fixed. | A choice of fixed order rows and fixed report lines. |
+| words | 4 | Free-choice lesson: the learner writes a sentence about their own favourite food. No input is fixed. | A choice of fixed sentence. |
+| words | 6 | Free-choice challenge: the learner picks three sentences of their own. No input is fixed. | A choice of fixed sentences and labels. |
+| words | 12 | Free-choice challenge: the learner picks two sentences of their own. No input is fixed. | A choice of fixed sentences. |
+| words | 18 | Free-choice challenge: the learner picks three sentences and own word vectors. No input is fixed. | A choice of fixed sentences and vectors. |
+| words | 21 | Free-choice lesson: the learner picks a context, next-word counts and writes their own guess sentence. No input or answer is fixed. | A choice of fixed context, rows and answer. |
+| words | 24 | Free-choice challenge: the learner picks a context, three next words and counts. No input is fixed. | A choice of fixed context and follow rows. |
+| words | 30 | Free-choice challenge: the learner picks their own article, counts and missing word. No input is fixed. | A choice of fixed article and counts. |
+| words | 35 | The score levels 0.0, 0.5 and 1.0 and their three printed label lines are fixed teaching values. Changing the numbers breaks the meaning of each label, so hidden inputs cannot catch a fixed print. | A score-to-label lookup check on fixed pairs. |
+| words | 36 | Free-choice challenge: the learner picks three sentences of their own. No input is fixed. | A choice of fixed sentences. |
+| words | 40 | Free-choice exit ticket: the learner picks four sentences and writes their own report lines. No input or answer is fixed. | A choice of fixed sentences and fixed report lines. |

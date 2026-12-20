@@ -370,7 +370,7 @@ export const WORDS_ITEMS = [
       "tip": "Sun and sunny differ in small steps, so their distance is small. Rain points in a different direction.",
       "output": "        f1   f2   f3   f4\nsun    1.0  0.0  1.0  0.0\nsunny  0.9  0.1  0.9  0.1\nrain   0.0  1.0  0.0  1.0\nsun-sunny: 0.2\nsun-rain: 2.0\nsmallest pair: sun-sunny"
     },
-    "task": "Make four-number vectors: {{s:\"high\"}} has {{n:1.0}}, {{n:0.2}}, {{n:1.0}}, {{n:0.2}}; {{s:\"low\"}} has {{n:0.8}}, {{n:0.4}}, {{n:0.8}}, {{n:0.4}}; {{s:\"far\"}} has {{n:0.0}}, {{n:1.0}}, {{n:0.0}}, {{n:1.0}}. Print the table, the high-low and high-far rounded distances, and the smallest pair line to show {{out:f1 f2 f3 f4\\nhigh 1.0 0.2 1.0 0.2\\nlow 0.8 0.4 0.8 0.4\\nfar 0.0 1.0 0.0 1.0\\nhigh-low: 0.4\\nhigh-far: 1.81\\nsmallest pair: high-low}}.",
+    "task": "Make {{v:vectors}} with four-number vectors: {{s:\"high\"}} has {{n:1.0}}, {{n:0.2}}, {{n:1.0}}, {{n:0.2}}; {{s:\"low\"}} has {{n:0.8}}, {{n:0.4}}, {{n:0.8}}, {{n:0.4}}; {{s:\"far\"}} has {{n:0.0}}, {{n:1.0}}, {{n:0.0}}, {{n:1.0}}. Print the table, the high-low and high-far rounded distances, and the smallest pair line to show {{out:f1 f2 f3 f4\\nhigh 1.0 0.2 1.0 0.2\\nlow 0.8 0.4 0.8 0.4\\nfar 0.0 1.0 0.0 1.0\\nhigh-low: 0.4\\nhigh-far: 1.81\\nsmallest pair: high-low}}.",
     "expected": "f1 f2 f3 f4\nhigh 1.0 0.2 1.0 0.2\nlow 0.8 0.4 0.8 0.4\nfar 0.0 1.0 0.0 1.0\nhigh-low: 0.4\nhigh-far: 1.81\nsmallest pair: high-low",
     "hint": "Use high [1.0, 0.2, 1.0, 0.2], low [0.8, 0.4, 0.8, 0.4] and far [0.0, 1.0, 0.0, 1.0], then apply the distance lambda.",
     "require": {
@@ -399,7 +399,7 @@ export const WORDS_ITEMS = [
       "tip": "The table shape is (4, 4): four words and four numbers per word. The row for cat is the vector for cat.",
       "output": "      d1   d2   d3   d4\ncat  1.0  0.0  1.0  0.0\ndog  0.9  0.1  0.9  0.1\ncar  0.0  1.0  0.0  1.0\nthe  1.0  0.0  1.0  0.0\nshape: (4, 4)\ncat row: [1.0, 0.0, 1.0, 0.0]"
     },
-    "task": "Build an embedding table with rows {{s:\"oak\"}}, {{s:\"elm\"}}, {{s:\"fir\"}} and {{s:\"ash\"}}. Give {{s:\"d1\"}} and {{s:\"d3\"}} the values {{n:1.0}}, {{n:0.8}}, {{n:0.0}}, {{n:0.4}}; give {{s:\"d2\"}} and {{s:\"d4\"}} the values {{n:0.0}}, {{n:0.2}}, {{n:1.0}}, {{n:0.6}}. Print the table, its shape and the oak row list to show {{out:d1 d2 d3 d4\\noak 1.0 0.0 1.0 0.0\\nelm 0.8 0.2 0.8 0.2\\nfir 0.0 1.0 0.0 1.0\\nash 0.4 0.6 0.4 0.6\\nshape: (4, 4)\\noak row: [1.0, 0.0, 1.0, 0.0]}}.",
+    "task": "Build an embedding table with rows {{s:\"oak\"}}, {{s:\"elm\"}}, {{s:\"fir\"}} and {{s:\"ash\"}}. Set {{v:d1}} and {{v:d3}} to [{{n:1.0}}, {{n:0.8}}, {{n:0.0}}, {{n:0.4}}]; set {{v:d2}} and {{v:d4}} to [{{n:0.0}}, {{n:0.2}}, {{n:1.0}}, {{n:0.6}}]. Print the table, its shape and the oak row list to show {{out:d1 d2 d3 d4\\noak 1.0 0.0 1.0 0.0\\nelm 0.8 0.2 0.8 0.2\\nfir 0.0 1.0 0.0 1.0\\nash 0.4 0.6 0.4 0.6\\nshape: (4, 4)\\noak row: [1.0, 0.0, 1.0, 0.0]}}.",
     "expected": "d1 d2 d3 d4\noak 1.0 0.0 1.0 0.0\nelm 0.8 0.2 0.8 0.2\nfir 0.0 1.0 0.0 1.0\nash 0.4 0.6 0.4 0.6\nshape: (4, 4)\noak row: [1.0, 0.0, 1.0, 0.0]",
     "hint": "Pass four columns d1 to d4 and the word list as index; use table.loc[\"oak\"].tolist() for the row.",
     "require": {
@@ -457,7 +457,7 @@ export const WORDS_ITEMS = [
       "tip": "Cat and dog have close rows, so their sentence means are close too. The cosine is high.",
       "output": "cat mean: [0.933, 0.067, 0.933, 0.067]\ndog mean: [0.9, 0.1, 0.9, 0.1]\ncosine: 0.999\ncloser pair: cat-dog"
     },
-    "task": "Use a table for rows {{s:\"crimson\"}}, {{s:\"indigo\"}}, {{s:\"green\"}} and {{s:\"the\"}}: {{s:\"d1\"}} and {{s:\"d3\"}} are {{n:1.0}}, {{n:0.8}}, {{n:0.1}}, {{n:0.9}}; {{s:\"d2\"}} and {{s:\"d4\"}} are {{n:0.1}}, {{n:0.3}}, {{n:0.9}}, {{n:0.2}}. Add row {{s:\"ran\"}} at {{n:0.8}}, {{n:0.2}}, {{n:0.8}}, {{n:0.2}}. Compare the mean vectors of {{s:\"the crimson ran\"}} and {{s:\"the indigo ran\"}} with cosine. Print both means, the cosine and the closer pair to show {{out:crimson mean: [0.9, 0.167, 0.9, 0.167]\\nindigo mean: [0.833, 0.233, 0.833, 0.233]\\ncosine: 0.996\\ncloser pair: crimson-indigo}}.",
+    "task": "Use a table for rows {{s:\"crimson\"}}, {{s:\"indigo\"}}, {{s:\"green\"}} and {{s:\"the\"}}: {{s:\"d1\"}} and {{s:\"d3\"}} are {{n:1.0}}, {{n:0.8}}, {{n:0.1}}, {{n:0.9}}; {{s:\"d2\"}} and {{s:\"d4\"}} are {{n:0.1}}, {{n:0.3}}, {{n:0.9}}, {{n:0.2}}. Add row {{s:\"ran\"}} at {{n:0.8}}, {{n:0.2}}, {{n:0.8}}, {{n:0.2}}. Compare the mean vectors of {{v:first}} = {{s:\"the crimson ran\"}} and {{v:second}} = {{s:\"the indigo ran\"}} with cosine. Print both means, the cosine and the closer pair to show {{out:crimson mean: [0.9, 0.167, 0.9, 0.167]\\nindigo mean: [0.833, 0.233, 0.833, 0.233]\\ncosine: 0.996\\ncloser pair: crimson-indigo}}.",
     "expected": "crimson mean: [0.9, 0.167, 0.9, 0.167]\nindigo mean: [0.833, 0.233, 0.833, 0.233]\ncosine: 0.996\ncloser pair: crimson-indigo",
     "hint": "Select each sentence with table.loc[sentence.split()].mean(), then use the cosine formula.",
     "require": {
@@ -499,7 +499,7 @@ export const WORDS_ITEMS = [
       "tip": "The model can know un and happy even if it has never seen unhappy as one word. The pieces carry the meaning.",
       "output": "word: unhappy\npieces: ['un', 'happy']\npiece count: 2\nwhole word in vocab: False\npiece\n   un\nhappy"
     },
-    "task": "Split {{s:\"unfold\"}} into the pieces {{s:\"un\"}} and {{s:\"fold\"}}. Print the word, the pieces list, the piece count, whether the whole word is in the vocabulary, and the piece table to show {{out:word: unfold\\npieces: ['un', 'fold']\\npiece count: 2\\nwhole word in vocab: false\\npiece\\nun\\nfold}}.",
+    "task": "Set {{v:word}} to {{s:\"unfold\"}} and split it into the pieces {{v:pieces}} = [{{s:\"un\"}}, {{s:\"fold\"}}]. Print the word, the pieces list, the piece count, whether the whole word is in the vocabulary, and the piece table to show {{out:word: unfold\\npieces: ['un', 'fold']\\npiece count: 2\\nwhole word in vocab: false\\npiece\\nun\\nfold}}.",
     "expected": "word: unfold\npieces: ['un', 'fold']\npiece count: 2\nwhole word in vocab: false\npiece\nun\nfold",
     "hint": "Put the two pieces in a list, make a one-column DataFrame, and print len(pieces).",
     "require": {
@@ -528,7 +528,7 @@ export const WORDS_ITEMS = [
       "tip": "The join uses no space because the pieces are parts of one word. A space would make two words.",
       "output": "piece\n play\n  ing\nword: playing\npieces known: True"
     },
-    "task": "Join the pieces {{s:\"hope\"}} and {{s:\"ful\"}} with {{fn:join}} into a word. Print the piece table, the joined word and {{s:\"pieces known: true\"}} to show {{out:piece\\nhope\\nful\\nword: hopeful\\npieces known: true}}.",
+    "task": "Set {{v:pieces}} to [{{s:\"hope\"}}, {{s:\"ful\"}}]. Join the pieces with {{fn:join}} into a word. Print the piece table, the joined word and {{s:\"pieces known: true\"}} to show {{out:piece\\nhope\\nful\\nword: hopeful\\npieces known: true}}.",
     "expected": "piece\nhope\nful\nword: hopeful\npieces known: true",
     "hint": "Use \"\".join(pieces) so there is no space between the pieces.",
     "require": {
@@ -588,7 +588,7 @@ export const WORDS_ITEMS = [
       "tip": "Tea has the highest count, so it is the guess. The total shows how many examples the table has.",
       "output": "context   next  count\n I like    tea      3\n I like coffee      1\n I like  water      1\nguess: tea count: 3\ntotal: 5"
     },
-    "task": "Make follow counts for {{s:\"we drink\"}}: {{s:\"water\"}} with {{n:4}}, {{s:\"tea\"}} with {{n:1}} and {{s:\"juice\"}} with {{n:1}}. Find the top row with {{fn:idxmax}}, then print the table, the guess, its count and the total to show {{out:context next count\\nwe drink water 4\\nwe drink tea 1\\nwe drink juice 1\\nguess: water count: 4\\ntotal: 6}}.",
+    "task": "Set {{v:context}} to {{s:\"we drink\"}} and make follow counts {{v:counts}} = {water: 4, tea: 1, juice: 1}. Find the top row with {{fn:idxmax}}, then print the table, the guess, its count and the total to show {{out:context next count\\nwe drink water 4\\nwe drink tea 1\\nwe drink juice 1\\nguess: water count: 4\\ntotal: 6}}.",
     "expected": "context next count\nwe drink water 4\nwe drink tea 1\nwe drink juice 1\nguess: water count: 4\ntotal: 6",
     "hint": "Use df[\"count\"].idxmax() to get the row label, then df.loc[label].",
     "require": {
@@ -617,11 +617,11 @@ export const WORDS_ITEMS = [
       "tip": "The small table guesses sat. The big table guesses ran. Nothing else changed.",
       "output": "small guess: sat\nbig guess: ran\ndata changes guess: True"
     },
-    "task": "Make two follow tables for {{s:\"the bird\"}}. The small table has {{s:\"flew\"}} with {{n:3}} and {{s:\"slept\"}} with {{n:1}}. The big table has {{s:\"flew\"}} with {{n:1}} and {{s:\"slept\"}} with {{n:4}}. Print each top guess and {{s:\"data changes guess: true\"}} to show {{out:small guess: flew\\nbig guess: slept\\ndata changes guess: true}}.",
+    "task": "Make two follow tables for {{v:context}} = {{s:\"the bird\"}}. Set {{v:small}} = {flew: 3, slept: 1} and {{v:big}} = {flew: 1, slept: 4}. Print each top guess and {{s:\"data changes guess: true\"}} to show {{out:small guess: flew\\nbig guess: slept\\ndata changes guess: true}}.",
     "expected": "small guess: flew\nbig guess: slept\ndata changes guess: true",
     "hint": "Use df.loc[df[\"count\"].idxmax(), \"next\"] on each table.",
     "require": {
-      "re": /idxmax[\s\S]*small =|small = pd\.DataFrame[\s\S]*idxmax[\s\S]*data changes guess/,
+      "re": /(?=[\s\S]*idxmax\s*\()(?=[\s\S]*data changes guess)(?=[\s\S]*print\s*\()/,
       "message": "Use df.loc[df[\"count\"].idxmax(), \"next\"] on each table."
     }
   },
@@ -688,7 +688,7 @@ export const WORDS_ITEMS = [
       "tip": "The pair \"dog bites\" is not the same as \"bites dog\". That is the order information a bag of words loses.",
       "output": "   bigram\ndog bites\nbites man\nbigrams: ['dog bites', 'bites man']\norder kept: True"
     },
-    "task": "Split {{s:\"small dog runs\"}} into words and build its neighbouring bigrams. Print the bigram table, the bigram list and {{s:\"order kept: true\"}} to show {{out:bigram\\nsmall dog\\ndog runs\\nbigrams: ['small dog', 'dog runs']\\norder kept: true}}.",
+    "task": "Set {{v:words}} to {{s:\"small dog runs\"}} split into words and build its neighbouring bigrams. Print the bigram table, the bigram list and {{s:\"order kept: true\"}} to show {{out:bigram\\nsmall dog\\ndog runs\\nbigrams: ['small dog', 'dog runs']\\norder kept: true}}.",
     "expected": "bigram\nsmall dog\ndog runs\nbigrams: ['small dog', 'dog runs']\norder kept: true",
     "hint": "Loop with range(len(words) - 1) and join words[i] with words[i + 1].",
     "require": {
@@ -717,11 +717,11 @@ export const WORDS_ITEMS = [
       "tip": "The shares are 0.5, 0.25 and 0.25. They add to 1, so the sentence length is no longer in the numbers.",
       "output": "     count  share\ncat      2   0.50\ndog      1   0.25\nsat      1   0.25\nshare sum: 1.0\nshares ignore length: True"
     },
-    "task": "Make counts {{n:4}}, {{n:2}} and {{n:2}} for {{s:\"sun\"}}, {{s:\"rain\"}} and {{s:\"snow\"}}. Turn them into shares and print the table, the rounded share sum and {{s:\"shares ignore length: true\"}} to show {{out:count share\\nsun 4 0.50\\nrain 2 0.25\\nsnow 2 0.25\\nshare sum: 1.0\\nshares ignore length: true}}.",
+    "task": "Set {{v:counts}} to ({{n:4}}, {{n:2}}, {{n:2}}) for {{s:\"sun\"}}, {{s:\"rain\"}} and {{s:\"snow\"}}. Turn them into shares and print the table, the rounded share sum and {{s:\"shares ignore length: true\"}} to show {{out:count share\\nsun 4 0.50\\nrain 2 0.25\\nsnow 2 0.25\\nshare sum: 1.0\\nshares ignore length: true}}.",
     "expected": "count share\nsun 4 0.50\nrain 2 0.25\nsnow 2 0.25\nshare sum: 1.0\nshares ignore length: true",
     "hint": "Divide the Series by its sum, then round the shares for the table and the sum.",
     "require": {
-      "re": /counts \/ counts\.sum\(\)[\s\S]*share sum[\s\S]*shares ignore length/,
+      "re": /(?=[\s\S]*counts\s*\/\s*counts\.sum\s*\(\s*\))(?=[\s\S]*share sum)(?=[\s\S]*shares ignore length)/,
       "message": "Divide the Series by its sum, then round the shares for the table and the sum."
     }
   },
@@ -775,7 +775,7 @@ export const WORDS_ITEMS = [
       "tip": "Only cat is in the table. The and flew have no row, so the model cannot place them in this space.",
       "output": "      d1   d2\ncat  1.0  0.0\ndog  0.9  0.1\ncar  0.0  1.0\nmissing: ['the', 'flew']\ncovered: 1 of 3\ntiny space has limits: True"
     },
-    "task": "Make a table with rows {{s:\"oak\"}}, {{s:\"elm\"}} and {{s:\"fir\"}}: {{s:\"d1\"}} has {{n:1.0}}, {{n:0.8}}, {{n:0.0}} and {{s:\"d2\"}} has {{n:0.0}}, {{n:0.2}}, {{n:1.0}}. Split {{s:\"the oak pine\"}} and find which words are missing from the table. Print the table, the missing list, the covered count and the limit note to show {{out:d1 d2\\noak 1.0 0.0\\nelm 0.8 0.2\\nfir 0.0 1.0\\nmissing: ['the', 'pine']\\ncovered: 1 of 3\\ntiny space has limits: true}}.",
+    "task": "Make a table with rows {{s:\"oak\"}}, {{s:\"elm\"}} and {{s:\"fir\"}}: {{s:\"d1\"}} has {{n:1.0}}, {{n:0.8}}, {{n:0.0}} and {{s:\"d2\"}} has {{n:0.0}}, {{n:0.2}}, {{n:1.0}}. Set {{v:words}} to {{s:\"the oak pine\"}} split into words and find which words are missing from the table. Print the table, the missing list, the covered count and the limit note to show {{out:d1 d2\\noak 1.0 0.0\\nelm 0.8 0.2\\nfir 0.0 1.0\\nmissing: ['the', 'pine']\\ncovered: 1 of 3\\ntiny space has limits: true}}.",
     "expected": "d1 d2\noak 1.0 0.0\nelm 0.8 0.2\nfir 0.0 1.0\nmissing: ['the', 'pine']\ncovered: 1 of 3\ntiny space has limits: true",
     "hint": "Check membership in table.index, then use len(covered) and len(words).",
     "require": {
@@ -817,7 +817,7 @@ export const WORDS_ITEMS = [
       "tip": "The guess is sat. It has 2 of 3 examples, so the share is about 0.67.",
       "output": "context next  count\nthe cat  sat      2\nthe cat  ran      1\nguess: sat seen: 3 share: 0.67"
     },
-    "task": "Make a follow table for {{s:\"we eat\"}} with {{s:\"rice\"}} at {{n:3}} and {{s:\"soup\"}} at {{n:1}}. Print the table, the guess, how many times the guess was seen, and its share of all follows to show {{out:context next count\\nwe eat rice 3\\nwe eat soup 1\\nguess: rice seen: 3 share: 0.75}}.",
+    "task": "Set {{v:context}} to {{s:\"we eat\"}} and make a follow table with {{v:counts}} = {rice: 3, soup: 1}. Print the table, the guess, how many times the guess was seen, and its share of all follows to show {{out:context next count\\nwe eat rice 3\\nwe eat soup 1\\nguess: rice seen: 3 share: 0.75}}.",
     "expected": "context next count\nwe eat rice 3\nwe eat soup 1\nguess: rice seen: 3 share: 0.75",
     "hint": "The shared count is top[\"count\"] and the share divides by df[\"count\"].sum().",
     "require": {
@@ -846,7 +846,7 @@ export const WORDS_ITEMS = [
       "tip": "The small table guesses ran. The big table guesses sat. The data changed the answer.",
       "output": "small guess: ran\nbig guess: sat\nmore data can change guess: True"
     },
-    "task": "Make a small claim table for {{s:\"we play\"}} with {{s:\"chess\"}} at {{n:3}} and {{s:\"cards\"}} at {{n:1}}, and a big table with {{s:\"chess\"}} at {{n:1}} and {{s:\"cards\"}} at {{n:4}}. Print both guesses and {{s:\"more data can change guess: true\"}} to show {{out:small guess: chess\\nbig guess: cards\\nmore data can change guess: true}}.",
+    "task": "Make a small claim table for {{v:context}} = {{s:\"we play\"}} with {{v:small}} = {chess: 3, cards: 1}, and a big table with {{v:big}} = {chess: 1, cards: 4}. Print both guesses and {{s:\"more data can change guess: true\"}} to show {{out:small guess: chess\\nbig guess: cards\\nmore data can change guess: true}}.",
     "expected": "small guess: chess\nbig guess: cards\nmore data can change guess: true",
     "hint": "Use idxmax on each count column to get each guess.",
     "require": {
@@ -875,7 +875,7 @@ export const WORDS_ITEMS = [
       "tip": "The smoothed counts are 3 and 1. Sat is still the guess, but ran is no longer at zero.",
       "output": "     count  smoothed\nsat      2         3\nran      0         1\nguess: sat\nzero smoothed: True"
     },
-    "task": "Make counts {{n:0}} for {{s:\"rain\"}} and {{n:4}} for {{s:\"sun\"}}. Add one to every count to smooth the zero, then print the table, the smoothed guess and {{s:\"zero smoothed: true\"}} to show {{out:count smoothed\\nrain 0 1\\nsun 4 5\\nguess: sun\\nzero smoothed: true}}.",
+    "task": "Set {{v:counts}} to ({{n:0}}, {{n:4}}) for {{s:\"rain\"}} and {{s:\"sun\"}}. Add one to every count to smooth the zero, then print the table, the smoothed guess and {{s:\"zero smoothed: true\"}} to show {{out:count smoothed\\nrain 0 1\\nsun 4 5\\nguess: sun\\nzero smoothed: true}}.",
     "expected": "count smoothed\nrain 0 1\nsun 4 5\nguess: sun\nzero smoothed: true",
     "hint": "Use smoothed = counts + 1, put both Series in a table, and call smoothed.idxmax().",
     "require": {
@@ -975,8 +975,8 @@ export const WORDS_ITEMS = [
       "tip": "The vocabulary has seven words. Every count vector in the next steps will have seven slots.",
       "output": "   sentence  words\nthe cat sat      3\nthe dog sat      3\nthe car ran      3\n  a cat ran      3\nvocab: ['a', 'car', 'cat', 'dog', 'ran', 'sat', 'the']\nvocab size: 7"
     },
-    "task": "For the four sentences {{s:\"a amber fox ran\"}}, {{s:\"a amber dog ran\"}}, {{s:\"the azure bird flew\"}} and {{s:\"a azure bird sang\"}}, build the vocabulary and a table of each sentence and its word count. Print the table, the vocabulary list and its size to show {{out:sentence words\\na amber fox ran 4\\na amber dog ran 4\\nthe azure bird flew 4\\na azure bird sang 4\\nvocab: ['a', 'bird', 'azure', 'dog', 'flew', 'fox', 'ran', 'amber', 'sang', 'the']\\nvocab size: 10}}.",
-    "expected": "sentence words\na amber fox ran 4\na amber dog ran 4\nthe azure bird flew 4\na azure bird sang 4\nvocab: ['a', 'bird', 'azure', 'dog', 'flew', 'fox', 'ran', 'amber', 'sang', 'the']\nvocab size: 10",
+    "task": "Set {{v:sentences}} to [{{s:\"a amber fox ran\"}}, {{s:\"a amber dog ran\"}}, {{s:\"the azure bird flew\"}}, {{s:\"a azure bird sang\"}}]. Build the vocabulary and a table of each sentence and its word count. Print the table, the vocabulary list and its size to show {{out:sentence words\\na amber fox ran 4\\na amber dog ran 4\\nthe azure bird flew 4\\na azure bird sang 4\\nvocab: ['a', 'bird', 'azure', 'dog', 'flew', 'fox', 'ran', 'amber', 'sang', 'the']\\nvocab size: 10}}.",
+    "expected": "sentence words\na amber fox ran 4\na amber dog ran 4\nthe azure bird flew 4\na azure bird sang 4\nvocab: ['a', 'amber', 'azure', 'bird', 'dog', 'flew', 'fox', 'ran', 'sang', 'the']\nvocab size: 10",
     "hint": "Split each sentence, build a sorted vocabulary from the union of words, and count words with len(split()).",
     "require": {
       "re": /sorted\([\s\S]*vocab size/,
@@ -1004,8 +1004,8 @@ export const WORDS_ITEMS = [
       "tip": "Every row has seven slots because the vocabulary has seven words. The row sum is the sentence length.",
       "output": "             a  car  cat  dog  ran  sat  the\nthe cat sat  0    0    1    0    0    1    1\nthe dog sat  0    0    0    1    0    1    1\nthe car ran  0    1    0    0    1    0    1\na cat ran    1    0    1    0    1    0    0\nvector length: 7\nrow sums: [3, 3, 3, 3]"
     },
-    "task": "Use the sentences {{s:\"a ochre fox ran\"}}, {{s:\"a ochre dog ran\"}}, {{s:\"the slate bird flew\"}} and {{s:\"a slate bird sang\"}}. Build the shared vocabulary and a count table with one row per sentence. Print the table, the vector length and the first row sum to show {{out:a bird slate dog flew fox ran ochre sang the\\na ochre fox ran 1 0 0 0 0 1 1 1 0 0\\na ochre dog ran 1 0 0 1 0 0 1 1 0 0\\nthe slate bird flew 0 1 1 0 1 0 0 0 0 1\\na slate bird sang 1 1 1 0 0 0 0 0 1 0\\nvector length: 10\\nfirst row sum: 4}}.",
-    "expected": "a bird slate dog flew fox ran ochre sang the\na ochre fox ran 1 0 0 0 0 1 1 1 0 0\na ochre dog ran 1 0 0 1 0 0 1 1 0 0\nthe slate bird flew 0 1 1 0 1 0 0 0 0 1\na slate bird sang 1 1 1 0 0 0 0 0 1 0\nvector length: 10\nfirst row sum: 4",
+    "task": "Set {{v:sentences}} to [{{s:\"a ochre fox ran\"}}, {{s:\"a ochre dog ran\"}}, {{s:\"the slate bird flew\"}}, {{s:\"a slate bird sang\"}}]. Build the shared vocabulary and a count table with one row per sentence. Print the table, the vector length and the first row sum to show {{out:a bird slate dog flew fox ran ochre sang the\\na ochre fox ran 1 0 0 0 0 1 1 1 0 0\\na ochre dog ran 1 0 0 1 0 0 1 1 0 0\\nthe slate bird flew 0 1 1 0 1 0 0 0 0 1\\na slate bird sang 1 1 1 0 0 0 0 0 1 0\\nvector length: 10\\nfirst row sum: 4}}.",
+    "expected": "a bird dog flew fox ochre ran sang slate the\na ochre fox ran 1 0 0 0 1 1 1 0 0 0\na ochre dog ran 1 0 1 0 0 1 1 0 0 0\nthe slate bird flew 0 1 0 1 0 0 0 0 1 1\na slate bird sang 1 1 0 0 0 0 0 1 1 0\nvector length: 10\nfirst row sum: 4",
     "hint": "Use a list comprehension with s.split().count(w) for each vocabulary word, then sum the first row.",
     "require": {
       "re": /split\(\)\.count[\s\S]*vector length[\s\S]*row sum/,
@@ -1033,7 +1033,7 @@ export const WORDS_ITEMS = [
       "tip": "The cat and dog sentences share the and sat, so they score highest. A person would also call them the closest pair.",
       "output": "the cat sat / the dog sat : 0.667\nthe cat sat / the car ran : 0.333\nthe cat sat / a cat ran : 0.333\nthe dog sat / the car ran : 0.333\nthe dog sat / a cat ran : 0.0\nthe car ran / a cat ran : 0.333\nnearest pair: the cat sat / the dog sat score: 0.667\nhuman match: True, the nearest pair shares the and sat"
     },
-    "task": "Use the same four sentences about the fox, dog and birds. Build count vectors and score every pair with cosine. Print the nearest pair and its score to show {{out:nearest pair: a burgundy fox ran / a burgundy dog ran score: 0.75}}.",
+    "task": "Set {{v:sentences}} to [{{s:\"a burgundy fox ran\"}}, {{s:\"a burgundy dog ran\"}}, {{s:\"the burgundy bird flew\"}}, {{s:\"a burgundy bird sang\"}}]. Build count vectors and score every pair with cosine. Print the nearest pair and its score to show {{out:nearest pair: a burgundy fox ran / a burgundy dog ran score: 0.75}}.",
     "expected": "nearest pair: a burgundy fox ran / a burgundy dog ran score: 0.75",
     "hint": "Loop over i and j with j starting at i + 1, compute the cosine from df.iloc[i] and df.iloc[j], then keep the best pair.",
     "require": {

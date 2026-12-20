@@ -73732,6 +73732,861 @@ export const LOGIC_CASES = {
     "label": "four good orders across May and June"
    }
   ]
+ },
+ "words:1": {
+  "cases": [
+   {
+    "set": {
+     "words": [
+      "red",
+      "green",
+      "blue"
+     ]
+    },
+    "expect": " word  code\n  red     7\ngreen     8\n blue     9\n",
+    "label": "words = red, green, blue"
+   },
+   {
+    "set": {
+     "words": [
+      "cat",
+      "dog",
+      "bird"
+     ]
+    },
+    "expect": "word  code\n cat     7\n dog     8\nbird     9\n",
+    "label": "words = cat, dog, bird"
+   }
+  ]
+ },
+ "words:2": {
+  "cases": [
+   {
+    "set": {
+     "codes": {
+      "tea": 7,
+      "coffee": 2,
+      "water": 9
+     }
+    },
+    "expect": "  word  code\n   tea     7\ncoffee     2\n water     9\ntea-coffee: 5\ncoffee-water: 7\nmeaning kept: False\n",
+    "label": "codes tea 7, coffee 2, water 9"
+   },
+   {
+    "set": {
+     "codes": {
+      "tea": 1,
+      "coffee": 5,
+      "water": 3
+     }
+    },
+    "expect": "  word  code\n   tea     1\ncoffee     5\n water     3\ntea-coffee: 4\ncoffee-water: 2\nmeaning kept: False\n",
+    "label": "codes tea 1, coffee 5, water 3"
+   }
+  ]
+ },
+ "words:3": {
+  "cases": [
+   {
+    "set": {
+     "vocab": [
+      "cat",
+      "dog",
+      "bird"
+     ],
+     "lexicon": [
+      "cat",
+      "cat",
+      "bird",
+      "fish",
+      "cat"
+     ]
+    },
+    "expect": "word  count\n cat      3\n dog      0\nbird      1\nvector length: 3\ntotal words: 5\n",
+    "label": "cat, dog, bird counts"
+   },
+   {
+    "set": {
+     "vocab": [
+      "red",
+      "blue"
+     ],
+     "lexicon": [
+      "red",
+      "blue",
+      "blue",
+      "red"
+     ]
+    },
+    "expect": "word  count\n red      2\nblue      2\nvector length: 2\ntotal words: 4\n",
+    "label": "red, blue counts"
+   }
+  ]
+ },
+ "words:5": {
+  "cases": [
+   {
+    "set": {
+     "thesaurus": "a red fox. a red cat. the cat ran."
+    },
+    "expect": "vocab size: 6\nword\n   a\n cat\n fox\n ran\n red\n the\nunknown word bird in vocab: False\n",
+    "label": "red fox mini text"
+   },
+   {
+    "set": {
+     "thesaurus": "a red bird. a red cat. the cat ran."
+    },
+    "expect": "vocab size: 6\nword\n   a\nbird\n cat\n ran\n red\n the\nunknown word bird in vocab: True\n",
+    "label": "red bird mini text"
+   }
+  ]
+ },
+ "words:7": {
+  "cases": [
+   {
+    "set": {
+     "vocab": [
+      "a",
+      "b",
+      "c"
+     ],
+     "primer": [
+      "a",
+      "a",
+      "c",
+      "c",
+      "a"
+     ]
+    },
+    "expect": "word  count\n   a      3\n   b      0\n   c      2\nvector length: 3\nsum: 5\n",
+    "label": "a, b, c text"
+   },
+   {
+    "set": {
+     "vocab": [
+      "pen",
+      "ink"
+     ],
+     "primer": [
+      "ink",
+      "ink"
+     ]
+    },
+    "expect": "word  count\n pen      0\n ink      2\nvector length: 2\nsum: 2\n",
+    "label": "pen and ink"
+   }
+  ]
+ },
+ "words:10": {
+  "cases": [
+   {
+    "set": {
+     "sentences": [
+      "red fish swim",
+      "swim fish red"
+     ]
+    },
+    "expect": "               fish  red  swim\nred fish swim     1    1     1\nswim fish red     1    1     1\nsame counts: True same meaning: False\n",
+    "label": "red fish swim pair"
+   },
+   {
+    "set": {
+     "sentences": [
+      "cat drank milk",
+      "milk drank cat"
+     ]
+    },
+    "expect": "                cat  drank  milk\ncat drank milk    1      1     1\nmilk drank cat    1      1     1\nsame counts: True same meaning: False\n",
+    "label": "cat drank milk pair"
+   }
+  ]
+ },
+ "words:11": {
+  "cases": [
+   {
+    "set": {
+     "vectors": {
+      "rain": [
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "storm": [
+       0.1,
+       0.9,
+       0.1,
+       0.9
+      ],
+      "desk": [
+       1,
+       0,
+       1,
+       0
+      ]
+     }
+    },
+    "expect": "        f1   f2   f3   f4\nrain   0.5  0.5  0.5  0.5\nstorm  0.1  0.9  0.1  0.9\ndesk   1.0  0.0  1.0  0.0\nrain-storm: 0.8\nrain-desk: 1.0\nstorm-desk: 1.8\n",
+    "label": "rain 0.5 and storm 0.1/0.9"
+   },
+   {
+    "set": {
+     "vectors": {
+      "rain": [
+       1,
+       1,
+       0,
+       0
+      ],
+      "storm": [
+       0.8,
+       0.8,
+       0.3,
+       0.3
+      ],
+      "desk": [
+       0.2,
+       0.1,
+       0.9,
+       0.7
+      ]
+     }
+    },
+    "expect": "        f1   f2   f3   f4\nrain   1.0  1.0  0.0  0.0\nstorm  0.8  0.8  0.3  0.3\ndesk   0.2  0.1  0.9  0.7\nrain-storm: 0.51\nrain-desk: 1.66\nstorm-desk: 1.17\n",
+    "label": "rain 1,1,0,0 and storm 0.8,0.8,0.3,0.3"
+   }
+  ]
+ },
+ "words:13": {
+  "cases": [
+   {
+    "set": {
+     "points": {
+      "north": [
+       2,
+       3
+      ],
+      "east": [
+       2.2,
+       3.1
+      ],
+      "west": [
+       0,
+       1
+      ]
+     }
+    },
+    "expect": "         x    y\nnorth  2.0  3.0\neast   2.2  3.1\nwest   0.0  1.0\nnorth-east: 0.22\nnorth-west: 2.83\nclose means small distance: True\n",
+    "label": "points near (2, 3)"
+   },
+   {
+    "set": {
+     "points": {
+      "north": [
+       1.5,
+       1.5
+      ],
+      "east": [
+       4,
+       5
+      ],
+      "west": [
+       1,
+       2
+      ]
+     }
+    },
+    "expect": "         x    y\nnorth  1.5  1.5\neast   4.0  5.0\nwest   1.0  2.0\nnorth-east: 4.3\nnorth-west: 0.71\nclose means small distance: True\n",
+    "label": "points near (1.5, 1.5)"
+   }
+  ]
+ },
+ "words:14": {
+  "cases": [
+   {
+    "set": {
+     "vectors": {
+      "high": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "low": [
+       0.7,
+       0.7,
+       0.7,
+       0.7
+      ],
+      "far": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "expect": "       f1   f2   f3   f4\nhigh  1.0  1.0  1.0  1.0\nlow   0.7  0.7  0.7  0.7\nfar   0.0  0.0  0.0  0.0\nhigh-low: 0.6\nhigh-far: 2.0\nsmallest pair: high-low\n",
+    "label": "high all 1, low all 0.7, far all 0"
+   },
+   {
+    "set": {
+     "vectors": {
+      "high": [
+       2,
+       0.1,
+       2,
+       0.1
+      ],
+      "low": [
+       1.9,
+       0.2,
+       1.9,
+       0.2
+      ],
+      "far": [
+       0,
+       2,
+       0,
+       2
+      ]
+     }
+    },
+    "expect": "       f1   f2   f3   f4\nhigh  2.0  0.1  2.0  0.1\nlow   1.9  0.2  1.9  0.2\nfar   0.0  2.0  0.0  2.0\nhigh-low: 0.2\nhigh-far: 3.9\nsmallest pair: high-low\n",
+    "label": "high 2,0.1 and low 1.9,0.2"
+   }
+  ]
+ },
+ "words:15": {
+  "cases": [
+   {
+    "set": {
+     "d1": [
+      1,
+      0.5,
+      0.2,
+      0.3
+     ],
+     "d2": [
+      0.1,
+      0.4,
+      0.8,
+      0.7
+     ],
+     "d3": [
+      1,
+      0.5,
+      0.2,
+      0.3
+     ],
+     "d4": [
+      0.1,
+      0.4,
+      0.8,
+      0.7
+     ]
+    },
+    "expect": "      d1   d2   d3   d4\noak  1.0  0.1  1.0  0.1\nelm  0.5  0.4  0.5  0.4\nfir  0.2  0.8  0.2  0.8\nash  0.3  0.7  0.3  0.7\nshape: (4, 4)\noak row: [1.0, 0.1, 1.0, 0.1]\n",
+    "label": "new four column values"
+   },
+   {
+    "set": {
+     "d1": [
+      0.2,
+      0.4,
+      0.6,
+      0.8
+     ],
+     "d2": [
+      0.8,
+      0.6,
+      0.4,
+      0.2
+     ],
+     "d3": [
+      0.2,
+      0.4,
+      0.6,
+      0.8
+     ],
+     "d4": [
+      0.8,
+      0.6,
+      0.4,
+      0.2
+     ]
+    },
+    "expect": "      d1   d2   d3   d4\noak  0.2  0.8  0.2  0.8\nelm  0.4  0.6  0.4  0.6\nfir  0.6  0.4  0.6  0.4\nash  0.8  0.2  0.8  0.2\nshape: (4, 4)\noak row: [0.2, 0.8, 0.2, 0.8]\n",
+    "label": "increasing and decreasing columns"
+   }
+  ]
+ },
+ "words:16": {
+  "cases": [
+   {
+    "set": {
+     "words": [
+      "south",
+      "run"
+     ]
+    },
+    "expect": "words: ['south', 'run']\nmean: [0.8, 0.25, 0.8, 0.25]\nlength: 4\n",
+    "label": "words south and run"
+   },
+   {
+    "set": {
+     "words": [
+      "east",
+      "west"
+     ]
+    },
+    "expect": "words: ['east', 'west']\nmean: [0.1, 0.9, 0.1, 0.9]\nlength: 4\n",
+    "label": "words east and west"
+   }
+  ]
+ },
+ "words:17": {
+  "cases": [
+   {
+    "set": {
+     "first": "the green ran",
+     "second": "the crimson ran"
+    },
+    "expect": "crimson mean: [0.6, 0.433, 0.6, 0.433]\nindigo mean: [0.9, 0.167, 0.9, 0.167]\ncosine: 0.904\ncloser pair: crimson-indigo\n",
+    "label": "green ran and crimson ran"
+   },
+   {
+    "set": {
+     "first": "the indigo ran",
+     "second": "the green ran"
+    },
+    "expect": "crimson mean: [0.833, 0.233, 0.833, 0.233]\nindigo mean: [0.6, 0.433, 0.6, 0.433]\ncosine: 0.939\ncloser pair: crimson-indigo\n",
+    "label": "indigo ran and green ran"
+   }
+  ]
+ },
+ "words:19": {
+  "cases": [
+   {
+    "set": {
+     "word": "rewrite",
+     "pieces": [
+      "re",
+      "write"
+     ]
+    },
+    "expect": "word: rewrite\npieces: ['re', 'write']\npiece count: 2\nwhole word in vocab: False\npiece\n   re\nwrite\n",
+    "label": "word rewrite"
+   },
+   {
+    "set": {
+     "word": "playing",
+     "pieces": [
+      "play",
+      "ing"
+     ]
+    },
+    "expect": "word: playing\npieces: ['play', 'ing']\npiece count: 2\nwhole word in vocab: False\npiece\n play\n  ing\n",
+    "label": "word playing"
+   }
+  ]
+ },
+ "words:20": {
+  "cases": [
+   {
+    "set": {
+     "pieces": [
+      "play",
+      "ing"
+     ]
+    },
+    "expect": "piece\n play\n  ing\nword: playing\npieces known: True\n",
+    "label": "pieces play and ing"
+   },
+   {
+    "set": {
+     "pieces": [
+      "sun",
+      "set"
+     ]
+    },
+    "expect": "piece\n  sun\n  set\nword: sunset\npieces known: True\n",
+    "label": "pieces sun and set"
+   }
+  ]
+ },
+ "words:22": {
+  "cases": [
+   {
+    "set": {
+     "context": "we drink",
+     "counts": {
+      "water": 1,
+      "tea": 5,
+      "juice": 2
+     }
+    },
+    "expect": " context  next  count\nwe drink water      1\nwe drink   tea      5\nwe drink juice      2\nguess: tea count: 5\ntotal: 8\n",
+    "label": "water 1, tea 5, juice 2"
+   },
+   {
+    "set": {
+     "context": "we eat",
+     "counts": {
+      "water": 2,
+      "tea": 2,
+      "juice": 6
+     }
+    },
+    "expect": "context  next  count\n we eat water      2\n we eat   tea      2\n we eat juice      6\nguess: juice count: 6\ntotal: 10\n",
+    "label": "we eat fruit 2, soup 2, cake 6"
+   }
+  ]
+ },
+ "words:23": {
+  "cases": [
+   {
+    "set": {
+     "context": "the bird",
+     "small": {
+      "flew": 1,
+      "slept": 2
+     },
+     "big": {
+      "flew": 5,
+      "slept": 2
+     }
+    },
+    "expect": "small guess: slept\nbig guess: flew\ndata changes guess: True\n",
+    "label": "small slept wins, big flew wins"
+   },
+   {
+    "set": {
+     "context": "the cat",
+     "small": {
+      "flew": 2,
+      "slept": 4
+     },
+     "big": {
+      "flew": 5,
+      "slept": 2
+     }
+    },
+    "expect": "small guess: slept\nbig guess: flew\ndata changes guess: True\n",
+    "label": "cat with a slept win and a flew win"
+   }
+  ]
+ },
+ "words:25": {
+  "cases": [
+   {
+    "set": {
+     "vocab": [
+      "scarlet",
+      "teal",
+      "fish"
+     ],
+     "journal": [
+      "the",
+      "teal",
+      "bird"
+     ]
+    },
+    "expect": "word marked\n the  <unk>\nteal   teal\nbird  <unk>\nunknown: ['the', 'bird']\nunknown count: 2\n",
+    "label": "journal the teal bird"
+   },
+   {
+    "set": {
+     "vocab": [
+      "red",
+      "blue"
+     ],
+     "journal": [
+      "a",
+      "red",
+      "fox",
+      "blue"
+     ]
+    },
+    "expect": "word marked\n   a  <unk>\n red    red\n fox  <unk>\nblue   blue\nunknown: ['a', 'fox']\nunknown count: 2\n",
+    "label": "journal a red fox blue"
+   }
+  ]
+ },
+ "words:26": {
+  "cases": [
+   {
+    "set": {
+     "words": [
+      "red",
+      "fox",
+      "runs"
+     ]
+    },
+    "expect": "  bigram\n red fox\nfox runs\nbigrams: ['red fox', 'fox runs']\norder kept: True\n",
+    "label": "words red fox runs"
+   },
+   {
+    "set": {
+     "words": [
+      "one",
+      "two",
+      "three",
+      "four"
+     ]
+    },
+    "expect": "    bigram\n   one two\n two three\nthree four\nbigrams: ['one two', 'two three', 'three four']\norder kept: True\n",
+    "label": "words one two three four"
+   }
+  ]
+ },
+ "words:27": {
+  "cases": [
+   {
+    "set": {
+     "counts": [
+      2,
+      1,
+      1
+     ]
+    },
+    "expect": "      count  share\nsun       2   0.50\nrain      1   0.25\nsnow      1   0.25\nshare sum: 1.0\nshares ignore length: True\n",
+    "label": "counts 2, 1, 1"
+   },
+   {
+    "set": {
+     "counts": [
+      1,
+      3,
+      4
+     ]
+    },
+    "expect": "      count  share\nsun       1   0.12\nrain      3   0.38\nsnow      4   0.50\nshare sum: 1.0\nshares ignore length: True\n",
+    "label": "counts 1, 3, 4"
+   }
+  ]
+ },
+ "words:28": {
+  "cases": [
+   {
+    "set": {
+     "a": [
+      3,
+      1
+     ],
+     "column": [
+      2,
+      2
+     ]
+    },
+    "expect": "a: [3, 1] b: [2, 2]\ndot: 8 cosine: 0.894\nsame direction: True\ndot grows with length: True\n",
+    "label": "a 3, 1 and column 2, 2"
+   },
+   {
+    "set": {
+     "a": [
+      0,
+      2
+     ],
+     "column": [
+      3,
+      1
+     ]
+    },
+    "expect": "a: [0, 2] b: [3, 1]\ndot: 2 cosine: 0.316\nsame direction: True\ndot grows with length: True\n",
+    "label": "a 0, 2 and column 3, 1"
+   }
+  ]
+ },
+ "words:29": {
+  "cases": [
+   {
+    "set": {
+     "words": [
+      "elm",
+      "pine",
+      "fir"
+     ]
+    },
+    "expect": "      d1   d2\noak  1.0  0.0\nelm  0.8  0.2\nfir  0.0  1.0\nmissing: ['pine']\ncovered: 2 of 3\ntiny space has limits: True\n",
+    "label": "words elm pine fir"
+   },
+   {
+    "set": {
+     "words": [
+      "oak",
+      "fir",
+      "the"
+     ]
+    },
+    "expect": "      d1   d2\noak  1.0  0.0\nelm  0.8  0.2\nfir  0.0  1.0\nmissing: ['the']\ncovered: 2 of 3\ntiny space has limits: True\n",
+    "label": "words oak fir the"
+   }
+  ]
+ },
+ "words:31": {
+  "cases": [
+   {
+    "set": {
+     "context": "we eat",
+     "counts": {
+      "rice": 1,
+      "soup": 4
+     }
+    },
+    "expect": "context next  count\n we eat rice      1\n we eat soup      4\nguess: soup seen: 4 share: 0.8\n",
+    "label": "rice 1, soup 4"
+   },
+   {
+    "set": {
+     "context": "we eat",
+     "counts": {
+      "rice": 2,
+      "soup": 2
+     }
+    },
+    "expect": "context next  count\n we eat rice      2\n we eat soup      2\nguess: rice seen: 2 share: 0.5\n",
+    "label": "rice 2, soup 2"
+   }
+  ]
+ },
+ "words:32": {
+  "cases": [
+   {
+    "set": {
+     "context": "we play",
+     "small": {
+      "chess": 1,
+      "cards": 2
+     },
+     "big": {
+      "chess": 5,
+      "cards": 2
+     }
+    },
+    "expect": "small guess: cards\nbig guess: chess\nmore data can change guess: True\n",
+    "label": "small cards wins, big chess wins"
+   },
+   {
+    "set": {
+     "context": "we read",
+     "small": {
+      "chess": 1,
+      "cards": 3
+     },
+     "big": {
+      "chess": 6,
+      "cards": 2
+     }
+    },
+    "expect": "small guess: cards\nbig guess: chess\nmore data can change guess: True\n",
+    "label": "read with a cards win and a chess win"
+   }
+  ]
+ },
+ "words:33": {
+  "cases": [
+   {
+    "set": {
+     "counts": [
+      3,
+      1
+     ]
+    },
+    "expect": "      count  smoothed\nrain      3         4\nsun       1         2\nguess: rain\nzero smoothed: True\n",
+    "label": "counts 3 for rain, 1 for sun"
+   },
+   {
+    "set": {
+     "counts": [
+      0,
+      2
+     ]
+    },
+    "expect": "      count  smoothed\nrain      0         1\nsun       2         3\nguess: sun\nzero smoothed: True\n",
+    "label": "counts 0 for rain, 2 for sun"
+   }
+  ]
+ },
+ "words:37": {
+  "cases": [
+   {
+    "set": {
+     "sentences": [
+      "a coral fox ran",
+      "a coral dog ran",
+      "the teal bird flew",
+      "a teal bird sang"
+     ]
+    },
+    "expect": "          sentence  words\n   a coral fox ran      4\n   a coral dog ran      4\nthe teal bird flew      4\n  a teal bird sang      4\nvocab: ['a', 'bird', 'coral', 'dog', 'flew', 'fox', 'ran', 'sang', 'teal', 'the']\nvocab size: 10\n",
+    "label": "four coral and teal sentences"
+   },
+   {
+    "set": {
+     "sentences": [
+      "one red fish",
+      "one red bird"
+     ]
+    },
+    "expect": "    sentence  words\none red fish      3\none red bird      3\nvocab: ['bird', 'fish', 'one', 'red']\nvocab size: 4\n",
+    "label": "two short sentences"
+   }
+  ]
+ },
+ "words:38": {
+  "cases": [
+   {
+    "set": {
+     "sentences": [
+      "a blue fox ran",
+      "a blue dog ran",
+      "the gold bird flew",
+      "a gold bird sang"
+     ]
+    },
+    "expect": "                    a  bird  blue  dog  flew  fox  gold  ran  sang  the\na blue fox ran      1     0     1    0     0    1     0    1     0    0\na blue dog ran      1     0     1    1     0    0     0    1     0    0\nthe gold bird flew  0     1     0    0     1    0     1    0     0    1\na gold bird sang    1     1     0    0     0    0     1    0     1    0\nvector length: 10\nfirst row sum: 4\n",
+    "label": "four blue and gold sentences"
+   },
+   {
+    "set": {
+     "sentences": [
+      "one red fish swims",
+      "one red bird flies"
+     ]
+    },
+    "expect": "                    bird  fish  flies  one  red  swims\none red fish swims     0     1      0    1    1      1\none red bird flies     1     0      1    1    1      0\nvector length: 6\nfirst row sum: 4\n",
+    "label": "two short sentences"
+   }
+  ]
+ },
+ "words:39": {
+  "cases": [
+   {
+    "set": {
+     "sentences": [
+      "a teal fox ran",
+      "a teal fox ran",
+      "the gold bird flew",
+      "the gold bird sang"
+     ]
+    },
+    "expect": "nearest pair: a teal fox ran / a teal fox ran score: 1.0\n",
+    "label": "four teal and gold sentences with a repeat"
+   },
+   {
+    "set": {
+     "sentences": [
+      "the red fox ran",
+      "a red fox ran",
+      "the blue bird flew",
+      "a blue bird sang"
+     ]
+    },
+    "expect": "nearest pair: the red fox ran / a red fox ran score: 0.75\n",
+    "label": "red fox pair and blue bird pair"
+   }
+  ]
  }
 };
 
