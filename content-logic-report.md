@@ -269,3 +269,12 @@ Items below stay output-only because the current grader cannot check their logic
 | gradient | 24 | Free-choice challenge: learner makes their own rows and picks starting weights, intercept and rate. | A choice of fixed rows, weights, intercept and rate. |
 | gradient | 33 | Free-choice lesson: learner picks their own rows and rate, then writes a short sentence. | A choice of fixed rows, rate and sentence. |
 | more-ml | 39 | Free-choice lesson: learner writes their own short sentence about their favourite thing a model can predict. | A choice of fixed sentence. |
+| text-regex | 6 | Free-choice challenge: learner sets their own label text with parcel tags and a number after each. | A choice of fixed label text. |
+| text-regex | 12 | Free-choice challenge: learner sets their own short code of lowercase letters and digits. | A choice of fixed code text. |
+| text-regex | 13 | Free-choice challenge: learner writes their own short message with digit runs. | A choice of fixed message text. |
+| text-regex | 18 | Free-choice challenge: learner makes up their own receipt line starting with Receipts and three numbers. | A choice of fixed receipt text. |
+| text-regex | 24 | Free-choice challenge: learner sets their own line shaped like a slug reference. | A choice of fixed slug line. |
+| text-regex | 30 | Free-choice challenge: learner sets their own contact line with name, phone and note. | A choice of fixed contact line. |
+| text-regex | 32 | Free-choice challenge: learner writes their own shopping line with at least three prices. | A choice of fixed shopping line. |
+| text-regex | 36 | Free-choice challenge: learner sets their own receipt line with a price and date. | A choice of fixed receipt line. |
+| text-regex | 40 | Free-choice challenge: learner sets their own receipt line with a price and reference. | A choice of fixed receipt line. |

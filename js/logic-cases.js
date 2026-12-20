@@ -94026,6 +94026,74 @@ export const LOGIC_CASES = {
     "label": "new file and reply change output"
    }
   ]
+ },
+ "text-regex:17": {
+  "cases": [
+   {
+    "set": {
+     "first_text": "my order 99",
+     "second_text": "order 7"
+    },
+    "expect": "first: False\nsecond: True\n",
+    "label": "swapped texts flip the two matches"
+   },
+   {
+    "set": {
+     "first_text": "order one",
+     "second_text": "order two"
+    },
+    "expect": "first: True\nsecond: True\n",
+    "label": "both start with order"
+   }
+  ]
+ },
+ "text-regex:19": {
+  "cases": [
+   {
+    "set": {
+     "first_text": "ready now",
+     "second_text": "all ready"
+    },
+    "expect": "first: False\nsecond: True\n",
+    "label": "swapped texts flip the two matches"
+   },
+   {
+    "set": {
+     "first_text": "not ready yet",
+     "second_text": "ready"
+    },
+    "expect": "first: False\nsecond: True\n",
+    "label": "other texts keep different results"
+   }
+  ]
+ },
+ "text-regex:34": {
+  "cases": [
+   {
+    "set": {
+     "email_good": "not-an-email",
+     "email_bad": "ann@example.com",
+     "postal_good": "1234",
+     "postal_bad": "12345",
+     "phone_good": "555.123.4567",
+     "phone_bad": "555-123-4567"
+    },
+    "expect": "email good: False\nemail bad: True\npostal good: False\npostal bad: True\nphone good: False\nphone bad: True\nshape only, not real validation\n",
+    "label": "swapped good and bad values flip all pairs"
+   },
+   {
+    "set": {
+     "email_good": "ann@example.com",
+     "email_bad": "ann@example",
+     "postal_good": "12345",
+     "postal_bad": "54321",
+     "phone_good": "555-000-1111",
+     "phone_bad": "555-000-11111"
+    },
+    "expect": "email good: True\nemail bad: False\npostal good: True\npostal bad: True\nphone good: True\nphone bad: False\nshape only, not real validation\n",
+    "label": "new values change postal and phone results"
+   }
+  ]
  }
 };
 

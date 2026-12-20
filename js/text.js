@@ -458,7 +458,7 @@ export const TEXT_ITEMS = [
       "tip": "The caret ^ in a pattern means start of string. It is not a character in the text.",
       "output": "starts with cat: True\nlater cat: False"
     },
-    "task": "Test the pattern {{s:\"^order\"}} with {{fn:re.search}} on {{s:\"order 12\"}} and on {{s:\"my order 12\"}}. Print whether each search matches: {{out:first: true\\nsecond: false}}",
+    "task": "Set {{v:first_text}} to {{s:\"order 12\"}} and {{v:second_text}} to {{s:\"my order 12\"}}. Test the pattern {{s:\"^order\"}} with {{fn:re.search}} on {{v:first_text}} and on {{v:second_text}}. Print whether each search matches: {{out:first: true\\nsecond: false}}",
     "expected": "first: true\nsecond: false",
     "hint": "Search for ^order on both strings and print whether each one matches.",
     "require": {
@@ -500,7 +500,7 @@ export const TEXT_ITEMS = [
       "tip": "The dollar sign $ in a pattern means end of string. Escape it with a backslash when you want a literal dollar sign, as in prices.",
       "output": "ends with done: True\ndone at front: False"
     },
-    "task": "Test the pattern {{s:\"ready$\"}} with {{fn:re.search}} on {{s:\"all ready\"}} and on {{s:\"ready now\"}}. Print whether each search matches: {{out:first: true\\nsecond: false}}",
+    "task": "Set {{v:first_text}} to {{s:\"all ready\"}} and {{v:second_text}} to {{s:\"ready now\"}}. Test the pattern {{s:\"ready$\"}} with {{fn:re.search}} on {{v:first_text}} and on {{v:second_text}}. Print whether each search matches: {{out:first: true\\nsecond: false}}",
     "expected": "first: true\nsecond: false",
     "hint": "Search for ready$ on both strings and print the two true or false results.",
     "require": {
@@ -904,11 +904,11 @@ export const TEXT_ITEMS = [
       "tip": "These patterns check shape, not truth. A regex cannot know if an email address exists or if a phone number is in service.",
       "output": "email good: True\nemail bad: False\npostal good: True\npostal bad: False\nphone good: True\nphone bad: False\nshape only, not real validation"
     },
-    "task": "Use the email, postal code and phone patterns from the lesson demo. Test {{s:\"bo@example.org\"}} and {{s:\"bo@example\"}} for email, {{s:\"90210\"}} and {{s:\"9021\"}} for postal code, and {{s:\"555-222-3333\"}} and {{s:\"555.222.3333\"}} for phone with {{fn:re.search}}. Print each good and bad result, then print {{s:\"shape only, not real validation\"}}: {{out:email good: true\\nemail bad: false\\npostal good: true\\npostal bad: false\\nphone good: true\\nphone bad: false\\nshape only, not real validation}}",
+    "task": "Use the email, postal code and phone patterns from the lesson demo. Set {{v:email_good}} to {{s:\"bo@example.org\"}}, {{v:email_bad}} to {{s:\"bo@example\"}}, {{v:postal_good}} to {{s:\"90210\"}}, {{v:postal_bad}} to {{s:\"9021\"}}, {{v:phone_good}} to {{s:\"555-222-3333\"}} and {{v:phone_bad}} to {{s:\"555.222.3333\"}}. Test {{v:email_good}} and {{v:email_bad}} for email, {{v:postal_good}} and {{v:postal_bad}} for postal code, and {{v:phone_good}} and {{v:phone_bad}} for phone with {{fn:re.search}}. Print each good and bad result, then print {{s:\"shape only, not real validation\"}}: {{out:email good: true\\nemail bad: false\\npostal good: true\\npostal bad: false\\nphone good: true\\nphone bad: false\\nshape only, not real validation}}",
     "expected": "email good: true\nemail bad: false\npostal good: true\npostal bad: false\nphone good: true\nphone bad: false\nshape only, not real validation",
     "hint": "Use the same three anchored patterns, test the good and bad values with re.search, and print the reminder line last.",
     "require": {
-      "re": /^(?=[\s\S]*re\.search\s*\([^)\n]*["']bo@example\.org["'])(?=[\s\S]*re\.search\s*\([^)\n]*["']bo@example["'])(?=[\s\S]*re\.search\s*\([^)\n]*["']90210["'])(?=[\s\S]*re\.search\s*\([^)\n]*["']9021["'])(?=[\s\S]*re\.search\s*\([^)\n]*["']555-222-3333["'])(?=[\s\S]*re\.search\s*\([^)\n]*["']555\.222\.3333["'])(?=[\s\S]*print\s*\([^)\n]*shape only, not real validation)/,
+      "re": /(?=[\s\S]*re\.search[\s\S]*email_good[\s\S]*email_bad[\s\S]*postal_good[\s\S]*postal_bad[\s\S]*phone_good[\s\S]*phone_bad[\s\S]*shape only, not real validation)/,
       "message": "Use re.search() for each shape check and print the reminder that a regex check is not real validation."
     }
   },
