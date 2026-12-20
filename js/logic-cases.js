@@ -49916,6 +49916,155 @@ export const LOGIC_CASES = {
    }
   ]
  },
+ "regextext:6": {
+  "cases": [
+   {
+    "set": {
+     "passage": "  Order: 3 boxes, fee $4.50; ref AB-12  "
+    },
+    "expect": "words: 5\nword tokens: ['order', 'boxes', 'fee', 'ref', 'ab']\nnumbers: ['3', '4', '50', '12']\ndigit count: 4\nspaces: 10\nmarks: [':', ',', '$', '.', ';', '-']\nmarks count: 6\nwhat you built: a pattern audit that counts words, digits, spaces and punctuation marks in one messy line.\n",
+    "label": "another audit line with different counts and marks"
+   },
+   {
+    "set": {
+     "passage": "  Room 84: 2 keys, code 9-14!  "
+    },
+    "expect": "words: 3\nword tokens: ['room', 'keys', 'code']\nnumbers: ['84', '2', '9', '14']\ndigit count: 4\nspaces: 9\nmarks: [':', ',', '-', '!']\nmarks count: 4\nwhat you built: a pattern audit that counts words, digits, spaces and punctuation marks in one messy line.\n",
+    "label": "a shorter line with other words, numbers and marks"
+   }
+  ]
+ },
+ "regextext:12": {
+  "cases": [
+   {
+    "set": {
+     "blurb": [
+      "code=101; book=leaf; count=3; cost=6.50",
+      "code=305; book=stone; count=2; cost=14.00",
+      "code=808; book=ink; count=one; cost=2.00"
+     ]
+    },
+    "expect": "records: [{'code': 101, 'book': 'leaf', 'count': 3, 'cost': 6.5}, {'code': 305, 'book': 'stone', 'count': 2, 'cost': 14.0}]\nrejected: ['code=808; book=ink; count=one; cost=2.00']\ntotal count: 5\nwhat you built: a named group extractor that turns order lines into clean records and rejects lines that do not fit the pattern.\n",
+    "label": "two good lines and one bad count"
+   },
+   {
+    "set": {
+     "blurb": [
+      "code=12; book=owl; count=5; cost=1.25",
+      "code=90; book=cat; count=1; cost=7.9",
+      "code=44; book=pen; count=6; cost=8.75"
+     ]
+    },
+    "expect": "records: [{'code': 12, 'book': 'owl', 'count': 5, 'cost': 1.25}, {'code': 44, 'book': 'pen', 'count': 6, 'cost': 8.75}]\nrejected: ['code=90; book=cat; count=1; cost=7.9']\ntotal count: 11\nwhat you built: a named group extractor that turns order lines into clean records and rejects lines that do not fit the pattern.\n",
+    "label": "one bad cost and two good lines"
+   }
+  ]
+ },
+ "regextext:13": {
+  "cases": [
+   {
+    "set": {
+     "text": "call 305 or 42 now",
+     "pattern": "\\d+",
+     "replacement": "#"
+    },
+    "expect": "before: call 305 or 42 now\nafter: call # or # now\nnote: digits and amounts were replaced\n",
+    "label": "whole numbers replaced by a hash"
+   },
+   {
+    "set": {
+     "text": "ref A12 and B9",
+     "pattern": "[A-Z]",
+     "replacement": "x"
+    },
+    "expect": "before: ref A12 and B9\nafter: ref x12 and x9\nnote: digits and amounts were replaced\n",
+    "label": "capital letters replaced by x"
+   }
+  ]
+ },
+ "regextext:18": {
+  "cases": [
+   {
+    "set": {
+     "verse": [
+      "2026-01-05 00:00, room X",
+      "2026-12-31 23:59, room Y",
+      "2026-06-15 12:30, room Z",
+      "no clock, room W",
+      "2026-00-10 10:00, room V",
+      "2026-05-05 10:60, room U"
+     ]
+    },
+    "expect": "kept: [{'date': '2026-01-05', 'time': '00:00'}, {'date': '2026-12-31', 'time': '23:59'}, {'date': '2026-06-15', 'time': '12:30'}]\nrejected: [('no clock, room W', 'no date time'), ('2026-00-10 10:00, room V', 'out of range'), ('2026-05-05 10:60, room U', 'out of range')]\ncounts: 3 3\nwhat you built: a date and time report that extracts dates and times, checks their ranges, and counts rejected rows.\n",
+    "label": "three good rows and three bad rows"
+   },
+   {
+    "set": {
+     "verse": [
+      "2023-07-04 09:05, room P",
+      "2023-07-04 24:00, room Q",
+      "2023-02-32 09:05, room R"
+     ]
+    },
+    "expect": "kept: [{'date': '2023-07-04', 'time': '09:05'}]\nrejected: [('2023-07-04 24:00, room Q', 'out of range'), ('2023-02-32 09:05, room R', 'out of range')]\ncounts: 1 2\nwhat you built: a date and time report that extracts dates and times, checks their ranges, and counts rejected rows.\n",
+    "label": "two out of range rows and one good row"
+   }
+  ]
+ },
+ "regextext:24": {
+  "cases": [
+   {
+    "set": {
+     "message": "write to ADA@Example.COM, phone (555) 123-4567, postcode SW1A 1AA, total $7.50"
+    },
+    "expect": "email: ada@example.com\nphone: 5551234567\npostcode: SW1A1AA\nprice: 7.5\nwhat you built: a contact and price finder that pulls an email, phone, postcode and dollar price from one message.\n",
+    "label": "upper case email and postcode with a bracketed phone"
+   },
+   {
+    "set": {
+     "message": "ping sam@mail.test, phone 444-222-9999, postcode m1 2ab, total $120"
+    },
+    "expect": "email: sam@mail.test\nphone: 4442229999\npostcode: M12AB\nprice: 120.0\nwhat you built: a contact and price finder that pulls an email, phone, postcode and dollar price from one message.\n",
+    "label": "another contact and a whole dollar price"
+   }
+  ]
+ },
+ "regextext:28": {
+  "cases": [
+   {
+    "set": {
+     "text": "  one   two    three "
+    },
+    "expect": "one two three\n",
+    "label": "three words with uneven spaces"
+   },
+   {
+    "set": {
+     "text": "   a  b   c   d  "
+    },
+    "expect": "a b c d\n",
+    "label": "four words with uneven spaces"
+   }
+  ]
+ },
+ "regextext:30": {
+  "cases": [
+   {
+    "set": {
+     "story": "Look #Data at https://a.test/one, then #data and #code at https://b.example.org/x."
+    },
+    "expect": "tags: [('#code', 1), ('#data', 2)]\nurls: ['https://a.test/one', 'https://b.example.org/x']\ndomains: ['a.test', 'b.example.org']\nwhat you built: a hashtag and url report that finds tags and links, strips trailing punctuation, and counts each tag.\n",
+    "label": "another story with a repeated lower case tag"
+   },
+   {
+    "set": {
+     "story": "Start #Python #python #study at https://site.example/two! then go to https://other.test/path,"
+    },
+    "expect": "tags: [('#python', 2), ('#study', 1)]\nurls: ['https://site.example/two!', 'https://other.test/path']\ndomains: ['site.example', 'other.test']\nwhat you built: a hashtag and url report that finds tags and links, strips trailing punctuation, and counts each tag.\n",
+    "label": "more tags and links with trailing marks"
+   }
+  ]
+ },
  "regress:14": {
   "cases": [
    {

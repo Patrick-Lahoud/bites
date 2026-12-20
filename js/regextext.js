@@ -157,13 +157,13 @@ export const REGEXTEXT_ITEMS = [
     "kind": "challenge",
     "title": "pattern audit with your line",
     "intro": "Pick your own messy line and count its words, digit runs, spaces and punctuation marks.",
-    "task": "Pick your own messy line of text with words, numbers, spaces and punctuation, such as {{s:\"  Ticket: 7 notes, fee $12.75; ref CD-88  \"}}. Set {{v:passage}} to your text. Use {{fn:re.findall}} to collect words with {{s:\"[A-Za-z]+\"}}, digit runs with {{s:\"\\d+\"}}, spaces with {{s:\"\\s\"}}, and punctuation marks with {{s:\"[^\\w\\s]\"}}. Print {{s:\"words:\"}} with the word count, {{s:\"word tokens:\"}} with the word list in lower case, {{s:\"numbers:\"}} with the digit runs, {{s:\"digit count:\"}} with how many digit runs, {{s:\"spaces:\"}} with the space count, {{s:\"marks:\"}} with the punctuation list, {{s:\"marks count:\"}} with how many marks, and {{s:\"what you built: a pattern audit that counts words, digits, spaces and punctuation marks in one messy line.\"}}. Pick your own line with at least three words, two digit runs and two punctuation marks.",
-    "expected": "",
+    "task": "Set {{v:passage}} = {{s:\"  Ticket: 7 notes, fee $12.75; ref CD-88  \"}}. Use {{fn:re.findall}} to collect words with {{s:\"[A-Za-z]+\"}}, digit runs with {{s:\"\\d+\"}}, spaces with {{s:\"\\s\"}}, and punctuation marks with {{s:\"[^\\w\\s]\"}}. Print {{s:\"words:\"}} with the word count, {{s:\"word tokens:\"}} with the word list in lower case, {{s:\"numbers:\"}} with the digit runs, {{s:\"digit count:\"}} with how many digit runs, {{s:\"spaces:\"}} with the space count, {{s:\"marks:\"}} with the punctuation list, {{s:\"marks count:\"}} with how many marks, and the fixed sentence {{s:\"what you built: a pattern audit that counts words, digits, spaces and punctuation marks in one messy line.\"}}: {{out:words: 5\\nword tokens: ['ticket', 'notes', 'fee', 'ref', 'cd']\\nnumbers: ['7', '12', '75', '88']\\ndigit count: 4\\nspaces: 10\\nmarks: [':', ',', '$', '.', ';', '-']\\nmarks count: 6\\nwhat you built: a pattern audit that counts words, digits, spaces and punctuation marks in one messy line.}}",
+    "expected": "words: 5\nword tokens: ['ticket', 'notes', 'fee', 'ref', 'cd']\nnumbers: ['7', '12', '75', '88']\ndigit count: 4\nspaces: 10\nmarks: [':', ',', '$', '.', ';', '-']\nmarks count: 6\nwhat you built: a pattern audit that counts words, digits, spaces and punctuation marks in one messy line.",
     "require": {
-      "re": /(?=[\s\S]*import\s+re)(?=[\s\S]*re\.findall[\s\S]*re\.findall[\s\S]*re\.findall[\s\S]*re\.findall)(?=[\s\S]*what you built: a pattern audit)(?=[\s\S]*print\s*\()/,
+      "re": /(?=[\s\S]*\bpassage\s*=\s*["'])(?=[\s\S]*import\s+re)(?=[\s\S]*re\.findall\s*\(\s*r?["']\[A-Za-z\]\+["'])(?=[\s\S]*re\.findall\s*\(\s*r?["']\\d\+["'])(?=[\s\S]*re\.findall\s*\(\s*r?["']\\s["'])(?=[\s\S]*re\.findall\s*\(\s*r?["']\[\^\\w\\s\]["'])(?=[\s\S]*\.lower\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Import re, use re.findall four times for words, digits, spaces and punctuation marks, and print the counts and what you built."
     },
-    "open": true
+    "hint": "Set passage, call re.findall four times for words, digits, spaces and punctuation marks, lower the words, then print the counts, lists and fixed sentence."
   },
   {
     "id": 7,
@@ -315,13 +315,13 @@ export const REGEXTEXT_ITEMS = [
     "kind": "challenge",
     "title": "named groups on your orders",
     "intro": "Write your own order lines and pull code, book, count and cost with named groups.",
-    "task": "Write your own order lines in the shape {{s:\"code=501; book=atlas; count=2; cost=9.75\"}}: at least three good lines and one bad line whose count is not a number. Set {{v:blurb}} to your list of lines and {{v:pattern}} to {{s:\"code=(?P<code>\\d+); book=(?P<book>\\w+); count=(?P<count>\\d+); cost=(?P<cost>\\d+\\.\\d{2})\"}}. Use {{fn:re.fullmatch}} on each line. For a match, build a dict with integer {{s:\"code\"}}, {{s:\"book\"}}, integer {{s:\"count\"}} and float {{s:\"cost\"}} from {{fn:groupdict}}; otherwise append the raw line to {{v:rejected}}. Print {{s:\"records:\"}} with your dicts, {{s:\"rejected:\"}} with the bad lines, {{s:\"total count:\"}} with the sum of counts in the records, and {{s:\"what you built: a named group extractor that turns order lines into clean records and rejects lines that do not fit the pattern.\"}}. Pick your own codes, books, counts and costs.",
-    "expected": "",
+    "task": "Set {{v:blurb}} = [{{s:\"code=501; book=atlas; count=2; cost=9.75\"}}, {{s:\"code=777; book=orbit; count=4; cost=12.50\"}}, {{s:\"code=210; book=map; count=1; cost=4.99\"}}, {{s:\"code=999; book=lost; count=two; cost=3.00\"}}] and {{v:pattern}} = {{s:\"code=(?P<code>\\d+); book=(?P<book>\\w+); count=(?P<count>\\d+); cost=(?P<cost>\\d+\\.\\d{2})\"}}. Use {{fn:re.fullmatch}} on each line. For a match, build a dict with integer {{s:\"code\"}}, {{s:\"book\"}}, integer {{s:\"count\"}} and float {{s:\"cost\"}} from {{fn:groupdict}}; otherwise append the raw line to {{v:rejected}}. Print {{s:\"records:\"}} with your dicts, {{s:\"rejected:\"}} with the bad lines, {{s:\"total count:\"}} with the sum of counts in the records, and the fixed sentence {{s:\"what you built: a named group extractor that turns order lines into clean records and rejects lines that do not fit the pattern.\"}}: {{out:records: [{'code': 501, 'book': 'atlas', 'count': 2, 'cost': 9.75}, {'code': 777, 'book': 'orbit', 'count': 4, 'cost': 12.5}, {'code': 210, 'book': 'map', 'count': 1, 'cost': 4.99}]\\nrejected: ['code=999; book=lost; count=two; cost=3.00']\\ntotal count: 7\\nwhat you built: a named group extractor that turns order lines into clean records and rejects lines that do not fit the pattern.}}",
+    "expected": "records: [{'code': 501, 'book': 'atlas', 'count': 2, 'cost': 9.75}, {'code': 777, 'book': 'orbit', 'count': 4, 'cost': 12.5}, {'code': 210, 'book': 'map', 'count': 1, 'cost': 4.99}]\nrejected: ['code=999; book=lost; count=two; cost=3.00']\ntotal count: 7\nwhat you built: a named group extractor that turns order lines into clean records and rejects lines that do not fit the pattern.",
     "require": {
-      "re": /(?=[\s\S]*import\s+re)(?=[\s\S]*re\.fullmatch\s*\()(?=[\s\S]*groupdict\s*\(\s*\))(?=[\s\S]*rejected\.append\s*\()(?=[\s\S]*total count:)(?=[\s\S]*what you built: a named group extractor)(?=[\s\S]*print\s*\()/,
+      "re": /(?=[\s\S]*\bblurb\s*=\s*\[)(?=[\s\S]*\bpattern\s*=\s*r?["'].*\?P<code>)(?=[\s\S]*\brecords\s*=\s*\[)(?=[\s\S]*\brejected\s*=\s*\[)(?=[\s\S]*re\.fullmatch\s*\()(?=[\s\S]*groupdict\s*\()(?=[\s\S]*int\s*\()(?=[\s\S]*float\s*\()(?=[\s\S]*rejected\.append\s*\()(?=[\s\S]*sum\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Use a named group pattern with re.fullmatch on each line, build dicts from groupdict, append bad lines to rejected, and print records, rejected and total count."
     },
-    "open": true
+    "hint": "Set blurb and pattern, loop lines with re.fullmatch, convert groupdict values to int or float, append bad lines to rejected, then print records, rejected, total count and fixed sentence."
   },
   {
     "id": 13,
@@ -344,15 +344,14 @@ export const REGEXTEXT_ITEMS = [
       "tip": "re.sub takes the pattern, the replacement and the text. It returns a new string and leaves the original string unchanged.",
       "output": "before: order 42 cost 19.50\nafter: order ** cost **.**\n"
     },
-    "task": "Write your own short line that has at least two numbers in it. Pick a pattern and a replacement of your choice, replace matching parts with {{fn:re.sub}}, and print the line before and after. Add one short sentence that says what you masked.",
-    "expected": "",
-    "hint": "Set text to your own line, call re.sub(r\"\\d\", \"*\", text), then print text and the masked result.",
+    "task": "Set {{v:text}} = {{s:\"order 42 cost 19.50\"}}, {{v:pattern}} = {{s:\"\\d\"}} and {{v:replacement}} = {{s:\"*\"}}. Replace matching parts with {{fn:re.sub}} and print the line before and after, then print the fixed note {{s:\"note: digits and amounts were replaced\"}}: {{out:before: order 42 cost 19.50\\nafter: order ** cost **.**\\nnote: digits and amounts were replaced}}",
+    "expected": "before: order 42 cost 19.50\nafter: order ** cost **.**\nnote: digits and amounts were replaced",
+    "hint": "Set text, pattern and replacement, call re.sub(pattern, replacement, text), then print before, after and the fixed note line.",
     "require": {
-      "re": /re\.sub\s*\(/,
-      "message": "Use re.sub() on your own line."
+      "re": /(?=[\s\S]*\btext\s*=\s*["'])(?=[\s\S]*\bpattern\s*=\s*r?["'])(?=[\s\S]*\breplacement\s*=\s*["'])(?=[\s\S]*re\.sub\s*\(\s*pattern\s*,\s*replacement\s*,\s*text\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Use re.sub() on the text."
     },
-    "intro": "Choose your own line and replacement, then hide its digits with re.sub.",
-    "open": true
+    "intro": "Choose your own line and replacement, then hide its digits with re.sub."
   },
   {
     "id": 14,
@@ -475,13 +474,13 @@ export const REGEXTEXT_ITEMS = [
     "kind": "challenge",
     "title": "date and time lines you write",
     "intro": "Write your own lines, extract date and time groups, check ranges and list rejects.",
-    "task": "Write your own list of lines with at least two good ones like {{s:\"2025-02-03 08:45, room A\"}}, one line with no date time, and one line with an out-of-range month, day, hour or minute. Set {{v:verse}} to your lines. Use {{v:pattern}} {{s:\"(?P<year>\\d{4})-(?P<month>\\d{2})-(?P<day>\\d{2}) (?P<hour>\\d{2}):(?P<minute>\\d{2})\"}} with {{fn:re.search}}. Reject a row as a tuple of raw row and {{s:\"no date time\"}} when there is no match. Check month from {{n:1}} to {{n:12}}, day from {{n:1}} to {{n:31}}, hour from {{n:0}} to {{n:23}}, and minute from {{n:0}} to {{n:59}}; reject as a tuple of raw row and {{s:\"out of range\"}} if any check fails. Keep each good row as a dict with keys {{s:\"date\"}} and {{s:\"time\"}} built from the groups. Print {{s:\"kept:\"}}, {{v:kept}}, {{s:\"rejected:\"}}, {{v:rejected}}, {{s:\"counts:\"}} with both counts on one line, and {{s:\"what you built: a date and time report that extracts dates and times, checks their ranges, and counts rejected rows.\"}}. Pick your own lines.",
-    "expected": "",
+    "task": "Set {{v:verse}} = [{{s:\"2025-02-03 08:45, room A\"}}, {{s:\"2024-11-19 23:10, room B\"}}, {{s:\"no time here, room C\"}}, {{s:\"2025-13-03 08:45, room D\"}}, {{s:\"2025-02-03 25:00, room E\"}}] and {{v:pattern}} = {{s:\"(?P<year>\\d{4})-(?P<month>\\d{2})-(?P<day>\\d{2}) (?P<hour>\\d{2}):(?P<minute>\\d{2})\"}} with {{fn:re.search}}. Reject a row as a tuple of raw row and {{s:\"no date time\"}} when there is no match. Check month from {{n:1}} to {{n:12}}, day from {{n:1}} to {{n:31}}, hour from {{n:0}} to {{n:23}}, and minute from {{n:0}} to {{n:59}}; reject as a tuple of raw row and {{s:\"out of range\"}} if any check fails. Keep each good row as a dict with keys {{s:\"date\"}} and {{s:\"time\"}} from the groups. Print {{s:\"kept:\"}}, {{s:\"rejected:\"}}, the two counts on one line, and the fixed sentence {{s:\"what you built: a date and time report that extracts dates and times, checks their ranges, and counts rejected rows.\"}}: {{out:kept: [{'date': '2025-02-03', 'time': '08:45'}, {'date': '2024-11-19', 'time': '23:10'}]\\nrejected: [('no time here, room C', 'no date time'), ('2025-13-03 08:45, room D', 'out of range'), ('2025-02-03 25:00, room E', 'out of range')]\\ncounts: 2 3\\nwhat you built: a date and time report that extracts dates and times, checks their ranges, and counts rejected rows.}}",
+    "expected": "kept: [{'date': '2025-02-03', 'time': '08:45'}, {'date': '2024-11-19', 'time': '23:10'}]\nrejected: [('no time here, room C', 'no date time'), ('2025-13-03 08:45, room D', 'out of range'), ('2025-02-03 25:00, room E', 'out of range')]\ncounts: 2 3\nwhat you built: a date and time report that extracts dates and times, checks their ranges, and counts rejected rows.",
     "require": {
-      "re": /(?=[\s\S]*import\s+re)(?=[\s\S]*re\.search\s*\()(?=[\s\S]*groupdict\s*\(\s*\))(?=[\s\S]*no date time)(?=[\s\S]*out of range)(?=[\s\S]*<=\s*12)(?=[\s\S]*<=\s*23)(?=[\s\S]*<=\s*59)(?=[\s\S]*print\s*\()/,
+      "re": /(?=[\s\S]*\bverse\s*=\s*\[)(?=[\s\S]*\bpattern\s*=\s*r?["'].*\?P<year>)(?=[\s\S]*\bkept\s*=\s*\[)(?=[\s\S]*\brejected\s*=\s*\[)(?=[\s\S]*re\.search\s*\()(?=[\s\S]*groupdict\s*\()(?=[\s\S]*<=\s*12)(?=[\s\S]*<=\s*23)(?=[\s\S]*<=\s*59)(?=[\s\S]*no date time)(?=[\s\S]*out of range)(?=[\s\S]*kept\.append\s*\()(?=[\s\S]*rejected\.append\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Use re.search with named groups, groupdict, range checks (<= 12, <= 23, <= 59), reject with no date time or out of range, and print kept, rejected and counts."
     },
-    "open": true
+    "hint": "Set verse and pattern, loop with re.search, append no date time or out of range tuples to rejected, keep date and time dicts, then print kept, rejected, counts and fixed sentence."
   },
   {
     "id": 19,
@@ -633,13 +632,13 @@ export const REGEXTEXT_ITEMS = [
     "kind": "challenge",
     "title": "contact finder on your message",
     "intro": "Write your own message with contact details and a dollar total, then pull each value out.",
-    "task": "Write your own short message that includes an email, a phone number, a postcode and a dollar total, such as {{s:\"refund to lee@example.org, phone 555.020.7000, postcode ne2 3ab, total $18.25\"}}. Set {{v:message}} to your text. Use these patterns: email {{s:\"[\\w.+-]+@[\\w-]+(?:\\.[\\w-]+)+\"}}, phone {{s:\"\\(?\\d{3}\\)?[-.\\s]?\\d{3}[-.\\s]?\\d{4}\"}}, postcode {{s:\"\\b[a-z]{1,2}\\d[a-z\\d]?\\s?\\d[a-z]{2}\\b\"}} with {{v:re.IGNORECASE}}, and price {{s:\"total\\s+\\$(?P<amount>\\d+(?:\\.\\d{2})?)\"}}. Find the email and lower case it, strip non-digits from the phone, remove spaces and upper case the postcode, and make the price a float. Print {{s:\"email:\"}}, the email, {{s:\"phone:\"}}, the phone, {{s:\"postcode:\"}}, the postcode, {{s:\"price:\"}}, the price, and {{s:\"what you built: a contact and price finder that pulls an email, phone, postcode and dollar price from one message.\"}}. Pick your own contact details and price.",
-    "expected": "",
+    "task": "Set {{v:message}} = {{s:\"refund to lee@example.org, phone 555.020.7000, postcode ne2 3ab, total $18.25\"}}. Use these patterns: email {{s:\"[\\w.+-]+@[\\w-]+(?:\\.[\\w-]+)+\"}}, phone {{s:\"\\(?\\d{3}\\)?[-.\\s]?\\d{3}[-.\\s]?\\d{4}\"}}, postcode {{s:\"\\b[a-z]{1,2}\\d[a-z\\d]?\\s?\\d[a-z]{2}\\b\"}} with {{fn:re.IGNORECASE}}, and price {{s:\"total\\s+\\$(?P<amount>\\d+(?:\\.\\d{2})?)\"}}. Find the email and lower case it, strip non-digits from the phone, remove spaces and upper case the postcode, and make the price a float. Print {{s:\"email:\"}}, {{s:\"phone:\"}}, {{s:\"postcode:\"}}, {{s:\"price:\"}}, and the fixed sentence {{s:\"what you built: a contact and price finder that pulls an email, phone, postcode and dollar price from one message.\"}}: {{out:email: lee@example.org\\nphone: 5550207000\\npostcode: NE23AB\\nprice: 18.25\\nwhat you built: a contact and price finder that pulls an email, phone, postcode and dollar price from one message.}}",
+    "expected": "email: lee@example.org\nphone: 5550207000\npostcode: NE23AB\nprice: 18.25\nwhat you built: a contact and price finder that pulls an email, phone, postcode and dollar price from one message.",
     "require": {
-      "re": /(?=[\s\S]*import\s+re)(?=[\s\S]*re\.IGNORECASE)(?=[\s\S]*group\s*\(\s*["']amount["']\s*\))(?=[\s\S]*\.lower\s*\(\s*\))(?=[\s\S]*re\.sub\s*\(\s*r?["']\\D["'])(?=[\s\S]*what you built: a contact and price finder)(?=[\s\S]*print\s*\()/,
-      "message": "Use re.IGNORECASE, group('amount'), .lower() and re.sub(r'\\D', ...) to pull and clean email, phone, postcode and price, then print them."
+      "re": /(?=[\s\S]*\bmessage\s*=\s*["'])(?=[\s\S]*re\.IGNORECASE)(?=[\s\S]*group\s*\(\s*["']amount["']\s*\))(?=[\s\S]*\.lower\s*\()(?=[\s\S]*re\.sub\s*\(\s*r?["']\\D["'])(?=[\s\S]*\.upper\s*\()(?=[\s\S]*float\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Use re.IGNORECASE, group(\"amount\"), .lower() and re.sub(r\"\\D\", ...) to pull and clean email, phone, postcode and price, then print them."
     },
-    "open": true
+    "hint": "Set message, find email and lower it, strip non-digits from the phone with re.sub(r\"\\D\", \"\", ...), remove spaces and upper case the postcode, take group(\"amount\") as a float, then print the five lines."
   },
   {
     "id": 25,
@@ -749,14 +748,14 @@ export const REGEXTEXT_ITEMS = [
       "tip": "Clean spaces before you split fields. A pass with \\s+ turns runs of spaces or tabs into one plain space, then separator passes fix the punctuation spacing.",
       "output": "before:   name :  Ada  ;  city,  north   \nafter: name: Ada; city, north\nwords: 4\n"
     },
-    "task": "Write a short sentence about your day, then clean it with {{fn:re.sub}} so extra spaces collapse to one and the ends are trimmed with {{fn:str.strip}}. Print only the cleaned sentence.",
-    "expected": "",
-    "hint": "Use re.sub to collapse runs of whitespace, then strip the ends.",
+    "task": "Set {{v:text}} = {{s:\"  today   went   to   the   park  \"}}. Clean it with {{fn:re.sub}} so extra spaces collapse to one and the ends are trimmed with {{fn:str.strip}}. Print only the cleaned sentence: {{out:today went to the park}}",
+    "expected": "today went to the park",
+    "hint": "Set text, use re.sub(r\"\\s+\", \" \", text).strip(), then print the cleaned sentence.",
     "require": {
-      "re": /^(?=[\s\S]*import\s+re)(?=[\s\S]*re\.sub\s*\(r?["']\\s\+["'],\s*["'] ["'],)(?=[\s\S]*\.strip\s*\(\))(?=[\s\S]*print\s*\()/,
+      "re": /(?=[\s\S]*\btext\s*=\s*["'])(?=[\s\S]*re\.sub\s*\(\s*r?["']\\s\+["']\s*,\s*["'] ["'])(?=[\s\S]*\.strip\s*\(\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Collapse extra spaces with re.sub, trim the ends with strip, and print the cleaned sentence."
     },
-    "open": true
+    "open": false
   },
   {
     "id": 29,
@@ -792,13 +791,13 @@ export const REGEXTEXT_ITEMS = [
     "kind": "challenge",
     "title": "your hashtags and links",
     "intro": "Write your own story with hashtags and links, count tags and clean each link and domain.",
-    "task": "Write your own short story that has at least two different hashtags (one repeated twice) and two links, with a trailing comma or period after one link, such as {{s:\"Post #FastCode with #tips at https://news.example.com/p, then #FastCode at https://docs.test/q?x=2.\"}}. Set {{v:story}} to your text. Use tag pattern {{s:\"#[A-Za-z]\\w*\"}} and url pattern {{s:\"https?://[^\\s]+\"}}. Find tags, lower case them, and count them with {{fn:Counter}} into {{v:tag_counts}}. Find raw urls, strip trailing punctuation with {{fn:url.rstrip}}, and pull each domain with {{fn:re.match}} using {{s:\"https?://([^/]+)\"}}. Print {{s:\"tags:\"}} with the sorted tag count items, {{s:\"urls:\"}} with the clean urls, {{s:\"domains:\"}} with the domains, and {{s:\"what you built: a hashtag and url report that finds tags and links, strips trailing punctuation, and counts each tag.\"}}. Pick your own story, tags and links.",
-    "expected": "",
+    "task": "Set {{v:story}} = {{s:\"Post #FastCode with #tips at https://news.example.com/p, then #FastCode at https://docs.test/q?x=2.\"}}. Use tag pattern {{s:\"#[A-Za-z]\\w*\"}} and url pattern {{s:\"https?://[^\\s]+\"}}. Find tags, lower case them, and count them with {{fn:Counter}} into {{v:tag_counts}}. Find raw urls, strip trailing punctuation with {{fn:url.rstrip}}, and pull each domain with {{fn:re.match}} using {{s:\"https?://([^/]+)\"}}. Print {{s:\"tags:\"}} with the sorted tag count items, {{s:\"urls:\"}} with the clean urls, {{s:\"domains:\"}} with the domains, and the fixed sentence {{s:\"what you built: a hashtag and url report that finds tags and links, strips trailing punctuation, and counts each tag.\"}}: {{out:tags: [('#fastcode', 2), ('#tips', 1)]\\nurls: ['https://news.example.com/p', 'https://docs.test/q?x=2']\\ndomains: ['news.example.com', 'docs.test']\\nwhat you built: a hashtag and url report that finds tags and links, strips trailing punctuation, and counts each tag.}}",
+    "expected": "tags: [('#fastcode', 2), ('#tips', 1)]\nurls: ['https://news.example.com/p', 'https://docs.test/q?x=2']\ndomains: ['news.example.com', 'docs.test']\nwhat you built: a hashtag and url report that finds tags and links, strips trailing punctuation, and counts each tag.",
     "require": {
-      "re": /(?=[\s\S]*from\s+collections\s+import\s+Counter)(?=[\s\S]*Counter\s*\()(?=[\s\S]*re\.findall\s*\(\s*r?["']#)(?=[\s\S]*\.rstrip\s*\()(?=[\s\S]*re\.match\s*\()(?=[\s\S]*what you built: a hashtag and url report)(?=[\s\S]*print\s*\()/,
+      "re": /(?=[\s\S]*from\s+collections\s+import\s+Counter)(?=[\s\S]*\bstory\s*=\s*["'])(?=[\s\S]*re\.findall\s*\()(?=[\s\S]*\.lower\s*\()(?=[\s\S]*Counter\s*\()(?=[\s\S]*\.rstrip\s*\()(?=[\s\S]*re\.match\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Import Counter, find tags and urls with re.findall, lower and count tags, clean urls with .rstrip, pull domains with re.match, and print tags, urls, domains and what you built."
     },
-    "open": true
+    "hint": "Set story, find tags and urls with re.findall, lower each tag and count with Counter, strip trailing punctuation with rstrip, get domains with re.match, then print tags, urls, domains and fixed sentence."
   },
   {
     "id": 31,
