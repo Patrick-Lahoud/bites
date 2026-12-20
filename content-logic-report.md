@@ -295,3 +295,12 @@ Items below stay output-only because the current grader cannot check their logic
 | projects-four | 21 | Free-choice challenge: learner picks their own values for the one-row dataclass. | A choice of fixed row values. |
 | projects-four | 25 | Free-choice challenge: learner picks their own sale rows across categories and their own price cut. | A choice of fixed sale rows and cut. |
 | projects-four | 30 | Free-choice challenge: learner supplies their own cases to test the five helpers. | A choice of fixed helper test cases. |
+| generators | 6 | Free-choice challenge: learner picks their own top number for the even countdown generator. | A choice of fixed top number. |
+| generators | 9 | Free-choice challenge: learner chooses their own list of lines for the read and clean pipeline. | A choice of fixed line list. |
+| generators | 12 | Free-choice challenge: learner picks their own raw lines for the short-word generator pipeline. | A choice of fixed raw lines. |
+| generators | 18 | Free-choice challenge: learner chooses their own whole numbers to write and read as scores. | A choice of fixed score values. |
+| generators | 22 | Free-choice challenge: learner picks their own item tuples with wave, category and price. | A choice of fixed item rows. |
+| generators | 24 | Free-choice challenge: learner picks their own visits with places, kinds and minutes. | A choice of fixed visit rows. |
+| generators | 30 | Free-choice challenge: learner picks their own tag prefix and limit for the tag generator. | A choice of fixed prefix and limit. |
+| generators | 36 | Free-choice challenge: learner picks three direction words for the compass generator. | A choice of fixed direction words. |
+| generators | 40 | Free-choice exit ticket: learner builds their own generator report with limits and chunks. | A choice of fixed report values. |
