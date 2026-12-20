@@ -2,7 +2,7 @@
 // to Supabase. No cookies, no IP, no email, no user id. Fire-and-forget: a slow
 // or missing network never blocks or breaks the app. Do Not Track is respected.
 
-import { SUPABASE } from "./config.js?v=205";
+import { SUPABASE } from "./config.js?v=206";
 
 const SESSION_KEY = "bytelette.analytics.sid.v1";
 const TIMEOUT = 2500;

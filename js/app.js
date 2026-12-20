@@ -1,8 +1,9 @@
-import { CATEGORIES, loadUnitMeta, prefetchCategory } from "./course-meta.js?v=205";
-import { startAutoRefresh } from "./auth.js?v=205";
-import { bootSync, installSync, queueProgress, migrateLegacyProjects } from "./sync.js?v=205";
-import { cleanActivity } from "./weekly.js?v=205";
-import { installTapSounds, playSound } from "./sound.js?v=205";
+import { CATEGORIES, loadUnitMeta, prefetchCategory } from "./course-meta.js?v=206";
+import { startAutoRefresh } from "./auth.js?v=206";
+import { bootSync, installSync, queueProgress, migrateLegacyProjects } from "./sync.js?v=206";
+import { cleanActivity } from "./weekly.js?v=206";
+import { installTapSounds, playSound } from "./sound.js?v=206";
+import { startTourSession, stopTourSession, tourAction } from "./tour.js?v=206";
 
 const STORE_KEY = "bytelette.v2";
 export const view = document.getElementById("view");
@@ -421,7 +422,7 @@ const tabPromises = new Map();
 
 export function prefetchTab(name) {
   if (!tabPromises.has(name)) {
-    const job = import(`./tabs/${name}.js?v=205`).catch((err) => {
+    const job = import(`./tabs/${name}.js?v=206`).catch((err) => {
       tabPromises.delete(name);
       throw err;
     });
@@ -449,7 +450,7 @@ let sheetWanted = 0;
 function ensureSheet() {
   if (sheetMod) return Promise.resolve(sheetMod);
   if (!sheetJob) {
-    sheetJob = import("./tabs/sheet.js?v=205")
+    sheetJob = import("./tabs/sheet.js?v=206")
       .then((mod) => {
         sheetMod = mod;
         return mod;
@@ -493,6 +494,7 @@ async function routeApp(hash) {
   const lessonMatch = hash.match(/^#\/lesson\/([a-z-]+)\/(\d+)$/);
   const catMatch = hash.match(/^#\/category\/([a-z-]+)$/);
   if (!lessonMatch) activeItem = null;
+  if (lessonMatch) tourAction("lesson-open");
 
   if (lessonMatch) {
     const mod = await loadTab("lesson", token);
@@ -540,12 +542,12 @@ async function routeApp(hash) {
     }
     pageCleanup = typeof cleanup === "function" ? cleanup : null;
   } else if (hash === "#/daily") {
-    const mod = await import("./daily.js?v=205");
+    const mod = await import("./daily.js?v=206");
     if (token !== routeSeq) return;
     mod.installDailySync();
     pageCleanup = mod.renderDaily(view, { getDaily: dailyRecords, saveDailyRecord, mergeDailyRecords });
   } else if (hash === "#/friends") {
-    const mod = await import("./friends.js?v=205");
+    const mod = await import("./friends.js?v=206");
     if (token !== routeSeq) return;
     pageCleanup = mod.renderFriends(view, { getActivity: () => state.activity, getStreak: currentStreak, waitForSync: () => syncReady });
   }
@@ -593,7 +595,7 @@ function installDailyPendingRetry() {
   };
   const retry = () => {
     if (!hasPending()) return;
-    import("./daily.js?v=205")
+    import("./daily.js?v=206")
       .then((mod) => mod.flushDailyPending())
       .catch(() => {});
   };
@@ -733,6 +735,7 @@ function initApp() {
 export async function enterApp(hash) {
   initApp();
   mounted = true;
+  startTourSession();
   await routeApp(hash);
 }
 
@@ -741,6 +744,7 @@ export function leaveApp() {
   routeSeq += 1;
   cleanPage();
   closeDrawer();
+  stopTourSession();
   document.documentElement.classList.remove("kbd-open");
   document.body.classList.remove("kbd-open");
 }

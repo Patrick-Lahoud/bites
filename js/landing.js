@@ -1,10 +1,10 @@
 // The landing page. A real page, with live demos that run on their own.
 // It has one job: make someone press Start now.
 
-import { UNITS } from "./units.js?v=205";
-import { brandMarkSvg } from "./brand.js?v=205";
-import { countUp, reduceMotion, onceInView } from "./motion.js?v=205";
-import { preload, runPython } from "./python.js?v=205";
+import { UNITS } from "./units.js?v=206";
+import { brandMarkSvg } from "./brand.js?v=206";
+import { countUp, reduceMotion, onceInView, cssToken } from "./motion.js?v=206";
+import { preload, runPython } from "./python.js?v=206";
 
 const esc = (value) =>
   String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -279,20 +279,49 @@ function parseRay(output) {
   return { rows, human: human.join("\n") };
 }
 
+// Canvas colours come from the CSS tokens in css/styles.css.
+const T = {
+  bgTop: cssToken("--land-top", "#16110d"),
+  bgBottom: cssToken("--land-bottom", "#0c0907"),
+  glowAccent: cssToken("--glow-accent", "rgba(246, 172, 60, 0.12)"),
+  glowAccent0: cssToken("--glow-accent-0", "rgba(246, 172, 60, 0)"),
+  glowLeaf: cssToken("--glow-leaf", "rgba(85, 189, 140, 0.14)"),
+  glowLeaf0: cssToken("--glow-leaf-0", "rgba(85, 189, 140, 0)"),
+  accent: cssToken("--accent", "#f6ac3c"),
+  accent2: cssToken("--accent-2", "#ffc76f"),
+  leaf2: cssToken("--leaf-2", "#86dcb0"),
+  leafBright: cssToken("--leaf-bright", "#58c592"),
+  paper: cssToken("--paper", "#faf4eb"),
+  hair: cssToken("--hair", "rgba(250, 244, 235, 0.07)"),
+  hair2: cssToken("--hair-2", "rgba(250, 244, 235, 0.2)"),
+  tipBg: cssToken("--tip-bg", "rgba(14, 10, 8, 0.86)"),
+  tipLine: cssToken("--tip-line", "rgba(255, 240, 220, 0.16)"),
+  tipInk: cssToken("--tip-ink", "rgba(255, 240, 220, 0.1)"),
+  accentWash: cssToken("--accent-wash", "rgba(246, 172, 60, 0.16)"),
+  stateOk: cssToken("--state-ok", "#86dcb0"),
+  stateOkLine: cssToken("--state-ok-line", "rgba(134, 220, 176, 0.28)"),
+  stateWarn: cssToken("--state-warn", "#ffc76f"),
+  stateWarnLine: cssToken("--state-warn-line", "rgba(255, 199, 111, 0.16)"),
+  shadowCanvas: cssToken("--shadow-canvas", "rgba(0, 0, 0, 0.6)"),
+  scan0: cssToken("--scan-0", "rgba(134, 220, 176, 0)"),
+  scan1: cssToken("--scan-1", "rgba(134, 220, 176, 0.2)"),
+  scan2: cssToken("--scan-2", "rgba(134, 220, 176, 0.75)")
+};
+
 function backdrop(ctx, w, h) {
   const bg = ctx.createLinearGradient(0, 0, w, h);
-  bg.addColorStop(0, "#16110d");
-  bg.addColorStop(1, "#0c0907");
+  bg.addColorStop(0, T.bgTop);
+  bg.addColorStop(1, T.bgBottom);
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
   const glowA = ctx.createRadialGradient(w * 0.2, h * 0.15, 0, w * 0.2, h * 0.15, Math.max(w, h) * 0.7);
-  glowA.addColorStop(0, "rgba(246, 172, 60, 0.12)");
-  glowA.addColorStop(1, "rgba(246, 172, 60, 0)");
+  glowA.addColorStop(0, T.glowAccent);
+  glowA.addColorStop(1, T.glowAccent0);
   ctx.fillStyle = glowA;
   ctx.fillRect(0, 0, w, h);
   const glowB = ctx.createRadialGradient(w * 0.85, h * 0.9, 0, w * 0.85, h * 0.9, Math.max(w, h) * 0.7);
-  glowB.addColorStop(0, "rgba(85, 189, 140, 0.14)");
-  glowB.addColorStop(1, "rgba(85, 189, 140, 0)");
+  glowB.addColorStop(0, T.glowLeaf);
+  glowB.addColorStop(1, T.glowLeaf0);
   ctx.fillStyle = glowB;
   ctx.fillRect(0, 0, w, h);
 }
@@ -325,7 +354,7 @@ function playTurtle(canvas, data, metric) {
   const midY = (minY + maxY) / 2;
   const tx = (x) => w / 2 + (x - midX) * scale;
   const ty = (y) => h / 2 - (y - midY) * scale;
-  const colors = ["#f6ac3c", "#58c592"];
+  const colors = [T.accent, T.leafBright];
 
   function shownCounts(shown) {
     let points = 0;
@@ -406,10 +435,10 @@ function playTurtle(canvas, data, metric) {
       const ang = Math.atan2(marker.dy, marker.dx);
       ctx.save();
       ctx.translate(marker.x, marker.y);
-      ctx.shadowColor = "#86dcb0";
+      ctx.shadowColor = T.leaf2;
       ctx.shadowBlur = 14;
-      ctx.fillStyle = "#faf4eb";
-      ctx.strokeStyle = "#58c592";
+      ctx.fillStyle = T.paper;
+      ctx.strokeStyle = T.leafBright;
       ctx.lineWidth = 1.6;
       ctx.beginPath();
       ctx.arc(0, 0, 5.5, 0, Math.PI * 2);
@@ -526,7 +555,7 @@ function playModel(canvas, data, metric) {
 
   function drawGrid() {
     ctx.lineWidth = 1;
-    ctx.strokeStyle = "rgba(250, 244, 235, 0.07)";
+    ctx.strokeStyle = T.hair;
     for (let i = 0; i <= 4; i += 1) {
       const y = plot.y + (plot.h / 4) * i;
       ctx.beginPath();
@@ -539,7 +568,7 @@ function playModel(canvas, data, metric) {
       ctx.lineTo(x, plot.y + plot.h);
       ctx.stroke();
     }
-    ctx.strokeStyle = "rgba(250, 244, 235, 0.2)";
+    ctx.strokeStyle = T.hair2;
     ctx.beginPath();
     ctx.moveTo(plot.x, plot.y);
     ctx.lineTo(plot.x, plot.y + plot.h);
@@ -553,8 +582,8 @@ function playModel(canvas, data, metric) {
     const cw = chart.w;
     const ch = chart.h;
     ctx.save();
-    ctx.fillStyle = "rgba(14, 10, 8, 0.86)";
-    ctx.strokeStyle = "rgba(255, 240, 220, 0.16)";
+    ctx.fillStyle = T.tipBg;
+    ctx.strokeStyle = T.tipLine;
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.roundRect(x, y, cw, ch, 10);
@@ -565,7 +594,7 @@ function playModel(canvas, data, metric) {
     const lx = (ep) => inner.x + (ep / lastEpoch) * inner.w;
     const ly = (loss) => inner.y + (1 - Math.min(1, loss / maxLoss)) * inner.h;
 
-    ctx.fillStyle = "#ffc76f";
+    ctx.fillStyle = T.accent2;
     ctx.font = "700 13px Nunito, system-ui, sans-serif";
     ctx.textBaseline = "top";
     ctx.fillText("loss", x + 10, y + 7);
@@ -578,24 +607,24 @@ function playModel(canvas, data, metric) {
     ctx.lineTo(lx(s.epoch), inner.y + inner.h);
     ctx.lineTo(lx(0), inner.y + inner.h);
     ctx.closePath();
-    ctx.fillStyle = "rgba(246, 172, 60, 0.16)";
+    ctx.fillStyle = T.accentWash;
     ctx.fill();
 
     ctx.beginPath();
     ctx.moveTo(lx(epochs[0][0]), ly(epochs[0][1]));
     for (let i = 1; i <= cutoff; i += 1) ctx.lineTo(lx(epochs[i][0]), ly(epochs[i][1]));
     ctx.lineTo(lx(s.epoch), ly(s.loss));
-    ctx.strokeStyle = "#f6ac3c";
+    ctx.strokeStyle = T.accent;
     ctx.lineWidth = 2.2;
     ctx.lineJoin = "round";
-    ctx.shadowColor = "#f6ac3c";
+    ctx.shadowColor = T.accent;
     ctx.shadowBlur = 6;
     ctx.stroke();
     ctx.shadowBlur = 0;
 
     ctx.beginPath();
     ctx.arc(lx(s.epoch), ly(s.loss), 3.4, 0, Math.PI * 2);
-    ctx.fillStyle = "#ffc76f";
+    ctx.fillStyle = T.accent2;
     ctx.fill();
     ctx.restore();
   }
@@ -606,31 +635,31 @@ function playModel(canvas, data, metric) {
     const pct = Math.max(0, Math.min(100, s.acc));
     ctx.save();
     if (bar.narrow) {
-      ctx.fillStyle = "rgba(14, 10, 8, 0.86)";
-      ctx.strokeStyle = "rgba(255, 240, 220, 0.16)";
+      ctx.fillStyle = T.tipBg;
+      ctx.strokeStyle = T.tipLine;
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.roundRect(bx, bar.y, bw, bar.h, 10);
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = "#faf4eb";
+      ctx.fillStyle = T.paper;
       ctx.font = "700 13px Nunito, system-ui, sans-serif";
       ctx.textBaseline = "top";
       ctx.fillText("accuracy", bx + 9, bar.y + 7);
-      ctx.fillStyle = "#86dcb0";
+      ctx.fillStyle = T.leaf2;
       ctx.font = "800 15px Nunito, system-ui, sans-serif";
       ctx.fillText(`${pct.toFixed(1)}%`, bx + 9, bar.y + 23);
       const trackX = bx + 9;
       const trackY = bar.y + bar.h - 15;
       const trackW = Math.max(20, bw - 18);
-      ctx.fillStyle = "rgba(255, 240, 220, 0.1)";
+      ctx.fillStyle = T.tipInk;
       ctx.beginPath();
       ctx.roundRect(trackX, trackY, trackW, 8, 4);
       ctx.fill();
       if (pct > 0) {
         const grad = ctx.createLinearGradient(trackX, 0, trackX + trackW, 0);
-        grad.addColorStop(0, "#f6ac3c");
-        grad.addColorStop(1, "#58c592");
+        grad.addColorStop(0, T.accent);
+        grad.addColorStop(1, T.leafBright);
         ctx.fillStyle = grad;
         ctx.beginPath();
         ctx.roundRect(trackX, trackY, Math.max(8, (pct / 100) * trackW), 8, 4);
@@ -640,22 +669,22 @@ function playModel(canvas, data, metric) {
       return;
     }
     const by = bar.y;
-    ctx.fillStyle = "#faf4eb";
+    ctx.fillStyle = T.paper;
     ctx.font = "800 13px Nunito, system-ui, sans-serif";
     ctx.textBaseline = "middle";
     ctx.fillText("accuracy", bx, by - 8);
     ctx.textAlign = "right";
-    ctx.fillStyle = "#86dcb0";
+    ctx.fillStyle = T.leaf2;
     ctx.fillText(`${pct.toFixed(1)}%`, bx + bw, by - 8);
     ctx.textAlign = "left";
-    ctx.fillStyle = "rgba(255, 240, 220, 0.1)";
+    ctx.fillStyle = T.tipInk;
     ctx.beginPath();
     ctx.roundRect(bx, by, bw, 9, 5);
     ctx.fill();
     if (pct > 0) {
       const grad = ctx.createLinearGradient(bx, 0, bx + bw, 0);
-      grad.addColorStop(0, "#f6ac3c");
-      grad.addColorStop(1, "#58c592");
+      grad.addColorStop(0, T.accent);
+      grad.addColorStop(1, T.leafBright);
       ctx.fillStyle = grad;
       ctx.beginPath();
       ctx.roundRect(bx, by, Math.max(9, (pct / 100) * bw), 9, 5);
@@ -678,13 +707,13 @@ function playModel(canvas, data, metric) {
         ctx.beginPath();
         ctx.moveTo(mapX(px), mapY(py));
         ctx.lineTo(mapX(px), mapY(guess));
-        ctx.strokeStyle = Math.abs(err) < 0.36 ? "rgba(134, 220, 176, 0.28)" : "rgba(255, 199, 111, 0.16)";
+        ctx.strokeStyle = Math.abs(err) < 0.36 ? T.stateOkLine : T.stateWarnLine;
         ctx.lineWidth = 1;
         ctx.stroke();
       }
       ctx.beginPath();
       ctx.arc(mapX(px), mapY(py), 3.3, 0, Math.PI * 2);
-      ctx.fillStyle = Math.abs(err) < 0.36 ? "#86dcb0" : "#ffc76f";
+      ctx.fillStyle = Math.abs(err) < 0.36 ? T.stateOk : T.stateWarn;
       ctx.fill();
     }
 
@@ -697,10 +726,10 @@ function playModel(canvas, data, metric) {
     ctx.beginPath();
     ctx.moveTo(mapX(x1), mapY(y1));
     ctx.lineTo(mapX(x2), mapY(y2));
-    ctx.strokeStyle = "#86dcb0";
+    ctx.strokeStyle = T.leaf2;
     ctx.lineWidth = 3;
     ctx.lineCap = "round";
-    ctx.shadowColor = "#58c592";
+    ctx.shadowColor = T.leafBright;
     ctx.shadowBlur = 11;
     ctx.stroke();
     ctx.restore();
@@ -813,7 +842,7 @@ function playRay(canvas, data, metric) {
     const dx = (w - dw) / 2;
     const dy = (h - dh) / 2;
     ctx.save();
-    ctx.shadowColor = "rgba(0, 0, 0, 0.6)";
+    ctx.shadowColor = T.shadowCanvas;
     ctx.shadowBlur = 22;
     ctx.shadowOffsetY = 8;
     ctx.imageSmoothingEnabled = true;
@@ -824,11 +853,11 @@ function playRay(canvas, data, metric) {
       const row = Math.min(H - 1, Math.floor(shown / W));
       const yLine = dy + row * scale;
       const band = ctx.createLinearGradient(0, yLine - 16, 0, yLine);
-      band.addColorStop(0, "rgba(134, 220, 176, 0)");
-      band.addColorStop(1, "rgba(134, 220, 176, 0.2)");
+      band.addColorStop(0, T.scan0);
+      band.addColorStop(1, T.scan1);
       ctx.fillStyle = band;
       ctx.fillRect(dx, yLine - 16, dw, 16);
-      ctx.fillStyle = "rgba(134, 220, 176, 0.75)";
+      ctx.fillStyle = T.scan2;
       ctx.fillRect(dx, yLine, dw, Math.max(1.5, scale * 0.25));
     }
 
@@ -1076,7 +1105,7 @@ export function renderLanding(host) {
         <span class="brand-text">Bytelette</span>
       </span>
       <span class="land-tag">Learn to code, one byte at a time.</span>
-      <span class="land-fine">No install. Runs in your browser. · <a href="#/login">Sign in</a> · <span data-build></span></span>
+      <span class="land-fine">No install. Runs in your browser. · <a href="#/login">Sign in</a> · <a href="privacy.html">Privacy</a> · <span data-build></span></span>
     </footer>
   </div>`;
 

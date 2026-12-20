@@ -32,6 +32,42 @@
   --bad: #f4a190;
   --bad-deep: #7a3125;
 
+  /* canvas, paper and product-state colours used by scripts */
+  --land-top: #16110d;
+  --land-bottom: #0c0907;
+  --glow-accent: rgba(246, 172, 60, 0.12);
+  --glow-accent-0: rgba(246, 172, 60, 0);
+  --glow-leaf: rgba(85, 189, 140, 0.14);
+  --glow-leaf-0: rgba(85, 189, 140, 0);
+  --leaf-bright: #58c592;
+  --paper: #faf4eb;
+  --hair: rgba(250, 244, 235, 0.07);
+  --hair-2: rgba(250, 244, 235, 0.2);
+  --tip-bg: rgba(14, 10, 8, 0.86);
+  --tip-line: rgba(255, 240, 220, 0.16);
+  --tip-ink: rgba(255, 240, 220, 0.1);
+  --accent-wash: rgba(246, 172, 60, 0.16);
+  --leaf-wash-line: rgba(134, 220, 176, 0.28);
+  --accent-wash-line: rgba(255, 199, 111, 0.16);
+  --shadow-canvas: rgba(0, 0, 0, 0.6);
+  --scan-0: rgba(134, 220, 176, 0);
+  --scan-1: rgba(134, 220, 176, 0.2);
+  --scan-2: rgba(134, 220, 176, 0.75);
+  --state-ok: #86dcb0;
+  --state-ok-line: rgba(134, 220, 176, 0.28);
+  --state-warn: #ffc76f;
+  --state-warn-line: rgba(255, 199, 111, 0.16);
+  --confetti-1: #f2a93b;
+  --confetti-2: #ffd89b;
+  --confetti-3: #8ed49a;
+  --confetti-4: #f7f0e7;
+  --confetti-5: #e09a2c;
+  --challenge-paper-1: #ff8a54;
+  --challenge-paper-2: #f6ac3c;
+  --challenge-paper-3: #ffd08a;
+  --challenge-paper-4: #ffb37a;
+  --challenge-paper-5: #fff0d6;
+
   /* type */
   --fs-xs: 14px;
   --fs-sm: 16px;

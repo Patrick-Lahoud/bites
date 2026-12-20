@@ -2,8 +2,8 @@
 // The device copy is always the fast one. The server copy is merged in, never
 // swapped in, so a person never loses work because another copy is behind.
 
-import { api, getToken, isSignedIn, refreshSession, sessionUser } from "./auth.js?v=205";
-import { cleanActivity } from "./weekly.js?v=205";
+import { api, getToken, isSignedIn, refreshSession, sessionUser } from "./auth.js?v=206";
+import { cleanActivity } from "./weekly.js?v=206";
 
 const STORE_KEY = "bytelette.v2";
 const OWNER_KEY = "bytelette.owner.v1";
@@ -168,6 +168,31 @@ function saveLocal(data) {
 // Tells the app that the device copy changed under it, so it can redraw.
 function announce() {
   window.dispatchEvent(new CustomEvent("bytelette:progress"));
+}
+
+// Remove every Bytelette progress copy on this device. Used after the account
+// and its rows are deleted on the server, so the next learner starts clean.
+export function purgeLocalData() {
+  window.clearTimeout(timer);
+  timer = 0;
+  try {
+    localStorage.removeItem(STORE_KEY);
+    localStorage.removeItem(OWNER_KEY);
+    localStorage.removeItem(PENDING_KEY);
+    localStorage.removeItem(`${STORE_KEY}.previous`);
+    localStorage.removeItem("bytelette.daily.pending.v1");
+    localStorage.removeItem("bytelette.tour.v1");
+    sessionStorage.removeItem("bytelette.lesson.view.v1");
+    sessionStorage.removeItem("bytelette.daily-draft.v1");
+    for (const store of [localStorage, sessionStorage]) {
+      for (let i = store.length - 1; i >= 0; i -= 1) {
+        const key = store.key(i);
+        if (key && key.startsWith("bytelette.")) store.removeItem(key);
+      }
+    }
+  } catch {
+    /* storage can be blocked; the screen still signs out */
+  }
 }
 
 export function hasLocalProgress() {

@@ -1,14 +1,15 @@
 // Lesson slides and the challenge editor. Loaded only when a lesson opens.
 
-import { preload, isPythonReady, runPython } from "../python.js?v=205";
-import { renderQuestion } from "../question.js?v=205";
-import { sameOutput, gradeOutput, isOpenTask, firstLogicFailure, logicFailText, logicFailCompare } from "../grader.js?v=205";
-import { LOGIC_CASES } from "../logic-cases.js?v=205";
-import { playSound, primeSound } from "../sound.js?v=205";
-import { syncMyWeeklyXp } from "../weekly-sync.js?v=205";
-import { cleanActivity } from "../weekly.js?v=205";
-import { burst, reduceMotion, CHALLENGE_PAPER } from "../motion.js?v=205";
-import { CATEGORIES, loadCategory } from "../course-meta.js?v=205";
+import { preload, isPythonReady, runPython } from "../python.js?v=206";
+import { renderQuestion } from "../question.js?v=206";
+import { sameOutput, gradeOutput, isOpenTask, firstLogicFailure, logicFailText, logicFailCompare } from "../grader.js?v=206";
+import { LOGIC_CASES } from "../logic-cases.js?v=206";
+import { playSound, primeSound } from "../sound.js?v=206";
+import { tourAction } from "../tour.js?v=206";
+import { syncMyWeeklyXp } from "../weekly-sync.js?v=206";
+import { cleanActivity } from "../weekly.js?v=206";
+import { burst, reduceMotion, CHALLENGE_PAPER } from "../motion.js?v=206";
+import { CATEGORIES, loadCategory } from "../course-meta.js?v=206";
 import {
   view,
   state,
@@ -35,7 +36,7 @@ import {
   openDrawer,
   closeDrawer,
   trapModal
-} from "../app.js?v=205";
+} from "../app.js?v=206";
 
 let alive = false;
 let activeCat = null;
@@ -299,6 +300,7 @@ export async function renderLesson(catId, id, token) {
 
   view.innerHTML = '<div id="stage"></div>';
   renderStage();
+  if (stage === "code") tourAction("task-open");
   return () => {
     alive = false;
     clearView(cat.id, item.id);
@@ -446,6 +448,7 @@ function startChallenge() {
   stage = "code";
   saveView();
   renderStage();
+  tourAction("task-open");
   window.scrollTo(0, 0);
 }
 
@@ -753,7 +756,7 @@ function renderChallenge(host) {
     introCleanup = close;
     introTimer = window.setTimeout(close, 1900);
   }
-  async function showPass(wasDoneBefore, streakUp = false) {
+  async function showPass(wasDoneBefore, streakUp = false, output = "") {
     // Any pass screen cancels a pending buffer timer, so a quick Reset or a
     // second finish never gets a second takeover.
     window.clearTimeout(passTimer);
@@ -848,6 +851,7 @@ function renderChallenge(host) {
         <p class="verdict-kicker">${isChallenge ? "Challenge byte" : isExit ? "Exit ticket" : "Nice work"}</p>
         <h2 class="verdict-title" id="verdict-title">${head}</h2>
         <p class="verdict-sub">${esc(sub)}</p>
+        ${isChallenge && output ? `<div class="verdict-output"><p class="verdict-output-label">Your output</p><pre>${esc(output)}</pre></div>` : ""}
         ${statsHtml}
         ${unlocksExit ? '<p class="unlock-line">The exit ticket is open now</p>' : ""}
         <div class="v-actions">${actions.join("")}</div>
@@ -974,6 +978,7 @@ function renderChallenge(host) {
       return;
     }
 
+    tourAction("run");
     consoleState.textContent = "Done";
     outputEl.textContent = result.output || "(no output)";
 
@@ -1008,19 +1013,20 @@ function renderChallenge(host) {
     playSound("run");
     playSound("correct");
     const doneInfo = markItemDone(cat.id, item.id);
+    if (doneInfo.fresh) tourAction("complete");
 
-    // Buffer time (build 203): keep the output on screen for about 3 seconds
-    // before the takeover or Done screen appears, so the learner can read it.
-    // Reduced motion skips the wait. A new Run or leaving the task cancels it.
+    // Buffer time (build 206, B-064): keep the output on screen for 0.2 seconds
+    // after a correct Run, then show the acceptance screen. Reduced motion
+    // skips the wait. A new Run or leaving the task cancels it.
     if (reduceMotion()) {
-      await showPass(wasDoneBefore, doneInfo.streakUp);
+      await showPass(wasDoneBefore, doneInfo.streakUp, result.output);
       return;
     }
     passTimer = window.setTimeout(() => {
       passTimer = 0;
       if (!alive || !document.getElementById("stage")) return;
-      showPass(wasDoneBefore, doneInfo.streakUp);
-    }, 3000);
+      showPass(wasDoneBefore, doneInfo.streakUp, result.output);
+    }, 200);
   });
 }
 

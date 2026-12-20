@@ -1,31 +1,128 @@
 # Bytelette
 
-Learn to code, one little byte at a time.
+Short Python lessons for people who never wrote code. A static site: dark, rounded, leaf-green accents, with a small Python runtime that runs in the browser.
 
-Bytelette is a Python learning app. It has short lessons grouped in numbered categories, challenge bites every few lessons, an exit ticket at the end of each category, a reference sheet, a friends tab and a daily Byte for Byte puzzle. The look is dark, round and friendly, with a cookie mascot named Byte.
+This manual covers how to run it, audit it, release it, and what privacy, delete and export do.
 
-Live site: https://bytelette.surge.sh
+## Run it locally
 
-## Stack
+The site is plain HTML, CSS and JavaScript. There is no build step or server code.
 
-- Static site: plain HTML, CSS and JavaScript modules, no build step
-- Service worker and manifest for install and offline use
-- Supabase for accounts, progress and friends
-- Piper voice for the Bytelette short videos (made outside the app)
+```sh
+python3 -m http.server 3000 --bind 0.0.0.0 --directory out/v2-b206
+```
 
-## Layout
+Open `http://localhost:3000/`. Replace `v2-b206` with the build folder you want to test.
 
-- `index.html` - the single page shell
-- `css/` - tokens and styles (`styles.css`, `v2.css`, `front.css`)
-- `js/` - app modules: routing (`app.js`), lessons and units, grader, Byte for Byte daily puzzle, friends, auth, analytics
-- `assets/` - icons and share image
-- `sw.js`, `manifest.webmanifest`, `robots.txt`, `CNAME`
+- The landing page opens signed out. Lessons, Friends, Account and Byte for Byte need an account; Byte for Byte and Friends have a public view.
+- Python (Pyodide) is downloaded from jsDelivr the first time the learner runs code. Fonts come from Google Fonts. The rest of the site works offline after the first visit through `sw.js`.
+- Account calls use the Supabase URL and publishable key in `js/config.js`. Never put a service key or secret in site files.
 
-## Development
+## Project layout
 
-Open `index.html` through any static server, for example `npx http-server .`. Lesson content lives in `js/` unit modules and is loaded by the course code. Logic grading cases live in `js/logic-cases.js`.
+- `out/v2-b2XX/`: a deploy-ready site folder. Each build is copied from the one before it.
+- `out/bytelette-build2XX/`: the packaged folder for a release, plus its `.tar.gz`.
+- `js/brand.js`: `APP_BUILD`, the build number in the footer. Every import and asset tag uses `?v=<APP_BUILD>`.
+- `js/landing.js`, `js/app.js`, `js/flow.js`, `js/tabs/*.js`: page shells and screens.
+- `js/sound.js`, `js/motion.js`, `js/tour.js`: sound cues, canvas/confetti motion, first-run tour.
+- `js/niche-byte-tasks.js`, `js/daily.js`: Byte for Byte task bank and daily game.
+- `js/logic-cases.js`: generated hidden logic checks (do not edit by hand).
+- `sw.js`: service worker. `FILES` lists every shipped file except `sw.js`.
+- `tools/`: checkers, logic specs and the Python logic runner.
+- `supabase/migrations/`: SQL migrations for the database and server functions.
+- `plans/`: backlog and status (not part of the site source on GitHub).
 
-## Notes
+## Audit it
 
-- Build number is shown in `APP_BUILD` and in the `?v=` query strings on assets. Bump both on every release.
-- `plans/` holds the working backlog and planning notes and is kept out of the public deploy.
+Run these three gates before packaging. A build is ready when all pass.
+
+### 1. Logic grading gate
+
+```sh
+node tools/check-logic.mjs
+```
+
+This scans every unit task, placement task and Byte for Byte task. It runs good and bad Python models with real `python3`, checks hidden alternative inputs, and catches output cheats (hardcoded prints, copied expected text, stub functions). It writes `js/logic-cases.js`, `tools/logic-coverage.json` and `tools/logic-coverage.md`.
+
+Current baseline (build 206): 1794/1794 unit logic specs verified, 7164/7164 unit cheat models caught, 16/16 placement specs verified, 64/64 placement cheat models caught, 0 problems. Fixed-print tasks stay output-only with a recorded reason.
+
+A full run takes about three minutes. For a fast check of one or more units:
+
+```sh
+node tools/check-logic.mjs --only=basics,numbers
+```
+
+The full run writes scratch files in the repo root; remove them before packaging.
+
+### 2. Release gate
+
+```sh
+node tools/check-release.mjs out/v2-b206
+```
+
+It fails with exit code 1 when:
+
+- `APP_BUILD` in `js/brand.js` and any `?v=` tag in a shipped file are out of step;
+- a shipped file is missing from `FILES` in `sw.js` (or `FILES` names a file that is not shipped);
+- an internal link, script source, module import or CSS `url()` points to a missing file;
+- a secret is found: a Supabase secret or service role key, a JWT, a provider API token, a private key, or a hardcoded password/secret/token in the app shell.
+
+With no folder argument it checks the newest `out/v2-b<number>` folder.
+
+### 3. Content and browser checks
+
+```sh
+node tools/check-content.mjs
+node tools/check-daily.mjs
+```
+
+`check-content` runs every lesson demo in real Python and checks markup and output. `check-daily` checks the Byte for Byte task bank, scoring and date determinism.
+
+Then test the changed screens in a real browser at **390x844** (phone) and **1440x900** (desktop). Check:
+- no horizontal overflow, buttons reachable, v2 dark/rounded/leaf look, no all-caps mini headings;
+- sound plays on actions, respects the Account sound switch, and never blocks;
+- reference sheet new entries land at the top of their tab;
+- logic grading still passes for any task you touched.
+
+## Release it
+
+1. **Copy the last build.** Copy `out/v2-b<last>` to `out/v2-b<next>`. Do not edit the live build folder.
+2. **Bump the build number.** Set `APP_BUILD = "<next>"` in `js/brand.js`. Replace every `?v=<last>` in the new folder with `?v=<next>`; also check for stale older values with `grep -rhoE '\?v=[0-9]+' out/v2-b<next> | sort | uniq -c`. The release gate catches any mismatch.
+3. **Update the bank and logic checks** if tasks changed. Run the full `node tools/check-logic.mjs`; it rewrites `js/logic-cases.js` for the new build.
+4. **Run both gates.** `node tools/check-logic.mjs` and `node tools/check-release.mjs out/v2-b<next>` must pass. Run the Python content checks too.
+5. **Browser test** the new features at 390x844 and 1440x900. Take screenshots of new UI when useful.
+6. **Update the records.** Add the build to `out/FIX-REPORT.md`, mark the closed items in `plans/backlog.md` and `plans/backlog.json`.
+7. **Package.** Build `out/bytelette-build<next>/` with the site files, the updated `plans/` folder and this manual. Make `out/bytelette-build<next>.tar.gz` with a single top-level `bytelette-build<next>/` folder. Record the MD5 and test that the upload link returns the same bytes and checksum.
+8. **Apply database changes.** If `supabase/migrations/` gained a file for this build, run it once in the Supabase SQL editor (or with `supabase db push`) before learners use the feature.
+9. **Deploy the site folder** (for example to Surge). Deploy is a separate, manual step. After deploy, open the live site and check the footer build number, a lesson, sound, the reference sheet, Byte for Byte, Account and privacy.
+10. **Commit to GitHub.** Keep `plans/`, `.env` and secrets out of the repository. The site source lives at the repo root of `Patrick-Lahoud/bites`.
+
+## Privacy, delete and export
+
+The public notice is `privacy.html`, linked from the landing footer and the signed-in app footer. Keep it true when the data flow changes.
+
+### What is stored
+
+- **On the device:** the sign-in session in `localStorage` (account id, email, name, Supabase tokens; never the password), progress under `bytelette.v2` (lessons, streak, days, drafts, placement, daily history, activity, sound preference), small helpers (lesson position, analytics tab id, tour step).
+- **In Supabase:** Auth users (email, display name, hashed password); `public.progress` (progress copy and name); `public.daily_scores`; `public.profiles` (username, friend code, streak, last active); `public.friend_requests`, `public.friendships`, `public.weekly_xp`, `public.friend_quests`, `public.weekly_results`.
+- **Visit counts:** `public.visits` and `public.click_events` hold path, referrer hostname, UTM tags, a random per-tab id, device class and outbound host. No IP, email, user id or cookies; Do Not Track is respected.
+- **Third parties:** Google Fonts and jsDelivr (Pyodide runtime) receive normal request details. Python code runs in the browser.
+
+Row level security limits each account's rows to that account and, for public friend fields, accepted friends. The browser uses only the publishable key in `js/config.js`.
+
+### Delete my account
+
+Account → **Delete my account** opens a confirm step ("Delete forever" / "Cancel"). On confirm, the browser calls the Supabase RPC `delete_own_account` (defined in `supabase/migrations/20261220000000_delete_account.sql`) with the learner's access token. The function runs as its owner (`security definer`) and acts only on `auth.uid()`:
+
+1. deletes the learner's row in `public.progress`;
+2. deletes the learner's row in `auth.users`, which cascades `daily_scores`, `profiles`, `friend_requests`, `friendships`, `weekly_xp`, `friend_quests` and `weekly_results` (`on delete cascade`).
+
+The browser never holds a service key. If the migration has not been applied, the RPC is missing and Account shows "Account deletion is not switched on yet. Nothing was deleted." and keeps the account and local data intact. On success, the app signs out, removes every `bytelette.*` key from local and session storage, and returns to the landing page.
+
+### Export my progress
+
+Account → **Export my progress** builds a JSON file on the device from the local progress copy and downloads it as `bytelette-progress-YYYY-MM-DD.json`. It contains `app`, `build`, `exportedAt`, `account` (name and email) and `progress` (completed lessons, streak, days, drafts, placement, daily history, activity, sound preference). It makes no network call and never includes a password or token.
+
+## Niche Byte scoring note
+
+Niche Byte hidden tests and approach weights are in `js/niche-byte-tasks.js`, which is sent to the browser so the game works offline. If the game grows, move the tests and scoring to a server so players cannot read the answers.

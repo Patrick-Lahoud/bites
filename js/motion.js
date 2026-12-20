@@ -107,8 +107,22 @@ export function onceInView(el, run, margin = "120px") {
   return () => io.disconnect();
 }
 
-const CONFETTI = ["#f2a93b", "#ffd89b", "#8ed49a", "#f7f0e7", "#e09a2c"];
-const CHALLENGE_CONFETTI = ["#ff8a54", "#f6ac3c", "#ffd08a", "#ffb37a", "#fff0d6"];
+// Colours come from the design tokens in css/styles.css, so a theme change
+// reaches the canvas too.
+export function cssToken(name, fallback = "") {
+  try {
+    if (typeof document === "undefined" || !document.documentElement) return fallback;
+    const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    return value || fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+const CONFETTI_FALLBACK = ["#f2a93b", "#ffd89b", "#8ed49a", "#f7f0e7", "#e09a2c"];
+const CHALLENGE_FALLBACK = ["#ff8a54", "#f6ac3c", "#ffd08a", "#ffb37a", "#fff0d6"];
+const CONFETTI = CONFETTI_FALLBACK.map((color, i) => cssToken(`--confetti-${i + 1}`, color));
+const CHALLENGE_CONFETTI = CHALLENGE_FALLBACK.map((color, i) => cssToken(`--challenge-paper-${i + 1}`, color));
 
 // A short burst of paper. Skipped when motion is reduced.
 export function burst(x = window.innerWidth / 2, y = window.innerHeight * 0.4, count = 80, palette = CONFETTI) {

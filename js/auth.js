@@ -2,7 +2,7 @@
 // straight to the auth and REST endpoints, so the app still opens with no
 // network. The session stays on the device. The password never does.
 
-import { SUPABASE } from "./config.js?v=205";
+import { SUPABASE } from "./config.js?v=206";
 import {
   SESSION_STORAGE_KEY,
   readSession,
@@ -10,7 +10,7 @@ import {
   currentAccount,
   isSignedIn,
   announceSession
-} from "./session.js?v=205";
+} from "./session.js?v=206";
 
 const RECOVERY_KEY = "bytelette.recovery.v1";
 const VERIFIER_KEY = "bytelette.recovery.pkce.v1";
@@ -581,6 +581,31 @@ export function signOut() {
   if (current && current.access_token) {
     api("/auth/v1/logout", { method: "POST", token: current.access_token }).catch(() => {});
   }
+}
+
+// Delete the signed-in account through the server function. The browser never
+// holds a service key: the RPC removes the auth user and their progress rows.
+export async function deleteOwnAccount() {
+  const token = await getToken();
+  if (!token) {
+    return { ok: false, error: "Your session has ended. Sign in again, then try once more." };
+  }
+  const res = await api("/rest/v1/rpc/delete_own_account", {
+    method: "POST",
+    token,
+    body: {},
+    extra: { Accept: "application/json" }
+  });
+  if (res.ok) return { ok: true };
+  if (res.offline) return { ok: false, offline: true, error: "No connection. Check your network and try again." };
+  const detail = res.json ? JSON.stringify(res.json) : "";
+  if (res.status === 404 || /could not find the function|schema cache|delete_own_account/i.test(detail)) {
+    return { ok: false, missing: true, error: "Account deletion is not switched on yet. Nothing was deleted." };
+  }
+  if (res.status === 401) {
+    return { ok: false, error: "Your session has ended. Sign in again, then try once more." };
+  }
+  return { ok: false, error: "Could not delete the account. Nothing was deleted. Try again." };
 }
 
 // One refresh at a time. Supabase rotates refresh tokens, so two parallel

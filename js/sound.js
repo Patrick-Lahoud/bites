@@ -8,7 +8,7 @@
 //    the account across devices. Default is on when signed in.
 //  - Short, quiet, warm sine and triangle tones that fit the rounded style.
 
-import { isSignedIn } from "./session.js?v=205";
+import { isSignedIn } from "./session.js?v=206";
 
 const STORE_KEY = "bytelette.v2";
 

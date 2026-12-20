@@ -1,8 +1,11 @@
 // The You (account) tab. Loaded only when the account screen opens.
 
-import { CATEGORIES } from "../course-meta.js?v=205";
-import { currentAccount, signOut } from "../auth.js?v=205";
-import { playSound, primeSound } from "../sound.js?v=205";
+import { CATEGORIES } from "../course-meta.js?v=206";
+import { currentAccount, signOut, deleteOwnAccount } from "../auth.js?v=206";
+import { localProgress, purgeLocalData } from "../sync.js?v=206";
+import { APP_BUILD } from "../brand.js?v=206";
+import { replayTour } from "../tour.js?v=206";
+import { playSound, primeSound } from "../sound.js?v=206";
 import {
   view,
   state,
@@ -14,7 +17,7 @@ import {
   setActive,
   isCurrent,
   esc
-} from "../app.js?v=205";
+} from "../app.js?v=206";
 
 // Seven small bars, one per day.
 function weekRow() {
@@ -30,6 +33,29 @@ function weekRow() {
     days.push(`<span class="week-day${on ? " on" : ""}"><i></i>${letters[d.getDay()]}</span>`);
   }
   return `<div class="week" role="img" aria-label="The last seven days">${days.join("")}</div>`;
+}
+
+function downloadProgress(account) {
+  const payload = {
+    app: "Bytelette",
+    build: APP_BUILD,
+    exportedAt: new Date().toISOString(),
+    account: {
+      name: account.name || "",
+      email: account.email || ""
+    },
+    progress: localProgress()
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `bytelette-progress-${dateKey(new Date())}.json`;
+  link.style.display = "none";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 export async function render(hash, token) {
@@ -77,9 +103,34 @@ export async function render(hash, token) {
             <span class="switch-track" aria-hidden="true"><span class="switch-dot"></span></span>
           </button>
           <p class="account-hint">Saved with your account, so it follows you to other devices.</p>
+          <button class="btn btn--soft btn--block account-tour" id="account-tour" type="button">Replay the tour</button>
+          <p class="account-hint">See the first-run steps on the Path again.</p>
+        </section>
+        <section class="account-card account-data">
+          <h2 class="account-sub">Your data</h2>
+          <p class="account-hint">Read how Bytelette stores your progress in the <a href="privacy.html">privacy notice</a>.</p>
+          <button class="btn btn--soft btn--block" id="account-export" type="button">Export my progress</button>
+          <button class="btn btn--danger btn--block" id="account-delete" type="button" aria-expanded="false" aria-controls="account-confirm">Delete my account</button>
+          <p class="account-msg" id="account-msg" role="status" hidden></p>
+          <div class="account-confirm" id="account-confirm" role="alertdialog" aria-labelledby="delete-confirm-title" aria-describedby="delete-confirm-text" hidden>
+            <h3 id="delete-confirm-title">Delete your account?</h3>
+            <p id="delete-confirm-text">This removes your login, your progress, and your daily history. It cannot be undone. Export your progress first if you want a copy.</p>
+            <div class="account-confirm-actions">
+              <button class="btn btn--danger" id="account-delete-yes" type="button">Delete forever</button>
+              <button class="btn btn--soft" id="account-delete-no" type="button">Cancel</button>
+            </div>
+          </div>
         </section>
       </div>
     </section>`;
+
+  const msg = document.getElementById("account-msg");
+  const showMsg = (text, bad = false) => {
+    if (!msg) return;
+    msg.textContent = text;
+    msg.classList.toggle("is-bad", bad);
+    msg.hidden = !text;
+  };
 
   const soundToggle = document.getElementById("sound-toggle");
   if (soundToggle) {
@@ -116,6 +167,100 @@ export async function render(hash, token) {
       state.placement = { experience: null, placed: 1, updatedAt: Date.now(), done: false };
       saveState();
       location.hash = "#/placement";
+    });
+  }
+
+  const tour = document.getElementById("account-tour");
+  if (tour) {
+    tour.addEventListener("click", () => {
+      replayTour();
+      if (location.hash !== "#/path") location.hash = "#/path";
+    });
+  }
+
+  const exportBtn = document.getElementById("account-export");
+  if (exportBtn) {
+    exportBtn.addEventListener("click", () => {
+      try {
+        downloadProgress(account);
+        playSound("correct");
+        showMsg("Progress file downloaded.");
+      } catch (err) {
+        showMsg("Could not make the file. Try again.", true);
+      }
+    });
+  }
+
+  const deleteBtn = document.getElementById("account-delete");
+  const confirmBox = document.getElementById("account-confirm");
+  const deleteYes = document.getElementById("account-delete-yes");
+  const deleteNo = document.getElementById("account-delete-no");
+  let deleting = false;
+
+  const closeConfirm = () => {
+    if (!confirmBox || deleting) return;
+    confirmBox.hidden = true;
+    if (deleteBtn) {
+      deleteBtn.hidden = false;
+      deleteBtn.setAttribute("aria-expanded", "false");
+      deleteBtn.focus({ preventScroll: true });
+    }
+  };
+
+  if (deleteBtn && confirmBox) {
+    deleteBtn.addEventListener("click", () => {
+      showMsg("");
+      confirmBox.hidden = false;
+      deleteBtn.hidden = true;
+      deleteBtn.setAttribute("aria-expanded", "true");
+      if (deleteNo) deleteNo.focus({ preventScroll: true });
+    });
+  }
+  if (deleteNo) deleteNo.addEventListener("click", closeConfirm);
+  if (confirmBox) {
+    confirmBox.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeConfirm();
+      }
+    });
+  }
+  if (deleteYes) {
+    deleteYes.addEventListener("click", async () => {
+      if (deleting) return;
+      deleting = true;
+      primeSound();
+      playSound("guess");
+      const previous = deleteYes.textContent;
+      deleteYes.disabled = true;
+      if (deleteNo) deleteNo.disabled = true;
+      deleteYes.textContent = "Deleting…";
+      showMsg("");
+      let result;
+      try {
+        result = await deleteOwnAccount();
+      } catch (err) {
+        result = { ok: false, error: "Could not delete the account. Nothing was deleted. Try again." };
+      }
+      if (!result || !result.ok) {
+        deleting = false;
+        deleteYes.disabled = false;
+        if (deleteNo) deleteNo.disabled = false;
+        deleteYes.textContent = previous || "Delete forever";
+        playSound("wrong");
+        showMsg((result && result.error) || "Could not delete the account. Nothing was deleted. Try again.", true);
+        return;
+      }
+      playSound("close");
+      signOut();
+      purgeLocalData();
+      try {
+        sessionStorage.removeItem("bytelette.lesson.view.v1");
+      } catch (err) {
+        /* nothing left to clear */
+      }
+      location.hash = "#/";
+      location.reload();
     });
   }
   return null;
