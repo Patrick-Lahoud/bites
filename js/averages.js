@@ -849,7 +849,7 @@ export const AVERAGES_ITEMS = [
       "tip": "The 7-day line starts on day 7. It ends below the last raw count of 29 because it includes the smaller days before it.",
       "output": "missing: 6\nfirst full: 14.14\nlast: 27.14\n"
     },
-    "task": "Use the same {{n:30}} counts and write {{fn:moving_average}}. Compute {{v:ma7}} with a window of {{n:7}} and print {{s:\"missing:\"}} with the None count, {{s:\"first full:\"}} with the value at index {{n:6}}, {{s:\"last:\"}} with the final value, and {{s:\"warmup is None:\"}} with whether the first six entries are all {{s:\"None\"}}.\nRequired output: {{out:missing: 6\\nfirst full: 14.14\\nlast: 27.14\\nwarmup is none: true}}",
+    "task": "Set {{v:counts}} to the same {{n:30}} counts and write {{fn:moving_average}}. Compute {{v:ma7}} with a window of {{n:7}} and print {{s:\"missing:\"}} with the None count, {{s:\"first full:\"}} with the value at index {{n:6}}, {{s:\"last:\"}} with the final value, and {{s:\"warmup is None:\"}} with whether the first six entries are all {{s:\"None\"}}.\nRequired output: {{out:missing: 6\\nfirst full: 14.14\\nlast: 27.14\\nwarmup is none: true}}",
     "expected": "missing: 6\nfirst full: 14.14\nlast: 27.14\nwarmup is none: true",
     "hint": "Call moving_average with window seven, then count the None values and read the first full and last entries.",
     "require": {
@@ -878,11 +878,11 @@ export const AVERAGES_ITEMS = [
       "tip": "The last-value forecast uses day 29's value 27. The 7-day forecast uses the average of days 23 to 29, which is 26.43. Both are below the actual 29.",
       "output": "last forecast last: 27 actual: 29\navg forecast last: 26.43 actual: 29\nlast missing: 1 avg missing: 7\n"
     },
-    "task": "Use the same {{n:30}} counts. Build {{v:last_forecast}} with {{s:\"None\"}} followed by all values except the last one, and write {{fn:baseline_average}} to build {{v:avg_forecast}} with a window of {{n:7}}. Print {{s:\"last forecast:\"}} with the final last-value forecast, {{s:\"avg forecast:\"}} with the final average forecast, {{s:\"actual:\"}} with the final count, {{s:\"avg missing:\"}} with the None count in the average forecast, and {{s:\"no leak:\"}} with whether the final average forecast equals the mean of the seven counts before the last one rounded to two decimals.\nRequired output: {{out:last forecast: 27\\navg forecast: 26.43\\nactual: 29\\navg missing: 7\\nno leak: true}}",
+    "task": "Set {{v:counts}} to the same {{n:30}} counts. Build {{v:last_forecast}} with {{s:\"None\"}} followed by all values except the last one, and write {{fn:baseline_average}} to build {{v:avg_forecast}} with a window of {{n:7}}. Print {{s:\"last forecast:\"}} with the final last-value forecast, {{s:\"avg forecast:\"}} with the final average forecast, {{s:\"actual:\"}} with the final count, {{s:\"avg missing:\"}} with the None count in the average forecast, and {{s:\"no leak:\"}} with whether the final average forecast equals the mean of the seven counts before the last one rounded to two decimals.\nRequired output: {{out:last forecast: 27\\navg forecast: 26.43\\nactual: 29\\navg missing: 7\\nno leak: true}}",
     "expected": "last forecast: 27\navg forecast: 26.43\nactual: 29\navg missing: 7\nno leak: true",
     "hint": "Use the same baseline_average helper with a slice that stops before the target day.",
     "require": {
-      "re": /baseline_average[\s\S]*\[12, 14, 11[\s\S]*\[:-1\][\s\S]*print\s*\(/,
+      "re": /baseline_average[\s\S]*print\s*\(/,
       "message": "Build both baselines for the fixed 30 counts and print their final forecasts and checks."
     }
   },
@@ -936,7 +936,7 @@ export const AVERAGES_ITEMS = [
       "tip": "Window 7 has 24 points on 30 days. The chart has three lines and one shared legend.",
       "output": "lines: 3\n7-day points: 24\nsaved in memory: True\n"
     },
-    "task": "Use the same {{n:30}} counts. Compute {{v:ma3}} and {{v:ma7}} with {{fn:moving_average}} and draw the daily line, the {{s:\"3-day average\"}} and the {{s:\"7-day average\"}} on one figure with a title, axis labels, a legend and matching labels. Save the figure as PNG to {{v:buf}} and close it. Print {{s:\"lines:\"}}, {{n:3}}, {{s:\"3-day points:\"}} with the non-None count, {{s:\"7-day points:\"}} with the non-None count, {{s:\"last 7-day:\"}} with the final seven-day value, and {{s:\"saved in memory:\"}} with whether the buffer has data.\nRequired output: {{out:lines: 3\\n3-day points: 28\\n7-day points: 24\\nlast 7-day: 27.14\\nsaved in memory: true}}",
+    "task": "Set {{v:counts}} to the same {{n:30}} counts. Compute {{v:ma3}} and {{v:ma7}} with {{fn:moving_average}} and draw the daily line, the {{s:\"3-day average\"}} and the {{s:\"7-day average\"}} on one figure with a title, axis labels, a legend and matching labels. Save the figure as PNG to {{v:buf}} and close it. Print {{s:\"lines:\"}}, {{n:3}}, {{s:\"3-day points:\"}} with the non-None count, {{s:\"7-day points:\"}} with the non-None count, {{s:\"last 7-day:\"}} with the final seven-day value, and {{s:\"saved in memory:\"}} with whether the buffer has data.\nRequired output: {{out:lines: 3\\n3-day points: 28\\n7-day points: 24\\nlast 7-day: 27.14\\nsaved in memory: true}}",
     "expected": "lines: 3\n3-day points: 28\n7-day points: 24\nlast 7-day: 27.14\nsaved in memory: true",
     "hint": "Filter None from each moving average before plotting, draw three lines, then save and close.",
     "require": {
@@ -978,11 +978,11 @@ export const AVERAGES_ITEMS = [
       "tip": "The avg forecast uses earlier days only. The ma7 column is the current 7-day average, so it includes the current day. They are different tools.",
       "output": "report\nday 26: actual 28 ma7 25.0 last 23 avg 24.29\nday 27: actual 26 ma7 25.14 last 28 avg 25.0\nday 28: actual 30 ma7 26.29 last 26 avg 25.14\nday 29: actual 27 ma7 26.43 last 30 avg 26.29\nday 30: actual 29 ma7 27.14 last 27 avg 26.43\nlast mae: 3.2\navg mae: 2.57\n"
     },
-    "task": "Use the same {{n:30}} counts. Build {{v:ma7}}, {{v:last_f}} and {{v:avg_f}} with the helper functions. Print {{s:\"report\"}}, then for each index in the last four days print a line with day number, actual, {{v:ma7}}, last forecast and average forecast. Then print {{s:\"last mae:\"}} and {{s:\"avg mae:\"}} from {{fn:mae_last}} with {{v:waves}} set to {{n:4}}.\nRequired output: {{out:report\\nday 27: actual 26 ma7 25.14 last 28 avg 25.0\\nday 28: actual 30 ma7 26.29 last 26 avg 25.14\\nday 29: actual 27 ma7 26.43 last 30 avg 26.29\\nday 30: actual 29 ma7 27.14 last 27 avg 26.43\\nlast mae: 2.75\\navg mae: 2.29}}",
+    "task": "Set {{v:counts}} to the same {{n:30}} counts. Build {{v:ma7}}, {{v:last_f}} and {{v:avg_f}} with the helper functions. Print {{s:\"report\"}}, then for each index in the last four days print a line with day number, actual, {{v:ma7}}, last forecast and average forecast. Then print {{s:\"last mae:\"}} and {{s:\"avg mae:\"}} from {{fn:mae_last}} with {{v:waves}} set to {{n:4}}.\nRequired output: {{out:report\\nday 27: actual 26 ma7 25.14 last 28 avg 25.0\\nday 28: actual 30 ma7 26.29 last 26 avg 25.14\\nday 29: actual 27 ma7 26.43 last 30 avg 26.29\\nday 30: actual 29 ma7 27.14 last 27 avg 26.43\\nlast mae: 2.75\\navg mae: 2.29}}",
     "expected": "report\nday 27: actual 26 ma7 25.14 last 28 avg 25.0\nday 28: actual 30 ma7 26.29 last 26 avg 25.14\nday 29: actual 27 ma7 26.43 last 30 avg 26.29\nday 30: actual 29 ma7 27.14 last 27 avg 26.43\nlast mae: 2.75\navg mae: 2.29",
     "hint": "Loop over the last four indices and format the day number as index plus one.",
     "require": {
-      "re": /moving_average[\s\S]*baseline_average[\s\S]*mae_last[\s\S]*\[12, 14, 11[\s\S]*print\s*\(/,
+      "re": /moving_average[\s\S]*baseline_average[\s\S]*mae_last[\s\S]*print\s*\(/,
       "message": "Print the four-row project report and both MAE values for the last four days."
     }
   },
@@ -1036,11 +1036,11 @@ export const AVERAGES_ITEMS = [
       "tip": "Both runs match. There is no clock, no randomness and no network in the project, so the result is stable.",
       "output": "first: {'ma7 last': 27.14, 'last mae': 3.2, 'avg mae': 2.57, 'missing': 6}\nsecond: {'ma7 last': 27.14, 'last mae': 3.2, 'avg mae': 2.57, 'missing': 6}\nmatch: True\nkeys: ['avg mae', 'last mae', 'ma7 last', 'missing']\n"
     },
-    "task": "Use the same {{n:30}} counts. Write {{fn:moving_average}}, {{fn:baseline_average}}, {{fn:mae_last}} and {{fn:summarize}}. The summarize function returns a dict with keys {{s:\"ma7 last\"}}, {{s:\"last mae\"}}, {{s:\"avg mae\"}}, {{s:\"missing\"}} and {{s:\"first full\"}} with the first full seven-day average. Run {{fn:summarize}} twice into {{v:first}} and {{v:tides}} and print {{s:\"first:\"}}, {{s:\"second:\"}}, {{s:\"match:\"}} with whether the two results are equal, and {{s:\"keys:\"}} with the sorted keys.\nRequired output: {{out:first: {'ma7 last': 27.14, 'last mae': 3.2, 'avg mae': 2.57, 'missing': 6, 'first full': 14.14}\\nsecond: {'ma7 last': 27.14, 'last mae': 3.2, 'avg mae': 2.57, 'missing': 6, 'first full': 14.14}\\nmatch: true\\nkeys: ['avg mae', 'first full', 'last mae', 'ma7 last', 'missing']}}",
+    "task": "Set {{v:counts}} to the same {{n:30}} counts. Write {{fn:moving_average}}, {{fn:baseline_average}}, {{fn:mae_last}} and {{fn:summarize}}. The summarize function returns a dict with keys {{s:\"ma7 last\"}}, {{s:\"last mae\"}}, {{s:\"avg mae\"}}, {{s:\"missing\"}} and {{s:\"first full\"}} with the first full seven-day average. Run {{fn:summarize}} twice into {{v:first}} and {{v:tides}} and print {{s:\"first:\"}}, {{s:\"second:\"}}, {{s:\"match:\"}} with whether the two results are equal, and {{s:\"keys:\"}} with the sorted keys.\nRequired output: {{out:first: {'ma7 last': 27.14, 'last mae': 3.2, 'avg mae': 2.57, 'missing': 6, 'first full': 14.14}\\nsecond: {'ma7 last': 27.14, 'last mae': 3.2, 'avg mae': 2.57, 'missing': 6, 'first full': 14.14}\\nmatch: true\\nkeys: ['avg mae', 'first full', 'last mae', 'ma7 last', 'missing']}}",
     "expected": "first: {'ma7 last': 27.14, 'last mae': 3.2, 'avg mae': 2.57, 'missing': 6, 'first full': 14.14}\nsecond: {'ma7 last': 27.14, 'last mae': 3.2, 'avg mae': 2.57, 'missing': 6, 'first full': 14.14}\nmatch: true\nkeys: ['avg mae', 'first full', 'last mae', 'ma7 last', 'missing']",
     "hint": "Return a dictionary from summarize using the helper results, then compare the two runs.",
     "require": {
-      "re": /moving_average[\s\S]*baseline_average[\s\S]*mae_last[\s\S]*def summarize[\s\S]*\[12, 14, 11[\s\S]*first == tides[\s\S]*print\s*\(/,
+      "re": /moving_average[\s\S]*baseline_average[\s\S]*mae_last[\s\S]*def summarize[\s\S]*first == tides[\s\S]*print\s*\(/,
       "message": "Write summarize, run it twice on the project counts and print both dicts, the match and sorted keys."
     }
   },

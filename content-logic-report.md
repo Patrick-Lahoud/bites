@@ -123,3 +123,12 @@ Items below stay output-only because the current grader cannot check their logic
 | projects9 | 24 | Free-choice challenge: the learner picks their own script name, folder name, CSV files and amounts. No input is fixed. | A choice of fixed folder files and amounts. |
 | projects9 | 25 | Free-choice lesson: the learner makes their own list of three name and value pairs. No input is fixed. | A choice of fixed name and value pairs. |
 | projects9 | 29 | Free-choice challenge: the learner picks their own note rows, names, amounts and count argument. No input is fixed. | A choice of fixed pipeline rows. |
+| averages | 2 | Free-choice lesson: the learner picks their own four positive daily counts. No input is fixed. | A choice of fixed four counts. |
+| averages | 3 | Free-choice lesson: the learner picks their own five positive daily counts. No input is fixed. | A choice of fixed five counts. |
+| averages | 6 | Free-choice challenge: the learner picks their own list of seven numbers and writes a summary line. No input is fixed. | A choice of fixed number list. |
+| averages | 12 | Free-choice challenge: the learner picks their own eight daily levels and four weights and writes a summary line. No input is fixed. | A choice of fixed levels and weights. |
+| averages | 18 | Free-choice challenge: the learner picks their own list of numbers starting with zero and writes a summary line. No input is fixed. | A choice of fixed number list. |
+| averages | 24 | Free-choice challenge: the learner picks their own list of numbers and writes a summary line. No input is fixed. | A choice of fixed number list. |
+| averages | 30 | Free-choice challenge: the learner picks their own dated rows, actual values and predicted values and writes a summary line. No input is fixed. | A choice of fixed dated rows. |
+| averages | 36 | Free-choice challenge: the learner picks their own dated rows and values and writes a summary line. No input is fixed. | A choice of fixed dated rows. |
+| averages | 40 | Free-choice exit ticket: the learner picks their own list of at least twelve daily counts for all parts. No input is fixed. | A choice of fixed daily count list. |

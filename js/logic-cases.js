@@ -77698,6 +77698,346 @@ export const LOGIC_CASES = {
     "label": "two kept rows out of two"
    }
   ]
+ },
+ "averages:7": {
+  "cases": [
+   {
+    "set": {
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "spreads": [
+      4,
+      6,
+      5,
+      8,
+      7,
+      9,
+      6
+     ]
+    },
+    "expect": "points: 7\nsaved in memory: True\n",
+    "label": "seven points changes count"
+   },
+   {
+    "set": {
+     "days": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "spreads": [
+      2,
+      5,
+      3,
+      6
+     ]
+    },
+    "expect": "points: 4\nsaved in memory: True\n",
+    "label": "four points changes count"
+   }
+  ]
+ },
+ "averages:8": {
+  "cases": [
+   {
+    "set": {
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "gaps": [
+      5,
+      7,
+      6,
+      9,
+      8,
+      10,
+      9,
+      11
+     ]
+    },
+    "expect": "average points: 6\nsaved in memory: True\n",
+    "label": "eight days gives six average points"
+   },
+   {
+    "set": {
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "gaps": [
+      4,
+      6,
+      5,
+      7,
+      8
+     ]
+    },
+    "expect": "average points: 3\nsaved in memory: True\n",
+    "label": "five days gives three average points"
+   }
+  ]
+ },
+ "averages:31": {
+  "cases": [
+   {
+    "set": {
+     "shifts": [
+      10,
+      12,
+      9,
+      14,
+      11,
+      13,
+      16,
+      15,
+      12,
+      17
+     ]
+    },
+    "expect": "days: 10\nfirst: 10 last: 17\nlow: 9 high: 17\ntotal: 129\nlast 5: [13, 16, 15, 12, 17]\n",
+    "label": "ten new shifts change facts"
+   },
+   {
+    "set": {
+     "shifts": [
+      20,
+      22,
+      18,
+      24,
+      21,
+      23
+     ]
+    },
+    "expect": "days: 6\nfirst: 20 last: 23\nlow: 18 high: 24\ntotal: 128\nlast 5: [22, 18, 24, 21, 23]\n",
+    "label": "six new shifts change last five"
+   }
+  ]
+ },
+ "averages:32": {
+  "cases": [
+   {
+    "set": {
+     "counts": [
+      10,
+      12,
+      9,
+      14,
+      11,
+      13,
+      16,
+      15,
+      12,
+      17
+     ]
+    },
+    "expect": "missing: 6\nfirst full: 12.14\nlast: 14.0\nwarmup is None: True\n",
+    "label": "ten new counts change first and last"
+   },
+   {
+    "set": {
+     "counts": [
+      5,
+      7,
+      6,
+      8,
+      9,
+      10,
+      12,
+      11
+     ]
+    },
+    "expect": "missing: 6\nfirst full: 8.14\nlast: 9.0\nwarmup is None: True\n",
+    "label": "eight new counts change total window"
+   }
+  ]
+ },
+ "averages:33": {
+  "cases": [
+   {
+    "set": {
+     "counts": [
+      10,
+      12,
+      9,
+      14,
+      11,
+      13,
+      16,
+      15,
+      12,
+      17
+     ]
+    },
+    "expect": "last forecast: 12\navg forecast: 12.86\nactual: 17\navg missing: 7\nno leak: True\n",
+    "label": "ten new counts change forecasts"
+   },
+   {
+    "set": {
+     "counts": [
+      8,
+      10,
+      9,
+      12,
+      11,
+      13,
+      15,
+      14,
+      16,
+      18,
+      17,
+      19
+     ]
+    },
+    "expect": "last forecast: 17\navg forecast: 14.86\nactual: 19\navg missing: 7\nno leak: True\n",
+    "label": "twelve new counts change last forecast"
+   }
+  ]
+ },
+ "averages:35": {
+  "cases": [
+   {
+    "set": {
+     "counts": [
+      10,
+      12,
+      9,
+      14,
+      11,
+      13,
+      16,
+      15,
+      12,
+      17
+     ]
+    },
+    "expect": "lines: 3\n3-day points: 8\n7-day points: 4\nlast 7-day: 14.0\nsaved in memory: True\n",
+    "label": "ten new counts change point counts and last"
+   },
+   {
+    "set": {
+     "counts": [
+      5,
+      7,
+      6,
+      8,
+      9,
+      10,
+      12,
+      11,
+      13,
+      14,
+      15,
+      16
+     ]
+    },
+    "expect": "lines: 3\n3-day points: 10\n7-day points: 6\nlast 7-day: 13.0\nsaved in memory: True\n",
+    "label": "twelve new counts change chart facts"
+   }
+  ]
+ },
+ "averages:37": {
+  "cases": [
+   {
+    "set": {
+     "counts": [
+      10,
+      12,
+      9,
+      14,
+      11,
+      13,
+      16,
+      15,
+      12,
+      17
+     ]
+    },
+    "expect": "report\nday 7: actual 16 ma7 12.14 last 13 avg None\nday 8: actual 15 ma7 12.86 last 16 avg 12.14\nday 9: actual 12 ma7 12.86 last 15 avg 12.86\nday 10: actual 17 ma7 14.0 last 12 avg 12.86\nlast mae: 3.0\navg mae: 2.62\n",
+    "label": "ten new counts change report rows and mae"
+   },
+   {
+    "set": {
+     "counts": [
+      5,
+      7,
+      6,
+      8,
+      9,
+      10,
+      12,
+      11,
+      13,
+      14,
+      15,
+      16
+     ]
+    },
+    "expect": "report\nday 9: actual 13 ma7 9.86 last 11 avg 9.0\nday 10: actual 14 ma7 11.0 last 13 avg 9.86\nday 11: actual 15 ma7 12.0 last 14 avg 11.0\nday 12: actual 16 ma7 13.0 last 15 avg 12.0\nlast mae: 1.25\navg mae: 4.04\n",
+    "label": "twelve new counts change final rows"
+   }
+  ]
+ },
+ "averages:39": {
+  "cases": [
+   {
+    "set": {
+     "counts": [
+      10,
+      12,
+      9,
+      14,
+      11,
+      13,
+      16,
+      15,
+      12,
+      17
+     ]
+    },
+    "expect": "first: {'ma7 last': 14.0, 'last mae': 2.8, 'avg mae': 2.62, 'missing': 6, 'first full': 12.14}\nsecond: {'ma7 last': 14.0, 'last mae': 2.8, 'avg mae': 2.62, 'missing': 6, 'first full': 12.14}\nmatch: True\nkeys: ['avg mae', 'first full', 'last mae', 'ma7 last', 'missing']\n",
+    "label": "ten new counts change summary values"
+   },
+   {
+    "set": {
+     "counts": [
+      5,
+      7,
+      6,
+      8,
+      9,
+      10,
+      12,
+      11,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ]
+    },
+    "expect": "first: {'ma7 last': 14.86, 'last mae': 1.0, 'avg mae': 4.03, 'missing': 6, 'first full': 8.14}\nsecond: {'ma7 last': 14.86, 'last mae': 1.0, 'avg mae': 4.03, 'missing': 6, 'first full': 8.14}\nmatch: True\nkeys: ['avg mae', 'first full', 'last mae', 'ma7 last', 'missing']\n",
+    "label": "fourteen new counts change all keys"
+   }
+  ]
  }
 };
 
