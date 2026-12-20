@@ -38431,6 +38431,553 @@ export const LOGIC_CASES = {
    }
   ]
  },
+ "pandas:1": {
+  "cases": [
+   {
+    "set": {
+     "fruits": [
+      "pear",
+      "plum"
+     ],
+     "prices": [
+      7,
+      1
+     ]
+    },
+    "expect": "fruit price\n0 pear 7\n1 plum 1",
+    "label": "fruits = [pear, plum] and prices = [7, 1]"
+   }
+  ]
+ },
+ "pandas:3": {
+  "cases": [
+   {
+    "set": {
+     "values": [
+      2,
+      5,
+      8
+     ]
+    },
+    "expect": "0 2\n1 5\n2 8\ndtype: int64",
+    "label": "values = [2, 5, 8]"
+   }
+  ]
+ },
+ "pandas:4": {
+  "cases": [
+   {
+    "set": {
+     "cities": [
+      "Bath",
+      "Wells"
+     ],
+     "days": [
+      4,
+      2
+     ]
+    },
+    "expect": "city days\n0 Bath 4\n1 Wells 2\n['city', 'days']",
+    "label": "cities = [Bath, Wells] and days = [4, 2]"
+   }
+  ]
+ },
+ "pandas:5": {
+  "cases": [
+   {
+    "set": {
+     "teams": [
+      "a",
+      "b"
+     ],
+     "qtys": [
+      1,
+      2
+     ]
+    },
+    "expect": "team qty\n0 a 1\n1 b 2",
+    "label": "teams = [a, b] and qtys = [1, 2]"
+   }
+  ]
+ },
+ "pandas:6": {
+  "cases": [
+   {
+    "set": {
+     "stops": [
+      "x",
+      "y"
+     ],
+     "fares": [
+      1,
+      5
+     ],
+     "miles": [
+      7,
+      8,
+      9
+     ]
+    },
+    "expect": "table: stop fares\n0 x 1\n1 y 5\nraised: 0 7\n1 11\nName: fares, dtype: int64\nmiles: miles\n0 7\n1 8\n2 9",
+    "label": "stops = [x, y], fares = [1, 5] and miles = [7, 8, 9]"
+   }
+  ]
+ },
+ "pandas:7": {
+  "cases": [
+   {
+    "set": {
+     "pets": [
+      "fox",
+      "owl"
+     ],
+     "ages": [
+      1,
+      9
+     ]
+    },
+    "expect": "pet age\n0 fox 1\n1 owl 9",
+    "label": "pets = [fox, owl] and ages = [1, 9]"
+   }
+  ]
+ },
+ "pandas:8": {
+  "cases": [
+   {
+    "set": {
+     "names": [
+      "eve",
+      "fay"
+     ],
+     "scores": [
+      5,
+      6
+     ]
+    },
+    "expect": "name score\n0 eve 5\n1 fay 6",
+    "label": "names = [eve, fay] and scores = [5, 6]"
+   }
+  ]
+ },
+ "pandas:9": {
+  "cases": [
+   {
+    "set": {
+     "items": [
+      "a",
+      "b",
+      "c"
+     ],
+     "qtys": [
+      1,
+      2,
+      3
+     ]
+    },
+    "expect": "item qty\n1 b 2\n2 c 3",
+    "label": "items = [a, b, c] and qtys = [1, 2, 3]"
+   }
+  ]
+ },
+ "pandas:10": {
+  "cases": [
+   {
+    "set": {
+     "cities": [
+      "x",
+      "y"
+     ],
+     "days": [
+      1,
+      2
+     ],
+     "rain": [
+      3,
+      4
+     ]
+    },
+    "expect": "(2, 3)\n['city', 'days', 'rain']",
+    "label": "two cities with days and rain"
+   }
+  ]
+ },
+ "pandas:11": {
+  "cases": [
+   {
+    "set": {
+     "items": [
+      "a",
+      "b",
+      "c"
+     ],
+     "qtys": [
+      1,
+      2,
+      3
+     ],
+     "prices": [
+      1,
+      2,
+      3
+     ]
+    },
+    "expect": "item object\nqty int64\nprice int64\ndtype: object",
+    "label": "prices are whole numbers"
+   },
+   {
+    "set": {
+     "items": [
+      "a",
+      "b"
+     ],
+     "qtys": [
+      1.5,
+      2.5
+     ],
+     "prices": [
+      2,
+      3
+     ]
+    },
+    "expect": "item object\nqty float64\nprice int64\ndtype: object",
+    "label": "qtys are decimals"
+   }
+  ]
+ },
+ "pandas:12": {
+  "cases": [
+   {
+    "set": {
+     "roles": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ],
+     "shifts": [
+      1,
+      1,
+      2,
+      2
+     ]
+    },
+    "expect": "shape: (4, 2)\ncolumns: ['role', 'shifts']\nhead: role shifts\n0 a 1\n1 b 1\ntail: role shifts\n3 d 2\ntypes: role object\nshifts int64\ndtype: object",
+    "label": "roles = [a, b, c, d] and shifts = [1, 1, 2, 2]"
+   }
+  ]
+ },
+ "pandas:13": {
+  "cases": [
+   {
+    "set": {
+     "cities": [
+      "x",
+      "y"
+     ],
+     "days": [
+      7,
+      3
+     ]
+    },
+    "expect": "0 7\n1 3\nName: days, dtype: int64",
+    "label": "cities = [x, y] and days = [7, 3]"
+   }
+  ]
+ },
+ "pandas:14": {
+  "cases": [
+   {
+    "set": {
+     "names": [
+      "a",
+      "b"
+     ],
+     "teams": [
+      "p",
+      "q"
+     ],
+     "scores": [
+      1,
+      2
+     ]
+    },
+    "expect": "name score\n0 a 1\n1 b 2",
+    "label": "two rows with other names and scores"
+   }
+  ]
+ },
+ "pandas:15": {
+  "cases": [
+   {
+    "set": {
+     "cities": [
+      "A",
+      "B",
+      "C"
+     ],
+     "days": [
+      5,
+      6,
+      7
+     ]
+    },
+    "expect": "B\n7",
+    "label": "cities = [A, B, C] and days = [5, 6, 7]"
+   }
+  ]
+ },
+ "pandas:16": {
+  "cases": [
+   {
+    "set": {
+     "teams": [
+      "a",
+      "b",
+      "c"
+     ],
+     "scores": [
+      4,
+      5,
+      6
+     ],
+     "captains": [
+      "x",
+      "y",
+      "z"
+     ]
+    },
+    "expect": "4\nc",
+    "label": "other teams, scores and captains"
+   }
+  ]
+ },
+ "pandas:18": {
+  "cases": [
+   {
+    "set": {
+     "trails": [
+      "x",
+      "y",
+      "z"
+     ],
+     "kms": [
+      6,
+      1,
+      9
+     ],
+     "climbs": [
+      2,
+      3,
+      1
+     ],
+     "threshold": 5
+    },
+    "expect": "double: 0 12\n1 2\n2 18\nName: km, dtype: int64\nshort: trail climb\n0 x 2\n1 y 3\n2 z 1\nloc: z\niloc: 2\nlong: trail km climb\n0 x 6 2\n2 z 9 1",
+    "label": "trails = [x, y, z], kms = [6, 1, 9], climbs = [2, 3, 1] and threshold = 5"
+   }
+  ]
+ },
+ "pandas:22": {
+  "cases": [
+   {
+    "set": {
+     "items": [
+      "a",
+      "b"
+     ],
+     "qtys": [
+      5,
+      2
+     ],
+     "message": "by qty"
+    },
+    "expect": "item qty\n1 b 2\n0 a 5\nby qty",
+    "label": "items = [a, b], qtys = [5, 2] and message = \"by qty\""
+   }
+  ]
+ },
+ "pandas:24": {
+  "cases": [
+   {
+    "set": {
+     "crates": [
+      "w",
+      "x",
+      "y"
+     ],
+     "cups": [
+      5,
+      null,
+      3
+     ],
+     "costs": [
+      2,
+      4,
+      1
+     ],
+     "threshold": 3
+    },
+    "expect": "over: crate cups cost\n0 w 5.0 2\ntotal: 0 10.0\n1 NaN\n2 3.0\nName: total, dtype: float64\nsorted: 2 y\n0 w\n1 x\nName: crate, dtype: object\nmissing: crate 0\ncups 1\ncost 0\ntotal 1\ndtype: int64",
+    "label": "three crates with one missing cup and threshold = 3"
+   }
+  ]
+ },
+ "pandas:30": {
+  "cases": [
+   {
+    "set": {
+     "docks": [
+      "a",
+      "b",
+      "a",
+      "c"
+     ],
+     "items": [
+      "x",
+      "y",
+      "z",
+      "w"
+     ],
+     "loads": [
+      5,
+      1,
+      null,
+      2
+     ]
+    },
+    "expect": "counts: {'a': 2, 'b': 1, 'c': 1}\ntotal: dock\na 5.0\nb 1.0\nc 2.0\nName: load, dtype: float64\nfilled: [5.0, 1.0, 0.0, 2.0]\ndropped: [5.0, 1.0, 2.0]",
+    "label": "four docks with one missing load"
+   }
+  ]
+ },
+ "pandas:35": {
+  "cases": [
+   {
+    "set": {
+     "sites": [
+      "x",
+      "y",
+      "y"
+     ],
+     "boxes": [
+      3,
+      7,
+      1
+     ],
+     "hub_sites": [
+      "y",
+      "x"
+     ],
+     "towns": [
+      "east",
+      "west"
+     ]
+    },
+    "expect": "agg: sum min\nsite\nx 3 3\ny 8 1\ntotals: sum 11\ncount 3\nName: boxes, dtype: int64\nsummary: boxes\ncount 3.000000\nmean 3.666667\nstd 3.055050\nmin 1.000000\n25% 2.000000\n50% 3.000000\n75% 5.000000\nmax 7.000000\nmerged: site boxes town\n0 x 3 west\n1 y 7 east\n2 y 1 east",
+    "label": "sites = [x, y, y], boxes = [3, 7, 1] and hubs for y and x"
+   }
+  ]
+ },
+ "pandas:38": {
+  "cases": [
+   {
+    "set": {
+     "items": [
+      "pear",
+      "plum"
+     ],
+     "qtys": [
+      7,
+      1
+     ]
+    },
+    "expect": "item,qty\npear,7\nplum,1",
+    "label": "items = [pear, plum] and qtys = [7, 1]"
+   }
+  ]
+ },
+ "pandas:39": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      [
+       "a",
+       1
+      ],
+      [
+       "b",
+       2
+      ],
+      [
+       "a",
+       3
+      ]
+     ],
+     "label": "group check"
+    },
+    "expect": "group check\ntotals: snack\na 4\nb 2\nName: count, dtype: int64\nmean: 2.0",
+    "label": "rows a/b/a and label = group check"
+   },
+   {
+    "set": {
+     "rows": [
+      [
+       "x",
+       4
+      ],
+      [
+       "y",
+       1
+      ],
+      [
+       "x",
+       1
+      ],
+      [
+       "y",
+       2
+      ]
+     ],
+     "label": "check:"
+    },
+    "expect": "check:\ntotals: snack\nx 5\ny 3\nName: count, dtype: int64\nmean: 2.0",
+    "label": "four rows and label = check:"
+   }
+  ]
+ },
+ "pandas:40": {
+  "cases": [
+   {
+    "set": {
+     "names": [
+      "p",
+      "q",
+      "r",
+      "s",
+      "t"
+     ],
+     "zones": [
+      "e",
+      "w",
+      "e",
+      "w",
+      "e"
+     ],
+     "units": [
+      9,
+      2,
+      4,
+      8,
+      6
+     ],
+     "threshold": 5
+    },
+    "expect": "over: name zone units\n0 p e 9\n3 s w 8\n4 t e 6\ntotals: zone\ne 19\nw 10\nName: units, dtype: int64\nmean: 5.8\nsorted: 0 p\n3 s\n4 t\n2 r\n1 q\nName: name, dtype: object\nzones: [('e', 3), ('w', 2)]",
+    "label": "five rows, zones e/w and threshold = 5"
+   }
+  ]
+ },
  "plots:2": {
   "cases": [
    {

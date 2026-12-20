@@ -27,13 +27,13 @@ export const PANDAS_ITEMS = [
       "output": "  name  score\n0  Ada     10\n1  Ben     20",
       "tip": "The numbers down the left are row labels. Pandas calls them the index."
     },
-    "task": "Make a table {{v:ledger}} with {{fn:pd.DataFrame}} and columns {{s:\"fruit\"}} and {{s:\"price\"}}. Use rows {{s:\"apricot\"}} with price {{n:2}}, {{s:\"nectarine\"}} with price {{n:5}}, and {{s:\"quince\"}} with price {{n:3}}, then print the table.\nThe output is:\n{{out:fruit price\n0 apricot 2\n1 nectarine 5\n2 quince 3}}",
+    "task": "Set {{v:fruits}} = [{{s:\"apricot\"}}, {{s:\"nectarine\"}}, {{s:\"quince\"}}] and {{v:prices}} = [{{n:2}}, {{n:5}}, {{n:3}}]. Make ledger with pd.DataFrame and columns \"fruit\" and \"price\" from fruits and prices, then print ledger.",
     "expected": "fruit price\n0 apricot 2\n1 nectarine 5\n2 quince 3",
     "require": {
-      "re": /import\s+pandas\s+as\s+pd[\s\S]*ledger\s*=\s*pd\.DataFrame\s*\([\s\S]*["']fruit["'][\s\S]*["']apricot["'][\s\S]*print\(\s*ledger\s*\)/,
-      "message": "Make ledger with pd.DataFrame from the fruit and price lists, then print(ledger).",
+      "re": /(?=[\s\S]*\bfruits\s*=\s*\[)(?=[\s\S]*\bprices\s*=\s*\[)(?=[\s\S]*\bledger\s*=\s*pd\.DataFrame\s*\()(?=[\s\S]*["']fruit["'])(?=[\s\S]*["']price["'])(?=[\s\S]*print\s*\(\s*ledger\s*\))/,
+      "message": "Set fruits and prices, make ledger with pd.DataFrame columns \"fruit\" and \"price\", then print ledger."
     },
-    "hint": "import pandas as pd, then ledger = pd.DataFrame({\"fruit\": [\"apricot\", \"nectarine\", \"quince\"], \"price\": [2, 5, 3]}) and print(ledger)."
+    "hint": "Make ledger = pd.DataFrame({\"fruit\": fruits, \"price\": prices}), then print(ledger)."
   },
   {
     "id": 2,
@@ -85,13 +85,13 @@ export const PANDAS_ITEMS = [
       "output": "0    10\n1    20\n2    30\ndtype: int64",
       "tip": "Name a Series with name=\"score\" to see the name in the printout."
     },
-    "task": "Make a Series {{v:register}} with {{fn:pd.Series}} from [{{n:7}}, {{n:1}}, {{n:9}}, {{n:4}}]. Print the Series to show each value next to its label.\nThe output is:\n{{out:0 7\n1 1\n2 9\n3 4\ndtype: int64}}",
+    "task": "Set {{v:values}} = [{{n:7}}, {{n:1}}, {{n:9}}, {{n:4}}]. Make register with pd.Series(values) and print register.",
     "expected": "0 7\n1 1\n2 9\n3 4\ndtype: int64",
     "require": {
-      "re": /register\s*=\s*pd\.Series\s*\(\s*\[\s*7\s*,\s*1\s*,\s*9\s*,\s*4\s*\]\s*\)[\s\S]*print\(\s*register\s*\)/,
-      "message": "Make register with pd.Series from the four values, then print(register).",
+      "re": /(?=[\s\S]*\bvalues\s*=\s*\[)(?=[\s\S]*\bregister\s*=\s*pd\.Series\s*\(\s*values\s*\))(?=[\s\S]*print\s*\(\s*register\s*\))/,
+      "message": "Set values, make register with pd.Series(values), and print register."
     },
-    "hint": "register = pd.Series([7, 1, 9, 4]), then print(register)."
+    "hint": "Set values, then register = pd.Series(values) and print(register)."
   },
   {
     "id": 4,
@@ -114,13 +114,13 @@ export const PANDAS_ITEMS = [
       "output": "  name  score\n0  Ada     10\n1  Ben     20\n2   Cy     30\n['name', 'score']",
       "tip": "Every list must have the same length. One value per row."
     },
-    "task": "Make {{v:catalog}} with {{fn:pd.DataFrame}} and columns {{s:\"city\"}} and {{s:\"days\"}} from the lists [{{s:\"Bristol\"}}, {{s:\"Ely\"}}] and [{{n:3}}, {{n:5}}]. Print the table, then print the column names as a list with {{fn:list}} on {{fn:df.columns}}.\nThe output is:\n{{out:city days\n0 Bristol 3\n1 Ely 5\n['city', 'days']}}",
+    "task": "Set {{v:cities}} = [{{s:\"Bristol\"}}, {{s:\"Ely\"}}] and {{v:days}} = [{{n:3}}, {{n:5}}]. Make catalog with pd.DataFrame and columns \"city\" and \"days\" from cities and days. Print catalog, then print list(catalog.columns).",
     "expected": "city days\n0 Bristol 3\n1 Ely 5\n['city', 'days']",
     "require": {
-      "re": /catalog\s*=\s*pd\.DataFrame\s*\([\s\S]*["']city["'][\s\S]*["']Bristol["'][\s\S]*print\(\s*catalog\s*\)[\s\S]*list\(\s*catalog\.columns\s*\)/,
-      "message": "Make catalog with pd.DataFrame from the two lists, print(catalog), then print(list(catalog.columns)).",
+      "re": /(?=[\s\S]*\bcities\s*=\s*\[)(?=[\s\S]*\bdays\s*=\s*\[)(?=[\s\S]*\bcatalog\s*=\s*pd\.DataFrame\s*\()(?=[\s\S]*print\s*\(\s*catalog\s*\))(?=[\s\S]*list\s*\(\s*catalog\.columns\s*\))/,
+      "message": "Set cities and days, make catalog with pd.DataFrame, print it, then print list(catalog.columns)."
     },
-    "hint": "catalog = pd.DataFrame({\"city\": [\"Bristol\", \"Ely\"], \"days\": [3, 5]}), then print(catalog) and print(list(catalog.columns))."
+    "hint": "Make catalog = pd.DataFrame({\"city\": cities, \"days\": days}), then print(catalog) and print(list(catalog.columns))."
   },
   {
     "id": 5,
@@ -143,26 +143,26 @@ export const PANDAS_ITEMS = [
       "output": "  name  score\n0  Ada     10\n1  Ben     20",
       "tip": "In a CSV file, commas separate the columns and each new line starts a new row."
     },
-    "task": "Make CSV text with header {{s:\"team,qty\"}} and rows {{s:\"x\"}},{{n:4}}, {{s:\"x\"}},{{n:9}} and {{s:\"y\"}},{{n:2}}. Read it with {{fn:io.StringIO}} and {{fn:pd.read_csv}}, then print the table.\nThe output is:\n{{out:team qty\n0 x 4\n1 x 9\n2 y 2}}",
+    "task": "Set {{v:teams}} = [{{s:\"x\"}}, {{s:\"x\"}}, {{s:\"y\"}}] and {{v:qtys}} = [{{n:4}}, {{n:9}}, {{n:2}}]. Make CSV text with header \"team,qty\" and one line per team and qty pair. Read it with io.StringIO and pd.read_csv, then print the table.",
     "expected": "team qty\n0 x 4\n1 x 9\n2 y 2",
     "require": {
-      "re": /StringIO\s*\([\s\S]*team,qty[\s\S]*x,4[\s\S]*read_csv\s*\([\s\S]*print\s*\(/,
-      "message": "Put the CSV text in io.StringIO, read it with pd.read_csv, then print the table.",
+      "re": /(?=[\s\S]*\bteams\s*=\s*\[)(?=[\s\S]*\bqtys\s*=\s*\[)(?=[\s\S]*StringIO\s*\()(?=[\s\S]*team,qty)(?=[\s\S]*read_csv\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Set teams and qtys, build CSV text with header team,qty, read it with io.StringIO and pd.read_csv, and print the table."
     },
-    "hint": "import io and pandas as pd, put team,qty and the three rows in a string, read it with pd.read_csv(io.StringIO(text)), then print(df)."
+    "hint": "Build the CSV text from teams and qtys, read it with pd.read_csv(io.StringIO(text)), then print the table."
   },
   {
     "id": 6,
     "kind": "challenge",
     "title": "stop fares and miles csv",
     "intro": "No new words. Your own stop table and a small CSV from text.",
-    "task": "Make {{v:table}} with {{fn:pd.DataFrame}} and columns {{s:\"stop\"}} and {{s:\"fares\"}} from at least three rows of your own stop words and whole-number fares. Print the table after {{s:\"table:\"}}, then print the {{s:\"fares\"}} column with {{n:6}} added after {{s:\"raised:\"}}. Then read CSV text with header {{s:\"miles\"}} and a few rows of your own whole numbers using {{fn:io.StringIO}} and {{fn:pd.read_csv}}, and print the table after {{s:\"miles:\"}}. Pick your own stops, fares and miles.",
-    "expected": "",
+    "task": "Set {{v:stops}} = [{{s:\"a\"}}, {{s:\"b\"}}, {{s:\"c\"}}], {{v:fares}} = [{{n:2}}, {{n:4}}, {{n:3}}], and {{v:miles}} = [{{n:10}}, {{n:20}}]. Make table with pd.DataFrame columns \"stop\" and \"fares\" from stops and fares. Print table after {{s:\"table:\"}}, then print the \"fares\" column with 6 added after {{s:\"raised:\"}}. Then make CSV text with header \"miles\" and one row for each number in miles, read it with io.StringIO and pd.read_csv, and print the table after {{s:\"miles:\"}}.",
+    "expected": "table: stop fares\n0 a 2\n1 b 4\n2 c 3\nraised: 0 8\n1 10\n2 9\nName: fares, dtype: int64\nmiles: miles\n0 10\n1 20",
     "require": {
-      "re": /(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*read_csv\s*\()(?=[\s\S]*StringIO\s*\()(?=[\s\S]*\[\s*["']fares["']\s*\]\s*\+\s*6\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Use pd.DataFrame, io.StringIO and pd.read_csv, and print the fares column with 6 added.",
+      "re": /(?=[\s\S]*\bstops\s*=\s*\[)(?=[\s\S]*\bfares\s*=\s*\[)(?=[\s\S]*\bmiles\s*=\s*\[)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*\[["']fares["']\]\s*\+\s*6)(?=[\s\S]*StringIO\s*\()(?=[\s\S]*read_csv\s*\()(?=[\s\S]*table:)(?=[\s\S]*raised:)(?=[\s\S]*miles:)(?=[\s\S]*print\s*\()/,
+      "message": "Set stops, fares and miles, use pd.DataFrame, StringIO and pd.read_csv, print table:, raised: and miles:."
     },
-    "open": true
+    "hint": "Build table from stops and fares, print table and table[\"fares\"] + 6, then read the miles CSV text with io.StringIO and pd.read_csv."
   },
   {
     "id": 7,
@@ -185,13 +185,13 @@ export const PANDAS_ITEMS = [
       "output": "  name  score\n0  Ada     10\n1  Ben     20",
       "tip": "In this app files live in memory while the page is open. Write the file in the same run before you read it."
     },
-    "task": "Write a CSV file called {{s:\"pets.csv\"}} with header {{s:\"pet\"}},{{s:\"age\"}} and rows {{s:\"cat\"}}/{{n:3}} and {{s:\"dog\"}}/{{n:5}}. Read it with {{fn:pd.read_csv}} and print the table.\nThe output is:\n{{out:pet age\n0 cat 3\n1 dog 5}}",
+    "task": "Set {{v:pets}} = [{{s:\"cat\"}}, {{s:\"dog\"}}] and {{v:ages}} = [{{n:3}}, {{n:5}}]. Write {{s:\"pets.csv\"}} with header \"pet,age\" and one row per pet and age pair. Read it with pd.read_csv and print the table.",
     "expected": "pet age\n0 cat 3\n1 dog 5",
     "require": {
-      "re": /pets\.csv[\s\S]*pet,age[\s\S]*cat,3[\s\S]*dog,5[\s\S]*read_csv\s*\(\s*["']pets\.csv["']\s*\)/,
-      "message": "Write pets.csv with the header and rows, then read it with pd.read_csv(\"pets.csv\") and print it.",
+      "re": /(?=[\s\S]*\bpets\s*=\s*\[)(?=[\s\S]*\bages\s*=\s*\[)(?=[\s\S]*pets\.csv)(?=[\s\S]*pet,age)(?=[\s\S]*read_csv\s*\(\s*["']pets\.csv["']\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Set pets and ages, write pets.csv with header pet,age, read it with pd.read_csv, and print the table."
     },
-    "hint": "Write pet,age and the two rows to pets.csv, then print(pd.read_csv(\"pets.csv\"))."
+    "hint": "Write pet,age and one row per pet and age to pets.csv, then print(pd.read_csv(\"pets.csv\"))."
   },
   {
     "id": 8,
@@ -214,13 +214,13 @@ export const PANDAS_ITEMS = [
       "output": "   fruit  qty\n0  nectarine    4\n1   peach    6",
       "tip": "df.head() with empty brackets shows 5 rows."
     },
-    "task": "Make {{v:inventory}} with {{fn:pd.DataFrame}} and columns {{s:\"name\"}} and {{s:\"score\"}} from rows {{s:\"Ada\"}}/{{n:11}}, {{s:\"Ben\"}}/{{n:22}}, {{s:\"Cy\"}}/{{n:33}} and {{s:\"Dee\"}}/{{n:44}}. Print the first {{n:2}} rows with {{fn:df.head}}.\nThe output is:\n{{out:name score\n0 ada 11\n1 ben 22}}",
+    "task": "Set {{v:names}} = [{{s:\"ada\"}}, {{s:\"ben\"}}, {{s:\"cy\"}}, {{s:\"dee\"}}] and {{v:scores}} = [{{n:11}}, {{n:22}}, {{n:33}}, {{n:44}}]. Make inventory with pd.DataFrame columns \"name\" and \"score\" from names and scores. Print the first 2 rows with inventory.head(2).",
     "expected": "name score\n0 ada 11\n1 ben 22",
     "require": {
-      "re": /inventory\s*=\s*pd\.DataFrame\s*\([\s\S]*Ada[\s\S]*print\(\s*inventory\.head\s*\(\s*2\s*\)\s*\)/,
-      "message": "Make inventory, then print(inventory.head(2)).",
+      "re": /(?=[\s\S]*\bnames\s*=\s*\[)(?=[\s\S]*\bscores\s*=\s*\[)(?=[\s\S]*\binventory\s*=\s*pd\.DataFrame\s*\()(?=[\s\S]*inventory\.head\s*\(\s*2\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Set names and scores, make inventory with pd.DataFrame, and print inventory.head(2)."
     },
-    "hint": "Make the table, then print(inventory.head(2))."
+    "hint": "Make inventory from names and scores, then print(inventory.head(2))."
   },
   {
     "id": 9,
@@ -243,13 +243,13 @@ export const PANDAS_ITEMS = [
       "output": "  fruit  qty\n2  nectarine    2\n3  kiwi    8",
       "tip": "The row labels stay with their rows. tail does not renumber them."
     },
-    "task": "Make {{v:stock}} with {{fn:pd.DataFrame}} and columns {{s:\"item\"}} and {{s:\"qty\"}} from rows {{s:\"peach\"}}/{{n:5}}, {{s:\"cherry\"}}/{{n:7}}, {{s:\"nectarine\"}}/{{n:2}} and {{s:\"kiwi\"}}/{{n:9}}. Print the last {{n:2}} rows with {{fn:df.tail}}.\nThe output is:\n{{out:item qty\n2 nectarine 2\n3 kiwi 9}}",
+    "task": "Set {{v:items}} = [{{s:\"peach\"}}, {{s:\"cherry\"}}, {{s:\"nectarine\"}}, {{s:\"kiwi\"}}] and {{v:qtys}} = [{{n:4}}, {{n:6}}, {{n:2}}, {{n:9}}]. Make stock with pd.DataFrame columns \"item\" and \"qty\" from items and qtys. Print the last 2 rows with stock.tail(2).",
     "expected": "item qty\n2 nectarine 2\n3 kiwi 9",
     "require": {
-      "re": /stock\s*=\s*pd\.DataFrame\s*\([\s\S]*peach[\s\S]*print\(\s*stock\.tail\s*\(\s*2\s*\)\s*\)/,
-      "message": "Make stock, then print(stock.tail(2)).",
+      "re": /(?=[\s\S]*\bitems\s*=\s*\[)(?=[\s\S]*\bqtys\s*=\s*\[)(?=[\s\S]*\bstock\s*=\s*pd\.DataFrame\s*\()(?=[\s\S]*stock\.tail\s*\(\s*2\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Set items and qtys, make stock with pd.DataFrame, and print stock.tail(2)."
     },
-    "hint": "Make the table, then print(stock.tail(2))."
+    "hint": "Make stock from items and qtys, then print(stock.tail(2))."
   },
   {
     "id": 10,
@@ -272,13 +272,13 @@ export const PANDAS_ITEMS = [
       "output": "(3, 3)\n['fruit', 'qty', 'price']",
       "tip": "shape is (rows, columns), not (columns, rows)."
     },
-    "task": "Make {{v:readings}} with {{fn:pd.DataFrame}} and columns {{s:\"city\"}}, {{s:\"days\"}} and {{s:\"rain\"}} from rows {{s:\"Norwich\"}}/{{n:2}}/{{n:5}}, {{s:\"Wells\"}}/{{n:4}}/{{n:1}} and {{s:\"Bath\"}}/{{n:1}}/{{n:3}}. Print {{v:readings}}.shape, then the column names as a list.\nThe output is:\n{{out:(3, 3)\n['city', 'days', 'rain']}}",
+    "task": "Set {{v:cities}} = [{{s:\"Norwich\"}}, {{s:\"Wells\"}}, {{s:\"Bath\"}}], {{v:days}} = [{{n:2}}, {{n:4}}, {{n:1}}], and {{v:rain}} = [{{n:5}}, {{n:1}}, {{n:3}}]. Make readings with pd.DataFrame columns \"city\", \"days\" and \"rain\" from cities, days and rain. Print readings.shape, then print list(readings.columns).",
     "expected": "(3, 3)\n['city', 'days', 'rain']",
     "require": {
-      "re": /readings\s*=\s*pd\.DataFrame\s*\([\s\S]*Norwich[\s\S]*readings\.shape[\s\S]*list\(\s*readings\.columns\s*\)/,
-      "message": "Make readings, then print(readings.shape) and print(list(readings.columns)).",
+      "re": /(?=[\s\S]*\bcities\s*=\s*\[)(?=[\s\S]*\bdays\s*=\s*\[)(?=[\s\S]*\brain\s*=\s*\[)(?=[\s\S]*\breadings\s*=\s*pd\.DataFrame\s*\()(?=[\s\S]*readings\.shape)(?=[\s\S]*list\s*\(\s*readings\.columns\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Set cities, days and rain, make readings, then print readings.shape and list(readings.columns)."
     },
-    "hint": "Make the table, then print(readings.shape) and print(list(readings.columns))."
+    "hint": "Make readings, then print(readings.shape) and print(list(readings.columns))."
   },
   {
     "id": 11,
@@ -301,26 +301,26 @@ export const PANDAS_ITEMS = [
       "output": "name      object\nscore      int64\nrate     float64\ndtype: object",
       "tip": "Text is object. Whole numbers are int64. Decimals are float64."
     },
-    "task": "Make {{v:measurements}} with {{fn:pd.DataFrame}} and columns {{s:\"item\"}}, {{s:\"qty\"}} and {{s:\"price\"}} from rows {{s:\"damson\"}}/{{n:2}}/{{n:1.5}} and {{s:\"greengage\"}}/{{n:5}}/{{n:2.5}}. Print {{v:measurements}}.dtypes.\nThe output is:\n{{out:item object\nqty int64\nprice float64\ndtype: object}}",
+    "task": "Set {{v:items}} = [{{s:\"damson\"}}, {{s:\"greengage\"}}], {{v:qtys}} = [{{n:2}}, {{n:5}}], and {{v:prices}} = [{{n:1.5}}, {{n:2.5}}]. Make measurements with pd.DataFrame columns \"item\", \"qty\" and \"price\" from items, qtys and prices. Print measurements.dtypes.",
     "expected": "item object\nqty int64\nprice float64\ndtype: object",
     "require": {
-      "re": /measurements\s*=\s*pd\.DataFrame\s*\([\s\S]*damson[\s\S]*print\(\s*measurements\.dtypes\s*\)/,
-      "message": "Make measurements with the two rows, then print(measurements.dtypes).",
+      "re": /(?=[\s\S]*\bitems\s*=\s*\[)(?=[\s\S]*\bqtys\s*=\s*\[)(?=[\s\S]*\bprices\s*=\s*\[)(?=[\s\S]*\bmeasurements\s*=\s*pd\.DataFrame\s*\()(?=[\s\S]*measurements\.dtypes)(?=[\s\S]*print\s*\()/,
+      "message": "Set items, qtys and prices, make measurements with pd.DataFrame, and print measurements.dtypes."
     },
-    "hint": "Make the table with two rows, then print(measurements.dtypes)."
+    "hint": "Make measurements from items, qtys and prices, then print(measurements.dtypes)."
   },
   {
     "id": 12,
     "kind": "challenge",
     "title": "crew csv shape and tail",
     "intro": "No new words. Your own crew CSV with shape, head, tail and types.",
-    "task": "Write {{s:\"crew.csv\"}} with header {{s:\"role\"}},{{s:\"shifts\"}} and at least four rows of your own role words and whole-number shifts. Read it with {{fn:pd.read_csv}}, then print the shape after {{s:\"shape:\"}}, the column names as a list after {{s:\"columns:\"}}, the first {{n:2}} rows with {{fn:df.head}} after {{s:\"head:\"}}, the last row with {{fn:df.tail}} after {{s:\"tail:\"}}, and the column types with {{fn:df.dtypes}} after {{s:\"types:\"}}. Pick your own roles and shifts.",
-    "expected": "",
+    "task": "Set {{v:roles}} = [{{s:\"guide\"}}, {{s:\"cook\"}}, {{s:\"clerk\"}}, {{s:\"guard\"}}] and {{v:shifts}} = [{{n:2}}, {{n:5}}, {{n:3}}, {{n:4}}]. Write {{s:\"crew.csv\"}} with header \"role,shifts\" and one row per role and shift pair. Read it with pd.read_csv, then print shape after {{s:\"shape:\"}}, column names as a list after {{s:\"columns:\"}}, first 2 rows with df.head after {{s:\"head:\"}}, the last row with df.tail after {{s:\"tail:\"}}, and column types with df.dtypes after {{s:\"types:\"}}.",
+    "expected": "shape: (4, 2)\ncolumns: ['role', 'shifts']\nhead: role shifts\n0 guide 2\n1 cook 5\ntail: role shifts\n3 guard 4\ntypes: role object\nshifts int64\ndtype: object",
     "require": {
-      "re": /(?=[\s\S]*crew\.csv)(?=[\s\S]*read_csv\s*\()(?=[\s\S]*\.shape)(?=[\s\S]*list\s*\([^)]*\.columns\s*\))(?=[\s\S]*\.head\s*\([^)]*\))(?=[\s\S]*\.tail\s*\([^)]*\))(?=[\s\S]*\.dtypes\b)(?=[\s\S]*print\s*\()/,
-      "message": "Use crew.csv with read_csv, then .shape, columns, .head(), .tail() and .dtypes.",
+      "re": /(?=[\s\S]*\broles\s*=\s*\[)(?=[\s\S]*\bshifts\s*=\s*\[)(?=[\s\S]*crew\.csv)(?=[\s\S]*read_csv\s*\()(?=[\s\S]*\.shape)(?=[\s\S]*list\s*\([^)]*\.columns\s*\))(?=[\s\S]*\.head\s*\(\s*2\s*\))(?=[\s\S]*\.tail\s*\(\s*1\s*\))(?=[\s\S]*\.dtypes\b)(?=[\s\S]*shape:)(?=[\s\S]*columns:)(?=[\s\S]*head:)(?=[\s\S]*tail:)(?=[\s\S]*types:)(?=[\s\S]*print\s*\()/,
+      "message": "Set roles and shifts, write and read crew.csv, then print shape:, columns:, head:, tail: and types: with .shape, .columns, .head, .tail and .dtypes."
     },
-    "open": true
+    "hint": "Write crew.csv from roles and shifts, read it with pd.read_csv, then print shape, columns, head(2), tail(1) and dtypes with their labels."
   },
   {
     "id": 13,
@@ -343,13 +343,13 @@ export const PANDAS_ITEMS = [
       "output": "0    4\n1    6\n2    2\nName: qty, dtype: int64",
       "tip": "df[\"qty\"] gives a Series. df[[\"qty\"]] with two brackets gives a DataFrame."
     },
-    "task": "Make {{v:bookings}} with {{fn:pd.DataFrame}} and columns {{s:\"city\"}} and {{s:\"days\"}} from rows {{s:\"Exeter\"}}/{{n:2}}, {{s:\"Ripon\"}}/{{n:4}} and {{s:\"Bath\"}}/{{n:1}}. Print only the {{s:\"days\"}} column.\nThe output is:\n{{out:0 2\n1 4\n2 1\nname: days, dtype: int64}}",
-    "expected": "0 2\n1 4\n2 1\nname: days, dtype: int64",
+    "task": "Set {{v:cities}} = [{{s:\"Exeter\"}}, {{s:\"Ripon\"}}, {{s:\"Bath\"}}] and {{v:days}} = [{{n:2}}, {{n:4}}, {{n:1}}]. Make bookings with pd.DataFrame columns \"city\" and \"days\" from cities and days. Print only the \"days\" column with bookings[\"days\"].",
+    "expected": "0 2\n1 4\n2 1\nName: days, dtype: int64",
     "require": {
-      "re": /bookings\s*=\s*pd\.DataFrame\s*\([\s\S]*bookings(?:\[["']days["']\]|\.days)/,
-      "message": "Make bookings, then print only the days column with bookings[\"days\"].",
+      "re": /(?=[\s\S]*\bcities\s*=\s*\[)(?=[\s\S]*\bdays\s*=\s*\[)(?=[\s\S]*\bbookings\s*=\s*pd\.DataFrame\s*\()(?=[\s\S]*bookings\s*\[\s*["']days["']\s*\])(?=[\s\S]*print\s*\()/,
+      "message": "Set cities and days, make bookings, then print only bookings[\"days\"]."
     },
-    "hint": "Make the table, then print(bookings[\"days\"])."
+    "hint": "Make bookings, then print(bookings[\"days\"])."
   },
   {
     "id": 14,
@@ -372,13 +372,13 @@ export const PANDAS_ITEMS = [
       "output": "   fruit  qty\n0  loquat    4\n1   lychee    6",
       "tip": "df[\"qty\"] is a Series. df[[\"qty\"]] is a one-column DataFrame."
     },
-    "task": "Make {{v:tickets}} with {{fn:pd.DataFrame}} and columns {{s:\"name\"}}, {{s:\"team\"}} and {{s:\"score\"}} from rows {{s:\"Ada\"}}/{{s:\"x\"}}/{{n:10}}, {{s:\"Ben\"}}/{{s:\"y\"}}/{{n:20}} and {{s:\"Cy\"}}/{{s:\"x\"}}/{{n:30}}. Print a table with only the {{s:\"name\"}} and {{s:\"score\"}} columns.\nThe output is:\n{{out:name score\n0 ada 10\n1 ben 20\n2 cy 30}}",
+    "task": "Set {{v:names}} = [{{s:\"ada\"}}, {{s:\"ben\"}}, {{s:\"cy\"}}], {{v:teams}} = [{{s:\"x\"}}, {{s:\"y\"}}, {{s:\"x\"}}], and {{v:scores}} = [{{n:10}}, {{n:20}}, {{n:30}}]. Make tickets with pd.DataFrame columns \"name\", \"team\" and \"score\" from names, teams and scores. Print a table with only the \"name\" and \"score\" columns.",
     "expected": "name score\n0 ada 10\n1 ben 20\n2 cy 30",
     "require": {
-      "re": /tickets\s*=\s*pd\.DataFrame\s*\([\s\S]*print\(\s*tickets\s*\[\s*\[\s*["']name["']\s*,\s*["']score["']\s*\]\s*\]\s*\)/,
-      "message": "Make tickets, then print(tickets[[\"name\", \"score\"]]).",
+      "re": /(?=[\s\S]*\bnames\s*=\s*\[)(?=[\s\S]*\bteams\s*=\s*\[)(?=[\s\S]*\bscores\s*=\s*\[)(?=[\s\S]*\btickets\s*=\s*pd\.DataFrame\s*\()(?=[\s\S]*tickets\s*\[\s*\[\s*["']name["']\s*,\s*["']score["']\s*\]\s*\])(?=[\s\S]*print\s*\()/,
+      "message": "Set names, teams and scores, make tickets, then print(tickets[[\"name\", \"score\"]])."
     },
-    "hint": "print(tickets[[\"name\", \"score\"]])."
+    "hint": "Make tickets, then print(tickets[[\"name\", \"score\"]])."
   },
   {
     "id": 15,
@@ -401,13 +401,13 @@ export const PANDAS_ITEMS = [
       "output": "Ben\n10",
       "tip": "The row labels start at 0 here. loc uses the label as it appears in the left column."
     },
-    "task": "Make {{v:trades}} with {{fn:pd.DataFrame}} and columns {{s:\"city\"}} and {{s:\"days\"}} from rows {{s:\"Durham\"}}/{{n:2}}, {{s:\"Truro\"}}/{{n:4}} and {{s:\"Bath\"}}/{{n:1}}. Print the {{s:\"city\"}} value at label {{n:1}} with {{fn:df.loc}}, then the {{s:\"days\"}} value at label {{n:2}}.\nThe output is:\n{{out:Truro\n1}}",
+    "task": "Set {{v:cities}} = [{{s:\"Durham\"}}, {{s:\"Truro\"}}, {{s:\"Bath\"}}] and {{v:days}} = [{{n:2}}, {{n:4}}, {{n:1}}]. Make trades with pd.DataFrame columns \"city\" and \"days\" from cities and days. Print trades.loc[1, \"city\"], then print trades.loc[2, \"days\"].",
     "expected": "Truro\n1",
     "require": {
-      "re": /trades\s*=\s*pd\.DataFrame\s*\([\s\S]*trades\.loc\s*\[\s*1\s*,\s*["']city["']\s*\][\s\S]*trades\.loc\s*\[\s*2\s*,\s*["']days["']\s*\]/,
-      "message": "Use trades.loc[1, \"city\"] and trades.loc[2, \"days\"].",
+      "re": /(?=[\s\S]*\bcities\s*=\s*\[)(?=[\s\S]*\bdays\s*=\s*\[)(?=[\s\S]*\btrades\s*=\s*pd\.DataFrame\s*\()(?=[\s\S]*trades\.loc\s*\[\s*1\s*,\s*["']city["']\s*\])(?=[\s\S]*trades\.loc\s*\[\s*2\s*,\s*["']days["']\s*\])(?=[\s\S]*print\s*\()/,
+      "message": "Set cities and days, make trades, then print trades.loc[1, \"city\"] and trades.loc[2, \"days\"]."
     },
-    "hint": "Print(trades.loc[1, \"city\"]) and print(trades.loc[2, \"days\"])."
+    "hint": "Make trades, then print(trades.loc[1, \"city\"]) and print(trades.loc[2, \"days\"])."
   },
   {
     "id": 16,
@@ -430,13 +430,13 @@ export const PANDAS_ITEMS = [
       "output": "Ben\n30",
       "tip": "loc uses the row label. iloc uses the position, even if the labels are different."
     },
-    "task": "Make {{v:invoices}} with {{fn:pd.DataFrame}} and columns {{s:\"team\"}}, {{s:\"score\"}} and {{s:\"captain\"}} from rows {{s:\"crimson\"}}/{{n:10}}/{{s:\"Ada\"}}, {{s:\"indigo\"}}/{{n:20}}/{{s:\"Ben\"}} and {{s:\"green\"}}/{{n:30}}/{{s:\"Cy\"}}. Print the value at row position {{n:0}}, column position {{n:1}} with {{fn:df.iloc}}, then the value at row position {{n:2}}, column position {{n:0}}.\nThe output is:\n{{out:10\ngreen}}",
+    "task": "Set {{v:teams}} = [{{s:\"crimson\"}}, {{s:\"indigo\"}}, {{s:\"green\"}}], {{v:scores}} = [{{n:10}}, {{n:20}}, {{n:30}}], and {{v:captains}} = [{{s:\"Ada\"}}, {{s:\"Ben\"}}, {{s:\"Cy\"}}]. Make invoices with pd.DataFrame columns \"team\", \"score\" and \"captain\" from teams, scores and captains. Print invoices.iloc[0, 1], then print invoices.iloc[2, 0].",
     "expected": "10\ngreen",
     "require": {
-      "re": /invoices\s*=\s*pd\.DataFrame\s*\([\s\S]*print\(\s*invoices\.iloc\s*\[\s*0\s*,\s*1\s*\]\s*\)[\s\S]*print\(\s*invoices\.iloc\s*\[\s*2\s*,\s*0\s*\]\s*\)/,
-      "message": "Use invoices.iloc[0, 1] and invoices.iloc[2, 0].",
+      "re": /(?=[\s\S]*\bteams\s*=\s*\[)(?=[\s\S]*\bscores\s*=\s*\[)(?=[\s\S]*\bcaptains\s*=\s*\[)(?=[\s\S]*\binvoices\s*=\s*pd\.DataFrame\s*\()(?=[\s\S]*invoices\.iloc\s*\[\s*0\s*,\s*1\s*\])(?=[\s\S]*invoices\.iloc\s*\[\s*2\s*,\s*0\s*\])(?=[\s\S]*print\s*\()/,
+      "message": "Set teams, scores and captains, make invoices, then print invoices.iloc[0, 1] and invoices.iloc[2, 0]."
     },
-    "hint": "Print(invoices.iloc[0, 1]), then print(invoices.iloc[2, 0])."
+    "hint": "Make invoices, then print(invoices.iloc[0, 1]) and print(invoices.iloc[2, 0])."
   },
   {
     "id": 17,
@@ -472,13 +472,13 @@ export const PANDAS_ITEMS = [
     "kind": "challenge",
     "title": "trail km loc and filter",
     "intro": "No new words. Your own trail table with .loc, .iloc and a filter.",
-    "task": "Make {{v:df}} with {{fn:pd.DataFrame}} and columns {{s:\"trail\"}}, {{s:\"km\"}} and {{s:\"climb\"}} from four rows of your own trail words and pairs of whole numbers. Print the {{s:\"km\"}} column doubled after {{s:\"double:\"}}, a table with only {{s:\"trail\"}} and {{s:\"climb\"}} after {{s:\"short:\"}}, the {{s:\"trail\"}} at label {{n:2}} with {{fn:df.loc}} after {{s:\"loc:\"}}, the {{s:\"climb\"}} at row position {{n:0}}, column position {{n:2}} with {{fn:df.iloc}} after {{s:\"iloc:\"}}, and the rows where {{s:\"km\"}} is over your own threshold after {{s:\"long:\"}}. Pick your own trails, numbers and threshold.",
-    "expected": "",
+    "task": "Set {{v:trails}} = [{{s:\"a\"}}, {{s:\"b\"}}, {{s:\"c\"}}, {{s:\"d\"}}], {{v:kms}} = [{{n:2}}, {{n:5}}, {{n:3}}, {{n:8}}], {{v:climbs}} = [{{n:1}}, {{n:2}}, {{n:1}}, {{n:4}}], and {{v:threshold}} = {{n:4}}. Make df with pd.DataFrame columns \"trail\", \"km\" and \"climb\" from trails, kms and climbs. Print the \"km\" column doubled after {{s:\"double:\"}}, a table with only \"trail\" and \"climb\" after {{s:\"short:\"}}, the \"trail\" at label 2 with df.loc after {{s:\"loc:\"}}, the \"climb\" at row 0, column 2 with df.iloc after {{s:\"iloc:\"}}, and the rows where \"km\" is over threshold after {{s:\"long:\"}}.",
+    "expected": "double: 0 4\n1 10\n2 6\n3 16\nName: km, dtype: int64\nshort: trail climb\n0 a 1\n1 b 2\n2 c 1\n3 d 4\nloc: c\niloc: 1\nlong: trail km climb\n1 b 5 2\n3 d 8 4",
     "require": {
-      "re": /(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*\.loc\s*\[)(?=[\s\S]*\.iloc\s*\[)(?=[\s\S]*>\s*\w)(?=[\s\S]*print\s*\()/,
-      "message": "Use pd.DataFrame, df.loc, df.iloc and a filter that compares km with >.",
+      "re": /(?=[\s\S]*\btrails\s*=\s*\[)(?=[\s\S]*\bkms\s*=\s*\[)(?=[\s\S]*\bclimbs\s*=\s*\[)(?=[\s\S]*\bthreshold\s*=\s*4\b)(?=[\s\S]*\bdf\s*=\s*pd\.DataFrame\s*\()(?=[\s\S]*\.loc\s*\[)(?=[\s\S]*\.iloc\s*\[)(?=[\s\S]*\[["']km["']\]\s*>\s*threshold)(?=[\s\S]*double:)(?=[\s\S]*short:)(?=[\s\S]*loc:)(?=[\s\S]*iloc:)(?=[\s\S]*long:)(?=[\s\S]*print\s*\()/,
+      "message": "Set trails, kms, climbs and threshold, make df, use df.loc, df.iloc and a km > threshold filter, and print all labels."
     },
-    "open": true
+    "hint": "Build df from the lists, print df[\"km\"] * 2, df[[\"trail\", \"climb\"]], df.loc[2, \"trail\"], df.iloc[0, 2] and df[df[\"km\"] > threshold]."
   },
   {
     "id": 19,
@@ -588,15 +588,14 @@ export const PANDAS_ITEMS = [
       "output": "   fruit  qty\n2   mango    2\n0  nectarine    4\n1   peach    6\n   fruit  qty\n1   peach    6\n0  nectarine    4\n2   mango    2",
       "tip": "Each row keeps its row label. Only the order of the rows changes."
     },
-    "task": "Make a table with {{fn:pd.DataFrame}} of at least {{n:4}} rows with two columns: a text column and a number column. Pick the number column, sort the table by it with {{fn:df.sort_values}}, and print the sorted table. Then print one short sentence of your own that tells how you sorted it.",
-    "expected": "",
-    "hint": "For example write df = pd.DataFrame({\"fruit\": [\"pear\", \"fig\", \"plum\"], \"qty\": [4, 2, 6]}), print(df.sort_values(\"qty\")), then print a sentence.",
+    "task": "Set {{v:items}} = [{{s:\"pear\"}}, {{s:\"fig\"}}, {{s:\"plum\"}}, {{s:\"kiwi\"}}], {{v:qtys}} = [{{n:4}}, {{n:2}}, {{n:6}}, {{n:1}}], and {{v:message}} = {{s:\"sorted by qty\"}}. Make df with pd.DataFrame columns \"item\" and \"qty\" from items and qtys. Sort the table by \"qty\" with df.sort_values and print the sorted table. Then print {{v:message}}.",
+    "expected": "item qty\n3 kiwi 1\n1 fig 2\n0 pear 4\n2 plum 6\nsorted by qty",
+    "hint": "Make df from items and qtys, print(df.sort_values(\"qty\")), then print(message).",
     "require": {
-      "re": /(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*sort_values\s*\()(?=[\s\S]*print\s*\()/,
-      "message": "Use pd.DataFrame, sort_values and print.",
+      "re": /(?=[\s\S]*\bitems\s*=\s*\[)(?=[\s\S]*\bqtys\s*=\s*\[)(?=[\s\S]*\bmessage\s*=\s*["']sorted by qty["'])(?=[\s\S]*\bdf\s*=\s*pd\.DataFrame\s*\()(?=[\s\S]*sort_values\s*\(\s*["']qty["']\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Set items, qtys and message, make df, print df.sort_values(\"qty\"), then print message."
     },
-    "intro": "Free choice. You pick the rows and the sort column.",
-    "open": true
+    "intro": "Free choice. You pick the rows and the sort column."
   },
   {
     "id": 23,
@@ -632,13 +631,13 @@ export const PANDAS_ITEMS = [
     "kind": "challenge",
     "title": "crate totals and missing cups",
     "intro": "No new words. Your own crate table with a gap and a total column.",
-    "task": "Make {{v:df}} with {{fn:pd.DataFrame}} and columns {{s:\"crate\"}}, {{s:\"cups\"}} and {{s:\"cost\"}} from four rows of your own crate words, numbers and costs, with one missing {{fn:np.nan}} value in {{s:\"cups\"}}. Print the rows where {{s:\"cups\"}} is over your own threshold after {{s:\"over:\"}}, add a {{s:\"total\"}} column equal to {{s:\"cups\"}} times {{s:\"cost\"}} and print that column after {{s:\"total:\"}}, print the {{s:\"crate\"}} column sorted by {{s:\"cups\"}} with {{fn:df.sort_values}} after {{s:\"sorted:\"}}, then print the missing-value count for each column with {{fn:df.isna}} and {{fn:sum}} after {{s:\"missing:\"}}. Pick your own crates, numbers and threshold.",
-    "expected": "",
+    "task": "Set {{v:crates}} = [{{s:\"a\"}}, {{s:\"b\"}}, {{s:\"c\"}}, {{s:\"d\"}}], {{v:cups}} = [2, None, 4, 1], {{v:costs}} = [{{n:3}}, {{n:2}}, {{n:5}}, {{n:4}}], and {{v:threshold}} = {{n:2}}. Make df with pd.DataFrame columns \"crate\", \"cups\" and \"cost\" from crates, cups and costs. Print the rows where \"cups\" is over threshold after {{s:\"over:\"}}, add a \"total\" column equal to \"cups\" times \"cost\" and print that column after {{s:\"total:\"}}, print the \"crate\" column sorted by \"cups\" with df.sort_values after {{s:\"sorted:\"}}, then print the missing-value count for each column with df.isna().sum() after {{s:\"missing:\"}}.",
+    "expected": "over: crate cups cost\n2 c 4.0 5\ntotal: 0 6.0\n1 NaN\n2 20.0\n3 4.0\nName: total, dtype: float64\nsorted: 3 d\n0 a\n2 c\n1 b\nName: crate, dtype: object\nmissing: crate 0\ncups 1\ncost 0\ntotal 1\ndtype: int64",
     "require": {
-      "re": /(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*sort_values\s*\()(?=[\s\S]*isna\s*\(\s*\)\s*\.sum\s*\(\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Use pd.DataFrame, sort_values, isna().sum() and print.",
+      "re": /(?=[\s\S]*\bcrates\s*=\s*\[)(?=[\s\S]*\bcups\s*=\s*\[)(?=[\s\S]*\bcosts\s*=\s*\[)(?=[\s\S]*\bthreshold\s*=\s*2\b)(?=[\s\S]*\bdf\s*=\s*pd\.DataFrame\s*\()(?=[\s\S]*\[["']cups["']\]\s*>\s*threshold)(?=[\s\S]*\[["']cups["']\]\s*\*\s*df\s*\[\s*["']cost["']\s*\])(?=[\s\S]*sort_values\s*\(\s*["']cups["']\s*\))(?=[\s\S]*isna\s*\(\s*\)\s*\.sum\s*\(\s*\))(?=[\s\S]*over:)(?=[\s\S]*total:)(?=[\s\S]*sorted:)(?=[\s\S]*missing:)(?=[\s\S]*print\s*\()/,
+      "message": "Set crates, cups, costs and threshold, make df, filter cups > threshold, add total, sort by cups, and print isna().sum() with the labels."
     },
-    "open": true
+    "hint": "Build df, filter cups > threshold, set df[\"total\"] = df[\"cups\"] * df[\"cost\"], then print total, sorted crates and isna().sum()."
   },
   {
     "id": 25,
@@ -790,13 +789,13 @@ export const PANDAS_ITEMS = [
     "kind": "challenge",
     "title": "dock loads counts and gaps",
     "intro": "No new words. Your own dock table with counts, totals and gaps.",
-    "task": "Make {{v:df}} with {{fn:pd.DataFrame}} and columns {{s:\"dock\"}}, {{s:\"item\"}} and {{s:\"load\"}} from five rows of your own dock words, item words and whole-number loads, with one missing {{fn:np.nan}} load. Print the {{s:\"dock\"}} counts as a dict with {{fn:df.value_counts}} after {{s:\"counts:\"}}, the total {{s:\"load\"}} per {{s:\"dock\"}} with {{fn:df.groupby}} after {{s:\"total:\"}}, the {{s:\"load\"}} values as a list after {{fn:df.fillna}} fills gaps with {{n:0}} after {{s:\"filled:\"}}, and the {{s:\"load\"}} values as a list after {{fn:df.dropna}} drops the gap after {{s:\"dropped:\"}}. Pick your own docks, items and loads.",
-    "expected": "",
+    "task": "Set {{v:docks}} = [{{s:\"north\"}}, {{s:\"north\"}}, {{s:\"south\"}}, {{s:\"south\"}}, {{s:\"east\"}}], {{v:items}} = [{{s:\"box\"}}, {{s:\"crate\"}}, {{s:\"box\"}}, {{s:\"bag\"}}, {{s:\"crate\"}}], and {{v:loads}} = [4, None, 6, 2, 3]. Make df with pd.DataFrame columns \"dock\", \"item\" and \"load\" from docks, items and loads. Print the dock counts as a dict with df.value_counts after {{s:\"counts:\"}}, the total \"load\" per \"dock\" with df.groupby after {{s:\"total:\"}}, the \"load\" values as a list after df.fillna fills gaps with 0 after {{s:\"filled:\"}}, and the \"load\" values as a list after df.dropna drops the gap after {{s:\"dropped:\"}}.",
+    "expected": "counts: {'north': 2, 'south': 2, 'east': 1}\ntotal: dock\neast 3.0\nnorth 4.0\nsouth 8.0\nName: load, dtype: float64\nfilled: [4.0, 0.0, 6.0, 2.0, 3.0]\ndropped: [4.0, 6.0, 2.0, 3.0]",
     "require": {
-      "re": /(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*value_counts\s*\()(?=[\s\S]*groupby\s*\()(?=[\s\S]*fillna\s*\()(?=[\s\S]*dropna\s*\()(?=[\s\S]*print\s*\()/,
-      "message": "Use pd.DataFrame, value_counts, groupby, fillna and dropna and print.",
+      "re": /(?=[\s\S]*\bdocks\s*=\s*\[)(?=[\s\S]*\bitems\s*=\s*\[)(?=[\s\S]*\bloads\s*=\s*\[)(?=[\s\S]*\bdf\s*=\s*pd\.DataFrame\s*\()(?=[\s\S]*value_counts\s*\()(?=[\s\S]*groupby\s*\()(?=[\s\S]*fillna\s*\(\s*0\s*\))(?=[\s\S]*dropna\s*\(\s*\))(?=[\s\S]*counts:)(?=[\s\S]*total:)(?=[\s\S]*filled:)(?=[\s\S]*dropped:)(?=[\s\S]*print\s*\()/,
+      "message": "Set docks, items and loads, make df, use value_counts, groupby, fillna(0) and dropna, and print all labels."
     },
-    "open": true
+    "hint": "Build df, use df[\"dock\"].value_counts().to_dict(), df.groupby(\"dock\")[\"load\"].sum(), df[\"load\"].fillna(0).tolist() and df[\"load\"].dropna().tolist()."
   },
   {
     "id": 31,
@@ -919,13 +918,13 @@ export const PANDAS_ITEMS = [
     "kind": "challenge",
     "title": "site boxes agg and hubs",
     "intro": "No new words. Your own site table, totals and a merged town table.",
-    "task": "Make {{v:df}} with {{fn:pd.DataFrame}} and columns {{s:\"site\"}} and {{s:\"boxes\"}} from four rows of your own site words and whole-number boxes, then make {{v:hubs}} with columns {{s:\"site\"}} and {{s:\"town\"}} from two rows of your own site words and town words. Print the total and smallest {{s:\"boxes\"}} per {{s:\"site\"}} with {{fn:df.agg}} after {{s:\"agg:\"}}, then print the {{s:\"boxes\"}} sum and count after {{s:\"totals:\"}}, then print the summary table of {{v:df}} with {{fn:df.describe}} after {{s:\"summary:\"}}, then print the merged table with {{fn:df.merge}} after {{s:\"merged:\"}}. Pick your own sites, towns and numbers.",
-    "expected": "",
+    "task": "Set {{v:sites}} = [{{s:\"a\"}}, {{s:\"b\"}}, {{s:\"a\"}}, {{s:\"c\"}}], {{v:boxes}} = [{{n:4}}, {{n:2}}, {{n:6}}, {{n:5}}], {{v:hub_sites}} = [{{s:\"a\"}}, {{s:\"c\"}}], and {{v:towns}} = [{{s:\"north\"}}, {{s:\"south\"}}]. Make df with pd.DataFrame columns \"site\" and \"boxes\" from sites and boxes, then make hubs with columns \"site\" and \"town\" from hub_sites and towns. Print the total and smallest \"boxes\" per \"site\" with df.agg after {{s:\"agg:\"}}, then print the \"boxes\" sum and count after {{s:\"totals:\"}}, then print the summary table of df with df.describe after {{s:\"summary:\"}}, then print the merged table with df.merge after {{s:\"merged:\"}}.",
+    "expected": "agg: sum min\nsite\na 10 4\nb 2 2\nc 5 5\ntotals: sum 17\ncount 4\nName: boxes, dtype: int64\nsummary: boxes\ncount 4.000000\nmean 4.250000\nstd 1.707825\nmin 2.000000\n25% 3.500000\n50% 4.500000\n75% 5.250000\nmax 6.000000\nmerged: site boxes town\n0 a 4 north\n1 a 6 north\n2 c 5 south",
     "require": {
-      "re": /(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*\.agg\s*\()(?=[\s\S]*describe\s*\()(?=[\s\S]*\.merge\s*\()(?=[\s\S]*print\s*\()/,
-      "message": "Use pd.DataFrame, groupby with .agg(), describe() and merge(), and print.",
+      "re": /(?=[\s\S]*\bsites\s*=\s*\[)(?=[\s\S]*\bboxes\s*=\s*\[)(?=[\s\S]*\bhub_sites\s*=\s*\[)(?=[\s\S]*\btowns\s*=\s*\[)(?=[\s\S]*\bdf\s*=\s*pd\.DataFrame\s*\()(?=[\s\S]*\bhubs\s*=\s*pd\.DataFrame\s*\()(?=[\s\S]*\.agg\s*\([^)]*["']sum["'][^)]*["']min["'])(?=[\s\S]*describe\s*\(\s*\))(?=[\s\S]*\.merge\s*\(\s*hubs\s*,\s*on\s*=\s*["']site["'])(?=[\s\S]*agg:)(?=[\s\S]*totals:)(?=[\s\S]*summary:)(?=[\s\S]*merged:)(?=[\s\S]*print\s*\()/,
+      "message": "Set sites, boxes, hub_sites and towns, make df and hubs, use groupby with .agg(), describe() and merge(), and print all labels."
     },
-    "open": true
+    "hint": "Build df and hubs, then print df.groupby(\"site\")[\"boxes\"].agg([\"sum\", \"min\"]), df[\"boxes\"].agg([\"sum\", \"count\"]), df.describe() and df.merge(hubs, on=\"site\")."
   },
   {
     "id": 36,
@@ -1006,13 +1005,13 @@ export const PANDAS_ITEMS = [
       "output": "fruit,qty\nmango,4\nquince,6",
       "tip": "Without index=False, each line would start with the row number and a comma."
     },
-    "task": "Make {{v:totals}} with {{fn:pd.DataFrame}} and columns {{s:\"item\"}} and {{s:\"qty\"}} from rows {{s:\"cake\"}}/{{n:2}} and {{s:\"tart\"}}/{{n:5}}. Write it to {{s:\"pantry.csv\"}} with {{fn:df.to_csv}} and no index column, then read the file with {{fn:open}} and print its text.\nThe output is:\n{{out:item,qty\ncake,2\ntart,5}}",
+    "task": "Set {{v:items}} = [{{s:\"cake\"}}, {{s:\"tart\"}}] and {{v:qtys}} = [{{n:2}}, {{n:5}}]. Make totals with pd.DataFrame columns \"item\" and \"qty\" from items and qtys. Write it to \"pantry.csv\" with totals.to_csv(\"pantry.csv\", index=False), then read the file with open and print its text.",
     "expected": "item,qty\ncake,2\ntart,5",
     "require": {
-      "re": /totals\s*=\s*pd\.DataFrame\s*\([\s\S]*cake[\s\S]*tart[\s\S]*totals\.to_csv\s*\(\s*["']pantry\.csv["']\s*,\s*index\s*=\s*False\s*\)[\s\S]*open\(\s*["']pantry\.csv["']/,
-      "message": "Make totals, write it with totals.to_csv(\"pantry.csv\", index=False), then open and print the file text.",
+      "re": /(?=[\s\S]*\bitems\s*=\s*\[)(?=[\s\S]*\bqtys\s*=\s*\[)(?=[\s\S]*\btotals\s*=\s*pd\.DataFrame\s*\()(?=[\s\S]*totals\.to_csv\s*\(\s*["']pantry\.csv["']\s*,\s*index\s*=\s*False\s*\))(?=[\s\S]*open\s*\(\s*["']pantry\.csv["'])(?=[\s\S]*print\s*\()/,
+      "message": "Set items and qtys, make totals, write it with totals.to_csv(\"pantry.csv\", index=False), then open pantry.csv and print its text."
     },
-    "hint": "totals.to_csv(\"pantry.csv\", index=False), then open the file and print f.read().strip()."
+    "hint": "Make totals, call totals.to_csv(\"pantry.csv\", index=False), then open the file and print f.read().strip()."
   },
   {
     "id": 39,
@@ -1035,26 +1034,25 @@ export const PANDAS_ITEMS = [
       "output": "shop\nA    5\nB    4\nName: qty, dtype: int64",
       "tip": "This is where real data work happens: a file of rows becomes a clear answer."
     },
-    "task": "Write your own small CSV with two columns and at least {{n:3}} rows about something you like. Read it with {{fn:pd.read_csv}}, group by the first column and sum the second, then print a short sentence with the grouped total and the mean of the second column, for example {{out:my grouped total is 5 and the mean is 3.0}}.",
-    "expected": "",
+    "task": "Set {{v:rows}} = [[{{s:\"cake\"}}, {{n:2}}], [{{s:\"cake\"}}, {{n:3}}], [{{s:\"tart\"}}, {{n:4}}]] and {{v:label}} = {{s:\"my grouped total is\"}}. Write {{s:\"sales.csv\"}} with header \"snack,count\" and one row per pair in rows. Read it with pd.read_csv. Print {{v:label}}, then print the grouped total with df.groupby and sum after {{s:\"totals:\"}}, then print the mean of \"count\" after {{s:\"mean:\"}}.",
+    "expected": "my grouped total is\ntotals: snack\ncake 5\ntart 4\nName: count, dtype: int64\nmean: 3.0",
     "require": {
-      "re": /(?=[\s\S]*pd\.read_csv\s*\(\s*["'][^"']+\.csv["']\s*\))(?=[\s\S]*groupby\s*\()(?=[\s\S]*\.mean\s*\(\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Use pd.read_csv on a CSV file, groupby, mean and print.",
+      "re": /(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*\blabel\s*=\s*["']my grouped total is["'])(?=[\s\S]*pd\.read_csv\s*\([^)]*sales\.csv)(?=[\s\S]*groupby\s*\([^)]*snack[^)]*\))(?=[\s\S]*\.sum\s*\(\s*\))(?=[\s\S]*\.mean\s*\(\s*\))(?=[\s\S]*totals:)(?=[\s\S]*mean:)(?=[\s\S]*print\s*\()/,
+      "message": "Set rows and label, write and read sales.csv, use groupby with sum and mean, and print label, totals: and mean:."
     },
-    "hint": "Write a short file such as snack,count with rows quince,2 and quince,3 and apricot,4. Read it with pd.read_csv, then print(\"my grouped total is\", df.groupby(\"snack\")[\"count\"].sum(), \"and the mean is\", df[\"count\"].mean()).",
-    "open": true
+    "hint": "Write sales.csv from rows, read it with pd.read_csv, print label, then print df.groupby(\"snack\")[\"count\"].sum() and df[\"count\"].mean() with their labels."
   },
   {
     "id": 40,
     "kind": "exit",
     "title": "zone units csv exit",
     "intro": "One pandas task. Your own orders CSV with filters, totals and counts.",
-    "task": "Write {{s:\"orders.csv\"}} with header {{s:\"name\"}},{{s:\"zone\"}},{{s:\"units\"}} and at least four rows of your own name words, zone words and whole-number units. Read it with {{fn:pd.read_csv}}, then print the rows with {{s:\"units\"}} over your own threshold after {{s:\"over:\"}}, the total {{s:\"units\"}} per {{s:\"zone\"}} with {{fn:df.groupby}} after {{s:\"totals:\"}}, the mean {{s:\"units\"}} after {{s:\"mean:\"}}, the {{s:\"name\"}} column sorted by {{s:\"units\"}} from highest to lowest with {{fn:df.sort_values}} after {{s:\"sorted:\"}}, and how often each {{s:\"zone\"}} appears as a list of pairs with {{fn:df.value_counts}} after {{s:\"zones:\"}}. Pick your own names, zones, units and threshold.",
-    "expected": "",
+    "task": "Set {{v:names}} = [{{s:\"a\"}}, {{s:\"b\"}}, {{s:\"c\"}}, {{s:\"d\"}}], {{v:zones}} = [{{s:\"n\"}}, {{s:\"n\"}}, {{s:\"s\"}}, {{s:\"s\"}}], {{v:units}} = [{{n:4}}, {{n:7}}, {{n:2}}, {{n:5}}], and {{v:threshold}} = {{n:4}}. Write {{s:\"orders.csv\"}} with header \"name,zone,units\" and one row per name, zone and units. Read it with pd.read_csv, then print the rows with \"units\" over threshold after {{s:\"over:\"}}, the total \"units\" per \"zone\" with df.groupby after {{s:\"totals:\"}}, the mean \"units\" after {{s:\"mean:\"}}, the \"name\" column sorted by \"units\" from highest to lowest with df.sort_values after {{s:\"sorted:\"}}, and how often each \"zone\" appears as a list of pairs with df.value_counts after {{s:\"zones:\"}}.",
+    "expected": "over: name zone units\n1 b n 7\n3 d s 5\ntotals: zone\nn 11\ns 7\nName: units, dtype: int64\nmean: 4.5\nsorted: 1 b\n3 d\n0 a\n2 c\nName: name, dtype: object\nzones: [('n', 2), ('s', 2)]",
     "require": {
-      "re": /(?=[\s\S]*orders\.csv)(?=[\s\S]*read_csv\s*\()(?=[\s\S]*groupby\s*\()(?=[\s\S]*sort_values\s*\()(?=[\s\S]*value_counts\s*\()(?=[\s\S]*print\s*\()/,
-      "message": "Use orders.csv with read_csv, groupby, sort_values and value_counts, and print.",
+      "re": /(?=[\s\S]*\bnames\s*=\s*\[)(?=[\s\S]*\bzones\s*=\s*\[)(?=[\s\S]*\bunits\s*=\s*\[)(?=[\s\S]*\bthreshold\s*=\s*4\b)(?=[\s\S]*orders\.csv)(?=[\s\S]*read_csv\s*\()(?=[\s\S]*groupby\s*\()(?=[\s\S]*sort_values\s*\(\s*["']units["']\s*,\s*ascending\s*=\s*False\s*\))(?=[\s\S]*value_counts\s*\(\s*\))(?=[\s\S]*over:)(?=[\s\S]*totals:)(?=[\s\S]*mean:)(?=[\s\S]*sorted:)(?=[\s\S]*zones:)(?=[\s\S]*print\s*\()/,
+      "message": "Set names, zones, units and threshold, write and read orders.csv, use groupby, sort_values descending and value_counts, and print all labels."
     },
-    "open": true
+    "hint": "Write orders.csv from names, zones and units, read it, filter units > threshold, then print groupby totals, mean, sorted names and value_counts pairs."
   }
 ];
