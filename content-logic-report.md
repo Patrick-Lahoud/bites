@@ -215,3 +215,6 @@ Items below stay output-only because the current grader cannot check their logic
 | projects-eleven | 20 | Free-choice challenge: learner picks their own rows, split point and summary. | A choice of fixed rows, split and description. |
 | projects-eleven | 25 | Free-choice challenge: learner picks their own points and held row, then writes a what-you-built line. | A choice of fixed points, held row and description. |
 | projects-eleven | 30 | Free-choice exit ticket: learner picks their own ten rows and threshold lists, then writes a what-you-built line. | A choice of fixed rows, lists and description. |
+| ensemble | 7 | Free-choice lesson: learner chooses their own three numbers and target value. | A choice of fixed numbers and target. |
+| ensemble | 12 | Free-choice challenge: learner picks their own four rows and three scores. | A choice of fixed rows and scores. |
+| ensemble | 18 | Free-choice challenge: learner picks their own six rows and labels. | A choice of fixed rows and labels. |

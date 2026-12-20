@@ -82472,6 +82472,2734 @@ export const LOGIC_CASES = {
     "label": "other rows change best score"
    }
   ]
+ },
+ "ensemble:1": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 5,
+       "y": 5,
+       "z": 3,
+       "label": 1
+      },
+      {
+       "x": 1,
+       "y": 1,
+       "z": 1,
+       "label": 0
+      },
+      {
+       "x": 5,
+       "y": 1,
+       "z": 1,
+       "label": 0
+      },
+      {
+       "x": 1,
+       "y": 5,
+       "z": 3,
+       "label": 0
+      },
+      {
+       "x": 5,
+       "y": 5,
+       "z": 1,
+       "label": 1
+      },
+      {
+       "x": 1,
+       "y": 1,
+       "z": 3,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "single correct: [4, 4, 4]\nvote correct: 4 of 6\n",
+    "label": "new rows change rule and vote counts"
+   },
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 2,
+       "y": 3,
+       "z": 2,
+       "label": 1
+      },
+      {
+       "x": 4,
+       "y": 4,
+       "z": 1,
+       "label": 0
+      },
+      {
+       "x": 1,
+       "y": 5,
+       "z": 3,
+       "label": 0
+      },
+      {
+       "x": 5,
+       "y": 2,
+       "z": 3,
+       "label": 1
+      },
+      {
+       "x": 3,
+       "y": 4,
+       "z": 2,
+       "label": 1
+      },
+      {
+       "x": 2,
+       "y": 1,
+       "z": 1,
+       "label": 0
+      }
+     ]
+    },
+    "expect": "single correct: [4, 2, 5]\nvote correct: 3 of 6\n",
+    "label": "other rows change counts"
+   }
+  ]
+ },
+ "ensemble:2": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 5,
+       "y": 5,
+       "z": 3,
+       "label": 1
+      },
+      {
+       "x": 1,
+       "y": 1,
+       "z": 1,
+       "label": 0
+      },
+      {
+       "x": 5,
+       "y": 1,
+       "z": 1,
+       "label": 0
+      },
+      {
+       "x": 1,
+       "y": 5,
+       "z": 3,
+       "label": 0
+      },
+      {
+       "x": 5,
+       "y": 5,
+       "z": 1,
+       "label": 1
+      },
+      {
+       "x": 1,
+       "y": 1,
+       "z": 3,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "row 0 answers: 1 1 1\nrow 1 answers: 0 0 0\nrow 2 answers: 1 0 0\nlast row answers: 0 0 1\n",
+    "label": "new rows change answers"
+   },
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 2,
+       "y": 3,
+       "z": 2,
+       "label": 1
+      },
+      {
+       "x": 4,
+       "y": 4,
+       "z": 1,
+       "label": 0
+      },
+      {
+       "x": 1,
+       "y": 5,
+       "z": 3,
+       "label": 0
+      },
+      {
+       "x": 5,
+       "y": 2,
+       "z": 3,
+       "label": 1
+      },
+      {
+       "x": 3,
+       "y": 4,
+       "z": 2,
+       "label": 1
+      },
+      {
+       "x": 2,
+       "y": 1,
+       "z": 1,
+       "label": 0
+      }
+     ]
+    },
+    "expect": "row 0 answers: 0 0 1\nrow 1 answers: 1 1 0\nrow 2 answers: 0 1 1\nlast row answers: 0 0 0\n",
+    "label": "other rows change answers"
+   }
+  ]
+ },
+ "ensemble:3": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 5,
+       "y": 5,
+       "z": 3,
+       "label": 1
+      },
+      {
+       "x": 1,
+       "y": 1,
+       "z": 1,
+       "label": 0
+      },
+      {
+       "x": 5,
+       "y": 1,
+       "z": 1,
+       "label": 0
+      },
+      {
+       "x": 1,
+       "y": 5,
+       "z": 3,
+       "label": 0
+      },
+      {
+       "x": 5,
+       "y": 5,
+       "z": 1,
+       "label": 1
+      },
+      {
+       "x": 1,
+       "y": 1,
+       "z": 3,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "rows: 6\nfirst: {'x': 5, 'y': 5, 'z': 3, 'label': 1, 'a': 1, 'b': 1, 'c': 1}\nlast: {'x': 1, 'y': 1, 'z': 3, 'label': 1, 'a': 0, 'b': 0, 'c': 1}\nanswer keys: ['a', 'b', 'c']\n",
+    "label": "new rows change first and last table row"
+   },
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 2,
+       "y": 3,
+       "z": 2,
+       "label": 1
+      },
+      {
+       "x": 4,
+       "y": 4,
+       "z": 1,
+       "label": 0
+      },
+      {
+       "x": 1,
+       "y": 5,
+       "z": 3,
+       "label": 0
+      },
+      {
+       "x": 5,
+       "y": 2,
+       "z": 3,
+       "label": 1
+      },
+      {
+       "x": 3,
+       "y": 4,
+       "z": 2,
+       "label": 1
+      },
+      {
+       "x": 2,
+       "y": 1,
+       "z": 1,
+       "label": 0
+      }
+     ]
+    },
+    "expect": "rows: 6\nfirst: {'x': 2, 'y': 3, 'z': 2, 'label': 1, 'a': 0, 'b': 0, 'c': 1}\nlast: {'x': 2, 'y': 1, 'z': 1, 'label': 0, 'a': 0, 'b': 0, 'c': 0}\nanswer keys: ['a', 'b', 'c']\n",
+    "label": "other rows change table rows"
+   }
+  ]
+ },
+ "ensemble:4": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 5,
+       "y": 5,
+       "z": 3,
+       "label": 1
+      },
+      {
+       "x": 1,
+       "y": 1,
+       "z": 1,
+       "label": 0
+      },
+      {
+       "x": 5,
+       "y": 1,
+       "z": 1,
+       "label": 0
+      },
+      {
+       "x": 1,
+       "y": 5,
+       "z": 3,
+       "label": 0
+      },
+      {
+       "x": 5,
+       "y": 5,
+       "z": 1,
+       "label": 1
+      },
+      {
+       "x": 1,
+       "y": 1,
+       "z": 3,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "row 0 counts: {1: 3} vote: 1\nrow 1 counts: {0: 3} vote: 0\nrow 2 counts: {0: 2, 1: 1} vote: 0\nrow 3 counts: {0: 1, 1: 2} vote: 1\nrow 4 counts: {0: 1, 1: 2} vote: 1\nrow 5 counts: {0: 2, 1: 1} vote: 0\nvotes: [1, 0, 0, 1, 1, 0]\nones: 3\n",
+    "label": "new rows change votes"
+   },
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 2,
+       "y": 3,
+       "z": 2,
+       "label": 1
+      },
+      {
+       "x": 4,
+       "y": 4,
+       "z": 1,
+       "label": 0
+      },
+      {
+       "x": 1,
+       "y": 5,
+       "z": 3,
+       "label": 0
+      },
+      {
+       "x": 5,
+       "y": 2,
+       "z": 3,
+       "label": 1
+      },
+      {
+       "x": 3,
+       "y": 4,
+       "z": 2,
+       "label": 1
+      },
+      {
+       "x": 2,
+       "y": 1,
+       "z": 1,
+       "label": 0
+      }
+     ]
+    },
+    "expect": "row 0 counts: {0: 2, 1: 1} vote: 0\nrow 1 counts: {0: 1, 1: 2} vote: 1\nrow 2 counts: {0: 1, 1: 2} vote: 1\nrow 3 counts: {0: 1, 1: 2} vote: 1\nrow 4 counts: {1: 3} vote: 1\nrow 5 counts: {0: 3} vote: 0\nvotes: [0, 1, 1, 1, 1, 0]\nones: 4\n",
+    "label": "other rows change votes"
+   }
+  ]
+ },
+ "ensemble:8": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      {
+       "g1": 10,
+       "g2": 4,
+       "g3": 6,
+       "actual": 5
+      },
+      {
+       "g1": 4,
+       "g2": 6,
+       "g3": 8,
+       "actual": 7
+      },
+      {
+       "g1": 6,
+       "g2": 8,
+       "g3": 4,
+       "actual": 6.5
+      },
+      {
+       "g1": 8,
+       "g2": 4,
+       "g3": 6,
+       "actual": 7
+      }
+     ]
+    },
+    "expect": "weights: [0.2, 0.5, 0.3]\nweighted: 5.8 actual: 5 error: 0.8\nweighted: 6.2 actual: 7 error: 0.8\nweighted: 6.4 actual: 6.5 error: 0.1\nweighted: 5.4 actual: 7 error: 1.6\nweighted values: [5.8, 6.2, 6.4, 5.4]\n",
+    "label": "new rows change weighted values"
+   },
+   {
+    "set": {
+     "rows": [
+      {
+       "g1": 2,
+       "g2": 8,
+       "g3": 4,
+       "actual": 4
+      },
+      {
+       "g1": 9,
+       "g2": 3,
+       "g3": 5,
+       "actual": 7
+      },
+      {
+       "g1": 7,
+       "g2": 5,
+       "g3": 9,
+       "actual": 6
+      },
+      {
+       "g1": 4,
+       "g2": 7,
+       "g3": 3,
+       "actual": 6.5
+      }
+     ]
+    },
+    "expect": "weights: [0.2, 0.5, 0.3]\nweighted: 5.6 actual: 4 error: 1.6\nweighted: 4.8 actual: 7 error: 2.2\nweighted: 6.6 actual: 6 error: 0.6\nweighted: 5.2 actual: 6.5 error: 1.3\nweighted values: [5.6, 4.8, 6.6, 5.2]\n",
+    "label": "other rows change errors"
+   }
+  ]
+ },
+ "ensemble:10": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      {
+       "g1": 10,
+       "g2": 4,
+       "g3": 6,
+       "actual": 5
+      },
+      {
+       "g1": 4,
+       "g2": 6,
+       "g3": 8,
+       "actual": 7
+      },
+      {
+       "g1": 6,
+       "g2": 8,
+       "g3": 4,
+       "actual": 6.5
+      },
+      {
+       "g1": 8,
+       "g2": 4,
+       "g3": 6,
+       "actual": 7
+      }
+     ]
+    },
+    "expect": "plain: 6.67 weighted: 5.8\nbest model guess: 4 actual: 5\nweighted closer: True\n",
+    "label": "new first row changes comparison"
+   },
+   {
+    "set": {
+     "rows": [
+      {
+       "g1": 2,
+       "g2": 8,
+       "g3": 4,
+       "actual": 4
+      },
+      {
+       "g1": 9,
+       "g2": 3,
+       "g3": 5,
+       "actual": 7
+      },
+      {
+       "g1": 7,
+       "g2": 5,
+       "g3": 9,
+       "actual": 6
+      },
+      {
+       "g1": 4,
+       "g2": 7,
+       "g3": 3,
+       "actual": 6.5
+      }
+     ]
+    },
+    "expect": "plain: 4.67 weighted: 5.6\nbest model guess: 8 actual: 4\nweighted closer: False\n",
+    "label": "other first row changes comparison"
+   }
+  ]
+ },
+ "ensemble:11": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "label": 1,
+       "g1": 10,
+       "g2": 1,
+       "g3": 4,
+       "actual": 6
+      },
+      {
+       "a": 0,
+       "b": 1,
+       "c": 1,
+       "label": 0,
+       "g1": 2,
+       "g2": 7,
+       "g3": 3,
+       "actual": 5
+      },
+      {
+       "a": 1,
+       "b": 1,
+       "c": 1,
+       "label": 1,
+       "g1": 6,
+       "g2": 6,
+       "g3": 6,
+       "actual": 5.5
+      },
+      {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "label": 1,
+       "g1": 4,
+       "g2": 4,
+       "g3": 8,
+       "actual": 6
+      }
+     ]
+    },
+    "expect": "single a: 0.75 single b: 0.25 single c: 0.5\nvote: 0.25\naverage error: 0.79 weighted error: 0.95\n",
+    "label": "new rows change scores and errors"
+   },
+   {
+    "set": {
+     "rows": [
+      {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "label": 0,
+       "g1": 3,
+       "g2": 6,
+       "g3": 9,
+       "actual": 5
+      },
+      {
+       "a": 1,
+       "b": 1,
+       "c": 1,
+       "label": 1,
+       "g1": 7,
+       "g2": 7,
+       "g3": 7,
+       "actual": 6
+      },
+      {
+       "a": 1,
+       "b": 0,
+       "c": 1,
+       "label": 0,
+       "g1": 8,
+       "g2": 2,
+       "g3": 5,
+       "actual": 4
+      },
+      {
+       "a": 0,
+       "b": 0,
+       "c": 0,
+       "label": 1,
+       "g1": 5,
+       "g2": 9,
+       "g3": 4,
+       "actual": 7
+      }
+     ]
+    },
+    "expect": "single a: 0.5 single b: 0.5 single c: 0.5\nvote: 0.5\naverage error: 1.0 weighted error: 0.67\n",
+    "label": "other rows change scores and errors"
+   }
+  ]
+ },
+ "ensemble:13": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 5,
+       "y": 5,
+       "z": 3,
+       "label": 1
+      },
+      {
+       "x": 1,
+       "y": 1,
+       "z": 1,
+       "label": 0
+      },
+      {
+       "x": 5,
+       "y": 1,
+       "z": 1,
+       "label": 0
+      },
+      {
+       "x": 1,
+       "y": 5,
+       "z": 3,
+       "label": 0
+      },
+      {
+       "x": 5,
+       "y": 5,
+       "z": 1,
+       "label": 1
+      },
+      {
+       "x": 1,
+       "y": 1,
+       "z": 3,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "row 1 all 1 label 1 correct: True\nrow 2 all 0 label 0 correct: True\nunanimous rows: 2\nunanimous wrong: 0\n",
+    "label": "new rows change unanimous rows"
+   },
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 2,
+       "y": 3,
+       "z": 2,
+       "label": 1
+      },
+      {
+       "x": 4,
+       "y": 4,
+       "z": 1,
+       "label": 0
+      },
+      {
+       "x": 1,
+       "y": 5,
+       "z": 3,
+       "label": 0
+      },
+      {
+       "x": 5,
+       "y": 2,
+       "z": 3,
+       "label": 1
+      },
+      {
+       "x": 3,
+       "y": 4,
+       "z": 2,
+       "label": 1
+      },
+      {
+       "x": 2,
+       "y": 1,
+       "z": 1,
+       "label": 0
+      }
+     ]
+    },
+    "expect": "row 5 all 1 label 1 correct: True\nrow 6 all 0 label 0 correct: True\nunanimous rows: 2\nunanimous wrong: 0\n",
+    "label": "other rows change unanimous rows"
+   }
+  ]
+ },
+ "ensemble:14": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 5,
+       "y": 5,
+       "z": 3,
+       "label": 1
+      },
+      {
+       "x": 1,
+       "y": 1,
+       "z": 1,
+       "label": 0
+      },
+      {
+       "x": 5,
+       "y": 1,
+       "z": 1,
+       "label": 0
+      },
+      {
+       "x": 1,
+       "y": 5,
+       "z": 3,
+       "label": 0
+      },
+      {
+       "x": 5,
+       "y": 5,
+       "z": 1,
+       "label": 1
+      },
+      {
+       "x": 1,
+       "y": 1,
+       "z": 3,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "disagree rows: [3, 4, 5, 6]\ndisagree count: 4 of 6\n",
+    "label": "new rows change disagree rows"
+   },
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 2,
+       "y": 3,
+       "z": 2,
+       "label": 1
+      },
+      {
+       "x": 4,
+       "y": 4,
+       "z": 1,
+       "label": 0
+      },
+      {
+       "x": 1,
+       "y": 5,
+       "z": 3,
+       "label": 0
+      },
+      {
+       "x": 5,
+       "y": 2,
+       "z": 3,
+       "label": 1
+      },
+      {
+       "x": 3,
+       "y": 4,
+       "z": 2,
+       "label": 1
+      },
+      {
+       "x": 2,
+       "y": 1,
+       "z": 1,
+       "label": 0
+      }
+     ]
+    },
+    "expect": "disagree rows: [1, 2, 3, 4]\ndisagree count: 4 of 6\n",
+    "label": "other rows change disagree rows"
+   }
+  ]
+ },
+ "ensemble:15": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 5,
+       "y": 5,
+       "z": 3,
+       "label": 1
+      },
+      {
+       "x": 1,
+       "y": 1,
+       "z": 1,
+       "label": 0
+      },
+      {
+       "x": 5,
+       "y": 1,
+       "z": 1,
+       "label": 0
+      },
+      {
+       "x": 1,
+       "y": 5,
+       "z": 3,
+       "label": 0
+      },
+      {
+       "x": 5,
+       "y": 5,
+       "z": 1,
+       "label": 1
+      },
+      {
+       "x": 1,
+       "y": 1,
+       "z": 3,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "pair disagreements: {'a_b': 2, 'a_c': 4, 'b_c': 2}\nrows: 6 comparisons: 18\n",
+    "label": "new rows change pair counts"
+   },
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 2,
+       "y": 3,
+       "z": 2,
+       "label": 1
+      },
+      {
+       "x": 4,
+       "y": 4,
+       "z": 1,
+       "label": 0
+      },
+      {
+       "x": 1,
+       "y": 5,
+       "z": 3,
+       "label": 0
+      },
+      {
+       "x": 5,
+       "y": 2,
+       "z": 3,
+       "label": 1
+      },
+      {
+       "x": 3,
+       "y": 4,
+       "z": 2,
+       "label": 1
+      },
+      {
+       "x": 2,
+       "y": 1,
+       "z": 1,
+       "label": 0
+      }
+     ]
+    },
+    "expect": "pair disagreements: {'a_b': 2, 'a_c': 3, 'b_c': 3}\nrows: 6 comparisons: 18\n",
+    "label": "other rows change pair counts"
+   }
+  ]
+ },
+ "ensemble:16": {
+  "cases": [
+   {
+    "set": {
+     "low": [
+      {
+       "a": 1,
+       "b": 1,
+       "c": 1,
+       "label": 1
+      },
+      {
+       "a": 0,
+       "b": 0,
+       "c": 0,
+       "label": 0
+      },
+      {
+       "a": 0,
+       "b": 0,
+       "c": 0,
+       "label": 1
+      },
+      {
+       "a": 1,
+       "b": 1,
+       "c": 1,
+       "label": 1
+      }
+     ],
+     "high": [
+      {
+       "a": 1,
+       "b": 1,
+       "c": 0,
+       "label": 1
+      },
+      {
+       "a": 1,
+       "b": 0,
+       "c": 1,
+       "label": 0
+      },
+      {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "label": 1
+      },
+      {
+       "a": 0,
+       "b": 0,
+       "c": 0,
+       "label": 0
+      }
+     ]
+    },
+    "expect": "low disagree: 0 single: [0.75, 0.75, 0.75] vote: 0.75\nhigh disagree: 3 single: [0.5, 1.0, 0.25] vote: 0.5\n",
+    "label": "new sets change both summaries"
+   },
+   {
+    "set": {
+     "low": [
+      {
+       "a": 0,
+       "b": 0,
+       "c": 0,
+       "label": 1
+      },
+      {
+       "a": 1,
+       "b": 1,
+       "c": 1,
+       "label": 0
+      },
+      {
+       "a": 1,
+       "b": 1,
+       "c": 1,
+       "label": 1
+      },
+      {
+       "a": 0,
+       "b": 0,
+       "c": 0,
+       "label": 0
+      }
+     ],
+     "high": [
+      {
+       "a": 1,
+       "b": 1,
+       "c": 1,
+       "label": 1
+      },
+      {
+       "a": 0,
+       "b": 1,
+       "c": 1,
+       "label": 0
+      },
+      {
+       "a": 1,
+       "b": 0,
+       "c": 1,
+       "label": 1
+      },
+      {
+       "a": 1,
+       "b": 1,
+       "c": 0,
+       "label": 0
+      }
+     ]
+    },
+    "expect": "low disagree: 0 single: [0.5, 0.5, 0.5] vote: 0.5\nhigh disagree: 3 single: [0.75, 0.25, 0.75] vote: 0.5\n",
+    "label": "other sets change summaries"
+   }
+  ]
+ },
+ "ensemble:17": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 5,
+       "y": 5,
+       "z": 3,
+       "label": 1
+      },
+      {
+       "x": 1,
+       "y": 1,
+       "z": 1,
+       "label": 0
+      },
+      {
+       "x": 5,
+       "y": 1,
+       "z": 1,
+       "label": 0
+      },
+      {
+       "x": 1,
+       "y": 5,
+       "z": 3,
+       "label": 0
+      },
+      {
+       "x": 5,
+       "y": 5,
+       "z": 1,
+       "label": 1
+      },
+      {
+       "x": 1,
+       "y": 1,
+       "z": 3,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "agreed right: 2 agreed wrong: 0\nagreed total: 2\n",
+    "label": "new rows change agreed counts"
+   },
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 2,
+       "y": 3,
+       "z": 2,
+       "label": 1
+      },
+      {
+       "x": 4,
+       "y": 4,
+       "z": 1,
+       "label": 0
+      },
+      {
+       "x": 1,
+       "y": 5,
+       "z": 3,
+       "label": 0
+      },
+      {
+       "x": 5,
+       "y": 2,
+       "z": 3,
+       "label": 1
+      },
+      {
+       "x": 3,
+       "y": 4,
+       "z": 2,
+       "label": 1
+      },
+      {
+       "x": 2,
+       "y": 1,
+       "z": 1,
+       "label": 0
+      }
+     ]
+    },
+    "expect": "agreed right: 2 agreed wrong: 0\nagreed total: 2\n",
+    "label": "other rows change agreed counts"
+   }
+  ]
+ },
+ "ensemble:19": {
+  "cases": [
+   {
+    "set": {
+     "blend": [
+      {
+       "a": 1,
+       "b": 1,
+       "c": 1,
+       "label": 1
+      },
+      {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "label": 0
+      },
+      {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "label": 1
+      },
+      {
+       "a": 0,
+       "b": 1,
+       "c": 1,
+       "label": 1
+      },
+      {
+       "a": 1,
+       "b": 1,
+       "c": 0,
+       "label": 0
+      },
+      {
+       "a": 0,
+       "b": 0,
+       "c": 0,
+       "label": 1
+      },
+      {
+       "a": 1,
+       "b": 0,
+       "c": 1,
+       "label": 0
+      }
+     ]
+    },
+    "expect": "all rows: 7\nfirst rows: 3\nheld-out rows: 4\nfirst held-out: {'a': 0, 'b': 1, 'c': 1, 'label': 1}\n",
+    "label": "new blend changes first held-out row"
+   },
+   {
+    "set": {
+     "blend": [
+      {
+       "a": 0,
+       "b": 0,
+       "c": 0,
+       "label": 1
+      },
+      {
+       "a": 1,
+       "b": 1,
+       "c": 0,
+       "label": 0
+      },
+      {
+       "a": 1,
+       "b": 0,
+       "c": 1,
+       "label": 1
+      },
+      {
+       "a": 0,
+       "b": 1,
+       "c": 1,
+       "label": 0
+      },
+      {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "all rows: 5\nfirst rows: 3\nheld-out rows: 2\nfirst held-out: {'a': 0, 'b': 1, 'c': 1, 'label': 0}\n",
+    "label": "shorter blend changes counts"
+   }
+  ]
+ },
+ "ensemble:21": {
+  "cases": [
+   {
+    "set": {
+     "alloy": [
+      {
+       "a": 1,
+       "b": 1,
+       "c": 1,
+       "label": 1
+      },
+      {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "label": 0
+      },
+      {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "label": 1
+      },
+      {
+       "a": 0,
+       "b": 1,
+       "c": 1,
+       "label": 1
+      },
+      {
+       "a": 1,
+       "b": 1,
+       "c": 0,
+       "label": 0
+      },
+      {
+       "a": 0,
+       "b": 0,
+       "c": 0,
+       "label": 1
+      },
+      {
+       "a": 1,
+       "b": 0,
+       "c": 1,
+       "label": 0
+      }
+     ]
+    },
+    "expect": "rows: 4 single: 0.5 combined: 0.25\n",
+    "label": "new alloy changes held-out scores"
+   },
+   {
+    "set": {
+     "alloy": [
+      {
+       "a": 0,
+       "b": 0,
+       "c": 0,
+       "label": 1
+      },
+      {
+       "a": 1,
+       "b": 1,
+       "c": 0,
+       "label": 0
+      },
+      {
+       "a": 1,
+       "b": 0,
+       "c": 1,
+       "label": 1
+      },
+      {
+       "a": 0,
+       "b": 1,
+       "c": 1,
+       "label": 0
+      },
+      {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "label": 1
+      },
+      {
+       "a": 1,
+       "b": 1,
+       "c": 1,
+       "label": 0
+      },
+      {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "label": 0
+      }
+     ]
+    },
+    "expect": "rows: 4 single: 0.5 combined: 0.25\n",
+    "label": "other alloy changes held-out scores"
+   }
+  ]
+ },
+ "ensemble:22": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "label": 0
+      },
+      {
+       "a": 0,
+       "b": 1,
+       "c": 1,
+       "label": 1
+      },
+      {
+       "a": 1,
+       "b": 1,
+       "c": 0,
+       "label": 1
+      },
+      {
+       "a": 0,
+       "b": 0,
+       "c": 1,
+       "label": 0
+      }
+     ]
+    },
+    "expect": "single scores: [0.5, 1.0, 0.5]\nbest single: 1.0\ncombined: 1.0\ncombining helps: False\n",
+    "label": "new rows change scores"
+   },
+   {
+    "set": {
+     "rows": [
+      {
+       "a": 0,
+       "b": 1,
+       "c": 1,
+       "label": 1
+      },
+      {
+       "a": 1,
+       "b": 1,
+       "c": 0,
+       "label": 0
+      },
+      {
+       "a": 1,
+       "b": 0,
+       "c": 1,
+       "label": 1
+      },
+      {
+       "a": 0,
+       "b": 0,
+       "c": 0,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "single scores: [0.25, 0.25, 0.75]\nbest single: 0.75\ncombined: 0.5\ncombining helps: False\n",
+    "label": "other rows change scores"
+   }
+  ]
+ },
+ "ensemble:23": {
+  "cases": [
+   {
+    "set": {
+     "patchwork": [
+      {
+       "a": 1,
+       "b": 1,
+       "c": 1,
+       "label": 1
+      },
+      {
+       "a": 0,
+       "b": 0,
+       "c": 0,
+       "label": 0
+      },
+      {
+       "a": 1,
+       "b": 0,
+       "c": 1,
+       "label": 0
+      },
+      {
+       "a": 0,
+       "b": 1,
+       "c": 1,
+       "label": 1
+      },
+      {
+       "a": 1,
+       "b": 1,
+       "c": 1,
+       "label": 0
+      },
+      {
+       "a": 1,
+       "b": 0,
+       "c": 0,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "early best: 1.0 vote: 0.67\nheld-out best: 0.33 vote: 0.33\nholds up: True\n",
+    "label": "new patchwork changes both slices"
+   },
+   {
+    "set": {
+     "patchwork": [
+      {
+       "a": 0,
+       "b": 1,
+       "c": 0,
+       "label": 1
+      },
+      {
+       "a": 1,
+       "b": 0,
+       "c": 1,
+       "label": 1
+      },
+      {
+       "a": 1,
+       "b": 1,
+       "c": 0,
+       "label": 0
+      },
+      {
+       "a": 0,
+       "b": 0,
+       "c": 0,
+       "label": 0
+      },
+      {
+       "a": 0,
+       "b": 1,
+       "c": 1,
+       "label": 1
+      },
+      {
+       "a": 1,
+       "b": 1,
+       "c": 1,
+       "label": 0
+      }
+     ]
+    },
+    "expect": "early best: 0.67 vote: 0.33\nheld-out best: 0.67 vote: 0.67\nholds up: True\n",
+    "label": "other patchwork changes both slices"
+   }
+  ]
+ },
+ "ensemble:31": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 1,
+       "y": 1,
+       "z": 1,
+       "label": 1,
+       "actual": 2
+      },
+      {
+       "x": 4,
+       "y": 1,
+       "z": 1,
+       "label": 0,
+       "actual": 5
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 1,
+       "label": 0,
+       "actual": 6
+      },
+      {
+       "x": 4,
+       "y": 5,
+       "z": 1,
+       "label": 1,
+       "actual": 8
+      },
+      {
+       "x": 2,
+       "y": 2,
+       "z": 3,
+       "label": 0,
+       "actual": 5.5
+      },
+      {
+       "x": 4,
+       "y": 2,
+       "z": 3,
+       "label": 0,
+       "actual": 7.5
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 3,
+       "label": 1,
+       "actual": 6.5
+      },
+      {
+       "x": 4,
+       "y": 5,
+       "z": 3,
+       "label": 1,
+       "actual": 9.5
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 2,
+       "label": 0,
+       "actual": 6
+      },
+      {
+       "x": 4,
+       "y": 2,
+       "z": 2,
+       "label": 1,
+       "actual": 7.5
+      }
+     ]
+    },
+    "expect": "rows: 10\nfirst: {'x': 1, 'y': 1, 'z': 1, 'label': 1, 'actual': 2, 'a': 0, 'b': 0, 'c': 0}\nlast: {'x': 4, 'y': 2, 'z': 2, 'label': 1, 'actual': 7.5, 'a': 1, 'b': 0, 'c': 1}\nlast actual: 7.5\n",
+    "label": "new rows change table size and ends"
+   },
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 4,
+       "y": 5,
+       "z": 3,
+       "label": 0,
+       "actual": 9
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 2,
+       "label": 1,
+       "actual": 6
+      },
+      {
+       "x": 4,
+       "y": 2,
+       "z": 2,
+       "label": 1,
+       "actual": 7
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 1,
+       "label": 1,
+       "actual": 5.5
+      },
+      {
+       "x": 4,
+       "y": 1,
+       "z": 1,
+       "label": 1,
+       "actual": 5
+      },
+      {
+       "x": 1,
+       "y": 1,
+       "z": 1,
+       "label": 0,
+       "actual": 3
+      },
+      {
+       "x": 4,
+       "y": 5,
+       "z": 1,
+       "label": 1,
+       "actual": 8.5
+      },
+      {
+       "x": 2,
+       "y": 2,
+       "z": 3,
+       "label": 0,
+       "actual": 4
+      },
+      {
+       "x": 4,
+       "y": 5,
+       "z": 3,
+       "label": 1,
+       "actual": 10
+      },
+      {
+       "x": 3,
+       "y": 4,
+       "z": 1,
+       "label": 0,
+       "actual": 6
+      }
+     ]
+    },
+    "expect": "rows: 10\nfirst: {'x': 4, 'y': 5, 'z': 3, 'label': 0, 'actual': 9, 'a': 1, 'b': 1, 'c': 1}\nlast: {'x': 3, 'y': 4, 'z': 1, 'label': 0, 'actual': 6, 'a': 1, 'b': 1, 'c': 0}\nlast actual: 6\n",
+    "label": "other rows change table ends"
+   }
+  ]
+ },
+ "ensemble:32": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 1,
+       "y": 1,
+       "z": 1,
+       "label": 1,
+       "actual": 2
+      },
+      {
+       "x": 4,
+       "y": 1,
+       "z": 1,
+       "label": 0,
+       "actual": 5
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 1,
+       "label": 0,
+       "actual": 6
+      },
+      {
+       "x": 4,
+       "y": 5,
+       "z": 1,
+       "label": 1,
+       "actual": 8
+      },
+      {
+       "x": 2,
+       "y": 2,
+       "z": 3,
+       "label": 0,
+       "actual": 5.5
+      },
+      {
+       "x": 4,
+       "y": 2,
+       "z": 3,
+       "label": 0,
+       "actual": 7.5
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 3,
+       "label": 1,
+       "actual": 6.5
+      },
+      {
+       "x": 4,
+       "y": 5,
+       "z": 3,
+       "label": 1,
+       "actual": 9.5
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 2,
+       "label": 0,
+       "actual": 6
+      },
+      {
+       "x": 4,
+       "y": 2,
+       "z": 2,
+       "label": 1,
+       "actual": 7.5
+      }
+     ]
+    },
+    "expect": "votes: [0, 0, 0, 1, 0, 1, 1, 1, 1, 1]\nvote ones: 6\nfirst vote: 0 last vote: 1\nrows voted: 10\n",
+    "label": "new rows change votes"
+   },
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 4,
+       "y": 5,
+       "z": 3,
+       "label": 0,
+       "actual": 9
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 2,
+       "label": 1,
+       "actual": 6
+      },
+      {
+       "x": 4,
+       "y": 2,
+       "z": 2,
+       "label": 1,
+       "actual": 7
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 1,
+       "label": 1,
+       "actual": 5.5
+      },
+      {
+       "x": 4,
+       "y": 1,
+       "z": 1,
+       "label": 1,
+       "actual": 5
+      },
+      {
+       "x": 1,
+       "y": 1,
+       "z": 1,
+       "label": 0,
+       "actual": 3
+      },
+      {
+       "x": 4,
+       "y": 5,
+       "z": 1,
+       "label": 1,
+       "actual": 8.5
+      },
+      {
+       "x": 2,
+       "y": 2,
+       "z": 3,
+       "label": 0,
+       "actual": 4
+      },
+      {
+       "x": 4,
+       "y": 5,
+       "z": 3,
+       "label": 1,
+       "actual": 10
+      },
+      {
+       "x": 3,
+       "y": 4,
+       "z": 1,
+       "label": 0,
+       "actual": 6
+      }
+     ]
+    },
+    "expect": "votes: [1, 1, 1, 0, 0, 0, 1, 0, 1, 1]\nvote ones: 6\nfirst vote: 1 last vote: 1\nrows voted: 10\n",
+    "label": "other rows change votes"
+   }
+  ]
+ },
+ "ensemble:33": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 1,
+       "y": 1,
+       "z": 1,
+       "label": 1,
+       "actual": 2
+      },
+      {
+       "x": 4,
+       "y": 1,
+       "z": 1,
+       "label": 0,
+       "actual": 5
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 1,
+       "label": 0,
+       "actual": 6
+      },
+      {
+       "x": 4,
+       "y": 5,
+       "z": 1,
+       "label": 1,
+       "actual": 8
+      },
+      {
+       "x": 2,
+       "y": 2,
+       "z": 3,
+       "label": 0,
+       "actual": 5.5
+      },
+      {
+       "x": 4,
+       "y": 2,
+       "z": 3,
+       "label": 0,
+       "actual": 7.5
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 3,
+       "label": 1,
+       "actual": 6.5
+      },
+      {
+       "x": 4,
+       "y": 5,
+       "z": 3,
+       "label": 1,
+       "actual": 9.5
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 2,
+       "label": 0,
+       "actual": 6
+      },
+      {
+       "x": 4,
+       "y": 2,
+       "z": 2,
+       "label": 1,
+       "actual": 7.5
+      }
+     ]
+    },
+    "expect": "weights: [0.5, 0.3, 0.2] sum: 1.0\nfirst weighted: 4.0 last weighted: 7.1\nweighted values: [4.0, 7.0, 6.2, 8.2, 4.9, 6.9, 5.8, 7.8, 6.0, 7.1]\n",
+    "label": "new rows change weighted values"
+   },
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 4,
+       "y": 5,
+       "z": 3,
+       "label": 0,
+       "actual": 9
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 2,
+       "label": 1,
+       "actual": 6
+      },
+      {
+       "x": 4,
+       "y": 2,
+       "z": 2,
+       "label": 1,
+       "actual": 7
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 1,
+       "label": 1,
+       "actual": 5.5
+      },
+      {
+       "x": 4,
+       "y": 1,
+       "z": 1,
+       "label": 1,
+       "actual": 5
+      },
+      {
+       "x": 1,
+       "y": 1,
+       "z": 1,
+       "label": 0,
+       "actual": 3
+      },
+      {
+       "x": 4,
+       "y": 5,
+       "z": 1,
+       "label": 1,
+       "actual": 8.5
+      },
+      {
+       "x": 2,
+       "y": 2,
+       "z": 3,
+       "label": 0,
+       "actual": 4
+      },
+      {
+       "x": 4,
+       "y": 5,
+       "z": 3,
+       "label": 1,
+       "actual": 10
+      },
+      {
+       "x": 3,
+       "y": 4,
+       "z": 1,
+       "label": 0,
+       "actual": 6
+      }
+     ]
+    },
+    "expect": "weights: [0.5, 0.3, 0.2] sum: 1.0\nfirst weighted: 7.8 last weighted: 6.9\nweighted values: [7.8, 6.0, 7.1, 6.2, 7.0, 4.0, 8.2, 4.9, 7.8, 6.9]\n",
+    "label": "other rows change weighted values"
+   }
+  ]
+ },
+ "ensemble:34": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 1,
+       "y": 1,
+       "z": 1,
+       "label": 1,
+       "actual": 2
+      },
+      {
+       "x": 4,
+       "y": 1,
+       "z": 1,
+       "label": 0,
+       "actual": 5
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 1,
+       "label": 0,
+       "actual": 6
+      },
+      {
+       "x": 4,
+       "y": 5,
+       "z": 1,
+       "label": 1,
+       "actual": 8
+      },
+      {
+       "x": 2,
+       "y": 2,
+       "z": 3,
+       "label": 0,
+       "actual": 5.5
+      },
+      {
+       "x": 4,
+       "y": 2,
+       "z": 3,
+       "label": 0,
+       "actual": 7.5
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 3,
+       "label": 1,
+       "actual": 6.5
+      },
+      {
+       "x": 4,
+       "y": 5,
+       "z": 3,
+       "label": 1,
+       "actual": 9.5
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 2,
+       "label": 0,
+       "actual": 6
+      },
+      {
+       "x": 4,
+       "y": 2,
+       "z": 2,
+       "label": 1,
+       "actual": 7.5
+      }
+     ]
+    },
+    "expect": "disagree count: 8 rate: 0.8\ndisagree rows: [2, 3, 4, 5, 6, 7, 9, 10]\nunanimous wrong rows: [1]\n",
+    "label": "new rows change disagree rows"
+   },
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 4,
+       "y": 5,
+       "z": 3,
+       "label": 0,
+       "actual": 9
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 2,
+       "label": 1,
+       "actual": 6
+      },
+      {
+       "x": 4,
+       "y": 2,
+       "z": 2,
+       "label": 1,
+       "actual": 7
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 1,
+       "label": 1,
+       "actual": 5.5
+      },
+      {
+       "x": 4,
+       "y": 1,
+       "z": 1,
+       "label": 1,
+       "actual": 5
+      },
+      {
+       "x": 1,
+       "y": 1,
+       "z": 1,
+       "label": 0,
+       "actual": 3
+      },
+      {
+       "x": 4,
+       "y": 5,
+       "z": 1,
+       "label": 1,
+       "actual": 8.5
+      },
+      {
+       "x": 2,
+       "y": 2,
+       "z": 3,
+       "label": 0,
+       "actual": 4
+      },
+      {
+       "x": 4,
+       "y": 5,
+       "z": 3,
+       "label": 1,
+       "actual": 10
+      },
+      {
+       "x": 3,
+       "y": 4,
+       "z": 1,
+       "label": 0,
+       "actual": 6
+      }
+     ]
+    },
+    "expect": "disagree count: 7 rate: 0.7\ndisagree rows: [2, 3, 4, 5, 7, 8, 10]\nunanimous wrong rows: [1]\n",
+    "label": "other rows change wrong rows"
+   }
+  ]
+ },
+ "ensemble:35": {
+  "cases": [
+   {
+    "set": {
+     "my_troupe": [
+      {
+       "x": 1,
+       "y": 1,
+       "z": 1,
+       "label": 1,
+       "actual": 2
+      },
+      {
+       "x": 4,
+       "y": 1,
+       "z": 1,
+       "label": 0,
+       "actual": 5
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 1,
+       "label": 0,
+       "actual": 6
+      },
+      {
+       "x": 4,
+       "y": 5,
+       "z": 1,
+       "label": 1,
+       "actual": 8
+      },
+      {
+       "x": 2,
+       "y": 2,
+       "z": 3,
+       "label": 0,
+       "actual": 5.5
+      },
+      {
+       "x": 4,
+       "y": 2,
+       "z": 3,
+       "label": 0,
+       "actual": 7.5
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 3,
+       "label": 1,
+       "actual": 6.5
+      },
+      {
+       "x": 4,
+       "y": 5,
+       "z": 3,
+       "label": 1,
+       "actual": 9.5
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 2,
+       "label": 0,
+       "actual": 6
+      },
+      {
+       "x": 4,
+       "y": 2,
+       "z": 2,
+       "label": 1,
+       "actual": 7.5
+      }
+     ]
+    },
+    "expect": "held-out rows: 2\nsingle scores: [1.0, 0.0, 0.5]\nbest single: 1.0\nvote: 0.5\nhelps: False\n",
+    "label": "new rows change held-out label scores"
+   },
+   {
+    "set": {
+     "my_troupe": [
+      {
+       "x": 4,
+       "y": 5,
+       "z": 3,
+       "label": 0,
+       "actual": 9
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 2,
+       "label": 1,
+       "actual": 6
+      },
+      {
+       "x": 4,
+       "y": 2,
+       "z": 2,
+       "label": 1,
+       "actual": 7
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 1,
+       "label": 1,
+       "actual": 5.5
+      },
+      {
+       "x": 4,
+       "y": 1,
+       "z": 1,
+       "label": 1,
+       "actual": 5
+      },
+      {
+       "x": 1,
+       "y": 1,
+       "z": 1,
+       "label": 0,
+       "actual": 3
+      },
+      {
+       "x": 4,
+       "y": 5,
+       "z": 1,
+       "label": 1,
+       "actual": 8.5
+      },
+      {
+       "x": 2,
+       "y": 2,
+       "z": 3,
+       "label": 0,
+       "actual": 4
+      },
+      {
+       "x": 4,
+       "y": 5,
+       "z": 3,
+       "label": 1,
+       "actual": 10
+      },
+      {
+       "x": 3,
+       "y": 4,
+       "z": 1,
+       "label": 0,
+       "actual": 6
+      }
+     ]
+    },
+    "expect": "held-out rows: 2\nsingle scores: [0.5, 0.5, 1.0]\nbest single: 1.0\nvote: 0.5\nhelps: False\n",
+    "label": "other rows change held-out label scores"
+   }
+  ]
+ },
+ "ensemble:37": {
+  "cases": [
+   {
+    "set": {
+     "my_cast": [
+      {
+       "x": 1,
+       "y": 1,
+       "z": 1,
+       "label": 1,
+       "actual": 2
+      },
+      {
+       "x": 4,
+       "y": 1,
+       "z": 1,
+       "label": 0,
+       "actual": 5
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 1,
+       "label": 0,
+       "actual": 6
+      },
+      {
+       "x": 4,
+       "y": 5,
+       "z": 1,
+       "label": 1,
+       "actual": 8
+      },
+      {
+       "x": 2,
+       "y": 2,
+       "z": 3,
+       "label": 0,
+       "actual": 5.5
+      },
+      {
+       "x": 4,
+       "y": 2,
+       "z": 3,
+       "label": 0,
+       "actual": 7.5
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 3,
+       "label": 1,
+       "actual": 6.5
+      },
+      {
+       "x": 4,
+       "y": 5,
+       "z": 3,
+       "label": 1,
+       "actual": 9.5
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 2,
+       "label": 0,
+       "actual": 6
+      },
+      {
+       "x": 4,
+       "y": 2,
+       "z": 2,
+       "label": 1,
+       "actual": 7.5
+      }
+     ]
+    },
+    "expect": "held-out rows: 2\nsingle errors: [1.25, 2.25, 1.25]\nbest single error: 1.25\nweighted error: 0.2\nhelps: True\n",
+    "label": "new rows change held-out number errors"
+   },
+   {
+    "set": {
+     "my_cast": [
+      {
+       "x": 4,
+       "y": 5,
+       "z": 3,
+       "label": 0,
+       "actual": 9
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 2,
+       "label": 1,
+       "actual": 6
+      },
+      {
+       "x": 4,
+       "y": 2,
+       "z": 2,
+       "label": 1,
+       "actual": 7
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 1,
+       "label": 1,
+       "actual": 5.5
+      },
+      {
+       "x": 4,
+       "y": 1,
+       "z": 1,
+       "label": 1,
+       "actual": 5
+      },
+      {
+       "x": 1,
+       "y": 1,
+       "z": 1,
+       "label": 0,
+       "actual": 3
+      },
+      {
+       "x": 4,
+       "y": 5,
+       "z": 1,
+       "label": 1,
+       "actual": 8.5
+      },
+      {
+       "x": 2,
+       "y": 2,
+       "z": 3,
+       "label": 0,
+       "actual": 4
+      },
+      {
+       "x": 4,
+       "y": 5,
+       "z": 3,
+       "label": 1,
+       "actual": 10
+      },
+      {
+       "x": 3,
+       "y": 4,
+       "z": 1,
+       "label": 0,
+       "actual": 6
+      }
+     ]
+    },
+    "expect": "held-out rows: 2\nsingle errors: [1.0, 1.5, 3.0]\nbest single error: 1.0\nweighted error: 1.55\nhelps: False\n",
+    "label": "other rows change held-out errors"
+   }
+  ]
+ },
+ "ensemble:38": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 1,
+       "y": 1,
+       "z": 1,
+       "label": 1,
+       "actual": 2
+      },
+      {
+       "x": 4,
+       "y": 1,
+       "z": 1,
+       "label": 0,
+       "actual": 5
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 1,
+       "label": 0,
+       "actual": 6
+      },
+      {
+       "x": 4,
+       "y": 5,
+       "z": 1,
+       "label": 1,
+       "actual": 8
+      },
+      {
+       "x": 2,
+       "y": 2,
+       "z": 3,
+       "label": 0,
+       "actual": 5.5
+      },
+      {
+       "x": 4,
+       "y": 2,
+       "z": 3,
+       "label": 0,
+       "actual": 7.5
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 3,
+       "label": 1,
+       "actual": 6.5
+      },
+      {
+       "x": 4,
+       "y": 5,
+       "z": 3,
+       "label": 1,
+       "actual": 9.5
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 2,
+       "label": 0,
+       "actual": 6
+      },
+      {
+       "x": 4,
+       "y": 2,
+       "z": 2,
+       "label": 1,
+       "actual": 7.5
+      }
+     ]
+    },
+    "expect": "row    label  vote  weighted  actual\n1          1     0       4.0       2\n2          0     0       7.0       5\n3          0     0       6.2       6\n",
+    "label": "new rows change aligned report"
+   },
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 4,
+       "y": 5,
+       "z": 3,
+       "label": 0,
+       "actual": 9
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 2,
+       "label": 1,
+       "actual": 6
+      },
+      {
+       "x": 4,
+       "y": 2,
+       "z": 2,
+       "label": 1,
+       "actual": 7
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 1,
+       "label": 1,
+       "actual": 5.5
+      },
+      {
+       "x": 4,
+       "y": 1,
+       "z": 1,
+       "label": 1,
+       "actual": 5
+      },
+      {
+       "x": 1,
+       "y": 1,
+       "z": 1,
+       "label": 0,
+       "actual": 3
+      },
+      {
+       "x": 4,
+       "y": 5,
+       "z": 1,
+       "label": 1,
+       "actual": 8.5
+      },
+      {
+       "x": 2,
+       "y": 2,
+       "z": 3,
+       "label": 0,
+       "actual": 4
+      },
+      {
+       "x": 4,
+       "y": 5,
+       "z": 3,
+       "label": 1,
+       "actual": 10
+      },
+      {
+       "x": 3,
+       "y": 4,
+       "z": 1,
+       "label": 0,
+       "actual": 6
+      }
+     ]
+    },
+    "expect": "row    label  vote  weighted  actual\n1          0     1       7.8       9\n2          1     1       6.0       6\n3          1     1       7.1       7\n",
+    "label": "other rows change aligned report"
+   }
+  ]
+ },
+ "ensemble:39": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 1,
+       "y": 1,
+       "z": 1,
+       "label": 1,
+       "actual": 2
+      },
+      {
+       "x": 4,
+       "y": 1,
+       "z": 1,
+       "label": 0,
+       "actual": 5
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 1,
+       "label": 0,
+       "actual": 6
+      },
+      {
+       "x": 4,
+       "y": 5,
+       "z": 1,
+       "label": 1,
+       "actual": 8
+      },
+      {
+       "x": 2,
+       "y": 2,
+       "z": 3,
+       "label": 0,
+       "actual": 5.5
+      },
+      {
+       "x": 4,
+       "y": 2,
+       "z": 3,
+       "label": 0,
+       "actual": 7.5
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 3,
+       "label": 1,
+       "actual": 6.5
+      },
+      {
+       "x": 4,
+       "y": 5,
+       "z": 3,
+       "label": 1,
+       "actual": 9.5
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 2,
+       "label": 0,
+       "actual": 6
+      },
+      {
+       "x": 4,
+       "y": 2,
+       "z": 2,
+       "label": 1,
+       "actual": 7.5
+      }
+     ]
+    },
+    "expect": "rows: 10\nvotes: [0, 0, 0, 1, 0, 1, 1, 1, 1, 1]\nweights: [0.5, 0.3, 0.2] sum: 1.0\ndisagree: 8 rate: 0.8\nheld-out rows: 2\nlabel single: 1.0 label combined: 0.5\nnumber single: 1.25 number combined: 0.2\nunanimous wrong rows: [1]\n",
+    "label": "new rows change project report"
+   },
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 4,
+       "y": 5,
+       "z": 3,
+       "label": 0,
+       "actual": 9
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 2,
+       "label": 1,
+       "actual": 6
+      },
+      {
+       "x": 4,
+       "y": 2,
+       "z": 2,
+       "label": 1,
+       "actual": 7
+      },
+      {
+       "x": 2,
+       "y": 5,
+       "z": 1,
+       "label": 1,
+       "actual": 5.5
+      },
+      {
+       "x": 4,
+       "y": 1,
+       "z": 1,
+       "label": 1,
+       "actual": 5
+      },
+      {
+       "x": 1,
+       "y": 1,
+       "z": 1,
+       "label": 0,
+       "actual": 3
+      },
+      {
+       "x": 4,
+       "y": 5,
+       "z": 1,
+       "label": 1,
+       "actual": 8.5
+      },
+      {
+       "x": 2,
+       "y": 2,
+       "z": 3,
+       "label": 0,
+       "actual": 4
+      },
+      {
+       "x": 4,
+       "y": 5,
+       "z": 3,
+       "label": 1,
+       "actual": 10
+      },
+      {
+       "x": 3,
+       "y": 4,
+       "z": 1,
+       "label": 0,
+       "actual": 6
+      }
+     ]
+    },
+    "expect": "rows: 10\nvotes: [1, 1, 1, 0, 0, 0, 1, 0, 1, 1]\nweights: [0.5, 0.3, 0.2] sum: 1.0\ndisagree: 7 rate: 0.7\nheld-out rows: 2\nlabel single: 1.0 label combined: 0.5\nnumber single: 1.0 number combined: 1.55\nunanimous wrong rows: [1]\n",
+    "label": "other rows change project report"
+   }
+  ]
  }
 };
 
