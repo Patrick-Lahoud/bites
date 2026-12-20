@@ -94638,6 +94638,661 @@ export const LOGIC_CASES = {
     "label": "three falling rows and new panel titles"
    }
   ]
+ },
+ "projects-seven:1": {
+  "cases": [
+   {
+    "set": {
+     "docs": [
+      "red apple on tree",
+      "fresh bread smells good",
+      "apple and bread for lunch",
+      "cold wind and warm tea"
+     ]
+    },
+    "expect": "docs: 4\nfirst words: ['red', 'apple', 'on', 'tree']\nword counts: [4, 4, 5, 5]\nunique words: ['apple', 'on', 'red', 'tree']\n id                      text\n  0         red apple on tree\n  1   fresh bread smells good\n  2 apple and bread for lunch\n  3    cold wind and warm tea\nnumpy words: 5\n",
+    "label": "swap first text words"
+   },
+   {
+    "set": {
+     "docs": [
+      "alpha beta",
+      "beta gamma delta",
+      "alpha delta",
+      "gamma alpha beta delta"
+     ]
+    },
+    "expect": "docs: 4\nfirst words: ['alpha', 'beta']\nword counts: [2, 3, 2, 4]\nunique words: ['alpha', 'beta']\n id                   text\n  0             alpha beta\n  1       beta gamma delta\n  2            alpha delta\n  3 gamma alpha beta delta\nnumpy words: 4\n",
+    "label": "short texts with different counts"
+   }
+  ]
+ },
+ "projects-seven:2": {
+  "cases": [
+   {
+    "set": {
+     "picked": [
+      "soup",
+      "bread",
+      "cold"
+     ]
+    },
+    "expect": "soup count: 2 weight: 0.5\nbread count: 2 weight: 0.5\ncold count: 2 weight: 0.5\n word  df  weight\n soup   2     0.5\nbread   2     0.5\n cold   2     0.5\nnumpy: [0.5, 0.5, 0.5]\n",
+    "label": "another set of words"
+   },
+   {
+    "set": {
+     "docs": [
+      "alpha beta",
+      "beta gamma",
+      "alpha gamma",
+      "delta"
+     ],
+     "picked": [
+      "alpha",
+      "beta",
+      "delta"
+     ]
+    },
+    "expect": "alpha count: 2 weight: 0.5\nbeta count: 2 weight: 0.5\ndelta count: 1 weight: 1.0\n word  df  weight\nalpha   2     0.5\n beta   2     0.5\ndelta   1     1.0\nnumpy: [0.5, 0.5, 1.0]\n",
+    "label": "different texts and picked words"
+   }
+  ]
+ },
+ "projects-seven:3": {
+  "cases": [
+   {
+    "set": {
+     "query": "soup warm"
+    },
+    "expect": "query: soup warm terms: ['soup', 'warm']\nscores: [1.0, 0, 0.5, 0.5]\nbest index: 0\nbest doc: warm soup on a cold day\n id  score\n  0    1.0\n  1    0.0\n  2    0.5\n  3    0.5\nnumpy: [1.0, 0.0, 0.5, 0.5]\n",
+    "label": "soup and warm query"
+   },
+   {
+    "set": {
+     "query": "bread lunch cold",
+     "docs": [
+      "soup cold",
+      "bread warm",
+      "bread lunch",
+      "wind tea"
+     ]
+    },
+    "expect": "query: bread lunch cold terms: ['bread', 'lunch', 'cold']\nscores: [1.0, 0.5, 1.5, 0]\nbest index: 2\nbest doc: bread lunch\n id  score\n  0    1.0\n  1    0.5\n  2    1.5\n  3    0.0\nnumpy: [1.0, 0.5, 1.5, 0.0]\n",
+    "label": "different query and texts"
+   }
+  ]
+ },
+ "projects-seven:4": {
+  "cases": [
+   {
+    "set": {
+     "query": "warm cold"
+    },
+    "expect": "top count: 2\nbest: 0 warm soup on a cold day\n id                    text  score    shared\n  0 warm soup on a cold day    1.0 warm cold\n  3  cold wind and warm tea    1.0 warm cold\nbest shared: warm cold\nnumpy top: [1.0, 1.0]\n",
+    "label": "two shared texts tie on score"
+   },
+   {
+    "set": {
+     "docs": [
+      "bread soup lunch",
+      "warm bread",
+      "cold tea",
+      "plain text"
+     ],
+     "query": "bread lunch"
+    },
+    "expect": "top count: 2\nbest: 0 bread soup lunch\n id             text  score      shared\n  0 bread soup lunch    1.5 bread lunch\n  1       warm bread    0.5       bread\nbest shared: bread lunch\nnumpy top: [1.5, 0.5]\n",
+    "label": "different texts and query terms"
+   }
+  ]
+ },
+ "projects-seven:6": {
+  "cases": [
+   {
+    "set": {
+     "grid": [
+      [
+       5,
+       100,
+       255
+      ],
+      [
+       50,
+       150,
+       200
+      ],
+      [
+       0,
+       25,
+       75
+      ]
+     ]
+    },
+    "expect": "shape: (3, 3) dtype: uint8\nmin: 0 max: 255\nmean: 95.56\nfirst row: [5, 100, 255]\n 0   1   2\n 5 100 255\n50 150 200\n 0  25  75\nnumpy pixels: 9\n",
+    "label": "different byte values"
+   },
+   {
+    "set": {
+     "grid": [
+      [
+       255,
+       0,
+       0
+      ],
+      [
+       0,
+       255,
+       0
+      ],
+      [
+       0,
+       0,
+       255
+      ]
+     ]
+    },
+    "expect": "shape: (3, 3) dtype: uint8\nmin: 0 max: 255\nmean: 85.0\nfirst row: [255, 0, 0]\n  0   1   2\n255   0   0\n  0 255   0\n  0   0 255\nnumpy pixels: 9\n",
+    "label": "primary color style values"
+   }
+  ]
+ },
+ "projects-seven:7": {
+  "cases": [
+   {
+    "set": {
+     "grid": [
+      [
+       10,
+       20,
+       30
+      ],
+      [
+       40,
+       50,
+       60
+      ],
+      [
+       70,
+       80,
+       90
+      ]
+     ]
+    },
+    "expect": "shape: (3, 3) to (3, 3)\nrow before: [10, 20, 30]\nrow after: [30, 20, 10]\nis reversed: True\nsame sum: True\n 0  1  2\n30 20 10\n60 50 40\n90 80 70\nnumpy: [30, 20, 10, 60, 50, 40, 90, 80, 70]\n",
+    "label": "ordered rows to flip"
+   },
+   {
+    "set": {
+     "grid": [
+      [
+       9,
+       8,
+       7
+      ],
+      [
+       6,
+       5,
+       4
+      ],
+      [
+       3,
+       2,
+       1
+      ]
+     ]
+    },
+    "expect": "shape: (3, 3) to (3, 3)\nrow before: [9, 8, 7]\nrow after: [7, 8, 9]\nis reversed: True\nsame sum: True\n 0  1  2\n 7  8  9\n 4  5  6\n 1  2  3\nnumpy: [7, 8, 9, 4, 5, 6, 1, 2, 3]\n",
+    "label": "descending rows to flip"
+   }
+  ]
+ },
+ "projects-seven:9": {
+  "cases": [
+   {
+    "set": {
+     "grid": [
+      [
+       10,
+       20,
+       30
+      ],
+      [
+       40,
+       50,
+       60
+      ],
+      [
+       70,
+       80,
+       90
+      ]
+     ]
+    },
+    "expect": "shape: (3, 3) dtype: uint8\non pixels: 0\nsaved: True\n 0  1  2\n 0  0  0\n 0  0  0\n 0  0  0\nnumpy: [30, 20, 10, 60, 50, 40, 90, 80, 70]\n",
+    "label": "flip ordered grid and count on pixels"
+   },
+   {
+    "set": {
+     "grid": [
+      [
+       255,
+       255,
+       0
+      ],
+      [
+       0,
+       128,
+       127
+      ],
+      [
+       129,
+       64,
+       200
+      ]
+     ]
+    },
+    "expect": "shape: (3, 3) dtype: uint8\non pixels: 5\nsaved: True\n 0  1  2\n 0  1  1\n 0  1  0\n 1  0  1\nnumpy: [0, 255, 255, 127, 128, 0, 200, 64, 129]\n",
+    "label": "threshold edge values"
+   }
+  ]
+ },
+ "projects-seven:11": {
+  "cases": [
+   {
+    "set": {
+     "secret": 7,
+     "guesses": [
+      1,
+      50,
+      100,
+      -5
+     ]
+    },
+    "expect": "guess 1 in range: True\nguess 50 in range: True\nguess 100 in range: True\nguess -5 in range: False\nsecret is hidden between 1 and 100\n",
+    "label": "range edges and negative guess"
+   },
+   {
+    "set": {
+     "secret": 99,
+     "guesses": [
+      0,
+      1,
+      100,
+      101,
+      42
+     ]
+    },
+    "expect": "guess 0 in range: False\nguess 1 in range: True\nguess 100 in range: True\nguess 101 in range: False\nguess 42 in range: True\nsecret is hidden between 1 and 100\n",
+    "label": "another set of range checks"
+   }
+  ]
+ },
+ "projects-seven:13": {
+  "cases": [
+   {
+    "set": {
+     "secret": 50,
+     "guesses": [
+      25,
+      25,
+      75,
+      50,
+      75
+     ]
+    },
+    "expect": "25 cache miss: higher\n25 cache hit: higher\n75 cache miss: lower\n50 cache miss: win\n75 cache hit: lower\nhits: 2 misses: 3\ncache keys: [25, 50, 75]\n",
+    "label": "new secret and repeated guesses"
+   },
+   {
+    "set": {
+     "secret": 10,
+     "guesses": [
+      20,
+      10,
+      20,
+      5,
+      5
+     ]
+    },
+    "expect": "20 cache miss: lower\n10 cache miss: win\n20 cache hit: lower\n5 cache miss: higher\n5 cache hit: higher\nhits: 2 misses: 3\ncache keys: [5, 10, 20]\n",
+    "label": "different hit and miss pattern"
+   }
+  ]
+ },
+ "projects-seven:14": {
+  "cases": [
+   {
+    "set": {
+     "secret": 30,
+     "guesses": [
+      10,
+      10,
+      50,
+      30
+     ]
+    },
+    "expect": "10 -> higher\n10 -> already tried, the hint was higher\n50 -> lower\n30 -> you win!\ntries: 3 hits: 1 misses: 3\n",
+    "label": "win with a repeated guess first"
+   },
+   {
+    "set": {
+     "secret": 80,
+     "guesses": [
+      50,
+      90,
+      50,
+      100,
+      10
+     ]
+    },
+    "expect": "50 -> higher\n90 -> lower\n50 -> already tried, the hint was higher\n100 -> lower\n10 -> higher\nnot this time, the secret was 80\ntries: 4 hits: 1 misses: 4\n",
+    "label": "no win in five guesses"
+   }
+  ]
+ },
+ "projects-seven:16": {
+  "cases": [
+   {
+    "set": {
+     "name": "q",
+     "x": 1.25,
+     "y": 3.5
+    },
+    "expect": "row: {'name': 'q', 'x': 1.25, 'y': 3.5}\nfields: ['name', 'x', 'y']\nrow hint: True\nname    x   y\n   q 1.25 3.5\nnumpy: [1.25, 3.5]\n",
+    "label": "another name and float values"
+   },
+   {
+    "set": {
+     "name": "sample",
+     "x": 0,
+     "y": 9.75
+    },
+    "expect": "row: {'name': 'sample', 'x': 0, 'y': 9.75}\nfields: ['name', 'x', 'y']\nrow hint: True\n  name  x    y\nsample  0 9.75\nnumpy: [0.0, 9.75]\n",
+    "label": "zero x and larger y"
+   }
+  ]
+ },
+ "projects-seven:17": {
+  "cases": [
+   {
+    "set": {
+     "names": [
+      "u",
+      "v",
+      "w",
+      "z"
+     ],
+     "xs": [
+      1,
+      3,
+      5,
+      7
+     ],
+     "ys": [
+      2,
+      2,
+      2,
+      2
+     ]
+    },
+    "expect": "rows: 4\nmean x: 4.0\nrows hint: True\nmean hint: True\nname  x  y\n   u  1  2\n   v  3  2\n   w  5  2\n   z  7  2\nnumpy: [1, 3, 5, 7]\n",
+    "label": "four rows with a new mean"
+   },
+   {
+    "set": {
+     "names": [
+      "m",
+      "n"
+     ],
+     "xs": [
+      10,
+      20
+     ],
+     "ys": [
+      5,
+      6
+     ]
+    },
+    "expect": "rows: 2\nmean x: 15.0\nrows hint: True\nmean hint: True\nname  x  y\n   m 10  5\n   n 20  6\nnumpy: [10, 20]\n",
+    "label": "two rows with a larger mean"
+   }
+  ]
+ },
+ "projects-seven:18": {
+  "cases": [
+   {
+    "set": {
+     "good": {
+      "name": "ana",
+      "x": 8,
+      "y": 1
+     },
+     "bad": {
+      "name": "bo",
+      "x": -5,
+      "y": 2
+     }
+    },
+    "expect": "accepted: ana\nrefused: refused: bad x for bo\ncheck hint: True\nsafe hint: True\nname  x  y\n ana  8  1\n  bo -5  2\nnumpy good: [8, 1]\n",
+    "label": "new good and bad names and values"
+   },
+   {
+    "set": {
+     "good": {
+      "name": "lin",
+      "x": 0,
+      "y": 7
+     },
+     "bad": {
+      "name": "dan",
+      "x": "text",
+      "y": 1
+     }
+    },
+    "expect": "accepted: lin\nrefused: refused: bad x for dan\ncheck hint: True\nsafe hint: True\nname    x  y\n lin    0  7\n dan text  1\nnumpy good: [0, 7]\n",
+    "label": "zero x passes and text x is refused"
+   }
+  ]
+ },
+ "projects-seven:19": {
+  "cases": [
+   {
+    "set": {
+     "raw": [
+      {
+       "name": "w",
+       "x": 1,
+       "y": 1
+      },
+      {
+       "name": "bad",
+       "x": -3,
+       "y": 1
+      },
+      {
+       "name": "x",
+       "x": 3,
+       "y": 2
+      },
+      {
+       "name": "y",
+       "x": 5,
+       "y": 3
+      }
+     ]
+    },
+    "expect": "raw: 4 kept: 3\nmean x: 3.0\nmean hint: True\nkeep hint: True\nname  x  y\n   w  1  1\n   x  3  2\n   y  5  3\nnumpy: [1, 3, 5]\n",
+    "label": "one bad row leaves three kept with mean 3"
+   },
+   {
+    "set": {
+     "raw": [
+      {
+       "name": "m",
+       "x": 10,
+       "y": 1
+      },
+      {
+       "name": "n",
+       "x": 20,
+       "y": 2
+      },
+      {
+       "name": "no",
+       "x": -1,
+       "y": 3
+      }
+     ]
+    },
+    "expect": "raw: 3 kept: 2\nmean x: 15.0\nmean hint: True\nkeep hint: True\nname  x  y\n   m 10  1\n   n 20  2\nnumpy: [10, 20]\n",
+    "label": "three raw rows leave two kept with mean 15"
+   }
+  ]
+ },
+ "projects-seven:21": {
+  "cases": [
+   {
+    "set": {
+     "gadget": "{\"settings\":{\"threshold\":0.25,\"model\":\"forest\"},\"records\":[{\"id\":\"a1\",\"score\":0.4},{\"id\":\"a2\",\"note\":\"done\"}]}"
+    },
+    "expect": "top keys: ['records', 'settings']\nsettings: {'threshold': 0.25, 'model': 'forest'}\nthreshold: 0.25 model: forest\nrecord count: 2\nfirst record: {'id': 'a1', 'score': 0.4}\nid  score note\na1    0.4  NaN\na2    NaN done\nnumpy: [0.25]\n",
+    "label": "changed settings and two records"
+   },
+   {
+    "set": {
+     "gadget": "{\"settings\":{\"threshold\":0.9,\"model\":\"boost\"},\"records\":[{\"id\":\"b1\"},{\"id\":\"b2\",\"score\":0.5},{\"id\":\"b3\",\"note\":\"ok\"},{\"id\":\"b4\",\"score\":1}]}"
+    },
+    "expect": "top keys: ['records', 'settings']\nsettings: {'threshold': 0.9, 'model': 'boost'}\nthreshold: 0.9 model: boost\nrecord count: 4\nfirst record: {'id': 'b1'}\nid  score note\nb1    NaN  NaN\nb2    0.5  NaN\nb3    NaN   ok\nb4    1.0  NaN\nnumpy: [0.9]\n",
+    "label": "four records with a 0.9 threshold"
+   }
+  ]
+ },
+ "projects-seven:22": {
+  "cases": [
+   {
+    "set": {
+     "widget": "{\"settings\":{\"threshold\":0.8,\"model\":\"forest\"},\"records\":[{\"id\":\"x1\",\"score\":0.5,\"note\":\"fine\"},{\"id\":\"x2\",\"score\":0.25},{\"id\":\"x3\",\"note\":\"\"}]}"
+    },
+    "expect": "ids: ['x1', 'x2', 'x3']\nscores: [0.5, 0.25, 0.0]\nnotes: ['fine', 'none', 'none']\nfilled scores: 1\ntidy: [{'id': 'x1', 'score': 0.5, 'note': 'fine'}, {'id': 'x2', 'score': 0.25, 'note': 'none'}, {'id': 'x3', 'score': 0.0, 'note': 'none'}]\nid  score note\nx1   0.50 fine\nx2   0.25 none\nx3   0.00 none\nnumpy: [0.5, 0.25, 0.0]\n",
+    "label": "new ids and scores with two filled values"
+   },
+   {
+    "set": {
+     "widget": "{\"settings\":{\"threshold\":0.2,\"model\":\"boost\"},\"records\":[{\"id\":\"k1\",\"score\":1,\"note\":\"good\"},{\"id\":\"k2\",\"score\":0,\"note\":\"zero\"},{\"id\":\"k3\"}]}"
+    },
+    "expect": "ids: ['k1', 'k2', 'k3']\nscores: [1.0, 0.0, 0.0]\nnotes: ['good', 'zero', 'none']\nfilled scores: 1\ntidy: [{'id': 'k1', 'score': 1.0, 'note': 'good'}, {'id': 'k2', 'score': 0.0, 'note': 'zero'}, {'id': 'k3', 'score': 0.0, 'note': 'none'}]\nid  score note\nk1    1.0 good\nk2    0.0 zero\nk3    0.0 none\nnumpy: [1.0, 0.0, 0.0]\n",
+    "label": "explicit zero score and missing note"
+   }
+  ]
+ },
+ "projects-seven:23": {
+  "cases": [
+   {
+    "set": {
+     "widget": "{\"settings\":{\"threshold\":0.8,\"model\":\"forest\"},\"records\":[{\"id\":\"x1\",\"score\":0.5,\"note\":\"fine\"},{\"id\":\"x2\",\"score\":0.25},{\"id\":\"x3\",\"note\":\"\"}]}"
+    },
+    "expect": "bytes: 206\ncount: 3\nrows: [{'id': 'x1', 'score': 0.5, 'note': 'fine'}, {'id': 'x2', 'score': 0.25, 'note': 'none'}, {'id': 'x3', 'score': 0.0, 'note': 'none'}]\nsame rows: True\nsettings kept: True\nid  score note\nx1   0.50 fine\nx2   0.25 none\nx3   0.00 none\nnumpy: [0.5, 0.25, 0.0]\n",
+    "label": "changed rows and settings change the buffer size"
+   },
+   {
+    "set": {
+     "widget": "{\"settings\":{\"threshold\":0.2,\"model\":\"boost\"},\"records\":[{\"id\":\"k1\",\"score\":1,\"note\":\"good\"},{\"id\":\"k2\",\"score\":0,\"note\":\"zero\"},{\"id\":\"k3\"}]}"
+    },
+    "expect": "bytes: 204\ncount: 3\nrows: [{'id': 'k1', 'score': 1.0, 'note': 'good'}, {'id': 'k2', 'score': 0.0, 'note': 'zero'}, {'id': 'k3', 'score': 0.0, 'note': 'none'}]\nsame rows: True\nsettings kept: True\nid  score note\nk1    1.0 good\nk2    0.0 zero\nk3    0.0 none\nnumpy: [1.0, 0.0, 0.0]\n",
+    "label": "different ids and notes round trip"
+   }
+  ]
+ },
+ "projects-seven:24": {
+  "cases": [
+   {
+    "set": {
+     "widget": "{\"settings\":{\"threshold\":0.8,\"model\":\"forest\"},\"records\":[{\"id\":\"x1\",\"score\":0.5,\"note\":\"fine\"},{\"id\":\"x2\",\"score\":0.25},{\"id\":\"x3\",\"note\":\"\"}]}"
+    },
+    "expect": "settings table:\n threshold  model\n       0.8 forest\nrows table:\nid  score note\nx1   0.50 fine\nx2   0.25 none\nx3   0.00 none\nrow count: 3\nmean score: 0.25\nthreshold: 0.8\nnumpy: [0.5, 0.25, 0.0]\n",
+    "label": "new settings and mean score"
+   },
+   {
+    "set": {
+     "widget": "{\"settings\":{\"threshold\":0.2,\"model\":\"boost\"},\"records\":[{\"id\":\"k1\",\"score\":1,\"note\":\"good\"},{\"id\":\"k2\",\"score\":0,\"note\":\"zero\"},{\"id\":\"k3\"}]}"
+    },
+    "expect": "settings table:\n threshold model\n       0.2 boost\nrows table:\nid  score note\nk1    1.0 good\nk2    0.0 zero\nk3    0.0 none\nrow count: 3\nmean score: 0.33\nthreshold: 0.2\nnumpy: [1.0, 0.0, 0.0]\n",
+    "label": "third set of rows and threshold"
+   }
+  ]
+ },
+ "projects-seven:26": {
+  "cases": [
+   {
+    "set": {
+     "raw_text": "{\"settings\":{\"rows\":2,\"cols\":2,\"threshold\":5},\"records\":[{\"id\":\"r1\",\"x\":2,\"y\":4},{\"id\":\"r2\",\"x\":4,\"y\":2},{\"id\":\"r3\",\"x\":6,\"y\":1},{\"id\":\"r4\",\"x\":8,\"y\":3}]}"
+    },
+    "expect": "records: 4\nshape: (4, 3)\ncolumns: ['id', 'x', 'y']\nsum x: 20 sum y: 10\nid  x  y\nr1  2  4\nr2  4  2\nr3  6  1\nr4  8  3\nnumpy: [2, 4, 6, 8]\n",
+    "label": "different record values and sums"
+   },
+   {
+    "set": {
+     "raw_text": "{\"settings\":{\"rows\":2,\"cols\":2,\"threshold\":9},\"records\":[{\"id\":\"r1\",\"x\":1,\"y\":5},{\"id\":\"r2\",\"x\":2,\"y\":3},{\"id\":\"r3\",\"x\":4,\"y\":2},{\"id\":\"r4\",\"x\":8,\"y\":7}]}"
+    },
+    "expect": "records: 4\nshape: (4, 3)\ncolumns: ['id', 'x', 'y']\nsum x: 15 sum y: 17\nid  x  y\nr1  1  5\nr2  2  3\nr3  4  2\nr4  8  7\nnumpy: [1, 2, 4, 8]\n",
+    "label": "uneven values with a new threshold"
+   }
+  ]
+ },
+ "projects-seven:27": {
+  "cases": [
+   {
+    "set": {
+     "raw_text": "{\"settings\":{\"rows\":2,\"cols\":2,\"threshold\":5},\"records\":[{\"id\":\"r1\",\"x\":2,\"y\":4},{\"id\":\"r2\",\"x\":4,\"y\":2},{\"id\":\"r3\",\"x\":6,\"y\":1},{\"id\":\"r4\",\"x\":8,\"y\":3}]}"
+    },
+    "expect": "total: 30\nsame: True\nhits: 1 misses: 1\nkeys: ['sum_xy']\nnumpy direct: 30\n   key  value\nsum_xy     30\n",
+    "label": "different records give a new cached total"
+   },
+   {
+    "set": {
+     "raw_text": "{\"settings\":{\"rows\":2,\"cols\":2,\"threshold\":9},\"records\":[{\"id\":\"r1\",\"x\":1,\"y\":5},{\"id\":\"r2\",\"x\":2,\"y\":3},{\"id\":\"r3\",\"x\":4,\"y\":2},{\"id\":\"r4\",\"x\":8,\"y\":7}]}"
+    },
+    "expect": "total: 32\nsame: True\nhits: 1 misses: 1\nkeys: ['sum_xy']\nnumpy direct: 32\n   key  value\nsum_xy     32\n",
+    "label": "larger values give a larger total"
+   }
+  ]
+ },
+ "projects-seven:28": {
+  "cases": [
+   {
+    "set": {
+     "raw_text": "{\"settings\":{\"rows\":2,\"cols\":2,\"threshold\":5},\"records\":[{\"id\":\"r1\",\"x\":2,\"y\":4},{\"id\":\"r2\",\"x\":4,\"y\":2},{\"id\":\"r3\",\"x\":6,\"y\":1},{\"id\":\"r4\",\"x\":8,\"y\":3}]}"
+    },
+    "expect": "grid: [[2.0, 4.0], [6.0, 8.0]]\nimage: [[63, 127], [191, 255]]\nshape: (2, 2) dtype: uint8\non pixels: 2\nsaved: True\n 0  1\n 0  0\n 1  1\nnumpy mean: 159.0\n",
+    "label": "new grid and scaled bytes"
+   },
+   {
+    "set": {
+     "raw_text": "{\"settings\":{\"rows\":2,\"cols\":2,\"threshold\":9},\"records\":[{\"id\":\"r1\",\"x\":1,\"y\":5},{\"id\":\"r2\",\"x\":2,\"y\":3},{\"id\":\"r3\",\"x\":4,\"y\":2},{\"id\":\"r4\",\"x\":8,\"y\":7}]}"
+    },
+    "expect": "grid: [[1.0, 2.0], [4.0, 8.0]]\nimage: [[31, 63], [127, 255]]\nshape: (2, 2) dtype: uint8\non pixels: 1\nsaved: True\n 0  1\n 0  0\n 0  1\nnumpy mean: 119.0\n",
+    "label": "spread values change the mean"
+   }
+  ]
+ },
+ "projects-seven:29": {
+  "cases": [
+   {
+    "set": {
+     "raw_text": "{\"settings\":{\"rows\":2,\"cols\":2,\"threshold\":4},\"records\":[{\"id\":\"r1\",\"x\":1,\"y\":2},{\"id\":\"r2\",\"x\":3,\"y\":4},{\"id\":\"r3\",\"x\":5,\"y\":6},{\"id\":\"r4\",\"x\":7,\"y\":8}]}"
+    },
+    "expect": "result: {'count': 4, 'hits': 1, 'image_shape': [2, 2], 'on_pixels': 2, 'sum_x': 16, 'sum_y': 20, 'total': 36}\nsame: True\ntotal: 36 sum x: 16 sum y: 20\nimage shape: [2, 2] on pixels: 2\nbytes: 101\n count  hits image_shape  on_pixels  sum_x  sum_y  total\n     4     1      [2, 2]          2     16     20     36\nnumpy total: 36\n",
+    "label": "new sums, bytes and on-pixel count"
+   },
+   {
+    "set": {
+     "raw_text": "{\"settings\":{\"rows\":2,\"cols\":2,\"threshold\":10},\"records\":[{\"id\":\"r1\",\"x\":2,\"y\":1},{\"id\":\"r2\",\"x\":2,\"y\":1},{\"id\":\"r3\",\"x\":2,\"y\":1},{\"id\":\"r4\",\"x\":2,\"y\":1}]}"
+    },
+    "expect": "result: {'count': 4, 'hits': 1, 'image_shape': [2, 2], 'on_pixels': 4, 'sum_x': 8, 'sum_y': 4, 'total': 12}\nsame: True\ntotal: 12 sum x: 8 sum y: 4\nimage shape: [2, 2] on pixels: 4\nbytes: 99\n count  hits image_shape  on_pixels  sum_x  sum_y  total\n     4     1      [2, 2]          4      8      4     12\nnumpy total: 12\n",
+    "label": "flat grid with one on-pixel count"
+   }
+  ]
  }
 };
 
