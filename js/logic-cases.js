@@ -2267,6 +2267,414 @@ export const LOGIC_CASES = {
    }
   ]
  },
+ "api:6": {
+  "cases": [
+   {
+    "set": {
+     "request": "https://api.example.com/orders?page=2",
+     "reply": "{\"ok\": false, \"count\": 2}"
+    },
+    "expect": "request: https://api.example.com/orders?page=2\nreply: {\"ok\": false, \"count\": 2}\njson braces: True\nlowercase false: True\npython False: False\n",
+    "label": "another request and a reply with false"
+   },
+   {
+    "set": {
+     "request": "https://api.example.com/items",
+     "reply": "{\"ready\": False, \"name\": \"kit\"}"
+    },
+    "expect": "request: https://api.example.com/items\nreply: {\"ready\": False, \"name\": \"kit\"}\njson braces: True\nlowercase false: False\npython False: True\n",
+    "label": "a reply with capital False only"
+   }
+  ]
+ },
+ "api:12": {
+  "cases": [
+   {
+    "set": {
+     "reply": "{\"venue\": \"Harbour Hall\", \"screen\": {\"seats\": 72}, \"shows\": [{\"title\": \"Rain\", \"time\": 14}, {\"title\": \"Star\", \"time\": 19}]}"
+    },
+    "expect": "venue: Harbour Hall\nseats: 72\nsecond show: Star\nsnack bar: no snacks\n",
+    "label": "another venue, seat count and shows"
+   },
+   {
+    "set": {
+     "reply": "{\"venue\": \"Park Screen\", \"screen\": {\"seats\": 20}, \"shows\": [{\"title\": \"Sun\", \"time\": 10}, {\"title\": \"Snow\", \"time\": 21}]}"
+    },
+    "expect": "venue: Park Screen\nseats: 20\nsecond show: Snow\nsnack bar: no snacks\n",
+    "label": "a smaller screen and other titles"
+   }
+  ]
+ },
+ "api:18": {
+  "cases": [
+   {
+    "set": {
+     "reply": "{\"results\": [{\"title\": \"First\", \"time\": 8}, {\"title\": \"Second\", \"time\": 14}, {\"title\": \"Third\", \"time\": 20}, {\"title\": \"Fourth\", \"time\": 22}]}"
+    },
+    "expect": "show: First\nshow: Second\nshow: Third\nshow: Fourth\ncount: 4\n{\n  \"count\": 4,\n  \"titles\": [\n    \"First\",\n    \"Second\",\n    \"Third\",\n    \"Fourth\"\n  ]\n}\nback: First\n",
+    "label": "four shows with other titles"
+   },
+   {
+    "set": {
+     "reply": "{\"results\": [{\"title\": \"Tea\", \"time\": 7}, {\"title\": \"Cake\", \"time\": 15}, {\"title\": \"Jam\", \"time\": 17}]}"
+    },
+    "expect": "show: Tea\nshow: Cake\nshow: Jam\ncount: 3\n{\n  \"count\": 3,\n  \"titles\": [\n    \"Tea\",\n    \"Cake\",\n    \"Jam\"\n  ]\n}\nback: Tea\n",
+    "label": "three different shows"
+   }
+  ]
+ },
+ "api:19": {
+  "cases": [
+   {
+    "set": {
+     "postcard": "{\"town\": \"Carlisle\", \"rain\": 9}"
+    },
+    "expect": "saved weather_task.json\n{\n  \"town\": \"Carlisle\",\n  \"rain\": 9\n}\n",
+    "label": "another town and rain value"
+   },
+   {
+    "set": {
+     "postcard": "{\"town\": \"Derby\", \"rain\": 0, \"wind\": 3}"
+    },
+    "expect": "saved weather_task.json\n{\n  \"town\": \"Derby\",\n  \"rain\": 0,\n  \"wind\": 3\n}\n",
+    "label": "a third field and different values"
+   }
+  ]
+ },
+ "api:20": {
+  "cases": [
+   {
+    "set": {
+     "my_parcel": "{\"town\": \"Leeds\", \"rain\": 8}"
+    },
+    "expect": "cached town: Leeds\ncached rain: 8\n",
+    "label": "another town and rain value"
+   },
+   {
+    "set": {
+     "my_parcel": "{\"town\": \"Hull\", \"rain\": 1}"
+    },
+    "expect": "cached town: Hull\ncached rain: 1\n",
+    "label": "a second pair of values"
+   }
+  ]
+ },
+ "api:21": {
+  "cases": [
+   {
+    "set": {
+     "my_packet": "{\"town\": \"Derby\", \"tags\": [\"old\"]}",
+     "tag": "book"
+    },
+    "expect": "{'town': 'Derby', 'tags': ['old', 'book'], 'source': 'cache'}\n",
+    "label": "existing tag and another town and tag"
+   },
+   {
+    "set": {
+     "my_packet": "{\"town\": \"Hull\", \"tags\": []}",
+     "tag": "music"
+    },
+    "expect": "{'town': 'Hull', 'tags': ['music'], 'source': 'cache'}\n",
+    "label": "another town and tag"
+   }
+  ]
+ },
+ "api:22": {
+  "cases": [
+   {
+    "set": {
+     "my_payload": "{\"town\": \"Derby\", \"tags\": [\"old\"]}"
+    },
+    "expect": "saved source: cache\nsaved tags: ['old', 'saved']\n",
+    "label": "one existing tag and another town"
+   },
+   {
+    "set": {
+     "my_payload": "{\"town\": \"Hull\", \"tags\": [\"a\", \"b\"]}"
+    },
+    "expect": "saved source: cache\nsaved tags: ['a', 'b', 'saved']\n",
+    "label": "two existing tags and another town"
+   }
+  ]
+ },
+ "api:24": {
+  "cases": [
+   {
+    "set": {
+     "reply": "{\"kitchen\": \"South\", \"tags\": [\"new\"], \"orders\": [{\"dish\": \"pie\", \"cost\": 8.0}, {\"dish\": \"stew\", \"cost\": 11.5}, {\"dish\": \"tea\", \"cost\": 3.0}]}"
+    },
+    "expect": "origin: cache\ntags: ['new', 'checked']\n   dish  cost\n0   pie   8.0\n1  stew  11.5\n2   tea   3.0\nrows: 3\n",
+    "label": "another kitchen, tag and three orders"
+   },
+   {
+    "set": {
+     "reply": "{\"kitchen\": \"East\", \"tags\": [], \"orders\": [{\"dish\": \"cake\", \"cost\": 4.25}, {\"dish\": \"soup\", \"cost\": 7.5}]}"
+    },
+    "expect": "origin: cache\ntags: ['checked']\n   dish  cost\n0  cake  4.25\n1  soup  7.50\nrows: 2\n",
+    "label": "empty tags and other orders"
+   }
+  ]
+ },
+ "api:27": {
+  "cases": [
+   {
+    "set": {
+     "my_reply": "{\"results\": [{\"name\": \"soup\", \"price\": 4.0}, {\"name\": \"cake\", \"price\": 6.25}]}"
+    },
+    "expect": "[{\"name\":\"soup\",\"price\":4.0},{\"name\":\"cake\",\"price\":6.25}]\ntype: str\nfirst price: 4.0\n",
+    "label": "two records with other names and prices"
+   },
+   {
+    "set": {
+     "my_reply": "{\"results\": [{\"name\": \"tea\", \"price\": 1.5}, {\"name\": \"jam\", \"price\": 2.75}, {\"name\": \"bread\", \"price\": 3.5}, {\"name\": \"milk\", \"price\": 1.2}]}"
+    },
+    "expect": "[{\"name\":\"tea\",\"price\":1.5},{\"name\":\"jam\",\"price\":2.75},{\"name\":\"bread\",\"price\":3.5},{\"name\":\"milk\",\"price\":1.2}]\ntype: str\nfirst price: 1.5\n",
+    "label": "four records with other prices"
+   }
+  ]
+ },
+ "api:28": {
+  "cases": [
+   {
+    "set": {
+     "my_token": "{\"results\": [{\"name\": \"soup\", \"price\": 4.0}, {\"name\": \"cake\", \"price\": 6.25}, {\"name\": \"tea\", \"price\": 1.5}]}"
+    },
+    "expect": "[\n  {\n    \"name\": \"soup\",\n    \"price\": 4.0\n  },\n  {\n    \"name\": \"cake\",\n    \"price\": 6.25\n  },\n  {\n    \"name\": \"tea\",\n    \"price\": 1.5\n  }\n]\nrecords: 3\n",
+    "label": "three records with other names and prices"
+   },
+   {
+    "set": {
+     "my_token": "{\"results\": [{\"name\": \"jam\", \"price\": 2.75}]}"
+    },
+    "expect": "[\n  {\n    \"name\": \"jam\",\n    \"price\": 2.75\n  }\n]\nrecords: 1\n",
+    "label": "one record with another name and price"
+   }
+  ]
+ },
+ "api:29": {
+  "cases": [
+   {
+    "set": {
+     "base": "https://api.example.com/books",
+     "params": {
+      "title": "Owl",
+      "limit": 3
+     },
+     "key": "title"
+    },
+    "expect": "address: https://api.example.com/books\nparameters: {'title': 'Owl', 'limit': 3}\nfirst value: Owl\n",
+    "label": "another address, parameters and key"
+   },
+   {
+    "set": {
+     "base": "https://api.example.com/stock",
+     "params": {
+      "sku": "A-9",
+      "store": "North"
+     },
+     "key": "store"
+    },
+    "expect": "address: https://api.example.com/stock\nparameters: {'sku': 'A-9', 'store': 'North'}\nfirst value: North\n",
+    "label": "a second address, parameters and key"
+   }
+  ]
+ },
+ "api:30": {
+  "cases": [
+   {
+    "set": {
+     "reply": "{\"store\": \"Market\", \"items\": [{\"product\": \"milk\", \"price\": 2.0}, {\"product\": \"bread\", \"price\": 4.5}, {\"product\": \"jam\", \"price\": 5.0}]}",
+     "cut": 4,
+     "base": "https://api.example.com/items",
+     "params": {
+      "sku": "M-20",
+      "store": "Market"
+     }
+    },
+    "expect": "mean price: 3.83\nabove cut: 2\nrecords: [{\"product\":\"milk\",\"price\":2.0},{\"product\":\"bread\",\"price\":4.5},{\"product\":\"jam\",\"price\":5.0}]\naddress: https://api.example.com/items\nsku: M-20\n",
+    "label": "other products, cut and request"
+   },
+   {
+    "set": {
+     "reply": "{\"store\": \"Kiosk\", \"items\": [{\"product\": \"tea\", \"price\": 6.0}, {\"product\": \"cake\", \"price\": 7.0}, {\"product\": \"juice\", \"price\": 8.0}, {\"product\": \"gum\", \"price\": 1.0}]}",
+     "cut": 6,
+     "base": "https://api.example.com/goods",
+     "params": {
+      "sku": "K-3",
+      "store": "Kiosk"
+     }
+    },
+    "expect": "mean price: 5.5\nabove cut: 2\nrecords: [{\"product\":\"tea\",\"price\":6.0},{\"product\":\"cake\",\"price\":7.0},{\"product\":\"juice\",\"price\":8.0},{\"product\":\"gum\",\"price\":1.0}]\naddress: https://api.example.com/goods\nsku: K-3\n",
+    "label": "four items and another cut"
+   }
+  ]
+ },
+ "api:31": {
+  "cases": [
+   {
+    "set": {
+     "url": "https://api.example.com/books",
+     "headers": {
+      "X-API-Key": "READ_KEY"
+     },
+     "params": {
+      "city": "Lima"
+     }
+    },
+    "expect": "url: https://api.example.com/books\nheader: x-api-key\nkey: read_key\ncity: lima\n",
+    "label": "another url, key value and city"
+   },
+   {
+    "set": {
+     "url": "https://api.example.com/stock",
+     "headers": {
+      "X-API-Key": "STOCK_KEY"
+     },
+     "params": {
+      "city": "Derby"
+     }
+    },
+    "expect": "url: https://api.example.com/stock\nheader: x-api-key\nkey: stock_key\ncity: derby\n",
+    "label": "another url, key value and city"
+   }
+  ]
+ },
+ "api:32": {
+  "cases": [
+   {
+    "set": {
+     "url": "https://api.example.com/weather",
+     "params": {
+      "item": "tea"
+     },
+     "headers": {
+      "Authorization": "Bearer OTHER"
+     },
+     "sample": "{\"item\": \"tea\", \"price\": 2.25}"
+    },
+    "expect": "request: https://api.example.com/weather\nitem: tea\noffline price: 2.25\n",
+    "label": "another url, item, header and sample"
+   },
+   {
+    "set": {
+     "url": "https://api.example.com/books",
+     "params": {
+      "item": "map"
+     },
+     "headers": {
+      "Authorization": "Bearer READ"
+     },
+     "sample": "{\"item\": \"map\", \"price\": 7.0}"
+    },
+    "expect": "request: https://api.example.com/books\nitem: map\noffline price: 7.0\n",
+    "label": "a second url, item, header and sample"
+   }
+  ]
+ },
+ "api:36": {
+  "cases": [
+   {
+    "set": {
+     "base": "https://api.example.com/fx",
+     "symbols": "GBP,JPY",
+     "auth": {
+      "X-API-Key": "RATE_KEY"
+     },
+     "code": 500,
+     "body": "{\"ok\": false}"
+    },
+    "expect": "address: https://api.example.com/fx\nsymbols: GBP,JPY\nheader name: x-api-key\nbody kept as text: {\"ok\": false}\nhttp error: 500\n",
+    "label": "a server error keeps the body as text"
+   },
+   {
+    "set": {
+     "base": "https://api.example.com/fx",
+     "symbols": "AUD",
+     "auth": {
+      "X-API-Key": "RATE_KEY"
+     },
+     "code": 200,
+     "body": "{\"ok\": false, \"error\": {\"message\": \"limit reached\"}}"
+    },
+    "expect": "address: https://api.example.com/fx\nsymbols: AUD\nheader name: x-api-key\napi error: limit reached\n",
+    "label": "an ok status with an api error message"
+   }
+  ]
+ },
+ "api:37": {
+  "cases": [
+   {
+    "set": {
+     "url": "https://api.example.com/books",
+     "params": {
+      "city": "Lima"
+     },
+     "headers": {
+      "Authorization": "Bearer OTHER"
+     },
+     "status": 500,
+     "sample": "{\"ok\": true, \"temp_c\": 4.5}"
+    },
+    "expect": "ask: https://api.example.com/books {'city': 'Lima'}\ncheck status: False\ncheck ok: True\nsafe to read: False\n",
+    "label": "a failed status makes safe to read false"
+   },
+   {
+    "set": {
+     "url": "https://api.example.com/weather",
+     "params": {
+      "city": "Derby"
+     },
+     "headers": {
+      "Authorization": "Bearer READ"
+     },
+     "status": 200,
+     "sample": "{\"ok\": false}"
+    },
+    "expect": "ask: https://api.example.com/weather {'city': 'Derby'}\ncheck status: True\ncheck ok: False\nsafe to read: False\n",
+    "label": "an ok false flag makes safe to read false"
+   }
+  ]
+ },
+ "api:38": {
+  "cases": [
+   {
+    "set": {
+     "my_cable": "{\"ok\": true, \"main\": {\"temp_c\": 12.0}, \"town\": \"Lima\", \"wind_kmh\": 14}"
+    },
+    "expect": "read temp: 12.0\nread wind: 14\nsaved town: Lima\n",
+    "label": "another town, temperature and a wind value"
+   },
+   {
+    "set": {
+     "my_cable": "{\"ok\": true, \"main\": {\"temp_c\": -2.5}, \"town\": \"Derby\"}"
+    },
+    "expect": "read temp: -2.5\nread wind: 0\nsaved town: Derby\n",
+    "label": "a negative temperature and another town"
+   }
+  ]
+ },
+ "api:40": {
+  "cases": [
+   {
+    "set": {
+     "reply": "{\"ok\": true, \"library\": {\"city\": \"Hull\"}, \"loans\": [{\"title\": \"Sky\", \"days\": 4}, {\"title\": \"Rain\", \"days\": 9}, {\"title\": \"Sun\", \"days\": 15}]}",
+     "cut": 8,
+     "bad_text": "{\"ok\": false, \"error\": {\"message\": \"book lost\"}}"
+    },
+    "expect": "city: Hull\nfine: 0\n  title  days\n0   Sky     4\n1  Rain     9\n2   Sun    15\nmean days: 9.3\nlong loans: 2\njson: [{\"title\":\"Sky\",\"days\":4},{\"title\":\"Rain\",\"days\":9},{\"title\":\"Sun\",\"days\":15}]\nsaved city: Hull\napi error: book lost\nall done\n",
+    "label": "three loans, another cut and error message"
+   },
+   {
+    "set": {
+     "reply": "{\"ok\": true, \"library\": {\"city\": \"Ely\"}, \"loans\": [{\"title\": \"Map\", \"days\": 3}, {\"title\": \"Poem\", \"days\": 6}], \"fine\": 2}",
+     "cut": 5,
+     "bad_text": "{\"ok\": false, \"error\": {\"message\": \"card blocked\"}}"
+    },
+    "expect": "city: Ely\nfine: 2\n  title  days\n0   Map     3\n1  Poem     6\nmean days: 4.5\nlong loans: 1\njson: [{\"title\":\"Map\",\"days\":3},{\"title\":\"Poem\",\"days\":6}]\nsaved city: Ely\napi error: card blocked\nall done\n",
+    "label": "a fine value, another city and error message"
+   }
+  ]
+ },
  "averages:1": {
   "cases": [
    {

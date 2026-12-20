@@ -153,13 +153,13 @@ export const API_ITEMS = [
     "kind": "challenge",
     "title": "loan answer text check",
     "intro": "No new words. Check your own reply text for JSON braces and false spellings.",
-    "task": "Set {{v:request}} to your own API address text and {{v:reply}} to your own short JSON text with at least one key and the word {{s:\"false\"}} as a boolean value text. Print {{s:\"request:\"}} and {{v:request}}, then {{s:\"reply:\"}} and {{v:reply}}. Print {{s:\"json braces:\"}} and whether {{v:reply}} starts with {{s:\"{\"}}, {{s:\"lowercase false:\"}} and whether {{s:\"false\"}} is in {{v:reply}}, and {{s:\"python False:\"}} and whether {{s:\"False\"}} is in {{v:reply}}. Pick your own address and JSON fields.",
-    "expected": "",
+    "task": "Set {{v:request}} = {{s:\"https://api.example.com/books?limit=5\"}} and {{v:reply}} = {{s:'{\"ok\": true, \"more\": false, \"count\": 5}'}}. Print {{s:\"request:\"}} and the request, then {{s:\"reply:\"}} and the reply. Print {{s:\"json braces:\"}} with whether the reply starts with {{s:\"{\"}}, {{s:\"lowercase false:\"}} with whether {{s:\"false\"}} is in the reply, and {{s:\"python False:\"}} with whether {{s:\"False\"}} is in the reply: {{out:request: https://api.example.com/books?limit=5\\nreply: {\"ok\": true, \"more\": false, \"count\": 5}\\njson braces: True\\nlowercase false: True\\npython False: False}}",
+    "expected": "request: https://api.example.com/books?limit=5\nreply: {\"ok\": true, \"more\": false, \"count\": 5}\njson braces: true\nlowercase false: true\npython false: false",
     "require": {
-      "re": /(?=[\s\S]*\.startswith\s*\(\s*["']\{["']\s*\))(?=[\s\S]*["']false["']\s+in\s+\w+)(?=[\s\S]*["']False["']\s+in\s+\w+)/,
+      "re": /(?=[\s\S]*\brequest\s*=\s*["'])(?=[\s\S]*\breply\s*=\s*["'])(?=[\s\S]*\.startswith\s*\(\s*["']\{["']\s*\))(?=[\s\S]*["']false["']\s+in\s+reply)(?=[\s\S]*["']False["']\s+in\s+reply)(?=[\s\S]*print\s*\()/,
       "message": "Check startswith for the brace, then check both false spellings in the reply text."
     },
-    "open": true
+    "hint": "Set request and reply, check reply.startswith(\"{\"), then check \"false\" in reply and \"False\" in reply, and print all four parts."
   },
   {
     "id": 7,
@@ -311,13 +311,13 @@ export const API_ITEMS = [
     "kind": "challenge",
     "title": "cinema reply fields",
     "intro": "No new words. Parse your own nested JSON reply and read fields with get.",
-    "task": "Set {{v:reply}} to your own JSON text with a venue text, a {{s:\"screen\"}} object holding {{s:\"seats\"}}, a {{s:\"shows\"}} list of at least two objects with {{s:\"title\"}}, and no {{s:\"snack_bar\"}} key. Parse it into {{v:info}} with {{fn:json.loads}}. Set {{v:snack}} to {{fn:info.get}} for {{s:\"snack_bar\"}} with your own default text. Pick your own venue, seat count, show titles and default. Print the venue after {{s:\"venue:\"}}, the seats inside {{s:\"screen\"}} after {{s:\"seats:\"}}, the title of the second show after {{s:\"second show:\"}}, and the snack fallback after {{s:\"snack bar:\"}}.",
-    "expected": "",
+    "task": "Set {{v:reply}} = {{s:'{\"venue\": \"River Cinema\", \"screen\": {\"seats\": 48}, \"shows\": [{\"title\": \"Moon\", \"time\": 18}, {\"title\": \"Sun\", \"time\": 20}]}'}} and parse it into {{v:info}} with {{fn:json.loads}}. Set {{v:snack}} to {{fn:info.get}} for {{s:\"snack_bar\"}} with default {{s:\"no snacks\"}}. Print {{s:\"venue:\"}} with the venue, {{s:\"seats:\"}} with the seats in {{s:\"screen\"}}, {{s:\"second show:\"}} with the second show title, and {{s:\"snack bar:\"}} with the fallback: {{out:venue: River Cinema\\nseats: 48\\nsecond show: Sun\\nsnack bar: no snacks}}",
+    "expected": "venue: river cinema\nseats: 48\nsecond show: sun\nsnack bar: no snacks",
     "require": {
-      "re": /(?=[\s\S]*json\.loads\s*\()(?=[\s\S]*\.get\s*\(\s*["']snack_bar["']\s*,\s*["'][^"']+["']\s*\))(?=[\s\S]*\[\s*["']screen["']\s*\]\s*\[\s*["']seats["']\s*\])(?=[\s\S]*\[\s*["']shows["']\s*\]\s*\[\s*1\s*\]\s*\[\s*["']title["']\s*\])/,
+      "re": /(?=[\s\S]*\breply\s*=\s*["'])(?=[\s\S]*json\.loads\s*\()(?=[\s\S]*\.get\s*\(\s*["']snack_bar["']\s*,)(?=[\s\S]*\[["']screen["']\]\s*\[\s*["']seats["']\s*\]|\[["']screen["']\]\s*\.get\s*\()(?=[\s\S]*\[["']shows["']\]\s*\[\s*1\s*\])(?=[\s\S]*print\s*\()/,
       "message": "Parse with json.loads, walk to seats and the second show, and use get with a default for snack_bar."
     },
-    "open": true
+    "hint": "Set reply, parse with json.loads, read venue, screen seats, shows[1] title and get(\"snack_bar\", \"no snacks\"), then print the four lines."
   },
   {
     "id": 13,
@@ -469,13 +469,13 @@ export const API_ITEMS = [
     "kind": "challenge",
     "title": "showtimes summary text",
     "intro": "No new words. Summarise your own showtimes JSON by looping, dumping and loading.",
-    "task": "Set {{v:reply}} to your own JSON text with a {{s:\"results\"}} list of at least three objects, each with a {{s:\"title\"}} text and a {{s:\"time\"}} number. Pick your own titles and times. Parse it into {{v:info}} with {{fn:json.loads}}. Set {{v:titles}} to an empty list. Loop over the {{s:\"results\"}} in {{v:info}}, print {{s:\"show:\"}} and each title, and append each title to {{v:titles}}. Print {{s:\"count:\"}} and {{fn:len}} of {{v:titles}}. Set {{v:text}} to {{fn:json.dumps}} of a dict with {{s:\"count\"}} set to the count and {{s:\"titles\"}} set to {{v:titles}}, with indent {{n:2}}, and print {{v:text}}. Load {{v:text}} into {{v:back}} with {{fn:json.loads}} and print {{s:\"back:\"}} and the first title from {{v:back}}.",
-    "expected": "",
+    "task": "Set {{v:reply}} = {{s:'{\"results\": [{\"title\": \"Dawn\", \"time\": 9}, {\"title\": \"Dusk\", \"time\": 18}, {\"title\": \"Noon\", \"time\": 12}]}'}} and parse it into {{v:info}} with {{fn:json.loads}}. Set {{v:titles}} to an empty list. Loop over the {{s:\"results\"}} in info, print {{s:\"show:\"}} and each title, and append each title to titles. Print {{s:\"count:\"}} and the length of titles. Set {{v:text}} to {{fn:json.dumps}} of a dict with {{s:\"count\"}} and {{s:\"titles\"}} using indent {{n:2}}, and print it. Load text into {{v:back}} with {{fn:json.loads}} and print {{s:\"back:\"}} and the first title from back: {{out:show: Dawn\\nshow: Dusk\\nshow: Noon\\ncount: 3\\n{\\n\"count\": 3,\\n\"titles\": [\\n\"Dawn\",\\n\"Dusk\",\\n\"Noon\"\\n]\\n}\\nback: Dawn}}",
+    "expected": "show: dawn\nshow: dusk\nshow: noon\ncount: 3\n{\n\"count\": 3,\n\"titles\": [\n\"dawn\",\n\"dusk\",\n\"noon\"\n]\n}\nback: dawn",
     "require": {
-      "re": /(?=[\s\S]*json\.loads\s*\()(?=[\s\S]*json\.dumps\s*\([\s\S]*indent\s*=\s*2)(?=[\s\S]*\.append\s*\()(?=[\s\S]*len\s*\()/,
+      "re": /(?=[\s\S]*\breply\s*=\s*["'])(?=[\s\S]*json\.loads\s*\()(?=[\s\S]*\btitles\s*=\s*\[\s*\])(?=[\s\S]*for\s+\w+\s+in\s+)(?=[\s\S]*\.append\s*\()(?=[\s\S]*len\s*\()(?=[\s\S]*json\.dumps\s*\([\s\S]*?indent\s*=\s*2)(?=[\s\S]*json\.loads\s*\(\s*text\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Parse, loop with append, count the titles, then dump and load a summary with indent=2."
     },
-    "open": true
+    "hint": "Set reply, parse with json.loads, loop results to print and append titles, count them, dump with indent=2, then load and print the first title."
   },
   {
     "id": 19,
@@ -498,11 +498,11 @@ export const API_ITEMS = [
       "tip": "The file holds JSON text, not a Python dict. Keep encoding=\"utf-8\" so text characters save correctly.",
       "output": "saved price.json\n{\n  \"item\": \"quince\",\n  \"price\": 1.2\n}"
     },
-    "task": "Set {{v:postcard}} to {{s:'{\"town\": \"Preston\", \"rain\": 4}'}}. Parse it with {{fn:json.loads}}, format it with {{fn:json.dumps}} using indent {{n:2}}, and write it to {{s:\"weather_task.json\"}} with encoding {{s:\"utf-8\"}}. Print {{s:\"saved weather_task.json\"}}, then print the formatted text. Output: {{out:saved weather_task.json\\n{\\n\"town\": \"Preston\",\\n\"rain\": 4\\n} }}",
+    "task": "Set {{v:postcard}} to {{s:'{\"town\": \"Preston\", \"rain\": 4}'}}. Parse it with {{fn:json.loads}}, format it with {{fn:json.dumps}} using indent {{n:2}}, and write it to {{s:\"weather_task.json\"}} with encoding {{s:\"utf-8\"}}. Print {{s:\"saved weather_task.json\"}}, then print the formatted text: {{out:saved weather_task.json\\n{\\n\"town\": \"Preston\",\\n\"rain\": 4\\n}}}",
     "expected": "saved weather_task.json\n{\n\"town\": \"Preston\",\n\"rain\": 4\n}",
-    "hint": "Parse postcard, dump it with indent=2, open weather_task.json with \"w\" and encoding utf-8, write text, then print both lines.",
+    "hint": "Set postcard, parse with json.loads, format with json.dumps(indent=2), write to weather_task.json with utf-8, then print the saved line and the text.",
     "require": {
-      "re": /(?=[\s\S]*json\.loads\s*\()(?=[\s\S]*json\.dumps\s*\([^)]*indent\s*=\s*2)(?=[\s\S]*open\s*\([^)]*["']w["'])(?=[\s\S]*utf-8)(?=[\s\S]*\.write\s*\()/,
+      "re": /(?=[\s\S]*\bpostcard\s*=\s*["'])(?=[\s\S]*json\.loads\s*\()(?=[\s\S]*json\.dumps\s*\([^)]*indent\s*=\s*2)(?=[\s\S]*open\s*\(\s*["']weather_task\.json["']\s*,\s*["']w["'])(?=[\s\S]*encoding\s*=\s*["']utf-8["'])(?=[\s\S]*\.write\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Parse, format with indent=2, and write the text to weather_task.json with utf-8."
     }
   },
@@ -527,11 +527,11 @@ export const API_ITEMS = [
       "tip": "json.load(f) reads an open file. json.loads(text) reads a string. Caching lets your program work with no internet after the first save.",
       "output": "from cache item: apricot\nfrom cache price: 1.2"
     },
-    "task": "Write {{v:my_parcel}} to {{s:\"cache_task.json\"}}, where {{v:my_parcel}} is {{s:'{\"town\": \"Bristol\", \"rain\": 4}'}}. Open it in read mode and load it into {{v:cached}} with {{fn:json.load}}. Print {{s:\"cached town:\"}} and the {{s:\"town\"}} value, then {{s:\"cached rain:\"}} and the {{s:\"rain\"}} value. Output: {{out:cached town: Bristol\\ncached rain: 4}}",
-    "expected": "cached town: Bristol\ncached rain: 4",
-    "hint": "Write my_parcel to cache_task.json, open it with \"r\" and encoding utf-8, load it with json.load, then print both values.",
+    "task": "Set {{v:my_parcel}} to {{s:'{\"town\": \"Bristol\", \"rain\": 4}'}} and write it to {{s:\"cache_task.json\"}}. Open it in read mode and load it into {{v:cached}} with {{fn:json.load}}. Print {{s:\"cached town:\"}} and the {{s:\"town\"}} value, then {{s:\"cached rain:\"}} and the {{s:\"rain\"}} value: {{out:cached town: Bristol\\ncached rain: 4}}",
+    "expected": "cached town: bristol\ncached rain: 4",
+    "hint": "Set my_parcel, write it to cache_task.json, then open in read mode, load with json.load and print the town and rain values.",
     "require": {
-      "re": /(?=[\s\S]*json\.load\s*\()(?=[\s\S]*open\s*\([^)]*["']r["'])(?=[\s\S]*cached\s*\[\s*"town"\s*\])/,
+      "re": /(?=[\s\S]*\bmy_parcel\s*=\s*["'])(?=[\s\S]*open\s*\(\s*["']cache_task\.json["']\s*,\s*["']w["'])(?=[\s\S]*open\s*\(\s*["']cache_task\.json["']\s*,\s*["']r["'])(?=[\s\S]*json\.load\s*\()(?=[\s\S]*cached\s*\[\s*["']town["']\s*\])(?=[\s\S]*cached\s*\[\s*["']rain["']\s*\])(?=[\s\S]*print\s*\()/,
       "message": "Write my_parcel to the cache file, read it with open in read mode and json.load, then print the values."
     }
   },
@@ -556,14 +556,13 @@ export const API_ITEMS = [
       "tip": "append adds to a list in place. Setting data[\"source\"] adds a new key. Neither touches the file by itself.",
       "output": "updated: {'item': 'nectarine', 'tags': ['fruit', 'crimson', 'saved'], 'note': 'checked'}\ntags: ['fruit', 'crimson', 'saved']"
     },
-    "task": "Start with {{v:my_packet}} set to {{s:'{\"town\": \"Norwich\", \"tags\": []}'}}. Parse it with {{fn:json.loads}}, set the {{s:\"source\"}} key to {{s:\"cache\"}}, and append your favourite tag to the {{s:\"tags\"}} list. Print the updated dict.",
-    "expected": "",
-    "hint": "Parse my_packet, set data[\"source\"] to \"cache\", append your own word to data[\"tags\"], then print data.",
+    "task": "Set {{v:my_packet}} to {{s:'{\"town\": \"Norwich\", \"tags\": []}'}} and {{v:tag}} to {{s:\"fruit\"}}. Parse the packet with {{fn:json.loads}}, set the {{s:\"source\"}} key to {{s:\"cache\"}}, and append tag to the {{s:\"tags\"}} list. Print the updated dict: {{out:{'town': 'Norwich', 'tags': ['fruit'], 'source': 'cache'}}}",
+    "expected": "{'town': 'norwich', 'tags': ['fruit'], 'source': 'cache'}",
+    "hint": "Set my_packet and tag, parse with json.loads, set source to cache, append tag to tags, then print the updated dict.",
     "require": {
-      "re": /(?=[\s\S]*json\.loads\s*\()(?=[\s\S]*\.append\s*\()(?=[\s\S]*["']source["']\s*\]\s*=\s*["']cache["'])(?=[\s\S]*print\s*\()/,
+      "re": /(?=[\s\S]*\bmy_packet\s*=\s*["'])(?=[\s\S]*\btag\s*=\s*["'])(?=[\s\S]*json\.loads\s*\()(?=[\s\S]*\[["']source["']\]\s*=\s*["']cache["']|\.update\s*\()(?=[\s\S]*\[["']tags["']\]\.append\s*\(\s*tag\s*\)|\.append\s*\(\s*tag\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Parse the JSON, set source to cache, append your own tag, and print the dict."
-    },
-    "open": true
+    }
   },
   {
     "id": 22,
@@ -586,11 +585,11 @@ export const API_ITEMS = [
       "tip": "The second write replaces the old file contents. Always load again after writing to check what the file really holds.",
       "output": "saved note: checked\nsaved tags: ['fruit', 'saved']"
     },
-    "task": "Write {{v:my_payload}} to {{s:\"notes_task.json\"}}, where {{v:my_payload}} is {{s:'{\"town\": \"Ely\", \"tags\": []}'}}. Load it into {{v:my_envelope}} with {{fn:json.load}}, set the {{s:\"source\"}} key to {{s:\"cache\"}}, append {{s:\"saved\"}} to the {{s:\"tags\"}} list, then write it back with {{fn:json.dumps}} using indent {{n:2}}. Load the file again into {{v:again}} and print {{s:\"saved source:\"}} and {{s:\"saved tags:\"}} with their values. Output: {{out:saved source: cache\\nsaved tags: ['saved']}}",
+    "task": "Set {{v:my_payload}} to {{s:'{\"town\": \"Ely\", \"tags\": []}'}} and write it to {{s:\"notes_task.json\"}}. Load it into {{v:my_envelope}} with {{fn:json.load}}, set the {{s:\"source\"}} key to {{s:\"cache\"}}, append {{s:\"saved\"}} to the {{s:\"tags\"}} list, then write it back with {{fn:json.dumps}} using indent {{n:2}}. Load the file again into {{v:again}} and print {{s:\"saved source:\"}} and {{s:\"saved tags:\"}} with their values: {{out:saved source: cache\\nsaved tags: ['saved']}}",
     "expected": "saved source: cache\nsaved tags: ['saved']",
-    "hint": "Write my_payload, load, add source and saved, write back with indent=2, load again and print source and tags.",
+    "hint": "Set my_payload, write it, load into my_envelope, add source and saved, write json.dumps(indent=2), load again and print source and tags.",
     "require": {
-      "re": /(?=[\s\S]*json\.load\s*\()(?=[\s\S]*json\.dumps\s*\([^)]*indent\s*=\s*2)(?=[\s\S]*\.append\s*\()(?=[\s\S]*["']source["']\s*\]\s*=\s*["']cache["'])/,
+      "re": /(?=[\s\S]*\bmy_payload\s*=\s*["'])(?=[\s\S]*open\s*\(\s*["']notes_task\.json["']\s*,\s*["']w["'])(?=[\s\S]*open\s*\(\s*["']notes_task\.json["']\s*,\s*["']r["'])(?=[\s\S]*json\.load\s*\()(?=[\s\S]*\[["']source["']\]\s*=\s*["']cache["'])(?=[\s\S]*\[["']tags["']\]\.append\s*\(\s*["']saved["']\s*\))(?=[\s\S]*json\.dumps\s*\([^)]*indent\s*=\s*2)(?=[\s\S]*again\s*\[\s*["']source["']\s*\])(?=[\s\S]*again\s*\[\s*["']tags["']\s*\])(?=[\s\S]*print\s*\()/,
       "message": "Load the cache file, add source and saved, write it back with indent=2, and load it again."
     }
   },
@@ -628,13 +627,13 @@ export const API_ITEMS = [
     "kind": "challenge",
     "title": "delivery cache table",
     "intro": "No new words. Save, update and reload your own JSON cache, then build a table.",
-    "task": "Set {{v:reply}} to your own JSON text with a {{s:\"kitchen\"}} text, a {{s:\"tags\"}} list, and an {{s:\"orders\"}} list of at least two objects with {{s:\"dish\"}} and {{s:\"cost\"}}. Write {{v:reply}} to {{s:\"orders_cache.json\"}}. Load it into {{v:data}} with {{fn:json.load}}, append {{s:\"checked\"}} to its {{s:\"tags\"}} list and set its {{s:\"origin\"}} key to {{s:\"cache\"}}. Write {{v:data}} back with {{fn:json.dumps}} using indent {{n:2}}. Load it again into {{v:again}}, build {{v:df}} = {{fn:pd.DataFrame}} from its {{s:\"orders\"}} list. Print origin after {{s:\"origin:\"}}, tags after {{s:\"tags:\"}}, then {{v:df}}, then {{s:\"rows:\"}} and {{fn:len}} of {{v:df}}. Pick your own kitchen, tags, dishes and costs.",
-    "expected": "",
+    "task": "Set {{v:reply}} = {{s:'{\"kitchen\": \"North\", \"tags\": [\"fresh\"], \"orders\": [{\"dish\": \"pasta\", \"cost\": 12.5}, {\"dish\": \"soup\", \"cost\": 6.0}]}'}}. Write reply to {{s:\"orders_cache.json\"}}. Load it into {{v:data}} with {{fn:json.load}}, append {{s:\"checked\"}} to its {{s:\"tags\"}} list and set its {{s:\"origin\"}} key to {{s:\"cache\"}}. Write data back with {{fn:json.dumps}} using indent {{n:2}}. Load it again into {{v:again}}, build {{v:df}} = {{fn:pd.DataFrame}} from its {{s:\"orders\"}} list. Print origin after {{s:\"origin:\"}}, tags after {{s:\"tags:\"}}, then df, then {{s:\"rows:\"}} and the length of df: {{out:origin: cache\\ntags: ['fresh', 'checked']\\ndish cost\\n0 pasta 12.5\\n1 soup 6.0\\nrows: 2}}",
+    "expected": "origin: cache\ntags: ['fresh', 'checked']\ndish cost\n0 pasta 12.5\n1 soup 6.0\nrows: 2",
     "require": {
-      "re": /(?=[\s\S]*json\.load\s*\()(?=[\s\S]*json\.dumps\s*\([^)]*indent\s*=\s*2)(?=[\s\S]*\.append\s*\()(?=[\s\S]*DataFrame\s*\()/,
+      "re": /(?=[\s\S]*\breply\s*=\s*["'])(?=[\s\S]*open\s*\(\s*["']orders_cache\.json["']\s*,\s*["']w["'])(?=[\s\S]*open\s*\(\s*["']orders_cache\.json["']\s*,\s*["']r["'])(?=[\s\S]*json\.load\s*\()(?=[\s\S]*\[["']tags["']\]\.append\s*\(\s*["']checked["']\s*\))(?=[\s\S]*\[["']origin["']\]\s*=\s*["']cache["'])(?=[\s\S]*json\.dumps\s*\([^)]*indent\s*=\s*2)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*len\s*\(\s*df\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Save and load the cache file, append a tag, write it back, then build the DataFrame."
     },
-    "open": true
+    "hint": "Set reply, write it, load with json.load, append checked and set origin cache, write json.dumps(indent=2), load again, build the DataFrame and print all four parts."
   },
   {
     "id": 25,
@@ -715,11 +714,11 @@ export const API_ITEMS = [
       "tip": "to_json returns text, not a dict. Use json.loads on the text if you need a Python list again.",
       "output": "[{\"name\":\"loquat\",\"price\":1.2},{\"name\":\"bread\",\"price\":3.5},{\"name\":\"milk\",\"price\":2.4}]\ntype: str\nfirst name: loquat"
     },
-    "task": "Set {{v:my_reply}} to {{s:'{\"results\": [{\"name\": \"tea\", \"price\": 2.0}, {\"name\": \"cake\", \"price\": 5.5}, {\"name\": \"juice\", \"price\": 3.0}]}'}}. Import {{v:pandas}} as {{v:pd}} and {{v:json}}. Parse {{v:my_reply}} and build {{v:my_receipt}} from the {{s:\"results\"}} list. Set {{v:my_ticket}} to {{fn:df.to_json}} with {{s:\"orient\"}} set to {{s:\"records\"}}. Print {{v:my_ticket}}, then {{s:\"type:\"}} and the type name of {{v:my_ticket}}, then {{s:\"first price:\"}} and the price of the first record after {{fn:json.loads}} of {{v:my_ticket}}. Output: {{out:[{\"name\":\"tea\",\"price\":2.0},{\"name\":\"cake\",\"price\":5.5},{\"name\":\"juice\",\"price\":3.0}]\\ntype: str\\nfirst price: 2.0}}",
+    "task": "Set {{v:my_reply}} to {{s:'{\"results\": [{\"name\": \"tea\", \"price\": 2.0}, {\"name\": \"cake\", \"price\": 5.5}, {\"name\": \"juice\", \"price\": 3.0}]}'}}. Import {{v:pandas}} as {{v:pd}} and {{v:json}}. Parse reply and build {{v:my_receipt}} from the {{s:\"results\"}} list. Set {{v:my_ticket}} to {{fn:df.to_json}} with {{s:\"orient\"}} set to {{s:\"records\"}}. Print my_ticket, then {{s:\"type:\"}} and the type name of my_ticket, then {{s:\"first price:\"}} and the price of the first record after {{fn:json.loads}} of my_ticket: {{out:[{\"name\":\"tea\",\"price\":2.0},{\"name\":\"cake\",\"price\":5.5},{\"name\":\"juice\",\"price\":3.0}]\\ntype: str\\nfirst price: 2.0}}",
     "expected": "[{\"name\":\"tea\",\"price\":2.0},{\"name\":\"cake\",\"price\":5.5},{\"name\":\"juice\",\"price\":3.0}]\ntype: str\nfirst price: 2.0",
-    "hint": "Build my_receipt, call my_receipt.to_json(orient=\"records\"), print the string and its type, then print the first price after json.loads.",
+    "hint": "Set my_reply, import json and pandas, parse results into a DataFrame, call to_json(orient=\"records\"), print it, its type name and the first price after json.loads.",
     "require": {
-      "re": /(?=[\s\S]*to_json\s*\([^)]*orient\s*=\s*["']records["'])(?=[\s\S]*json\.loads\s*\(\s*my_ticket\s*\))/,
+      "re": /(?=[\s\S]*\bmy_reply\s*=\s*["'])(?=[\s\S]*import\s+pandas\s+as\s+pd)(?=[\s\S]*import\s+json)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*\.to_json\s*\(\s*orient\s*=\s*["']records["'])(?=[\s\S]*type\s*\(\s*my_ticket\s*\))(?=[\s\S]*json\.loads\s*\(\s*my_ticket\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Use my_receipt.to_json(orient=\"records\") and read the text back with json.loads."
     }
   },
@@ -744,11 +743,11 @@ export const API_ITEMS = [
       "tip": "JSON is portable text. A table saved with to_json can be read by another program or loaded from a cache file.",
       "output": "[\n  {\n    \"name\": \"lychee\",\n    \"price\": 1.2\n  },\n  {\n    \"name\": \"bread\",\n    \"price\": 3.5\n  }\n]\nrecords: 2"
     },
-    "task": "Set {{v:my_token}} to {{s:'{\"results\": [{\"name\": \"tea\", \"price\": 2.0}, {\"name\": \"cake\", \"price\": 5.5}]}'}}. Import {{v:pandas}} as {{v:pd}} and {{v:json}}. Parse {{v:my_token}} and build {{v:my_badge}} from the {{s:\"results\"}} list. Set {{v:records_text}} to {{fn:df.to_json}} with orient {{s:\"records\"}}, then set {{v:pretty}} to {{fn:json.dumps}} of {{fn:json.loads}} of {{v:records_text}} using indent {{n:2}}. Print {{v:pretty}}, then {{s:\"records:\"}} and {{fn:len}} of the list from {{fn:json.loads}} of {{v:records_text}}. Output: {{out:[\\n{\\n\"name\": \"tea\",\\n\"price\": 2.0\\n},\\n{\\n\"name\": \"cake\",\\n\"price\": 5.5\\n}\\n]\\nrecords: 2}}",
+    "task": "Set {{v:my_token}} to {{s:'{\"results\": [{\"name\": \"tea\", \"price\": 2.0}, {\"name\": \"cake\", \"price\": 5.5}]}'}}. Import {{v:pandas}} as {{v:pd}} and {{v:json}}. Parse token and build {{v:my_badge}} from the {{s:\"results\"}} list. Set {{v:records_text}} to {{fn:df.to_json}} with orient {{s:\"records\"}}, then set {{v:pretty}} to {{fn:json.dumps}} of {{fn:json.loads}} of records_text using indent {{n:2}}. Print pretty, then {{s:\"records:\"}} and the length of the list from {{fn:json.loads}} of records_text: {{out:[\\n{\\n\"name\": \"tea\",\\n\"price\": 2.0\\n},\\n{\\n\"name\": \"cake\",\\n\"price\": 5.5\\n}\\n]\\nrecords: 2}}",
     "expected": "[\n{\n\"name\": \"tea\",\n\"price\": 2.0\n},\n{\n\"name\": \"cake\",\n\"price\": 5.5\n}\n]\nrecords: 2",
-    "hint": "Build my_badge, convert with to_json orient records, format with json.dumps indent=2, then print pretty and the record count.",
+    "hint": "Set my_token, parse results into a DataFrame, call to_json(orient=\"records\"), pretty print with json.dumps(json.loads(...), indent=2), then print the record count.",
     "require": {
-      "re": /(?=[\s\S]*to_json)(?=[\s\S]*json\.loads)(?=[\s\S]*indent\s*=\s*2)/,
+      "re": /(?=[\s\S]*\bmy_token\s*=\s*["'])(?=[\s\S]*import\s+pandas\s+as\s+pd)(?=[\s\S]*import\s+json)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*\.to_json\s*\(\s*orient\s*=\s*["']records["'])(?=[\s\S]*json\.dumps\s*\([^)]*json\.loads\s*\()(?=[\s\S]*indent\s*=\s*2)(?=[\s\S]*len\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Use to_json, json.loads and indent=2 to make readable JSON from the table."
     }
   },
@@ -773,24 +772,27 @@ export const API_ITEMS = [
       "tip": "The base address names the resource. Parameters ask for one slice of it, like a city or an item.",
       "output": "address: https://api.example.com/weather\nparameters: {'city': 'Lima', 'units': 'metric'}\ncity asked for: Lima\nunits asked for: metric"
     },
-    "task": "Pick an API address you like and set {{v:base}} to it. Make {{v:params}} a dict with two keys and values of your choice, for example {{s:\"genre\"}} and {{s:\"limit\"}}. Print {{s:\"address:\"}} and {{v:base}}, print {{s:\"parameters:\"}} and {{v:params}}, then print {{s:\"first value:\"}} and the value of one key you picked. Print your own lines with {{fn:print}}.",
-    "expected": "",
-    "hint": "Set base to any URL text, set params to a dict with two keys, then print base, params and one value from params.",
+    "task": "Set {{v:base}} = {{s:\"https://api.example.com/weather\"}}, {{v:params}} = {{s:\"{\\\"city\\\": \\\"Lima\\\", \\\"units\\\": \\\"metric\\\"}\"}} and {{v:key}} = {{s:\"city\"}}. Print {{s:\"address:\"}} and base, print {{s:\"parameters:\"}} and params, then print {{s:\"first value:\"}} and the value of key in params: {{out:address: https://api.example.com/weather\\nparameters: {'city': 'Lima', 'units': 'metric'}\\nfirst value: Lima}}",
+    "expected": "address: https://api.example.com/weather\nparameters: {'city': 'lima', 'units': 'metric'}\nfirst value: lima",
+    "hint": "Set base, params and key, then print address, parameters and params[key].",
     "intro": "Choose your own API address and two parameters, then show the request parts you made.",
-    "open": true
+    "require": {
+      "re": /(?=[\s\S]*\bbase\s*=\s*["'])(?=[\s\S]*\bparams\s*=\s*\{)(?=[\s\S]*\bkey\s*=\s*["'])(?=[\s\S]*params\s*\[\s*key\s*\])(?=[\s\S]*print\s*\()/,
+      "message": "Set base, params and key, then print the address, parameters and the value for your key."
+    }
   },
   {
     "id": 30,
     "kind": "challenge",
     "title": "stock table and request",
     "intro": "No new words. Build your own stock table and request parameters.",
-    "task": "Set {{v:reply}} to your own JSON text for a store with a {{s:\"store\"}} text and an {{s:\"items\"}} list of at least three objects with {{s:\"product\"}} and {{s:\"price\"}}. Parse {{v:reply}} with {{fn:json.loads}} and build {{v:df}} = {{fn:pd.DataFrame}} from its {{s:\"items\"}} list. Pick your own store, products, prices and a whole-number price cut. Print {{s:\"mean price:\"}} with the price mean rounded to {{n:2}} places, {{s:\"above cut:\"}} with the number of rows above your cut, and {{s:\"records:\"}} with {{fn:df.to_json}} using orient {{s:\"records\"}}. Set {{v:base}} to your own API address and {{v:params}} to a dict with {{s:\"sku\"}} and {{s:\"store\"}} values you choose. Print {{s:\"address:\"}} and {{v:base}}, then {{s:\"sku:\"}} and your sku value.",
-    "expected": "",
+    "task": "Set {{v:reply}} = {{s:'{\"store\": \"Corner Shop\", \"items\": [{\"product\": \"tea\", \"price\": 3.0}, {\"product\": \"cake\", \"price\": 5.5}, {\"product\": \"juice\", \"price\": 2.5}]}'}} and {{v:cut}} = {{n:3}}. Parse reply with {{fn:json.loads}} and build {{v:df}} = {{fn:pd.DataFrame}} from its {{s:\"items\"}} list. Print {{s:\"mean price:\"}} with the price mean rounded to {{n:2}} places, {{s:\"above cut:\"}} with the number of rows above cut, and {{s:\"records:\"}} with {{fn:df.to_json}} using orient {{s:\"records\"}}. Set {{v:base}} = {{s:\"https://api.example.com/stock\"}} and {{v:params}} = {{s:\"{\\\"sku\\\": \\\"T-100\\\", \\\"store\\\": \\\"Corner Shop\\\"}\"}}. Print {{s:\"address:\"}} and base, then {{s:\"sku:\"}} and params for sku: {{out:mean price: 3.67\\nabove cut: 1\\nrecords: [{\"product\":\"tea\",\"price\":3.0},{\"product\":\"cake\",\"price\":5.5},{\"product\":\"juice\",\"price\":2.5}]\\naddress: https://api.example.com/stock\\nsku: T-100}}",
+    "expected": "mean price: 3.67\nabove cut: 1\nrecords: [{\"product\":\"tea\",\"price\":3.0},{\"product\":\"cake\",\"price\":5.5},{\"product\":\"juice\",\"price\":2.5}]\naddress: https://api.example.com/stock\nsku: t-100",
     "require": {
-      "re": /(?=[\s\S]*DataFrame\s*\()(?=[\s\S]*\.mean\s*\(\s*\))(?=[\s\S]*to_json\s*\([\s\S]*orient\s*=\s*["']records["'])(?=[\s\S]*\bparams\s*=\s*\{)(?=[\s\S]*>\s*\d)/,
+      "re": /(?=[\s\S]*\breply\s*=\s*["'])(?=[\s\S]*\bcut\s*=\s*\d+)(?=[\s\S]*json\.loads\s*\()(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*\.mean\s*\()(?=[\s\S]*>\s*cut)(?=[\s\S]*\.to_json\s*\(\s*orient\s*=\s*["']records["'])(?=[\s\S]*\bbase\s*=\s*["'])(?=[\s\S]*\bparams\s*=\s*\{)(?=[\s\S]*params\s*\[\s*["']sku["']\s*\])(?=[\s\S]*print\s*\()/,
       "message": "Build the DataFrame, use mean and to_json with orient records, and make a params dict with a price cut."
     },
-    "open": true
+    "hint": "Set reply and cut, parse items into a DataFrame, print the mean, count prices above cut, to_json records, then print base and params[\"sku\"]."
   },
   {
     "id": 31,
@@ -813,11 +815,11 @@ export const API_ITEMS = [
       "tip": "A header is extra information sent with the request. Put keys in headers or a private settings file, never in a public repo.",
       "output": "url: https://api.example.com/price\nheader name: Authorization\nkey value: Bearer YOUR_KEY\nkeep real keys secret"
     },
-    "task": "Set {{v:url}} to {{s:\"https://api.example.com/weather\"}}, {{v:headers}} to a dict with {{s:\"X-API-Key\"}} set to {{s:\"DEMO_KEY\"}}, and {{v:params}} to a dict with {{s:\"city\"}} set to {{s:\"Oslo\"}}. Print {{s:\"url:\"}} and {{v:url}}, {{s:\"header:\"}} and the first key of {{v:headers}}, {{s:\"key:\"}} and the {{s:\"X-API-Key\"}} value, then {{s:\"city:\"}} and the {{s:\"city\"}} value. Output: {{out:url: https://api.example.com/weather\\nheader: x-api-key\\nkey: demo_key\\ncity: oslo}}",
+    "task": "Set {{v:url}} = {{s:\"https://api.example.com/weather\"}}, {{v:headers}} = {{s:\"{\\\"X-API-Key\\\": \\\"DEMO_KEY\\\"}\"}} and {{v:params}} = {{s:\"{\\\"city\\\": \\\"Oslo\\\"}\"}}. Print {{s:\"url:\"}} and url, {{s:\"header:\"}} and the first header key in lowercase, {{s:\"key:\"}} and the {{s:\"X-API-Key\"}} value in lowercase, then {{s:\"city:\"}} and the city value in lowercase: {{out:url: https://api.example.com/weather\\nheader: x-api-key\\nkey: demo_key\\ncity: oslo}}",
     "expected": "url: https://api.example.com/weather\nheader: x-api-key\nkey: demo_key\ncity: oslo",
-    "hint": "Make the three dicts, then print url, list(headers.keys())[0], headers[\"X-API-Key\"] and params[\"city\"].",
+    "hint": "Set url, headers and params, then print the url, the lowercase first header key, the lowercase X-API-Key value and the lowercase city.",
     "require": {
-      "re": /(?=[\s\S]*\bheaders\s*=\s*\{)(?=[\s\S]*DEMO_KEY)(?=[\s\S]*\bparams\s*=\s*\{)(?=[\s\S]*"header:")/,
+      "re": /(?=[\s\S]*\burl\s*=\s*["'])(?=[\s\S]*\bheaders\s*=\s*\{)(?=[\s\S]*\bparams\s*=\s*\{)(?=[\s\S]*\.keys\s*\(\s*\))(?=[\s\S]*\.lower\s*\(\s*\))(?=[\s\S]*headers\s*\[\s*["']X-API-Key["']\s*\])(?=[\s\S]*params\s*\[\s*["']city["']\s*\])(?=[\s\S]*print\s*\()/,
       "message": "Show the url, the header name, the placeholder key and the city parameter."
     }
   },
@@ -842,11 +844,11 @@ export const API_ITEMS = [
       "tip": "Commented lines show the real shape without making a request. The sample string lets you learn and test offline.",
       "output": "request: https://api.example.com/weather\nparams: {'city': 'Lima', 'units': 'metric'}\noffline temp_c: 19.5"
     },
-    "task": "Set {{v:url}} to {{s:\"https://api.example.com/price\"}}, {{v:params}} to a dict with {{s:\"item\"}} set to {{s:\"cake\"}}, {{v:headers}} to a dict with {{s:\"Authorization\"}} set to {{s:\"Bearer DEMO_KEY\"}}, and {{v:sample}} to {{s:'{\"item\": \"cake\", \"price\": 5.5}'}}. Keep the real call as comments: {{s:\"# import requests\"}} and {{s:\"# response = requests.get(url, headers=headers, params=params, timeout=10)\"}}. Parse {{v:sample}} with {{fn:json.loads}} into {{v:my_tag}}. Print {{s:\"request:\"}} and {{v:url}}, {{s:\"item:\"}} and the {{s:\"item\"}} value, then {{s:\"offline price:\"}} and the {{s:\"price\"}} value. Output: {{out:request: https://api.example.com/price\\nitem: cake\\noffline price: 5.5}}",
+    "task": "Set {{v:url}} = {{s:\"https://api.example.com/price\"}}, {{v:params}} = {{s:\"{\\\"item\\\": \\\"cake\\\"}\"}}, {{v:headers}} = {{s:\"{\\\"Authorization\\\": \\\"Bearer DEMO_KEY\\\"}\"}} and {{v:sample}} = {{s:'{\"item\": \"cake\", \"price\": 5.5}'}}. Keep the real call as comments: {{s:\"# import requests\"}} and {{s:\"# response = requests.get(url, headers=headers, params=params, timeout=10)\"}}. Parse sample with {{fn:json.loads}} into {{v:my_tag}}. Print {{s:\"request:\"}} and url, {{s:\"item:\"}} and the item value, then {{s:\"offline price:\"}} and the price value: {{out:request: https://api.example.com/price\\nitem: cake\\noffline price: 5.5}}",
     "expected": "request: https://api.example.com/price\nitem: cake\noffline price: 5.5",
-    "hint": "Keep the import requests and requests.get lines as comments, parse sample with json.loads, then print request, item and price.",
+    "hint": "Set url, params, headers and sample, keep the two comment lines, parse sample with json.loads, then print request, item and offline price.",
     "require": {
-      "re": /(?=[\s\S]*#\s*import\s+requests)(?=[\s\S]*#\s*response\s*=\s*requests\.get)(?=[\s\S]*json\.loads\s*\()/,
+      "re": /(?=[\s\S]*\burl\s*=\s*["'])(?=[\s\S]*\bparams\s*=\s*\{)(?=[\s\S]*\bheaders\s*=\s*\{)(?=[\s\S]*\bsample\s*=\s*["'])(?=[\s\S]*#\s*import\s+requests)(?=[\s\S]*#\s*response\s*=\s*requests\.get\s*\(\s*url\s*,\s*headers\s*=\s*headers\s*,\s*params\s*=\s*params\s*,\s*timeout\s*=\s*10\s*\))(?=[\s\S]*json\.loads\s*\(\s*sample\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Keep requests.get in a comment and read the sample response with json.loads."
     }
   },
@@ -942,13 +944,13 @@ export const API_ITEMS = [
     "kind": "challenge",
     "title": "rate check with header",
     "intro": "No new words. Check your own API request parts and read the reply by status.",
-    "task": "Set {{v:base}} to your own API address, {{v:params}} to a dict with {{s:\"symbols\"}} set to your own text, {{v:auth}} to a dict with an uppercase header key you pick, {{v:code}} to a status code you pick, and {{v:body}} to your own JSON reply text. Print {{s:\"address:\"}} and {{v:base}}, {{s:\"symbols:\"}} and your symbols value, and {{s:\"header name:\"}} and the first auth key in lowercase. Keep comments {{s:\"# import requests\"}} and {{s:\"# reply = requests.get(base, headers=auth, params=params, timeout=10)\"}}. If {{v:code}} == {{n:200}}, parse {{v:body}} with {{fn:json.loads}} into {{v:data}}; if {{fn:data.get}} of {{s:\"ok\"}} is true print {{s:\"rate:\"}} and the value of {{s:\"rate\"}}, else print {{s:\"api error:\"}} and the message in {{s:\"error\"}}. Otherwise print {{s:\"body kept as text:\"}} and {{v:body}}, then {{s:\"http error:\"}} and {{v:code}}. Pick your own address, symbols, header, status and reply.",
-    "expected": "",
+    "task": "Set {{v:base}} = {{s:\"https://api.example.com/rates\"}}, {{v:symbols}} = {{s:\"USD,EUR\"}}, {{v:auth}} = {{s:\"{\\\"X-API-Key\\\": \\\"DEMO_KEY\\\"}\"}}, {{v:code}} = {{n:200}} and {{v:body}} = {{s:'{\"ok\": true, \"rate\": 0.92}'}}. Print {{s:\"address:\"}} and base, {{s:\"symbols:\"}} and symbols, and {{s:\"header name:\"}} and the first auth key in lowercase. Keep comments {{s:\"# import requests\"}} and {{s:\"# reply = requests.get(base, headers=auth, params=params, timeout=10)\"}}. If code == 200, parse body with {{fn:json.loads}} into data; if {{fn:data.get}} of {{s:\"ok\"}} is true print {{s:\"rate:\"}} and the rate value, else print {{s:\"api error:\"}} and the message in {{s:\"error\"}}. Otherwise print {{s:\"body kept as text:\"}} and body, then {{s:\"http error:\"}} and code: {{out:address: https://api.example.com/rates\\nsymbols: USD,EUR\\nheader name: x-api-key\\nrate: 0.92}}",
+    "expected": "address: https://api.example.com/rates\nsymbols: usd,eur\nheader name: x-api-key\nrate: 0.92",
     "require": {
-      "re": /(?=[\s\S]*#\s*import\s+requests)(?=[\s\S]*#\s*reply\s*=\s*requests\.get)(?=[\s\S]*code\s*==\s*200)(?=[\s\S]*json\.loads\s*\()(?=[\s\S]*\.get\s*\(\s*["']ok["']\s*\))/,
+      "re": /(?=[\s\S]*\bbase\s*=\s*["'])(?=[\s\S]*\bsymbols\s*=\s*["'])(?=[\s\S]*\bauth\s*=\s*\{)(?=[\s\S]*\bcode\s*=\s*\d+)(?=[\s\S]*\bbody\s*=\s*["'])(?=[\s\S]*#\s*import\s+requests)(?=[\s\S]*#\s*reply\s*=\s*requests\.get\s*\()(?=[\s\S]*code\s*==\s*200)(?=[\s\S]*json\.loads\s*\(\s*body\s*\))(?=[\s\S]*\.get\s*\(\s*["']ok["']\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Show the request parts, keep requests.get commented, and check the status and ok flag before reading."
     },
-    "open": true
+    "hint": "Set base, symbols, auth, code and body, print the request parts and comment the real call, then branch on code and data.get(\"ok\") before printing rate or errors."
   },
   {
     "id": 37,
@@ -971,11 +973,11 @@ export const API_ITEMS = [
       "tip": "Ask and check come before reading. If either check fails, print the error and stop.",
       "output": "ask: https://api.example.com/price {'item': 'quince'}\ncheck status: True\ncheck ok flag: True\nsafe to read: True"
     },
-    "task": "Set {{v:url}} to {{s:\"https://api.example.com/weather\"}}, {{v:params}} to a dict with {{s:\"city\"}} set to {{s:\"Oslo\"}}, {{v:headers}} to a dict with {{s:\"Authorization\"}} set to {{s:\"Bearer DEMO_KEY\"}}, {{v:status}} to {{n:200}}, and {{v:sample}} to {{s:'{\"ok\": true, \"temp_c\": 8.5}'}}. Parse {{v:sample}} into {{v:my_wire}} with {{fn:json.loads}}. Print {{s:\"ask:\"}}, {{v:url}} and {{v:params}}, then {{s:\"check status:\"}} and whether {{v:status}} equals {{n:200}}, {{s:\"check ok:\"}} and whether {{fn:data.get}} of {{s:\"ok\"}} is not False, and {{s:\"safe to read:\"}} and whether both checks are true. Output: {{out:ask: https://api.example.com/weather {'city': 'oslo'}\\ncheck status: true\\ncheck ok: true\\nsafe to read: true}}",
+    "task": "Set {{v:url}} = {{s:\"https://api.example.com/weather\"}}, {{v:params}} = {{s:\"{\\\"city\\\": \\\"Oslo\\\"}\"}}, {{v:headers}} = {{s:\"{\\\"Authorization\\\": \\\"Bearer DEMO_KEY\\\"}\"}}, {{v:status}} = {{n:200}} and {{v:sample}} = {{s:'{\"ok\": true, \"temp_c\": 8.5}'}}. Parse sample into {{v:my_wire}} with {{fn:json.loads}}. Print {{s:\"ask:\"}} with url and params, then {{s:\"check status:\"}} with whether status equals 200, {{s:\"check ok:\"}} with whether {{fn:data.get}} of {{s:\"ok\"}} is not False, and {{s:\"safe to read:\"}} with whether both checks are true: {{out:ask: https://api.example.com/weather {'city': 'Oslo'}\\ncheck status: True\\ncheck ok: True\\nsafe to read: True}}",
     "expected": "ask: https://api.example.com/weather {'city': 'oslo'}\ncheck status: true\ncheck ok: true\nsafe to read: true",
-    "hint": "Set the request and sample, parse sample, then print the ask line, status check, ok check and safe to read.",
+    "hint": "Set url, params, headers, status and sample, parse sample, compare status to 200 and data.get(\"ok\") is not False, then print the ask and both checks.",
     "require": {
-      "re": /(?=[\s\S]*\bparams\b)(?=[\s\S]*\bheaders\b)(?=[\s\S]*json\.loads\s*\()(?=[\s\S]*status\s*==\s*200)(?=[\s\S]*\.get\s*\(\s*["']ok["']\s*\))/,
+      "re": /(?=[\s\S]*\burl\s*=\s*["'])(?=[\s\S]*\bparams\s*=\s*\{)(?=[\s\S]*\bheaders\s*=\s*\{)(?=[\s\S]*\bstatus\s*=\s*\d+)(?=[\s\S]*\bsample\s*=\s*["'])(?=[\s\S]*json\.loads\s*\(\s*sample\s*\))(?=[\s\S]*status\s*==\s*200)(?=[\s\S]*\.get\s*\(\s*["']ok["']\s*\)\s+is\s+not\s+False)(?=[\s\S]*print\s*\()/,
       "message": "Show the request parts, parse the sample, and check status and ok."
     }
   },
@@ -1000,11 +1002,11 @@ export const API_ITEMS = [
       "tip": "Read uses the parsed data; save writes text. Load the saved file to prove that the cache holds the same values.",
       "output": "read temp: 19.5\nread wind: 0\nsaved city: Lima"
     },
-    "task": "Set {{v:my_cable}} to {{s:'{\"ok\": true, \"main\": {\"temp_c\": 7.5}, \"town\": \"Oslo\"}'}}. Parse it into {{v:my_pipe}} with {{fn:json.loads}}. Set {{v:my_relay}} to the {{s:\"temp_c\"}} value inside {{s:\"main\"}} and {{v:wind}} to {{fn:data.get}} of {{s:\"wind_kmh\"}} with default {{n:0}}. Write {{v:my_pipe}} to {{s:\"recap_task.json\"}} with {{fn:json.dumps}} using indent {{n:2}}, then load it into {{v:again}} with {{fn:json.load}}. Print {{s:\"read temp:\"}} and {{v:my_relay}}, {{s:\"read wind:\"}} and {{v:wind}}, then {{s:\"saved town:\"}} and the {{s:\"town\"}} value from {{v:again}}. Output: {{out:read temp: 7.5\\nread wind: 0\\nsaved town: oslo}}",
+    "task": "Set {{v:my_cable}} to {{s:'{\"ok\": true, \"main\": {\"temp_c\": 7.5}, \"town\": \"Oslo\"}'}}. Parse it into {{v:my_pipe}} with {{fn:json.loads}}. Set {{v:my_relay}} to the {{s:\"temp_c\"}} value inside {{s:\"main\"}} and {{v:wind}} to {{fn:data.get}} of {{s:\"wind_kmh\"}} with default {{n:0}}. Write my_pipe to {{s:\"recap_task.json\"}} with {{fn:json.dumps}} using indent {{n:2}}, then load it into {{v:again}} with {{fn:json.load}}. Print {{s:\"read temp:\"}} and my_relay, {{s:\"read wind:\"}} and wind, then {{s:\"saved town:\"}} and the town value from again: {{out:read temp: 7.5\\nread wind: 0\\nsaved town: Oslo}}",
     "expected": "read temp: 7.5\nread wind: 0\nsaved town: oslo",
-    "hint": "Parse my_cable, read my_relay and wind, write the data to recap_task.json with indent=2, load it again, and print the three lines.",
+    "hint": "Set my_cable, parse it, read main temp_c and get wind_kmh with default 0, save with indent=2, load into again and print the three values.",
     "require": {
-      "re": /(?=[\s\S]*json\.loads\s*\()(?=[\s\S]*json\.dumps\s*\([^)]*indent\s*=\s*2)(?=[\s\S]*json\.load\s*\()(?=[\s\S]*\.get\s*\(\s*["']wind_kmh["']\s*,\s*0\s*\))/,
+      "re": /(?=[\s\S]*\bmy_cable\s*=\s*["'])(?=[\s\S]*json\.loads\s*\()(?=[\s\S]*\[["']main["']\]\s*\[\s*["']temp_c["']\s*\])(?=[\s\S]*\.get\s*\(\s*["']wind_kmh["']\s*,\s*0\s*\))(?=[\s\S]*json\.dumps\s*\([^)]*indent\s*=\s*2)(?=[\s\S]*open\s*\(\s*["']recap_task\.json["']\s*,\s*["']r["'])(?=[\s\S]*json\.load\s*\()(?=[\s\S]*again\s*\[\s*["']town["']\s*\])(?=[\s\S]*print\s*\()/,
       "message": "Parse, read the nested value and default, save to file, load back and print."
     }
   },
@@ -1042,12 +1044,12 @@ export const API_ITEMS = [
     "kind": "exit",
     "title": "library cache report",
     "intro": "No new words. Report on your own library reply, table, cache file and error.",
-    "task": "Set {{v:reply}} to your own JSON text with {{s:\"ok\"}} true, a {{s:\"library\"}} object holding a {{s:\"city\"}}, and a {{s:\"loans\"}} list of at least two objects with {{s:\"title\"}} and {{s:\"days\"}}. Import {{v:json}} and {{v:pandas}} as {{v:pd}}. Parse with {{fn:json.loads}}, get {{s:\"fine\"}} or {{n:0}}, print {{s:\"city:\"}} with the city in {{s:\"library\"}} and {{s:\"fine:\"}} with fine. Make a DataFrame from {{s:\"loans\"}}, print it. Pick your own loan titles, days and a day cut. Print {{s:\"mean days:\"}} rounded to {{n:1}} place, {{s:\"long loans:\"}} with the count above your cut, and {{s:\"json:\"}} with {{fn:df.to_json}} orient {{s:\"records\"}}. Save data to {{s:\"library_cache.json\"}} with {{fn:json.dumps}} indent {{n:2}}, load with {{fn:json.load}}, print {{s:\"saved city:\"}} and its city. Parse your own error JSON shaped like {{s:'{\"ok\": false, \"error\": {\"message\": \"your message\"}}'}}; if {{fn:bad.get}} of {{s:\"ok\"}} is false print {{s:\"api error:\"}} and the message. Print {{s:\"all done\"}}.",
-    "expected": "",
+    "task": "Set {{v:reply}} = {{s:'{\"ok\": true, \"library\": {\"city\": \"Leeds\"}, \"loans\": [{\"title\": \"Atlas\", \"days\": 5}, {\"title\": \"Poems\", \"days\": 12}]}'}} and {{v:cut}} = {{n:7}}. Import {{v:json}} and {{v:pandas}} as {{v:pd}}. Parse reply with {{fn:json.loads}}, get {{s:\"fine\"}} or {{n:0}}, print {{s:\"city:\"}} with the city in {{s:\"library\"}} and {{s:\"fine:\"}} with fine. Make a DataFrame from {{s:\"loans\"}}, print it. Print {{s:\"mean days:\"}} rounded to {{n:1}} place, {{s:\"long loans:\"}} with the count above cut, and {{s:\"json:\"}} with {{fn:df.to_json}} orient {{s:\"records\"}}. Save data to {{s:\"library_cache.json\"}} with {{fn:json.dumps}} indent {{n:2}}, load with {{fn:json.load}}, print {{s:\"saved city:\"}} and its city. Set {{v:bad_text}} = {{s:'{\"ok\": false, \"error\": {\"message\": \"card expired\"}}'}} and parse it; if {{fn:bad.get}} of {{s:\"ok\"}} is false print {{s:\"api error:\"}} and the message. Print {{s:\"all done\"}}: {{out:city: Leeds\\nfine: 0\\ntitle days\\n0 Atlas 5\\n1 Poems 12\\nmean days: 8.5\\nlong loans: 1\\njson: [{\"title\":\"Atlas\",\"days\":5},{\"title\":\"Poems\",\"days\":12}]\\nsaved city: Leeds\\napi error: card expired\\nall done}}",
+    "expected": "city: leeds\nfine: 0\ntitle days\n0 atlas 5\n1 poems 12\nmean days: 8.5\nlong loans: 1\njson: [{\"title\":\"atlas\",\"days\":5},{\"title\":\"poems\",\"days\":12}]\nsaved city: leeds\napi error: card expired\nall done",
     "require": {
-      "re": /(?=[\s\S]*json\.loads\s*\()(?=[\s\S]*DataFrame\s*\()(?=[\s\S]*\.mean\s*\(\s*\))(?=[\s\S]*to_json\s*\([\s\S]*orient\s*=\s*["']records["'])(?=[\s\S]*json\.dumps\s*\([^)]*indent\s*=\s*2)(?=[\s\S]*json\.load\s*\()(?=[\s\S]*\.get\s*\(\s*["']ok["']\s*\))/,
+      "re": /(?=[\s\S]*\breply\s*=\s*["'])(?=[\s\S]*\bcut\s*=\s*\d+)(?=[\s\S]*import\s+json)(?=[\s\S]*import\s+pandas\s+as\s+pd)(?=[\s\S]*\.get\s*\(\s*["']fine["']\s*,\s*0\s*\))(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*\.mean\s*\()(?=[\s\S]*>\s*cut)(?=[\s\S]*\.to_json\s*\(\s*orient\s*=\s*["']records["'])(?=[\s\S]*open\s*\(\s*["']library_cache\.json["']\s*,\s*["']w["'])(?=[\s\S]*json\.dumps\s*\([^)]*indent\s*=\s*2)(?=[\s\S]*open\s*\(\s*["']library_cache\.json["']\s*,\s*["']r["'])(?=[\s\S]*json\.load\s*\()(?=[\s\S]*\bbad_text\s*=\s*["'])(?=[\s\S]*\.get\s*\(\s*["']ok["']\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Use JSON parsing, a DataFrame, JSON records, a saved cache file and the error check."
     },
-    "open": true
+    "hint": "Set reply and cut, parse with json.loads, read city and fine, build the DataFrame and print its stats and records, save and load library_cache.json, then parse bad_text and check ok is false."
   }
 ];
