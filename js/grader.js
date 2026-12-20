@@ -98,15 +98,39 @@ export function judgeOpenAnswer(text) {
   return { ok: true, reason: "" };
 }
 
+// Test the task's optional `require` rule against the source code. Build 212
+// (B-052): fail closed. A missing or broken rule never passes, a regex with
+// the g/y flag cannot flip between pass and fail, and a regex error is caught.
+export function ruleMatches(item, source = "") {
+  if (!item || typeof item !== "object") return false;
+  if (!item.require) return true;
+  const re = item.require.re;
+  if (!re || typeof re.test !== "function") return false;
+  try {
+    re.lastIndex = 0;
+    const ok = re.test(String(source ?? ""));
+    re.lastIndex = 0;
+    return ok;
+  } catch (err) {
+    return false;
+  }
+}
+
 // Grade a run. `source` is the learner's Python code, for the `require` rule.
 export function gradeOutput(item, output, source = "") {
+  if (!item || typeof item !== "object") {
+    return { open: false, outputOk: false, ruleOk: false, ok: false, reason: "This task is not set up yet." };
+  }
   const open = isOpenTask(item);
-  const ruleOk = !item || !item.require || item.require.re.test(source);
+  const ruleOk = ruleMatches(item, source);
   if (open) {
     const judged = judgeOpenAnswer(output);
     return { open: true, outputOk: judged.ok, ruleOk, ok: judged.ok && ruleOk, reason: judged.reason || "" };
   }
-  const outputOk = sameOutput(item ? item.expected : "", output);
+  // A strict task with no expected output fails closed instead of accepting
+  // an empty run. An empty string is still a valid expected output.
+  const hasExpected = item.expected !== undefined && item.expected !== null;
+  const outputOk = hasExpected && sameOutput(item.expected, output);
   return { open: false, outputOk, ruleOk, ok: outputOk && ruleOk, reason: "" };
 }
 
@@ -140,9 +164,18 @@ function hasText(haystack, needle) {
   return !n || h.includes(n);
 }
 
-// Judge one hidden case against the raw worker result.
+function needleList(list) {
+  return Array.isArray(list) && list.length > 0 && list.every((item) => typeof item === "string" && normalizeOutput(item) !== "");
+}
+
+// Judge one hidden case against the raw worker result. Build 212 (B-052):
+// fail closed on a malformed case. A case with bad or empty `has`/`lacks`
+// needles, or with no expected output at all, must not pass by accident.
 export function checkLogicCase(spec, raw) {
   const label = logicLabel(spec);
+  if (!spec || typeof spec !== "object") {
+    return { ok: false, label, got: "", error: "This extra check is not set up yet." };
+  }
   if (!raw || typeof raw !== "object") {
     return { ok: false, label, got: "", error: "Python did not return a result for the extra check. Try again." };
   }
@@ -151,19 +184,35 @@ export function checkLogicCase(spec, raw) {
   }
   const isCall = typeof spec.call === "string" && !!spec.call;
   const got = String((isCall ? raw.callOut : raw.out) ?? "");
-  if (Array.isArray(spec.has) && spec.has.length) {
-    const hasOk = spec.has.every((needle) => hasText(got, needle));
-    const lacksOk = !(Array.isArray(spec.lacks) ? spec.lacks : []).some((needle) => hasText(got, needle));
-    return { ok: hasOk && lacksOk, label, got, error: "" };
+  const noHas = !Object.prototype.hasOwnProperty.call(spec, "has") || spec.has === undefined;
+  const noLacks = !Object.prototype.hasOwnProperty.call(spec, "lacks") || spec.lacks === undefined;
+  if (noHas && noLacks) {
+    if (typeof spec.expect !== "string") {
+      return { ok: false, label, got, error: "This extra check has no expected output." };
+    }
+    return { ok: sameOutput(spec.expect, got), label, got, error: "" };
   }
-  return { ok: sameOutput(spec.expect ?? "", got), label, got, error: "" };
+  if (!noHas && !needleList(spec.has)) {
+    return { ok: false, label, got, error: "This extra check has no expected text." };
+  }
+  if (!noLacks && spec.lacks !== null && !(Array.isArray(spec.lacks) && spec.lacks.length === 0) && !needleList(spec.lacks)) {
+    return { ok: false, label, got, error: "This extra check has no forbidden text." };
+  }
+  const hasOk = noHas || spec.has.every((needle) => hasText(got, needle));
+  const lacksOk = noLacks || !(spec.lacks || []).some((needle) => hasText(got, needle));
+  return { ok: hasOk && lacksOk, label, got, error: "" };
 }
 
 // The first hidden case the learner's code gets wrong, or null when all pass.
+// Build 212 (B-052): a missing worker result is a failure, not a pass.
 export function firstLogicFailure(cases, rawList) {
   if (!Array.isArray(cases) || !cases.length) return null;
   const raws = Array.isArray(rawList) ? rawList : [];
   for (let i = 0; i < cases.length; i += 1) {
+    if (i >= raws.length) {
+      const label = logicLabel(cases[i]);
+      return { index: i, spec: cases[i], ok: false, label, got: "", error: "Python did not return a result for the extra check. Try again." };
+    }
     const checked = checkLogicCase(cases[i], raws[i]);
     if (!checked.ok) return { index: i, spec: cases[i], ...checked };
   }

@@ -1,8 +1,8 @@
 // Small weekly XP sync shared by the app after a finish and by Friends.
 // Kept apart from the Friends page code so the app does not load that tab early.
 
-import { api, getToken, isSignedIn, sessionUser } from "./auth.js?v=211";
-import { latestActivityIso, weeklySummary } from "./weekly.js?v=211";
+import { api, getToken, isSignedIn, sessionUser } from "./auth.js?v=212";
+import { latestActivityIso, weeklySummary } from "./weekly.js?v=212";
 
 const R = {
   profiles: "/rest/v1/profiles",

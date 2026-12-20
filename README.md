@@ -9,10 +9,10 @@ This manual covers how to run it, audit it, release it, and what privacy, delete
 The site is plain HTML, CSS and JavaScript. There is no build step or server code.
 
 ```sh
-python3 -m http.server 3000 --bind 0.0.0.0 --directory out/v2-b211
+python3 -m http.server 3000 --bind 0.0.0.0 --directory out/v2-b212
 ```
 
-Open `http://localhost:3000/`. Replace `v2-b211` with the build folder you want to test.
+Open `http://localhost:3000/`. Replace `v2-b212` with the build folder you want to test.
 
 - The landing page opens signed out. Lessons, Friends, Account and Byte for Byte need an account; Byte for Byte and Friends have a public view.
 - Python (Pyodide) is downloaded from jsDelivr the first time the learner runs code. Fonts (Gabarito and JetBrains Mono) are served from `assets/fonts/` in the site files; no Google Fonts request is made. The rest of the site works offline after the first visit through `sw.js`.
@@ -28,15 +28,16 @@ Open `http://localhost:3000/`. Replace `v2-b211` with the build folder you want 
 - `js/consent.js`: visit count consent banner and settings; the analytics module loads only after "Allow visit counts". Do Not Track is an automatic no.
 - `privacy.html`, `terms.html`: public privacy notice and terms, linked in both footers and Account.
 - `js/niche-byte-tasks.js`, `js/daily.js`: Byte for Byte task bank and daily game.
-- `js/logic-cases.js`: generated hidden logic checks (do not edit by hand).
+- `js/grader.js`: output, require-rule and hidden-logic grading (hardened in build 212, B-052).
+- `js/logic-cases.js`: generated hidden logic checks (do not edit by hand; in build 212 the content job owns this file).
 - `sw.js`: service worker. `FILES` lists every shipped file except `sw.js`.
-- `tools/`: checkers, logic specs and the Python logic runner.
+- `tools/`: checkers, logic specs, the Python logic runner and the headless lesson audit (`tools/audit-lessons.mjs`).
 - `supabase/migrations/`: SQL migrations for the database and server functions.
 - `plans/`: backlog and status (not part of the site source on GitHub).
 
 ## Audit it
 
-Run these three gates before packaging. A build is ready when all pass.
+Run these gates before packaging. A build is ready when all pass.
 
 ### 1. Logic grading gate
 
@@ -46,7 +47,9 @@ node tools/check-logic.mjs
 
 This scans every unit task, placement task and Byte for Byte task. It runs good and bad Python models with real `python3`, checks hidden alternative inputs, and catches output cheats (hardcoded prints, copied expected text, stub functions). It writes `js/logic-cases.js`, `tools/logic-coverage.json` and `tools/logic-coverage.md`.
 
-Current baseline (build 211): 1794/1794 unit logic specs verified, 7164/7164 unit cheat models caught, 16/16 placement specs verified, 64/64 placement cheat models caught, 0 problems. Fixed-print tasks stay output-only with a recorded reason.
+Current baseline (build 212): 1794/1794 unit logic specs verified, 7164/7164 unit cheat models caught, 16/16 placement specs verified, 64/64 placement cheat models caught, 0 problems. Fixed-print tasks stay output-only with a recorded reason.
+
+In build 212 the content job owns `js/logic-cases.js`, so run the checker with `--no-write` unless you changed the specs yourself: it verifies the specs without rewriting the bank's hidden cases. The headless lesson audit below covers every logic-checked item in the bank (2237 unit + 16 placement).
 
 A full run takes about three minutes. For a fast check of one or more units:
 
@@ -56,11 +59,28 @@ node tools/check-logic.mjs --only=basics,numbers
 
 The full run writes scratch files in the repo root; remove them before packaging.
 
-### 2. Release gate
+### 2. Headless lesson audit
 
 ```sh
-node tools/check-release.mjs out/v2-b211
+node tools/audit-lessons.mjs out/v2-b212
 ```
+
+This drives the real grading engine from the site folder: `js/grader.js` and the Python `WRAPPER` and `LOGIC_RUNNER` taken straight from `js/python-worker.js`, run in real `python3`. For every logic-checked item (unit items in `js/logic-cases.js` and placement tasks in `PLACEMENT_LOGIC`) it runs two seeded tests:
+
+- a wrong-output answer must fail the output check;
+- a right-output cheat (hardcoded print, copied expected text or a stub function) must give the right default output and still fail overall.
+
+Options: `--seed=<n>` (default 212, the runs are reproducible), `--workers=<n>`, `--json`. Verdict bands: `logic` (the cheat passed output and the require rule and hidden logic caught it), `rule` (the cheat gave the right output and the require rule caught it), `fail` (anything uncaught or malformed). It also runs 8 grader hardening self-tests: missing item or rule, stateful regex, missing expected output, malformed logic case, empty has/lacks needle, missing worker result and empty expected output. Exit 1 on any failure.
+
+Current baseline (build 212): 2253/2253 logic-checked items (2237 unit + 16 placement), wrong-output rejected 2253/2253, right-output cheat rejected 2253/2253, bands logic 25 / rule 2228 / fail 0, grader self-test 8/8, about 10-20 s with 4 workers. It also runs inside the release gate.
+
+### 3. Release gate
+
+```sh
+node tools/check-release.mjs out/v2-b212
+```
+
+Pass `--no-audit` to skip the headless lesson audit for a quick static check.
 
 It fails with exit code 1 when:
 
@@ -71,11 +91,12 @@ It fails with exit code 1 when:
 - a Google Fonts request is found, or the Gabarito/JetBrains Mono `@font-face` rules or self-hosted woff2 files are missing;
 - visit counts could load before consent (a direct analytics import or visit row endpoint outside `js/analytics.js` / `js/consent.js`), the banner buttons or no-cookies line are missing, or the consent settings are missing from Account or `privacy.html`;
 - any shipped JS writes `document.cookie`;
-- a secret is found: a Supabase secret or service role key, a JWT, a provider API token, a private key, or a hardcoded password/secret/token in the app shell.
+- a secret is found: a Supabase secret or service role key, a JWT, a provider API token, a private key, or a hardcoded password/secret/token in the app shell;
+- the headless lesson audit (B-052) fails: any logic-checked item accepts a seeded wrong output, a seeded right-output cheat passes, a logic case is malformed, or a grader hardening self-test fails.
 
 With no folder argument it checks the newest `out/v2-b<number>` folder.
 
-### 3. Content and browser checks
+### 4. Content and browser checks
 
 ```sh
 node tools/check-content.mjs
@@ -93,14 +114,14 @@ Then test the changed screens in a real browser at **390x844** (phone) and **144
 - no Google Fonts request is made and both self-hosted fonts load;
 - the app footer says "One bite at a time." and no page claims a lesson-per-day limit;
 - sign out clears the local session quietly on 204, 401 and 403 (a revoked token);
-- logic grading still passes for any task you touched.
+- logic grading still passes for any task you touched; the headless lesson audit passes on every logic-checked item.
 
 ## Release it
 
 1. **Copy the last build.** Copy `out/v2-b<last>` to `out/v2-b<next>`. Do not edit the live build folder.
 2. **Bump the build number.** Set `APP_BUILD = "<next>"` in `js/brand.js`. Replace every `?v=<last>` in the new folder with `?v=<next>`; also check for stale older values with `grep -rhoE '\?v=[0-9]+' out/v2-b<next> | sort | uniq -c`. The release gate catches any mismatch.
-3. **Update the bank and logic checks** if tasks changed. Run the full `node tools/check-logic.mjs`; it rewrites `js/logic-cases.js` for the new build.
-4. **Run both gates.** `node tools/check-logic.mjs` and `node tools/check-release.mjs out/v2-b<next>` must pass. Run the Python content checks too.
+3. **Update the bank and logic checks** if tasks changed. Run `node tools/check-logic.mjs` when you own the specs; when the content job owns `js/logic-cases.js`, run `node tools/check-logic.mjs --no-write` and keep the bank's hidden cases.
+4. **Run all gates.** `node tools/check-logic.mjs` (or `--no-write`), `node tools/check-release.mjs out/v2-b<next>` (includes the headless lesson audit; `--no-audit` skips it), `node tools/check-content.mjs` and `node tools/check-daily.mjs` must pass.
 5. **Browser test** the new features at 390x844 and 1440x900. Take screenshots of new UI when useful.
 6. **Update the records.** Add the build to `out/FIX-REPORT.md`, mark the closed items in `plans/backlog.md` and `plans/backlog.json`.
 7. **Package.** Build `out/bytelette-build<next>/` with the site files, the updated `plans/` folder and this manual. Make `out/bytelette-build<next>.tar.gz` with a single top-level `bytelette-build<next>/` folder. Record the MD5 and test that the upload link returns the same bytes and checksum.

@@ -2,17 +2,17 @@
 // shared weekly quests. Every number comes from real weekly finishes.
 // Calls happen only when the page opens or after an action finishes.
 
-import { api, getToken, isSignedIn, sessionUser, rememberNextPage } from "./auth.js?v=211";
-import { playSound, primeSound } from "./sound.js?v=211";
-import { syncMyWeeklyXp } from "./weekly-sync.js?v=211";
-import { reduceMotion } from "./motion.js?v=211";
+import { api, getToken, isSignedIn, sessionUser, rememberNextPage } from "./auth.js?v=212";
+import { playSound, primeSound } from "./sound.js?v=212";
+import { syncMyWeeklyXp } from "./weekly-sync.js?v=212";
+import { reduceMotion } from "./motion.js?v=212";
 import {
   latestActivityIso,
   previousWeekStartKey,
   weekRangeLabel,
   weekStartKey,
   weeklySummary
-} from "./weekly.js?v=211";
+} from "./weekly.js?v=212";
 
 const R = {
   profiles: "/rest/v1/profiles",
