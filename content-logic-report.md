@@ -222,3 +222,8 @@ Items below stay output-only because the current grader cannot check their logic
 | clusters | 13 | Free-choice lesson: learner chooses four of their own two-number pairs and one centre. | A choice of fixed pairs and centre. |
 | clusters | 18 | Free-choice challenge: learner picks eight points of their own and two starting centres. | A choice of fixed points and centres. |
 | clusters | 25 | Free-choice lesson: learner picks their own centre and three pairs, then writes a sentence about the centre. | A choice of fixed centre, pairs and sentence. |
+| outliers | 6 | Free-choice challenge: learner picks nine of their own numbers and includes any unusual value they like. | A choice of fixed number list. |
+| outliers | 8 | Free-choice lesson: learner picks at least six numbers of their own with one unusual value. | A choice of fixed number list. |
+| outliers | 12 | Free-choice challenge: learner picks ten of their own numbers and checks drop and cap fixes. | A choice of fixed number list. |
+| outliers | 18 | Free-choice challenge: learner makes twelve named rows of their own with an optional unusual amount. | A choice of fixed named rows. |
+| outliers | 26 | Free-choice lesson: learner thinks of their own suspicious row, choice, reason and closing sentence. | A choice of fixed row, choice, reason and sentence. |

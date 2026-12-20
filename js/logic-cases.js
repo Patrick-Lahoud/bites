@@ -85200,6 +85200,42 @@ export const LOGIC_CASES = {
     "label": "other rows change project report"
    }
   ]
+ },
+ "outliers:25": {
+  "cases": [
+   {
+    "set": {
+     "cases": [
+      [
+       "real large bill",
+       "cap at the fence"
+      ],
+      [
+       "typed 900 instead of 90",
+       "drop the row after checking"
+      ]
+     ]
+    },
+    "expect": "real large bill -> cap at the fence\ntyped 900 instead of 90 -> drop the row after checking\nrule: cap when the value is real, drop when it is likely a typo.\n",
+    "label": "new case names change both lines"
+   },
+   {
+    "set": {
+     "cases": [
+      [
+       "real snowfall record",
+       "cap at the fence"
+      ],
+      [
+       "extra digit typed by mistake",
+       "drop the row after checking"
+      ]
+     ]
+    },
+    "expect": "real snowfall record -> cap at the fence\nextra digit typed by mistake -> drop the row after checking\nrule: cap when the value is real, drop when it is likely a typo.\n",
+    "label": "other case names change both lines"
+   }
+  ]
  }
 };
 
