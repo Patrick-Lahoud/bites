@@ -19564,6 +19564,833 @@ export const LOGIC_CASES = {
    }
   ]
  },
+ "features:24": {
+  "cases": [
+   {
+    "set": {
+     "train": [
+      10,
+      20,
+      30,
+      40
+     ],
+     "test": [
+      15,
+      35
+     ],
+     "order": [
+      "a",
+      "b",
+      "c"
+     ],
+     "dates": [
+      "2024-06-01",
+      "2024-07-04",
+      "2024-08-09"
+     ]
+    },
+    "expect": "train scaled: [0.0, 0.33, 0.67, 1.0]\ntest scaled: [0.17, 0.83]\ntrain bounds: 10 40\norder       date  year  month  day\n    a 2024-06-01  2024      6    1\n    b 2024-07-04  2024      7    4\n    c 2024-08-09  2024      8    9\n",
+    "label": "other train numbers and later dates"
+   },
+   {
+    "set": {
+     "train": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "test": [
+      3,
+      7
+     ],
+     "order": [
+      "x",
+      "y",
+      "z"
+     ],
+     "dates": [
+      "2026-11-20",
+      "2026-12-01",
+      "2027-01-02"
+     ]
+    },
+    "expect": "train scaled: [0.0, 0.33, 0.67, 1.0]\ntest scaled: [0.17, 0.83]\ntrain bounds: 2 8\norder       date  year  month  day\n    x 2026-11-20  2026     11   20\n    y 2026-12-01  2026     12    1\n    z 2027-01-02  2027      1    2\n",
+    "label": "a smaller range and another year"
+   }
+  ]
+ },
+ "features:26": {
+  "cases": [
+   {
+    "set": {
+     "order": [
+      "B1",
+      "B2",
+      "B1",
+      "B3"
+     ],
+     "amount": [
+      50,
+      null,
+      50,
+      70
+     ],
+     "tier": [
+      "gold",
+      null,
+      "gold",
+      "silver"
+     ],
+     "fee": [
+      "$2",
+      "$3",
+      "$2",
+      "$4"
+     ]
+    },
+    "expect": "order  amount    tier  fee\n   B1    50.0    gold  2.0\n   B2    60.0 unknown  3.0\n   B3    70.0  silver  4.0\nrows: 3 missing: 0\n",
+    "label": "a shorter table with another duplicate"
+   },
+   {
+    "set": {
+     "order": [
+      "A1",
+      "A2",
+      "A3",
+      "A4"
+     ],
+     "amount": [
+      10,
+      20,
+      null,
+      40
+     ],
+     "tier": [
+      "a",
+      "b",
+      "c",
+      null
+     ],
+     "fee": [
+      "$1",
+      "$2",
+      "$3",
+      "$4"
+     ]
+    },
+    "expect": "order  amount    tier  fee\n   A1    10.0       a  1.0\n   A2    20.0       b  2.0\n   A3    20.0       c  3.0\n   A4    40.0 unknown  4.0\nrows: 4 missing: 0\n",
+    "label": "four rows with missing amount and tier"
+   }
+  ]
+ },
+ "features:27": {
+  "cases": [
+   {
+    "set": {
+     "order": [
+      "B1",
+      "B2",
+      "B1",
+      "B3"
+     ],
+     "amount": [
+      55,
+      null,
+      55,
+      65
+     ],
+     "tier": [
+      "gold",
+      null,
+      "gold",
+      "silver"
+     ],
+     "fee": [
+      "$2",
+      "$3",
+      "$2",
+      "$4"
+     ],
+     "expected_rows": 3
+    },
+    "expect": "row count: pass\nno missing: pass\ncolumns: pass\nfirst row: B1 55.0\n",
+    "label": "three clean rows after one duplicate"
+   },
+   {
+    "set": {
+     "order": [
+      "A1",
+      "A2",
+      "A3",
+      "A4"
+     ],
+     "amount": [
+      10,
+      20,
+      null,
+      40
+     ],
+     "tier": [
+      "a",
+      "b",
+      "c",
+      null
+     ],
+     "fee": [
+      "$1",
+      "$2",
+      "$3",
+      "$4"
+     ],
+     "expected_rows": 4
+    },
+    "expect": "row count: pass\nno missing: pass\ncolumns: pass\nfirst row: A1 10.0\n",
+    "label": "four rows with other missing values"
+   }
+  ]
+ },
+ "features:28": {
+  "cases": [
+   {
+    "set": {
+     "jan_ids": [
+      "a1",
+      "a2",
+      "a1"
+     ],
+     "jan_scores": [
+      4,
+      null,
+      4
+     ],
+     "jan_tiers": [
+      "x",
+      null,
+      "x"
+     ],
+     "jan_fees": [
+      "$1",
+      "$2",
+      "$1"
+     ],
+     "feb_ids": [
+      "b1",
+      "b2"
+     ],
+     "feb_scores": [
+      8,
+      12
+     ],
+     "feb_tiers": [
+      "y",
+      "z"
+     ],
+     "feb_fees": [
+      "$3",
+      "$4"
+     ]
+    },
+    "expect": "jan rows: 2 missing: 0 mean score: 4.0\nfeb rows: 2 missing: 0 mean score: 10.0\nreused for feb\n",
+    "label": "smaller jan and feb tables"
+   },
+   {
+    "set": {
+     "jan_ids": [
+      "j1",
+      "j2"
+     ],
+     "jan_scores": [
+      20,
+      null
+     ],
+     "jan_tiers": [
+      "a",
+      "b"
+     ],
+     "jan_fees": [
+      "$2",
+      "$4"
+     ],
+     "feb_ids": [
+      "f1",
+      "f2",
+      "f3",
+      "f1"
+     ],
+     "feb_scores": [
+      10,
+      20,
+      30,
+      10
+     ],
+     "feb_tiers": [
+      "a",
+      "b",
+      null,
+      "a"
+     ],
+     "feb_fees": [
+      "$5",
+      "$6",
+      "$7",
+      "$5"
+     ]
+    },
+    "expect": "jan rows: 2 missing: 0 mean score: 20.0\nfeb rows: 3 missing: 0 mean score: 20.0\nreused for feb\n",
+    "label": "jan with two rows and feb with a duplicate"
+   }
+  ]
+ },
+ "features:29": {
+  "cases": [
+   {
+    "set": {
+     "values": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      80
+     ]
+    },
+    "expect": "q1: 6.5 q3: 9.5 iqr: 3.0\nlow: 2.0 high: 14.0\noutliers: [80]\n",
+    "label": "a higher outlier"
+   },
+   {
+    "set": {
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      100
+     ]
+    },
+    "expect": "q1: 2.25 q3: 4.75 iqr: 2.5\nlow: -1.5 high: 8.5\noutliers: [100]\n",
+    "label": "a shorter list with one high outlier"
+   }
+  ]
+ },
+ "features:30": {
+  "cases": [
+   {
+    "set": {
+     "ids": [
+      "b1",
+      "b2",
+      "b1",
+      "b3"
+     ],
+     "amount": [
+      5,
+      null,
+      5,
+      9
+     ],
+     "tier": [
+      "a",
+      null,
+      "a",
+      "b"
+     ],
+     "price": [
+      "$1",
+      "$2",
+      "$1",
+      "$3"
+     ],
+     "expected_rows": 3,
+     "fill_word": "none"
+    },
+    "expect": "row count: pass\nno missing: pass\ncolumns: pass\nrows: 3\noutliers: 0\n",
+    "label": "other rows with a duplicate and another fill word"
+   },
+   {
+    "set": {
+     "ids": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "amount": [
+      1,
+      2,
+      null
+     ],
+     "tier": [
+      "a",
+      "b",
+      null
+     ],
+     "price": [
+      "$3",
+      "$4",
+      "$5"
+     ],
+     "expected_rows": 3,
+     "fill_word": "blank"
+    },
+    "expect": "row count: pass\nno missing: pass\ncolumns: pass\nrows: 3\noutliers: 0\n",
+    "label": "three rows with missing amount and tier"
+   }
+  ]
+ },
+ "features:31": {
+  "cases": [
+   {
+    "set": {
+     "values": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      80
+     ]
+    },
+    "expect": "keep mean: 17.857142857142858\ncap at: 14.0 cap mean: 8.43\ncapped values: [5, 6, 7, 8, 9, 10, 14]\n",
+    "label": "a higher outlier changes the cap and mean"
+   },
+   {
+    "set": {
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      100
+     ]
+    },
+    "expect": "keep mean: 19.166666666666668\ncap at: 8.5 cap mean: 3.92\ncapped values: [1.0, 2.0, 3.0, 4.0, 5.0, 8.5]\n",
+    "label": "a shorter list with a large cap"
+   }
+  ]
+ },
+ "features:32": {
+  "cases": [
+   {
+    "set": {
+     "values": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      80
+     ]
+    },
+    "expect": "rows before: 7 rows after: 6\ndrop mean: 7.5\ndrop loses a row\n",
+    "label": "drop a higher outlier"
+   },
+   {
+    "set": {
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      100
+     ]
+    },
+    "expect": "rows before: 6 rows after: 5\ndrop mean: 3.0\ndrop loses a row\n",
+    "label": "drop from a shorter list"
+   }
+  ]
+ },
+ "features:33": {
+  "cases": [
+   {
+    "set": {
+     "albums": [
+      46,
+      52,
+      58,
+      64,
+      70,
+      76,
+      82,
+      46,
+      70,
+      64,
+      52,
+      58,
+      64
+     ],
+     "age": [
+      10,
+      9,
+      8,
+      7,
+      5,
+      3,
+      10,
+      10,
+      7,
+      null,
+      9,
+      8,
+      7
+     ],
+     "price": [
+      100,
+      112,
+      124,
+      136,
+      148,
+      160,
+      172,
+      100,
+      800,
+      140,
+      112,
+      124,
+      136
+     ]
+    },
+    "expect": "raw rows: 13\nunprepared rows: 12\nweights: [ 4.56 -8.53] bias: -0.43\nunprepared error: 12451.86\nno cleaning and no scaling\n",
+    "label": "other flat values with one missing age and outlier"
+   },
+   {
+    "set": {
+     "albums": [
+      44,
+      48,
+      53,
+      59,
+      66,
+      71,
+      77,
+      44,
+      68,
+      59,
+      48,
+      53,
+      59
+     ],
+     "age": [
+      13,
+      11,
+      9,
+      7,
+      5,
+      3,
+      12,
+      13,
+      7,
+      null,
+      11,
+      9,
+      7
+     ],
+     "price": [
+      90,
+      104,
+      120,
+      132,
+      145,
+      155,
+      168,
+      90,
+      950,
+      138,
+      104,
+      120,
+      132
+     ]
+    },
+    "expect": "raw rows: 13\nunprepared rows: 12\nweights: [  6.46 -15.6 ] bias: -0.6\nunprepared error: 28790.97\nno cleaning and no scaling\n",
+    "label": "another unscaled table"
+   }
+  ]
+ },
+ "features:34": {
+  "cases": [
+   {
+    "set": {
+     "albums": [
+      46,
+      52,
+      58,
+      64,
+      70,
+      76,
+      82,
+      46,
+      70,
+      64,
+      52,
+      58,
+      64
+     ],
+     "age": [
+      10,
+      9,
+      8,
+      7,
+      5,
+      3,
+      10,
+      10,
+      7,
+      null,
+      9,
+      8,
+      7
+     ],
+     "price": [
+      100,
+      112,
+      124,
+      136,
+      148,
+      160,
+      172,
+      100,
+      800,
+      140,
+      112,
+      124,
+      136
+     ]
+    },
+    "expect": "prepared rows: 8 bounds: 70.0 214.0\nweights: [23.56  0.03] bias: 140.67\nprepared error: 0.56\n",
+    "label": "other flat values with one missing age and outlier"
+   },
+   {
+    "set": {
+     "albums": [
+      44,
+      48,
+      53,
+      59,
+      66,
+      71,
+      77,
+      44,
+      68,
+      59,
+      48,
+      53,
+      59
+     ],
+     "age": [
+      13,
+      11,
+      9,
+      7,
+      5,
+      3,
+      12,
+      13,
+      7,
+      null,
+      11,
+      9,
+      7
+     ],
+     "price": [
+      90,
+      104,
+      120,
+      132,
+      145,
+      155,
+      168,
+      90,
+      950,
+      138,
+      104,
+      120,
+      132
+     ]
+    },
+    "expect": "prepared rows: 8 bounds: 67.5 207.5\nweights: [24.3  -1.45] bias: 136.0\nprepared error: 1.27\n",
+    "label": "another prepared table"
+   }
+  ]
+ },
+ "features:37": {
+  "cases": [
+   {
+    "set": {
+     "ids": [
+      1,
+      2,
+      1,
+      3
+     ],
+     "qty": [
+      5,
+      null,
+      5,
+      15
+     ],
+     "source": [
+      "web",
+      "shop",
+      "web",
+      null
+     ],
+     "fee": [
+      "$1",
+      "$2",
+      "$1",
+      "$3"
+     ]
+    },
+    "expect": "before rows: 4 missing: 2\nafter rows: 3 missing: 0\n id  qty  source  fee\n  1  5.0     web  1.0\n  2 10.0    shop  2.0\n  3 15.0 unknown  3.0\n",
+    "label": "a shorter table with another duplicate"
+   },
+   {
+    "set": {
+     "ids": [
+      1,
+      2,
+      3
+     ],
+     "qty": [
+      null,
+      10,
+      null
+     ],
+     "source": [
+      "web",
+      null,
+      "shop"
+     ],
+     "fee": [
+      "$4",
+      "$5",
+      "$6"
+     ]
+    },
+    "expect": "before rows: 3 missing: 3\nafter rows: 3 missing: 0\n id  qty  source  fee\n  1 10.0     web  4.0\n  2 10.0 unknown  5.0\n  3 10.0    shop  6.0\n",
+    "label": "three rows with two missing quantities"
+   }
+  ]
+ },
+ "features:38": {
+  "cases": [
+   {
+    "set": {
+     "tier": [
+      "large",
+      "small",
+      "medium"
+     ],
+     "values": [
+      2,
+      4,
+      6
+     ]
+    },
+    "expect": "  tier  value  tier_num  tier_small  tier_medium  tier_large  value_minmax  value_z\n large      2         2           0            0           1           0.0    -1.22\n small      4         0           1            0           0           0.5     0.00\nmedium      6         1           0            1           0           1.0     1.22\nmapping complete: True\nminmax range: 0.0 1.0\nz mean and std: 0.0 1.0\n",
+    "label": "three other tiers and values"
+   },
+   {
+    "set": {
+     "tier": [
+      "small",
+      "small",
+      "large",
+      "medium"
+     ],
+     "values": [
+      5,
+      15,
+      25,
+      35
+     ]
+    },
+    "expect": "  tier  value  tier_num  tier_small  tier_medium  tier_large  value_minmax  value_z\n small      5         0           1            0           0          0.00    -1.34\n small     15         0           1            0           0          0.33    -0.45\n large     25         2           0            0           1          0.67     0.45\nmedium     35         1           0            1           0          1.00     1.34\nmapping complete: True\nminmax range: 0.0 1.0\nz mean and std: 0.0 1.0\n",
+    "label": "four rows with small repeated"
+   }
+  ]
+ },
+ "features:39": {
+  "cases": [
+   {
+    "set": {
+     "forms": [
+      40,
+      44,
+      48,
+      52,
+      56,
+      60,
+      64,
+      68
+     ],
+     "age": [
+      2,
+      4,
+      6,
+      8,
+      3,
+      5,
+      7,
+      9
+     ],
+     "price": [
+      80,
+      92,
+      104,
+      116,
+      128,
+      140,
+      152,
+      164
+     ]
+    },
+    "expect": "train rows: 6 test rows: 2\nscaler fit on train only: 56.0 9.52\ntest error: 0.0\nnever leak the test rows\n",
+    "label": "other forms, ages and prices"
+   },
+   {
+    "set": {
+     "forms": [
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85
+     ],
+     "age": [
+      15,
+      12,
+      9,
+      6,
+      3,
+      1,
+      14,
+      11
+     ],
+     "price": [
+      88,
+      100,
+      112,
+      124,
+      136,
+      148,
+      160,
+      172
+     ]
+    },
+    "expect": "train rows: 6 test rows: 2\nscaler fit on train only: 70.0 11.9\ntest error: 0.0\nnever leak the test rows\n",
+    "label": "a second table with a different spread"
+   }
+  ]
+ },
  "featuretable:5": {
   "cases": [
    {
