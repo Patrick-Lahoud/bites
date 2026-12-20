@@ -22,7 +22,7 @@ export const BASICS_ITEMS = [
       "output": "Hello, sweetcorn!",
       "tip": "The quote marks do not show on the screen. They only tell Python where your text starts and stops."
     },
-    "task": "Print {{out:ready, set, turnip!}} using {{fn:print}}.",
+    "task": "Set {{v:line}} to {{s:\"ready, set, turnip!\"}} and print {{v:line}} using {{fn:print}}.",
     "expected": "ready, set, turnip!",
     "hint": "Write print(\"Ready, set, turnip!\") and press Run.",
     "require": {
@@ -51,10 +51,10 @@ export const BASICS_ITEMS = [
       "output": "artichoke\ncrunchy",
       "tip": "Each print() writes on its own line. Python moves to the next line for you."
     },
-    "task": "Print {{out:crunchy}} on the first line with single quotes and {{out:artichoke}} on the second line with double quotes.",
+    "task": "Set {{v:first_word}} to {{s:\"crunchy\"}} and {{v:second_word}} to {{s:\"artichoke\"}}. Print {{v:first_word}} on the first line with single quotes and {{v:second_word}} on the second line with double quotes.",
     "expected": "crunchy\nartichoke",
     "require": {
-      "re": /print\(\s*'crunchy'\s*\)/,
+      "re": /print\s*\(\s*f?'[^']*'\s*\)[\s\S]*print\s*\(\s*f?"[^"]*"\s*\)/,
       "message": "Print 'crunchy' with single quotes; print \"artichoke\" with double quotes."
     },
     "hint": "Write print('crunchy') and print(\"artichoke\") on two separate lines."
@@ -80,10 +80,10 @@ export const BASICS_ITEMS = [
       "output": "Leek time",
       "tip": "Use comments to remind yourself what a line does. They are free of charge."
     },
-    "task": "Print {{out:one small step.}} and add a comment on its own line that describes what the print does.",
+    "task": "Set {{v:line}} to {{s:\"one small step.\"}}, print {{v:line}}, and add a comment on its own line that describes what the print does.",
     "expected": "one small step.",
     "require": {
-      "re": /^\s*#\s*\S+/m,
+      "re": /^\s*#\s*\S+/,
       "message": "Add a comment line that starts with # and some words."
     },
     "hint": "Write print(\"One small step.\"), then add a line that starts with # above or below it."

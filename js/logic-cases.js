@@ -93914,6 +93914,62 @@ export const LOGIC_CASES = {
     "label": "other rows change guesses"
    }
   ]
+ },
+ "basics:1": {
+  "cases": [
+   {
+    "set": {
+     "line": "steady, go, carrot!"
+    },
+    "expect": "steady, go, carrot!\n",
+    "label": "new line changes output"
+   },
+   {
+    "set": {
+     "line": "up, up, radish!"
+    },
+    "expect": "up, up, radish!\n",
+    "label": "other line changes output"
+   }
+  ]
+ },
+ "basics:2": {
+  "cases": [
+   {
+    "set": {
+     "first_word": "crisp",
+     "second_word": "leek"
+    },
+    "expect": "crisp\nleek\n",
+    "label": "new words change both lines"
+   },
+   {
+    "set": {
+     "first_word": "sweet",
+     "second_word": "parsnip"
+    },
+    "expect": "sweet\nparsnip\n",
+    "label": "other words change both lines"
+   }
+  ]
+ },
+ "basics:3": {
+  "cases": [
+   {
+    "set": {
+     "line": "one giant leap."
+    },
+    "expect": "one giant leap.\n",
+    "label": "new line changes output"
+   },
+   {
+    "set": {
+     "line": "two small steps."
+    },
+    "expect": "two small steps.\n",
+    "label": "other line changes output"
+   }
+  ]
  }
 };
 
