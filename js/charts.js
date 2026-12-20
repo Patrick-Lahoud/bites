@@ -26,12 +26,12 @@ export const CHARTS_ITEMS = [
       "tip": "A PNG file is a picture file. The text output is the receipt you can check every time.",
       "output": "saved first.png"
     },
-    "task": "Draw the line {{n:5}}, {{n:2}}, {{n:6}}, {{n:3}} with {{fn:plt.plot}}. Save it as {{s:\"chart-one.png\"}}, close the figure, and print {{out:saved chart-one.png}}.",
-    "expected": "saved chart-one.png",
-    "hint": "Import pyplot as plt, make a figure, call plt.plot([5, 2, 6, 3]), save it as chart-one.png, close, then print the receipt.",
+    "task": "Set {{v:line}} = [{{n:5}}, {{n:2}}, {{n:6}}, {{n:3}}]. Draw {{v:line}} with {{fn:plt.plot}}, save it as {{s:\"chart-one.png\"}}, close the figure, and print {{s:\"points:\"}} with {{fn:len}} of {{v:line}}, then {{out:points: 4\\nsaved chart-one.png}}.",
+    "expected": "points: 4\nsaved chart-one.png",
+    "hint": "Set line to the list, call plt.plot(line), save as chart-one.png, close, then print len(line) and the receipt.",
     "require": {
-      "re": /(?=[\s\S]*plt\.plot\s*\(\s*[\[\(]\s*5\s*,\s*2\s*,\s*6\s*,\s*3\s*[\]\)]\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']chart-one\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Draw with plt.plot and save with plt.savefig(\"chart-one.png\")."
+      "re": /(?=[\s\S]*\bline\s*=\s*\[)(?=[\s\S]*plt\.plot\s*\(\s*line\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']chart-one\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*len\s*\(\s*line\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Draw line with plt.plot, save chart-one.png, and print len(line)."
     }
   },
   {
@@ -55,12 +55,12 @@ export const CHARTS_ITEMS = [
       "tip": "The first point is at x = 0, the next at x = 1, and so on. You do not have to give x.",
       "output": "saved one-list.png"
     },
-    "task": "Draw the list {{n:4}}, {{n:1}}, {{n:5}}, {{n:2}} as one line with {{fn:plt.plot}}. Save it as {{s:\"one-list-two.png\"}}, close the figure, and print {{out:saved one-list-two.png}}.",
-    "expected": "saved one-list-two.png",
-    "hint": "Make a figure, call plt.plot([4, 1, 5, 2]), then save, close and print the receipt.",
+    "task": "Set {{v:line}} = [{{n:4}}, {{n:1}}, {{n:5}}, {{n:2}}]. Draw {{v:line}} as one line with {{fn:plt.plot}}, save it as {{s:\"one-list-two.png\"}}, close the figure, and print {{s:\"points:\"}} with {{fn:len}} of {{v:line}}, then {{out:points: 4\\nsaved one-list-two.png}}.",
+    "expected": "points: 4\nsaved one-list-two.png",
+    "hint": "Set line, call plt.plot(line), save as one-list-two.png, close, then print len(line) and the receipt.",
     "require": {
-      "re": /(?=[\s\S]*plt\.plot\s*\(\s*[\[\(]\s*4\s*,\s*1\s*,\s*5\s*,\s*2\s*[\]\)]\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']one-list-two\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Draw the one list with plt.plot and save it as one-list-two.png."
+      "re": /(?=[\s\S]*\bline\s*=\s*\[)(?=[\s\S]*plt\.plot\s*\(\s*line\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']one-list-two\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*len\s*\(\s*line\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Draw line with plt.plot, save one-list-two.png, and print len(line)."
     }
   },
   {
@@ -84,12 +84,12 @@ export const CHARTS_ITEMS = [
       "tip": "The first point is (x[0], y[0]). The second is (x[1], y[1]). The lists are read side by side.",
       "output": "saved x-and-y.png"
     },
-    "task": "Make {{v:peaks}} as {{n:1}}, {{n:2}}, {{n:3}}, {{n:4}} and {{v:valleys}} as {{n:5}}, {{n:3}}, {{n:7}}, {{n:6}}. Draw {{fn:plt.plot}} with {{v:peaks}} first and {{v:valleys}} second, save it as {{s:\"xy-line.png\"}}, close the figure, and print {{out:saved xy-line.png}}.",
-    "expected": "saved xy-line.png",
-    "hint": "Make the two lists, call plt.plot(peaks, valleys), save as xy-line.png, close and print the receipt.",
+    "task": "Set {{v:peaks}} = [{{n:1}}, {{n:2}}, {{n:3}}, {{n:4}}] and {{v:valleys}} = [{{n:5}}, {{n:3}}, {{n:7}}, {{n:6}}]. Draw {{fn:plt.plot}} with {{v:peaks}} first and {{v:valleys}} second, save it as {{s:\"xy-line.png\"}}, close the figure, and print {{s:\"points:\"}} with {{fn:len}} of {{v:peaks}}, then {{out:points: 4\\nsaved xy-line.png}}.",
+    "expected": "points: 4\nsaved xy-line.png",
+    "hint": "Set peaks and valleys, call plt.plot(peaks, valleys), save as xy-line.png, close, then print len(peaks) and the receipt.",
     "require": {
-      "re": /(?=[\s\S]*\bpeaks\s*=\s*\[\s*1\s*,\s*2\s*,\s*3\s*,\s*4\s*\])(?=[\s\S]*\bvalleys\s*=\s*\[\s*5\s*,\s*3\s*,\s*7\s*,\s*6\s*\])(?=[\s\S]*plt\.plot\s*\(\s*peaks\s*,\s*valleys\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']xy-line\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Call plt.plot(peaks, valleys) with peaks first."
+      "re": /(?=[\s\S]*\bpeaks\s*=\s*\[)(?=[\s\S]*\bvalleys\s*=\s*\[)(?=[\s\S]*plt\.plot\s*\(\s*peaks\s*,\s*valleys\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']xy-line\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*len\s*\(\s*peaks\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Call plt.plot(peaks, valleys) and print len(peaks)."
     }
   },
   {
@@ -113,14 +113,13 @@ export const CHARTS_ITEMS = [
       "tip": "Set the title before savefig. Then the words are part of the saved picture.",
       "output": "title: Daily steps"
     },
-    "task": "Draw {{v:ridges}} as {{n:1}}, {{n:2}}, {{n:3}} and {{v:slopes}} as {{n:2}}, {{n:5}}, {{n:4}}. Add your own chart title with {{fn:plt.title}}, save it as {{s:\"my-title.png\"}}, close the figure, and print {{s:\"title:\"}} followed by your title.",
-    "expected": "",
-    "hint": "Draw the line, call plt.title with a short title you choose, save and close, then print the title line with your title.",
+    "task": "Set {{v:ridges}} = [{{n:1}}, {{n:2}}, {{n:3}}], {{v:slopes}} = [{{n:2}}, {{n:5}}, {{n:4}}] and {{v:title}} = {{s:\"Ridges\"}}. Draw {{v:ridges}} and {{v:slopes}} with {{fn:plt.plot}}, add {{v:title}} with {{fn:plt.title}}, save it as {{s:\"my-title.png\"}}, close the figure, and print {{s:\"points:\"}} with {{fn:len}} of {{v:ridges}}, {{s:\"title:\"}} with {{v:title}} in lower case, then {{out:points: 3\\ntitle: ridges\\nsaved my-title.png}}.",
+    "expected": "points: 3\ntitle: ridges\nsaved my-title.png",
+    "hint": "Set ridges, slopes and title, draw the line, call plt.title(title), save as my-title.png, then print the points, lower-case title and receipt.",
     "require": {
-      "re": /(?=[\s\S]*\bridges\s*=\s*\[\s*1\s*,\s*2\s*,\s*3\s*\])(?=[\s\S]*\bslopes\s*=\s*\[\s*2\s*,\s*5\s*,\s*4\s*\])(?=[\s\S]*plt\.plot\s*\(\s*ridges\s*,\s*slopes\s*\))(?=[\s\S]*plt\.title\s*\()(?=[\s\S]*plt\.savefig\s*\(\s*["']my-title\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Add a title with plt.title, save with plt.savefig, and print your title line."
-    },
-    "open": true
+      "re": /(?=[\s\S]*\bridges\s*=\s*\[)(?=[\s\S]*\bslopes\s*=\s*\[)(?=[\s\S]*\btitle\s*=\s*["'])(?=[\s\S]*plt\.plot\s*\(\s*ridges\s*,\s*slopes\s*\))(?=[\s\S]*plt\.title\s*\(\s*title\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']my-title\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*len\s*\(\s*ridges\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Draw the line with plt.plot, add the title with plt.title(title), and print len(ridges) and the title."
+    }
   },
   {
     "id": 5,
@@ -143,12 +142,12 @@ export const CHARTS_ITEMS = [
       "tip": "Labels are plain text in quotes. They go on the current figure, so set them before saving.",
       "output": "x label: Day"
     },
-    "task": "Draw {{v:x}} as {{n:2}}, {{n:4}}, {{n:6}} and {{v:y}} as {{n:3}}, {{n:5}}, {{n:4}}. Label the x axis with {{fn:plt.xlabel}} and the text {{s:\"Week\"}}, save it as {{s:\"x-week.png\"}}, close the figure, and print {{out:x label: week}}.",
-    "expected": "x label: week",
-    "hint": "Call plt.xlabel(\"Week\") after plt.plot, then save, close and print the x label line.",
+    "task": "Set {{v:x}} = [{{n:2}}, {{n:4}}, {{n:6}}], {{v:y}} = [{{n:3}}, {{n:5}}, {{n:4}}] and {{v:x_label}} = {{s:\"Week\"}}. Draw {{v:x}} and {{v:y}} with {{fn:plt.plot}}, label the x axis with {{fn:plt.xlabel}} and {{v:x_label}}, save it as {{s:\"x-week.png\"}}, close the figure, and print {{s:\"x label:\"}} with {{v:x_label}} in lower case, {{s:\"points:\"}} with {{fn:len}} of {{v:x}}, then {{out:x label: week\\npoints: 3\\nsaved x-week.png}}.",
+    "expected": "x label: week\npoints: 3\nsaved x-week.png",
+    "hint": "Set x, y and x_label, call plt.plot(x, y) and plt.xlabel(x_label), save as x-week.png, then print the lower-case label, len(x) and receipt.",
     "require": {
-      "re": /(?=[\s\S]*\bx\s*=\s*\[\s*2\s*,\s*4\s*,\s*6\s*\])(?=[\s\S]*\by\s*=\s*\[\s*3\s*,\s*5\s*,\s*4\s*\])(?=[\s\S]*plt\.plot\s*\(\s*x\s*,\s*y\s*\))(?=[\s\S]*plt\.xlabel\s*\(\s*["']Week["']\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']x-week\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Add plt.xlabel(\"Week\")."
+      "re": /(?=[\s\S]*\bx\s*=\s*\[)(?=[\s\S]*\by\s*=\s*\[)(?=[\s\S]*\bx_label\s*=\s*["'])(?=[\s\S]*plt\.plot\s*\(\s*x\s*,\s*y\s*\))(?=[\s\S]*plt\.xlabel\s*\(\s*x_label\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']x-week\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*len\s*\(\s*x\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Call plt.xlabel(x_label) after plt.plot and print the label and len(x)."
     }
   },
   {
@@ -156,13 +155,13 @@ export const CHARTS_ITEMS = [
     "kind": "challenge",
     "title": "harbour depth line chart",
     "intro": "Plot one line, add a title and an x label, then save the picture.",
-    "task": "Pick your own five hours and five depths for a harbour. Put the hours in {{v:hour}} and the depths in {{v:depth}}. Draw {{fn:plt.plot}} with {{v:hour}} first and {{v:depth}} second. Add your own chart title with {{fn:plt.title}} and your own x-axis label with {{fn:plt.xlabel}}. Save the chart with {{fn:plt.savefig}} to a PNG file name you choose, close the figure with {{fn:plt.close}}, then print the title, the x label and the saved file name, each after a short label: {{s:\"title:\"}}, {{s:\"x label:\"}} and {{s:\"saved:\"}}.",
-    "expected": "",
+    "task": "Set {{v:hour}} = [{{n:1}}, {{n:2}}, {{n:3}}, {{n:4}}, {{n:5}}], {{v:depth}} = [{{n:2}}, {{n:4}}, {{n:3}}, {{n:5}}, {{n:2}}], {{v:title}} = {{s:\"Harbour depth\"}}, {{v:x_label}} = {{s:\"Hour\"}} and {{v:filename}} = {{s:\"harbour-depth.png\"}}. Draw {{v:hour}} against {{v:depth}} with {{fn:plt.plot}}, add {{v:title}} with {{fn:plt.title}} and {{v:x_label}} with {{fn:plt.xlabel}}, save it to {{v:filename}} with {{fn:plt.savefig}} and close the figure. Print {{s:\"title:\"}} with {{v:title}}, {{s:\"x label:\"}} with {{v:x_label}}, {{s:\"points:\"}} with {{fn:len}} of {{v:hour}}, and {{s:\"saved:\"}} with {{v:filename}}, all in lower case: {{out:title: harbour depth\\nx label: hour\\npoints: 5\\nsaved: harbour-depth.png}}.",
+    "expected": "title: harbour depth\nx label: hour\npoints: 5\nsaved: harbour-depth.png",
     "require": {
-      "re": /(?=[\s\S]*plt\.plot\s*\(\s*hour\s*,\s*depth\s*\))(?=[\s\S]*plt\.title\s*\()(?=[\s\S]*plt\.xlabel\s*\()(?=[\s\S]*plt\.savefig\s*\([^)]*\.png)(?=[\s\S]*plt\.close\s*\()/,
-      "message": "Plot hour against depth, add a title and an x label, save a PNG file and close the figure."
+      "re": /(?=[\s\S]*\bhour\s*=\s*\[)(?=[\s\S]*\bdepth\s*=\s*\[)(?=[\s\S]*\btitle\s*=\s*["'])(?=[\s\S]*\bx_label\s*=\s*["'])(?=[\s\S]*\bfilename\s*=\s*["'])(?=[\s\S]*plt\.plot\s*\(\s*hour\s*,\s*depth\s*\))(?=[\s\S]*plt\.title\s*\(\s*title\s*\))(?=[\s\S]*plt\.xlabel\s*\(\s*x_label\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*filename\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*len\s*\(\s*hour\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Plot hour against depth, set title and x label, save to filename, and print the report."
     },
-    "open": true
+    "hint": "Set hour, depth, title, x_label and filename. Plot hour against depth, add the title and x label, save to filename, close, then print the lower-case report lines."
   },
   {
     "id": 7,
@@ -185,12 +184,12 @@ export const CHARTS_ITEMS = [
       "tip": "x label goes across the bottom. y label goes up the side.",
       "output": "y label: Steps"
     },
-    "task": "Draw {{v:x}} as {{n:2}}, {{n:4}}, {{n:6}} and {{v:y}} as {{n:10}}, {{n:14}}, {{n:12}}. Label the y axis with {{fn:plt.ylabel}} and the text {{s:\"Metres\"}}, save it as {{s:\"y-metres.png\"}}, close the figure, and print {{out:y label: metres}}.",
-    "expected": "y label: metres",
-    "hint": "Call plt.ylabel(\"Metres\") after plt.plot, save as y-metres.png, close and print the y label line.",
+    "task": "Set {{v:x}} = [{{n:2}}, {{n:4}}, {{n:6}}], {{v:y}} = [{{n:10}}, {{n:14}}, {{n:12}}] and {{v:y_label}} = {{s:\"Metres\"}}. Draw {{v:x}} and {{v:y}} with {{fn:plt.plot}}, label the y axis with {{fn:plt.ylabel}} and {{v:y_label}}, save it as {{s:\"y-metres.png\"}}, close the figure, and print {{s:\"y label:\"}} with {{v:y_label}} in lower case, {{s:\"points:\"}} with {{fn:len}} of {{v:x}}, then {{out:y label: metres\\npoints: 3\\nsaved y-metres.png}}.",
+    "expected": "y label: metres\npoints: 3\nsaved y-metres.png",
+    "hint": "Set x, y and y_label, call plt.plot(x, y) and plt.ylabel(y_label), save as y-metres.png, then print the lower-case label, len(x) and receipt.",
     "require": {
-      "re": /(?=[\s\S]*\bx\s*=\s*\[\s*2\s*,\s*4\s*,\s*6\s*\])(?=[\s\S]*\by\s*=\s*\[\s*10\s*,\s*14\s*,\s*12\s*\])(?=[\s\S]*plt\.plot\s*\(\s*x\s*,\s*y\s*\))(?=[\s\S]*plt\.ylabel\s*\(\s*["']Metres["']\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']y-metres\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Add plt.ylabel(\"Metres\")."
+      "re": /(?=[\s\S]*\bx\s*=\s*\[)(?=[\s\S]*\by\s*=\s*\[)(?=[\s\S]*\by_label\s*=\s*["'])(?=[\s\S]*plt\.plot\s*\(\s*x\s*,\s*y\s*\))(?=[\s\S]*plt\.ylabel\s*\(\s*y_label\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']y-metres\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*len\s*\(\s*x\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Call plt.ylabel(y_label) after plt.plot and print the label and len(x)."
     }
   },
   {
@@ -214,12 +213,12 @@ export const CHARTS_ITEMS = [
       "tip": "True turns the grid on. Set it before savefig so the lines are in the file.",
       "output": "grid: on\nsaved grid.png"
     },
-    "task": "Draw {{v:waves}} as {{n:2}}, {{n:4}}, {{n:6}} and {{v:bars}} as {{n:5}}, {{n:3}}, {{n:6}}. Turn the grid on with {{fn:plt.grid}} and {{s:\"True\"}}, save it as {{s:\"grid-on.png\"}}, close the figure, and print {{out:grid: on\nsaved grid-on.png}}.",
-    "expected": "grid: on\nsaved grid-on.png",
-    "hint": "Call plt.grid(True) after plt.plot, then save, close and print the two lines.",
+    "task": "Set {{v:waves}} = [{{n:2}}, {{n:4}}, {{n:6}}] and {{v:bars}} = [{{n:5}}, {{n:3}}, {{n:6}}]. Draw {{v:waves}} and {{v:bars}} with {{fn:plt.plot}}, turn the grid on with {{fn:plt.grid}} and {{s:\"True\"}}, save it as {{s:\"grid-on.png\"}}, close the figure, and print {{s:\"grid:\"}} with {{s:\"on\"}}, {{s:\"points:\"}} with {{fn:len}} of {{v:waves}}, then {{out:grid: on\\npoints: 3\\nsaved grid-on.png}}.",
+    "expected": "grid: on\npoints: 3\nsaved grid-on.png",
+    "hint": "Set waves and bars, call plt.plot(waves, bars) and plt.grid(True), save as grid-on.png, then print grid: on, len(waves) and the receipt.",
     "require": {
-      "re": /(?=[\s\S]*\bwaves\s*=\s*\[\s*2\s*,\s*4\s*,\s*6\s*\])(?=[\s\S]*\bbars\s*=\s*\[\s*5\s*,\s*3\s*,\s*6\s*\])(?=[\s\S]*plt\.plot\s*\(\s*waves\s*,\s*bars\s*\))(?=[\s\S]*plt\.grid\s*\(\s*True\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']grid-on\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Call plt.grid(True)."
+      "re": /(?=[\s\S]*\bwaves\s*=\s*\[)(?=[\s\S]*\bbars\s*=\s*\[)(?=[\s\S]*plt\.plot\s*\(\s*waves\s*,\s*bars\s*\))(?=[\s\S]*plt\.grid\s*\(\s*True\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']grid-on\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*len\s*\(\s*waves\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Call plt.grid(True) after plt.plot and print len(waves)."
     }
   },
   {
@@ -243,12 +242,12 @@ export const CHARTS_ITEMS = [
       "tip": "Common names are \"crimson\", \"indigo\", \"green\", \"orange\" and \"purple\". Keep the quotes around the name.",
       "output": "colour: crimson"
     },
-    "task": "Draw {{v:slices}} as {{n:1}}, {{n:2}}, {{n:3}} and {{v:arcs}} as {{n:2}}, {{n:6}}, {{n:4}} with {{fn:plt.plot}}, {{s:\"color\"}} set to {{s:\"orange\"}}. Save it as {{s:\"colour-orange.png\"}}, close the figure, and print {{out:colour: orange}}.",
-    "expected": "colour: orange",
-    "hint": "Call plt.plot(slices, arcs, color=\"orange\"), save as colour-orange.png, close and print the colour line.",
+    "task": "Set {{v:slices}} = [{{n:1}}, {{n:2}}, {{n:3}}], {{v:arcs}} = [{{n:2}}, {{n:6}}, {{n:4}}] and {{v:colour}} = {{s:\"orange\"}}. Draw {{v:slices}} and {{v:arcs}} with {{fn:plt.plot}} and {{s:\"color\"}} set to {{v:colour}}, save it as {{s:\"colour-orange.png\"}}, close the figure, and print {{s:\"colour:\"}} with {{v:colour}} in lower case, {{s:\"points:\"}} with {{fn:len}} of {{v:slices}}, then {{out:colour: orange\\npoints: 3\\nsaved colour-orange.png}}.",
+    "expected": "colour: orange\npoints: 3\nsaved colour-orange.png",
+    "hint": "Set slices, arcs and colour, call plt.plot(slices, arcs, color=colour), save as colour-orange.png, then print the colour, len(slices) and receipt.",
     "require": {
-      "re": /(?=[\s\S]*\bslices\s*=\s*\[\s*1\s*,\s*2\s*,\s*3\s*\])(?=[\s\S]*\barcs\s*=\s*\[\s*2\s*,\s*6\s*,\s*4\s*\])(?=[\s\S]*plt\.plot\s*\(\s*slices\s*,\s*arcs\s*,\s*color\s*=\s*["']orange["']\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']colour-orange\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Use color=\"orange\" in plt.plot."
+      "re": /(?=[\s\S]*\bslices\s*=\s*\[)(?=[\s\S]*\barcs\s*=\s*\[)(?=[\s\S]*\bcolour\s*=\s*["'])(?=[\s\S]*plt\.plot\s*\(\s*slices\s*,\s*arcs\s*,\s*color\s*=\s*colour\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']colour-orange\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*len\s*\(\s*slices\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Use color=colour in plt.plot and print the colour and len(slices)."
     }
   },
   {
@@ -272,12 +271,12 @@ export const CHARTS_ITEMS = [
       "tip": "The default width is thin. linewidth=3 is a clear, medium line.",
       "output": "width: 3"
     },
-    "task": "Draw {{v:dots}} as {{n:1}}, {{n:2}}, {{n:3}} and {{v:marks}} as {{n:3}}, {{n:5}}, {{n:2}} with {{s:\"linewidth\"}} set to {{n:4}} in {{fn:plt.plot}}. Save it as {{s:\"width-four.png\"}}, close the figure, and print {{out:width: 4}}.",
-    "expected": "width: 4",
-    "hint": "Call plt.plot(dots, marks, linewidth=4), save as width-four.png, close and print the width line.",
+    "task": "Set {{v:dots}} = [{{n:1}}, {{n:2}}, {{n:3}}], {{v:marks}} = [{{n:3}}, {{n:5}}, {{n:2}}] and {{v:width}} = {{n:4}}. Draw {{v:dots}} and {{v:marks}} with {{fn:plt.plot}} and {{s:\"linewidth\"}} set to {{v:width}}, save it as {{s:\"width-four.png\"}}, close the figure, and print {{s:\"width:\"}} with {{v:width}}, {{s:\"points:\"}} with {{fn:len}} of {{v:dots}}, then {{out:width: 4\\npoints: 3\\nsaved width-four.png}}.",
+    "expected": "width: 4\npoints: 3\nsaved width-four.png",
+    "hint": "Set dots, marks and width, call plt.plot(dots, marks, linewidth=width), save as width-four.png, then print width, len(dots) and the receipt.",
     "require": {
-      "re": /(?=[\s\S]*\bdots\s*=\s*\[\s*1\s*,\s*2\s*,\s*3\s*\])(?=[\s\S]*\bmarks\s*=\s*\[\s*3\s*,\s*5\s*,\s*2\s*\])(?=[\s\S]*plt\.plot\s*\(\s*dots\s*,\s*marks\s*,\s*linewidth\s*=\s*4\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']width-four\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Use linewidth=4 in plt.plot."
+      "re": /(?=[\s\S]*\bdots\s*=\s*\[)(?=[\s\S]*\bmarks\s*=\s*\[)(?=[\s\S]*\bwidth\s*=\s*\d)(?=[\s\S]*plt\.plot\s*\(\s*dots\s*,\s*marks\s*,\s*linewidth\s*=\s*width\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']width-four\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*len\s*\(\s*dots\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Use linewidth=width in plt.plot and print width and len(dots)."
     }
   },
   {
@@ -314,13 +313,13 @@ export const CHARTS_ITEMS = [
     "kind": "challenge",
     "title": "sensor dots with teal width",
     "intro": "Draw marked points in one colour, label both axes, add a grid and save the chart.",
-    "task": "Pick your own five minutes and five sensor readings. Put them in {{v:minute}} and {{v:reading}}. Draw the readings with {{fn:plt.plot}} using a marker, a colour and a width you choose, written by name. Add your own title with {{fn:plt.title}}, your own x-axis label with {{fn:plt.xlabel}} and your own y-axis label with {{fn:plt.ylabel}}, then turn the grid on with {{fn:plt.grid}}. Save the chart to a PNG file name you choose with {{fn:plt.savefig}}, close the figure, then print the marker, the colour and the saved file name after the labels {{s:\"marker:\"}}, {{s:\"colour:\"}} and {{s:\"saved:\"}}.",
-    "expected": "",
+    "task": "Set {{v:minute}} = [{{n:1}}, {{n:2}}, {{n:3}}, {{n:4}}, {{n:5}}], {{v:reading}} = [{{n:3}}, {{n:5}}, {{n:4}}, {{n:6}}, {{n:2}}], {{v:marker}} = {{s:\"o\"}}, {{v:colour}} = {{s:\"teal\"}}, {{v:width}} = {{n:2}}, {{v:title}} = {{s:\"Sensor readings\"}}, {{v:x_label}} = {{s:\"Minute\"}}, {{v:y_label}} = {{s:\"Reading\"}} and {{v:filename}} = {{s:\"sensor-dots.png\"}}. Draw {{v:minute}} against {{v:reading}} with {{fn:plt.plot}} and {{s:\"marker\"}}, {{s:\"color\"}} and {{s:\"linewidth\"}} set from those variables. Add {{v:title}} with {{fn:plt.title}}, {{v:x_label}} with {{fn:plt.xlabel}}, {{v:y_label}} with {{fn:plt.ylabel}} and the grid with {{fn:plt.grid}}, save to {{v:filename}} with {{fn:plt.savefig}} and close. Print {{s:\"marker:\"}}, {{s:\"colour:\"}}, {{s:\"points:\"}} with {{fn:len}} of {{v:minute}} and {{s:\"saved:\"}} as shown: {{out:marker: o\\ncolour: teal\\npoints: 5\\nsaved: sensor-dots.png}}.",
+    "expected": "marker: o\ncolour: teal\npoints: 5\nsaved: sensor-dots.png",
     "require": {
-      "re": /(?=[\s\S]*plt\.plot\s*\([^)]*marker\s*=\s*[\"'][^\"']+[\"'])(?=[\s\S]*color\s*=\s*[\"'][^\"']+[\"'])(?=[\s\S]*linewidth\s*=\s*\d)(?=[\s\S]*plt\.title\s*\()(?=[\s\S]*plt\.xlabel\s*\()(?=[\s\S]*plt\.ylabel\s*\()(?=[\s\S]*plt\.grid\s*\()(?=[\s\S]*plt\.savefig\s*\([^)]*\.png)(?=[\s\S]*plt\.close\s*\()/,
-      "message": "Plot with a marker, colour and width, add a title, both axis labels and the grid, then save a PNG."
+      "re": /(?=[\s\S]*\bminute\s*=\s*\[)(?=[\s\S]*\breading\s*=\s*\[)(?=[\s\S]*\bmarker\s*=\s*["'])(?=[\s\S]*\bcolour\s*=\s*["'])(?=[\s\S]*\bwidth\s*=\s*\d)(?=[\s\S]*\btitle\s*=\s*["'])(?=[\s\S]*\bx_label\s*=\s*["'])(?=[\s\S]*\by_label\s*=\s*["'])(?=[\s\S]*\bfilename\s*=\s*["'])(?=[\s\S]*plt\.plot\s*\([^)]*minute\s*,\s*reading[^)]*marker\s*=\s*marker[^)]*color\s*=\s*colour[^)]*linewidth\s*=\s*width)(?=[\s\S]*plt\.title\s*\(\s*title\s*\))(?=[\s\S]*plt\.xlabel\s*\(\s*x_label\s*\))(?=[\s\S]*plt\.ylabel\s*\(\s*y_label\s*\))(?=[\s\S]*plt\.grid\s*\()(?=[\s\S]*plt\.savefig\s*\(\s*filename\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*len\s*\(\s*minute\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Plot with marker=marker, color=colour and linewidth=width, add labels and grid, save to filename, and print the report."
     },
-    "open": true
+    "hint": "Set the lists and settings, plot minute against reading with marker, color and linewidth, add the title and labels and grid, save to filename, close, then print the report lines in lower case."
   },
   {
     "id": 13,
@@ -343,12 +342,12 @@ export const CHARTS_ITEMS = [
       "tip": "The hyphen adds the joining line. \"o\" alone leaves the dots apart.",
       "output": "style: o-\nsaved dots-line.png"
     },
-    "task": "Draw {{v:rings}} as {{n:1}}, {{n:2}}, {{n:3}}, {{n:4}}, {{n:5}} and {{v:loops}} as {{n:3}}, {{n:1}}, {{n:4}}, {{n:2}}, {{n:5}} with the style {{s:\"o-\"}}. Save it as {{s:\"dots-joined.png\"}}, close the figure, and print {{out:style: o-\nsaved dots-joined.png}}.",
-    "expected": "style: o-\nsaved dots-joined.png",
-    "hint": "Call plt.plot(rings, loops, \"o-\"), save as dots-joined.png, close and print the style line and receipt.",
+    "task": "Set {{v:rings}} = [{{n:1}}, {{n:2}}, {{n:3}}, {{n:4}}, {{n:5}}], {{v:loops}} = [{{n:3}}, {{n:1}}, {{n:4}}, {{n:2}}, {{n:5}}] and {{v:style}} = {{s:\"o-\"}}. Draw {{v:rings}} and {{v:loops}} with {{fn:plt.plot}} and {{v:style}}, save it as {{s:\"dots-joined.png\"}}, close the figure, and print {{s:\"style:\"}} with {{v:style}}, {{s:\"points:\"}} with {{fn:len}} of {{v:rings}}, then {{out:style: o-\\npoints: 5\\nsaved dots-joined.png}}.",
+    "expected": "style: o-\npoints: 5\nsaved dots-joined.png",
+    "hint": "Set rings, loops and style, call plt.plot(rings, loops, style), save as dots-joined.png, then print style, len(rings) and the receipt.",
     "require": {
-      "re": /(?=[\s\S]*\brings\s*=\s*\[\s*1\s*,\s*2\s*,\s*3\s*,\s*4\s*,\s*5\s*\])(?=[\s\S]*\bloops\s*=\s*\[\s*3\s*,\s*1\s*,\s*4\s*,\s*2\s*,\s*5\s*\])(?=[\s\S]*plt\.plot\s*\(\s*rings\s*,\s*loops\s*,\s*["']o-["']\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']dots-joined\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Use plt.plot(rings, loops, \"o-\")."
+      "re": /(?=[\s\S]*\brings\s*=\s*\[)(?=[\s\S]*\bloops\s*=\s*\[)(?=[\s\S]*\bstyle\s*=\s*["'])(?=[\s\S]*plt\.plot\s*\(\s*rings\s*,\s*loops\s*,\s*style\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']dots-joined\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*len\s*\(\s*rings\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Use plt.plot(rings, loops, style) and print style and len(rings)."
     }
   },
   {
@@ -401,12 +400,12 @@ export const CHARTS_ITEMS = [
       "tip": "The group names are in the index, not in a column. list(totals.index) turns them into the plain list plt.bar wants.",
       "output": "labels: ['books', 'food', 'travel']\nheights: [7, 16, 4]"
     },
-    "task": "Make {{v:tides}} from {{s:\"category\"}} {{s:\"sweet\"}}, {{s:\"drink\"}}, {{s:\"sweet\"}} and {{s:\"amount\"}} {{n:3}}, {{n:5}}, {{n:4}}. Set {{v:gusts}} to the sum of {{s:\"amount\"}} grouped by {{s:\"category\"}}. Print {{s:\"labels:\"}} with {{fn:list}} of {{v:gusts.index}}, then {{s:\"heights:\"}} with {{fn:totals.tolist}}. Output: {{out:labels: ['drink', 'sweet']\nheights: [5, 7]}}.",
+    "task": "Set {{v:categories}} = [{{s:\"sweet\"}}, {{s:\"drink\"}}, {{s:\"sweet\"}}] and {{v:amounts}} = [{{n:3}}, {{n:5}}, {{n:4}}]. Make {{v:tides}} with {{fn:pd.DataFrame}} from columns {{s:\"category\"}} and {{s:\"amount\"}} using those lists. Set {{v:gusts}} to the sum of {{s:\"amount\"}} grouped by {{s:\"category\"}}, then print {{s:\"labels:\"}} with {{fn:list}} of {{v:gusts.index}} and {{s:\"heights:\"}} with {{fn:gusts.tolist}}: {{out:labels: ['drink', 'sweet']\\nheights: [5, 7]}}.",
     "expected": "labels: ['drink', 'sweet']\nheights: [5, 7]",
-    "hint": "Make tides, set gusts = tides.groupby(\"category\")[\"amount\"].sum(), then print the labels line with list(gusts.index) and the heights line with gusts.tolist().",
+    "hint": "Set categories and amounts, make tides from those lists, group into gusts, then print list(gusts.index) and gusts.tolist().",
     "require": {
-      "re": /(?=[\s\S]*\btides\s*=\s*pd\.DataFrame)(?=[\s\S]*groupby\s*\(\s*["']category["']\s*\)\s*\[\s*["']amount["']\s*\]\s*\.sum\s*\(\s*\))(?=[\s\S]*list\s*\(\s*gusts\.index\s*\))(?=[\s\S]*gusts\.tolist\s*\(\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Group the rows, then use gusts.index and gusts.tolist()."
+      "re": /(?=[\s\S]*\bcategories\s*=\s*\[)(?=[\s\S]*\bamounts\s*=\s*\[)(?=[\s\S]*\btides\s*=\s*pd\.DataFrame)(?=[\s\S]*groupby\s*\(\s*["']category["']\s*\)\s*\[\s*["']amount["']\s*\]\s*\.sum\s*\(\s*\))(?=[\s\S]*list\s*\(\s*gusts\.index\s*\))(?=[\s\S]*gusts\.tolist\s*\(\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Group amount by category, then print list(gusts.index) and gusts.tolist()."
     }
   },
   {
@@ -430,12 +429,12 @@ export const CHARTS_ITEMS = [
       "tip": "totals.index is the list of category names in the groupby order. The Series itself gives the heights.",
       "output": "bars: 3\nsaved category-bars.png"
     },
-    "task": "Make {{v:turns}} from {{s:\"category\"}} {{s:\"tea\"}}, {{s:\"coffee\"}}, {{s:\"tea\"}}, {{s:\"coffee\"}} and {{s:\"amount\"}} {{n:2}}, {{n:5}}, {{n:4}}, {{n:2}}. Set {{v:blooms}} to the sum of {{s:\"amount\"}} grouped by {{s:\"category\"}}. Draw bars with {{fn:plt.bar}} using {{v:blooms.index}} and {{v:blooms}}, save it as {{s:\"category-bars.png\"}}, close the figure, and print {{out:bars: 2\nsaved category-bars.png}}.",
-    "expected": "bars: 2\nsaved category-bars.png",
-    "hint": "Group into blooms, call plt.bar(blooms.index, blooms), save as category-bars.png, close, then print the bar count and receipt.",
+    "task": "Set {{v:categories}} = [{{s:\"tea\"}}, {{s:\"coffee\"}}, {{s:\"tea\"}}, {{s:\"coffee\"}}] and {{v:amounts}} = [{{n:2}}, {{n:5}}, {{n:4}}, {{n:2}}]. Make {{v:turns}} with {{fn:pd.DataFrame}} from columns {{s:\"category\"}} and {{s:\"amount\"}}, set {{v:blooms}} to the sum of {{s:\"amount\"}} grouped by {{s:\"category\"}}. Draw bars with {{fn:plt.bar}} using {{v:blooms.index}} and {{v:blooms}}, save as {{s:\"category-bars.png\"}}, close the figure, and print {{s:\"bars:\"}} with {{fn:len}} of {{v:blooms}}, {{s:\"heights:\"}} with {{fn:blooms.tolist}}, then {{out:bars: 2\\nheights: [7, 6]\\nsaved category-bars.png}}.",
+    "expected": "bars: 2\nheights: [7, 6]\nsaved category-bars.png",
+    "hint": "Set categories and amounts, make turns, group into blooms, call plt.bar(blooms.index, blooms), save as category-bars.png, then print len(blooms), blooms.tolist() and the receipt.",
     "require": {
-      "re": /(?=[\s\S]*\bturns\s*=\s*pd\.DataFrame)(?=[\s\S]*groupby\s*\(\s*["']category["']\s*\)\s*\[\s*["']amount["']\s*\]\s*\.sum\s*\(\s*\))(?=[\s\S]*plt\.bar\s*\(\s*blooms\.index\s*,\s*blooms\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']category-bars\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Call plt.bar(blooms.index, blooms)."
+      "re": /(?=[\s\S]*\bcategories\s*=\s*\[)(?=[\s\S]*\bamounts\s*=\s*\[)(?=[\s\S]*\bturns\s*=\s*pd\.DataFrame)(?=[\s\S]*groupby\s*\(\s*["']category["']\s*\)\s*\[\s*["']amount["']\s*\]\s*\.sum\s*\(\s*\))(?=[\s\S]*plt\.bar\s*\(\s*blooms\.index\s*,\s*blooms\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']category-bars\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*len\s*\(\s*blooms\s*\))(?=[\s\S]*blooms\.tolist\s*\(\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Call plt.bar(blooms.index, blooms) and print len(blooms) and blooms.tolist()."
     }
   },
   {
@@ -459,12 +458,12 @@ export const CHARTS_ITEMS = [
       "tip": "The mean is the middle, the spread is how wide the numbers go, and the count is how many numbers to pick.",
       "output": "numbers: 400\nmean near: 49"
     },
-    "task": "Make {{v:rng}} with {{fn:np.random.default_rng}} using seed {{n:8}}. Set {{v:numbers}} to {{fn:rng.normal}} with mean {{n:30}}, spread {{n:4}} and {{n:300}} numbers. Print {{s:\"numbers:\"}} with {{fn:len}} of {{v:numbers}}, then {{s:\"mean near:\"}} with {{fn:round}} of {{fn:numbers.mean}}. Output: {{out:numbers: 300\nmean near: 30}}.",
+    "task": "Set {{v:seed}} = {{n:8}}, {{v:mean}} = {{n:30}}, {{v:spread}} = {{n:4}} and {{v:count}} = {{n:300}}. Make {{v:rng}} with {{fn:np.random.default_rng}} using {{v:seed}}. Set {{v:numbers}} to {{fn:rng.normal}} with {{v:mean}}, {{v:spread}} and {{v:count}}. Print {{s:\"numbers:\"}} with {{fn:len}} of {{v:numbers}}, then {{s:\"mean near:\"}} with {{fn:round}} of {{fn:numbers.mean}}: {{out:numbers: 300\nmean near: 30}}.",
     "expected": "numbers: 300\nmean near: 30",
-    "hint": "Make rng = np.random.default_rng(8), set numbers = rng.normal(30, 4, 300), then print the count and the rounded mean.",
+    "hint": "Set seed, mean, spread and count, make rng with default_rng(seed), set numbers with rng.normal(mean, spread, count), then print len(numbers) and the rounded mean.",
     "require": {
-      "re": /(?=[\s\S]*default_rng\s*\(\s*8\s*\))(?=[\s\S]*rng\.normal\s*\(\s*30\s*,\s*4\s*,\s*300\s*\))(?=[\s\S]*len\s*\(\s*numbers\s*\))(?=[\s\S]*round\s*\(\s*numbers\.mean\s*\(\s*\)\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Make the numbers with rng.normal(...)."
+      "re": /(?=[\s\S]*\bseed\s*=\s*\d)(?=[\s\S]*\bmean\s*=\s*\d)(?=[\s\S]*\bspread\s*=\s*\d)(?=[\s\S]*\bcount\s*=\s*\d)(?=[\s\S]*default_rng\s*\(\s*seed\s*\))(?=[\s\S]*rng\.normal\s*\(\s*mean\s*,\s*spread\s*,\s*count\s*\))(?=[\s\S]*len\s*\(\s*numbers\s*\))(?=[\s\S]*round\s*\()(?=[\s\S]*(?:numbers\.mean\s*\(\s*\)|sum\s*\(\s*numbers\s*\)))(?=[\s\S]*print\s*\()/,
+      "message": "Make the numbers with rng.normal(mean, spread, count) and print len(numbers) and the rounded mean."
     }
   },
   {
@@ -472,13 +471,13 @@ export const CHARTS_ITEMS = [
     "kind": "challenge",
     "title": "stall stock bars",
     "intro": "Group a small table, draw one bar per stall and save the chart.",
-    "task": "Make your own small stock table with {{v:df}} = {{fn:pd.DataFrame}} using the columns {{s:\"stall\"}} and {{s:\"crates\"}}. Pick at least two stall names and at least four rows with your own crate counts. Group by {{s:\"stall\"}} and sum {{s:\"crates\"}} into {{v:totals}}. Print {{s:\"labels:\"}} with the stall names and {{s:\"heights:\"}} with the totals. Draw bars with {{fn:plt.bar}}, save the chart as {{s:\"stall-stock.png\"}} with {{fn:plt.savefig}}, close the figure, and print the number of bars and the saved receipt.",
-    "expected": "",
+    "task": "Set {{v:stalls}} = [{{s:\"north\"}}, {{s:\"south\"}}, {{s:\"north\"}}, {{s:\"south\"}}] and {{v:crates}} = [{{n:4}}, {{n:2}}, {{n:3}}, {{n:5}}]. Make {{v:df}} with {{fn:pd.DataFrame}} from columns {{s:\"stall\"}} and {{s:\"crates\"}} using those lists. Group by {{s:\"stall\"}} and sum {{s:\"crates\"}} into {{v:totals}}, then set {{v:labels}} to the stall names and {{v:heights}} to the totals. Draw bars with {{fn:plt.bar}}, save the chart as {{s:\"stall-stock.png\"}} with {{fn:plt.savefig}}, close the figure, and print {{s:\"labels:\"}} with {{v:labels}}, {{s:\"heights:\"}} with {{v:heights}}, {{s:\"bars:\"}} with {{fn:len}} of {{v:totals}}, then {{out:labels: ['north', 'south']\nheights: [7, 7]\nbars: 2\nsaved stall-stock.png}}.",
+    "expected": "labels: ['north', 'south']\nheights: [7, 7]\nbars: 2\nsaved stall-stock.png",
     "require": {
-      "re": /(?=[\s\S]*DataFrame\s*\()(?=[\s\S]*groupby\s*\(\s*[\"']stall[\"']\s*\))(?=[\s\S]*sum\s*\(\s*\))(?=[\s\S]*plt\.bar\s*\()(?=[\s\S]*plt\.savefig\s*\(\s*[\"']stall-stock\.png[\"'])(?=[\s\S]*plt\.close\s*\()/,
-      "message": "Build the table, sum crates by stall, draw the bars from the totals, then save and close."
+      "re": /(?=[\s\S]*\bstalls\s*=\s*\[)(?=[\s\S]*\bcrates\s*=\s*\[)(?=[\s\S]*DataFrame\s*\()(?=[\s\S]*groupby\s*\(\s*["']stall["']\s*\))(?=[\s\S]*sum\s*\(\s*\))(?=[\s\S]*plt\.bar\s*\()(?=[\s\S]*plt\.savefig\s*\(\s*["']stall-stock\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Build the table from stalls and crates, sum crates by stall, draw the bars, then save and close."
     },
-    "open": true
+    "hint": "Set stalls and crates, build df, group and sum into totals, draw the bars from totals, save as stall-stock.png, then print the labels, heights, bar count and receipt."
   },
   {
     "id": 19,
@@ -501,12 +500,12 @@ export const CHARTS_ITEMS = [
       "tip": "counts holds the height of each bar. edges holds the start and end of each bin.",
       "output": "bins: 10\nsaved hist.png"
     },
-    "task": "Make {{v:rng}} with {{fn:np.random.default_rng}} using seed {{n:5}} and set {{v:numbers}} to {{fn:rng.normal}} with mean {{n:12}}, spread {{n:3}} and {{n:160}} numbers. Draw a histogram with {{fn:plt.hist}} and {{s:\"bins\"}} set to {{n:8}}, save it as {{s:\"hist-eight.png\"}}, close the figure, and print {{out:bins: 8\nsaved hist-eight.png}}.",
-    "expected": "bins: 8\nsaved hist-eight.png",
-    "hint": "Make the numbers, call plt.hist(numbers, bins=8), save as hist-eight.png, close and print the bins line and receipt.",
+    "task": "Set {{v:seed}} = {{n:5}}, {{v:mean}} = {{n:12}}, {{v:spread}} = {{n:3}}, {{v:count}} = {{n:160}} and {{v:bins}} = {{n:8}}. Make {{v:rng}} with {{fn:np.random.default_rng}} using {{v:seed}} and set {{v:numbers}} to {{fn:rng.normal}} with {{v:mean}}, {{v:spread}} and {{v:count}}. Draw a histogram with {{fn:plt.hist}} and {{s:\"bins\"}} set to {{v:bins}}, save it as {{s:\"hist-eight.png\"}}, close the figure, and print {{s:\"bins:\"}} with {{fn:len}} of the counts, {{s:\"total:\"}} with the counts sum as an {{fn:int}}, then {{out:bins: 8\ntotal: 160\nsaved hist-eight.png}}.",
+    "expected": "bins: 8\ntotal: 160\nsaved hist-eight.png",
+    "hint": "Set seed, mean, spread, count and bins, make the numbers, call plt.hist(numbers, bins=bins), save as hist-eight.png, then print len(counts), int(counts.sum()) and the receipt.",
     "require": {
-      "re": /(?=[\s\S]*default_rng\s*\(\s*5\s*\))(?=[\s\S]*rng\.normal\s*\(\s*12\s*,\s*3\s*,\s*160\s*\))(?=[\s\S]*plt\.hist\s*\(\s*numbers\s*,\s*bins\s*=\s*8\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']hist-eight\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Call plt.hist(numbers, bins=8)."
+      "re": /(?=[\s\S]*\bseed\s*=\s*\d)(?=[\s\S]*\bcount\s*=\s*\d)(?=[\s\S]*\bbins\s*=\s*\d)(?=[\s\S]*default_rng\s*\(\s*seed\s*\))(?=[\s\S]*rng\.normal\s*\(\s*mean\s*,\s*spread\s*,\s*count\s*\))(?=[\s\S]*plt\.hist\s*\(\s*numbers\s*,\s*bins\s*=\s*bins\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']hist-eight\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*len\s*\(\s*counts\s*\))(?=[\s\S]*int\s*\()(?=[\s\S]*(?:counts\.sum\s*\(\s*\)|sum\s*\(\s*counts\s*\)))(?=[\s\S]*print\s*\()/,
+      "message": "Call plt.hist(numbers, bins=bins) and print len(counts) and the counts total."
     }
   },
   {
@@ -530,12 +529,12 @@ export const CHARTS_ITEMS = [
       "tip": "Same numbers, new bin count. The bars get thinner when you ask for more bins.",
       "output": "bins: 20\nsaved hist20.png"
     },
-    "task": "Make {{v:rng}} with {{fn:np.random.default_rng}} using seed {{n:4}} and set {{v:numbers}} to {{fn:rng.normal}} with mean {{n:25}}, spread {{n:5}} and {{n:240}} numbers. Draw a histogram with {{fn:plt.hist}} and {{s:\"bins\"}} set to {{n:6}}, save it as {{s:\"hist-six.png\"}}, close the figure, and print {{out:bins: 6\nsaved hist-six.png}}.",
-    "expected": "bins: 6\nsaved hist-six.png",
-    "hint": "Make the numbers, call plt.hist(numbers, bins=6), save as hist-six.png, close and print the bins line and receipt.",
+    "task": "Set {{v:seed}} = {{n:4}}, {{v:mean}} = {{n:25}}, {{v:spread}} = {{n:5}}, {{v:count}} = {{n:240}} and {{v:bins}} = {{n:6}}. Make {{v:rng}} with {{fn:np.random.default_rng}} using {{v:seed}} and set {{v:numbers}} to {{fn:rng.normal}} with {{v:mean}}, {{v:spread}} and {{v:count}}. Draw a histogram with {{fn:plt.hist}} and {{s:\"bins\"}} set to {{v:bins}}, save it as {{s:\"hist-six.png\"}}, close the figure, and print {{s:\"bins:\"}} with {{fn:len}} of the counts, {{s:\"total:\"}} with the counts sum as an {{fn:int}}, then {{out:bins: 6\ntotal: 240\nsaved hist-six.png}}.",
+    "expected": "bins: 6\ntotal: 240\nsaved hist-six.png",
+    "hint": "Set the inputs, make the numbers, call plt.hist(numbers, bins=bins), save as hist-six.png, then print len(counts), int(counts.sum()) and the receipt.",
     "require": {
-      "re": /(?=[\s\S]*default_rng\s*\(\s*4\s*\))(?=[\s\S]*rng\.normal\s*\(\s*25\s*,\s*5\s*,\s*240\s*\))(?=[\s\S]*plt\.hist\s*\(\s*numbers\s*,\s*bins\s*=\s*6\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']hist-six\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Use bins=6 in plt.hist."
+      "re": /(?=[\s\S]*\bseed\s*=\s*\d)(?=[\s\S]*\bcount\s*=\s*\d)(?=[\s\S]*\bbins\s*=\s*\d)(?=[\s\S]*default_rng\s*\(\s*seed\s*\))(?=[\s\S]*rng\.normal\s*\(\s*mean\s*,\s*spread\s*,\s*count\s*\))(?=[\s\S]*plt\.hist\s*\(\s*numbers\s*,\s*bins\s*=\s*bins\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']hist-six\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*len\s*\(\s*counts\s*\))(?=[\s\S]*int\s*\()(?=[\s\S]*(?:counts\.sum\s*\(\s*\)|sum\s*\(\s*counts\s*\)))(?=[\s\S]*print\s*\()/,
+      "message": "Call plt.hist(numbers, bins=bins) and print len(counts) and the counts total."
     }
   },
   {
@@ -559,12 +558,12 @@ export const CHARTS_ITEMS = [
       "tip": "A tall bar near the middle with shorter bars on both sides is a bell shape. The peak bin is where most numbers landed.",
       "output": "tallest bar: 108.0\npeak bin: 5\nsaved shape.png"
     },
-    "task": "Make {{v:rng}} with {{fn:np.random.default_rng}} using seed {{n:6}} and set {{v:numbers}} to {{fn:rng.normal}} with mean {{n:100}}, spread {{n:15}} and {{n:500}} numbers. Draw buds, edges and patches with {{fn:plt.hist}} and {{s:\"bins\"}} set to {{n:10}}. Save it as {{s:\"shape-check.png\"}}, close the figure, and print the tallest bar from {{fn:max}} of {{v:buds}}, the peak bin from {{fn:list}} of {{v:buds}} and {{fn:index}}, then the saved receipt. Output: {{out:tallest bar: 110.0\npeak bin: 5\nsaved shape-check.png}}.",
+    "task": "Set {{v:seed}} = {{n:6}}, {{v:mean}} = {{n:100}}, {{v:spread}} = {{n:15}}, {{v:count}} = {{n:500}} and {{v:bins}} = {{n:10}}. Make {{v:rng}} with {{fn:np.random.default_rng}} using {{v:seed}} and set {{v:numbers}} to {{fn:rng.normal}} with {{v:mean}}, {{v:spread}} and {{v:count}}. Draw {{v:buds}}, edges and patches with {{fn:plt.hist}} and {{s:\"bins\"}} set to {{v:bins}}. Save it as {{s:\"shape-check.png\"}}, close the figure, and print the tallest bar from {{fn:max}} of {{v:buds}}, the peak bin from {{fn:list}} of {{v:buds}} and {{fn:index}}, then {{out:tallest bar: 110.0\npeak bin: 5\nsaved shape-check.png}}.",
     "expected": "tallest bar: 110.0\npeak bin: 5\nsaved shape-check.png",
-    "hint": "Draw the histogram, set peak = max(buds), then print the tallest bar, list(buds).index(peak) as the peak bin, and the receipt.",
+    "hint": "Set the inputs and bins, draw the histogram into buds, save as shape-check.png. Set peak = max(buds), print the tallest bar, list(buds).index(peak) and the receipt.",
     "require": {
-      "re": /(?=[\s\S]*default_rng\s*\(\s*6\s*\))(?=[\s\S]*rng\.normal\s*\(\s*100\s*,\s*15\s*,\s*500\s*\))(?=[\s\S]*plt\.hist\s*\(\s*numbers\s*,\s*bins\s*=\s*10\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']shape-check\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*max\s*\(\s*buds\s*\))(?=[\s\S]*list\s*\(\s*buds\s*\)\.index)(?=[\s\S]*print\s*\()/,
-      "message": "Use max(buds) and list(buds).index(...)."
+      "re": /(?=[\s\S]*\bseed\s*=\s*\d)(?=[\s\S]*\bcount\s*=\s*\d)(?=[\s\S]*\bbins\s*=\s*\d)(?=[\s\S]*default_rng\s*\(\s*seed\s*\))(?=[\s\S]*rng\.normal\s*\(\s*mean\s*,\s*spread\s*,\s*count\s*\))(?=[\s\S]*plt\.hist\s*\(\s*numbers\s*,\s*bins\s*=\s*bins\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']shape-check\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*max\s*\(\s*buds\s*\))(?=[\s\S]*(?:list\s*\(\s*buds\s*\)\.index|np\.argmax\s*\(\s*buds\s*\)))(?=[\s\S]*print\s*\()/,
+      "message": "Draw the histogram into buds, then use max(buds) and its index."
     }
   },
   {
@@ -588,12 +587,12 @@ export const CHARTS_ITEMS = [
       "tip": "Do not call plt.figure() again between the two plots. That would start a new, empty chart.",
       "output": "lines drawn: 2\nsaved two-lines.png"
     },
-    "task": "Make {{v:stems}} as {{n:2}}, {{n:3}}, {{n:4}}, {{n:5}}, {{v:y1}} as {{n:3}}, {{n:1}}, {{n:4}}, {{n:2}} and {{v:y2}} as {{n:1}}, {{n:4}}, {{n:2}}, {{n:5}}. Draw both lines on one figure with {{fn:plt.plot}}, save it as {{s:\"two-lines.png\"}}, close the figure, and print {{out:lines drawn: 2\nsaved two-lines.png}}.",
-    "expected": "lines drawn: 2\nsaved two-lines.png",
-    "hint": "Make one figure, call plt.plot(stems, y1) and plt.plot(stems, y2), save as two-lines.png, close, then print the count and receipt.",
+    "task": "Set {{v:stems}} = [{{n:2}}, {{n:3}}, {{n:4}}, {{n:5}}], {{v:y1}} = [{{n:3}}, {{n:1}}, {{n:4}}, {{n:2}}] and {{v:y2}} = [{{n:1}}, {{n:4}}, {{n:2}}, {{n:5}}]. Draw both lines on one figure with {{fn:plt.plot}}, save it as {{s:\"two-lines.png\"}}, close the figure, and print {{s:\"lines drawn:\"}} with {{n:2}}, {{s:\"points:\"}} with {{fn:len}} of {{v:stems}}, then {{out:lines drawn: 2\npoints: 4\nsaved two-lines.png}}.",
+    "expected": "lines drawn: 2\npoints: 4\nsaved two-lines.png",
+    "hint": "Set stems, y1 and y2, make one figure, call plt.plot(stems, y1) and plt.plot(stems, y2), save as two-lines.png, then print the line count, len(stems) and receipt.",
     "require": {
-      "re": /(?=[\s\S]*\bstems\s*=\s*\[\s*2\s*,\s*3\s*,\s*4\s*,\s*5\s*\])(?=[\s\S]*\by1\s*=\s*\[\s*3\s*,\s*1\s*,\s*4\s*,\s*2\s*\])(?=[\s\S]*\by2\s*=\s*\[\s*1\s*,\s*4\s*,\s*2\s*,\s*5\s*\])(?=[\s\S]*plt\.plot\s*\(\s*stems\s*,\s*y1\s*\))(?=[\s\S]*plt\.plot\s*\(\s*stems\s*,\s*y2\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']two-lines\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Call plt.plot twice on one figure."
+      "re": /(?=[\s\S]*\bstems\s*=\s*\[)(?=[\s\S]*\by1\s*=\s*\[)(?=[\s\S]*\by2\s*=\s*\[)(?=[\s\S]*(?:plt\.plot\s*\(\s*stems\s*,\s*y1\s*\)[\s\S]*plt\.plot\s*\(\s*stems\s*,\s*y2\s*\)|for\s+\w+\s+in\s+\[\s*y1\s*,\s*y2\s*\]\s*:\s*\n\s*plt\.plot\s*\(\s*stems\s*,\s*\w+\s*\)))(?=[\s\S]*plt\.savefig\s*\(\s*["']two-lines\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*len\s*\(\s*stems\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Call plt.plot twice on one figure and print len(stems)."
     }
   },
   {
@@ -617,12 +616,12 @@ export const CHARTS_ITEMS = [
       "tip": "The labels are saved with the lines. Next lesson adds the legend box that shows them.",
       "output": "labels: A, B\nsaved labels.png"
     },
-    "task": "Make {{v:roots}} as {{n:1}}, {{n:2}}, {{n:3}}, {{v:y1}} as {{n:4}}, {{n:2}}, {{n:5}} and {{v:y2}} as {{n:1}}, {{n:5}}, {{n:3}}. Draw both lines with {{s:\"label\"}} set to {{s:\"East\"}} on the first and {{s:\"West\"}} on the second, save it as {{s:\"labels-east-west.png\"}}, close the figure, and print {{out:labels: east, west\nsaved labels-east-west.png}}.",
-    "expected": "labels: east, west\nsaved labels-east-west.png",
-    "hint": "Add label=\"East\" to the first plt.plot call and label=\"West\" to the second, save as labels-east-west.png, close and print the labels line and receipt.",
+    "task": "Set {{v:roots}} = [{{n:1}}, {{n:2}}, {{n:3}}], {{v:y1}} = [{{n:4}}, {{n:2}}, {{n:5}}], {{v:y2}} = [{{n:1}}, {{n:5}}, {{n:3}}], {{v:east_label}} = {{s:\"East\"}} and {{v:west_label}} = {{s:\"West\"}}. Draw both lines with {{s:\"label\"}} set to {{v:east_label}} on the first and {{v:west_label}} on the second, save it as {{s:\"labels-east-west.png\"}}, close the figure, and print {{s:\"points:\"}} with {{fn:len}} of {{v:roots}}, {{s:\"labels:\"}} with both labels in lower case, then {{out:points: 3\nlabels: east, west\nsaved labels-east-west.png}}.",
+    "expected": "points: 3\nlabels: east, west\nsaved labels-east-west.png",
+    "hint": "Set roots, y1, y2 and the two labels, add label=east_label to the first plot and label=west_label to the second, save as labels-east-west.png, then print len(roots), the lower-case labels and receipt.",
     "require": {
-      "re": /(?=[\s\S]*\broots\s*=\s*\[\s*1\s*,\s*2\s*,\s*3\s*\])(?=[\s\S]*\by1\s*=\s*\[\s*4\s*,\s*2\s*,\s*5\s*\])(?=[\s\S]*\by2\s*=\s*\[\s*1\s*,\s*5\s*,\s*3\s*\])(?=[\s\S]*plt\.plot\s*\([^)]*label\s*=\s*["']East["'][^)]*\))(?=[\s\S]*plt\.plot\s*\([^)]*label\s*=\s*["']West["'][^)]*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']labels-east-west\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Give the two lines labels East and West."
+      "re": /(?=[\s\S]*\broots\s*=\s*\[)(?=[\s\S]*\by1\s*=\s*\[)(?=[\s\S]*\by2\s*=\s*\[)(?=[\s\S]*\beast_label\s*=\s*["'])(?=[\s\S]*\bwest_label\s*=\s*["'])(?=[\s\S]*plt\.plot\s*\([^)]*label\s*=\s*east_label[^)]*\))(?=[\s\S]*plt\.plot\s*\([^)]*label\s*=\s*west_label[^)]*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']labels-east-west\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*len\s*\(\s*roots\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Give the two lines labels from east_label and west_label and print len(roots)."
     }
   },
   {
@@ -630,13 +629,13 @@ export const CHARTS_ITEMS = [
     "kind": "challenge",
     "title": "greenhouse spread histogram",
     "intro": "Draw a seeded histogram, read the peak bin and save the picture.",
-    "task": "Make {{v:rng}} with {{fn:np.random.default_rng}} using a seed you pick, then make {{v:temps}} with {{fn:rng.normal}} using a mean, a spread and a count you pick (at least {{n:100}} numbers). Draw a histogram with {{fn:plt.hist}} and a bin count you choose (at least {{n:4}} bins), keeping {{v:counts}}, {{v:edges}} and {{v:patches}}. Find the peak bin from the counts, save the chart to a PNG file name you choose with {{fn:plt.savefig}}, close the figure, then print the tallest bar count, the peak bin, the edge range of that bin rounded to two places and the saved file name.",
-    "expected": "",
+    "task": "Set {{v:seed}} = {{n:12}}, {{v:mean}} = {{n:20}}, {{v:spread}} = {{n:4}}, {{v:count}} = {{n:200}}, {{v:bins}} = {{n:6}} and {{v:filename}} = {{s:\"greenhouse-spread.png\"}}. Make {{v:rng}} with {{fn:np.random.default_rng}} using {{v:seed}}, then make {{v:temps}} with {{fn:rng.normal}} using {{v:mean}}, {{v:spread}} and {{v:count}}. Draw a histogram with {{fn:plt.hist}} and {{s:\"bins\"}} set to {{v:bins}}, keeping {{v:counts}}, {{v:edges}} and {{v:patches}}. Find the peak bin from the counts, save to {{v:filename}} with {{fn:plt.savefig}} and close the figure. Print {{s:\"tallest bar:\"}} with the tallest count, {{s:\"peak bin:\"}} with its position, {{s:\"edges:\"}} with the edge range of that bin rounded to {{n:2}} places, then {{s:\"saved:\"}} with {{v:filename}}: {{out:tallest bar: 66.0\npeak bin: 2\nedges: 17.13 20.46\nsaved: greenhouse-spread.png}}.",
+    "expected": "tallest bar: 66.0\npeak bin: 2\nedges: 17.13 20.46\nsaved: greenhouse-spread.png",
     "require": {
-      "re": /(?=[\s\S]*default_rng\s*\()(?=[\s\S]*\.normal\s*\([^)]*\))(?=[\s\S]*plt\.hist\s*\([^)]*bins\s*=)(?=[\s\S]*plt\.savefig\s*\([^)]*\.png)(?=[\s\S]*plt\.close\s*\()/,
-      "message": "Seed a generator, draw normal values, make a histogram with bins=, find the peak, then save a PNG and close."
+      "re": /(?=[\s\S]*\bseed\s*=\s*\d)(?=[\s\S]*\bcount\s*=\s*\d)(?=[\s\S]*\bbins\s*=\s*\d)(?=[\s\S]*\bfilename\s*=\s*["'])(?=[\s\S]*default_rng\s*\(\s*seed\s*\))(?=[\s\S]*rng\.normal\s*\(\s*mean\s*,\s*spread\s*,\s*count\s*\))(?=[\s\S]*plt\.hist\s*\([^)]*bins\s*=\s*bins)(?=[\s\S]*plt\.savefig\s*\(\s*filename\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*(?:max\s*\(\s*counts\s*\)|counts\.max\s*\(\s*\)))(?=[\s\S]*(?:list\s*\(\s*counts\s*\)\.index|np\.argmax\s*\(\s*counts\s*\)))(?=[\s\S]*round\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Seed a generator, draw normal values, make a histogram with bins=bins, find the peak, save to filename and close."
     },
-    "open": true
+    "hint": "Set the inputs and filename, make the seeded normal values, draw the histogram into counts, edges and patches, find the peak bin, save to filename, then print the tallest bar, peak bin, rounded bin edges and saved file."
   },
   {
     "id": 25,
@@ -659,12 +658,12 @@ export const CHARTS_ITEMS = [
       "tip": "No labels means nothing to show. plt.legend() reads the labels you gave each line.",
       "output": "legend: A, B\nsaved legend.png"
     },
-    "task": "Make {{v:leaves}} as {{n:1}}, {{n:2}}, {{n:3}}, {{v:y1}} as {{n:4}}, {{n:5}}, {{n:3}} and {{v:y2}} as {{n:2}}, {{n:3}}, {{n:6}}. Draw both lines with labels {{s:\"Tea\"}} and {{s:\"Coffee\"}}, add a legend with {{fn:plt.legend}}, save it as {{s:\"legend-tea.png\"}}, close the figure, and print {{out:legend: tea, coffee\nsaved legend-tea.png}}.",
-    "expected": "legend: tea, coffee\nsaved legend-tea.png",
-    "hint": "Add label=\"Tea\" and label=\"Coffee\" to the plot calls, call plt.legend(), save as legend-tea.png, close and print the legend line and receipt.",
+    "task": "Set {{v:leaves}} = [{{n:1}}, {{n:2}}, {{n:3}}], {{v:y1}} = [{{n:4}}, {{n:5}}, {{n:3}}], {{v:y2}} = [{{n:2}}, {{n:3}}, {{n:6}}], {{v:first_label}} = {{s:\"Tea\"}} and {{v:second_label}} = {{s:\"Coffee\"}}. Draw both lines with labels {{v:first_label}} and {{v:second_label}}, add a legend with {{fn:plt.legend}}, save it as {{s:\"legend-tea.png\"}}, close the figure, and print {{s:\"points:\"}} with {{fn:len}} of {{v:leaves}}, {{s:\"legend:\"}} with both labels in lower case, then {{out:points: 3\nlegend: tea, coffee\nsaved legend-tea.png}}.",
+    "expected": "points: 3\nlegend: tea, coffee\nsaved legend-tea.png",
+    "hint": "Set leaves, y1, y2 and the two labels, add labels to both plot calls, call plt.legend(), save as legend-tea.png, then print len(leaves), the lower-case labels and receipt.",
     "require": {
-      "re": /(?=[\s\S]*\bleaves\s*=\s*\[\s*1\s*,\s*2\s*,\s*3\s*\])(?=[\s\S]*\by1\s*=\s*\[\s*4\s*,\s*5\s*,\s*3\s*\])(?=[\s\S]*\by2\s*=\s*\[\s*2\s*,\s*3\s*,\s*6\s*\])(?=[\s\S]*label\s*=\s*["']Tea["'])(?=[\s\S]*label\s*=\s*["']Coffee["'])(?=[\s\S]*plt\.legend\s*\(\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']legend-tea\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Label both lines and call plt.legend()."
+      "re": /(?=[\s\S]*\bleaves\s*=\s*\[)(?=[\s\S]*\by1\s*=\s*\[)(?=[\s\S]*\by2\s*=\s*\[)(?=[\s\S]*\bfirst_label\s*=\s*["'])(?=[\s\S]*\bsecond_label\s*=\s*["'])(?=[\s\S]*label\s*=\s*first_label)(?=[\s\S]*label\s*=\s*second_label)(?=[\s\S]*plt\.legend\s*\(\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']legend-tea\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*len\s*\(\s*leaves\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Label both lines, call plt.legend() and print len(leaves) and the labels."
     }
   },
   {
@@ -788,13 +787,13 @@ export const CHARTS_ITEMS = [
     "kind": "challenge",
     "title": "rainfall harvest scatter",
     "intro": "Plot a scatter with a label and legend, then report the peak harvest row.",
-    "task": "Make {{v:df}} with {{fn:pd.DataFrame}} using columns {{s:\"rain\"}} and {{s:\"harvest\"}} with values you pick: at least four pairs of rain and harvest numbers. Draw a scatter of {{s:\"rain\"}} against {{s:\"harvest\"}} with {{fn:plt.scatter}} and a label you choose, using the {{v:df}} columns. Add your own title with {{fn:plt.title}}, your own x label with {{fn:plt.xlabel}}, your own y label with {{fn:plt.ylabel}}, a legend with {{fn:plt.legend}} and the grid with {{fn:plt.grid}}. Save the chart to a PNG file name you choose with {{fn:plt.savefig}}, close the figure, then find the row with the largest harvest and print the point count, the rain at that peak followed by {{s:\"mm\"}}, the peak harvest followed by {{s:\"kg\"}}, and the saved file name.",
-    "expected": "",
+    "task": "Set {{v:rain}} = [{{n:10}}, {{n:20}}, {{n:15}}, {{n:25}}], {{v:harvest}} = [{{n:5}}, {{n:12}}, {{n:8}}, {{n:18}}], {{v:label}} = {{s:\"harvest\"}}, {{v:title}} = {{s:\"Rain and harvest\"}}, {{v:x_label}} = {{s:\"Rain (mm)\"}}, {{v:y_label}} = {{s:\"Harvest (kg)\"}} and {{v:filename}} = {{s:\"rain-harvest.png\"}}. Make {{v:df}} with {{fn:pd.DataFrame}} from {{s:\"rain\"}} and {{s:\"harvest\"}}. Draw a scatter of {{s:\"rain\"}} against {{s:\"harvest\"}} with {{fn:plt.scatter}} and {{v:label}}, add {{v:title}}, {{v:x_label}} and {{v:y_label}} with the matching pyplot functions, a legend and the grid. Save to {{v:filename}} and close the figure. Find the row with the largest harvest and print {{s:\"points:\"}} with {{fn:len}} of {{v:df}}, {{s:\"peak rain:\"}} with that rain followed by {{s:\"mm\"}}, {{s:\"peak harvest:\"}} with that harvest followed by {{s:\"kg\"}}, then {{out:points: 4\npeak rain: 25mm\npeak harvest: 18kg\nsaved: rain-harvest.png}}.",
+    "expected": "points: 4\npeak rain: 25mm\npeak harvest: 18kg\nsaved: rain-harvest.png",
     "require": {
-      "re": /(?=[\s\S]*DataFrame\s*\()(?=[\s\S]*plt\.scatter\s*\([^)]*label\s*=\s*[\"'][^\"']+[\"'])(?=[\s\S]*plt\.title\s*\()(?=[\s\S]*plt\.xlabel\s*\()(?=[\s\S]*plt\.ylabel\s*\()(?=[\s\S]*plt\.legend\s*\()(?=[\s\S]*plt\.grid\s*\()(?=[\s\S]*plt\.savefig\s*\([^)]*\.png)(?=[\s\S]*plt\.close\s*\()/,
-      "message": "Scatter rain against harvest with a label and legend, add titles and grid, then save a PNG and report the peak."
+      "re": /(?=[\s\S]*\brain\s*=\s*\[)(?=[\s\S]*\bharvest\s*=\s*\[)(?=[\s\S]*\blabel\s*=\s*["'])(?=[\s\S]*\btitle\s*=\s*["'])(?=[\s\S]*\bx_label\s*=\s*["'])(?=[\s\S]*\by_label\s*=\s*["'])(?=[\s\S]*\bfilename\s*=\s*["'])(?=[\s\S]*DataFrame\s*\()(?=[\s\S]*plt\.scatter\s*\([^)]*label\s*=\s*label)(?=[\s\S]*plt\.title\s*\(\s*title\s*\))(?=[\s\S]*plt\.xlabel\s*\(\s*x_label\s*\))(?=[\s\S]*plt\.ylabel\s*\(\s*y_label\s*\))(?=[\s\S]*plt\.legend\s*\(\s*\))(?=[\s\S]*plt\.grid\s*\(\s*True\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*filename\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*(?:idxmax|max\s*\(\s*harvest\s*\)))(?=[\s\S]*print\s*\()/,
+      "message": "Scatter rain against harvest with label=label, add titles and grid, then save to filename and report the peak."
     },
-    "open": true
+    "hint": "Set rain, harvest, label, titles and filename, build df, scatter rain against harvest with label=label, add title, labels, legend and grid, save to filename, then print len(df) and the peak row values with mm and kg."
   },
   {
     "id": 31,
@@ -817,14 +816,13 @@ export const CHARTS_ITEMS = [
       "tip": "A flat line means the value stays the same across all the points. There is no change from start to end.",
       "output": "flat: True\nlevel: 4\nsaved flat.png"
     },
-    "task": "Draw {{v:grapes}} as {{n:1}}, {{n:2}}, {{n:3}}, {{n:4}}, {{n:5}} and a flat line at your favourite level, using the same number repeated {{n:5}} times, with the style {{s:\"o-\"}}. Save it as {{s:\"flat-line.png\"}}, close the figure, and print {{s:\"flat:\"}} with whether the maximum equals the minimum and {{s:\"level:\"}} with your level.",
-    "expected": "",
-    "hint": "Choose a level, make y as that number repeated five times, draw with \"o-\", save as flat-line.png, close and print flat: and level: with your number.",
+    "task": "Set {{v:grapes}} = [{{n:1}}, {{n:2}}, {{n:3}}, {{n:4}}, {{n:5}}] and {{v:y}} = [{{n:4}}, {{n:4}}, {{n:4}}, {{n:4}}, {{n:4}}]. Draw {{v:grapes}} and {{v:y}} with {{fn:plt.plot}} and the style {{s:\"o-\"}}, save it as {{s:\"flat-line.png\"}}, close the figure, and print {{s:\"flat:\"}} with whether {{fn:max}} of {{v:y}} equals {{fn:min}} of {{v:y}}, {{s:\"level:\"}} with the first value of {{v:y}}, then {{out:flat: true\nlevel: 4\nsaved flat-line.png}}.",
+    "expected": "flat: true\nlevel: 4\nsaved flat-line.png",
+    "hint": "Set grapes and y, draw with the o- style, save as flat-line.png, close, then print max(y) == min(y), y[0] and the receipt.",
     "require": {
-      "re": /(?=[\s\S]*\bgrapes\s*=\s*\[\s*1\s*,\s*2\s*,\s*3\s*,\s*4\s*,\s*5\s*\])(?=[\s\S]*plt\.plot\s*\([^)]*["']o-["'])(?=[\s\S]*max\s*\([^)]*\)\s*==\s*min\s*\()(?=[\s\S]*plt\.savefig\s*\(\s*["']flat-line\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Draw the flat line with plt.plot, save it with plt.savefig and print your result."
-    },
-    "open": true
+      "re": /(?=[\s\S]*\bgrapes\s*=\s*\[)(?=[\s\S]*\by\s*=\s*\[)(?=[\s\S]*plt\.plot\s*\([^)]*["']o-["'])(?=[\s\S]*max\s*\(\s*y\s*\)\s*==\s*min\s*\(\s*y\s*\))(?=[\s\S]*y\s*\[\s*0\s*\])(?=[\s\S]*plt\.savefig\s*\(\s*["']flat-line\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Draw the line with plt.plot, save it, print whether max(y) == min(y) and y[0]."
+    }
   },
   {
     "id": 32,
@@ -847,12 +845,12 @@ export const CHARTS_ITEMS = [
       "tip": "The tallest bar can be in the middle of the chart. Its label tells you which category it is.",
       "output": "tallest bar: food 16\nsaved tallest.png"
     },
-    "task": "Make {{v:olives}} from {{s:\"category\"}} {{s:\"food\"}}, {{s:\"books\"}}, {{s:\"travel\"}}, {{s:\"food\"}} and {{s:\"amount\"}} {{n:10}}, {{n:7}}, {{n:4}}, {{n:6}}. Set {{v:figs}} to the sum of {{s:\"amount\"}} grouped by {{s:\"category\"}}, then make {{v:labels}} and {{v:heights}}. Draw bars with {{fn:plt.bar}}, save it as {{s:\"tallest-bar.png\"}}, close the figure, and print the tallest bar with its height, then the saved receipt. Output: {{out:tallest bar: food 16\nsaved tallest-bar.png}}.",
+    "task": "Set {{v:categories}} = [{{s:\"food\"}}, {{s:\"books\"}}, {{s:\"travel\"}}, {{s:\"food\"}}] and {{v:amounts}} = [{{n:10}}, {{n:7}}, {{n:4}}, {{n:6}}]. Make {{v:olives}} with {{fn:pd.DataFrame}} from columns {{s:\"category\"}} and {{s:\"amount\"}}, set {{v:figs}} to the sum of {{s:\"amount\"}} grouped by {{s:\"category\"}}, then make {{v:labels}} and {{v:heights}}. Draw bars with {{fn:plt.bar}}, save it as {{s:\"tallest-bar.png\"}}, close the figure, and print the tallest bar with its label and height, then {{out:tallest bar: food 16\nsaved tallest-bar.png}}.",
     "expected": "tallest bar: food 16\nsaved tallest-bar.png",
-    "hint": "Group the amounts, draw the bars, save and close, then print labels[heights.index(max(heights))], max(heights) and the receipt.",
+    "hint": "Set categories and amounts, group the amounts into figs, make labels and heights, draw and save the bars, then print labels[heights.index(max(heights))], max(heights) and the receipt.",
     "require": {
-      "re": /(?=[\s\S]*\bolives\s*=\s*pd\.DataFrame)(?=[\s\S]*groupby\s*\(\s*["']category["']\s*\)\s*\[\s*["']amount["']\s*\]\s*\.sum\s*\(\s*\))(?=[\s\S]*labels\s*=\s*list\s*\(\s*figs\.index\s*\))(?=[\s\S]*heights\s*=\s*figs\.tolist\s*\(\s*\))(?=[\s\S]*plt\.bar\s*\(\s*labels\s*,\s*heights\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']tallest-bar\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*max\s*\(\s*heights\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Draw the bars and find the tallest with max(heights)."
+      "re": /(?=[\s\S]*\bcategories\s*=\s*\[)(?=[\s\S]*\bamounts\s*=\s*\[)(?=[\s\S]*\bolives\s*=\s*pd\.DataFrame)(?=[\s\S]*groupby\s*\(\s*["']category["']\s*\)\s*\[\s*["']amount["']\s*\]\s*\.sum\s*\(\s*\))(?=[\s\S]*labels\s*=\s*list\s*\(\s*figs\.index\s*\))(?=[\s\S]*heights\s*=\s*figs\.tolist\s*\(\s*\))(?=[\s\S]*plt\.bar\s*\(\s*labels\s*,\s*heights\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']tallest-bar\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*(?:max\s*\(\s*heights\s*\)|figs\.idxmax\s*\())(?=[\s\S]*print\s*\()/,
+      "message": "Draw the bars and find the tallest with max(heights) or figs.idxmax."
     }
   },
   {
@@ -905,12 +903,12 @@ export const CHARTS_ITEMS = [
       "tip": "The PNG file stays in the browser's file system while the page is open, just like the text files from the Files unit.",
       "output": "saved steps.png\nexists: True"
     },
-    "task": "Draw a line with {{v:plums}} as {{n:1}}, {{n:2}}, {{n:3}} and {{v:pears}} as {{n:4}}, {{n:2}}, {{n:5}}. Save it as {{s:\"chart-saved.png\"}} with {{fn:plt.savefig}}, close the figure, and print the saved line, then {{s:\"exists:\"}} with {{fn:os.path.exists}} for that file. Output: {{out:saved chart-saved.png\nexists: true}}.",
-    "expected": "saved chart-saved.png\nexists: true",
-    "hint": "Draw the chart, call plt.savefig(\"chart-saved.png\"), close, then print the saved line and os.path.exists(\"chart-saved.png\").",
+    "task": "Set {{v:plums}} = [{{n:1}}, {{n:2}}, {{n:3}}] and {{v:pears}} = [{{n:4}}, {{n:2}}, {{n:5}}]. Draw a line with {{fn:plt.plot}} and save it as {{s:\"chart-saved.png\"}} with {{fn:plt.savefig}}, close the figure, and print {{s:\"points:\"}} with {{fn:len}} of {{v:plums}}, the saved line, then {{s:\"exists:\"}} with {{fn:os.path.exists}} for that file: {{out:points: 3\nsaved chart-saved.png\nexists: true}}.",
+    "expected": "points: 3\nsaved chart-saved.png\nexists: true",
+    "hint": "Set plums and pears, draw with plt.plot(plums, pears), save as chart-saved.png, close, then print len(plums), the saved line and os.path.exists(\"chart-saved.png\").",
     "require": {
-      "re": /(?=[\s\S]*\bplums\s*=\s*\[\s*1\s*,\s*2\s*,\s*3\s*\])(?=[\s\S]*\bpears\s*=\s*\[\s*4\s*,\s*2\s*,\s*5\s*\])(?=[\s\S]*plt\.plot\s*\(\s*plums\s*,\s*pears\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']chart-saved\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*os\.path\.exists\s*\(\s*["']chart-saved\.png["']\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Save the chart with plt.savefig(\"chart-saved.png\")."
+      "re": /(?=[\s\S]*\bplums\s*=\s*\[)(?=[\s\S]*\bpears\s*=\s*\[)(?=[\s\S]*plt\.plot\s*\(\s*plums\s*,\s*pears\s*\))(?=[\s\S]*plt\.savefig\s*\(\s*["']chart-saved\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*len\s*\(\s*plums\s*\))(?=[\s\S]*os\.path\.exists\s*\(\s*["']chart-saved\.png["']\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Save the chart with plt.savefig(\"chart-saved.png\") and print len(plums) and the exists check."
     }
   },
   {
@@ -918,13 +916,13 @@ export const CHARTS_ITEMS = [
     "kind": "challenge",
     "title": "jugs by room bars",
     "intro": "Sum jugs by room, draw a titled bar chart and check the saved file.",
-    "task": "Make {{v:df}} with {{fn:pd.DataFrame}} using columns {{s:\"room\"}} and {{s:\"jugs\"}}. Pick your own room names and your own jug counts, with at least two rooms and at least four rows. Sum {{s:\"jugs\"}} by {{s:\"room\"}} into {{v:totals}}, then set {{v:labels}} and {{v:heights}}. Draw bars with {{fn:plt.bar}} and your own title with {{fn:plt.title}}, save the chart as {{s:\"jug-bars.png\"}} with {{fn:plt.savefig}} and close the figure with {{fn:plt.close}}. Print the tallest bar with its room name and height, whether the file exists with {{fn:os.path.exists}}, and the saved receipt.",
-    "expected": "",
+    "task": "Set {{v:rooms}} = [{{s:\"kitchen\"}}, {{s:\"hall\"}}, {{s:\"kitchen\"}}, {{s:\"hall\"}}] and {{v:jugs}} = [{{n:3}}, {{n:2}}, {{n:4}}, {{n:5}}]. Make {{v:df}} with {{fn:pd.DataFrame}} from columns {{s:\"room\"}} and {{s:\"jugs\"}}. Sum {{s:\"jugs\"}} by {{s:\"room\"}} into {{v:totals}}, then set {{v:labels}} and {{v:heights}}. Draw bars with {{fn:plt.bar}} and the title {{s:\"Jugs by room\"}} with {{fn:plt.title}}, save the chart as {{s:\"jug-bars.png\"}} with {{fn:plt.savefig}} and close the figure. Print the tallest bar with its room name and height, whether the file exists with {{fn:os.path.exists}}, then the saved receipt: {{out:tallest bar: hall 7\nexists: true\nsaved: jug-bars.png}}.",
+    "expected": "tallest bar: hall 7\nexists: true\nsaved: jug-bars.png",
     "require": {
-      "re": /(?=[\s\S]*DataFrame\s*\()(?=[\s\S]*groupby\s*\(\s*[\"']room[\"']\s*\))(?=[\s\S]*plt\.bar\s*\()(?=[\s\S]*plt\.title\s*\()(?=[\s\S]*plt\.savefig\s*\(\s*[\"']jug-bars\.png[\"'])(?=[\s\S]*plt\.close\s*\()(?=[\s\S]*os\.path\.exists\s*\()/,
+      "re": /(?=[\s\S]*\brooms\s*=\s*\[)(?=[\s\S]*\bjugs\s*=\s*\[)(?=[\s\S]*DataFrame\s*\()(?=[\s\S]*groupby\s*\(\s*["']room["']\s*\))(?=[\s\S]*plt\.bar\s*\()(?=[\s\S]*plt\.title\s*\()(?=[\s\S]*plt\.savefig\s*\(\s*["']jug-bars\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*os\.path\.exists\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Sum jugs by room, draw the titled bar chart, save and close it, then report the tallest bar and file check."
     },
-    "open": true
+    "hint": "Set rooms and jugs, build df, group the jugs into totals, draw the titled bars, save as jug-bars.png, close, then print the tallest label and height, the exists check and the receipt."
   },
   {
     "id": 36,
@@ -1005,12 +1003,12 @@ export const CHARTS_ITEMS = [
       "tip": "os.listdir gives the file names only, not the folder name. sorted puts them in alphabetical order.",
       "output": "files: ['first.png', 'second.png']"
     },
-    "task": "Make the folder {{s:\"pics-list-two\"}} with {{fn:os.makedirs}} and {{s:\"exist_ok\"}} set to {{s:\"True\"}}. Save one line chart to {{s:\"pics-list-two/a.png\"}} and another to {{s:\"pics-list-two/b.png\"}}, closing each figure. Print {{s:\"files:\"}} with {{fn:sorted}} and {{fn:os.listdir}} for the folder. Output: {{out:files: ['a.png', 'b.png']}}.",
+    "task": "Set {{v:folder}} = {{s:\"pics-list-two\"}}, {{v:first_name}} = {{s:\"a.png\"}} and {{v:second_name}} = {{s:\"b.png\"}}. Make {{v:folder}} with {{fn:os.makedirs}} and {{s:\"exist_ok\"}} set to {{s:\"True\"}}. Save one line chart to the first name and another to the second name inside {{v:folder}} with {{fn:os.path.join}} and {{fn:plt.savefig}}, closing each figure. Print {{s:\"files:\"}} with {{fn:sorted}} and {{fn:os.listdir}} for the folder: {{out:files: ['a.png', 'b.png']}}.",
     "expected": "files: ['a.png', 'b.png']",
-    "hint": "Create the folder, draw and save each chart with plt.savefig(os.path.join(...)), close each figure, then print sorted(os.listdir(\"pics-list-two\")).",
+    "hint": "Set folder and the two file names, make the folder, draw and save each chart with plt.savefig(os.path.join(folder, name)), close each figure, then print sorted(os.listdir(folder)).",
     "require": {
-      "re": /(?=[\s\S]*os\.makedirs\s*\([^)]*pics-list-two[^)]*exist_ok\s*=\s*True)(?=[\s\S]*plt\.savefig\s*\([^)]*a\.png[^)]*\))(?=[\s\S]*plt\.savefig\s*\([^)]*b\.png[^)]*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*sorted\s*\(\s*os\.listdir\s*\(\s*["']pics-list-two["']\s*\)\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "List the saved files with sorted(os.listdir(\"pics-list-two\"))."
+      "re": /(?=[\s\S]*\bfolder\s*=\s*["'])(?=[\s\S]*\bfirst_name\s*=\s*["'])(?=[\s\S]*\bsecond_name\s*=\s*["'])(?=[\s\S]*os\.makedirs\s*\([^)]*folder[^)]*exist_ok\s*=\s*True)(?=[\s\S]*plt\.savefig\s*\([^)]*os\.path\.join\s*\(\s*folder\s*,\s*first_name\s*\))(?=[\s\S]*plt\.savefig\s*\([^)]*os\.path\.join\s*\(\s*folder\s*,\s*second_name\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*sorted\s*\(\s*os\.listdir\s*\(\s*folder\s*\)\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Save both named charts inside folder and list the folder with sorted(os.listdir(folder))."
     }
   },
   {
@@ -1047,12 +1045,12 @@ export const CHARTS_ITEMS = [
     "kind": "exit",
     "title": "market stall chart report",
     "intro": "Group baskets by stall, save a chart in a folder and print the report.",
-    "task": "Build your own market stall table with {{v:df}} = {{fn:pd.DataFrame}} using columns {{s:\"stall\"}} and {{s:\"baskets\"}}: pick at least two stall names and at least five rows with your own basket counts. Sum {{s:\"baskets\"}} by {{s:\"stall\"}} into {{v:totals}}. Draw bars with {{fn:plt.bar}} and your own title with {{fn:plt.title}}, your own x label with {{fn:plt.xlabel}}, your own y label with {{fn:plt.ylabel}} and the grid on with {{fn:plt.grid}}. Make the folder {{s:\"market-out\"}} with {{fn:os.makedirs}} and {{s:\"exist_ok\"}} set to True, build {{v:path}} with {{fn:os.path.join}} for {{s:\"baskets.png\"}}, save the chart to {{v:path}} with {{fn:plt.savefig}}, and close the figure. Print the number of bars, the tallest bar, the saved path, its name with {{fn:os.path.basename}}, its parts with {{fn:os.path.splitext}}, the sorted folder listing, whether the file exists, and a final line with the total baskets.",
-    "expected": "",
+    "task": "Set {{v:stalls}} = [{{s:\"oak\"}}, {{s:\"elm\"}}, {{s:\"oak\"}}, {{s:\"elm\"}}, {{s:\"oak\"}}], {{v:baskets}} = [{{n:3}}, {{n:4}}, {{n:5}}, {{n:2}}, {{n:6}}], {{v:folder}} = {{s:\"market-out\"}} and {{v:filename}} = {{s:\"baskets.png\"}}. Build {{v:df}} with {{fn:pd.DataFrame}} from columns {{s:\"stall\"}} and {{s:\"baskets\"}}, sum {{s:\"baskets\"}} by {{s:\"stall\"}} into {{v:totals}}, then set {{v:labels}} and {{v:heights}}. Draw bars with {{fn:plt.bar}} and add the title {{s:\"Baskets by stall\"}} with {{fn:plt.title}}, the x label {{s:\"Stall\"}} with {{fn:plt.xlabel}}, the y label {{s:\"Baskets\"}} with {{fn:plt.ylabel}} and the grid with {{fn:plt.grid}}. Make {{v:folder}} with {{fn:os.makedirs}} and {{s:\"exist_ok\"}} set to True, build {{v:path}} with {{fn:os.path.join}} from {{v:folder}} and {{v:filename}}, save the chart to {{v:path}} with {{fn:plt.savefig}}, and close the figure. Print {{s:\"bars:\"}} with the number of bars, {{s:\"tallest bar:\"}} with the tallest label and height, {{s:\"saved:\"}} with {{v:path}}, {{s:\"name:\"}} with {{fn:os.path.basename}}, {{s:\"parts:\"}} with {{fn:os.path.splitext}}, {{s:\"files:\"}} with {{fn:sorted}} and {{fn:os.listdir}} for {{v:folder}}, {{s:\"exists:\"}} with {{fn:os.path.exists}}, and {{s:\"total baskets:\"}} with the sum of the heights: {{out:bars: 2\ntallest bar: oak 14\nsaved: market-out/baskets.png\nname: baskets.png\nparts: ('market-out/baskets', '.png')\nfiles: ['baskets.png']\nexists: true\ntotal baskets: 20}}",
+    "expected": "bars: 2\ntallest bar: oak 14\nsaved: market-out/baskets.png\nname: baskets.png\nparts: ('market-out/baskets', '.png')\nfiles: ['baskets.png']\nexists: true\ntotal baskets: 20",
     "require": {
-      "re": /(?=[\s\S]*DataFrame\s*\()(?=[\s\S]*groupby\s*\(\s*[\"']stall[\"']\s*\))(?=[\s\S]*plt\.bar\s*\()(?=[\s\S]*plt\.title\s*\()(?=[\s\S]*plt\.xlabel\s*\()(?=[\s\S]*plt\.ylabel\s*\()(?=[\s\S]*plt\.grid\s*\()(?=[\s\S]*os\.makedirs\s*\()(?=[\s\S]*os\.path\.join\s*\()(?=[\s\S]*plt\.savefig\s*\(\s*path)(?=[\s\S]*plt\.close\s*\()(?=[\s\S]*os\.path\.basename\s*\()(?=[\s\S]*os\.path\.splitext\s*\()(?=[\s\S]*os\.listdir\s*\()/,
+      "re": /(?=[\s\S]*\bstalls\s*=\s*\[)(?=[\s\S]*\bbaskets\s*=\s*\[)(?=[\s\S]*\bfolder\s*=\s*["'])(?=[\s\S]*\bfilename\s*=\s*["'])(?=[\s\S]*DataFrame\s*\()(?=[\s\S]*groupby\s*\(\s*["']stall["']\s*\))(?=[\s\S]*plt\.bar\s*\()(?=[\s\S]*plt\.title\s*\()(?=[\s\S]*plt\.xlabel\s*\()(?=[\s\S]*plt\.ylabel\s*\()(?=[\s\S]*plt\.grid\s*\()(?=[\s\S]*os\.makedirs\s*\()(?=[\s\S]*os\.path\.join\s*\()(?=[\s\S]*plt\.savefig\s*\(\s*path\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*os\.path\.basename\s*\()(?=[\s\S]*os\.path\.splitext\s*\()(?=[\s\S]*os\.listdir\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Group baskets by stall, draw and save the titled bar chart in the folder, then print the file and report lines."
     },
-    "open": true
+    "hint": "Set stalls, baskets, folder and filename, build df, group the baskets, draw the titled and labelled bars with grid, save to path, close, then print the bars count, tallest bar, path parts, folder files, exists check and total baskets."
   }
 ];

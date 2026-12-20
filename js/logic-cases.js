@@ -6605,6 +6605,1096 @@ export const LOGIC_CASES = {
    }
   ]
  },
+ "charts:1": {
+  "cases": [
+   {
+    "set": {
+     "line": [
+      1,
+      2
+     ]
+    },
+    "expect": "points: 2\nsaved chart-one.png\n",
+    "label": "line has two points"
+   },
+   {
+    "set": {
+     "line": [
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    "expect": "points: 5\nsaved chart-one.png\n",
+    "label": "line has five points"
+   }
+  ]
+ },
+ "charts:2": {
+  "cases": [
+   {
+    "set": {
+     "line": [
+      7,
+      2
+     ]
+    },
+    "expect": "points: 2\nsaved one-list-two.png\n",
+    "label": "line has two points"
+   },
+   {
+    "set": {
+     "line": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    "expect": "points: 6\nsaved one-list-two.png\n",
+    "label": "line has six points"
+   }
+  ]
+ },
+ "charts:3": {
+  "cases": [
+   {
+    "set": {
+     "peaks": [
+      2,
+      4
+     ],
+     "valleys": [
+      1,
+      3
+     ]
+    },
+    "expect": "points: 2\nsaved xy-line.png\n",
+    "label": "two points"
+   },
+   {
+    "set": {
+     "peaks": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "valleys": [
+      5,
+      4,
+      3,
+      2,
+      1
+     ]
+    },
+    "expect": "points: 5\nsaved xy-line.png\n",
+    "label": "five points"
+   }
+  ]
+ },
+ "charts:4": {
+  "cases": [
+   {
+    "set": {
+     "ridges": [
+      2,
+      4
+     ],
+     "slopes": [
+      1,
+      3
+     ],
+     "title": "Steps"
+    },
+    "expect": "points: 2\ntitle: steps\nsaved my-title.png\n",
+    "label": "two ridges and title Steps"
+   },
+   {
+    "set": {
+     "ridges": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "slopes": [
+      4,
+      3,
+      2,
+      1
+     ],
+     "title": "Harbour"
+    },
+    "expect": "points: 4\ntitle: harbour\nsaved my-title.png\n",
+    "label": "four ridges and title Harbour"
+   }
+  ]
+ },
+ "charts:5": {
+  "cases": [
+   {
+    "set": {
+     "x": [
+      1,
+      3
+     ],
+     "y": [
+      2,
+      4
+     ],
+     "x_label": "Month"
+    },
+    "expect": "x label: month\npoints: 2\nsaved x-week.png\n",
+    "label": "x has two points and label Month"
+   },
+   {
+    "set": {
+     "x": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "y": [
+      1,
+      3,
+      2,
+      4
+     ],
+     "x_label": "Day"
+    },
+    "expect": "x label: day\npoints: 4\nsaved x-week.png\n",
+    "label": "x has four points and label Day"
+   }
+  ]
+ },
+ "charts:6": {
+  "cases": [
+   {
+    "set": {
+     "hour": [
+      1,
+      2
+     ],
+     "depth": [
+      3,
+      1
+     ],
+     "title": "Tide line",
+     "x_label": "Day",
+     "filename": "tide.png"
+    },
+    "expect": "title: tide line\nx label: day\npoints: 2\nsaved: tide.png\n",
+    "label": "two hours, title Tide line and file tide.png"
+   },
+   {
+    "set": {
+     "hour": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "depth": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "title": "Deep water",
+     "x_label": "Time",
+     "filename": "deep.png"
+    },
+    "expect": "title: deep water\nx label: time\npoints: 6\nsaved: deep.png\n",
+    "label": "six hours, title Deep water and file deep.png"
+   }
+  ]
+ },
+ "charts:7": {
+  "cases": [
+   {
+    "set": {
+     "x": [
+      1,
+      3
+     ],
+     "y": [
+      5,
+      7
+     ],
+     "y_label": "Feet"
+    },
+    "expect": "y label: feet\npoints: 2\nsaved y-metres.png\n",
+    "label": "two points and label Feet"
+   },
+   {
+    "set": {
+     "x": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "y": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "y_label": "Steps"
+    },
+    "expect": "y label: steps\npoints: 4\nsaved y-metres.png\n",
+    "label": "four points and label Steps"
+   }
+  ]
+ },
+ "charts:8": {
+  "cases": [
+   {
+    "set": {
+     "waves": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "bars": [
+      4,
+      3,
+      2,
+      1
+     ]
+    },
+    "expect": "grid: on\npoints: 4\nsaved grid-on.png\n",
+    "label": "four waves"
+   },
+   {
+    "set": {
+     "waves": [
+      1,
+      2
+     ],
+     "bars": [
+      5,
+      6
+     ]
+    },
+    "expect": "grid: on\npoints: 2\nsaved grid-on.png\n",
+    "label": "two waves"
+   }
+  ]
+ },
+ "charts:9": {
+  "cases": [
+   {
+    "set": {
+     "slices": [
+      2,
+      4
+     ],
+     "arcs": [
+      1,
+      3
+     ],
+     "colour": "crimson"
+    },
+    "expect": "colour: crimson\npoints: 2\nsaved colour-orange.png\n",
+    "label": "two slices and colour crimson"
+   },
+   {
+    "set": {
+     "slices": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "arcs": [
+      1,
+      3,
+      2,
+      4
+     ],
+     "colour": "purple"
+    },
+    "expect": "colour: purple\npoints: 4\nsaved colour-orange.png\n",
+    "label": "four slices and colour purple"
+   }
+  ]
+ },
+ "charts:10": {
+  "cases": [
+   {
+    "set": {
+     "dots": [
+      1,
+      2
+     ],
+     "marks": [
+      4,
+      5
+     ],
+     "width": 2
+    },
+    "expect": "width: 2\npoints: 2\nsaved width-four.png\n",
+    "label": "two dots and width 2"
+   },
+   {
+    "set": {
+     "dots": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "marks": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "width": 6
+    },
+    "expect": "width: 6\npoints: 4\nsaved width-four.png\n",
+    "label": "four dots and width 6"
+   }
+  ]
+ },
+ "charts:12": {
+  "cases": [
+   {
+    "set": {
+     "minute": [
+      1,
+      2,
+      3
+     ],
+     "reading": [
+      2,
+      4,
+      1
+     ],
+     "marker": "*",
+     "colour": "crimson",
+     "filename": "sensor-two.png"
+    },
+    "expect": "marker: *\ncolour: crimson\npoints: 3\nsaved: sensor-two.png\n",
+    "label": "three points with marker * and colour crimson"
+   },
+   {
+    "set": {
+     "minute": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "reading": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "colour": "indigo",
+     "filename": "sensor-six.png"
+    },
+    "expect": "marker: o\ncolour: indigo\npoints: 6\nsaved: sensor-six.png\n",
+    "label": "six points with colour indigo"
+   }
+  ]
+ },
+ "charts:13": {
+  "cases": [
+   {
+    "set": {
+     "rings": [
+      1,
+      2
+     ],
+     "loops": [
+      2,
+      1
+     ],
+     "style": "--"
+    },
+    "expect": "style: --\npoints: 2\nsaved dots-joined.png\n",
+    "label": "two rings and style --"
+   },
+   {
+    "set": {
+     "rings": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "loops": [
+      4,
+      3,
+      2,
+      1
+     ],
+     "style": "o"
+    },
+    "expect": "style: o\npoints: 4\nsaved dots-joined.png\n",
+    "label": "four rings and style o"
+   }
+  ]
+ },
+ "charts:15": {
+  "cases": [
+   {
+    "set": {
+     "categories": [
+      "b",
+      "a",
+      "b"
+     ],
+     "amounts": [
+      2,
+      3,
+      4
+     ]
+    },
+    "expect": "labels: ['a', 'b']\nheights: [3, 6]\n",
+    "label": "categories b, a, b"
+   },
+   {
+    "set": {
+     "categories": [
+      "x"
+     ],
+     "amounts": [
+      9
+     ]
+    },
+    "expect": "labels: ['x']\nheights: [9]\n",
+    "label": "one category x"
+   }
+  ]
+ },
+ "charts:16": {
+  "cases": [
+   {
+    "set": {
+     "categories": [
+      "a",
+      "b",
+      "a"
+     ],
+     "amounts": [
+      1,
+      2,
+      3
+     ]
+    },
+    "expect": "bars: 2\nheights: [4, 2]\nsaved category-bars.png\n",
+    "label": "two categories"
+   },
+   {
+    "set": {
+     "categories": [
+      "a",
+      "b",
+      "c"
+     ],
+     "amounts": [
+      1,
+      2,
+      3
+     ]
+    },
+    "expect": "bars: 3\nheights: [1, 2, 3]\nsaved category-bars.png\n",
+    "label": "three categories"
+   }
+  ]
+ },
+ "charts:17": {
+  "cases": [
+   {
+    "set": {
+     "seed": 3,
+     "mean": 50,
+     "spread": 10,
+     "count": 120
+    },
+    "expect": "numbers: 120\nmean near: 50\n",
+    "label": "seed 3, mean 50 and 120 numbers"
+   },
+   {
+    "set": {
+     "seed": 9,
+     "mean": 10,
+     "spread": 2,
+     "count": 75
+    },
+    "expect": "numbers: 75\nmean near: 10\n",
+    "label": "seed 9, mean 10 and 75 numbers"
+   }
+  ]
+ },
+ "charts:18": {
+  "cases": [
+   {
+    "set": {
+     "stalls": [
+      "east",
+      "west",
+      "east"
+     ],
+     "crates": [
+      2,
+      5,
+      6
+     ]
+    },
+    "expect": "labels: ['east', 'west']\nheights: [8, 5]\nbars: 2\nsaved stall-stock.png\n",
+    "label": "stalls east and west with three rows"
+   },
+   {
+    "set": {
+     "stalls": [
+      "north",
+      "south",
+      "east"
+     ],
+     "crates": [
+      1,
+      2,
+      3
+     ]
+    },
+    "expect": "labels: ['east', 'north', 'south']\nheights: [3, 1, 2]\nbars: 3\nsaved stall-stock.png\n",
+    "label": "three stall names"
+   }
+  ]
+ },
+ "charts:19": {
+  "cases": [
+   {
+    "set": {
+     "seed": 2,
+     "mean": 20,
+     "spread": 4,
+     "count": 90,
+     "bins": 5
+    },
+    "expect": "bins: 5\ntotal: 90\nsaved hist-eight.png\n",
+    "label": "seed 2 and bins 5"
+   },
+   {
+    "set": {
+     "seed": 7,
+     "mean": 5,
+     "spread": 1,
+     "count": 60,
+     "bins": 4
+    },
+    "expect": "bins: 4\ntotal: 60\nsaved hist-eight.png\n",
+    "label": "seed 7 and bins 4"
+   }
+  ]
+ },
+ "charts:20": {
+  "cases": [
+   {
+    "set": {
+     "seed": 3,
+     "mean": 40,
+     "spread": 8,
+     "count": 110,
+     "bins": 9
+    },
+    "expect": "bins: 9\ntotal: 110\nsaved hist-six.png\n",
+    "label": "seed 3 and bins 9"
+   },
+   {
+    "set": {
+     "seed": 8,
+     "mean": 10,
+     "spread": 2,
+     "count": 80,
+     "bins": 4
+    },
+    "expect": "bins: 4\ntotal: 80\nsaved hist-six.png\n",
+    "label": "seed 8 and bins 4"
+   }
+  ]
+ },
+ "charts:21": {
+  "cases": [
+   {
+    "set": {
+     "seed": 13,
+     "mean": 100,
+     "spread": 15,
+     "count": 200,
+     "bins": 6
+    },
+    "expect": "tallest bar: 70.0\npeak bin: 3\nsaved shape-check.png\n",
+    "label": "seed 13, 200 numbers and bins 6"
+   },
+   {
+    "set": {
+     "seed": 6,
+     "mean": 100,
+     "spread": 10,
+     "count": 300,
+     "bins": 8
+    },
+    "expect": "tallest bar: 74.0\npeak bin: 3\nsaved shape-check.png\n",
+    "label": "spread 10, 300 numbers and bins 8"
+   }
+  ]
+ },
+ "charts:22": {
+  "cases": [
+   {
+    "set": {
+     "stems": [
+      1,
+      2,
+      3
+     ],
+     "y1": [
+      3,
+      1,
+      2
+     ],
+     "y2": [
+      2,
+      1,
+      3
+     ]
+    },
+    "expect": "lines drawn: 2\npoints: 3\nsaved two-lines.png\n",
+    "label": "three points"
+   },
+   {
+    "set": {
+     "stems": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "y1": [
+      1,
+      1,
+      2,
+      2,
+      3
+     ],
+     "y2": [
+      3,
+      2,
+      2,
+      1,
+      1
+     ]
+    },
+    "expect": "lines drawn: 2\npoints: 5\nsaved two-lines.png\n",
+    "label": "five points"
+   }
+  ]
+ },
+ "charts:23": {
+  "cases": [
+   {
+    "set": {
+     "roots": [
+      1,
+      2
+     ],
+     "y1": [
+      2,
+      4
+     ],
+     "y2": [
+      3,
+      1
+     ],
+     "east_label": "North",
+     "west_label": "South"
+    },
+    "expect": "points: 2\nlabels: north, south\nsaved labels-east-west.png\n",
+    "label": "two points with labels North and South"
+   },
+   {
+    "set": {
+     "roots": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "y1": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "y2": [
+      4,
+      3,
+      2,
+      1
+     ],
+     "east_label": "Red",
+     "west_label": "Blue"
+    },
+    "expect": "points: 4\nlabels: red, blue\nsaved labels-east-west.png\n",
+    "label": "four points with labels Red and Blue"
+   }
+  ]
+ },
+ "charts:24": {
+  "cases": [
+   {
+    "set": {
+     "seed": 7,
+     "count": 120,
+     "bins": 5,
+     "filename": "greenhouse-two.png"
+    },
+    "expect": "tallest bar: 55.0\npeak bin: 2\nedges: 17.55 21.36\nsaved: greenhouse-two.png\n",
+    "label": "seed 7, 120 temperatures and bins 5"
+   },
+   {
+    "set": {
+     "seed": 12,
+     "mean": 30,
+     "spread": 6,
+     "count": 300,
+     "bins": 8,
+     "filename": "temps.png"
+    },
+    "expect": "tallest bar: 76.0\npeak bin: 4\nedges: 31.04 34.88\nsaved: temps.png\n",
+    "label": "seed 12, 300 temperatures and bins 8"
+   }
+  ]
+ },
+ "charts:25": {
+  "cases": [
+   {
+    "set": {
+     "leaves": [
+      1,
+      2
+     ],
+     "y1": [
+      1,
+      2
+     ],
+     "y2": [
+      2,
+      1
+     ],
+     "first_label": "East",
+     "second_label": "West"
+    },
+    "expect": "points: 2\nlegend: east, west\nsaved legend-tea.png\n",
+    "label": "two points with labels East and West"
+   },
+   {
+    "set": {
+     "leaves": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "y1": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "y2": [
+      4,
+      3,
+      2,
+      1
+     ],
+     "first_label": "Mint",
+     "second_label": "Rose"
+    },
+    "expect": "points: 4\nlegend: mint, rose\nsaved legend-tea.png\n",
+    "label": "four points with labels Mint and Rose"
+   }
+  ]
+ },
+ "charts:30": {
+  "cases": [
+   {
+    "set": {
+     "rain": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "harvest": [
+      8,
+      4,
+      9,
+      2
+     ],
+     "filename": "rain-two.png"
+    },
+    "expect": "points: 4\npeak rain: 3mm\npeak harvest: 9kg\nsaved: rain-two.png\n",
+    "label": "four pairs with peak harvest 9 at rain 3"
+   },
+   {
+    "set": {
+     "rain": [
+      20,
+      10,
+      5
+     ],
+     "harvest": [
+      1,
+      2,
+      3
+     ],
+     "filename": "harvest.png"
+    },
+    "expect": "points: 3\npeak rain: 5mm\npeak harvest: 3kg\nsaved: harvest.png\n",
+    "label": "three pairs with peak harvest 3 at rain 5"
+   }
+  ]
+ },
+ "charts:31": {
+  "cases": [
+   {
+    "set": {
+     "grapes": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "y": [
+      3,
+      3,
+      4,
+      3
+     ]
+    },
+    "expect": "flat: False\nlevel: 3\nsaved flat-line.png\n",
+    "label": "y is not flat at level 3"
+   },
+   {
+    "set": {
+     "grapes": [
+      1,
+      2,
+      3
+     ],
+     "y": [
+      6,
+      6,
+      6
+     ]
+    },
+    "expect": "flat: True\nlevel: 6\nsaved flat-line.png\n",
+    "label": "flat y at level 6"
+   }
+  ]
+ },
+ "charts:32": {
+  "cases": [
+   {
+    "set": {
+     "categories": [
+      "a",
+      "b",
+      "a"
+     ],
+     "amounts": [
+      2,
+      5,
+      4
+     ]
+    },
+    "expect": "tallest bar: a 6\nsaved tallest-bar.png\n",
+    "label": "tallest category a with 6"
+   },
+   {
+    "set": {
+     "categories": [
+      "x",
+      "y",
+      "x",
+      "y"
+     ],
+     "amounts": [
+      1,
+      4,
+      2,
+      4
+     ]
+    },
+    "expect": "tallest bar: y 8\nsaved tallest-bar.png\n",
+    "label": "tallest category y with 8"
+   }
+  ]
+ },
+ "charts:34": {
+  "cases": [
+   {
+    "set": {
+     "plums": [
+      1,
+      2
+     ],
+     "pears": [
+      2,
+      3
+     ]
+    },
+    "expect": "points: 2\nsaved chart-saved.png\nexists: True\n",
+    "label": "two points"
+   },
+   {
+    "set": {
+     "plums": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "pears": [
+      5,
+      4,
+      3,
+      2,
+      1
+     ]
+    },
+    "expect": "points: 5\nsaved chart-saved.png\nexists: True\n",
+    "label": "five points"
+   }
+  ]
+ },
+ "charts:35": {
+  "cases": [
+   {
+    "set": {
+     "rooms": [
+      "a",
+      "b",
+      "a"
+     ],
+     "jugs": [
+      1,
+      4,
+      2
+     ]
+    },
+    "expect": "tallest bar: b 4\nexists: True\nsaved: jug-bars.png\n",
+    "label": "rooms a and b with tallest b 4"
+   },
+   {
+    "set": {
+     "rooms": [
+      "north",
+      "south",
+      "north",
+      "south"
+     ],
+     "jugs": [
+      5,
+      1,
+      5,
+      2
+     ]
+    },
+    "expect": "tallest bar: north 10\nexists: True\nsaved: jug-bars.png\n",
+    "label": "rooms north and south with tallest north 10"
+   }
+  ]
+ },
+ "charts:38": {
+  "cases": [
+   {
+    "set": {
+     "folder": "pics-two-other",
+     "first_name": "z.png",
+     "second_name": "a.png"
+    },
+    "expect": "files: ['a.png', 'z.png']\n",
+    "label": "files z.png and a.png in a new folder"
+   },
+   {
+    "set": {
+     "folder": "pics-list-three",
+     "first_name": "m.png",
+     "second_name": "c.png"
+    },
+    "expect": "files: ['c.png', 'm.png']\n",
+    "label": "files m.png and c.png"
+   }
+  ]
+ },
+ "charts:40": {
+  "cases": [
+   {
+    "set": {
+     "stalls": [
+      "east",
+      "west",
+      "east"
+     ],
+     "baskets": [
+      6,
+      2,
+      3
+     ],
+     "folder": "market-two",
+     "filename": "crates.png"
+    },
+    "expect": "bars: 2\ntallest bar: east 9\nsaved: market-two/crates.png\nname: crates.png\nparts: ('market-two/crates', '.png')\nfiles: ['crates.png']\nexists: True\ntotal baskets: 11\n",
+    "label": "east 9 and west 2 in market-two/crates.png"
+   },
+   {
+    "set": {
+     "stalls": [
+      "a",
+      "b",
+      "a",
+      "b",
+      "a"
+     ],
+     "baskets": [
+      1,
+      4,
+      2,
+      3,
+      5
+     ]
+    },
+    "expect": "bars: 2\ntallest bar: a 8\nsaved: market-out/baskets.png\nname: baskets.png\nparts: ('market-out/baskets', '.png')\nfiles: ['baskets.png']\nexists: True\ntotal baskets: 15\n",
+    "label": "a 8 and b 7 with 15 baskets"
+   }
+  ]
+ },
  "classes:10": {
   "cases": [
    {
