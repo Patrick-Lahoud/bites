@@ -227,3 +227,9 @@ Items below stay output-only because the current grader cannot check their logic
 | outliers | 12 | Free-choice challenge: learner picks ten of their own numbers and checks drop and cap fixes. | A choice of fixed number list. |
 | outliers | 18 | Free-choice challenge: learner makes twelve named rows of their own with an optional unusual amount. | A choice of fixed named rows. |
 | outliers | 26 | Free-choice lesson: learner thinks of their own suspicious row, choice, reason and closing sentence. | A choice of fixed row, choice, reason and sentence. |
+| confusion | 6 | Free-choice challenge: learner picks their own ten rows and line, then prints their own table. | A choice of fixed rows and line. |
+| confusion | 12 | Free-choice challenge: learner picks their own ten rows and three lines, then writes a trade-off sentence. | A choice of fixed rows, lines and sentence. |
+| confusion | 13 | Free-choice lesson: learner makes up their own rows, costs and lines, then writes a sentence. | A choice of fixed rows, costs, lines and sentence. |
+| confusion | 18 | Free-choice challenge: learner picks their own ten rows, line and two prices, then flips one label. | A choice of fixed rows, prices and line. |
+| confusion | 22 | Free-choice lesson: learner picks their own counts and writes a sentence about the guard. | A choice of fixed counts and sentence. |
+| confusion | 36 | Free-choice challenge: learner picks their own eight rows, low line and high line, then writes a summary sentence. | A choice of fixed rows, lines and sentence. |

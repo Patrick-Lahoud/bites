@@ -395,7 +395,8 @@ export const CONFUSION_ITEMS = [
       "message": "Make your own rows, loop over your lines, compute each cost and print the cheapest line."
     }
   },
-  {    "id": 14,
+  {
+    "id": 14,
     "kind": "lesson",
     "title": "said yes to nothing",
     "ref": {
@@ -675,7 +676,8 @@ export const CONFUSION_ITEMS = [
       "message": "Write rate(part, whole, empty_message), guard a zero bottom, and call it with a normal pair and a zero pair."
     }
   },
-  {    "id": 23,
+  {
+    "id": 23,
     "kind": "lesson",
     "title": "a counts helper",
     "ref": {
@@ -1020,7 +1022,7 @@ export const CONFUSION_ITEMS = [
     "expected": "cheapest line: 35 cost: 24\nchoice: threshold 35\nreason: a missed yes costs 10 and a false yes costs 1; threshold 35 has the lowest total cost 24.\nwritten down: true",
     "hint": "Join text and numbers with plus signs for the reason sentence, and print True for the written-down check.",
     "require": {
-      "re": /cheapest cases:[\s\S]*choice:\s*threshold[\s\S]*reason:[\s\S]*written down:/,
+      "re": /cheapest line:[\s\S]*choice:\s*threshold[\s\S]*reason:[\s\S]*written down:/,
       "message": "Write the project threshold choice, its reason and the written-down cases.",
       "safe": {
         "re": /^(?![^]*(?:\brequests\b|\burllib\b|\bsocket\b|\bsubprocess\b|\bshutil\b|\bos\.|\bsys\.|\btime\.|\bdatetime\b|date\.today|\.now\s*\(|\.today\s*\(|\btoday\b|\bnow\b|https?:\/\/|\bopen\s*\(|\binput\s*\(|\beval\s*\(|\bexec\s*\(|__file__|sys\.stdout\s*=|\bpandas\b|\bseaborn\b|\brandom\b|plt\.show|savefig\s*\((?!\s*buf\s*,\s*format\s*=\s*"png"\s*\))|(?:^|[^\w.])import\s+(?:random|os|sys|time|datetime|subprocess|shutil|socket|urllib|requests|pandas|seaborn|secrets)\b|(?:^|[^\w.])from\s+(?:random|os|sys|time|datetime|subprocess|shutil|socket|urllib|requests|pandas|seaborn|secrets)\b))/,
@@ -1053,7 +1055,7 @@ export const CONFUSION_ITEMS = [
     "expected": "rows are 12: true\nall tables sum to 12: true\nprecision and recall within 0 and 1: true\nchosen line is cheapest: true",
     "hint": "Start with tables_ok and rates_ok as True and set one to False if a check fails. Print each check label followed by its boolean.",
     "require": {
-      "re": /tables_ok\s*=\s*True[\s\S]*rates_ok\s*=\s*True[\s\S]*for\s+line\s+in\s+lines[\s\S]*entries are 12:[\s\S]*all tables sum to 12:[\s\S]*chosen line is cheapest:/,
+      "re": /tables_ok\s*=\s*True[\s\S]*rates_ok\s*=\s*True[\s\S]*rows are 12:[\s\S]*all tables sum to 12:[\s\S]*chosen line is cheapest:/,
       "message": "Run the four report checks on three project thresholds and print each check.",
       "safe": {
         "re": /^(?![^]*(?:\brequests\b|\burllib\b|\bsocket\b|\bsubprocess\b|\bshutil\b|\bos\.|\bsys\.|\btime\.|\bdatetime\b|date\.today|\.now\s*\(|\.today\s*\(|\btoday\b|\bnow\b|https?:\/\/|\bopen\s*\(|\binput\s*\(|\beval\s*\(|\bexec\s*\(|__file__|sys\.stdout\s*=|\bpandas\b|\bseaborn\b|\brandom\b|plt\.show|savefig\s*\((?!\s*buf\s*,\s*format\s*=\s*"png"\s*\))|(?:^|[^\w.])import\s+(?:random|os|sys|time|datetime|subprocess|shutil|socket|urllib|requests|pandas|seaborn|secrets)\b|(?:^|[^\w.])from\s+(?:random|os|sys|time|datetime|subprocess|shutil|socket|urllib|requests|pandas|seaborn|secrets)\b))/,

@@ -85236,6 +85236,1701 @@ export const LOGIC_CASES = {
     "label": "other case names change both lines"
    }
   ]
+ },
+ "confusion:15": {
+  "cases": [
+   {
+    "set": {
+     "line": 30
+    },
+    "expect": "line: 30\nsaid yes: 6 said no: 6\nsays no to everything: False\nprecision: 0.0\nrecall: undefined (no true yes rows)\naccuracy: 0.5\n",
+    "label": "line 30 changes said yes and precision"
+   },
+   {
+    "set": {
+     "scores": [
+      10,
+      20,
+      30,
+      40,
+      5,
+      15,
+      25,
+      35,
+      45,
+      0,
+      50,
+      60
+     ]
+    },
+    "expect": "line: 50\nsaid yes: 1 said no: 11\nsays no to everything: False\nprecision: 0.0\nrecall: undefined (no true yes rows)\naccuracy: 0.92\n",
+    "label": "new scores change no-to-everything"
+   }
+  ]
+ },
+ "confusion:16": {
+  "cases": [
+   {
+    "set": {
+     "miss_cost": 1,
+     "false_cost": 10
+    },
+    "expect": "choice: threshold 70\nreason: a missed yes costs 1 and a false yes costs 10; threshold 70 has the lowest total cost 3.\nwrite it down: a written choice can be checked and cannot be changed quietly.\n",
+    "label": "reversed costs choose a higher line"
+   },
+   {
+    "set": {
+     "labels": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0
+     ],
+     "scores": [
+      80,
+      65,
+      55,
+      45,
+      75,
+      35,
+      25,
+      15,
+      50,
+      40
+     ]
+    },
+    "expect": "choice: threshold 30\nreason: a missed yes costs 10 and a false yes costs 1; threshold 30 has the lowest total cost 14.\nwrite it down: a written choice can be checked and cannot be changed quietly.\n",
+    "label": "new rows change choice and cost"
+   }
+  ]
+ },
+ "confusion:17": {
+  "cases": [
+   {
+    "set": {
+     "line": 50
+    },
+    "expect": "line: 50 missed yes: 1 false yes: 2 cost: 12\ncostly mistake: a missed yes\ndecide which mistake hurts more before you pick the line, and write the choice down.\n",
+    "label": "line 50 changes counts and cost"
+   },
+   {
+    "set": {
+     "false_cost": 20
+    },
+    "expect": "line: 30 missed yes: 0 false yes: 4 cost: 80\ncostly mistake: a false yes\ndecide which mistake hurts more before you pick the line, and write the choice down.\n",
+    "label": "higher false price changes costly mistake"
+   }
+  ]
+ },
+ "confusion:19": {
+  "cases": [
+   {
+    "set": {
+     "labels": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0
+     ],
+     "scores": [
+      80,
+      65,
+      55,
+      45,
+      75,
+      35,
+      25,
+      15,
+      50,
+      40
+     ]
+    },
+    "expect": "line: 30 missed yes: 1 false yes: 4 cost miss10: 14 cost false10: 41\nline: 50 missed yes: 3 false yes: 2 cost miss10: 32 cost false10: 23\nline: 70 missed yes: 4 false yes: 1 cost miss10: 41 cost false10: 14\ncheapest when a missed yes costs 10: 30 cost: 14\ncheapest when a false yes costs 10: 70 cost: 14\n",
+    "label": "new rows change both cheapest lines"
+   },
+   {
+    "set": {
+     "scores": [
+      68,
+      42,
+      24,
+      37,
+      31,
+      54,
+      11,
+      6,
+      46,
+      28
+     ]
+    },
+    "expect": "line: 30 missed yes: 1 false yes: 2 cost miss10: 12 cost false10: 21\nline: 50 missed yes: 3 false yes: 0 cost miss10: 30 cost false10: 3\nline: 70 missed yes: 5 false yes: 0 cost miss10: 50 cost false10: 5\ncheapest when a missed yes costs 10: 30 cost: 12\ncheapest when a false yes costs 10: 50 cost: 3\n",
+    "label": "shifted scores change costs"
+   }
+  ]
+ },
+ "confusion:20": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      [
+       1,
+       90
+      ],
+      [
+       0,
+       70
+      ],
+      [
+       1,
+       60
+      ],
+      [
+       0,
+       50
+      ],
+      [
+       1,
+       40
+      ],
+      [
+       0,
+       30
+      ],
+      [
+       1,
+       20
+      ],
+      [
+       0,
+       10
+      ],
+      [
+       1,
+       80
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       45
+      ],
+      [
+       0,
+       85
+      ]
+     ]
+    },
+    "expect": "line: 35 accuracy: 0.67 cost: 13\nline: 55 accuracy: 0.58 cost: 32\nline: 75 accuracy: 0.58 cost: 41\ncheapest by cost: 35 cost: 13\naccuracy alone would not pick the cheapest line\n",
+    "label": "new rows change accuracy and cost"
+   },
+   {
+    "set": {
+     "rows": [
+      [
+       1,
+       50
+      ],
+      [
+       0,
+       40
+      ],
+      [
+       1,
+       30
+      ],
+      [
+       0,
+       20
+      ],
+      [
+       1,
+       10
+      ],
+      [
+       0,
+       90
+      ],
+      [
+       1,
+       70
+      ],
+      [
+       0,
+       60
+      ],
+      [
+       1,
+       80
+      ],
+      [
+       0,
+       55
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       25
+      ]
+     ]
+    },
+    "expect": "line: 35 accuracy: 0.42 cost: 34\nline: 55 accuracy: 0.5 cost: 42\nline: 75 accuracy: 0.5 cost: 51\ncheapest by cost: 35 cost: 34\naccuracy alone would not pick the cheapest line\n",
+    "label": "other rows change cheapest line"
+   }
+  ]
+ },
+ "confusion:21": {
+  "cases": [
+   {
+    "set": {
+     "outcomes": [
+      [
+       1,
+       90
+      ],
+      [
+       0,
+       70
+      ],
+      [
+       1,
+       60
+      ],
+      [
+       0,
+       50
+      ],
+      [
+       1,
+       40
+      ],
+      [
+       0,
+       30
+      ],
+      [
+       1,
+       20
+      ],
+      [
+       0,
+       10
+      ],
+      [
+       1,
+       80
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       45
+      ],
+      [
+       0,
+       85
+      ]
+     ]
+    },
+    "expect": "line      missed   false    cost\n35             1       3      13\n55             3       2      32\n75             4       1      41\ncost rule: missed yes 10, false yes 1\n",
+    "label": "new outcomes change table rows"
+   },
+   {
+    "set": {
+     "outcomes": [
+      [
+       1,
+       50
+      ],
+      [
+       0,
+       40
+      ],
+      [
+       1,
+       30
+      ],
+      [
+       0,
+       20
+      ],
+      [
+       1,
+       10
+      ],
+      [
+       0,
+       90
+      ],
+      [
+       1,
+       70
+      ],
+      [
+       0,
+       60
+      ],
+      [
+       1,
+       80
+      ],
+      [
+       0,
+       55
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       25
+      ]
+     ]
+    },
+    "expect": "line      missed   false    cost\n35             3       4      34\n55             4       2      42\n75             5       1      51\ncost rule: missed yes 10, false yes 1\n",
+    "label": "other outcomes change table rows"
+   }
+  ]
+ },
+ "confusion:25": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      [
+       1,
+       90
+      ],
+      [
+       0,
+       70
+      ],
+      [
+       1,
+       60
+      ],
+      [
+       0,
+       50
+      ],
+      [
+       1,
+       40
+      ],
+      [
+       0,
+       30
+      ],
+      [
+       1,
+       20
+      ],
+      [
+       0,
+       10
+      ],
+      [
+       1,
+       80
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       45
+      ],
+      [
+       0,
+       85
+      ]
+     ]
+    },
+    "expect": "rows: 12\nyes rows: 6 no rows: 6\nlabels: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0]\nscores: [90, 70, 60, 50, 40, 30, 20, 10, 80, 5, 45, 85]\n",
+    "label": "new rows change labels and scores"
+   },
+   {
+    "set": {
+     "rows": [
+      [
+       1,
+       90
+      ],
+      [
+       0,
+       70
+      ],
+      [
+       1,
+       60
+      ],
+      [
+       0,
+       50
+      ],
+      [
+       1,
+       40
+      ],
+      [
+       0,
+       30
+      ],
+      [
+       1,
+       20
+      ],
+      [
+       0,
+       10
+      ],
+      [
+       1,
+       80
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       0,
+       45
+      ],
+      [
+       0,
+       85
+      ]
+     ]
+    },
+    "expect": "rows: 12\nyes rows: 5 no rows: 7\nlabels: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0]\nscores: [90, 70, 60, 50, 40, 30, 20, 10, 80, 5, 45, 85]\n",
+    "label": "other rows change yes count"
+   }
+  ]
+ },
+ "confusion:26": {
+  "cases": [
+   {
+    "set": {
+     "replies": [
+      [
+       1,
+       50
+      ],
+      [
+       0,
+       40
+      ],
+      [
+       1,
+       30
+      ],
+      [
+       0,
+       20
+      ],
+      [
+       1,
+       10
+      ],
+      [
+       0,
+       90
+      ],
+      [
+       1,
+       70
+      ],
+      [
+       0,
+       60
+      ],
+      [
+       1,
+       80
+      ],
+      [
+       0,
+       55
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       25
+      ]
+     ]
+    },
+    "expect": "line: 55\n              said yes   said no\nwas yes              2         4\nwas no               2         4\nsum check: 12 == 12 True\n",
+    "label": "new replies change table cells"
+   },
+   {
+    "set": {
+     "line": 35
+    },
+    "expect": "line: 35\n              said yes   said no\nwas yes              4         2\nwas no               4         2\nsum check: 12 == 12 True\n",
+    "label": "line 35 changes table cells"
+   }
+  ]
+ },
+ "confusion:27": {
+  "cases": [
+   {
+    "set": {
+     "signals": [
+      [
+       1,
+       90
+      ],
+      [
+       0,
+       70
+      ],
+      [
+       1,
+       60
+      ],
+      [
+       0,
+       50
+      ],
+      [
+       1,
+       40
+      ],
+      [
+       0,
+       30
+      ],
+      [
+       1,
+       20
+      ],
+      [
+       0,
+       10
+      ],
+      [
+       1,
+       80
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       45
+      ],
+      [
+       0,
+       85
+      ]
+     ]
+    },
+    "expect": "line: 35\n              said yes   said no\nwas yes              5         1\nwas no               3         3\nsum check: 12 == 12 True\nline: 55\n              said yes   said no\nwas yes              3         3\nwas no               2         4\nsum check: 12 == 12 True\nline: 75\n              said yes   said no\nwas yes              2         4\nwas no               1         5\nsum check: 12 == 12 True\n",
+    "label": "new signals change all tables"
+   },
+   {
+    "set": {
+     "signals": [
+      [
+       1,
+       50
+      ],
+      [
+       0,
+       40
+      ],
+      [
+       1,
+       30
+      ],
+      [
+       0,
+       20
+      ],
+      [
+       1,
+       10
+      ],
+      [
+       0,
+       90
+      ],
+      [
+       1,
+       70
+      ],
+      [
+       0,
+       60
+      ],
+      [
+       1,
+       80
+      ],
+      [
+       0,
+       55
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       25
+      ]
+     ]
+    },
+    "expect": "line: 35\n              said yes   said no\nwas yes              3         3\nwas no               4         2\nsum check: 12 == 12 True\nline: 55\n              said yes   said no\nwas yes              2         4\nwas no               2         4\nsum check: 12 == 12 True\nline: 75\n              said yes   said no\nwas yes              1         5\nwas no               1         5\nsum check: 12 == 12 True\n",
+    "label": "other signals change all tables"
+   }
+  ]
+ },
+ "confusion:28": {
+  "cases": [
+   {
+    "set": {
+     "flags": [
+      [
+       1,
+       90
+      ],
+      [
+       0,
+       70
+      ],
+      [
+       1,
+       60
+      ],
+      [
+       0,
+       50
+      ],
+      [
+       1,
+       40
+      ],
+      [
+       0,
+       30
+      ],
+      [
+       1,
+       20
+      ],
+      [
+       0,
+       10
+      ],
+      [
+       1,
+       80
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       45
+      ],
+      [
+       0,
+       85
+      ]
+     ]
+    },
+    "expect": "line: 35 precision: 5 / 8 = 0.62 recall: 5 / 6 = 0.83\nline: 55 precision: 3 / 5 = 0.6 recall: 3 / 6 = 0.5\nline: 75 precision: 2 / 3 = 0.67 recall: 2 / 6 = 0.33\n",
+    "label": "new flags change precision and recall"
+   },
+   {
+    "set": {
+     "flags": [
+      [
+       1,
+       50
+      ],
+      [
+       0,
+       40
+      ],
+      [
+       1,
+       30
+      ],
+      [
+       0,
+       20
+      ],
+      [
+       1,
+       10
+      ],
+      [
+       0,
+       90
+      ],
+      [
+       1,
+       70
+      ],
+      [
+       0,
+       60
+      ],
+      [
+       1,
+       80
+      ],
+      [
+       0,
+       55
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       25
+      ]
+     ]
+    },
+    "expect": "line: 35 precision: 3 / 7 = 0.43 recall: 3 / 6 = 0.5\nline: 55 precision: 2 / 4 = 0.5 recall: 2 / 6 = 0.33\nline: 75 precision: 1 / 2 = 0.5 recall: 1 / 6 = 0.17\n",
+    "label": "other flags change rates"
+   }
+  ]
+ },
+ "confusion:29": {
+  "cases": [
+   {
+    "set": {
+     "tags": [
+      [
+       1,
+       90
+      ],
+      [
+       0,
+       70
+      ],
+      [
+       1,
+       60
+      ],
+      [
+       0,
+       50
+      ],
+      [
+       1,
+       40
+      ],
+      [
+       0,
+       30
+      ],
+      [
+       1,
+       20
+      ],
+      [
+       0,
+       10
+      ],
+      [
+       1,
+       80
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       45
+      ],
+      [
+       0,
+       85
+      ]
+     ]
+    },
+    "expect": "line: 35 missed yes: 1 false yes: 3 cost: 13\nline: 55 missed yes: 3 false yes: 2 cost: 32\nline: 75 missed yes: 4 false yes: 1 cost: 41\ncheapest line: 35 cost: 13\n",
+    "label": "new tags change costs and cheapest"
+   },
+   {
+    "set": {
+     "tags": [
+      [
+       1,
+       50
+      ],
+      [
+       0,
+       40
+      ],
+      [
+       1,
+       30
+      ],
+      [
+       0,
+       20
+      ],
+      [
+       1,
+       10
+      ],
+      [
+       0,
+       90
+      ],
+      [
+       1,
+       70
+      ],
+      [
+       0,
+       60
+      ],
+      [
+       1,
+       80
+      ],
+      [
+       0,
+       55
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       25
+      ]
+     ]
+    },
+    "expect": "line: 35 missed yes: 3 false yes: 4 cost: 34\nline: 55 missed yes: 4 false yes: 2 cost: 42\nline: 75 missed yes: 5 false yes: 1 cost: 51\ncheapest line: 35 cost: 34\n",
+    "label": "other tags change cheapest cost"
+   }
+  ]
+ },
+ "confusion:31": {
+  "cases": [
+   {
+    "set": {
+     "line": -1
+    },
+    "expect": "line: -1 said yes: 12 true yes: 6\nprecision: 0.5\nrecall: 1.0\n",
+    "label": "line -1 makes yes counts and recall change"
+   },
+   {
+    "set": {
+     "stamps": [
+      [
+       1,
+       90
+      ],
+      [
+       0,
+       70
+      ],
+      [
+       1,
+       60
+      ],
+      [
+       0,
+       50
+      ],
+      [
+       1,
+       40
+      ],
+      [
+       0,
+       30
+      ],
+      [
+       1,
+       20
+      ],
+      [
+       0,
+       10
+      ],
+      [
+       1,
+       80
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       0,
+       45
+      ],
+      [
+       0,
+       85
+      ]
+     ]
+    },
+    "expect": "line: 200 said yes: 0 true yes: 5\nprecision: undefined (said yes to nothing)\nrecall: 0.0\n",
+    "label": "five yes rows change true yes"
+   }
+  ]
+ },
+ "confusion:32": {
+  "cases": [
+   {
+    "set": {
+     "tickets": [
+      [
+       1,
+       90
+      ],
+      [
+       0,
+       70
+      ],
+      [
+       1,
+       60
+      ],
+      [
+       0,
+       50
+      ],
+      [
+       1,
+       40
+      ],
+      [
+       0,
+       30
+      ],
+      [
+       1,
+       20
+      ],
+      [
+       0,
+       10
+      ],
+      [
+       1,
+       80
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       0,
+       45
+      ],
+      [
+       0,
+       85
+      ]
+     ]
+    },
+    "expect": "line: -1 said yes: 12 said no: 0\nsays yes to everything: True\nprecision: 0.42 recall: 1.0 accuracy: 0.42\n",
+    "label": "five yes rows change precision and accuracy"
+   },
+   {
+    "set": {
+     "tickets": [
+      [
+       1,
+       90
+      ],
+      [
+       1,
+       70
+      ],
+      [
+       1,
+       60
+      ],
+      [
+       0,
+       50
+      ],
+      [
+       1,
+       40
+      ],
+      [
+       0,
+       30
+      ],
+      [
+       1,
+       20
+      ],
+      [
+       0,
+       10
+      ],
+      [
+       1,
+       80
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       45
+      ],
+      [
+       0,
+       85
+      ]
+     ]
+    },
+    "expect": "line: -1 said yes: 12 said no: 0\nsays yes to everything: True\nprecision: 0.58 recall: 1.0 accuracy: 0.58\n",
+    "label": "seven yes rows change rates"
+   }
+  ]
+ },
+ "confusion:33": {
+  "cases": [
+   {
+    "set": {
+     "slips": [
+      [
+       1,
+       90
+      ],
+      [
+       0,
+       70
+      ],
+      [
+       1,
+       60
+      ],
+      [
+       0,
+       50
+      ],
+      [
+       1,
+       40
+      ],
+      [
+       0,
+       30
+      ],
+      [
+       1,
+       20
+      ],
+      [
+       0,
+       10
+      ],
+      [
+       1,
+       80
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       45
+      ],
+      [
+       0,
+       85
+      ]
+     ]
+    },
+    "expect": "line: 35 missed yes: 1 false yes: 3 cost standard: 13 cost reversed: 31\nline: 55 missed yes: 3 false yes: 2 cost standard: 32 cost reversed: 23\nline: 75 missed yes: 4 false yes: 1 cost standard: 41 cost reversed: 14\nstandard choice: 35 cost: 13\nreversed choice: 75 cost: 14\n",
+    "label": "new slips change costs and choices"
+   },
+   {
+    "set": {
+     "notes": [
+      20,
+      50,
+      80
+     ]
+    },
+    "expect": "line: 20 missed yes: 1 false yes: 5 cost standard: 15 cost reversed: 51\nline: 50 missed yes: 3 false yes: 2 cost standard: 32 cost reversed: 23\nline: 80 missed yes: 5 false yes: 1 cost standard: 51 cost reversed: 15\nstandard choice: 20 cost: 15\nreversed choice: 80 cost: 15\n",
+    "label": "new notes change rows and choices"
+   }
+  ]
+ },
+ "confusion:34": {
+  "cases": [
+   {
+    "set": {
+     "memos": [
+      [
+       1,
+       90
+      ],
+      [
+       0,
+       70
+      ],
+      [
+       1,
+       60
+      ],
+      [
+       0,
+       50
+      ],
+      [
+       1,
+       40
+      ],
+      [
+       0,
+       30
+      ],
+      [
+       1,
+       20
+      ],
+      [
+       0,
+       10
+      ],
+      [
+       1,
+       80
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       45
+      ],
+      [
+       0,
+       85
+      ]
+     ]
+    },
+    "expect": "cheapest line: 35 cost: 13\nchoice: threshold 35\nreason: a missed yes costs 10 and a false yes costs 1; threshold 35 has the lowest total cost 13.\nwritten down: True\n",
+    "label": "new memos change cheapest line and cost"
+   },
+   {
+    "set": {
+     "cases": [
+      20,
+      50,
+      80
+     ]
+    },
+    "expect": "cheapest line: 20 cost: 15\nchoice: threshold 20\nreason: a missed yes costs 10 and a false yes costs 1; threshold 20 has the lowest total cost 15.\nwritten down: True\n",
+    "label": "new cases change choice and cost"
+   }
+  ]
+ },
+ "confusion:35": {
+  "cases": [
+   {
+    "set": {
+     "entries": [
+      [
+       1,
+       94
+      ],
+      [
+       0,
+       82
+      ],
+      [
+       1,
+       73
+      ],
+      [
+       0,
+       61
+      ],
+      [
+       1,
+       57
+      ],
+      [
+       0,
+       48
+      ],
+      [
+       1,
+       44
+      ],
+      [
+       0,
+       39
+      ],
+      [
+       0,
+       31
+      ],
+      [
+       1,
+       26
+      ]
+     ]
+    },
+    "expect": "rows are 12: False\nall tables sum to 12: True\nprecision and recall within 0 and 1: True\nchosen line is cheapest: True\n",
+    "label": "ten entries change row check"
+   },
+   {
+    "set": {
+     "entries": [
+      [
+       1,
+       94
+      ],
+      [
+       0,
+       82
+      ],
+      [
+       1,
+       73
+      ],
+      [
+       0,
+       61
+      ],
+      [
+       1,
+       57
+      ],
+      [
+       0,
+       48
+      ],
+      [
+       1,
+       44
+      ],
+      [
+       0,
+       39
+      ],
+      [
+       0,
+       31
+      ],
+      [
+       1,
+       26
+      ],
+      [
+       0,
+       17
+      ],
+      [
+       1,
+       9
+      ],
+      [
+       1,
+       20
+      ],
+      [
+       0,
+       15
+      ]
+     ]
+    },
+    "expect": "rows are 12: False\nall tables sum to 12: True\nprecision and recall within 0 and 1: True\nchosen line is cheapest: True\n",
+    "label": "fourteen entries change row check"
+   }
+  ]
+ },
+ "confusion:37": {
+  "cases": [
+   {
+    "set": {
+     "points": [
+      [
+       1,
+       90
+      ],
+      [
+       0,
+       70
+      ],
+      [
+       1,
+       60
+      ],
+      [
+       0,
+       50
+      ],
+      [
+       1,
+       40
+      ],
+      [
+       0,
+       30
+      ],
+      [
+       1,
+       20
+      ],
+      [
+       0,
+       10
+      ],
+      [
+       1,
+       80
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       45
+      ],
+      [
+       0,
+       85
+      ]
+     ]
+    },
+    "expect": "rows: 12\nline: 35 tp: 5 fp: 3 fn: 1 tn: 3 precision: 5 / 8 = 0.62 recall: 5 / 6 = 0.83 cost: 13\nline: 55 tp: 3 fp: 2 fn: 3 tn: 4 precision: 3 / 5 = 0.6 recall: 3 / 6 = 0.5 cost: 32\nline: 75 tp: 2 fp: 1 fn: 4 tn: 5 precision: 2 / 3 = 0.67 recall: 2 / 6 = 0.33 cost: 41\n",
+    "label": "new points change compact lines"
+   },
+   {
+    "set": {
+     "points": [
+      [
+       1,
+       50
+      ],
+      [
+       0,
+       40
+      ],
+      [
+       1,
+       30
+      ],
+      [
+       0,
+       20
+      ],
+      [
+       1,
+       10
+      ],
+      [
+       0,
+       90
+      ],
+      [
+       1,
+       70
+      ],
+      [
+       0,
+       60
+      ],
+      [
+       1,
+       80
+      ],
+      [
+       0,
+       55
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       25
+      ]
+     ]
+    },
+    "expect": "rows: 12\nline: 35 tp: 3 fp: 4 fn: 3 tn: 2 precision: 3 / 7 = 0.43 recall: 3 / 6 = 0.5 cost: 34\nline: 55 tp: 2 fp: 2 fn: 4 tn: 4 precision: 2 / 4 = 0.5 recall: 2 / 6 = 0.33 cost: 42\nline: 75 tp: 1 fp: 1 fn: 5 tn: 5 precision: 1 / 2 = 0.5 recall: 1 / 6 = 0.17 cost: 51\n",
+    "label": "other points change counts and costs"
+   }
+  ]
+ },
+ "confusion:38": {
+  "cases": [
+   {
+    "set": {
+     "visits": [
+      [
+       1,
+       90
+      ],
+      [
+       0,
+       70
+      ],
+      [
+       1,
+       60
+      ],
+      [
+       0,
+       50
+      ],
+      [
+       1,
+       40
+      ],
+      [
+       0,
+       30
+      ],
+      [
+       1,
+       20
+      ],
+      [
+       0,
+       10
+      ],
+      [
+       1,
+       80
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       45
+      ],
+      [
+       0,
+       85
+      ]
+     ]
+    },
+    "expect": "rows: 12\nline: 35\n              said yes   said no\nwas yes              5         1\nwas no               3         3\nsum check: 12 == 12 True\nprecision: 5 / 8 = 0.62 recall: 5 / 6 = 0.83 cost: 13\nline: 55\n              said yes   said no\nwas yes              3         3\nwas no               2         4\nsum check: 12 == 12 True\nprecision: 3 / 5 = 0.6 recall: 3 / 6 = 0.5 cost: 32\nline: 75\n              said yes   said no\nwas yes              2         4\nwas no               1         5\nsum check: 12 == 12 True\nprecision: 2 / 3 = 0.67 recall: 2 / 6 = 0.33 cost: 41\ncheapest line: 35 cost: 13\nchoice: threshold 35\nreason: a missed yes costs 10 and a false yes costs 1; threshold 35 has the lowest total cost 13.\ndecide which mistake hurts more before you pick the line, and write the choice down.\n",
+    "label": "new visits change all report sections"
+   },
+   {
+    "set": {
+     "visits": [
+      [
+       1,
+       50
+      ],
+      [
+       0,
+       40
+      ],
+      [
+       1,
+       30
+      ],
+      [
+       0,
+       20
+      ],
+      [
+       1,
+       10
+      ],
+      [
+       0,
+       90
+      ],
+      [
+       1,
+       70
+      ],
+      [
+       0,
+       60
+      ],
+      [
+       1,
+       80
+      ],
+      [
+       0,
+       55
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       25
+      ]
+     ]
+    },
+    "expect": "rows: 12\nline: 35\n              said yes   said no\nwas yes              3         3\nwas no               4         2\nsum check: 12 == 12 True\nprecision: 3 / 7 = 0.43 recall: 3 / 6 = 0.5 cost: 34\nline: 55\n              said yes   said no\nwas yes              2         4\nwas no               2         4\nsum check: 12 == 12 True\nprecision: 2 / 4 = 0.5 recall: 2 / 6 = 0.33 cost: 42\nline: 75\n              said yes   said no\nwas yes              1         5\nwas no               1         5\nsum check: 12 == 12 True\nprecision: 1 / 2 = 0.5 recall: 1 / 6 = 0.17 cost: 51\ncheapest line: 35 cost: 34\nchoice: threshold 35\nreason: a missed yes costs 10 and a false yes costs 1; threshold 35 has the lowest total cost 34.\ndecide which mistake hurts more before you pick the line, and write the choice down.\n",
+    "label": "other visits change tables and cost"
+   }
+  ]
+ },
+ "confusion:39": {
+  "cases": [
+   {
+    "set": {
+     "events": [
+      [
+       1,
+       90
+      ],
+      [
+       0,
+       70
+      ],
+      [
+       1,
+       60
+      ],
+      [
+       0,
+       50
+      ],
+      [
+       1,
+       40
+      ],
+      [
+       0,
+       30
+      ],
+      [
+       1,
+       20
+      ],
+      [
+       0,
+       10
+      ],
+      [
+       1,
+       80
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       45
+      ],
+      [
+       0,
+       85
+      ]
+     ]
+    },
+    "expect": "standard choice: threshold 35 cost: 13\nstandard reason: a missed yes costs 10 and a false yes costs 1; threshold 35 has the lowest total cost 13.\nreversed choice: threshold 75 cost: 14\nreversed reason: a missed yes costs 1 and a false yes costs 10; threshold 75 has the lowest total cost 14.\n",
+    "label": "new events change standard cost and reversed"
+   },
+   {
+    "set": {
+     "events": [
+      [
+       1,
+       50
+      ],
+      [
+       0,
+       40
+      ],
+      [
+       1,
+       30
+      ],
+      [
+       0,
+       20
+      ],
+      [
+       1,
+       10
+      ],
+      [
+       0,
+       90
+      ],
+      [
+       1,
+       70
+      ],
+      [
+       0,
+       60
+      ],
+      [
+       1,
+       80
+      ],
+      [
+       0,
+       55
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       25
+      ]
+     ]
+    },
+    "expect": "standard choice: threshold 35 cost: 34\nstandard reason: a missed yes costs 10 and a false yes costs 1; threshold 35 has the lowest total cost 34.\nreversed choice: threshold 75 cost: 15\nreversed reason: a missed yes costs 1 and a false yes costs 10; threshold 75 has the lowest total cost 15.\n",
+    "label": "other events change standard cost"
+   }
+  ]
  }
 };
 
