@@ -39,7 +39,7 @@ body[data-screen="flow"] .app {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(58% 46% at 50% 4%, rgba(246, 172, 60, 0.16), rgba(246, 172, 60, 0) 70%);
+  background: radial-gradient(58% 46% at 50% 4%, var(--accent-wash), var(--glow-accent-0) 70%);
 }
 
 .flow-top {
@@ -117,9 +117,9 @@ body[data-screen="flow"] .app {
   justify-self: start;
   margin: 0;
   padding: 6px var(--s3);
-  border: 1px solid rgba(246, 172, 60, 0.32);
+  border: 1px solid var(--amber-a320);
   border-radius: var(--r-pill);
-  background: rgba(246, 172, 60, 0.1);
+  background: var(--amber-a100);
   color: var(--accent);
   font-size: var(--fs-xs);
   font-weight: 800;
@@ -151,7 +151,7 @@ body[data-screen="flow"] .app {
   width: 48px;
   height: 48px;
   border-radius: var(--r1);
-  background: rgba(246, 172, 60, 0.14);
+  background: var(--amber-a140);
   color: var(--accent);
 }
 
@@ -202,11 +202,11 @@ body[data-screen="flow"] .app {
   transition: border-color var(--dur-2) ease, box-shadow var(--dur-2) ease;
 }
 
-.field input:hover { border-color: #a08a75; }
+.field input:hover { border-color: var(--c-a08a75); }
 
 .field input:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 4px rgba(246, 172, 60, 0.18);
+  box-shadow: 0 0 0 4px var(--amber-a180);
 }
 
 .field input:focus-visible {
@@ -214,7 +214,7 @@ body[data-screen="flow"] .app {
   outline-offset: 2px;
 }
 
-.field.is-bad input { border-color: var(--bad); box-shadow: 0 0 0 4px rgba(244, 161, 144, 0.14); }
+.field.is-bad input { border-color: var(--bad); box-shadow: 0 0 0 4px var(--bad-a140); }
 .field.is-good input { border-color: var(--ok-deep); }
 
 .field-note { min-height: 20px; font-size: var(--fs-xs); line-height: 1.5; color: var(--mute); }
@@ -254,7 +254,7 @@ body[data-screen="flow"] .app {
   padding: var(--s3) var(--s4);
   border: 1px solid var(--bad-deep);
   border-radius: var(--r2);
-  background: rgba(244, 161, 144, 0.1);
+  background: var(--bad-a100);
   color: var(--bad);
   font-size: var(--fs-sm);
   font-weight: 700;
@@ -413,11 +413,11 @@ body[data-screen="flow"] .app {
 
 .lesson-demo {
   padding: var(--s5);
-  border-color: rgba(246, 172, 60, 0.28);
+  border-color: var(--amber-a280);
   background:
-    radial-gradient(120% 100% at 80% 0%, rgba(246, 172, 60, 0.12), transparent 55%),
+    radial-gradient(120% 100% at 80% 0%, var(--glow-accent), transparent 55%),
     var(--panel);
-  box-shadow: 0 36px 80px -38px #000, 0 2px 0 #080605, inset 0 1px 0 rgba(255, 240, 220, 0.07);
+  box-shadow: 0 36px 80px -38px var(--black), 0 2px 0 var(--c-080605), inset 0 1px 0 var(--tip-a070);
   overflow: hidden;
 }
 
@@ -431,8 +431,8 @@ body[data-screen="flow"] .app {
 }
 
 @keyframes runPulse {
-  0%, 100% { box-shadow: 0 3px 0 var(--accent-deep), 0 10px 22px -12px rgba(246, 172, 60, 0.5); }
-  50% { box-shadow: 0 3px 0 var(--accent-deep), 0 14px 28px -10px rgba(246, 172, 60, 0.75); }
+  0%, 100% { box-shadow: 0 3px 0 var(--accent-deep), 0 10px 22px -12px var(--amber-a500); }
+  50% { box-shadow: 0 3px 0 var(--accent-deep), 0 14px 28px -10px var(--amber-a750); }
 }
 
 @keyframes chipBob {
@@ -443,7 +443,7 @@ body[data-screen="flow"] .app {
 .stat {
   border-color: var(--line-2);
   background:
-    radial-gradient(120% 120% at 100% 0%, rgba(246, 172, 60, 0.1), transparent 55%),
+    radial-gradient(120% 120% at 100% 0%, var(--amber-a100), transparent 55%),
     var(--panel);
   box-shadow: var(--shadow-soft);
 }
@@ -452,7 +452,7 @@ body[data-screen="flow"] .app {
 
 .stat:nth-child(2) {
   background:
-    radial-gradient(120% 120% at 100% 0%, rgba(85, 189, 140, 0.16), transparent 55%),
+    radial-gradient(120% 120% at 100% 0%, var(--leaf-a160), transparent 55%),
     var(--panel);
 }
 
@@ -462,21 +462,21 @@ body[data-screen="flow"] .app {
 
 .flow::before {
   background:
-    radial-gradient(58% 46% at 50% 4%, rgba(246, 172, 60, 0.2), rgba(246, 172, 60, 0) 70%),
-    radial-gradient(42% 38% at 88% 88%, rgba(85, 189, 140, 0.15), transparent 72%);
+    radial-gradient(58% 46% at 50% 4%, var(--amber-a200), var(--glow-accent-0) 70%),
+    radial-gradient(42% 38% at 88% 88%, var(--leaf-a150), transparent 72%);
 }
 
 .choice-card:nth-child(even) .choice-mark {
-  background: rgba(85, 189, 140, 0.16);
+  background: var(--leaf-a160);
   color: var(--leaf-2);
-  box-shadow: inset 0 0 0 1px rgba(85, 189, 140, 0.24);
+  box-shadow: inset 0 0 0 1px var(--leaf-a240);
 }
 
-.choice-card:nth-child(even):hover { border-color: rgba(134, 220, 176, 0.65); }
+.choice-card:nth-child(even):hover { border-color: var(--leaf-2-a650); }
 
 .flow-keep {
-  border-color: rgba(85, 189, 140, 0.34);
-  background: rgba(85, 189, 140, 0.11);
+  border-color: var(--leaf-a340);
+  background: var(--leaf-a110);
   color: var(--leaf-2);
 }
 
@@ -494,9 +494,9 @@ body[data-screen="flow"] .app {
   padding: clamp(24px, 5vw, 40px) clamp(18px, 4.6vw, 36px) clamp(22px, 4vw, 34px);
   border-color: var(--line-2);
   background:
-    radial-gradient(110% 80% at 50% -10%, rgba(246, 172, 60, 0.09), transparent 58%),
+    radial-gradient(110% 80% at 50% -10%, var(--amber-a090), transparent 58%),
     var(--panel);
-  box-shadow: 0 34px 80px -42px #000, 0 2px 0 #080605, inset 0 1px 0 rgba(255, 240, 220, 0.05);
+  box-shadow: 0 34px 80px -42px var(--black), 0 2px 0 var(--c-080605), inset 0 1px 0 var(--tip-a050);
 }
 
 .flow-card--wide { width: min(620px, 100%); }
@@ -523,7 +523,7 @@ body[data-screen="flow"] .app {
   width: 38px;
   height: 38px;
   border-radius: 12px;
-  background: rgba(246, 172, 60, 0.14);
+  background: var(--amber-a140);
   color: var(--accent);
   font-size: var(--fs-sm);
   font-weight: 800;
@@ -544,12 +544,12 @@ body[data-screen="flow"] .app {
   transition: color var(--dur-2) ease, background var(--dur-2) ease;
 }
 
-.email-chip-change:hover { color: var(--leaf-2); background: rgba(85, 189, 140, 0.1); }
+.email-chip-change:hover { color: var(--leaf-2); background: var(--leaf-a100); }
 
 .choice-card {
   padding: var(--s4);
   border-color: var(--line-2);
-  background: linear-gradient(180deg, var(--panel-2), rgba(38, 30, 23, 0.72));
+  background: linear-gradient(180deg, var(--panel-2), var(--scrim-2-a720));
   box-shadow: var(--shadow-soft);
   transition: transform var(--dur-2) var(--ease-out), border-color var(--dur-2) ease,
     background var(--dur-2) ease, box-shadow var(--dur-2) ease;
@@ -557,7 +557,7 @@ body[data-screen="flow"] .app {
 
 .choice-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(246, 172, 60, 0.65);
+  border-color: var(--amber-a650);
   background: var(--panel-3);
   box-shadow: var(--shadow-lift);
 }
@@ -580,7 +580,7 @@ body[data-screen="flow"] .app {
   transform: none;
 }
 
-.choice-mark { box-shadow: inset 0 0 0 1px rgba(246, 172, 60, 0.2); }
+.choice-mark { box-shadow: inset 0 0 0 1px var(--amber-a200); }
 .choice-text b { font-size: var(--fs-md); line-height: 1.3; }
 .choice-text span { color: var(--mute); font-size: var(--fs-sm); }
 
@@ -596,8 +596,8 @@ body[data-screen="flow"] .app {
 }
 
 .flow-notice {
-  border: 1px solid rgba(246, 172, 60, 0.28);
-  background: rgba(246, 172, 60, 0.09);
+  border: 1px solid var(--amber-a280);
+  background: var(--amber-a090);
   color: var(--accent-2);
   font-weight: 700;
 }
@@ -640,11 +640,11 @@ body[data-screen="flow"] .app {
   place-items: center;
   width: 80px;
   height: 80px;
-  border: 1px solid rgba(246, 172, 60, 0.32);
+  border: 1px solid var(--amber-a320);
   border-radius: 50%;
-  background: rgba(246, 172, 60, 0.14);
+  background: var(--amber-a140);
   color: var(--accent);
-  box-shadow: 0 14px 30px -20px rgba(246, 172, 60, 0.5);
+  box-shadow: 0 14px 30px -20px var(--amber-a500);
 }
 
 .flow-mark svg { width: 38px; height: 38px; }
@@ -653,22 +653,22 @@ body[data-screen="flow"] .app {
   padding: clamp(20px, 4.6vw, 32px) clamp(16px, 4vw, 28px);
   border-color: var(--line-2);
   background:
-    radial-gradient(110% 80% at 50% -10%, rgba(246, 172, 60, 0.09), transparent 58%),
+    radial-gradient(110% 80% at 50% -10%, var(--amber-a090), transparent 58%),
     var(--panel);
-  box-shadow: 0 34px 80px -42px #000, 0 2px 0 #080605, inset 0 1px 0 rgba(255, 240, 220, 0.05);
+  box-shadow: 0 34px 80px -42px var(--black), 0 2px 0 var(--c-080605), inset 0 1px 0 var(--tip-a050);
 }
 
 .join-steps i { height: 7px; }
 .step-count { color: var(--dim); }
 
 .field input { transition: border-color var(--dur-2) ease, box-shadow var(--dur-2) ease, background var(--dur-2) ease; }
-.field input:hover { background: #130e0a; }
+.field input:hover { background: var(--c-130e0a); }
 .pw-toggle { transition: background var(--dur-2) ease, color var(--dur-2) ease; }
 .pw-toggle:active { transform: translateY(-50%) scale(0.96); }
 .form-error { line-height: 1.5; }
 
 .flow-switch a {
-  border-bottom: 2px solid rgba(246, 172, 60, 0.3);
+  border-bottom: 2px solid var(--amber-a300);
   text-decoration: none;
   transition: color var(--dur-2) ease, border-color var(--dur-2) ease;
 }
@@ -702,9 +702,9 @@ body[data-screen="app"] .flow--placement .flow-top { justify-content: flex-start
 
 
 .stat:nth-child(2) {
-  border-color: rgba(85, 189, 140, 0.34);
+  border-color: var(--leaf-a340);
   background:
-    radial-gradient(110% 130% at 100% 100%, rgba(85, 189, 140, 0.1), transparent 62%),
+    radial-gradient(110% 130% at 100% 100%, var(--leaf-a100), transparent 62%),
     var(--panel);
 }
 
@@ -712,14 +712,14 @@ body[data-screen="app"] .flow--placement .flow-top { justify-content: flex-start
 
 .demo-status:empty { display: none; }
 .demo-code::-webkit-scrollbar { width: 6px; height: 6px; }
-.demo-code::-webkit-scrollbar-thumb { background: #4b3c2d; border-radius: var(--r-pill); }
+.demo-code::-webkit-scrollbar-thumb { background: var(--c-4b3c2d); border-radius: var(--r-pill); }
 .demo-code::-webkit-scrollbar-track { background: transparent; }
 
 .demo-code .demo-line { border-radius: 3px; }
 .demo-code .demo-line.is-waiting { visibility: hidden; }
 
 .demo-code .demo-line.is-active {
-  background: rgba(246, 172, 60, 0.15);
+  background: var(--amber-a150);
   box-shadow: inset 2px 0 0 var(--accent);
   color: var(--ink);
 }
@@ -735,7 +735,7 @@ body[data-screen="app"] .flow--placement .flow-top { justify-content: flex-start
   animation: caret 1s steps(2, start) infinite;
 }
 
-.demo-code.is-written { box-shadow: inset 0 0 0 1px rgba(85, 189, 140, 0.1); }
+.demo-code.is-written { box-shadow: inset 0 0 0 1px var(--leaf-a100); }
 
 .demo-code.is-run .demo-line {
   animation: demoLineRun 900ms ease both;
@@ -744,7 +744,7 @@ body[data-screen="app"] .flow--placement .flow-top { justify-content: flex-start
 
 @keyframes demoLineRun {
   0% { background: transparent; box-shadow: none; }
-  22% { background: rgba(85, 189, 140, 0.2); box-shadow: inset 2px 0 0 var(--leaf); }
+  22% { background: var(--leaf-a200); box-shadow: inset 2px 0 0 var(--leaf); }
   100% { background: transparent; box-shadow: none; }
 }
 
@@ -763,7 +763,7 @@ body[data-screen="app"] .flow--placement .flow-top { justify-content: flex-start
   width: 74%;
   height: 12px;
   border-radius: var(--r-pill);
-  background: linear-gradient(90deg, rgba(246, 172, 60, 0.16), rgba(85, 189, 140, 0.2), rgba(246, 172, 60, 0.16));
+  background: linear-gradient(90deg, var(--accent-wash), var(--leaf-a200), var(--accent-wash));
   background-size: 200% 100%;
   animation: demoShimmer 1.7s linear infinite;
 }
@@ -787,14 +787,14 @@ body[data-screen="app"] .flow--placement .flow-top { justify-content: flex-start
 .join-panel {
   border-color: var(--line-2);
   background:
-    radial-gradient(110% 80% at 50% -10%, rgba(246, 172, 60, 0.09), transparent 58%),
-    radial-gradient(90% 75% at 100% 100%, rgba(85, 189, 140, 0.11), transparent 66%),
+    radial-gradient(110% 80% at 50% -10%, var(--amber-a090), transparent 58%),
+    radial-gradient(90% 75% at 100% 100%, var(--leaf-a110), transparent 66%),
     var(--panel);
 }
 
 .flow-notice {
-  border-color: rgba(85, 189, 140, 0.36);
-  background: rgba(85, 189, 140, 0.1);
+  border-color: var(--leaf-a360);
+  background: var(--leaf-a100);
   color: var(--leaf-2);
 }
 .flow-notice b { color: var(--ink); }
@@ -803,49 +803,49 @@ body[data-screen="app"] .flow--placement .flow-top { justify-content: flex-start
 
 .flow-back:hover {
   color: var(--leaf-2);
-  background: rgba(85, 189, 140, 0.1);
+  background: var(--leaf-a100);
 }
 
 .flow-switch a {
   color: var(--leaf-2);
-  border-bottom-color: rgba(85, 189, 140, 0.42);
+  border-bottom-color: var(--leaf-a420);
 }
-.flow-switch a:hover { color: #baf2d4; border-color: var(--leaf-2); }
+.flow-switch a:hover { color: var(--c-baf2d4); border-color: var(--leaf-2); }
 
 .email-chip-change { color: var(--leaf-2); }
-.email-chip-change:hover { color: #baf2d4; background: rgba(85, 189, 140, 0.12); }
+.email-chip-change:hover { color: var(--c-baf2d4); background: var(--leaf-a120); }
 
 .join-steps i.done { background: var(--leaf); }
 .join-steps i.on { background: var(--accent); }
 
 .join-back {
-  border-color: rgba(85, 189, 140, 0.4);
-  background: rgba(85, 189, 140, 0.07);
+  border-color: var(--leaf-a400);
+  background: var(--leaf-a070);
   color: var(--leaf-2);
 }
 .join-back:hover {
-  border-color: rgba(134, 220, 176, 0.7);
-  background: rgba(85, 189, 140, 0.15);
-  color: #baf2d4;
+  border-color: var(--leaf-2-a700);
+  background: var(--leaf-a150);
+  color: var(--c-baf2d4);
 }
 
 .field.is-good input {
   border-color: var(--leaf);
-  box-shadow: 0 0 0 4px rgba(85, 189, 140, 0.14);
+  box-shadow: 0 0 0 4px var(--glow-leaf);
 }
 .field.is-good .field-note { color: var(--leaf-2); }
 
 .done-badge {
   background: linear-gradient(180deg, var(--leaf-2), var(--leaf));
   color: var(--on-leaf);
-  box-shadow: 0 6px 0 var(--leaf-deep), 0 0 0 9px rgba(85, 189, 140, 0.12);
+  box-shadow: 0 6px 0 var(--leaf-deep), 0 0 0 9px var(--leaf-a120);
 }
 
 .choice-card:nth-child(even) {
-  border-color: rgba(85, 189, 140, 0.34);
+  border-color: var(--leaf-a340);
 }
 .choice-card:nth-child(even):hover {
-  border-color: rgba(134, 220, 176, 0.75);
+  border-color: var(--scan-2);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -884,9 +884,9 @@ body[data-screen="app"] .flow--placement .flow-top { justify-content: flex-start
   padding: clamp(22px, 5vw, 48px);
   overflow-y: auto;
   background:
-    radial-gradient(54% 48% at 50% 22%, rgba(85, 189, 140, 0.24), transparent 68%),
-    radial-gradient(40% 40% at 84% 84%, rgba(246, 172, 60, 0.18), transparent 72%),
-    radial-gradient(36% 36% at 12% 16%, rgba(85, 189, 140, 0.12), transparent 72%),
+    radial-gradient(54% 48% at 50% 22%, var(--leaf-a240), transparent 68%),
+    radial-gradient(40% 40% at 84% 84%, var(--amber-a180), transparent 72%),
+    radial-gradient(36% 36% at 12% 16%, var(--leaf-a120), transparent 72%),
     var(--bg-deep);
   animation: fadeIn 200ms ease both;
 }
@@ -894,18 +894,18 @@ body[data-screen="app"] .flow--placement .flow-top { justify-content: flex-start
   width: min(560px, 100%);
   margin: auto;
   padding: clamp(30px, 5vw, 48px) clamp(20px, 4vw, 40px);
-  border: 2px solid rgba(85, 189, 140, 0.48);
+  border: 2px solid var(--leaf-a480);
   border-radius: var(--r4);
   background:
-    radial-gradient(110% 120% at 50% -12%, rgba(85, 189, 140, 0.18), transparent 60%),
+    radial-gradient(110% 120% at 50% -12%, var(--leaf-a180), transparent 60%),
     var(--panel);
-  box-shadow: 0 38px 96px -44px rgba(85, 189, 140, 0.55), 0 2px 0 #080605;
+  box-shadow: 0 38px 96px -44px var(--leaf-a550), 0 2px 0 var(--c-080605);
   animation: cardPop 520ms var(--ease-spring) both;
 }
 .join-done-screen .done-badge {
   width: 112px;
   height: 112px;
-  box-shadow: 0 7px 0 var(--leaf-deep), 0 0 0 10px rgba(85, 189, 140, 0.12), 0 0 46px 2px rgba(85, 189, 140, 0.36);
+  box-shadow: 0 7px 0 var(--leaf-deep), 0 0 0 10px var(--leaf-a120), 0 0 46px 2px var(--leaf-a360);
 }
 .join-done-screen .done-badge svg { width: 54px; height: 54px; }
 .done-kicker { margin: 0; font-size: var(--fs-sm); font-weight: 800; color: var(--leaf-2); }

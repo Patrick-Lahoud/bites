@@ -1,12 +1,12 @@
 // The You (account) tab. Loaded only when the account screen opens.
 
-import { CATEGORIES } from "../course-meta.js?v=210";
-import { currentAccount, signOut, deleteOwnAccount } from "../auth.js?v=210";
-import { localProgress, purgeLocalData } from "../sync.js?v=210";
-import { APP_BUILD } from "../brand.js?v=210";
-import { replayTour } from "../tour.js?v=210";
-import { playSound, primeSound } from "../sound.js?v=210";
-import { initConsentControls } from "../consent.js?v=210";
+import { CATEGORIES } from "../course-meta.js?v=211";
+import { currentAccount, signOut, deleteOwnAccount } from "../auth.js?v=211";
+import { localProgress, purgeLocalData } from "../sync.js?v=211";
+import { APP_BUILD } from "../brand.js?v=211";
+import { replayTour } from "../tour.js?v=211";
+import { playSound, primeSound } from "../sound.js?v=211";
+import { initConsentControls } from "../consent.js?v=211";
 import {
   view,
   state,
@@ -18,7 +18,7 @@ import {
   setActive,
   isCurrent,
   esc
-} from "../app.js?v=210";
+} from "../app.js?v=211";
 
 // Seven small bars, one per day.
 function weekRow() {
