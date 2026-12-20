@@ -20311,6 +20311,397 @@ export const LOGIC_CASES = {
    }
   ]
  },
+ "fastnp:6": {
+  "cases": [
+   {
+    "set": {
+     "start": 2,
+     "step": 2
+    },
+    "expect": "shape: (3, 3)\nsize: 9\nsum: 90\nnew shape: (9, 1)\nbad reshape refused\n",
+    "label": "start two with step two"
+   },
+   {
+    "set": {
+     "start": 0,
+     "step": 1
+    },
+    "expect": "shape: (3, 3)\nsize: 9\nsum: 36\nnew shape: (9, 1)\nbad reshape refused\n",
+    "label": "start zero with step one"
+   },
+   {
+    "set": {
+     "start": 3,
+     "step": 3
+    },
+    "expect": "shape: (3, 3)\nsize: 9\nsum: 135\nnew shape: (9, 1)\nbad reshape refused\n",
+    "label": "start three with step three"
+   }
+  ]
+ },
+ "fastnp:12": {
+  "cases": [
+   {
+    "set": {
+     "start": 2,
+     "step": 2,
+     "row_values": [
+      1,
+      2,
+      3
+     ],
+     "col_values": [
+      [
+       0
+      ],
+      [
+       10
+      ]
+     ]
+    },
+    "expect": "shape: (2, 3)\nvalues:\n[[ 3  6  9]\n [19 22 25]]\nrow sums: [18 66]\ncolumn means: [11. 14. 17.]\ncentred:\n[[-8. -8. -8.]\n [ 8.  8.  8.]]\n",
+    "label": "new grid with a small row and column"
+   },
+   {
+    "set": {
+     "start": 0,
+     "step": 1,
+     "row_values": [
+      5,
+      5,
+      5
+     ],
+     "col_values": [
+      [
+       -1
+      ],
+      [
+       -2
+      ]
+     ]
+    },
+    "expect": "shape: (2, 3)\nvalues:\n[[4 5 6]\n [6 7 8]]\nrow sums: [15 21]\ncolumn means: [5. 6. 7.]\ncentred:\n[[-1. -1. -1.]\n [ 1.  1.  1.]]\n",
+    "label": "flat row with negative column values"
+   }
+  ]
+ },
+ "fastnp:18": {
+  "cases": [
+   {
+    "set": {
+     "score_values": [
+      5,
+      9,
+      12,
+      3,
+      15,
+      10
+     ],
+     "threshold": 9
+    },
+    "expect": "sum: 54 mean: 9.0\nmin: 3 max: 15\nargmax: 4\npassing: [ 9 12 15 10]\npassing count: 4\ncleaned: [ 0  9 12  0 15 10]\nmean shape with keepdims: (1,)\n",
+    "label": "lower threshold with a tie at the mark"
+   },
+   {
+    "set": {
+     "score_values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "threshold": 4
+    },
+    "expect": "sum: 21 mean: 3.5\nmin: 1 max: 6\nargmax: 5\npassing: [4 5 6]\npassing count: 3\ncleaned: [0 0 0 4 5 6]\nmean shape with keepdims: (1,)\n",
+    "label": "small scores with threshold four"
+   }
+  ]
+ },
+ "fastnp:20": {
+  "cases": [
+   {
+    "set": {
+     "name_values": [
+      "eve",
+      "fay",
+      "gil",
+      "hal"
+     ],
+     "score_values": [
+      55,
+      99,
+      72,
+      88
+     ],
+     "top_n": 2
+    },
+    "expect": "top names: ['fay' 'hal']\ntop scores: [99 88]\n",
+    "label": "new names with the top two"
+   },
+   {
+    "set": {
+     "name_values": [
+      "ivy",
+      "jon",
+      "kim",
+      "lee"
+     ],
+     "score_values": [
+      90,
+      60,
+      85,
+      70
+     ],
+     "top_n": 1
+    },
+    "expect": "top names: ['ivy']\ntop scores: [90]\n",
+    "label": "new names with only the top one"
+   }
+  ]
+ },
+ "fastnp:24": {
+  "cases": [
+   {
+    "set": {
+     "name_values": [
+      "eve",
+      "fay",
+      "gil",
+      "hal"
+     ],
+     "score_values": [
+      55,
+      99,
+      72,
+      88
+     ],
+     "id_values": [
+      10,
+      20,
+      30,
+      40
+     ]
+    },
+    "expect": "top names: ['fay' 'hal']\ntop scores: [99 88]\ntable shape: (4, 2)\n[[10 55]\n [20 99]\n [30 72]\n [40 88]]\nvstack shape: (2, 4)\nhstack: [10 20 55 99]\nscores after edit: [ 55 100  72  88]\npart is a view: True\n",
+    "label": "new names and scores with larger ids"
+   },
+   {
+    "set": {
+     "name_values": [
+      "ivy",
+      "jon",
+      "kim",
+      "lee"
+     ],
+     "score_values": [
+      90,
+      60,
+      85,
+      70
+     ],
+     "id_values": [
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    "expect": "top names: ['ivy' 'kim']\ntop scores: [90 85]\ntable shape: (4, 2)\n[[ 5 90]\n [ 6 60]\n [ 7 85]\n [ 8 70]]\nvstack shape: (2, 4)\nhstack: [ 5  6 90 60]\nscores after edit: [ 90 100  85  70]\npart is a view: True\n",
+    "label": "another order with a rising top score"
+   }
+  ]
+ },
+ "fastnp:30": {
+  "cases": [
+   {
+    "set": {
+     "raw_values": [
+      5,
+      1,
+      8,
+      3,
+      6
+     ],
+     "nan_index1": 0,
+     "nan_index2": 4,
+     "clean_first": 2,
+     "choices": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "seed": 11
+    },
+    "expect": "clean: [2. 8. 3.]\nraw has nan: True\nnanmean: 4.0\nnanmin: 1.0\ndraw: [1 1 4]\nsame draw: True\n",
+    "label": "gaps at the ends with a new seed"
+   },
+   {
+    "set": {
+     "raw_values": [
+      7,
+      2,
+      6,
+      1,
+      9
+     ],
+     "nan_index1": 2,
+     "nan_index2": 3,
+     "clean_first": 0.5,
+     "choices": [
+      100,
+      200,
+      300,
+      400,
+      500
+     ],
+     "seed": 3
+    },
+    "expect": "clean: [0.5 2.  9. ]\nraw has nan: True\nnanmean: 6.0\nnanmin: 2.0\ndraw: [500 100 100]\nsame draw: True\n",
+    "label": "two middle gaps with larger choices"
+   }
+  ]
+ },
+ "fastnp:31": {
+  "cases": [
+   {
+    "set": {
+     "n": 400000,
+     "ratio_limit": 1000000000
+    },
+    "expect": "same total: True\nloop / array time ratio: under 10\narray is faster: True\n",
+    "label": "four hundred thousand values with a very high limit"
+   },
+   {
+    "set": {
+     "n": 800000,
+     "ratio_limit": 0
+    },
+    "expect": "same total: True\nloop / array time ratio: 10+\narray is faster: True\n",
+    "label": "eight hundred thousand values with a zero limit"
+   }
+  ]
+ },
+ "fastnp:35": {
+  "cases": [
+   {
+    "set": {
+     "table_values": [
+      [
+       2,
+       4
+      ],
+      [
+       6,
+       8
+      ],
+      [
+       10,
+       12
+      ]
+     ]
+    },
+    "expect": "shape: (3, 2)\ncolumn sums of centred: [0. 0.]\nrow means of centred: [-4.  0.  4.]\nbiggest row mean index: 2\n",
+    "label": "even rows with wider gaps"
+   },
+   {
+    "set": {
+     "table_values": [
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       5,
+       5
+      ]
+     ]
+    },
+    "expect": "shape: (3, 2)\ncolumn sums of centred: [-4.4408921e-16  0.0000000e+00]\nrow means of centred: [-1.66666667 -0.66666667  2.33333333]\nbiggest row mean index: 2\n",
+    "label": "mixed rows with equal ends"
+   }
+  ]
+ },
+ "fastnp:40": {
+  "cases": [
+   {
+    "set": {
+     "gaps": [
+      [
+       0,
+       0
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "choices": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "seed": 11
+    },
+    "expect": "shape: (4, 3)\nndim: 2\nmissing: 2\nfixed: 2 left: 0\ncolumn means: [5.33333333 3.         8.        ]\ncentred column sums: [0. 0. 0.]\nscores: [5.11 5.33 4.   7.33]\nsorted scores: [7.33 5.33 5.11 4.  ]\ntop two rows: [3 1]\ntop two scores: [7.33 5.33]\npositive scores: [5.11 5.33 4.   7.33] count: 4\ndraw: [1 1]\n",
+    "label": "gaps at other corners with a new seed"
+   },
+   {
+    "set": {
+     "table_values": [
+      [
+       5,
+       1,
+       3
+      ],
+      [
+       2,
+       8,
+       4
+      ],
+      [
+       7,
+       6,
+       2
+      ],
+      [
+       1,
+       3,
+       9
+      ]
+     ],
+     "gaps": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "choices": [
+      100,
+      200,
+      300,
+      400
+     ],
+     "seed": 3
+    },
+    "expect": "shape: (4, 3)\nndim: 2\nmissing: 2\nfixed: 2 left: 0\ncolumn means: [4.66666667 4.5        4.66666667]\ncentred column sums: [-0.  0. -0.]\nscores: [3.   4.89 5.   5.56]\nsorted scores: [5.56 5.   4.89 3.  ]\ntop two rows: [3 2]\ntop two scores: [5.56 5.  ]\npositive scores: [3.   4.89 5.   5.56] count: 4\ndraw: [400 100]\n",
+    "label": "new table with two other gaps"
+   }
+  ]
+ },
  "features:25": {
   "cases": [
    {

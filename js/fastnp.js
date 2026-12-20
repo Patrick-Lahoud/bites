@@ -153,13 +153,13 @@ export const FASTNP_ITEMS = [
     "kind": "challenge",
     "title": "your own arange grid",
     "intro": "No new words. Pick your own start and step, reshape to a 3 by 3 grid and catch a bad reshape.",
-    "task": "Pick a start and a step so {{fn:np.arange}} makes nine numbers, then reshape {{v:steps}} to {{s:\"(3, 3)\"}}. Print the shape, size and sum of {{v:steps}} with short labels. Reshape {{v:steps}} to {{s:\"(-1, 1)\"}} and print the new shape with a label. Then try to reshape it to {{s:\"(4, 2)\"}}, catch the {{fn:ValueError}} and print {{s:\"bad reshape refused\"}}.",
-    "expected": "",
+    "task": "Set {{v:start}} = {{n:1}} and {{v:step}} = {{n:1}} so {{fn:np.arange}} makes nine numbers from start to start + 9 * step. Reshape {{v:steps}} to {{s:\"(3, 3)\"}}. Print {{s:\"shape:\"}} with steps.shape, {{s:\"size:\"}} with steps.size and {{s:\"sum:\"}} with steps.sum(). Reshape {{v:steps}} to {{s:\"(-1, 1)\"}} and print {{s:\"new shape:\"}} with its shape. Then try to reshape it to {{s:\"(4, 2)\"}}, catch the {{fn:ValueError}} and print {{s:\"bad reshape refused\"}}. Output: {{out:shape: (3, 3)\\nsize: 9\\nsum: 45\\nnew shape: (9, 1)\\nbad reshape refused}}",
+    "expected": "shape: (3, 3)\nsize: 9\nsum: 45\nnew shape: (9, 1)\nbad reshape refused",
     "require": {
-      "re": /(?=[\s\S]*np\.arange\s*\()(?=[\s\S]*reshape\s*\(\s*3\s*,\s*3\s*\))(?=[\s\S]*\.shape)(?=[\s\S]*\.size)(?=[\s\S]*\.sum\s*\(\s*\))(?=[\s\S]*reshape\s*\(\s*-1\s*,\s*1\s*\))(?=[\s\S]*except\s+ValueError)(?=[\s\S]*print\s*\()/,
-      "message": "Use np.arange for nine numbers, reshape to (3, 3) and (-1, 1), catch ValueError from the bad reshape, and print the shape, size, sum and refusal."
+      "re": /(?=[\s\S]*\bstart\s*=)(?=[\s\S]*\bstep\s*=)(?=[\s\S]*np\.arange\s*\()(?=[\s\S]*reshape\s*\(\s*3\s*,\s*3\s*\))(?=[\s\S]*\.shape)(?=[\s\S]*\.size)(?=[\s\S]*\.sum\s*\()(?=[\s\S]*reshape\s*\(\s*-1\s*,\s*1\s*\))(?=[\s\S]*except\s+ValueError)(?=[\s\S]*print\s*\()/,
+      "message": "Set start and step, make steps with np.arange, reshape to (3, 3) and (-1, 1), catch ValueError from the bad reshape, and print the shape, size, sum, new shape and refusal."
     },
-    "open": true
+    "hint": "Use the named values and the requested logic, then print the shown lines."
   },
   {
     "id": 7,
@@ -311,13 +311,13 @@ export const FASTNP_ITEMS = [
     "kind": "challenge",
     "title": "your own broadcast grid",
     "intro": "No new words. Broadcast a row and a column over your own 2 by 3 grid and centre it.",
-    "task": "Make a 2 by 3 grid called {{v:base}} with your own numbers using {{fn:np.arange}}. Pick three numbers for {{v:row}} = {{fn:np.array}}(...) and two numbers for {{v:col}} = {{fn:np.array}}([[...], [...]]) shaped 2 by 1. Set {{v:shifted}} = {{v:base}} + {{v:row}} + {{v:col}}, print its shape and values, then print its row sums with {{fn:sum}} and {{v:axis}}={{n:1}}. Subtract the column means with {{fn:mean}} and {{v:axis}}={{n:0}} to make {{v:centred}}, print the column means and print {{v:centred}}.",
-    "expected": "",
+    "task": "Set {{v:start}} = {{n:1}}, {{v:step}} = {{n:1}}, {{v:row_values}} = [{{n:10}}, {{n:20}}, {{n:30}}] and {{v:col_values}} = [[{{n:100}}], [{{n:200}}]]. Make base with {{fn:np.arange}}(start, start + 6 * step, step) reshaped to {{s:\"(2, 3)\"}}, row = {{fn:np.array}}(row_values) and col = {{fn:np.array}}(col_values). Set shifted = base + row + col. Print {{s:\"shape:\"}} with shifted.shape, {{s:\"values:\"}} with shifted, {{s:\"row sums:\"}} with shifted.sum(axis=1), {{s:\"column means:\"}} with shifted.mean(axis=0) and {{s:\"centred:\"}} with shifted minus the column means. Output: {{out:shape: (2, 3)\\nvalues:\\n[[111 122 133]\\n [214 225 236]]\\nrow sums: [366 675]\\ncolumn means: [162.5 173.5 184.5]\\ncentred:\\n[[-51.5 -51.5 -51.5]\\n [ 51.5  51.5  51.5]]}}",
+    "expected": "shape: (2, 3)\nvalues:\n[[111 122 133]\n [214 225 236]]\nrow sums: [366 675]\ncolumn means: [162.5 173.5 184.5]\ncentred:\n[[-51.5 -51.5 -51.5]\n [ 51.5  51.5  51.5]]",
     "require": {
-      "re": /(?=[\s\S]*np\.arange\s*\()(?=[\s\S]*reshape\s*\(\s*2\s*,\s*3\s*\))(?=[\s\S]*sum\s*\(\s*axis\s*=\s*1\s*\))(?=[\s\S]*mean\s*\(\s*axis\s*=\s*0\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Make a 2 by 3 grid from arange, broadcast a row and a column, sum rows with axis=1 and subtract column means with axis=0, then print the results."
+      "re": /(?=[\s\S]*\bstart\s*=)(?=[\s\S]*\bstep\s*=)(?=[\s\S]*\brow_values\s*=)(?=[\s\S]*\bcol_values\s*=)(?=[\s\S]*np\.arange\s*\()(?=[\s\S]*reshape\s*\(\s*2\s*,\s*3\s*\))(?=[\s\S]*np\.array\s*\()(?=[\s\S]*sum\s*\(\s*axis\s*=\s*1\s*\))(?=[\s\S]*mean\s*\(\s*axis\s*=\s*0\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Make a 2 by 3 grid from arange, broadcast the row and the column, sum the rows with axis=1 and subtract the column means with axis=0, then print the results."
     },
-    "open": true
+    "hint": "Use the named values and the requested logic, then print the shown lines."
   },
   {
     "id": 13,
@@ -470,13 +470,13 @@ export const FASTNP_ITEMS = [
     "kind": "challenge",
     "title": "your scores, mask and fill",
     "intro": "No new words. Pick your own six scores, set a passing mark and clean low values.",
-    "task": "Pick six whole numbers for {{v:scores}} = {{fn:np.array}}([...]). Print the sum and the mean rounded to two places on one line, then the min and max on one line, then the argmax, each with a short label. Make {{v:passing}} for scores at or above a threshold you choose and print the passing values and their count. Replace scores below your threshold with {{n:0}} using {{fn:np.where}}, print the result, then print the shape of the mean with {{v:keepdims}} set to {{s:\"True\"}}.",
-    "expected": "",
+    "task": "Set {{v:score_values}} = [{{n:8}}, {{n:14}}, {{n:6}}, {{n:20}}, {{n:11}}, {{n:17}}], {{v:threshold}} = {{n:10}} and {{v:keepdims}} = {{s:\"True\"}}. Make scores with {{fn:np.array}}(score_values). Print {{s:\"sum:\"}} and the mean rounded to two places on one line, then {{s:\"min:\"}} and max on one line, then {{s:\"argmax:\"}}. Make passing = scores >= threshold and print the passing values and their count. Replace scores below threshold with {{n:0}} using {{fn:np.where}} and print the result, then print the shape of the mean with keepdims set to keepdims. Output: {{out:sum: 76 mean: 12.67\\nmin: 6 max: 20\\nargmax: 3\\npassing: [14 20 11 17]\\npassing count: 4\\ncleaned: [ 0 14  0 20 11 17]\\nmean shape with keepdims: (1,)}}",
+    "expected": "sum: 76 mean: 12.67\nmin: 6 max: 20\nargmax: 3\npassing: [14 20 11 17]\npassing count: 4\ncleaned: [ 0 14  0 20 11 17]\nmean shape with keepdims: (1,)",
     "require": {
-      "re": /(?=[\s\S]*np\.array\s*\()(?=[\s\S]*np\.where\s*\()(?=[\s\S]*keepdims\s*=\s*True)(?=[\s\S]*\.mean\s*\()(?=[\s\S]*\.argmax\s*\(\s*\))(?=[\s\S]*print\s*\()/,
+      "re": /(?=[\s\S]*\bscore_values\s*=)(?=[\s\S]*\bthreshold\s*=)(?=[\s\S]*\bkeepdims\s*=)(?=[\s\S]*np\.array\s*\()(?=[\s\S]*np\.where\s*\()(?=[\s\S]*keepdims\s*=\s*keepdims)(?=[\s\S]*\.mean\s*\()(?=[\s\S]*\.argmax\s*\(\s*\))(?=[\s\S]*\.sum\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Use a passing mask, np.where to replace low scores, mean(keepdims=True), and print the sum, mean, min, max, argmax and passing values."
     },
-    "open": true
+    "hint": "Use the named values and the requested logic, then print the shown lines."
   },
   {
     "id": 19,
@@ -528,14 +528,13 @@ export const FASTNP_ITEMS = [
       "tip": "The reversed order puts the highest score first. top2 holds two indices. Using those same indices on names and scores keeps each name with its score.",
       "output": "top order: [1 3]\ntop names: ['ben' 'dee']\ntop scores: [95 88]"
     },
-    "task": "Make your own arrays of four names and four scores. Use {{fn:np.argsort}} with reversing to pick the top three, then print your top names and top scores.",
-    "expected": "",
-    "hint": "For example, names = [\"amy\", \"bob\", \"cal\", \"dan\"] and scores = [70, 90, 60, 85], then order = np.argsort(scores)[::-1][:3] and print names[order] and scores[order].",
+    "task": "Set {{v:name_values}} = [{{s:\"amy\"}}, {{s:\"bob\"}}, {{s:\"cal\"}}, {{s:\"dan\"}}], {{v:score_values}} = [{{n:70}}, {{n:90}}, {{n:60}}, {{n:85}}] and {{v:top_n}} = {{n:3}}. Make names and scores with {{fn:np.array}}. Use {{fn:np.argsort}} with reversing to pick the top names and top scores, then print {{s:\"top names:\"}} and {{s:\"top scores:\"}}. Output: {{out:top names: ['bob' 'dan' 'amy']\\ntop scores: [90 85 70]}}",
+    "expected": "top names: ['bob' 'dan' 'amy']\ntop scores: [90 85 70]",
+    "hint": "Use the named values and the requested logic, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*np\.argsort\s*\()(?=[\s\S]*\[::-1\])(?=[\s\S]*print\s*\()/,
-      "message": "Sort the scores from high to low with argsort and reversing, take the first three indices and print your top names and scores."
-    },
-    "open": true
+      "re": /(?=[\s\S]*\bname_values\s*=)(?=[\s\S]*\bscore_values\s*=)(?=[\s\S]*\btop_n\s*=)(?=[\s\S]*np\.array\s*\()(?=[\s\S]*np\.argsort\s*\()(?=[\s\S]*\[::-1\])(?=[\s\S]*print\s*\()/,
+      "message": "Sort the scores from high to low with argsort and reversing, take the top names and scores and print them."
+    }
   },
   {
     "id": 21,
@@ -629,13 +628,13 @@ export const FASTNP_ITEMS = [
     "kind": "challenge",
     "title": "your names, argsort and stacks",
     "intro": "No new words. Rank your own names and scores, stack arrays and edit a slice view.",
-    "task": "Pick four names for {{v:names}} = {{fn:np.array}}([...]) and four scores for {{v:scores}} = {{fn:np.array}}([...]). Sort with {{fn:np.argsort}} from high to low and print the top two names and top two scores with labels. Build {{v:table}} from ids {{fn:np.array}}([1, 2, 3, 4]) beside {{v:scores}} with {{fn:np.column_stack}}, print its shape and values, print the shape of {{fn:np.vstack}} of names above names, and print {{fn:np.hstack}} of the first two ids and first two scores. Make {{v:part}} the slice of {{v:scores}} from index {{n:1}} up to {{n:3}}, set its first value to {{n:100}}, print {{v:scores}} and whether {{v:part}} is a view of it.",
-    "expected": "",
+    "task": "Set {{v:name_values}} = [{{s:\"ada\"}}, {{s:\"ben\"}}, {{s:\"cam\"}}, {{s:\"dee\"}}], {{v:score_values}} = [{{n:81}}, {{n:95}}, {{n:74}}, {{n:88}}] and {{v:id_values}} = [{{n:1}}, {{n:2}}, {{n:3}}, {{n:4}}]. Make names, scores and ids with {{fn:np.array}}. Sort with {{fn:np.argsort}} from high to low and print the top two names and top two scores with labels {{s:\"top names:\"}} and {{s:\"top scores:\"}}. Build table from ids beside scores with {{fn:np.column_stack}}, print {{s:\"table shape:\"}} and values, print the shape of {{fn:np.vstack}} of names above names with label {{s:\"vstack shape:\"}}, and print {{fn:np.hstack}} of the first two ids and first two scores with label {{s:\"hstack:\"}}. Make part the slice of scores from index {{n:1}} up to {{n:3}}, set its first value to {{n:100}}, print {{s:\"scores after edit:\"}} with scores and {{s:\"part is a view:\"}} with whether part is a view of scores. Output: {{out:top names: ['ben' 'dee']\\ntop scores: [95 88]\\ntable shape: (4, 2)\\n[[ 1 81]\\n [ 2 95]\\n [ 3 74]\\n [ 4 88]]\\nvstack shape: (2, 4)\\nhstack: [ 1  2 81 95]\\nscores after edit: [ 81 100  74  88]\\npart is a view: true}}",
+    "expected": "top names: ['ben' 'dee']\ntop scores: [95 88]\ntable shape: (4, 2)\n[[ 1 81]\n [ 2 95]\n [ 3 74]\n [ 4 88]]\nvstack shape: (2, 4)\nhstack: [ 1  2 81 95]\nscores after edit: [ 81 100  74  88]\npart is a view: true",
     "require": {
-      "re": /(?=[\s\S]*argsort\s*\()(?=[\s\S]*column_stack\s*\()(?=[\s\S]*vstack\s*\()(?=[\s\S]*hstack\s*\()(?=[\s\S]*\[::-1\])(?=[\s\S]*\.copy\s*\(\s*\)|\[[^\]]*\]\s*=\s*100)(?=[\s\S]*print\s*\()/,
+      "re": /(?=[\s\S]*\bname_values\s*=)(?=[\s\S]*\bscore_values\s*=)(?=[\s\S]*\bid_values\s*=)(?=[\s\S]*np\.argsort\s*\()(?=[\s\S]*\[::-1\])(?=[\s\S]*np\.column_stack\s*\()(?=[\s\S]*np\.vstack\s*\()(?=[\s\S]*np\.hstack\s*\()(?=[\s\S]*\.base\b)(?=[\s\S]*print\s*\()/,
       "message": "Rank with argsort, stack with column_stack, vstack and hstack, then slice and edit the view and print the results."
     },
-    "open": true
+    "hint": "Use the named values and the requested logic, then print the shown lines."
   },
   {
     "id": 25,
@@ -787,13 +786,13 @@ export const FASTNP_ITEMS = [
     "kind": "challenge",
     "title": "your nans and seeded draw",
     "intro": "No new words. Pick an array with NaN cells, copy clean values and repeat a seeded draw.",
-    "task": "Make {{v:raw}} = {{fn:np.array}}([...]) with at least two {{fn:np.nan}} values and numbers you choose. Copy the values that are not NaN into {{v:clean}} with {{fn:copy}} and set its first value to a number of your choice. Print {{v:clean}} with a label, print whether {{v:raw}} still has NaN, and print the NaN-safe mean and minimum of {{v:raw}}. Pick a short list of numbers and a seed of your choice; draw three values from your list with {{fn:np.random.default_rng}}, print the draw, then repeat with the same seed and print whether the draws match.",
-    "expected": "",
+    "task": "Set {{v:raw_values}} = [{{n:4.0}}, {{n:0.0}}, {{n:9.0}}, {{n:0.0}}, {{n:2.0}}], {{v:nan_index1}} = {{n:1}}, {{v:nan_index2}} = {{n:3}}, {{v:clean_first}} = {{n:1.0}}, {{v:choices}} = [{{n:10}}, {{n:20}}, {{n:30}}, {{n:40}}, {{n:50}}] and {{v:seed}} = {{n:7}}. Make raw = {{fn:np.array}}(raw_values, dtype=float) and set raw[nan_index1] and raw[nan_index2] to {{fn:np.nan}}. Copy the values that are not NaN into clean with {{fn:copy}} and set its first value to clean_first. Print {{s:\"clean:\"}} with clean, print whether raw still has NaN with label {{s:\"raw has nan:\"}}, and print the NaN-safe mean and minimum of raw with labels {{s:\"nanmean:\"}} and {{s:\"nanmin:\"}}. Draw three values from choices with {{fn:np.random.default_rng}} and seed, print {{s:\"draw:\"}} with the draw, then repeat with the same seed and print {{s:\"same draw:\"}} with whether the draws match. Output: {{out:clean: [1. 9. 2.]\\nraw has nan: true\\nnanmean: 5.0\\nnanmin: 2.0\\ndraw: [50 40 40]\\nsame draw: true}}",
+    "expected": "clean: [1. 9. 2.]\nraw has nan: true\nnanmean: 5.0\nnanmin: 2.0\ndraw: [50 40 40]\nsame draw: true",
     "require": {
-      "re": /(?=[\s\S]*np\.array\s*\()(?=[\s\S]*\.copy\s*\(\s*\))(?=[\s\S]*np\.nanmean\s*\()(?=[\s\S]*np\.nanmin\s*\()(?=[\s\S]*default_rng\s*\()(?=[\s\S]*print\s*\()/,
+      "re": /(?=[\s\S]*\braw_values\s*=)(?=[\s\S]*\bnan_index1\s*=)(?=[\s\S]*\bnan_index2\s*=)(?=[\s\S]*\bclean_first\s*=)(?=[\s\S]*\bchoices\s*=)(?=[\s\S]*\bseed\s*=)(?=[\s\S]*\.copy\s*\(\s*\))(?=[\s\S]*np\.nanmean\s*\()(?=[\s\S]*np\.nanmin\s*\()(?=[\s\S]*default_rng\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Copy the clean values with .copy(), keep NaN in raw, print nanmean and nanmin, and draw with default_rng."
     },
-    "open": true
+    "hint": "Use the named values and the requested logic, then print the shown lines."
   },
   {
     "id": 31,
@@ -816,11 +815,11 @@ export const FASTNP_ITEMS = [
       "tip": "Both ways give the same total. The array finishes far faster, so the loop / array time ratio is over 10. The printed bucket stays steady even when exact seconds move.",
       "output": "same total: True\nloop / array time ratio: 10+\narray is faster: True"
     },
-    "task": "Time a Python loop that adds the values from {{n:1}} to {{n:500000}} against one array sum on the same values. Print whether both totals match, the ratio bucket and whether the array is faster. Use {{s:\"10+\"}} when the loop takes more than {{n:10}} times longer, otherwise {{s:\"under 10\"}}: {{out:same total: true\\nloop / array time ratio: 10+\\narray is faster: true}}",
+    "task": "Set {{v:n}} = {{n:500000}} and {{v:ratio_limit}} = {{n:10}} and time a Python loop that adds the squares of the values from {{n:1}} to n against one array sum on the same values. Print whether both totals match, the ratio bucket and whether the array is faster. Use {{s:\"10+\"}} when the loop takes more than ratio_limit times longer, otherwise {{s:\"under 10\"}}. Output: {{out:same total: true\\nloop / array time ratio: 10+\\narray is faster: true}}",
     "expected": "same total: true\nloop / array time ratio: 10+\narray is faster: true",
-    "hint": "Use time.perf_counter() around each block. Both totals match, the ratio bucket is 10+, and the array is faster.",
+    "hint": "Use the named values and the requested logic, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*perf_counter\s*\()(?=[\s\S]*np\.arange\s*\()(?=[\s\S]*\.sum\s*\(\s*\))(?=[\s\S]*for\s+\w+\s+in\s+)(?=[\s\S]*print\s*\()/,
+      "re": /(?=[\s\S]*\bn\s*=\s*\d+)(?=[\s\S]*\bratio_limit\s*=\s*\d+)(?=[\s\S]*time\.perf_counter\s*\()(?=[\s\S]*for\s+\w+\s+in\s+)(?=[\s\S]*\.sum\s*\(\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Time a Python loop and the array sum with perf_counter, compare totals, print the ratio bucket and speed check."
     }
   },
@@ -932,15 +931,14 @@ export const FASTNP_ITEMS = [
       "tip": "Centring with axis 0 column means makes each column sum zero. The row means are -3, 0 and 3, so the biggest row mean is at index 2.",
       "output": "shape: (3, 3)\ncolumn sums of centered table: [0. 0. 0.]\nrow means of centered table: [-3.  0.  3.]\nbiggest row mean index: 2"
     },
-    "task": "Make {{v:table}} with three rows and two numbers of your choice. Subtract its column means to get {{v:centred}}, then print its shape, the column sums of {{v:centred}}, its row means and the index of the biggest row mean.",
-    "expected": "",
+    "task": "Set {{v:table_values}} = [[{{n:1.0}}, {{n:2.0}}], [{{n:4.0}}, {{n:5.0}}], [{{n:7.0}}, {{n:8.0}}]]. Make table with {{fn:np.array}}(table_values), three rows with two numbers each. Subtract its column means to get centred, then print {{s:\"shape:\"}} with table.shape, {{s:\"column sums of centred:\"}} with centred.sum(axis=0), {{s:\"row means of centred:\"}} with centred.mean(axis=1) and {{s:\"biggest row mean index:\"}} with the index of the biggest row mean. Output: {{out:shape: (3, 2)\\ncolumn sums of centred: [0. 0.]\\nrow means of centred: [-3.  0.  3.]\\nbiggest row mean index: 2}}",
+    "expected": "shape: (3, 2)\ncolumn sums of centred: [0. 0.]\nrow means of centred: [-3.  0.  3.]\nbiggest row mean index: 2",
     "require": {
-      "re": /(?=[\s\S]*np\.array\s*\()(?=[\s\S]*\.mean\s*\(\s*axis\s*=\s*0\s*\))(?=[\s\S]*-\s*[^\n]*mean)(?=[\s\S]*sum\s*\(\s*axis\s*=\s*0\s*\))(?=[\s\S]*mean\s*\(\s*axis\s*=\s*1\s*\))(?=[\s\S]*argmax\s*\(\s*\))(?=[\s\S]*print\s*\()/,
+      "re": /(?=[\s\S]*\btable_values\s*=)(?=[\s\S]*np\.array\s*\()(?=[\s\S]*mean\s*\(\s*axis\s*=\s*0\s*\))(?=[\s\S]*sum\s*\(\s*axis\s*=\s*0\s*\))(?=[\s\S]*mean\s*\(\s*axis\s*=\s*1\s*\))(?=[\s\S]*argmax\s*\(\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Centre each column by subtracting its mean, then print centered.sum(axis=0), centered.mean(axis=1) and centered.mean(axis=1).argmax()."
     },
-    "hint": "Pick numbers you like. Centre each column by subtracting its mean, then print centered.sum(axis=0), centered.mean(axis=1) and centered.mean(axis=1).argmax().",
-    "intro": "Pick your own small table, centre it, then summarise its rows and columns.",
-    "open": true
+    "hint": "Use the named values and the requested logic, then print the shown lines.",
+    "intro": "Pick your own small table, centre it, then summarise its rows and columns."
   },
   {
     "id": 36,
@@ -1046,12 +1044,12 @@ export const FASTNP_ITEMS = [
     "kind": "exit",
     "title": "your gappy grid summary",
     "intro": "No new words. Pick a grid with NaN cells, fill the gaps, score the rows and draw from a seed.",
-    "task": "Make your own 4 by 3 table called {{v:table}} with a few {{fn:np.nan}} cells and numbers you choose. Print its shape and ndim. Count the missing cells, fill them with the column means from {{fn:np.nanmean}} using {{fn:np.where}}, print how many you fixed and how many are left, print the clean column means and the centred column sums after centring. Average each row into {{v:scores}} rounded to two places and print the scores. Sort with {{fn:np.argsort}} from high to low, print the sorted scores, the top two row indices, the top two scores and the positive scores with their count. Draw two values from a list you choose with {{fn:np.random.default_rng}} and a seed you choose, and print them.",
-    "expected": "",
+    "task": "Set {{v:table_values}} = [[{{n:4.0}}, {{n:2.0}}, {{n:8.0}}], [{{n:6.0}}, {{n:0.0}}, {{n:10.0}}], [{{n:2.0}}, {{n:4.0}}, {{n:6.0}}], [{{n:8.0}}, {{n:6.0}}, {{n:4.0}}]], {{v:gaps}} = [[{{n:1}}, {{n:1}}], [{{n:2}}, {{n:2}}]], {{v:choices}} = [{{n:10}}, {{n:20}}, {{n:30}}, {{n:40}}] and {{v:seed}} = {{n:7}}. Make table = {{fn:np.array}}(table_values, dtype=float) and set each cell in gaps to {{fn:np.nan}}. Print {{s:\"shape:\"}} and {{s:\"ndim:\"}}. Count the missing cells, fill them with the column means from {{fn:np.nanmean}} using {{fn:np.where}}, print {{s:\"missing:\"}}, then how many you fixed and how many are left. Print the clean column means with label {{s:\"column means:\"}} and the centred column sums after centring with label {{s:\"centred column sums:\"}}. Average each row into scores rounded to two places and print them with label {{s:\"scores:\"}}. Sort with {{fn:np.argsort}} from high to low, print the sorted scores, the top two row indices, the top two scores and the positive scores with their count. Draw two values from choices with {{fn:np.random.default_rng}} and seed, and print them with label {{s:\"draw:\"}}. Output: {{out:shape: (4, 3)\\nndim: 2\\nmissing: 2\\nfixed: 2 left: 0\\ncolumn means: [5.         4.         7.33333333]\\ncentred column sums: [0. 0. 0.]\\nscores: [4.67 6.67 4.44 6.  ]\\nsorted scores: [6.67 6.   4.67 4.44]\\ntop two rows: [1 3]\\ntop two scores: [6.67 6.  ]\\npositive scores: [4.67 6.67 4.44 6.  ] count: 4\\ndraw: [40 30]}}",
+    "expected": "shape: (4, 3)\nndim: 2\nmissing: 2\nfixed: 2 left: 0\ncolumn means: [5.         4.         7.33333333]\ncentred column sums: [0. 0. 0.]\nscores: [4.67 6.67 4.44 6.  ]\nsorted scores: [6.67 6.   4.67 4.44]\ntop two rows: [1 3]\ntop two scores: [6.67 6.  ]\npositive scores: [4.67 6.67 4.44 6.  ] count: 4\ndraw: [40 30]",
     "require": {
-      "re": /(?=[\s\S]*np\.nanmean\s*\()(?=[\s\S]*np\.where\s*\()(?=[\s\S]*argsort\s*\()(?=[\s\S]*default_rng\s*\()(?=[\s\S]*\.mean\s*\(\s*axis\s*=\s*1\s*\))(?=[\s\S]*print\s*\()/,
+      "re": /(?=[\s\S]*\btable_values\s*=)(?=[\s\S]*\bgaps\s*=)(?=[\s\S]*\bchoices\s*=)(?=[\s\S]*\bseed\s*=)(?=[\s\S]*np\.nanmean\s*\()(?=[\s\S]*np\.where\s*\()(?=[\s\S]*np\.argsort\s*\()(?=[\s\S]*default_rng\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Fill gaps with nanmean and where, centre and score rows, sort with argsort, then draw with default_rng and print the summary."
     },
-    "open": true
+    "hint": "Use the named values and the requested logic, then print the shown lines."
   }
 ];
