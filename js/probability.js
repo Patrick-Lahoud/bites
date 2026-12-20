@@ -155,13 +155,13 @@ export const PROB_ITEMS = [
     "kind": "challenge",
     "title": "menu chance and picks",
     "intro": "Pick a small menu and some seeds to find a chance and make three random picks.",
-    "task": "Make {{v:menu}} as a list of at least six food or drink names, with one item repeated. Print the chance of one repeated item from {{v:menu}} using {{fn:menu.count}} and {{fn:len}} after a label like {{s:\"chance:\"}}. Then make three separate generators with {{fn:np.random.default_rng}} using seeds you pick, and print one pick from a list you choose, one coin result from {{s:\"heads\"}} and {{s:\"tails\"}}, and one die result from {{n:1}} to {{n:6}}, after the labels {{s:\"pick:\"}}, {{s:\"coin:\"}} and {{s:\"die:\"}}.",
-    "expected": "",
+    "task": "Set {{v:menu}} = [{{s:\"tea\"}}, {{s:\"coffee\"}}, {{s:\"tea\"}}, {{s:\"water\"}}, {{s:\"tea\"}}, {{s:\"juice\"}}] and {{v:chance_item}} = {{s:\"tea\"}}. Print the rounded chance of {{v:chance_item}} from {{v:menu}} with {{fn:menu.count}} and {{fn:len}} after {{s:\"chance:\"}}. Set {{v:colours}} = [{{s:\"scarlet\"}}, {{s:\"green\"}}, {{s:\"teal\"}}], {{v:seed_pick}} = {{n:4}}, {{v:seed_coin}} = {{n:5}} and {{v:seed_die}} = {{n:6}}. Make separate generators with {{fn:np.random.default_rng}} for those seeds and print one colour pick after {{s:\"pick:\"}}, one coin from {{s:\"heads\"}} and {{s:\"tails\"}} after {{s:\"coin:\"}}, and one die from {{n:1}} to {{n:6}} after {{s:\"die:\"}}: {{out:chance: 0.5\\npick: teal\\ncoin: tails\\ndie: 3}}.",
+    "expected": "chance: 0.5\npick: teal\ncoin: tails\ndie: 3",
     "require": {
-      "re": /(?=[\s\S]*\bmenu\s*=\s*\[)(?=[\s\S]*menu\.count\s*\(\s*["'][^"']+["']\s*\))(?=[\s\S]*len\s*\(\s*menu\s*\))(?=[\s\S]*default_rng\s*\()(?=[\s\S]*\.choice\s*\(\s*\[)(?=[\s\S]*print\s*\()/,
-      "message": "Use .count() for the chance and .choice() with default_rng() for the three picks."
+      "re": /(?=[\s\S]*\bmenu\s*=\s*\[)(?=[\s\S]*\bchance_item\s*=\s*["'])(?=[\s\S]*menu\.count\s*\(\s*chance_item\s*\))(?=[\s\S]*len\s*\(\s*menu\s*\))(?=[\s\S]*\bcolours\s*=\s*\[)(?=[\s\S]*\bseed_pick\s*=\s*\d)(?=[\s\S]*\bseed_coin\s*=\s*\d)(?=[\s\S]*\bseed_die\s*=\s*\d)(?=[\s\S]*default_rng\s*\(\s*seed_pick\s*\))(?=[\s\S]*\.choice\s*\(\s*colours\s*\))(?=[\s\S]*default_rng\s*\(\s*seed_coin\s*\))(?=[\s\S]*default_rng\s*\(\s*seed_die\s*\))(?=[\s\S]*round\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Use menu.count and len for the chance, then default_rng with each seed and .choice for the three picks."
     },
-    "open": true
+    "hint": "Set menu, chance_item, colours and the three seeds, print round(menu.count(chance_item) / len(menu), 3), then use default_rng with each seed and choice for the pick, coin and die."
   },
   {
     "id": 7,
@@ -300,12 +300,12 @@ export const PROB_ITEMS = [
       "tip": "random() returns a NumPy array of decimals. round(3) keeps three decimals for a tidy print.",
       "output": "numbers: [0.625 0.897 0.776]\ncount: 3"
     },
-    "task": "Make {{v:rng}} with {{fn:np.random.default_rng}} and seed {{n:9}}. Get {{v:numbers}} with {{fn:rng.random}} for {{n:2}} decimals. Print the numbers rounded to {{n:3}} decimals and the count:\n{{out:numbers: [0.87 0.287]\\ncount: 2}}.",
+    "task": "Set {{v:seed}} = {{n:9}}, {{v:count}} = {{n:2}} and {{v:places}} = {{n:3}}. Make {{v:rng}} with {{fn:np.random.default_rng}} using {{v:seed}}. Get {{v:numbers}} with {{fn:rng.random}} for {{v:count}} decimals. Print {{v:numbers}} rounded to {{v:places}} decimals and the count: {{out:numbers: [0.87 0.287]\\ncount: 2}}.",
     "expected": "numbers: [0.87 0.287]\ncount: 2",
-    "hint": "Make the generator with seed 9, call rng.random(2), then print numbers.round(3) and len(numbers) with labels.",
+    "hint": "Set seed, count and places, make rng with default_rng(seed), set numbers = rng.random(count), then print numbers.round(places) and len(numbers).",
     "require": {
-      "re": /(?=[\s\S]*default_rng\s*\(\s*9\s*\))(?=[\s\S]*\bnumbers\s*=\s*rng\.random\s*\(\s*2\s*\))(?=[\s\S]*numbers\.round\s*\(\s*3\s*\))(?=[\s\S]*len\s*\(\s*numbers\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Get random decimals with rng.random(2)."
+      "re": /(?=[\s\S]*\bseed\s*=\s*\d)(?=[\s\S]*\bcount\s*=\s*\d)(?=[\s\S]*\bplaces\s*=\s*\d)(?=[\s\S]*default_rng\s*\(\s*seed\s*\))(?=[\s\S]*\bnumbers\s*=\s*rng\.random\s*\(\s*count\s*\))(?=[\s\S]*numbers\.round\s*\(\s*places\s*\))(?=[\s\S]*len\s*\(\s*numbers\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Get random decimals with rng.random(count) and round with numbers.round(places)."
     }
   },
   {
@@ -313,13 +313,13 @@ export const PROB_ITEMS = [
     "kind": "challenge",
     "title": "one generator three draws",
     "intro": "Pick a seed and sizes, then use one generator for dice, coins and decimals in a row.",
-    "task": "Make {{v:rng}} with {{fn:np.random.default_rng}} using a seed you pick. From this one generator: roll {{v:dice}} from {{n:1}} to {{n:6}} with a size you choose (at least {{n:200}}) and print the number of a face you choose; flip {{v:coins}} from {{s:\"heads\"}} and {{s:\"tails\"}} with a size you choose (at least {{n:200}}) and print the head share; draw {{n:3}} decimals with {{fn:rng.random}} and print them rounded to {{n:3}} decimals. Put a short label before each printed value.",
-    "expected": "",
+    "task": "Set {{v:seed}} = {{n:12}}, {{v:dice_size}} = {{n:240}}, {{v:face}} = {{n:6}}, {{v:coin_size}} = {{n:300}}, {{v:decimal_count}} = {{n:3}} and {{v:places}} = {{n:3}}. Make one {{v:rng}} with {{fn:np.random.default_rng}} using {{v:seed}}. From that generator roll {{v:dice}} from {{n:1}} to {{n:6}} with size {{v:dice_size}}, flip {{v:coins}} from {{s:\"heads\"}} and {{s:\"tails\"}} with size {{v:coin_size}}, and draw {{v:decimals}} with {{fn:rng.random}} for {{v:decimal_count}} values. Print the count of {{v:face}} after {{s:\"face count:\"}}, the head share rounded to {{n:3}} decimals after {{s:\"heads share:\"}}, and the decimals rounded to {{v:places}} decimals after {{s:\"decimals:\"}}: {{out:face count: 47\\nheads share: 0.503\\ndecimals: [0.995 0.791 0.828]}}.",
+    "expected": "face count: 47\nheads share: 0.503\ndecimals: [0.995 0.791 0.828]",
     "require": {
-      "re": /(?=[\s\S]*default_rng\s*\()(?=[\s\S]*\bdice\s*=\s*rng\.choice)(?=[\s\S]*size\s*=\s*\d{3,})(?=[\s\S]*\bcoins\s*=\s*rng\.choice)(?=[\s\S]*size\s*=\s*\d{3,})(?=[\s\S]*rng\.random\s*\(\s*3\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Use .choice() for dice and coins, rng.random(3) for the decimals, and default_rng() for the generator."
+      "re": /(?=[\s\S]*\bseed\s*=\s*\d)(?=[\s\S]*\bdice_size\s*=\s*\d)(?=[\s\S]*\bface\s*=\s*\d)(?=[\s\S]*\bcoin_size\s*=\s*\d)(?=[\s\S]*\bdecimal_count\s*=\s*\d)(?=[\s\S]*default_rng\s*\(\s*seed\s*\))(?=[\s\S]*\bdice\s*=\s*rng\.choice\s*\([^)]*size\s*=\s*dice_size)(?=[\s\S]*\bcoins\s*=\s*rng\.choice\s*\([^)]*size\s*=\s*coin_size)(?=[\s\S]*rng\.random\s*\(\s*decimal_count\s*\))(?=[\s\S]*round\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Use .choice() for dice and coins, rng.random for the decimals, and default_rng(seed) for the one generator."
     },
-    "open": true
+    "hint": "Set the seed, sizes, face, decimal_count and places, use one generator for dice and coins with .choice and for decimals with rng.random, then print the three lines."
   },
   {
     "id": 13,
@@ -342,12 +342,12 @@ export const PROB_ITEMS = [
       "tip": "Same seed, same answer, every time you run it. That is why every demo in this unit uses a fixed seed.",
       "output": "a: [0.625 0.897 0.776]\nb: [0.625 0.897 0.776]\nsame: True\nc: [0.327 0.987 0.319]"
     },
-    "task": "Make {{v:a}} with {{fn:np.random.default_rng}} seed {{n:12}} and {{fn:rng.random}} for {{n:2}} decimals, and {{v:b}} from a second generator with seed {{n:12}}. Make {{v:c}} from a generator with seed {{n:13}}. Print a, b, whether a and b are the same with {{fn:np.allclose}}, and c, all numbers rounded to {{n:3}} decimals:\n{{out:a: [0.251 0.947]\\nb: [0.251 0.947]\\nsame: true\\nc: [0.865 0.855]}}.",
+    "task": "Set {{v:seed_a}} = {{n:12}}, {{v:seed_b}} = {{n:12}}, {{v:seed_c}} = {{n:13}}, {{v:count}} = {{n:2}} and {{v:places}} = {{n:3}}. Make {{v:a}} from a generator with {{v:seed_a}} and {{fn:rng.random}} for {{v:count}} values, {{v:b}} from a second generator with {{v:seed_b}}, and {{v:c}} from a generator with {{v:seed_c}}. Print {{v:a}}, {{v:b}}, whether {{v:a}} and {{v:b}} are the same with {{fn:np.allclose}}, and {{v:c}}, all rounded to {{v:places}} decimals: {{out:a: [0.251 0.947]\\nb: [0.251 0.947]\\nsame: true\\nc: [0.865 0.855]}}.",
     "expected": "a: [0.251 0.947]\nb: [0.251 0.947]\nsame: true\nc: [0.865 0.855]",
-    "hint": "Use seed 12 for both a and b, seed 13 for c, draw 2 decimals from each, and compare a and b with np.allclose.",
+    "hint": "Set the three seeds, count and places, draw a, b and c with default_rng(seed).random(count), compare a and b with np.allclose, and print them rounded to places.",
     "require": {
-      "re": /(?=[\s\S]*default_rng\s*\(\s*12\s*\))(?=[\s\S]*default_rng\s*\(\s*13\s*\))(?=[\s\S]*\.random\s*\(\s*2\s*\))(?=[\s\S]*np\.allclose\s*\(\s*a\s*,\s*b\s*\))(?=[\s\S]*a\.round\s*\(\s*3\s*\))(?=[\s\S]*c\.round\s*\(\s*3\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Compare the draws with np.allclose(a, b)."
+      "re": /(?=[\s\S]*\bseed_a\s*=\s*\d)(?=[\s\S]*\bseed_b\s*=\s*\d)(?=[\s\S]*\bseed_c\s*=\s*\d)(?=[\s\S]*\bcount\s*=\s*\d)(?=[\s\S]*\bplaces\s*=\s*\d)(?=[\s\S]*default_rng\s*\(\s*seed_a\s*\)\.random\s*\(\s*count\s*\))(?=[\s\S]*default_rng\s*\(\s*seed_b\s*\)\.random\s*\(\s*count\s*\))(?=[\s\S]*default_rng\s*\(\s*seed_c\s*\)\.random\s*\(\s*count\s*\))(?=[\s\S]*np\.allclose\s*\(\s*a\s*,\s*b\s*\))(?=[\s\S]*a\.round\s*\(\s*places\s*\))(?=[\s\S]*c\.round\s*\(\s*places\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Compare the draws with np.allclose(a, b) and round a, b and c."
     }
   },
   {
@@ -471,13 +471,13 @@ export const PROB_ITEMS = [
     "kind": "challenge",
     "title": "ferry replay and two events",
     "intro": "Replay one seeded draw, work out two sixes, then choose the overlapping ticket counts in your own bag.",
-    "task": "Make {{v:first}} with {{fn:np.random.default_rng}} using a seed you pick and draw {{n:3}} values with {{fn:rng.random}}. Make {{v:second}} with a second generator using the same seed and draw {{n:3}} values again. Print whether the draws match with {{fn:np.allclose}} after {{s:\"same with seed:\"}}. Print the chance of two sixes rounded to {{n:3}} decimals after {{s:\"two sixes:\"}}. Then make your own bag of {{n:20}} tickets: pick how many are blue, how many are star and how many are both, and print the rounded chance of blue or star after {{s:\"blue or star:\"}} and the same chance as a fraction after {{s:\"as a fraction:\"}}.",
-    "expected": "",
+    "task": "Set {{v:seed}} = {{n:7}}, {{v:draw_count}} = {{n:3}}, {{v:bag_size}} = {{n:20}}, {{v:blue}} = {{n:10}}, {{v:star}} = {{n:8}} and {{v:both}} = {{n:3}}. Make {{v:first}} with {{fn:np.random.default_rng}} using {{v:seed}} and draw {{v:draw_count}} values with {{fn:rng.random}}. Make {{v:second}} with a second generator using the same {{v:seed}} and draw {{v:draw_count}} values again. Print whether the draws match with {{fn:np.allclose}} after {{s:\"same with seed:\"}}, the chance of two sixes rounded to {{n:3}} decimals after {{s:\"two sixes:\"}}, the rounded chance of blue or star after {{s:\"blue or star:\"}}, and the same chance as a fraction after {{s:\"as a fraction:\"}}: {{out:same with seed: true\\ntwo sixes: 0.167\\nblue or star: 0.75\\nas a fraction: 15/20}}.",
+    "expected": "same with seed: true\ntwo sixes: 0.167\nblue or star: 0.75\nas a fraction: 15/20",
     "require": {
-      "re": /(?=[\s\S]*default_rng\s*\()(?=[\s\S]*np\.allclose\s*\()(?=[\s\S]*1\s*\/\s*6)(?=[\s\S]*\/\s*20)/,
-      "message": "Use two generators with the same seed, np.allclose(), 1/6 for two sixes and a share of 20 tickets."
+      "re": /(?=[\s\S]*\bseed\s*=\s*\d)(?=[\s\S]*\bdraw_count\s*=\s*\d)(?=[\s\S]*\bbag_size\s*=\s*\d)(?=[\s\S]*\bblue\s*=\s*\d)(?=[\s\S]*\bstar\s*=\s*\d)(?=[\s\S]*\bboth\s*=\s*\d)(?=[\s\S]*default_rng\s*\(\s*seed\s*\))(?=[\s\S]*np\.allclose\s*\(\s*first\s*,\s*second\s*\))(?=[\s\S]*1\s*\/\s*6)(?=[\s\S]*bag_size)(?=[\s\S]*print\s*\()/,
+      "message": "Use two generators with the same seed, np.allclose(), 1/6 for two sixes and a share of the bag."
     },
-    "open": true
+    "hint": "Make two generators with the same seed, compare the draws with np.allclose, print round(1 / 6, 3), compute (blue + star - both) / bag_size, round it, and print the fraction."
   },
   {
     "id": 19,
@@ -587,15 +587,14 @@ export const PROB_ITEMS = [
       "tip": "The expected value can be a number that never shows up on one play. It is the long-run average per play.",
       "output": "expected: 7.0\nchances sum to: 1.0"
     },
-    "task": "Choose your own three values and three chances that add to {{n:1}}. Print your values and chances, check that the chances sum to {{n:1}}, multiply each value by its chance, and print the expected value.",
-    "expected": "",
-    "hint": "Pick values and chances you like, for example 10, 20, 30 with 0.2, 0.5, 0.3. Check sum(chances).",
+    "task": "Set {{v:values}} = [{{n:10}}, {{n:20}}, {{n:30}}] and {{v:chances}} = [{{n:0.2}}, {{n:0.5}}, {{n:0.3}}]. Print {{v:values}} after {{s:\"values:\"}} and {{v:chances}} after {{s:\"chances:\"}}, check that {{v:chances}} sum to {{n:1}} after {{s:\"chances sum to 1:\"}}, multiply each value by its chance, and print the expected value after {{s:\"expected:\"}}: {{out:values: [10, 20, 30]\\nchances: [0.2, 0.5, 0.3]\\nchances sum to 1: true\\nexpected: 21.0}}.",
+    "expected": "values: [10, 20, 30]\nchances: [0.2, 0.5, 0.3]\nchances sum to 1: true\nexpected: 21.0",
+    "hint": "Set values and chances, print the lists and sum(chances) == 1, add value * chance for each pair, then print the expected value.",
     "intro": "Pick your own values and chances and find the expected value.",
     "require": {
-      "re": /(?=[\s\S]*sum\s*\()(?=[\s\S]*\*)(?=[\s\S]*print\s*\()/,
+      "re": /(?=[\s\S]*\bvalues\s*=\s*\[)(?=[\s\S]*\bchances\s*=\s*\[)(?=[\s\S]*sum\s*\(\s*chances\s*\))(?=[\s\S]*\*)(?=[\s\S]*print\s*\()/,
       "message": "Check the chance sum, the products and the expected value."
-    },
-    "open": true
+    }
   },
   {
     "id": 23,
@@ -618,12 +617,12 @@ export const PROB_ITEMS = [
       "tip": "The simulated mean is close to 7 but not always exactly 7. A thousand or more trials make it steadier.",
       "output": "simulated mean: 7.07\nexpected by hand: 7.0"
     },
-    "task": "Make {{v:rng}} with {{fn:np.random.default_rng}} and seed {{n:8}}. Use {{v:tokens}} as [{{n:5}}, {{n:15}}, {{n:25}}] and {{v:probs}} as [{{n:0.4}}, {{n:0.4}}, {{n:0.2}}]. Simulate {{v:plays}} with {{fn:rng.choice}} for size {{n:10000}} and pass the chances with the keyword {{s:\"p\"}}. Print the simulated mean rounded to {{n:3}} decimals and the by-hand expected value:\n{{out:simulated mean: 13.104\\nexpected by hand: 13.0}}.",
+    "task": "Set {{v:seed}} = {{n:8}}, {{v:tokens}} = [{{n:5}}, {{n:15}}, {{n:25}}], {{v:probs}} = [{{n:0.4}}, {{n:0.4}}, {{n:0.2}}], {{v:plays_size}} = {{n:10000}} and {{v:places}} = {{n:3}}. Make {{v:rng}} with {{fn:np.random.default_rng}} using {{v:seed}}. Simulate {{v:plays}} with {{fn:rng.choice}} on {{v:tokens}} for size {{v:plays_size}} and pass the chances with {{s:\"p\"}} set to {{v:probs}}. Print the simulated mean rounded to {{v:places}} decimals and the by-hand expected value: {{out:simulated mean: 13.104\\nexpected by hand: 13.0}}.",
     "expected": "simulated mean: 13.104\nexpected by hand: 13.0",
-    "hint": "Simulate 10,000 plays with seed 8 and p=probs, then print round(plays.mean(), 3) and 13.0 with labels.",
+    "hint": "Set seed, tokens, probs, plays_size and places, simulate plays with rng.choice(tokens, size=plays_size, p=probs), add token * chance for the hand value, then print both lines.",
     "require": {
-      "re": /(?=[\s\S]*default_rng\s*\(\s*8\s*\))(?=[\s\S]*\btokens\s*=\s*\[\s*5\s*,\s*15\s*,\s*25\s*\])(?=[\s\S]*\bprobs\s*=\s*\[\s*0\.4\s*,\s*0\.4\s*,\s*0\.2\s*\])(?=[\s\S]*\bplays\s*=\s*rng\.choice\s*\(\s*tokens\s*,\s*size\s*=\s*10000\s*,\s*p\s*=\s*probs\s*\))(?=[\s\S]*plays\.mean\s*\(\s*\))(?=[\s\S]*13\.0)(?=[\s\S]*print\s*\()/,
-      "message": "Pass the chances to choice with p=probs."
+      "re": /(?=[\s\S]*\bseed\s*=\s*\d)(?=[\s\S]*\btokens\s*=\s*\[)(?=[\s\S]*\bprobs\s*=\s*\[)(?=[\s\S]*\bplays_size\s*=\s*\d)(?=[\s\S]*\bplaces\s*=\s*\d)(?=[\s\S]*default_rng\s*\(\s*seed\s*\))(?=[\s\S]*\bplays\s*=\s*rng\.choice\s*\(\s*tokens\s*,\s*size\s*=\s*plays_size\s*,\s*p\s*=\s*probs\s*\))(?=[\s\S]*plays\.mean\s*\(\s*\))(?=[\s\S]*round\s*\()(?=[\s\S]*\*)(?=[\s\S]*print\s*\()/,
+      "message": "Pass the chances to choice with p=probs and print the mean and hand value."
     }
   },
   {
@@ -631,13 +630,13 @@ export const PROB_ITEMS = [
     "kind": "challenge",
     "title": "renewal table and prize draw",
     "intro": "Pick your own chances to build a renewal table, then choose prizes and simulate a draw.",
-    "task": "Make {{v:rng}} with {{fn:np.random.default_rng}} using a seed you pick. Choose {{v:member}} for {{n:240}} people from [{{s:\"yes\"}}, {{s:\"no\"}}] with chances you pick that add to {{n:1}}. Use {{fn:np.where}} to make {{v:renewed}}: members renew with a chance you pick and others renew with another chance you pick. Make {{v:df}} with columns {{s:\"member\"}} and {{s:\"renewed\"}}, print the table from {{fn:pd.crosstab}}, then print the rounded renewal chance for members, for non-members and their rounded gap. Next pick your own three prizes and three chances that add to {{n:1}}. Print the by-hand expected value, simulate {{n:6000}} plays with {{fn:rng.choice}} and {{s:\"p\"}} set to {{v:probs}}, print the rounded simulated mean under {{s:\"simulated:\"}} and whether it is within {{n:0.15}} of the hand value as {{s:\"near hand:\"}}.",
-    "expected": "",
+    "task": "Set {{v:seed}} = {{n:12}}, {{v:people}} = {{n:240}}, {{v:member_chance}} = {{n:0.7}}, {{v:renew_yes}} = {{n:0.8}}, {{v:renew_no}} = {{n:0.3}}, {{v:prizes}} = [{{n:0}}, {{n:10}}, {{n:20}}], {{v:probs}} = [{{n:0.5}}, {{n:0.3}}, {{n:0.2}}], {{v:plays_size}} = {{n:6000}} and {{v:near_margin}} = {{n:0.15}}. Make {{v:rng}} with {{fn:np.random.default_rng}} using {{v:seed}}. Choose {{v:member}} for {{v:people}} people from [{{s:\"yes\"}}, {{s:\"no\"}}] with chances {{v:member_chance}} and one minus it. Use {{fn:np.where}} to make {{v:renewed}}: members renew with chance {{v:renew_yes}} and others with chance {{v:renew_no}}. Make {{v:df}} with columns {{s:\"member\"}} and {{s:\"renewed\"}} and print the table from {{fn:pd.crosstab}}. Print the rounded renewal chance for members, for non-members and their gap. Then compute the by-hand expected value from {{v:prizes}} and {{v:probs}}, simulate {{v:plays_size}} plays with {{fn:rng.choice}} and {{s:\"p\"}} set to {{v:probs}}, and print the rounded expected value, the rounded simulated mean and whether it is within {{v:near_margin}} of the hand value: {{out:renewed false true\\nmember\\nno 55 23\\nyes 29 133\\nmembers renew: 0.821\\nnon-members renew: 0.295\\ngap: 0.526\\nexpected: 7.0\\nsimulated: 6.973\\nnear hand: true}}.",
+    "expected": "renewed false true\nmember\nno 55 23\nyes 29 133\nmembers renew: 0.821\nnon-members renew: 0.295\ngap: 0.526\nexpected: 7.0\nsimulated: 6.973\nnear hand: true",
     "require": {
-      "re": /(?=[\s\S]*pd\.crosstab\s*\()(?=[\s\S]*size\s*=\s*6000)(?=[\s\S]*p\s*=\s*probs)/,
-      "message": "Build the table with pd.crosstab, then simulate 6000 prize plays with size=6000 and p=probs."
+      "re": /(?=[\s\S]*\bseed\s*=\s*\d)(?=[\s\S]*\bpeople\s*=\s*\d)(?=[\s\S]*\bmember_chance\s*=\s*\d)(?=[\s\S]*\brenew_yes\s*=\s*\d)(?=[\s\S]*\brenew_no\s*=\s*\d)(?=[\s\S]*\bprizes\s*=\s*\[)(?=[\s\S]*\bprobs\s*=\s*\[)(?=[\s\S]*\bplays_size\s*=\s*\d)(?=[\s\S]*\bnear_margin\s*=\s*\d)(?=[\s\S]*pd\.crosstab\s*\()(?=[\s\S]*np\.where\s*\()(?=[\s\S]*rng\.choice\s*\(\s*prizes\s*,\s*size\s*=\s*plays_size\s*,\s*p\s*=\s*probs\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Build the table with pd.crosstab, then simulate prize plays with size=plays_size and p=probs."
     },
-    "open": true
+    "hint": "Set all inputs, make member and renewed with np.where, build df, print pd.crosstab, filter member groups for the renewal chances and gap, compute the hand expected value from prizes and probs, simulate plays with p=probs, then print both means and the near check."
   },
   {
     "id": 25,
@@ -660,12 +659,12 @@ export const PROB_ITEMS = [
       "tip": "This is the whole simulation pattern: draw trials, count the event, divide by the number of trials. The share lands near 0.3.",
       "output": "late days: 307\ntrials: 1000\nlate share: 0.307"
     },
-    "task": "Make {{v:rng}} with seed {{n:11}} and {{v:trials}} from {{fn:rng.random}} for {{n:1000}} days, comparing each number with {{n:0.25}} for a late day. Count the late days and print the count, total trials and rounded share:\n{{out:late days: 261\\ntrials: 1000\\nlate share: 0.261}}.",
+    "task": "Set {{v:seed}} = {{n:11}}, {{v:count}} = {{n:1000}}, {{v:chance}} = {{n:0.25}} and {{v:places}} = {{n:3}}. Make {{v:rng}} with {{fn:np.random.default_rng}} using {{v:seed}} and set {{v:trials}} to {{fn:rng.random}} for {{v:count}} days, comparing each number with {{v:chance}} for a late day. Count the late days and print the count, total trials and rounded share: {{out:late days: 261\\ntrials: 1000\\nlate share: 0.261}}.",
     "expected": "late days: 261\ntrials: 1000\nlate share: 0.261",
-    "hint": "Draw 1000 decimals with seed 11, compare them with 0.25, sum the Trues, and print count, len(trials) and share rounded to 3 decimals.",
+    "hint": "Set seed, count, chance and places, draw trials = rng.random(count) < chance, sum the True values, then print the count, len(trials) and round(late / len(trials), places).",
     "require": {
-      "re": /(?=[\s\S]*default_rng\s*\(\s*11\s*\))(?=[\s\S]*\btrials\s*=\s*rng\.random\s*\(\s*1000\s*\)\s*<\s*0\.25)(?=[\s\S]*sum\s*\(\s*\))(?=[\s\S]*len\s*\(\s*trials\s*\))(?=[\s\S]*\/\s*len\s*\(\s*trials\s*\))(?=[\s\S]*round\s*\()(?=[\s\S]*print\s*\()/,
-      "message": "Divide the count by len(trials)."
+      "re": /(?=[\s\S]*\bseed\s*=\s*\d)(?=[\s\S]*\bcount\s*=\s*\d)(?=[\s\S]*\bchance\s*=\s*\d)(?=[\s\S]*\bplaces\s*=\s*\d)(?=[\s\S]*default_rng\s*\(\s*seed\s*\))(?=[\s\S]*rng\.random\s*\(\s*count\s*\)\s*<\s*chance)(?=[\s\S]*sum\s*\(\s*\))(?=[\s\S]*len\s*\(\s*trials\s*\))(?=[\s\S]*round\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Divide the late count by len(trials) and round to places."
     }
   },
   {
@@ -689,14 +688,13 @@ export const PROB_ITEMS = [
       "tip": "One test lands near 90 right, but it can be a few above or below. The chance is per question, not a guarantee for one test.",
       "output": "right: 92 of 100\nscore share: 0.92"
     },
-    "task": "Make {{v:rng}} with {{fn:np.random.default_rng}} and seed {{n:8}}. Choose your own number of questions and chance of a right answer, draw that many random numbers with {{fn:rng.random}}, and count the ones below your chance. Print the right count, the total questions and the score share.",
-    "expected": "",
-    "hint": "For example, draw 50 random numbers with seed 8, count values below 0.8, and print the count with the total and share.",
+    "task": "Set {{v:seed}} = {{n:8}}, {{v:question_count}} = {{n:100}}, {{v:chance}} = {{n:0.9}} and {{v:places}} = {{n:3}}. Make {{v:rng}} with {{fn:np.random.default_rng}} using {{v:seed}}. Draw {{v:question_count}} random numbers with {{fn:rng.random}}, compare each with {{v:chance}} for a right answer, and count the ones below {{v:chance}}. Print the right count, the total questions and the rounded score share: {{out:right: 93\nquestions: 100\nscore share: 0.93}}.",
+    "expected": "right: 93\nquestions: 100\nscore share: 0.93",
+    "hint": "Set seed, question_count, chance and places, draw answers = rng.random(question_count) < chance, sum the True values, then print the right count, len(answers) and the rounded share.",
     "require": {
-      "re": /(?=[\s\S]*default_rng\s*\(\s*8\s*\))(?=[\s\S]*rng\.random\s*\()(?=[\s\S]*<)(?=[\s\S]*sum\s*\(\s*\))(?=[\s\S]*len\s*\()(?=[\s\S]*print\s*\()/,
-      "message": "Simulate your test with rng.random() and print the result."
-    },
-    "open": true
+      "re": /(?=[\s\S]*\bseed\s*=\s*\d)(?=[\s\S]*\bquestion_count\s*=\s*\d)(?=[\s\S]*\bchance\s*=\s*\d)(?=[\s\S]*\bplaces\s*=\s*\d)(?=[\s\S]*default_rng\s*\(\s*seed\s*\))(?=[\s\S]*rng\.random\s*\(\s*question_count\s*\))(?=[\s\S]*<\s*chance)(?=[\s\S]*sum\s*\(\s*\))(?=[\s\S]*len\s*\()(?=[\s\S]*round\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Simulate your test with rng.random() and print the right count, total and share."
+    }
   },
   {
     "id": 27,
@@ -719,12 +717,12 @@ export const PROB_ITEMS = [
       "tip": "Many tries make the share steady. 10,000 tries at 90% land very close to 9000 right.",
       "output": "right: 8958\ntries: 10000\nshare: 0.896\nclose to 0.9: True"
     },
-    "task": "Make {{v:rng}} with seed {{n:9}} and {{v:tries}} from {{fn:rng.random}} for {{n:10000}} attempts, comparing each with {{n:0.75}}. Count the right tries and print the count, tries, rounded share, and whether the share is within {{n:0.01}} of {{n:0.75}}:\n{{out:right: 7500\\ntries: 10000\\nshare: 0.75\\nclose to 0.75: true}}.",
+    "task": "Set {{v:seed}} = {{n:9}}, {{v:count}} = {{n:10000}}, {{v:chance}} = {{n:0.75}}, {{v:window}} = {{n:0.01}} and {{v:places}} = {{n:3}}. Make {{v:rng}} with {{fn:np.random.default_rng}} using {{v:seed}} and set {{v:tries}} to {{fn:rng.random}} for {{v:count}} attempts, comparing each with {{v:chance}}. Count the right tries and print the count, tries, rounded share, and whether the share is within {{v:window}} of {{v:chance}}: {{out:right: 7500\ntries: 10000\nshare: 0.75\nclose to 0.75: true}}.",
     "expected": "right: 7500\ntries: 10000\nshare: 0.75\nclose to 0.75: true",
-    "hint": "Simulate 10,000 attempts with seed 9, count values below 0.75, then print count, len(tries), rounded share and the close check.",
+    "hint": "Set seed, count, chance, window and places, draw tries = rng.random(count) < chance, count the True values, print count, len(tries), rounded share and the close check with abs(share - chance) < window.",
     "require": {
-      "re": /(?=[\s\S]*default_rng\s*\(\s*9\s*\))(?=[\s\S]*\btries\s*=\s*rng\.random\s*\(\s*10000\s*\)\s*<\s*0\.75)(?=[\s\S]*sum\s*\(\s*\))(?=[\s\S]*len\s*\(\s*tries\s*\))(?=[\s\S]*abs\s*\([^)]*-\s*0\.75\s*\)\s*<\s*0\.01)(?=[\s\S]*print\s*\()/,
-      "message": "Use 10,000 tries with rng.random(10000)."
+      "re": /(?=[\s\S]*\bseed\s*=\s*\d)(?=[\s\S]*\bcount\s*=\s*\d)(?=[\s\S]*\bchance\s*=\s*\d)(?=[\s\S]*\bwindow\s*=\s*\d)(?=[\s\S]*\bplaces\s*=\s*\d)(?=[\s\S]*default_rng\s*\(\s*seed\s*\))(?=[\s\S]*rng\.random\s*\(\s*count\s*\)\s*<\s*chance)(?=[\s\S]*sum\s*\(\s*\))(?=[\s\S]*len\s*\(\s*tries\s*\))(?=[\s\S]*abs\s*\(\s*share\s*-\s*chance\s*\)\s*<\s*window)(?=[\s\S]*round\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Use rng.random(count) < chance and check abs(share - chance) < window."
     }
   },
   {
@@ -748,12 +746,12 @@ export const PROB_ITEMS = [
       "tip": "Noise is the gap between a sample result and the true value. More data means less noise, so the big sample sits closer.",
       "output": "population mean: 69.97\nsmall sample mean: 68.4\nbig sample mean: 69.9\nbig closer: True"
     },
-    "task": "Make {{v:rng}} with seed {{n:8}} and {{v:population}} with {{fn:rng.integers}} from {{n:50}} up to but not including {{n:111}}, size {{n:12000}}. Take {{v:small}} with size {{n:12}} and {{v:big}} with size {{n:800}} using {{fn:rng.choice}}. Set {{v:true_mean}} to the population mean. Print the population mean, small sample mean and big sample mean rounded to {{n:2}} decimals, and whether the big sample is closer:\n{{out:population mean: 80.27\\nsmall sample mean: 75.58\\nbig sample mean: 80.33\\nbig closer: true}}.",
+    "task": "Set {{v:seed}} = {{n:8}}, {{v:low}} = {{n:50}}, {{v:high}} = {{n:111}}, {{v:pop_size}} = {{n:12000}}, {{v:small_size}} = {{n:12}}, {{v:big_size}} = {{n:800}} and {{v:places}} = {{n:2}}. Make {{v:rng}} with {{fn:np.random.default_rng}} using {{v:seed}} and make {{v:population}} with {{fn:rng.integers}} from {{v:low}} up to but not including {{v:high}}, size {{v:pop_size}}. Take {{v:small}} with size {{v:small_size}} and {{v:big}} with size {{v:big_size}} using {{fn:rng.choice}}. Set {{v:true_mean}} to the population mean. Print the population mean, small sample mean and big sample mean rounded to {{v:places}} decimals, and whether the big sample is closer: {{out:population mean: 80.27\nsmall sample mean: 75.58\nbig sample mean: 80.33\nbig closer: true}}.",
     "expected": "population mean: 80.27\nsmall sample mean: 75.58\nbig sample mean: 80.33\nbig closer: true",
-    "hint": "Build the population with seed 8, draw samples of 12 and 800, then print both means against the population mean and the closer check.",
+    "hint": "Set the seed, range, sizes and places, build the population with rng.integers, take small and big samples with rng.choice, then print the means rounded to places and the closer check.",
     "require": {
-      "re": /(?=[\s\S]*default_rng\s*\(\s*8\s*\))(?=[\s\S]*\bpopulation\s*=\s*rng\.integers\s*\(\s*50\s*,\s*111\s*,\s*size\s*=\s*12000\s*\))(?=[\s\S]*\bsmall\s*=\s*rng\.choice\s*\(\s*population\s*,\s*size\s*=\s*12\s*\))(?=[\s\S]*\bbig\s*=\s*rng\.choice\s*\(\s*population\s*,\s*size\s*=\s*800\s*\))(?=[\s\S]*\btrue_mean\s*=\s*population\.mean\s*\(\s*\))(?=[\s\S]*small\.mean\s*\(\s*\))(?=[\s\S]*big\.mean\s*\(\s*\))(?=[\s\S]*big\.mean\s*\(\s*\)\s*-\s*true_mean)(?=[\s\S]*print\s*\()/,
-      "message": "Take one sample with size=12 and one with size=800."
+      "re": /(?=[\s\S]*\bseed\s*=\s*\d)(?=[\s\S]*\blow\s*=\s*\d)(?=[\s\S]*\bhigh\s*=\s*\d)(?=[\s\S]*\bpop_size\s*=\s*\d)(?=[\s\S]*\bsmall_size\s*=\s*\d)(?=[\s\S]*\bbig_size\s*=\s*\d)(?=[\s\S]*\bplaces\s*=\s*\d)(?=[\s\S]*default_rng\s*\(\s*seed\s*\))(?=[\s\S]*\bpopulation\s*=\s*rng\.integers\s*\(\s*low\s*,\s*high\s*,\s*size\s*=\s*pop_size\s*\))(?=[\s\S]*\bsmall\s*=\s*rng\.choice\s*\(\s*population\s*,\s*size\s*=\s*small_size\s*\))(?=[\s\S]*\bbig\s*=\s*rng\.choice\s*\(\s*population\s*,\s*size\s*=\s*big_size\s*\))(?=[\s\S]*\btrue_mean\s*=\s*population\.mean\s*\(\s*\))(?=[\s\S]*small\.mean\s*\(\s*\))(?=[\s\S]*big\.mean\s*\(\s*\)\s*-\s*true_mean)(?=[\s\S]*print\s*\()/,
+      "message": "Take one small sample and one big sample with rng.choice and compare them with the population mean."
     }
   },
   {
@@ -790,13 +788,13 @@ export const PROB_ITEMS = [
     "kind": "challenge",
     "title": "parcel trials and sample spread",
     "intro": "Pick your own trial sizes, chances and samples, then compare the spread of small and big samples.",
-    "task": "Make {{v:rng}} with {{fn:np.random.default_rng}} using a seed you pick. Draw {{v:late}} from {{fn:rng.random}} for a number of parcels you choose (at least {{n:500}}) and compare with a chance you choose below {{n:1}}; print the rounded late share. Draw {{v:hits}} from {{fn:rng.random}} for a number of tries you choose (at least {{n:1000}}) and compare with another chance you choose; print the right count and rounded share. Make {{v:population}} with {{fn:rng.integers}} from a low to a high value you choose, with a size you choose (at least {{n:5000}}). Take a small sample and a big sample from it with {{fn:rng.choice}}, print the rounded population mean, then the rounded gap of each sample from that mean. Loop {{n:100}} times collecting means from small samples into {{v:small_means}} and big samples into {{v:big_means}}. Print both rounded spreads and whether the small spread is wider.",
-    "expected": "",
+    "task": "Set {{v:seed}} = {{n:11}}, {{v:late_size}} = {{n:600}}, {{v:late_chance}} = {{n:0.2}}, {{v:tries_size}} = {{n:1200}}, {{v:right_chance}} = {{n:0.75}}, {{v:low}} = {{n:10}}, {{v:high}} = {{n:51}}, {{v:pop_size}} = {{n:6000}}, {{v:small_size}} = {{n:8}}, {{v:big_size}} = {{n:200}} and {{v:rounds}} = {{n:100}}. Make {{v:rng}} with {{fn:np.random.default_rng}} using {{v:seed}}. Draw {{v:late}} from {{fn:rng.random}} for {{v:late_size}} parcels and compare with {{v:late_chance}}; print the rounded late share. Draw {{v:hits}} from {{fn:rng.random}} for {{v:tries_size}} tries and compare with {{v:right_chance}}; print the right count and rounded share. Make {{v:population}} with {{fn:rng.integers}} from {{v:low}} up to {{v:high}}, size {{v:pop_size}}. Take a small sample of {{v:small_size}} and a big sample of {{v:big_size}} with {{fn:rng.choice}}, print the rounded population mean, then the rounded gap of each sample from that mean. Loop {{v:rounds}} times collecting means from small samples into {{v:small_means}} and big samples into {{v:big_means}}. Print both rounded spreads and whether the small spread is wider: {{out:late share: 0.217\nright: 919\nright share: 0.766\npopulation mean: 30.13\nsmall gap: 6.01\nbig gap: 0.77\nsmall spread: 4.29\nbig spread: 0.821\nsmall wider: true}}.",
+    "expected": "late share: 0.217\nright: 919\nright share: 0.766\npopulation mean: 30.13\nsmall gap: 6.01\nbig gap: 0.77\nsmall spread: 4.29\nbig spread: 0.821\nsmall wider: true",
     "require": {
-      "re": /(?=[\s\S]*\.random\s*\()(?=[\s\S]*\.integers\s*\()(?=[\s\S]*\.choice\s*\()(?=[\s\S]*\.std\s*\()/,
-      "message": "Use rng.random for both trial sets, rng.integers and rng.choice for samples, and .std() for the spreads."
+      "re": /(?=[\s\S]*\bseed\s*=\s*\d)(?=[\s\S]*\blate_size\s*=\s*\d)(?=[\s\S]*\blate_chance\s*=\s*\d)(?=[\s\S]*\btries_size\s*=\s*\d)(?=[\s\S]*\bright_chance\s*=\s*\d)(?=[\s\S]*\blow\s*=\s*\d)(?=[\s\S]*\bhigh\s*=\s*\d)(?=[\s\S]*\bpop_size\s*=\s*\d)(?=[\s\S]*\bsmall_size\s*=\s*\d)(?=[\s\S]*\bbig_size\s*=\s*\d)(?=[\s\S]*\brounds\s*=\s*\d)(?=[\s\S]*default_rng\s*\(\s*seed\s*\))(?=[\s\S]*rng\.random\s*\(\s*late_size\s*\))(?=[\s\S]*rng\.random\s*\(\s*tries_size\s*\))(?=[\s\S]*rng\.integers\s*\(\s*low\s*,\s*high\s*,\s*size\s*=\s*pop_size\s*\))(?=[\s\S]*rng\.choice\s*\(\s*population\s*,\s*size\s*=\s*small_size\s*\))(?=[\s\S]*rng\.choice\s*\(\s*population\s*,\s*size\s*=\s*big_size\s*\))(?=[\s\S]*range\s*\(\s*rounds\s*\))(?=[\s\S]*(?:\.std\s*\(\s*\)|np\.std\s*\())(?=[\s\S]*print\s*\()/,
+      "message": "Use rng.random for both trial sets, rng.integers and rng.choice for samples, and std for the spreads."
     },
-    "open": true
+    "hint": "Set all inputs, draw late and hits with rng.random, build the population with rng.integers, take samples with rng.choice, loop rounds to collect means, then print all nine lines."
   },
   {
     "id": 31,
@@ -819,12 +817,12 @@ export const PROB_ITEMS = [
       "tip": "This gap is bias, not noise. More rows from the same unfair part will not fix it. The sample must be picked fairly.",
       "output": "true mean: 70.0\nunfair mean: 40.0\ngap: 30.0"
     },
-    "task": "Set {{v:population}} to {{fn:np.repeat}} of {{fn:np.arange}} from {{n:50}} to {{n:111}}, each value repeated {{n:150}} times. Take the first {{n:40}} rows as {{v:unfair}}. Print the true mean, the unfair mean and their gap:\n{{out:true mean: 80.0\\nunfair mean: 50.0\\ngap: 30.0}}.",
+    "task": "Set {{v:low}} = {{n:50}}, {{v:high}} = {{n:111}}, {{v:repeat}} = {{n:150}} and {{v:unfair_n}} = {{n:40}}. Set {{v:population}} to {{fn:np.repeat}} of {{fn:np.arange}} from {{v:low}} to {{v:high}}, each value repeated {{v:repeat}} times. Take the first {{v:unfair_n}} rows as {{v:unfair}}. Print the true mean, the unfair mean and their gap: {{out:true mean: 80.0\nunfair mean: 50.0\ngap: 30.0}}.",
     "expected": "true mean: 80.0\nunfair mean: 50.0\ngap: 30.0",
-    "hint": "Build the sorted population, slice the first 40 rows with population[:40], and print the true mean, unfair mean and gap.",
+    "hint": "Set low, high, repeat and unfair_n, build the sorted population, slice the first unfair_n rows, and print the true mean, unfair mean and gap.",
     "require": {
-      "re": /(?=[\s\S]*\bpopulation\s*=\s*np\.repeat\s*\(\s*np\.arange\s*\(\s*50\s*,\s*111\s*\)\s*,\s*150\s*\))(?=[\s\S]*\bunfair\s*=\s*population\s*\[\s*:\s*40\s*\])(?=[\s\S]*population\.mean\s*\(\s*\))(?=[\s\S]*unfair\.mean\s*\(\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Take the unfair sample with population[:40]."
+      "re": /(?=[\s\S]*\blow\s*=\s*\d)(?=[\s\S]*\bhigh\s*=\s*\d)(?=[\s\S]*\brepeat\s*=\s*\d)(?=[\s\S]*\bunfair_n\s*=\s*\d)(?=[\s\S]*\bpopulation\s*=\s*np\.repeat\s*\(\s*np\.arange\s*\(\s*low\s*,\s*high\s*\)\s*,\s*repeat\s*\))(?=[\s\S]*\bunfair\s*=\s*population\s*\[\s*:\s*unfair_n\s*\])(?=[\s\S]*population\.mean\s*\(\s*\))(?=[\s\S]*unfair\.mean\s*\(\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Take the unfair sample with population[:unfair_n] and print both means and the gap."
     }
   },
   {
@@ -906,12 +904,12 @@ export const PROB_ITEMS = [
       "tip": "The fair big sample sits close to the true mean. The biased big sample stays far away. Big fixes noise, not bias. Pick samples fairly.",
       "output": "true mean: 70.0\nbiased big: 47.0\nfair big: 70.46\nbias stays: True"
     },
-    "task": "Make {{v:rng}} with seed {{n:11}} and {{v:population}} by repeating {{fn:np.arange}} from {{n:50}} to {{n:111}} each {{n:150}} times. Set {{v:biased_big}} to the first {{n:3600}} rows and {{v:fair_big}} to {{fn:rng.choice}} of size {{n:3600}} from the population. Print the true mean, biased big mean, rounded fair big mean, and whether the bias stays large:\n{{out:true mean: 80.0\\nbiased big: 61.5\\nfair big: 80.05\\nbias stays: true}}.",
+    "task": "Set {{v:seed}} = {{n:11}}, {{v:low}} = {{n:50}}, {{v:high}} = {{n:111}}, {{v:repeat}} = {{n:150}}, {{v:biased_n}} = {{n:3600}} and {{v:fair_size}} = {{n:3600}}. Make {{v:rng}} with {{fn:np.random.default_rng}} using {{v:seed}} and {{v:population}} by repeating {{fn:np.arange}} from {{v:low}} to {{v:high}} each {{v:repeat}} times. Set {{v:biased_big}} to the first {{v:biased_n}} rows and {{v:fair_big}} to {{fn:rng.choice}} of size {{v:fair_size}} from the population. Print the true mean, biased big mean, rounded fair big mean, and whether the bias stays large: {{out:true mean: 80.0\nbiased big: 61.5\nfair big: 80.05\nbias stays: true}}.",
     "expected": "true mean: 80.0\nbiased big: 61.5\nfair big: 80.05\nbias stays: true",
-    "hint": "Build the sorted population, slice 3600 biased rows with population[:3600] and draw 3600 fair rows with seed 11, then print both means and the bias check.",
+    "hint": "Set the seed, range, repeat and sizes, build the sorted population, slice biased_n rows with population[:biased_n], draw fair_size fair rows with rng.choice, then print both means and the bias check with abs(gap) > 5.",
     "require": {
-      "re": /(?=[\s\S]*default_rng\s*\(\s*11\s*\))(?=[\s\S]*\bpopulation\s*=\s*np\.repeat\s*\(\s*np\.arange\s*\(\s*50\s*,\s*111\s*\)\s*,\s*150\s*\))(?=[\s\S]*\bbiased_big\s*=\s*population\s*\[\s*:\s*3600\s*\])(?=[\s\S]*\bfair_big\s*=\s*rng\.choice\s*\(\s*population\s*,\s*size\s*=\s*3600\s*\))(?=[\s\S]*biased_big\.mean\s*\(\s*\))(?=[\s\S]*fair_big\.mean\s*\(\s*\))(?=[\s\S]*abs\s*\(\s*biased_big\.mean\s*\(\s*\)\s*-\s*true_mean\s*\)\s*>\s*5)(?=[\s\S]*print\s*\()/,
-      "message": "Take the big biased sample with population[:3600]."
+      "re": /(?=[\s\S]*\bseed\s*=\s*\d)(?=[\s\S]*\blow\s*=\s*\d)(?=[\s\S]*\bhigh\s*=\s*\d)(?=[\s\S]*\brepeat\s*=\s*\d)(?=[\s\S]*\bbiased_n\s*=\s*\d)(?=[\s\S]*\bfair_size\s*=\s*\d)(?=[\s\S]*default_rng\s*\(\s*seed\s*\))(?=[\s\S]*\bpopulation\s*=\s*np\.repeat\s*\(\s*np\.arange\s*\(\s*low\s*,\s*high\s*\)\s*,\s*repeat\s*\))(?=[\s\S]*\bbiased_big\s*=\s*population\s*\[\s*:\s*biased_n\s*\])(?=[\s\S]*\bfair_big\s*=\s*rng\.choice\s*\(\s*population\s*,\s*size\s*=\s*fair_size\s*\))(?=[\s\S]*biased_big\.mean\s*\(\s*\))(?=[\s\S]*fair_big\.mean\s*\(\s*\))(?=[\s\S]*abs\s*\(\s*biased_big\.mean\s*\(\s*\)\s*-\s*true_mean\s*\)\s*>\s*5)(?=[\s\S]*print\s*\()/,
+      "message": "Take the big biased sample with population[:biased_n] and compare with the true mean."
     }
   },
   {
@@ -919,13 +917,13 @@ export const PROB_ITEMS = [
     "kind": "challenge",
     "title": "biased slice fair draw",
     "intro": "Pick your own population, slice sizes and sample sizes to compare biased slices with a fair draw.",
-    "task": "Make {{v:rng}} with {{fn:np.random.default_rng}} using a seed you pick, and make {{v:population}} by repeating {{fn:np.arange}} from a low to a high value you choose, each a number of times you choose. Print the true mean, the unfair mean of the first slice you choose, the biased big mean of a larger first slice you choose, and the rounded fair big mean from {{fn:rng.choice}} with a size you choose. Set {{v:draws}} with {{fn:rng.integers}} for a size you choose, then loop {{n:120}} times collecting means from samples of a size you choose into {{v:means}}. Draw a histogram with a bin count you choose, save it as {{s:\"fair-sample.png\"}}, close it, and print the saved receipt.",
-    "expected": "",
+    "task": "Set {{v:seed}} = {{n:11}}, {{v:low}} = {{n:40}}, {{v:high}} = {{n:101}}, {{v:repeat}} = {{n:200}}, {{v:slice_small}} = {{n:30}}, {{v:slice_big}} = {{n:3600}}, {{v:fair_size}} = {{n:3600}}, {{v:draw_size}} = {{n:100}}, {{v:rounds}} = {{n:120}}, {{v:sample_size}} = {{n:20}} and {{v:bins}} = {{n:15}}. Make {{v:rng}} with {{fn:np.random.default_rng}} using {{v:seed}}, and make {{v:population}} by repeating {{fn:np.arange}} from {{v:low}} to {{v:high}}, each {{v:repeat}} times. Print the true mean, the unfair mean of the first {{v:slice_small}} rows, the biased big mean of the first {{v:slice_big}} rows, and the rounded fair big mean from {{fn:rng.choice}} with size {{v:fair_size}}. Set {{v:draws}} with {{fn:rng.integers}} from {{v:low}} to {{v:high}} for size {{v:draw_size}}, then loop {{v:rounds}} times collecting means from samples of size {{v:sample_size}} into {{v:means}}. Draw a histogram with {{v:bins}} bins, save it as {{s:\"fair-sample.png\"}}, close it, and print the saved receipt: {{out:true mean: 70.0\nunfair mean: 40.0\nbiased big: 48.5\nfair big: 70.05\nsaved fair-sample.png}}.",
+    "expected": "true mean: 70.0\nunfair mean: 40.0\nbiased big: 48.5\nfair big: 70.05\nsaved fair-sample.png",
     "require": {
-      "re": /(?=[\s\S]*default_rng\s*\()(?=[\s\S]*np\.repeat\s*\(\s*np\.arange)(?=[\s\S]*population\s*\[\s*:\s*\d+\s*\][\s\S]*population\s*\[\s*:\s*\d+\s*\])(?=[\s\S]*\.integers\s*\()(?=[\s\S]*range\s*\(\s*120\s*\))(?=[\s\S]*\.hist\s*\([^)]*bins\s*=)(?=[\s\S]*savefig\s*\(\s*["']fair-sample\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Slice population[:n] twice, then draw and save a histogram with bins=."
+      "re": /(?=[\s\S]*\bseed\s*=\s*\d)(?=[\s\S]*\blow\s*=\s*\d)(?=[\s\S]*\bhigh\s*=\s*\d)(?=[\s\S]*\brepeat\s*=\s*\d)(?=[\s\S]*\bslice_small\s*=\s*\d)(?=[\s\S]*\bslice_big\s*=\s*\d)(?=[\s\S]*\bfair_size\s*=\s*\d)(?=[\s\S]*\bdraw_size\s*=\s*\d)(?=[\s\S]*\brounds\s*=\s*\d)(?=[\s\S]*\bsample_size\s*=\s*\d)(?=[\s\S]*\bbins\s*=\s*\d)(?=[\s\S]*default_rng\s*\(\s*seed\s*\))(?=[\s\S]*np\.repeat\s*\(\s*np\.arange\s*\(\s*low\s*,\s*high\s*\)\s*,\s*repeat\s*\))(?=[\s\S]*population\s*\[\s*:\s*slice_small\s*\])(?=[\s\S]*population\s*\[\s*:\s*slice_big\s*\])(?=[\s\S]*rng\.integers\s*\(\s*low\s*,\s*high\s*,\s*size\s*=\s*draw_size\s*\))(?=[\s\S]*range\s*\(\s*rounds\s*\))(?=[\s\S]*rng\.choice\s*\(\s*draws\s*,\s*size\s*=\s*sample_size\s*\))(?=[\s\S]*plt\.hist\s*\(\s*means\s*,\s*bins\s*=\s*bins\s*\))(?=[\s\S]*savefig\s*\(\s*["']fair-sample\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Slice population[:slice_small] and population[:slice_big], then draw and save a histogram with bins."
     },
-    "open": true
+    "hint": "Set all inputs, build the sorted population, print the true, unfair, biased big and rounded fair big means, draw rng.integers values, loop rounds to collect sample means, then draw and save the histogram with bins."
   },
   {
     "id": 36,
@@ -1047,13 +1045,13 @@ export const PROB_ITEMS = [
     "id": 40,
     "kind": "exit",
     "title": "coin trial sample exit",
-    "task": "Make {{v:rng}} with {{fn:np.random.default_rng}} using a seed you pick. Flip {{v:flips}} for a number of coins you choose (at least {{n:500}}) and print the rounded heads share. Draw {{v:tries}} from {{fn:rng.random}} for a number of attempts you choose (at least {{n:1000}}), compare below a chance you choose, and print the rounded right share. Make {{v:population}} with {{fn:rng.integers}} between a low and a high value you choose, with a size you choose (at least {{n:5000}}). Loop {{n:150}} times collecting means from small samples of a size you choose into {{v:small_means}} and big samples of a larger size you choose into {{v:big_means}}. Draw histograms of both with a bin count you choose (at least {{n:5}}) on {{v:axes}} from {{fn:plt.subplots}} for {{n:1}} row and {{n:2}} columns, save the figure as {{s:\"chance-exit.png\"}}, and close it. Print both rounded spreads, the rounded true mean, and the saved receipt.",
-    "expected": "",
+    "task": "Set {{v:seed}} = {{n:11}}, {{v:flip_count}} = {{n:600}}, {{v:try_count}} = {{n:1200}}, {{v:chance}} = {{n:0.7}}, {{v:low}} = {{n:10}}, {{v:high}} = {{n:51}}, {{v:pop_size}} = {{n:6000}}, {{v:rounds}} = {{n:150}}, {{v:small_size}} = {{n:8}}, {{v:big_size}} = {{n:200}} and {{v:bins}} = {{n:10}}. Make {{v:rng}} with {{fn:np.random.default_rng}} using {{v:seed}}. Flip {{v:flips}} from {{s:\"heads\"}} and {{s:\"tails\"}} for {{v:flip_count}} coins and print the rounded heads share. Draw {{v:tries}} from {{fn:rng.random}} for {{v:try_count}} attempts, compare below {{v:chance}}, and print the rounded right share. Make {{v:population}} with {{fn:rng.integers}} from {{v:low}} to {{v:high}}, size {{v:pop_size}}. Loop {{v:rounds}} times collecting means from samples of size {{v:small_size}} into {{v:small_means}} and size {{v:big_size}} into {{v:big_means}}. Draw histograms of both with {{v:bins}} bins on {{v:axes}} from {{fn:plt.subplots}} for {{n:1}} row and {{n:2}} columns, save the figure as {{s:\"chance-exit.png\"}}, and close it. Print both rounded spreads, the rounded true mean, the heads share, right share and saved receipt: {{out:heads share: 0.503\nright share: 0.713\nsmall spread: 4.15\nbig spread: 0.78\ntrue mean: 30.16\nsaved chance-exit.png}}.",
+    "expected": "heads share: 0.503\nright share: 0.713\nsmall spread: 4.15\nbig spread: 0.78\ntrue mean: 30.16\nsaved chance-exit.png",
     "require": {
-      "re": /(?=[\s\S]*default_rng\s*\()(?=[\s\S]*\.random\s*\()(?=[\s\S]*\.integers\s*\()(?=[\s\S]*range\s*\(\s*150\s*\))(?=[\s\S]*subplots\s*\(\s*1\s*,\s*2\s*\))(?=[\s\S]*\.hist\s*\()(?=[\s\S]*savefig\s*\(\s*["']chance-exit\.png["']\s*\))(?=[\s\S]*plt\.close\s*\(\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Use rng.random for the tries, plt.subplots(1, 2) for both histograms, and savefig()."
+      "re": /(?=[\s\S]*\bseed\s*=\s*\d)(?=[\s\S]*\bflip_count\s*=\s*\d)(?=[\s\S]*\btry_count\s*=\s*\d)(?=[\s\S]*\bchance\s*=\s*\d)(?=[\s\S]*\blow\s*=\s*\d)(?=[\s\S]*\bhigh\s*=\s*\d)(?=[\s\S]*\bpop_size\s*=\s*\d)(?=[\s\S]*\brounds\s*=\s*\d)(?=[\s\S]*\bsmall_size\s*=\s*\d)(?=[\s\S]*\bbig_size\s*=\s*\d)(?=[\s\S]*\bbins\s*=\s*\d)(?=[\s\S]*default_rng\s*\(\s*seed\s*\))(?=[\s\S]*\bflips\s*=\s*rng\.choice\s*\([^)]*size\s*=\s*flip_count)(?=[\s\S]*rng\.random\s*\(\s*try_count\s*\))(?=[\s\S]*rng\.integers\s*\(\s*low\s*,\s*high\s*,\s*size\s*=\s*pop_size\s*\))(?=[\s\S]*range\s*\(\s*rounds\s*\))(?=[\s\S]*rng\.choice\s*\(\s*population\s*,\s*size\s*=\s*small_size\s*\))(?=[\s\S]*rng\.choice\s*\(\s*population\s*,\s*size\s*=\s*big_size\s*\))(?=[\s\S]*plt\.subplots\s*\(\s*1\s*,\s*2\s*\))(?=[\s\S]*\.hist\s*\([^)]*bins\s*=\s*bins)(?=[\s\S]*savefig\s*\(\s*["']chance-exit\.png["']\s*\))(?=[\s\S]*plt\.close\s*\([^)]*\))(?=[\s\S]*print\s*\()/,
+      "message": "Use rng.choice for flips, rng.random for the tries, plt.subplots(1, 2) for both histograms, and savefig()."
     },
     "intro": "One generator for coins, tries, sample means and a side-by-side histogram you design.",
-    "open": true
+    "hint": "Set all inputs, flip with rng.choice, draw tries with rng.random < chance, build the population with rng.integers, loop rounds collecting small and big sample means, draw both histograms on plt.subplots(1, 2), save chance-exit.png and close it, then print the report lines."
   }
 ];

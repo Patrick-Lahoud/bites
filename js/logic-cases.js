@@ -41516,6 +41516,552 @@ export const LOGIC_CASES = {
    }
   ]
  },
+ "probability:6": {
+  "cases": [
+   {
+    "set": {
+     "menu": [
+      "pea",
+      "corn",
+      "pea",
+      "pea",
+      "bean",
+      "mint"
+     ],
+     "chance_item": "pea",
+     "seed_pick": 1,
+     "colours": [
+      "red",
+      "blue"
+     ],
+     "seed_coin": 2,
+     "seed_die": 3
+    },
+    "expect": "chance: 0.5\npick: red\ncoin: tails\ndie: 5\n",
+    "label": "pea share 0.5, blue pick, seed 2 coin and seed 3 die"
+   },
+   {
+    "set": {
+     "menu": [
+      "a",
+      "a",
+      "a",
+      "a",
+      "b",
+      "c"
+     ],
+     "chance_item": "a",
+     "seed_pick": 7,
+     "colours": [
+      "red",
+      "blue",
+      "green",
+      "gold"
+     ],
+     "seed_coin": 8,
+     "seed_die": 9
+    },
+    "expect": "chance: 0.667\npick: gold\ncoin: tails\ndie: 3\n",
+    "label": "a share 0.667 and other picks"
+   }
+  ]
+ },
+ "probability:11": {
+  "cases": [
+   {
+    "set": {
+     "seed": 3,
+     "count": 4,
+     "places": 2
+    },
+    "expect": "numbers: [0.09 0.24 0.8  0.58]\ncount: 4\n",
+    "label": "four values from seed 3 rounded to 2 places"
+   },
+   {
+    "set": {
+     "seed": 9,
+     "count": 1,
+     "places": 4
+    },
+    "expect": "numbers: [0.8702]\ncount: 1\n",
+    "label": "one value from seed 9 rounded to 4 places"
+   }
+  ]
+ },
+ "probability:12": {
+  "cases": [
+   {
+    "set": {
+     "seed": 3,
+     "dice_size": 210,
+     "face": 1,
+     "coin_size": 220,
+     "decimal_count": 2,
+     "places": 3
+    },
+    "expect": "face count: 31\nheads share: 0.527\ndecimals: [0.115 0.894]\n",
+    "label": "other seed, sizes, face and decimal count"
+   },
+   {
+    "set": {
+     "seed": 12,
+     "dice_size": 300,
+     "face": 5,
+     "coin_size": 400,
+     "decimal_count": 4,
+     "places": 2
+    },
+    "expect": "face count: 65\nheads share: 0.468\ndecimals: [0.76 0.06 0.63 0.14]\n",
+    "label": "face 5 with four decimals rounded to 2 places"
+   }
+  ]
+ },
+ "probability:13": {
+  "cases": [
+   {
+    "set": {
+     "seed_b": 13
+    },
+    "expect": "a: [0.251 0.947]\nb: [0.865 0.855]\nsame: False\nc: [0.865 0.855]\n",
+    "label": "b uses a different seed so the draws differ"
+   },
+   {
+    "set": {
+     "seed_a": 3,
+     "seed_b": 12,
+     "seed_c": 5,
+     "count": 4,
+     "places": 2
+    },
+    "expect": "a: [0.09 0.24 0.8  0.58]\nb: [0.25 0.95 0.19 0.18]\nsame: False\nc: [0.81 0.81 0.52 0.29]\n",
+    "label": "a differs from b and c while count is 4"
+   }
+  ]
+ },
+ "probability:18": {
+  "cases": [
+   {
+    "set": {
+     "seed": 3,
+     "draw_count": 4,
+     "bag_size": 25,
+     "blue": 12,
+     "star": 10,
+     "both": 4
+    },
+    "expect": "same with seed: True\ntwo sixes: 0.167\nblue or star: 0.72\nas a fraction: 18/25\n",
+    "label": "blue or star is 18/25"
+   },
+   {
+    "set": {
+     "seed": 7,
+     "draw_count": 2,
+     "bag_size": 10,
+     "blue": 6,
+     "star": 5,
+     "both": 2
+    },
+    "expect": "same with seed: True\ntwo sixes: 0.167\nblue or star: 0.9\nas a fraction: 9/10\n",
+    "label": "blue or star is 9/10"
+   }
+  ]
+ },
+ "probability:22": {
+  "cases": [
+   {
+    "set": {
+     "values": [
+      5,
+      10,
+      20
+     ],
+     "chances": [
+      0.5,
+      0.25,
+      0.25
+     ]
+    },
+    "expect": "values: [5, 10, 20]\nchances: [0.5, 0.25, 0.25]\nchances sum to 1: True\nexpected: 10.0\n",
+    "label": "chances sum to 1 with expected 10.0"
+   },
+   {
+    "set": {
+     "values": [
+      4,
+      8,
+      12
+     ],
+     "chances": [
+      0.5,
+      0.25,
+      0.2
+     ]
+    },
+    "expect": "values: [4, 8, 12]\nchances: [0.5, 0.25, 0.2]\nchances sum to 1: False\nexpected: 6.4\n",
+    "label": "chances sum to 0.95 and expected 6.4"
+   }
+  ]
+ },
+ "probability:23": {
+  "cases": [
+   {
+    "set": {
+     "seed": 3,
+     "tokens": [
+      0,
+      10,
+      20
+     ],
+     "probs": [
+      0.5,
+      0.3,
+      0.2
+     ],
+     "plays_size": 5000,
+     "places": 3
+    },
+    "expect": "simulated mean: 7.02\nexpected by hand: 7.0\n",
+    "label": "three tokens with hand mean 7.0"
+   },
+   {
+    "set": {
+     "seed": 8,
+     "tokens": [
+      2,
+      4
+     ],
+     "probs": [
+      0.25,
+      0.75
+     ],
+     "plays_size": 3000,
+     "places": 3
+    },
+    "expect": "simulated mean: 3.533\nexpected by hand: 3.5\n",
+    "label": "two tokens with hand mean 3.5"
+   }
+  ]
+ },
+ "probability:24": {
+  "cases": [
+   {
+    "set": {
+     "seed": 3,
+     "people": 200,
+     "member_chance": 0.6,
+     "renew_yes": 0.75,
+     "renew_no": 0.2,
+     "prizes": [
+      0,
+      5,
+      10
+     ],
+     "probs": [
+      0.2,
+      0.5,
+      0.3
+     ],
+     "plays_size": 4000,
+     "near_margin": 0.2
+    },
+    "expect": "renewed  False  True \nmember               \nno          61     18\nyes         31     90\nmembers renew: 0.744\nnon-members renew: 0.228\ngap: 0.516\nexpected: 5.5\nsimulated: 5.495\nnear hand: True\n",
+    "label": "different trial and prize values"
+   },
+   {
+    "set": {
+     "seed": 12,
+     "people": 180,
+     "member_chance": 0.5,
+     "renew_yes": 0.7,
+     "renew_no": 0.4,
+     "prizes": [
+      5,
+      10,
+      15
+     ],
+     "probs": [
+      0.3,
+      0.4,
+      0.3
+     ],
+     "plays_size": 3000,
+     "near_margin": 0.1
+    },
+    "expect": "renewed  False  True \nmember               \nno          40     45\nyes         36     59\nmembers renew: 0.621\nnon-members renew: 0.529\ngap: 0.092\nexpected: 10.0\nsimulated: 10.04\nnear hand: True\n",
+    "label": "equal member split and other prizes"
+   }
+  ]
+ },
+ "probability:25": {
+  "cases": [
+   {
+    "set": {
+     "seed": 3,
+     "count": 500,
+     "chance": 0.4,
+     "places": 3
+    },
+    "expect": "late days: 202\ntrials: 500\nlate share: 0.404\n",
+    "label": "500 days with chance 0.4"
+   },
+   {
+    "set": {
+     "seed": 11,
+     "count": 2000,
+     "chance": 0.1,
+     "places": 2
+    },
+    "expect": "late days: 206\ntrials: 2000\nlate share: 0.1\n",
+    "label": "2000 days with chance 0.1 rounded to 2 places"
+   }
+  ]
+ },
+ "probability:26": {
+  "cases": [
+   {
+    "set": {
+     "seed": 3,
+     "question_count": 50,
+     "chance": 0.8,
+     "places": 3
+    },
+    "expect": "right: 41\nquestions: 50\nscore share: 0.82\n",
+    "label": "50 questions with chance 0.8"
+   },
+   {
+    "set": {
+     "seed": 8,
+     "question_count": 120,
+     "chance": 0.6,
+     "places": 2
+    },
+    "expect": "right: 77\nquestions: 120\nscore share: 0.64\n",
+    "label": "120 questions with chance 0.6"
+   }
+  ]
+ },
+ "probability:27": {
+  "cases": [
+   {
+    "set": {
+     "seed": 3,
+     "count": 500,
+     "chance": 0.4,
+     "window": 0.1,
+     "places": 3
+    },
+    "expect": "right: 202\ntries: 500\nshare: 0.404\nclose to 0.4: True\n",
+    "label": "chance 0.4 with a wide window"
+   },
+   {
+    "set": {
+     "seed": 9,
+     "count": 2000,
+     "chance": 0.9,
+     "window": 0.01,
+     "places": 2
+    },
+    "expect": "right: 1826\ntries: 2000\nshare: 0.91\nclose to 0.9: False\n",
+    "label": "chance 0.9 with a narrow window"
+   }
+  ]
+ },
+ "probability:28": {
+  "cases": [
+   {
+    "set": {
+     "seed": 3,
+     "low": 10,
+     "high": 31,
+     "pop_size": 6000,
+     "small_size": 5,
+     "big_size": 300,
+     "places": 2
+    },
+    "expect": "population mean: 19.89\nsmall sample mean: 18.8\nbig sample mean: 19.94\nbig closer: True\n",
+    "label": "range 10 to 30 with a small and big sample"
+   },
+   {
+    "set": {
+     "seed": 8,
+     "low": 100,
+     "high": 201,
+     "pop_size": 9000,
+     "small_size": 20,
+     "big_size": 600,
+     "places": 2
+    },
+    "expect": "population mean: 150.38\nsmall sample mean: 144.6\nbig sample mean: 150.29\nbig closer: True\n",
+    "label": "range 100 to 200 with larger samples"
+   }
+  ]
+ },
+ "probability:30": {
+  "cases": [
+   {
+    "set": {
+     "seed": 3,
+     "late_size": 400,
+     "late_chance": 0.3,
+     "tries_size": 800,
+     "right_chance": 0.8,
+     "low": 20,
+     "high": 61,
+     "pop_size": 4000,
+     "small_size": 5,
+     "big_size": 150,
+     "rounds": 60
+    },
+    "expect": "late share: 0.287\nright: 643\nright share: 0.804\npopulation mean: 39.86\nsmall gap: 0.86\nbig gap: 0.42\nsmall spread: 5.53\nbig spread: 1.037\nsmall wider: True\n",
+    "label": "different chances, ranges and sample sizes"
+   },
+   {
+    "set": {
+     "seed": 11,
+     "late_size": 500,
+     "late_chance": 0.1,
+     "tries_size": 1000,
+     "right_chance": 0.65,
+     "low": 0,
+     "high": 31,
+     "pop_size": 5000,
+     "small_size": 10,
+     "big_size": 250,
+     "rounds": 80
+    },
+    "expect": "late share: 0.114\nright: 660\nright share: 0.66\npopulation mean: 15.1\nsmall gap: 0.5\nbig gap: 0.26\nsmall spread: 2.855\nbig spread: 0.566\nsmall wider: True\n",
+    "label": "range from 0 to 30 with other rounds"
+   }
+  ]
+ },
+ "probability:31": {
+  "cases": [
+   {
+    "set": {
+     "low": 10,
+     "high": 21,
+     "repeat": 5,
+     "unfair_n": 20
+    },
+    "expect": "true mean: 15.0\nunfair mean: 11.5\ngap: 3.5\n",
+    "label": "range 10 to 20, each repeated 5 times"
+   },
+   {
+    "set": {
+     "low": 100,
+     "high": 121,
+     "repeat": 3,
+     "unfair_n": 9
+    },
+    "expect": "true mean: 110.0\nunfair mean: 101.0\ngap: 9.0\n",
+    "label": "range 100 to 120, each repeated 3 times"
+   }
+  ]
+ },
+ "probability:34": {
+  "cases": [
+   {
+    "set": {
+     "seed": 3,
+     "low": 10,
+     "high": 21,
+     "repeat": 20,
+     "biased_n": 100,
+     "fair_size": 200
+    },
+    "expect": "true mean: 15.0\nbiased big: 12.0\nfair big: 15.02\nbias stays: False\n",
+    "label": "biased slice from a small range"
+   },
+   {
+    "set": {
+     "seed": 11,
+     "low": 50,
+     "high": 111,
+     "repeat": 150,
+     "biased_n": 9000,
+     "fair_size": 1200
+    },
+    "expect": "true mean: 80.0\nbiased big: 79.5\nfair big: 79.79\nbias stays: False\n",
+    "label": "almost the whole population so the bias is small"
+   }
+  ]
+ },
+ "probability:35": {
+  "cases": [
+   {
+    "set": {
+     "seed": 3,
+     "low": 10,
+     "high": 31,
+     "repeat": 20,
+     "slice_small": 20,
+     "slice_big": 80,
+     "fair_size": 200,
+     "draw_size": 50,
+     "rounds": 60,
+     "sample_size": 10,
+     "bins": 8
+    },
+    "expect": "true mean: 20.0\nunfair mean: 10.0\nbiased big: 11.5\nfair big: 20.04\nsaved fair-sample.png\n",
+    "label": "range 10 to 30 with shorter rounds"
+   },
+   {
+    "set": {
+     "seed": 11,
+     "low": 80,
+     "high": 121,
+     "repeat": 30,
+     "slice_small": 15,
+     "slice_big": 120,
+     "fair_size": 300,
+     "draw_size": 80,
+     "rounds": 80,
+     "sample_size": 15,
+     "bins": 12
+    },
+    "expect": "true mean: 100.0\nunfair mean: 80.0\nbiased big: 81.5\nfair big: 99.85\nsaved fair-sample.png\n",
+    "label": "range 80 to 120 with other sample sizes"
+   }
+  ]
+ },
+ "probability:40": {
+  "cases": [
+   {
+    "set": {
+     "seed": 3,
+     "flip_count": 400,
+     "try_count": 800,
+     "chance": 0.6,
+     "low": 0,
+     "high": 21,
+     "pop_size": 3000,
+     "rounds": 80,
+     "small_size": 5,
+     "big_size": 150,
+     "bins": 8
+    },
+    "expect": "heads share: 0.498\nright share: 0.602\nsmall spread: 2.939\nbig spread: 0.477\ntrue mean: 9.88\nsaved chance-exit.png\n",
+    "label": "chance 0.6 and range 0 to 20"
+   },
+   {
+    "set": {
+     "seed": 11,
+     "flip_count": 500,
+     "try_count": 1000,
+     "chance": 0.8,
+     "low": 20,
+     "high": 61,
+     "pop_size": 4000,
+     "rounds": 100,
+     "small_size": 10,
+     "big_size": 250,
+     "bins": 12
+    },
+    "expect": "heads share: 0.502\nright share: 0.813\nsmall spread: 3.549\nbig spread: 0.776\ntrue mean: 40.22\nsaved chance-exit.png\n",
+    "label": "chance 0.8 and range 20 to 60"
+   }
+  ]
+ },
  "projects:13": {
   "cases": [
    {
