@@ -356,3 +356,96 @@ Items below stay output-only because the current grader cannot check their logic
 | speed-of-code | 34 | Free-choice prompt "group sums with a dict": the learner chooses their own values, words or approach. Choose your own list of pairs, each with a short label and a number. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
 | speed-of-code | 36 | Free-choice prompt "speed check": the learner chooses their own values, words or approach. Pick two sizes for growth, for example [30, 300], and print linear growth, quadratic growth and extra log steps using the ceiling of np.log2. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
 | speed-of-code | 40 | Free-choice prompt "speed of code exit": the learner chooses their own values, words or approach. Pick a list my_dial of numbers with one duplicate. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
+
+## Final summary
+
+- Total items: 2993
+- Items that check logic: 2641
+- Items that stay free-choice (logged in this report): 352
+- Output-only items with no logged reason: 0
+- Exception report rows: 352
+- Logic-case keys: 2654 (includes 13 legacy duplicate keys under alias prefixes; left unchanged)
+
+### Exception count per unit
+
+| Unit id | Unit name | Items | Check logic | Free-choice exceptions |
+| --- | --- | ---: | ---: | ---: |
+| basics | Basics | 63 | 63 | 0 |
+| intermediate | Intermediate | 40 | 40 | 0 |
+| data | Data | 40 | 40 | 0 |
+| objects | Objects | 40 | 40 | 0 |
+| practice | Practice | 40 | 40 | 0 |
+| projects | Projects | 30 | 30 | 0 |
+| errors | Errors | 40 | 40 | 0 |
+| files | Files | 40 | 40 | 0 |
+| modules | Modules | 40 | 40 | 0 |
+| numpy | NumPy | 40 | 40 | 0 |
+| pandas | Pandas | 40 | 40 | 0 |
+| projects-two | Projects II | 30 | 30 | 0 |
+| charts | Charts | 40 | 40 | 0 |
+| statistics | Statistics | 40 | 40 | 0 |
+| probability | Probability | 40 | 40 | 0 |
+| ml | First ML model | 40 | 39 | 1 |
+| more-ml | More ML | 40 | 39 | 1 |
+| projects-three | Projects III | 30 | 30 | 0 |
+| text-regex | Text and Regex | 40 | 31 | 9 |
+| apis-json | APIs and JSON | 40 | 40 | 0 |
+| testing | Testing | 40 | 40 | 0 |
+| recursion | Recursion | 40 | 39 | 1 |
+| classes | Classes | 40 | 31 | 9 |
+| projects-four | Projects IV | 30 | 23 | 7 |
+| generators | Generators and Big Data | 40 | 31 | 9 |
+| features-preparation | Features and Preparation | 40 | 40 | 0 |
+| judging-model | Judging a Model | 40 | 40 | 0 |
+| trees | Trees and Many Trees | 40 | 40 | 0 |
+| shipping | Shipping a Model | 40 | 36 | 4 |
+| projects-five | Projects V | 30 | 30 | 0 |
+| fast-numpy | Fast NumPy | 40 | 40 | 0 |
+| plots-explain | Plots That Explain | 40 | 31 | 9 |
+| dates | Working with Dates | 40 | 30 | 10 |
+| words | Words as Numbers | 40 | 30 | 10 |
+| lm | How a Language Model Works | 40 | 31 | 9 |
+| projects-six | Projects VI | 30 | 23 | 7 |
+| vector-search | Vector Search | 40 | 33 | 7 |
+| images-as-numbers | Images as Numbers | 40 | 33 | 7 |
+| caching-memoizing | Caching and Memoizing | 40 | 32 | 8 |
+| type-hints | Type Hints | 40 | 31 | 9 |
+| files-and-json-deeper | Files and JSON Deeper | 40 | 32 | 8 |
+| projects-seven | Projects VII | 30 | 26 | 4 |
+| speed-of-code | Speed of Code | 40 | 31 | 9 |
+| decorators | Decorators | 40 | 31 | 9 |
+| dataclasses | Dataclasses | 40 | 40 | 0 |
+| iterators | Iterators | 40 | 30 | 10 |
+| sorting | Sorting and Searching | 40 | 31 | 9 |
+| projects-eight | Projects VIII | 30 | 23 | 7 |
+| real-data | Reading Real Data | 40 | 36 | 4 |
+| regex-text | Regex for Real Text | 40 | 40 | 0 |
+| command-line | Command-Line Scripts | 40 | 33 | 7 |
+| numbers | Numbers That Don't Lie | 40 | 31 | 9 |
+| many-files | Many Files, One Job | 40 | 31 | 9 |
+| projects-nine | Projects IX | 30 | 25 | 5 |
+| averages | Averages That Move | 40 | 31 | 9 |
+| bagwords | Text Into Numbers | 40 | 31 | 9 |
+| splits | Splitting Data and Judging a Model | 40 | 31 | 9 |
+| scaling | Scaling Features Fairly | 40 | 31 | 9 |
+| simulate | Simulating to Understand Data | 40 | 32 | 8 |
+| projects-ten | Projects X | 30 | 25 | 5 |
+| joins | Joining Data From Two Tables | 40 | 31 | 9 |
+| neighbours | Counting Neighbours to Predict | 40 | 32 | 8 |
+| anonymise | Hiding What Should Stay Private | 40 | 36 | 4 |
+| tuning | Searching for a Good Setting | 40 | 32 | 8 |
+| featuretable | Building a Feature Table | 40 | 33 | 7 |
+| projects-eleven | Projects XI | 30 | 23 | 7 |
+| ensemble | Many Guesses, One Answer | 40 | 37 | 3 |
+| clusters | Groups Nobody Labelled | 40 | 36 | 4 |
+| outliers | Outliers That Break the Average | 40 | 35 | 5 |
+| confusion | Sorting Right From Wrong Answers | 40 | 34 | 6 |
+| backtest | Testing on the Future | 40 | 36 | 4 |
+| savedmodel | Saving a Model for Later | 40 | 34 | 6 |
+| regress | A Line Through the Dots | 40 | 35 | 5 |
+| threshold | Yes or No From a Number | 40 | 35 | 5 |
+| weights | Many Inputs, One Guess | 40 | 35 | 5 |
+| descent | Small Steps Down the Hill | 40 | 35 | 5 |
+| gradient | Which Way Is Down? | 40 | 35 | 5 |
+
+Each unit has the same number of free-choice exceptions as output-only items. Zero items are output-only with no logged reason.
