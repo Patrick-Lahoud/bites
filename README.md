@@ -9,10 +9,10 @@ This manual covers how to run it, audit it, release it, and what privacy, delete
 The site is plain HTML, CSS and JavaScript. There is no build step or server code.
 
 ```sh
-python3 -m http.server 3000 --bind 0.0.0.0 --directory out/v2-b212
+python3 -m http.server 3000 --bind 0.0.0.0 --directory out/v2-b213
 ```
 
-Open `http://localhost:3000/`. Replace `v2-b212` with the build folder you want to test.
+Open `http://localhost:3000/`. Replace `v2-b213` with the build folder you want to test.
 
 - The landing page opens signed out. Lessons, Friends, Account and Byte for Byte need an account; Byte for Byte and Friends have a public view.
 - Python (Pyodide) is downloaded from jsDelivr the first time the learner runs code. Fonts (Gabarito and JetBrains Mono) are served from `assets/fonts/` in the site files; no Google Fonts request is made. The rest of the site works offline after the first visit through `sw.js`.
@@ -29,7 +29,8 @@ Open `http://localhost:3000/`. Replace `v2-b212` with the build folder you want 
 - `privacy.html`, `terms.html`: public privacy notice and terms, linked in both footers and Account.
 - `js/niche-byte-tasks.js`, `js/daily.js`: Byte for Byte task bank and daily game.
 - `js/grader.js`: output, require-rule and hidden-logic grading (hardened in build 212, B-052).
-- `js/logic-cases.js`: generated hidden logic checks (do not edit by hand; in build 212 the content job owns this file).
+- `js/course-meta.js`: unit catalog, content loaders and `logicCasesFor` (category id first, then the content module name; build 213, B-084).
+- `js/logic-cases.js`: generated hidden logic checks (do not edit by hand; in builds 212-213 the content job owns this file).
 - `sw.js`: service worker. `FILES` lists every shipped file except `sw.js`.
 - `tools/`: checkers, logic specs, the Python logic runner and the headless lesson audit (`tools/audit-lessons.mjs`).
 - `supabase/migrations/`: SQL migrations for the database and server functions.
@@ -47,9 +48,9 @@ node tools/check-logic.mjs
 
 This scans every unit task, placement task and Byte for Byte task. It runs good and bad Python models with real `python3`, checks hidden alternative inputs, and catches output cheats (hardcoded prints, copied expected text, stub functions). It writes `js/logic-cases.js`, `tools/logic-coverage.json` and `tools/logic-coverage.md`.
 
-Current baseline (build 212): 1794/1794 unit logic specs verified, 7164/7164 unit cheat models caught, 16/16 placement specs verified, 64/64 placement cheat models caught, 0 problems. Fixed-print tasks stay output-only with a recorded reason.
+Current baseline (build 213): 1794/1794 unit logic specs verified, 7164/7164 unit cheat models caught, 16/16 placement specs verified, 64/64 placement cheat models caught, 0 problems. Fixed-print tasks stay output-only with a recorded reason.
 
-In build 212 the content job owns `js/logic-cases.js`, so run the checker with `--no-write` unless you changed the specs yourself: it verifies the specs without rewriting the bank's hidden cases. The headless lesson audit below covers every logic-checked item in the bank (2237 unit + 16 placement).
+In builds 212-213 the content job owns `js/logic-cases.js`, so run the checker with `--no-write` unless you changed the specs yourself: it verifies the specs without rewriting the bank's hidden cases. The headless lesson audit below covers every logic-checked item in the bank (2289 unit + 16 placement).
 
 A full run takes about three minutes. For a fast check of one or more units:
 
@@ -62,7 +63,7 @@ The full run writes scratch files in the repo root; remove them before packaging
 ### 2. Headless lesson audit
 
 ```sh
-node tools/audit-lessons.mjs out/v2-b212
+node tools/audit-lessons.mjs out/v2-b213
 ```
 
 This drives the real grading engine from the site folder: `js/grader.js` and the Python `WRAPPER` and `LOGIC_RUNNER` taken straight from `js/python-worker.js`, run in real `python3`. For every logic-checked item (unit items in `js/logic-cases.js` and placement tasks in `PLACEMENT_LOGIC`) it runs two seeded tests:
@@ -70,14 +71,14 @@ This drives the real grading engine from the site folder: `js/grader.js` and the
 - a wrong-output answer must fail the output check;
 - a right-output cheat (hardcoded print, copied expected text or a stub function) must give the right default output and still fail overall.
 
-Options: `--seed=<n>` (default 212, the runs are reproducible), `--workers=<n>`, `--json`. Verdict bands: `logic` (the cheat passed output and the require rule and hidden logic caught it), `rule` (the cheat gave the right output and the require rule caught it), `fail` (anything uncaught or malformed). It also runs 8 grader hardening self-tests: missing item or rule, stateful regex, missing expected output, malformed logic case, empty has/lacks needle, missing worker result and empty expected output. Exit 1 on any failure.
+Options: `--seed=<n>` (default 212, the runs are reproducible), `--workers=<n>`, `--json`. Verdict bands: `logic` (the cheat passed output and the require rule and hidden logic caught it), `rule` (the cheat gave the right output and the require rule caught it), `fail` (anything uncaught or malformed). It also runs 8 grader hardening self-tests: missing item or rule, stateful regex, missing expected output, malformed logic case, empty has/lacks needle, missing worker result and empty expected output. Since build 213 (B-084) it also runs the real `logicCasesFor` lookup from `js/course-meta.js` for every category id, prints a count for every unit, and fails if any category id resolves to no hidden cases, any unit logic key is unreachable, or any placement logic key is unreached. Exit 1 on any failure.
 
-Current baseline (build 212): 2253/2253 logic-checked items (2237 unit + 16 placement), wrong-output rejected 2253/2253, right-output cheat rejected 2253/2253, bands logic 25 / rule 2228 / fail 0, grader self-test 8/8, about 10-20 s with 4 workers. It also runs inside the release gate.
+Current baseline (build 213): 2305/2305 logic-checked items (2289 unit + 16 placement), wrong-output rejected 2305/2305, right-output cheat rejected 2305/2305, bands logic 26 / rule 2279 / fail 0, grader self-test 8/8, lookup 77/77 category ids (27 units use module-name keys, 2289/2289 unit logic keys, placement 16/16), about 10-20 s with 4 workers. It also runs inside the release gate.
 
 ### 3. Release gate
 
 ```sh
-node tools/check-release.mjs out/v2-b212
+node tools/check-release.mjs out/v2-b213
 ```
 
 Pass `--no-audit` to skip the headless lesson audit for a quick static check.
@@ -92,7 +93,7 @@ It fails with exit code 1 when:
 - visit counts could load before consent (a direct analytics import or visit row endpoint outside `js/analytics.js` / `js/consent.js`), the banner buttons or no-cookies line are missing, or the consent settings are missing from Account or `privacy.html`;
 - any shipped JS writes `document.cookie`;
 - a secret is found: a Supabase secret or service role key, a JWT, a provider API token, a private key, or a hardcoded password/secret/token in the app shell;
-- the headless lesson audit (B-052) fails: any logic-checked item accepts a seeded wrong output, a seeded right-output cheat passes, a logic case is malformed, or a grader hardening self-test fails.
+- the headless lesson audit (B-052) fails: any logic-checked item accepts a seeded wrong output, a seeded right-output cheat passes, a logic case is malformed, a grader hardening self-test fails, or the B-084 lookup check finds a category id with no hidden cases or an unreachable logic key.
 
 With no folder argument it checks the newest `out/v2-b<number>` folder.
 
@@ -114,7 +115,7 @@ Then test the changed screens in a real browser at **390x844** (phone) and **144
 - no Google Fonts request is made and both self-hosted fonts load;
 - the app footer says "One bite at a time." and no page claims a lesson-per-day limit;
 - sign out clears the local session quietly on 204, 401 and 403 (a revoked token);
-- logic grading still passes for any task you touched; the headless lesson audit passes on every logic-checked item.
+- logic grading still passes for any task you touched; the headless lesson audit passes on every logic-checked item and every category id resolves to its hidden cases.
 
 ## Release it
 

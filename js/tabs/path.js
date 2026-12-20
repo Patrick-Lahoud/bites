@@ -1,8 +1,8 @@
 // The Path tab: the unit trail and the lesson path for one unit.
 // Loaded only when the path or a unit opens.
 
-import { CATEGORIES, loadCategory } from "../course-meta.js?v=212";
-import { reduceMotion } from "../motion.js?v=212";
+import { CATEGORIES, loadCategory } from "../course-meta.js?v=213";
+import { reduceMotion } from "../motion.js?v=213";
 import {
   view,
   state,
@@ -22,7 +22,7 @@ import {
   esc,
   sentenceCase,
   pad
-} from "../app.js?v=212";
+} from "../app.js?v=213";
 
 let trailObserver = null;
 

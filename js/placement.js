@@ -1,7 +1,8 @@
 // Placement ladder: a short adaptive test that finds a learner's starting unit.
 // Each rung has two tasks from the same unit. One pass climbs; two misses step down.
 
-import { PLACEMENT_LOGIC } from "./logic-cases.js?v=212";
+import { PLACEMENT_LOGIC } from "./logic-cases.js?v=213";
+import { logicCasesFor } from "./course-meta.js?v=213";
 
 export const EXPERIENCE_OPTIONS = [
   { id: "new", label: "I'm new to Python", note: "Start with the first steps.", rungs: [1, 2, 4, 6] },
@@ -164,11 +165,11 @@ const NEW_BASICS_EXTRA = {
 
 // Hidden logic checks for placement tasks (build 203), keyed by unit id.
 for (const [id, task] of Object.entries(PLACEMENT_FIRST)) {
-  const logic = PLACEMENT_LOGIC && PLACEMENT_LOGIC[`${id}:first`];
+  const logic = logicCasesFor(PLACEMENT_LOGIC, id, "first");
   if (logic && Array.isArray(logic.cases) && logic.cases.length) task.logic = { cases: logic.cases };
 }
 for (const [id, task] of Object.entries(PLACEMENT_EXTRA)) {
-  const logic = PLACEMENT_LOGIC && PLACEMENT_LOGIC[`${id}:extra`];
+  const logic = logicCasesFor(PLACEMENT_LOGIC, id, "extra");
   if (logic && Array.isArray(logic.cases) && logic.cases.length) task.logic = { cases: logic.cases };
 }
 

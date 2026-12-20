@@ -1,15 +1,15 @@
 // Lesson slides and the challenge editor. Loaded only when a lesson opens.
 
-import { preload, isPythonReady, runPython } from "../python.js?v=212";
-import { renderQuestion } from "../question.js?v=212";
-import { sameOutput, gradeOutput, isOpenTask, firstLogicFailure, logicFailText, logicFailCompare } from "../grader.js?v=212";
-import { LOGIC_CASES } from "../logic-cases.js?v=212";
-import { playSound, primeSound } from "../sound.js?v=212";
-import { tourAction } from "../tour.js?v=212";
-import { syncMyWeeklyXp } from "../weekly-sync.js?v=212";
-import { cleanActivity } from "../weekly.js?v=212";
-import { burst, reduceMotion, CHALLENGE_PAPER } from "../motion.js?v=212";
-import { CATEGORIES, loadCategory } from "../course-meta.js?v=212";
+import { preload, isPythonReady, runPython } from "../python.js?v=213";
+import { renderQuestion } from "../question.js?v=213";
+import { sameOutput, gradeOutput, isOpenTask, firstLogicFailure, logicFailText, logicFailCompare } from "../grader.js?v=213";
+import { LOGIC_CASES } from "../logic-cases.js?v=213";
+import { playSound, primeSound } from "../sound.js?v=213";
+import { tourAction } from "../tour.js?v=213";
+import { syncMyWeeklyXp } from "../weekly-sync.js?v=213";
+import { cleanActivity } from "../weekly.js?v=213";
+import { burst, reduceMotion, CHALLENGE_PAPER } from "../motion.js?v=213";
+import { CATEGORIES, loadCategory, logicCasesFor } from "../course-meta.js?v=213";
 import {
   view,
   state,
@@ -36,7 +36,7 @@ import {
   openDrawer,
   closeDrawer,
   trapModal
-} from "../app.js?v=212";
+} from "../app.js?v=213";
 
 let alive = false;
 let activeCat = null;
@@ -948,7 +948,7 @@ function renderChallenge(host) {
     // One cue when Run is pressed. The result adds a single finish or wrong cue.
     playSound("run");
 
-    const logic = LOGIC_CASES && LOGIC_CASES[`${cat.id}:${item.id}`];
+    const logic = logicCasesFor(LOGIC_CASES, cat.id, item.id);
     const cases = logic && Array.isArray(logic.cases) && logic.cases.length ? logic.cases : null;
     const result = await runPython(editor.value, cases);
 

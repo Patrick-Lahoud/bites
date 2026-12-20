@@ -2,8 +2,8 @@
 // the task, running code, finishing a lesson and opening the reference sheet.
 // No "Next" button. The learner can skip it, and replay it from Account.
 
-import { sessionUser } from "./session.js?v=212";
-import { playSound } from "./sound.js?v=212";
+import { sessionUser } from "./session.js?v=213";
+import { playSound } from "./sound.js?v=213";
 
 const TOUR_KEY = "bytelette.tour.v1";
 const STORE_KEY = "bytelette.v2";
