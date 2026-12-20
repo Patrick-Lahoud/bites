@@ -311,11 +311,11 @@ export const PROJ4_ITEMS = [
       "tip": "Check all eight neighbour offsets but skip the cell itself. A mine cell shows a star instead of a count.",
       "output": "0 1 *\n1 2 1\n* 1 0"
     },
-    "task": "Use a {{n:4}} by {{n:4}} board with mines at row {{n:0}}, column {{n:3}} and row {{n:3}}, column {{n:0}}. For each cell print {{s:\"*\"}} when it is a mine; otherwise count the mines in its eight neighbours with the offset loops and print the count. Print every row: {{out:0 0 1 *\\n0 0 1 1\\n1 1 0 0\\n* 1 0 0}}",
+    "task": "Set {{v:size}} = {{n:4}} and {{v:mines}} = [({{n:0}}, {{n:3}}), ({{n:3}}, {{n:0}})]. For each cell print {{s:\"*\"}} when it is a mine; otherwise count the mines in its eight neighbours with the offset loops and print the count. Print every row. Output: {{out:0 0 1 *\\n0 0 1 1\\n1 1 0 0\\n* 1 0 0}}",
     "expected": "0 0 1 *\n0 0 1 1\n1 1 0 0\n* 1 0 0",
-    "hint": "Loop over dr and dc from -1 to 1, skip dr = 0 and dc = 0, count cells that are in mines, and print each row.",
+    "hint": "Use the named values and the requested logic, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*for\s+dr\s+in)(?=[\s\S]*for\s+dc\s+in)(?=[\s\S]*in\s+mines)/,
+      "re": /(?=[\s\S]*\bsize\s*=\s*\d+)(?=[\s\S]*\bmines\s*=\s*\[)(?=[\s\S]*for\s+r\s+in\s+range\s*\(\s*size\s*\))(?=[\s\S]*for\s+c\s+in\s+range\s*\(\s*size\s*\))(?=[\s\S]*for\s+dr\s+in\s+)(?=[\s\S]*for\s+dc\s+in\s+)(?=[\s\S]*in\s+mines)(?=[\s\S]*print\s*\()/,
       "message": "Use the two offset loops over dr and dc and count neighbours in mines."
     }
   },
@@ -340,12 +340,12 @@ export const PROJ4_ITEMS = [
       "tip": "Recursion stops at numbered cells and mines. Only a zero cell asks its neighbours to open too.",
       "output": ". . 1 ?\n. . 1 1\n1 1 . .\n? 1 . ."
     },
-    "task": "Use a {{n:4}} by {{n:4}} board with mines at row {{n:0}}, column {{n:3}}; row {{n:2}}, column {{n:1}}; and row {{n:3}}, column {{n:3}}. Build {{v:statement}} with {{fn:nearby}}, define {{fn:reveal}} to open a cell with no nearby mines and recurse on its neighbours, call {{fn:reveal}} for row {{n:0}}, column {{n:0}}, and print the board rows: {{out:. . 1 ?\\n1 1 2 ?\\n? ? ? ?\\n? ? ? ?}}",
+    "task": "Set {{v:size}} = {{n:4}}, {{v:mines}} = [({{n:0}}, {{n:3}}), ({{n:2}}, {{n:1}}), ({{n:3}}, {{n:3}})] and {{v:start}} = ({{n:0}}, {{n:0}}). Build {{v:statement}} with {{fn:nearby}}, define {{fn:reveal}} to open a cell with no nearby mines and recurse on its neighbours, call reveal with start, and print the board rows. Output: {{out:. . 1 ?\\n1 1 2 ?\\n? ? ? ?\\n? ? ? ?}}",
     "expected": ". . 1 ?\n1 1 2 ?\n? ? ? ?\n? ? ? ?",
-    "hint": "Fill statement for safe cells, make reveal stop on mines and open cells, recurse when statement[(r, c)] == 0, then call reveal(0, 0) and print the board.",
+    "hint": "Use the named values and the requested logic, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*def\s+reveal\s*\()(?=[\s\S]*reveal\s*\(\s*r\s*\+\s*dr\s*,\s*c\s*\+\s*dc\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Define reveal with a recursive call on neighbouring cells, then call reveal(0, 0) and print the board."
+      "re": /(?=[\s\S]*\bsize\s*=\s*\d+)(?=[\s\S]*\bmines\s*=\s*\[)(?=[\s\S]*\bstart\s*=\s*\()(?=[\s\S]*\bstatement\s*=\s*\[)(?=[\s\S]*def\s+nearby\s*\()(?=[\s\S]*def\s+reveal\s*\()(?=[\s\S]*reveal\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Define reveal with a recursive call on neighbouring cells, then call reveal with start and print the board."
     }
   },
   {
@@ -570,11 +570,11 @@ export const PROJ4_ITEMS = [
       "tip": "The DataFrame has three columns: item, category and price. Each row came from one Sale object.",
       "output": "    item category  price\n0  peach    fruit    2.0\n1   cherry    fruit    3.0\n2    tea    drink    4.0\n3  juice    drink    6.0\n4   nuts    snack    5.0"
     },
-    "task": "Use a dataclass {{fn:Sale}} with typed fields {{v:ledger}}, {{v:category}} and {{v:price}}. Start with six rows: {{s:\"peach\"}} in {{s:\"fruit\"}} at {{n:1.5}}, {{s:\"cherry\"}} in {{s:\"fruit\"}} at {{n:2.5}}, {{s:\"tea\"}} in {{s:\"drink\"}} at {{n:3.0}}, {{s:\"juice\"}} in {{s:\"drink\"}} at {{n:5.0}}, {{s:\"nuts\"}} in {{s:\"snack\"}} at {{n:4.0}}, and {{s:\"chips\"}} in {{s:\"snack\"}} at {{n:3.5}}. Build the Sale rows with a comprehension, turn them into a DataFrame with {{fn:asdict}}, and print the table.\nThe output is:\n{{out:item category price\\n0 peach fruit 1.5\\n1 cherry fruit 2.5\\n2 tea drink 3.0\\n3 juice drink 5.0\\n4 nuts snack 4.0\\n5 chips snack 3.5}}",
-    "expected": "item category price\n0 peach fruit 1.5\n1 cherry fruit 2.5\n2 tea drink 3.0\n3 juice drink 5.0\n4 nuts snack 4.0\n5 chips snack 3.5",
-    "hint": "Use asdict(r) for each Sale object. pd.DataFrame sees a list of dictionaries and uses the keys as columns. Print the whole table.",
+    "task": "Use a dataclass {{fn:Sale}} with typed fields {{v:item}}, {{v:category}} and {{v:price}}. Set {{v:rows}} to [({{s:\"peach\"}}, {{s:\"fruit\"}}, {{n:1.5}}), ({{s:\"cherry\"}}, {{s:\"fruit\"}}, {{n:2.5}}), ({{s:\"tea\"}}, {{s:\"drink\"}}, {{n:3.0}}), ({{s:\"juice\"}}, {{s:\"drink\"}}, {{n:5.0}}), ({{s:\"nuts\"}}, {{s:\"snack\"}}, {{n:4.0}}), ({{s:\"chips\"}}, {{s:\"snack\"}}, {{n:3.5}})]. Build the Sale rows with a comprehension from rows, turn them into a DataFrame with {{fn:asdict}}, and print the table. Output: {{out:     item category  price\\n0   peach    fruit    1.5\\n1  cherry    fruit    2.5\\n2     tea    drink    3.0\\n3   juice    drink    5.0\\n4    nuts    snack    4.0\\n5   chips    snack    3.5}}",
+    "expected": "     item category  price\n0   peach    fruit    1.5\n1  cherry    fruit    2.5\n2     tea    drink    3.0\n3   juice    drink    5.0\n4    nuts    snack    4.0\n5   chips    snack    3.5",
+    "hint": "Use the named values and the requested logic, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*import\s+pandas\s+as\s+pd)(?=[\s\S]*from\s+dataclasses\s+import\s+dataclass,\s*asdict)(?=[\s\S]*@dataclass)(?=[\s\S]*class\s+Sale)(?=[\s\S]*ledger:\s*str)(?=[\s\S]*category:\s*str)(?=[\s\S]*price:\s*float)(?=[\s\S]*pd\.DataFrame\(\[asdict\(r\)\s+for\s+r\s+in\s+rows\]\))(?=[\s\S]*print\(df\))/,
+      "re": /(?=[\s\S]*@dataclass)(?=[\s\S]*class\s+Sale)(?=[\s\S]*item\s*:\s*str)(?=[\s\S]*category\s*:\s*str)(?=[\s\S]*price\s*:\s*float)(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*Sale\s*\(\s*\*row\s*\)\s+for\s+row\s+in\s+rows)(?=[\s\S]*asdict\s*\()(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Build the Sale rows from the raw tuples, convert them with asdict into a DataFrame, and print the table."
     }
   },
@@ -599,11 +599,11 @@ export const PROJ4_ITEMS = [
       "tip": "Fruit has 2.0 and 3.0, so its mean is 2.5. Drink has 4.0 and 6.0, so its mean is 5.0.",
       "output": "category\ndrink    5.0\nfruit    2.5\nsnack    5.0\nName: price, dtype: float64\nfruit mean: 2.5"
     },
-    "task": "Build a Sale DataFrame from the six Sale rows in the previous lesson. Set {{v:means}} to {{fn:df.groupby}} of {{s:\"category\"}} and {{s:\"price\"}} with {{fn:mean}}. Print the means, then print {{s:\"fruit mean:\"}} with the fruit value from {{v:means}}.\nThe output is:\n{{out:category\\ndrink 4.00\\nfruit 2.00\\nsnack 3.75\\nname: price, dtype: float64\\nfruit mean: 2.0}}",
-    "expected": "category\ndrink 4.00\nfruit 2.00\nsnack 3.75\nname: price, dtype: float64\nfruit mean: 2.0",
-    "hint": "groupby(\"category\") groups by the category column. [\"price\"].mean() computes one mean per group. Read the fruit mean with means[\"fruit\"].",
+    "task": "Use {{fn:Sale}} and set {{v:rows}} to [({{s:\"peach\"}}, {{s:\"fruit\"}}, {{n:1.5}}), ({{s:\"cherry\"}}, {{s:\"fruit\"}}, {{n:2.5}}), ({{s:\"tea\"}}, {{s:\"drink\"}}, {{n:3.0}}), ({{s:\"juice\"}}, {{s:\"drink\"}}, {{n:5.0}}), ({{s:\"nuts\"}}, {{s:\"snack\"}}, {{n:4.0}}), ({{s:\"chips\"}}, {{s:\"snack\"}}, {{n:3.5}})]. Build the Sale DataFrame from rows. Set {{v:means}} to {{fn:df.groupby}} of {{s:\"category\"}} and {{s:\"price\"}} with {{fn:mean}}. Print the means, then print {{s:\"fruit mean:\"}} with the fruit value from means. Output: {{out:category\\ndrink    4.00\\nfruit    2.00\\nsnack    3.75\\nName: price, dtype: float64\\nfruit mean: 2.0}}",
+    "expected": "category\ndrink    4.00\nfruit    2.00\nsnack    3.75\nName: price, dtype: float64\nfruit mean: 2.0",
+    "hint": "Use the named values and the requested logic, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*from\s+dataclasses\s+import\s+dataclass,\s*asdict)(?=[\s\S]*class\s+Sale)(?=[\s\S]*df\s*=\s*pd\.DataFrame\(\[asdict\(r\)\s+for\s+r\s+in\s+rows\]\))(?=[\s\S]*means\s*=\s*df\.groupby\("category"\)\["price"\]\.mean\(\))(?=[\s\S]*print\(means\))(?=[\s\S]*"fruit mean:")(?=[\s\S]*means\["fruit"\])/,
+      "re": /(?=[\s\S]*@dataclass)(?=[\s\S]*class\s+Sale)(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*groupby\s*\(\s*["']category["']\s*\)\s*\[\s*["']price["']\s*\]\.mean\s*\(\s*\))(?=[\s\S]*\bmeans\s*=)(?=[\s\S]*print\s*\()/,
       "message": "Build the table, compute the mean price per category with groupby, and print the Series and the fruit mean."
     }
   },
@@ -628,12 +628,12 @@ export const PROJ4_ITEMS = [
       "tip": "Only juice at 6.0 is strictly above 5.0. nuts at 5.0 is not above, because the filter uses >.",
       "output": "    item category  price\n3  juice    drink    6.0\nover count: 1"
     },
-    "task": "Build the Sale DataFrame from the six rows in the previous lesson. Set {{v:cut}} to {{n:4.0}} and keep only rows whose price is greater than {{v:cut}} in {{v:over}}. Print {{v:over}} and print {{s:\"over count:\"}} with its length.\nThe output is:\n{{out:item category price\\n3 juice drink 5.0\\nover count: 1}}",
-    "expected": "item category price\n3 juice drink 5.0\nover count: 1",
-    "hint": "Use > not >=. tea at 3.0 and nuts at 4.0 do not pass; only juice at 5.0 passes. The filtered table keeps the original index label.",
+    "task": "Use {{fn:Sale}} and set {{v:rows}} to [({{s:\"peach\"}}, {{s:\"fruit\"}}, {{n:1.5}}), ({{s:\"cherry\"}}, {{s:\"fruit\"}}, {{n:2.5}}), ({{s:\"tea\"}}, {{s:\"drink\"}}, {{n:3.0}}), ({{s:\"juice\"}}, {{s:\"drink\"}}, {{n:5.0}}), ({{s:\"nuts\"}}, {{s:\"snack\"}}, {{n:4.0}}), ({{s:\"chips\"}}, {{s:\"snack\"}}, {{n:3.5}})] and {{v:cut}} = {{n:4.0}}. Build the Sale DataFrame from rows, keep only rows whose price is greater than cut in {{v:over}}, print over and print {{s:\"over count:\"}} with its length. Output: {{out:    item category  price\\n3  juice    drink    5.0\\nover count: 1}}",
+    "expected": "    item category  price\n3  juice    drink    5.0\nover count: 1",
+    "hint": "Use the named values and the requested logic, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*from\s+dataclasses\s+import\s+dataclass,\s*asdict)(?=[\s\S]*df\s*=\s*pd\.DataFrame\(\[asdict\(r\)\s+for\s+r\s+in\s+rows\]\))(?=[\s\S]*cut\s*=\s*4\.0)(?=[\s\S]*over\s*=\s*df\[df\["price"\]\s*>\s*cut\])(?=[\s\S]*print\(over\))(?=[\s\S]*"over count:")(?=[\s\S]*len\(over\))/,
-      "message": "Build the table, filter rows with price above 4.0, and print the filtered table and its count."
+      "re": /(?=[\s\S]*@dataclass)(?=[\s\S]*class\s+Sale)(?=[\s\S]*\brows\s*=\s*\[)(?=[\s\S]*\bcut\s*=\s*\d)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*>\s*cut)(?=[\s\S]*\bover\s*=)(?=[\s\S]*len\s*\(\s*over\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Build the table, filter rows with price above cut, and print the filtered table and its count."
     }
   },
   {

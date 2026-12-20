@@ -47295,6 +47295,259 @@ export const LOGIC_CASES = {
    }
   ]
  },
+ "projects4:12": {
+  "cases": [
+   {
+    "set": {
+     "size": 4,
+     "mines": [
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       3
+      ]
+     ]
+    },
+    "expect": "0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n",
+    "label": "mines at the top left and right edge"
+   },
+   {
+    "set": {
+     "size": 3,
+     "mines": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ]
+     ]
+    },
+    "expect": "0 0 0\n0 0 0\n0 0 0\n",
+    "label": "a three by three board with two mines"
+   }
+  ]
+ },
+ "projects4:13": {
+  "cases": [
+   {
+    "set": {
+     "size": 4,
+     "mines": [
+      [
+       0,
+       3
+      ]
+     ],
+     "start": [
+      0,
+      0
+     ]
+    },
+    "expect": ". . . .\n. . . .\n. . . .\n. . . .\n",
+    "label": "one mine opens a wider area"
+   },
+   {
+    "set": {
+     "size": 3,
+     "mines": [
+      [
+       0,
+       2
+      ]
+     ],
+     "start": [
+      2,
+      0
+     ]
+    },
+    "expect": ". . .\n. . .\n. . .\n",
+    "label": "a smaller board opened from the bottom left"
+   }
+  ]
+ },
+ "projects4:22": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      [
+       "pear",
+       "fruit",
+       2
+      ],
+      [
+       "milk",
+       "drink",
+       1.5
+      ],
+      [
+       "jam",
+       "snack",
+       3
+      ]
+     ]
+    },
+    "expect": "   item category  price\n0  pear    fruit    2.0\n1  milk    drink    1.5\n2   jam    snack    3.0\n",
+    "label": "three rows with other names and prices"
+   },
+   {
+    "set": {
+     "rows": [
+      [
+       "plum",
+       "fruit",
+       1
+      ],
+      [
+       "plum",
+       "fruit",
+       4
+      ],
+      [
+       "soup",
+       "drink",
+       6
+      ],
+      [
+       "cake",
+       "snack",
+       5
+      ]
+     ]
+    },
+    "expect": "   item category  price\n0  plum    fruit      1\n1  plum    fruit      4\n2  soup    drink      6\n3  cake    snack      5\n",
+    "label": "four rows with other values"
+   }
+  ]
+ },
+ "projects4:23": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      [
+       "pear",
+       "fruit",
+       2
+      ],
+      [
+       "plum",
+       "fruit",
+       4
+      ],
+      [
+       "milk",
+       "drink",
+       1.5
+      ],
+      [
+       "jam",
+       "snack",
+       3
+      ]
+     ]
+    },
+    "expect": "category\ndrink    1.5\nfruit    3.0\nsnack    3.0\nName: price, dtype: float64\nfruit mean: 3.0\n",
+    "label": "other rows with a different fruit mean"
+   },
+   {
+    "set": {
+     "rows": [
+      [
+       "plum",
+       "fruit",
+       1
+      ],
+      [
+       "plum",
+       "fruit",
+       4
+      ],
+      [
+       "fig",
+       "fruit",
+       4
+      ],
+      [
+       "soup",
+       "drink",
+       6
+      ],
+      [
+       "cake",
+       "snack",
+       5
+      ]
+     ]
+    },
+    "expect": "category\ndrink    6.0\nfruit    3.0\nsnack    5.0\nName: price, dtype: float64\nfruit mean: 3.0\n",
+    "label": "three fruit rows and other categories"
+   }
+  ]
+ },
+ "projects4:24": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      [
+       "pear",
+       "fruit",
+       2
+      ],
+      [
+       "plum",
+       "fruit",
+       4
+      ],
+      [
+       "milk",
+       "drink",
+       6
+      ]
+     ],
+     "cut": 3
+    },
+    "expect": "   item category  price\n1  plum    fruit      4\n2  milk    drink      6\nover count: 2\n",
+    "label": "three rows and a lower cut"
+   },
+   {
+    "set": {
+     "rows": [
+      [
+       "plum",
+       "fruit",
+       1
+      ],
+      [
+       "plum",
+       "fruit",
+       4
+      ],
+      [
+       "soup",
+       "drink",
+       6
+      ],
+      [
+       "cake",
+       "snack",
+       5
+      ]
+     ],
+     "cut": 4.5
+    },
+    "expect": "   item category  price\n2  soup    drink      6\n3  cake    snack      5\nover count: 2\n",
+    "label": "four rows and a higher cut"
+   }
+  ]
+ },
  "projects5:1": {
   "cases": [
    {
