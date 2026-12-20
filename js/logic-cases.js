@@ -76417,6 +76417,242 @@ export const LOGIC_CASES = {
     "label": "another script line"
    }
   ]
+ },
+ "numbers:2": {
+  "cases": [
+   {
+    "set": {
+     "a": 9,
+     "b": 3,
+     "c": 9,
+     "d": 3,
+     "e": 4,
+     "f": 0.5
+    },
+    "expect": "half: 3.0 float\nfloor: 3 int\nmixed: 2.0 float\n",
+    "label": "new operands that still mix int and float"
+   },
+   {
+    "set": {
+     "a": 7,
+     "b": 2,
+     "c": 7,
+     "d": 2,
+     "e": 5,
+     "f": 0.25
+    },
+    "expect": "half: 3.5 float\nfloor: 3 int\nmixed: 1.25 float\n",
+    "label": "odd division and mixed multiplication"
+   }
+  ]
+ },
+ "numbers:8": {
+  "cases": [
+   {
+    "set": {
+     "a": 3,
+     "b": 3.02
+    },
+    "expect": "default: False\ntight: False\nloose: False\n",
+    "label": "gap rejected by loose tolerance"
+   },
+   {
+    "set": {
+     "a": 2,
+     "b": 2.0000000005
+    },
+    "expect": "default: True\ntight: True\nloose: True\n",
+    "label": "gap accepted by default tolerance"
+   }
+  ]
+ },
+ "numbers:9": {
+  "cases": [
+   {
+    "set": {
+     "a": 4.4,
+     "b": 6.1,
+     "c": -2.2
+    },
+    "expect": "round 5.2: 4\nround 5.8: 6\nround -5.8: -2\n",
+    "label": "new positive and negative values"
+   },
+   {
+    "set": {
+     "a": 5.5,
+     "b": 5.4,
+     "c": -5.4
+    },
+    "expect": "round 5.2: 6\nround 5.8: 5\nround -5.8: -5\n",
+    "label": "half values and negative rounding"
+   }
+  ]
+ },
+ "numbers:10": {
+  "cases": [
+   {
+    "set": {
+     "a": 2.5,
+     "b": 3.5,
+     "c": 4.5,
+     "d": 5.5
+    },
+    "expect": "round 6.5: 2\nround 7.5: 4\nround 8.5: 4\nround 9.5: 6\n",
+    "label": "new half values showcase even ties"
+   },
+   {
+    "set": {
+     "a": 1.5,
+     "b": 2.5,
+     "c": 10.5,
+     "d": 11.5
+    },
+    "expect": "round 6.5: 2\nround 7.5: 2\nround 8.5: 10\nround 9.5: 12\n",
+    "label": "different set of halves"
+   }
+  ]
+ },
+ "numbers:11": {
+  "cases": [
+   {
+    "set": {
+     "a": 1.005,
+     "b": 3.456,
+     "c": 3.454
+    },
+    "expect": "2.675: 1.0\n4.567: 3.46\n4.564: 3.45\n",
+    "label": "values from the lesson shifted by one"
+   },
+   {
+    "set": {
+     "a": 5.555,
+     "b": 6.789,
+     "c": 6.781
+    },
+    "expect": "2.675: 5.55\n4.567: 6.79\n4.564: 6.78\n",
+    "label": "new values and rounding directions"
+   }
+  ]
+ },
+ "numbers:14": {
+  "cases": [
+   {
+    "set": {
+     "price_text": "0.10",
+     "add_text": "0.20"
+    },
+    "expect": "price: 0.10\ntype: Decimal\nplus 1.40: 0.30\n",
+    "label": "lesson values one and two tenths"
+   },
+   {
+    "set": {
+     "price_text": "4.05",
+     "add_text": "2.95"
+    },
+    "expect": "price: 4.05\ntype: Decimal\nplus 1.40: 7.00\n",
+    "label": "two new exact decimal texts"
+   }
+  ]
+ },
+ "numbers:15": {
+  "cases": [
+   {
+    "set": {
+     "a_text": "0.10",
+     "b_text": "0.20"
+    },
+    "expect": "from string: 0.10\nfrom float: 0.1000000000000000055511151231257827021181583404541015625\nfloat sum: 0.30000000000000004\ndecimal sum: 0.30\n",
+    "label": "tenths compare float and decimal sums"
+   },
+   {
+    "set": {
+     "a_text": "0.30",
+     "b_text": "0.60"
+    },
+    "expect": "from string: 0.30\nfrom float: 0.299999999999999988897769753748434595763683319091796875\nfloat sum: 0.8999999999999999\ndecimal sum: 0.90\n",
+    "label": "three tenths and six tenths"
+   }
+  ]
+ },
+ "numbers:16": {
+  "cases": [
+   {
+    "set": {
+     "price_texts": [
+      "0.99",
+      "1.25",
+      "2.50"
+     ],
+     "start_text": "0.00"
+    },
+    "expect": "prices: [Decimal('0.99'), Decimal('1.25'), Decimal('2.50')]\ntotal: 4.74\ntwo places: 4.74\n",
+    "label": "lesson prices sum exactly"
+   },
+   {
+    "set": {
+     "price_texts": [
+      "3.10",
+      "4.20"
+     ],
+     "start_text": "0.00"
+    },
+    "expect": "prices: [Decimal('3.10'), Decimal('4.20')]\ntotal: 7.30\ntwo places: 7.30\n",
+    "label": "two other exact prices"
+   }
+  ]
+ },
+ "numbers:22": {
+  "cases": [
+   {
+    "set": {
+     "a": -9,
+     "b": 4,
+     "c": 9,
+     "d": -4
+    },
+    "expect": "-11 // 5: -3 -11 % 5: 3\n11 // -5: -3 11 % -5: -3\ncheck: -9\n",
+    "label": "lesson values with negative division"
+   },
+   {
+    "set": {
+     "a": -13,
+     "b": 6,
+     "c": 13,
+     "d": -6
+    },
+    "expect": "-11 // 5: -3 -11 % 5: 5\n11 // -5: -3 11 % -5: -5\ncheck: -13\n",
+    "label": "new negatives and remainders"
+   }
+  ]
+ },
+ "numbers:32": {
+  "cases": [
+   {
+    "set": {
+     "empty_wallet": [
+      10,
+      20
+     ],
+     "pair": [
+      30,
+      50
+     ]
+    },
+    "expect": "average: 15.0\naverage with two values: 40.0\n",
+    "label": "non-empty first wallet and new pair"
+   },
+   {
+    "set": {
+     "empty_wallet": [],
+     "pair": [
+      6,
+      10
+     ]
+    },
+    "expect": "average: no values\naverage with two values: 8.0\n",
+    "label": "still empty first wallet and different pair"
+   }
+  ]
  }
 };
 

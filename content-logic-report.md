@@ -100,3 +100,12 @@ Items below stay output-only because the current grader cannot check their logic
 | scripts | 25 | Free-choice lesson: the learner picks their own environment setting name and only prints the value without a fixed label or name. No input is fixed. | A choice of fixed setting name and print label. |
 | scripts | 30 | Free-choice challenge: the learner writes their own table rows, city names, folder and file name. No input is fixed. | A choice of fixed rows and path parts. |
 | scripts | 36 | Free-choice challenge: the learner writes their own CSV rows, cities, amounts and statuses for the command-line report. No input is fixed. | A choice of fixed CSV text. |
+| numbers | 6 | Free-choice challenge: the learner picks their own two decimals for the float gap example. No input is fixed. | A choice of fixed decimal pair. |
+| numbers | 12 | Free-choice challenge: the learner picks their own fare and multiplier. No input is fixed. | A choice of fixed fare and multiplier. |
+| numbers | 13 | Free-choice lesson: the learner picks their own price and writes a short note in their own words. No input or sentence is fixed. | A choice of fixed price and note text. |
+| numbers | 18 | Free-choice challenge: the learner picks their own three amounts and wallet amount. No input is fixed. | A choice of fixed amounts and wallet. |
+| numbers | 24 | Free-choice challenge: the learner picks their own total cents and number of people. No input is fixed. | A choice of fixed cents total and people count. |
+| numbers | 30 | Free-choice challenge: the learner picks their own part, whole, allowance and budget numbers. No input is fixed. | A choice of fixed four numbers. |
+| numbers | 35 | Free-choice lesson: the learner picks their own large number, whole number and share. No input is fixed. | A choice of fixed value, whole and share. |
+| numbers | 36 | Free-choice challenge: the learner picks their own large number and share for the report. No input is fixed. | A choice of fixed number and share. |
+| numbers | 40 | Free-choice exit ticket: the learner picks their own three items, prices and tax rate. No input is fixed. | A choice of fixed item list and tax rate. |

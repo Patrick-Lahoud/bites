@@ -56,7 +56,7 @@ export const NUMBERS_ITEMS = [
       "tip": "The / operator promises a float. Use // when you want a whole number of groups.",
       "output": "half: 3.0 float\nfloor: 3 int\nmixed: 2.0 float\n"
     },
-    "task": "Print {{s:\"half:\"}} with {{n:8}} / {{n:2}} and its type name, {{s:\"floor:\"}} with {{n:8}} // {{n:2}} and its type name, and {{s:\"mixed:\"}} with {{n:3}} * {{n:0.5}} and its type name. Show {{out:half: 4.0 float\\nfloor: 4 int\\nmixed: 1.5 float}}.",
+    "task": "Set {{v:a}} to {{n:8}}, {{v:b}} to {{n:2}}, {{v:c}} to {{n:8}}, {{v:d}} to {{n:2}}, {{v:e}} to {{n:3}} and {{v:f}} to {{n:0.5}}. Print {{s:\"half:\"}} with {{v:a}} / {{v:b}} and its type name, {{s:\"floor:\"}} with {{v:c}} // {{v:d}} and its type name, and {{s:\"mixed:\"}} with {{v:e}} * {{v:f}} and its type name. Show {{out:half: 4.0 float\\nfloor: 4 int\\nmixed: 1.5 float}}.",
     "expected": "half: 4.0 float\nfloor: 4 int\nmixed: 1.5 float",
     "hint": "The / operator always gives a float. The // operator gives an integer when both inputs are integers.",
     "require": {
@@ -214,11 +214,11 @@ export const NUMBERS_ITEMS = [
       "tip": "Pick the tolerance from the problem. A money check needs a much tighter rule than a sensor reading.",
       "output": "default: True\ntight: False\nloose: True\n"
     },
-    "task": "Import {{v:math}}. Print {{s:\"default:\"}} with {{fn:math.isclose}} of {{n:3.0}} and {{n:3.0015}}, {{s:\"tight:\"}} with {{s:\"rel_tol=1e-9\"}} and {{s:\"abs_tol=0.0\"}}, and {{s:\"loose:\"}} with {{s:\"rel_tol=1e-3\"}}. Show {{out:default: false\\ntight: false\\nloose: true}}.",
+    "task": "Import {{v:math}}. Set {{v:a}} to {{n:3.0}} and {{v:b}} to {{n:3.0015}}. Print {{s:\"default:\"}} with {{fn:math.isclose}} of {{v:a}} and {{v:b}}, {{s:\"tight:\"}} with {{s:\"rel_tol=1e-9\"}} and {{s:\"abs_tol=0.0\"}}, and {{s:\"loose:\"}} with {{s:\"rel_tol=1e-3\"}}. Show {{out:default: false\\ntight: false\\nloose: true}}.",
     "expected": "default: false\ntight: false\nloose: true",
     "hint": "A tight tolerance rejects a gap that a loose one accepts. The default tolerance is tight.",
     "require": {
-      "re": /import\s+math[\s\S]*math\.isclose\s*\(\s*3\.0\s*,\s*3\.0015[\s\S]*rel_tol\s*=\s*1e-9[\s\S]*rel_tol\s*=\s*1e-3/,
+      "re": /math\.isclose\([\s\S]*rel_tol[\s\S]*rel_tol/,
       "message": "Use math.isclose with default, tight and loose tolerances on the fixed values."
     }
   },
@@ -243,11 +243,11 @@ export const NUMBERS_ITEMS = [
       "tip": "round looks at the distance to the nearest whole number. The sign does not change the rule.",
       "output": "round 3.2: 3\nround 3.8: 4\nround -3.8: -4\n"
     },
-    "task": "Print {{s:\"round 5.2:\"}} with {{fn:round}} of {{n:5.2}}, {{s:\"round 5.8:\"}} with {{fn:round}} of {{n:5.8}}, and {{s:\"round -5.8:\"}} with {{fn:round}} of {{n:-5.8}}. Show {{out:round 5.2: 5\\nround 5.8: 6\\nround -5.8: -6}}.",
+    "task": "Set {{v:a}} to {{n:5.2}}, {{v:b}} to {{n:5.8}} and {{v:c}} to {{n:-5.8}}. Print {{s:\"round 5.2:\"}} with {{fn:round}} of {{v:a}}, {{s:\"round 5.8:\"}} with {{fn:round}} of {{v:b}}, and {{s:\"round -5.8:\"}} with {{fn:round}} of {{v:c}}. Show {{out:round 5.2: 5\\nround 5.8: 6\\nround -5.8: -6}}.",
     "expected": "round 5.2: 5\nround 5.8: 6\nround -5.8: -6",
     "hint": "Without a second argument, round returns the nearest whole number as an integer.",
     "require": {
-      "re": /round\s*\(\s*5\.2\s*\)[\s\S]*round\s*\(\s*5\.8\s*\)[\s\S]*round\s*\(\s*-5\.8\s*\)/,
+      "re": /round\s*\(\s*a\s*\)[\s\S]*round\s*\(\s*b\s*\)[\s\S]*round\s*\(\s*c\s*\)/,
       "message": "Round the fixed positive and negative values to whole numbers."
     }
   },
@@ -272,11 +272,11 @@ export const NUMBERS_ITEMS = [
       "tip": "2.5 goes down to 2, but 3.5 goes up to 4. Both results are even. That is the tie rule.",
       "output": "round 1.5: 2\nround 2.5: 2\nround 3.5: 4\nround 4.5: 4\n"
     },
-    "task": "Print the rounded results with these labels: {{s:\"round 6.5:\"}}, {{s:\"round 7.5:\"}}, {{s:\"round 8.5:\"}} and {{s:\"round 9.5:\"}} for the matching half values. Show {{out:round 6.5: 6\\nround 7.5: 8\\nround 8.5: 8\\nround 9.5: 10}}.",
+    "task": "Set {{v:a}} to {{n:6.5}}, {{v:b}} to {{n:7.5}}, {{v:c}} to {{n:8.5}} and {{v:d}} to {{n:9.5}}. Print the rounded results with these labels: {{s:\"round 6.5:\"}}, {{s:\"round 7.5:\"}}, {{s:\"round 8.5:\"}} and {{s:\"round 9.5:\"}} for {{v:a}}, {{v:b}}, {{v:c}} and {{v:d}}. Show {{out:round 6.5: 6\\nround 7.5: 8\\nround 8.5: 8\\nround 9.5: 10}}.",
     "expected": "round 6.5: 6\nround 7.5: 8\nround 8.5: 8\nround 9.5: 10",
     "hint": "A tie goes to the nearest even number, so 7.5 becomes 8 and 8.5 stays 8.",
     "require": {
-      "re": /round\s*\(\s*6\.5\s*\)[\s\S]*round\s*\(\s*7\.5\s*\)[\s\S]*round\s*\(\s*8\.5\s*\)[\s\S]*round\s*\(\s*9\.5\s*\)/,
+      "re": /round\s*\(\s*a\s*\)[\s\S]*round\s*\(\s*b\s*\)[\s\S]*round\s*\(\s*c\s*\)[\s\S]*round\s*\(\s*d\s*\)/,
       "message": "Round the four half values and show the even-neighbour result."
     }
   },
@@ -301,11 +301,11 @@ export const NUMBERS_ITEMS = [
       "tip": "round(2.675, 2) gives 2.67 because 2.675 is stored just below the true half. Use Decimal when exact decimal places matter.",
       "output": "1.005: 1.0\n3.456: 3.46\n3.454: 3.45\n"
     },
-    "task": "Print {{s:\"2.675:\"}} with {{fn:round}} of {{n:2.675}} to {{n:2}} places, {{s:\"4.567:\"}} with {{fn:round}} of {{n:4.567}} to {{n:2}} places, and {{s:\"4.564:\"}} with {{fn:round}} of {{n:4.564}} to {{n:2}} places. Show {{out:2.675: 2.67\\n4.567: 4.57\\n4.564: 4.56}}.",
+    "task": "Set {{v:a}} to {{n:2.675}}, {{v:b}} to {{n:4.567}} and {{v:c}} to {{n:4.564}}. Print {{s:\"2.675:\"}} with {{fn:round}} of {{v:a}} to {{n:2}} places, {{s:\"4.567:\"}} with {{fn:round}} of {{v:b}} to {{n:2}} places, and {{s:\"4.564:\"}} with {{fn:round}} of {{v:c}} to {{n:2}} places. Show {{out:2.675: 2.67\\n4.567: 4.57\\n4.564: 4.56}}.",
     "expected": "2.675: 2.67\n4.567: 4.57\n4.564: 4.56",
     "hint": "The second argument is the number of decimal places. The stored float can shift a half value down.",
     "require": {
-      "re": /round\s*\(\s*2\.675\s*,\s*2\s*\)[\s\S]*round\s*\(\s*4\.567\s*,\s*2\s*\)[\s\S]*round\s*\(\s*4\.564\s*,\s*2\s*\)/,
+      "re": /round\s*\(\s*a\s*,\s*2\s*\)[\s\S]*round\s*\(\s*b\s*,\s*2\s*\)[\s\S]*round\s*\(\s*c\s*,\s*2\s*\)/,
       "message": "Round the fixed values to two decimal places and print each result."
     }
   },
@@ -373,11 +373,11 @@ export const NUMBERS_ITEMS = [
       "tip": "The quotes matter. Decimal(\"1.10\") keeps the trailing zero; Decimal(1.10) copies the float's approximation.",
       "output": "price: 0.10\ntype: Decimal\nplus 0.20: 0.30\n"
     },
-    "task": "Import {{v:Decimal}} from {{v:decimal}}. Set {{v:price}} to a Decimal made from the string {{s:\"2.30\"}}. Print {{s:\"price:\"}} and {{v:price}}, {{s:\"type:\"}} and its type name, and {{s:\"plus 1.40:\"}} and {{v:price}} plus Decimal {{s:\"1.40\"}}. Show {{out:price: 2.30\\ntype: decimal\\nplus 1.40: 3.70}}.",
+    "task": "Import {{v:Decimal}} from {{v:decimal}}. Set {{v:price_text}} to {{s:\"2.30\"}}, {{v:add_text}} to {{s:\"1.40\"}} and {{v:price}} to a Decimal made from the string {{v:price_text}}. Print {{s:\"price:\"}} and {{v:price}}, {{s:\"type:\"}} and its type name, and {{s:\"plus 1.40:\"}} and {{v:price}} plus Decimal {{v:add_text}}. Show {{out:price: 2.30\\ntype: decimal\\nplus 1.40: 3.70}}.",
     "expected": "price: 2.30\ntype: decimal\nplus 1.40: 3.70",
     "hint": "Pass a string to Decimal so the exact decimal digits are kept. Add another Decimal, not a float.",
     "require": {
-      "re": /from\s+decimal\s+import\s+Decimal[\s\S]*Decimal\s*\(\s*"2\.30"\s*\)[\s\S]*print\s*\(\s*"type:"[\s\S]*Decimal\s*\(\s*"1\.40"\s*\)/,
+      "re": /Decimal\([\s\S]*Decimal\(/,
       "message": "Make a Decimal from a fixed string, print its type and add another Decimal."
     }
   },
@@ -402,11 +402,11 @@ export const NUMBERS_ITEMS = [
       "tip": "The float form shows a long tail because it copies the binary approximation. The string form stays short and exact.",
       "output": "from string: 0.10\nfrom float: 0.1000000000000000055511151231257827021181583404541015625\nfloat sum: 0.30000000000000004\ndecimal sum: 0.30\n"
     },
-    "task": "Import {{v:Decimal}} from {{v:decimal}}. Print {{s:\"from string:\"}} with Decimal {{s:\"0.20\"}}, {{s:\"from float:\"}} with Decimal of {{n:0.20}}, {{s:\"float sum:\"}} with {{n:0.20}} + {{n:0.40}}, and {{s:\"decimal sum:\"}} with Decimal {{s:\"0.20\"}} + Decimal {{s:\"0.40\"}}. Show {{out:from string: 0.20\\nfrom float: 0.200000000000000011102230246251565404236316680908203125\\nfloat sum: 0.6000000000000001\\ndecimal sum: 0.60}}.",
+    "task": "Import {{v:Decimal}} from {{v:decimal}}. Set {{v:a_text}} to {{s:\"0.20\"}} and {{v:b_text}} to {{s:\"0.40\"}}. Print {{s:\"from string:\"}} with Decimal {{v:a_text}}, {{s:\"from float:\"}} with Decimal of {{v:a_text}} converted to float, {{s:\"float sum:\"}} with float {{v:a_text}} + float {{v:b_text}}, and {{s:\"decimal sum:\"}} with Decimal {{v:a_text}} + Decimal {{v:b_text}}. Show {{out:from string: 0.20\\nfrom float: 0.200000000000000011102230246251565404236316680908203125\\nfloat sum: 0.6000000000000001\\ndecimal sum: 0.60}}.",
     "expected": "from string: 0.20\nfrom float: 0.200000000000000011102230246251565404236316680908203125\nfloat sum: 0.6000000000000001\ndecimal sum: 0.60",
     "hint": "Decimal from a float copies the binary approximation. Decimal from a string copies the exact decimal text.",
     "require": {
-      "re": /Decimal\s*\(\s*"0\.20"\s*\)[\s\S]*Decimal\s*\(\s*0\.20\s*\)[\s\S]*0\.20\s*\+\s*0\.40[\s\S]*Decimal\s*\(\s*"0\.40"\s*\)/,
+      "re": /Decimal\(\s*a_text\s*\)[\s\S]*Decimal\(\s*float\(\s*a_text/,
       "message": "Compare Decimal from a string and from a float, then compare the float sum with the Decimal sum."
     }
   },
@@ -431,11 +431,11 @@ export const NUMBERS_ITEMS = [
       "tip": "The start value matters. sum(prices) starts at integer 0, which works here, but an explicit Decimal start makes the intent clear.",
       "output": "prices: [Decimal('0.99'), Decimal('1.25'), Decimal('2.50')]\ntotal: 4.74\ntwo places: 4.74\n"
     },
-    "task": "Import {{v:Decimal}} from {{v:decimal}}. Set {{v:prices}} to a list of Decimals from {{s:\"1.25\"}}, {{s:\"2.40\"}} and {{s:\"0.35\"}}. Set {{v:rent}} with {{fn:sum}} and a Decimal start value {{s:\"0.00\"}}. Print {{s:\"prices:\"}}, {{v:prices}}, {{s:\"total:\"}}, {{v:rent}}, and {{s:\"two places:\"}} with {{v:rent}} formatted to two places. Show {{out:prices: [decimal('1.25'), decimal('2.40'), decimal('0.35')]\\ntotal: 4.00\\ntwo places: 4.00}}.",
+    "task": "Import {{v:Decimal}} from {{v:decimal}}. Set {{v:price_texts}} to {{s:\"1.25\"}}, {{s:\"2.40\"}} and {{s:\"0.35\"}} and {{v:start_text}} to {{s:\"0.00\"}}. Set {{v:prices}} to a list of Decimals from {{v:price_texts}}. Set {{v:rent}} with {{fn:sum}} and a Decimal start value {{v:start_text}}. Print {{s:\"prices:\"}}, {{v:prices}}, {{s:\"total:\"}}, {{v:rent}}, and {{s:\"two places:\"}} with {{v:rent}} formatted to two places. Show {{out:prices: [decimal('1.25'), decimal('2.40'), decimal('0.35')]\\ntotal: 4.00\\ntwo places: 4.00}}.",
     "expected": "prices: [decimal('1.25'), decimal('2.40'), decimal('0.35')]\ntotal: 4.00\ntwo places: 4.00",
     "hint": "Use a Decimal start value in sum. Format the total only when you print it.",
     "require": {
-      "re": /prices\s*=\s*\[Decimal\s*\(\s*"1\.25"\s*\)[\s\S]*sum\s*\(\s*prices\s*,\s*Decimal\s*\(\s*"0\.00"\s*\)\s*\)[\s\S]*\.2f/,
+      "re": /sum\s*\(\s*prices\s*,\s*Decimal/,
       "message": "Add the fixed Decimal prices from strings, print the exact rent and format it to two places."
     }
   },
@@ -589,11 +589,11 @@ export const NUMBERS_ITEMS = [
       "tip": "Floor division goes down, so -7 // 2 is -4, not -3. The remainder then makes the identity true.",
       "output": "-9 // 4: -3 -9 % 4: 3\n9 // -4: -3 9 % -4: -3\ncheck: -9\n"
     },
-    "task": "Print {{s:\"-11 // 5:\"}} with {{n:-11}} // {{n:5}}, {{s:\"-11 % 5:\"}} with {{n:-11}} % {{n:5}}, {{s:\"11 // -5:\"}} with {{n:11}} // {{n:-5}}, and {{s:\"11 % -5:\"}} with {{n:11}} % {{n:-5}}. Print {{s:\"check:\"}} with the floor quotient times {{n:5}} plus the remainder. Show {{out:-11 // 5: -3 -11 % 5: 4\\n11 // -5: -3 11 % -5: -4\\ncheck: -11}}.",
+    "task": "Set {{v:a}} to {{n:-11}}, {{v:b}} to {{n:5}}, {{v:c}} to {{n:11}} and {{v:d}} to {{n:-5}}. Print {{s:\"-11 // 5:\"}} with {{v:a}} // {{v:b}}, {{s:\"-11 % 5:\"}} with {{v:a}} % {{v:b}}, {{s:\"11 // -5:\"}} with {{v:c}} // {{v:d}}, and {{s:\"11 % -5:\"}} with {{v:c}} % {{v:d}}. Print {{s:\"check:\"}} with the floor quotient times {{v:b}} plus the remainder. Show {{out:-11 // 5: -3 -11 % 5: 4\\n11 // -5: -3 11 % -5: -4\\ncheck: -11}}.",
     "expected": "-11 // 5: -3 -11 % 5: 4\n11 // -5: -3 11 % -5: -4\ncheck: -11",
     "hint": "Floor division goes down to the next whole number. The remainder then keeps the identity true.",
     "require": {
-      "re": /^(?=[\s\S]*-\s*11\s*\/\/\s*5\s*(?:[,)\n]|$))(?=[\s\S]*-\s*11\s*%\s*5\s*(?:[,)\n]|$))(?=[\s\S]*11\s*\/\/\s*-\s*5\s*(?:[,)\n]|$))(?=[\s\S]*11\s*%\s*-\s*5\s*(?:[,)\n]|$))(?=[\s\S]*\bcheck\b)(?=[\s\S]*check[\s\S]*(?:\*\s*5\s*\+|5\s*\*\s*\w+\s*\+))/,
+      "re": /\/\/[\s\S]*%[\s\S]*check/,
       "message": "Show floor division and remainder with negative values, then check the identity."
     }
   },
@@ -847,11 +847,11 @@ export const NUMBERS_ITEMS = [
       "tip": "An empty list is false in an if check. The guard keeps the division safe.",
       "output": "average: no values\naverage with one value: 5.0\n"
     },
-    "task": "Set {{v:wallet}} to an empty list. If it has wallet, print {{s:\"average:\"}} with {{fn:sum}} divided by {{fn:len}}; otherwise print {{s:\"average: no values\"}}. Then set {{v:wallet}} to a list with {{n:12}} and {{n:18}} and print {{s:\"average with two values:\"}} with its average. Show {{out:average: no values\\naverage with two values: 15.0}}.",
+    "task": "Set {{v:empty_wallet}} to an empty list and {{v:pair}} to {{n:12}} and {{n:18}}. Set {{v:wallet}} to {{v:empty_wallet}}. If it has wallet, print {{s:\"average:\"}} with {{fn:sum}} divided by {{fn:len}}; otherwise print {{s:\"average: no values\"}}. Then set {{v:wallet}} to {{v:pair}} and print {{s:\"average with two values:\"}} with its average. Show {{out:average: no values\\naverage with two values: 15.0}}.",
     "expected": "average: no values\naverage with two values: 15.0",
     "hint": "An empty list is false in an if check. Guard the division, then try a list with two values.",
     "require": {
-      "re": /wallet\s*=\s*\[\s*\][\s\S]*if\s+wallet\s*:[\s\S]*average:\s*no\s+wallet[\s\S]*wallet\s*=\s*\[\s*12\s*,\s*18\s*\][\s\S]*sum\s*\(\s*wallet\s*\)\s*\/\s*len\s*\(\s*wallet\s*\)/,
+      "re": /if\s+wallet[\s\S]*sum\s*\(\s*wallet\s*\)\s*\/\s*len\s*\(\s*wallet\s*\)/,
       "message": "Guard the empty list before dividing, then print the average of two values."
     }
   },
