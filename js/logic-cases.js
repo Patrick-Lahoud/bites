@@ -31908,6 +31908,634 @@ export const LOGIC_CASES = {
    }
   ]
  },
+ "ml:6": {
+  "cases": [
+   {
+    "set": {
+     "beds": [
+      1,
+      3,
+      5,
+      7
+     ],
+     "sacks": [
+      2,
+      4,
+      9,
+      11
+     ],
+     "filename": "garden-extra.png"
+    },
+    "expect": "beds: [1 3 5 7]\nsacks: [ 2  4  9 11]\n   beds  sacks\n0     1      2\n1     3      4\n2     5      9\n3     7     11\nsaved: garden-extra.png\n",
+    "label": "other beds, sacks and file name"
+   },
+   {
+    "set": {
+     "beds": [
+      5,
+      10,
+      15,
+      20
+     ],
+     "sacks": [
+      8,
+      16,
+      21,
+      29
+     ],
+     "filename": "beds-two.png"
+    },
+    "expect": "beds: [ 5 10 15 20]\nsacks: [ 8 16 21 29]\n   beds  sacks\n0     5      8\n1    10     16\n2    15     21\n3    20     29\nsaved: beds-two.png\n",
+    "label": "larger bed and sack counts"
+   }
+  ]
+ },
+ "ml:12": {
+  "cases": [
+   {
+    "set": {
+     "crates": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "cost": [
+      4,
+      8,
+      11,
+      17,
+      20
+     ],
+     "guess_slope": 3,
+     "guess_intercept": 1,
+     "filename": "ferry-extra.png"
+    },
+    "expect": "guess error: 6.8\nslope: 4.1\nintercept: -0.3\nfit error: 0.38\nsaved: ferry-extra.png\n",
+    "label": "five crates and another guess"
+   },
+   {
+    "set": {
+     "crates": [
+      2,
+      4,
+      6
+     ],
+     "cost": [
+      10,
+      18,
+      29
+     ],
+     "guess_slope": 4,
+     "guess_intercept": 2,
+     "filename": "ferry-two.png"
+    },
+    "expect": "guess error: 3.0\nslope: 4.75\nintercept: 0.0\nfit error: 0.5\nsaved: ferry-two.png\n",
+    "label": "three crates and another guess"
+   }
+  ]
+ },
+ "ml:18": {
+  "cases": [
+   {
+    "set": {
+     "plot_count": 10,
+     "apples": [
+      4,
+      7,
+      9,
+      13,
+      15,
+      18,
+      21,
+      23,
+      27,
+      29
+     ],
+     "seed": 7,
+     "train_share": 0.8,
+     "predict_plot": 6
+    },
+    "expect": "slope: 2.82\nprediction: 18.04\ntest rows: 2\ntest error: 0.05\n",
+    "label": "ten plots split at 0.8"
+   },
+   {
+    "set": {
+     "plot_count": 8,
+     "apples": [
+      6,
+      10,
+      12,
+      16,
+      19,
+      23,
+      25,
+      30
+     ],
+     "seed": 4,
+     "train_share": 0.75,
+     "predict_plot": 3
+    },
+    "expect": "slope: 3.4\nprediction: 12.7\ntest rows: 2\ntest error: 0.84\n",
+    "label": "eight plots with another seed"
+   }
+  ]
+ },
+ "ml:19": {
+  "cases": [
+   {
+    "set": {
+     "weights": [
+      100,
+      110,
+      120,
+      200,
+      210,
+      220
+     ],
+     "labels": [
+      "plum",
+      "plum",
+      "plum",
+      "pear",
+      "pear",
+      "pear"
+     ],
+     "new_weight": 205
+    },
+    "expect": "features: [100 110 120 200 210 220]\nlabels: ['plum' 'plum' 'plum' 'pear' 'pear' 'pear']\nnew weight: 205\n",
+    "label": "plum and pear weights"
+   },
+   {
+    "set": {
+     "weights": [
+      5,
+      6,
+      7,
+      15,
+      16,
+      17
+     ],
+     "labels": [
+      "red",
+      "red",
+      "red",
+      "green",
+      "green",
+      "green"
+     ],
+     "new_weight": 12
+    },
+    "expect": "features: [ 5  6  7 15 16 17]\nlabels: ['red' 'red' 'red' 'green' 'green' 'green']\nnew weight: 12\n",
+    "label": "red and green weights"
+   }
+  ]
+ },
+ "ml:24": {
+  "cases": [
+   {
+    "set": {
+     "bikes": [
+      [
+       10,
+       1
+      ],
+      [
+       12,
+       1.2
+      ],
+      [
+       14,
+       1.4
+      ],
+      [
+       30,
+       3
+      ],
+      [
+       32,
+       3.2
+      ],
+      [
+       34,
+       3.4
+      ]
+     ],
+     "types": [
+      "a",
+      "a",
+      "b",
+      "b",
+      "c",
+      "c"
+     ],
+     "queries": [
+      [
+       13,
+       1.3
+      ],
+      [
+       31,
+       3.1
+      ]
+     ]
+    },
+    "expect": "distances: [[3.01, 1.0, 1.0, 17.08, 19.09, 21.1], [21.1, 19.09, 17.08, 1.0, 1.0, 3.01]]\nclosest: [1 3]\npredictions: ['a' 'b']\n",
+    "label": "two queries in a smaller table"
+   },
+   {
+    "set": {
+     "bikes": [
+      [
+       100,
+       5
+      ],
+      [
+       105,
+       5.1
+      ],
+      [
+       110,
+       5.2
+      ],
+      [
+       200,
+       8
+      ],
+      [
+       205,
+       8.1
+      ],
+      [
+       210,
+       8.2
+      ]
+     ],
+     "types": [
+      "x",
+      "x",
+      "y",
+      "y",
+      "z",
+      "z"
+     ],
+     "queries": [
+      [
+       108,
+       5.15
+      ],
+      [
+       202,
+       8.05
+      ]
+     ]
+    },
+    "expect": "distances: [[8.0, 3.0, 2.0, 92.04, 97.04, 102.05], [102.05, 97.04, 92.04, 2.0, 3.0, 8.0]]\nclosest: [2 3]\npredictions: ['y' 'y']\n",
+    "label": "two queries in a larger table"
+   }
+  ]
+ },
+ "ml:30": {
+  "cases": [
+   {
+    "set": {
+     "y_train": [
+      10,
+      12,
+      14
+     ],
+     "y_test": [
+      11,
+      16
+     ],
+     "y_model": [
+      12,
+      15
+     ],
+     "preds": [
+      "cat",
+      "cat",
+      "dog",
+      "bird",
+      "dog"
+     ],
+     "actual": [
+      "cat",
+      "dog",
+      "dog",
+      "bird",
+      "bird"
+     ]
+    },
+    "expect": "baseline error: 8.5\nmodel error: 1.0\nbeats baseline: True\nright: 3\nwrong: 2\naccuracy: 0.6\n",
+    "label": "model beats the mean baseline with other pets"
+   },
+   {
+    "set": {
+     "y_train": [
+      1,
+      2,
+      9
+     ],
+     "y_test": [
+      2,
+      8
+     ],
+     "y_model": [
+      1,
+      9
+     ],
+     "preds": [
+      "dog",
+      "bird",
+      "cat",
+      "cat",
+      "dog"
+     ],
+     "actual": [
+      "dog",
+      "bird",
+      "cat",
+      "dog",
+      "dog"
+     ]
+    },
+    "expect": "baseline error: 10.0\nmodel error: 1.0\nbeats baseline: True\nright: 4\nwrong: 1\naccuracy: 0.8\n",
+    "label": "model misses and pets score 0.6"
+   }
+  ]
+ },
+ "ml:35": {
+  "cases": [
+   {
+    "set": {
+     "x_train": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "y_train": [
+      "B",
+      "B",
+      "A",
+      "A"
+     ],
+     "x_test": [
+      0.4,
+      1.4,
+      2.4,
+      3.4
+     ],
+     "y_test": [
+      "B",
+      "A",
+      "A",
+      "A"
+     ],
+     "distance": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "stamp": [
+      "x",
+      "x",
+      "y",
+      "z"
+     ]
+    },
+    "expect": "train accuracy: 1.0\ntest accuracy: 0.75\nrows: 4\nfeature: distance, label: stamp\n",
+    "label": "four trail rows and reversed labels"
+   },
+   {
+    "set": {
+     "x_train": [
+      10,
+      20,
+      30,
+      40
+     ],
+     "y_train": [
+      "A",
+      "B",
+      "B",
+      "B"
+     ],
+     "x_test": [
+      12,
+      22,
+      35,
+      45
+     ],
+     "y_test": [
+      "A",
+      "A",
+      "B",
+      "A"
+     ],
+     "distance": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "stamp": [
+      "p",
+      "p",
+      "q",
+      "q",
+      "r",
+      "r"
+     ]
+    },
+    "expect": "train accuracy: 1.0\ntest accuracy: 0.5\nrows: 6\nfeature: distance, label: stamp\n",
+    "label": "larger points and six trail rows"
+   }
+  ]
+ },
+ "ml:37": {
+  "cases": [
+   {
+    "set": {
+     "hours": [
+      1,
+      2,
+      2.5,
+      3,
+      3.5,
+      4,
+      5,
+      6
+     ],
+     "passed": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "seed": 3,
+     "train_share": 0.75
+    },
+    "expect": "predictions: [1 0]\nactual: [1 0]\naccuracy: 1.0\nmeaning: more hours link to passing\n",
+    "label": "other hours and passed values"
+   },
+   {
+    "set": {
+     "hours": [
+      1,
+      1.5,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "passed": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     "seed": 5,
+     "train_share": 0.75
+    },
+    "expect": "predictions: [1 0]\nactual: [1 0]\naccuracy: 1.0\nmeaning: more hours link to passing\n",
+    "label": "other passed split and seed"
+   }
+  ]
+ },
+ "ml:40": {
+  "cases": [
+   {
+    "set": {
+     "pots": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "kg": [
+      10,
+      20,
+      31,
+      41
+     ],
+     "predict_pot": 6,
+     "weights": [
+      100,
+      110,
+      120,
+      210,
+      220
+     ],
+     "labels": [
+      "plum",
+      "plum",
+      "plum",
+      "pear",
+      "pear"
+     ],
+     "test_w": [
+      105,
+      125,
+      215,
+      225
+     ],
+     "test_y": [
+      "plum",
+      "plum",
+      "pear",
+      "pear"
+     ],
+     "garden_distance": [
+      1,
+      2,
+      3
+     ],
+     "garden_height": [
+      4,
+      8,
+      12
+     ],
+     "filename": "orchard-extra.png"
+    },
+    "expect": "slope: 10.4\nintercept: -0.5\nprediction: 61.9\nmodel accuracy: 1.0\nbaseline accuracy: 0.5\nbeats baseline: True\ngarden rows: 3\nsaved: orchard-extra.png\n",
+    "label": "other pots, weights and three garden rows"
+   },
+   {
+    "set": {
+     "pots": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "kg": [
+      5,
+      11,
+      16,
+      22
+     ],
+     "predict_pot": 10,
+     "weights": [
+      50,
+      60,
+      70,
+      150,
+      160
+     ],
+     "labels": [
+      "lime",
+      "lime",
+      "lime",
+      "plum",
+      "plum"
+     ],
+     "test_w": [
+      55,
+      80,
+      155,
+      170
+     ],
+     "test_y": [
+      "lime",
+      "lime",
+      "plum",
+      "lime"
+     ],
+     "garden_distance": [
+      2,
+      5,
+      8,
+      11
+     ],
+     "garden_height": [
+      6,
+      12,
+      19,
+      25
+     ],
+     "filename": "orchard-two.png"
+    },
+    "expect": "slope: 2.8\nintercept: -0.5\nprediction: 27.5\nmodel accuracy: 0.75\nbaseline accuracy: 0.75\nbeats baseline: False\ngarden rows: 4\nsaved: orchard-two.png\n",
+    "label": "second model with four garden rows"
+   }
+  ]
+ },
  "ml2:11": {
   "cases": [
    {
