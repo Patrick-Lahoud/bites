@@ -233,3 +233,7 @@ Items below stay output-only because the current grader cannot check their logic
 | confusion | 18 | Free-choice challenge: learner picks their own ten rows, line and two prices, then flips one label. | A choice of fixed rows, prices and line. |
 | confusion | 22 | Free-choice lesson: learner picks their own counts and writes a sentence about the guard. | A choice of fixed counts and sentence. |
 | confusion | 36 | Free-choice challenge: learner picks their own eight rows, low line and high line, then writes a summary sentence. | A choice of fixed rows, lines and sentence. |
+| backtest | 3 | Free-choice lesson: learner makes their own dated rows, chooses dates, values and labels, and picks a split. | A choice of fixed dated rows and split. |
+| backtest | 6 | Free-choice challenge: learner picks ten dated rows with their own dates, counts and labels. | A choice of fixed dated rows. |
+| backtest | 11 | Free-choice lesson: learner makes their own dated rows with labels of their choice. | A choice of fixed dated rows and labels. |
+| backtest | 12 | Free-choice challenge: learner picks ten dated rows with their own dates, counts and labels. | A choice of fixed dated rows. |
