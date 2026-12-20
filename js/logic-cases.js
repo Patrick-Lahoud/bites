@@ -72892,6 +72892,846 @@ export const LOGIC_CASES = {
     "label": "store B leads with 45"
    }
   ]
+ },
+ "dates:2": {
+  "cases": [
+   {
+    "set": {
+     "year": 2027,
+     "month": 1,
+     "day": 1,
+     "hour": 6,
+     "minute": 45
+    },
+    "expect": "date: 2027-01-01 time: 06:45 datetime: 2027-01-01T06:45\ntypes: date time datetime\npandas dtypes: object datetime64[ns]\n",
+    "label": "1 January 2027 at 06:45"
+   },
+   {
+    "set": {
+     "month": 2,
+     "day": 28,
+     "hour": 23,
+     "minute": 5
+    },
+    "expect": "date: 2026-02-28 time: 23:05 datetime: 2026-02-28T23:05\ntypes: date time datetime\npandas dtypes: object datetime64[ns]\n",
+    "label": "28 February 2026 at 23:05"
+   }
+  ]
+ },
+ "dates:5": {
+  "cases": [
+   {
+    "set": {
+     "year": 2027,
+     "month": 2,
+     "day": 27,
+     "next_day": 28
+    },
+    "expect": "iso: 2027-02-27\nday month year: 27 Feb 2027\nmonth: February\nweekday: Saturday\npandas column: ['27/02/2027', '28/02/2027']\n",
+    "label": "27 and 28 February 2027"
+   },
+   {
+    "set": {
+     "month": 12,
+     "day": 30,
+     "next_day": 31
+    },
+    "expect": "iso: 2026-12-30\nday month year: 30 Dec 2026\nmonth: December\nweekday: Wednesday\npandas column: ['30/12/2026', '31/12/2026']\n",
+    "label": "30 and 31 December 2026"
+   }
+  ]
+ },
+ "dates:9": {
+  "cases": [
+   {
+    "set": {
+     "year": 2024,
+     "month": 2,
+     "day": 27
+    },
+    "expect": "start: 2024-02-27\nplus 3 days: 2024-03-01\nminus 31 days: 2024-01-27\nrows: 2\n",
+    "label": "27 February 2024 (leap year)"
+   },
+   {
+    "set": {
+     "month": 12,
+     "day": 29
+    },
+    "expect": "start: 2026-12-29\nplus 3 days: 2027-01-01\nminus 31 days: 2026-11-28\nrows: 2\n",
+    "label": "29 December 2026"
+   }
+  ]
+ },
+ "dates:10": {
+  "cases": [
+   {
+    "set": {
+     "start_month": 3,
+     "start_day": 1,
+     "end_month": 4,
+     "end_day": 10
+    },
+    "expect": "gap days: 40 pandas gap: 40\nfull weeks: 5 extra days: 5\nsame: True\n",
+    "label": "1 March to 10 April 2026"
+   },
+   {
+    "set": {
+     "start_year": 2025,
+     "start_month": 12,
+     "start_day": 20,
+     "end_year": 2026,
+     "end_month": 1,
+     "end_day": 5
+    },
+    "expect": "gap days: 16 pandas gap: 16\nfull weeks: 2 extra days: 2\nsame: True\n",
+    "label": "20 December 2025 to 5 January 2026"
+   }
+  ]
+ },
+ "dates:11": {
+  "cases": [
+   {
+    "set": {
+     "start_year": 2024,
+     "end_year": 2024
+    },
+    "expect": "     start        new\n2024-01-31 2024-02-29\n2024-12-31 2025-02-28\nJan plus one: 2024-02-29\nDec plus two: 2025-02-28\nclamped to month end: True\n",
+    "label": "January and December 2024 (leap year)"
+   },
+   {
+    "set": {
+     "start_year": 2026,
+     "end_year": 2026
+    },
+    "expect": "     start        new\n2026-01-31 2026-02-28\n2026-12-31 2027-02-28\nJan plus one: 2026-02-28\nDec plus two: 2027-02-28\nclamped to month end: True\n",
+    "label": "January and December 2026"
+   }
+  ]
+ },
+ "dates:14": {
+  "cases": [
+   {
+    "set": {
+     "month": 12,
+     "day": 31,
+     "hour": 23,
+     "minute": 15
+    },
+    "expect": "  zone                   time\n   UTC 2026-12-31T23:15+00:00\n+05:30 2027-01-01T04:45+05:30\n-04:00 2026-12-31T19:15-04:00\nsame instant: True\nplus 5.5 hours: 2027-01-01T04:45+05:30\n",
+    "label": "23:15 UTC on 31 December 2026"
+   },
+   {
+    "set": {
+     "year": 2027,
+     "month": 1,
+     "day": 1,
+     "hour": 0,
+     "minute": 45
+    },
+    "expect": "  zone                   time\n   UTC 2027-01-01T00:45+00:00\n+05:30 2027-01-01T06:15+05:30\n-04:00 2026-12-31T20:45-04:00\nsame instant: True\nplus 5.5 hours: 2027-01-01T06:15+05:30\n",
+    "label": "00:45 UTC on 1 January 2027"
+   }
+  ]
+ },
+ "dates:17": {
+  "cases": [
+   {
+    "set": {
+     "month": 3,
+     "day": 15,
+     "hour": 0,
+     "minute": 30,
+     "offset": 2
+    },
+    "expect": " kind                   time\nlocal 2026-03-15T00:30+02:00\n  utc 2026-03-14T22:30+00:00\nlocal date: 2026-03-15 utc date: 2026-03-14\nday eaten: 1\n",
+    "label": "00:30 at +02:00 on 15 March 2026"
+   },
+   {
+    "set": {
+     "month": 3,
+     "day": 15,
+     "hour": 12,
+     "minute": 0,
+     "offset": 3
+    },
+    "expect": " kind                   time\nlocal 2026-03-15T12:00+03:00\n  utc 2026-03-15T09:00+00:00\nlocal date: 2026-03-15 utc date: 2026-03-15\nday eaten: 0\n",
+    "label": "12:00 at +03:00 on 15 March 2026"
+   }
+  ]
+ },
+ "dates:19": {
+  "cases": [
+   {
+    "set": {
+     "texts": [
+      "2026-10-01",
+      "2026-10-02",
+      "2026-10-05"
+     ]
+    },
+    "expect": "rows: 3 dtype: datetime64[ns]\ndates: ['2026-10-01', '2026-10-02', '2026-10-05']\n",
+    "label": "three October dates"
+   },
+   {
+    "set": {
+     "texts": [
+      "2026-12-30",
+      "2026-12-31",
+      "2027-01-01",
+      "2027-01-02",
+      "2027-01-03"
+     ]
+    },
+    "expect": "rows: 5 dtype: datetime64[ns]\ndates: ['2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03']\n",
+    "label": "five dates across the year end"
+   }
+  ]
+ },
+ "dates:20": {
+  "cases": [
+   {
+    "set": {
+     "texts": [
+      "2026-05-01",
+      "2026-05-02",
+      "bad",
+      "2026-05-05"
+     ]
+    },
+    "expect": "rows: 4 good: 3 bad rows: 1\nbad text: ['bad']\ngood dates: ['2026-05-01', '2026-05-02', '2026-05-05']\n",
+    "label": "one word that is not a date"
+   },
+   {
+    "set": {
+     "texts": [
+      "2026-06-01",
+      "2026-06-02",
+      "2026-06-30",
+      "2026-06-04"
+     ]
+    },
+    "expect": "rows: 4 good: 4 bad rows: 0\nbad text: []\ngood dates: ['2026-06-01', '2026-06-02', '2026-06-30', '2026-06-04']\n",
+    "label": "four good dates with no bad row"
+   }
+  ]
+ },
+ "dates:21": {
+  "cases": [
+   {
+    "set": {
+     "times": [
+      "2026-07-04T01:00:00Z",
+      "2026-07-04T20:15:00Z"
+     ]
+    },
+    "expect": "             utc            local\n2026-07-04 01:00 2026-07-03 20:00\n2026-07-04 20:15 2026-07-04 15:15\nlocal zone: -05:00\nfirst local date: 2026-07-03\n",
+    "label": "two July times in UTC"
+   },
+   {
+    "set": {
+     "times": [
+      "2026-12-31T23:30:00Z",
+      "2027-01-01T06:00:00Z"
+     ]
+    },
+    "expect": "             utc            local\n2026-12-31 23:30 2026-12-31 18:30\n2027-01-01 06:00 2027-01-01 01:00\nlocal zone: -05:00\nfirst local date: 2026-12-31\n",
+    "label": "two times across the year end"
+   }
+  ]
+ },
+ "dates:22": {
+  "cases": [
+   {
+    "set": {
+     "times": [
+      "2027-01-15T03:15:00+05:30",
+      "2027-01-15T18:45:00+05:30"
+     ]
+    },
+    "expect": "local: ['2027-01-15 03:15', '2027-01-15 18:45']\nutc: ['2027-01-14 21:45', '2027-01-15 13:15']\nback: ['2027-01-15 03:15', '2027-01-15 18:45']\nround trip: True same: True\n",
+    "label": "two January times at +05:30"
+   },
+   {
+    "set": {
+     "times": [
+      "2026-12-31T22:00:00+05:30",
+      "2027-01-01T00:30:00+05:30"
+     ]
+    },
+    "expect": "local: ['2026-12-31 22:00', '2027-01-01 00:30']\nutc: ['2026-12-31 16:30', '2026-12-31 19:00']\nback: ['2026-12-31 22:00', '2027-01-01 00:30']\nround trip: True same: True\n",
+    "label": "two times across the year end"
+   }
+  ]
+ },
+ "dates:23": {
+  "cases": [
+   {
+    "set": {
+     "texts": [
+      "2026-05-03",
+      "2026-05-01",
+      "2026-05-06"
+     ]
+    },
+    "expect": "gaps: [2, 3] largest: 3\nmissing dates: ['2026-05-02', '2026-05-04', '2026-05-05']\n",
+    "label": "three May dates in mixed order"
+   },
+   {
+    "set": {
+     "texts": [
+      "2026-07-01",
+      "2026-07-05",
+      "2026-07-06",
+      "2026-07-10",
+      "2026-07-11"
+     ]
+    },
+    "expect": "gaps: [4, 1, 4, 1] largest: 4\nmissing dates: ['2026-07-02', '2026-07-03', '2026-07-04', '2026-07-07', '2026-07-08', '2026-07-09']\n",
+    "label": "five July dates with two gaps"
+   }
+  ]
+ },
+ "dates:25": {
+  "cases": [
+   {
+    "set": {
+     "date_texts": [
+      "2026-04-02",
+      "2026-04-15",
+      "2026-05-01",
+      "2026-06-20"
+     ],
+     "amounts": [
+      5,
+      10,
+      7,
+      8
+     ]
+    },
+    "expect": "month\n2026-04    15\n2026-05     7\n2026-06     8\nmonths: 3 total: 30\n",
+    "label": "April, May and June amounts"
+   },
+   {
+    "set": {
+     "date_texts": [
+      "2026-07-01",
+      "2026-07-02",
+      "2026-08-03"
+     ],
+     "amounts": [
+      100,
+      50,
+      25
+     ]
+    },
+    "expect": "month\n2026-07    150\n2026-08     25\nmonths: 2 total: 175\n",
+    "label": "two months with three rows"
+   }
+  ]
+ },
+ "dates:26": {
+  "cases": [
+   {
+    "set": {
+     "date_texts": [
+      "2026-05-04",
+      "2026-05-05",
+      "2026-05-11"
+     ]
+    },
+    "expect": "date\nMonday     2\nTuesday    1\ntop: Monday 2 total: 3\n",
+    "label": "two Mondays and one Tuesday"
+   },
+   {
+    "set": {
+     "date_texts": [
+      "2026-06-07",
+      "2026-06-08",
+      "2026-06-09",
+      "2026-06-14"
+     ]
+    },
+    "expect": "date\nMonday     1\nTuesday    1\nSunday     2\ntop: Sunday 2 total: 4\n",
+    "label": "two Sundays with a Monday and a Tuesday"
+   }
+  ]
+ },
+ "dates:27": {
+  "cases": [
+   {
+    "set": {
+     "customers": [
+      "Ada",
+      "Ada",
+      "Sam",
+      "Sam"
+     ],
+     "date_texts": [
+      "2026-06-01",
+      "2026-06-04",
+      "2026-06-03",
+      "2026-06-13"
+     ]
+    },
+    "expect": "Ada gaps: [3]\nSam gaps: [10]\nlargest gap: 10\n",
+    "label": "Ada and Sam with two orders each"
+   },
+   {
+    "set": {
+     "customers": [
+      "Kim",
+      "Kim",
+      "Kim",
+      "Lee",
+      "Lee"
+     ],
+     "date_texts": [
+      "2026-07-10",
+      "2026-07-12",
+      "2026-07-17",
+      "2026-07-01",
+      "2026-07-15"
+     ]
+    },
+    "expect": "Kim gaps: [2, 5]\nLee gaps: [14]\nlargest gap: 14\n",
+    "label": "Kim with three orders and Lee with two"
+   }
+  ]
+ },
+ "dates:28": {
+  "cases": [
+   {
+    "set": {
+     "date_texts": [
+      "2024-02-10",
+      "2024-02-29",
+      "2026-03-31"
+     ]
+    },
+    "expect": " date_text       date  days_in_month  month_end\n2024-02-10 2024-02-10             29 2024-02-29\n2024-02-29 2024-02-29             29 2024-02-29\n2026-03-31 2026-03-31             31 2026-03-31\nmonth ends: ['2024-02-29', '2024-02-29', '2026-03-31']\n",
+    "label": "February 2024 leap day and March 2026"
+   },
+   {
+    "set": {
+     "date_texts": [
+      "2026-04-30",
+      "2026-12-15",
+      "2028-02-01"
+     ]
+    },
+    "expect": " date_text       date  days_in_month  month_end\n2026-04-30 2026-04-30             30 2026-04-30\n2026-12-15 2026-12-15             31 2026-12-31\n2028-02-01 2028-02-01             29 2028-02-29\nmonth ends: ['2026-04-30', '2026-12-31', '2028-02-29']\n",
+    "label": "April, December and a leap February"
+   }
+  ]
+ },
+ "dates:29": {
+  "cases": [
+   {
+    "set": {
+     "texts": [
+      "01/01/2027",
+      "02/01/2027",
+      "31/04/2027"
+     ]
+    },
+    "expect": "rows: 3 good: 2\nbad text: ['31/04/2027']\ndates: ['2027-01-01', '2027-01-02']\n",
+    "label": "two good day-first dates and 31 April"
+   },
+   {
+    "set": {
+     "texts": [
+      "15/06/2026",
+      "29/02/2026",
+      "30/06/2026"
+     ]
+    },
+    "expect": "rows: 3 good: 2\nbad text: ['29/02/2026']\ndates: ['2026-06-15', '2026-06-30']\n",
+    "label": "29 February 2026 in a non-leap year"
+   }
+  ]
+ },
+ "dates:31": {
+  "cases": [
+   {
+    "set": {
+     "orders": [
+      "P",
+      "Q",
+      "R"
+     ],
+     "ts_texts": [
+      "2026-05-02 18:00",
+      "2026-05-01 09:30",
+      "2026-05-02 06:45"
+     ]
+    },
+    "expect": "sorted orders: ['Q', 'R', 'P']\nfirst ts: 2026-05-01 09:30\nlast ts: 2026-05-02 18:00\n",
+    "label": "three orders with earlier and later timestamps"
+   },
+   {
+    "set": {
+     "orders": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "ts_texts": [
+      "2026-06-03 10:00",
+      "2026-06-01 07:00",
+      "2026-06-02 23:30",
+      "2026-06-02 01:15"
+     ]
+    },
+    "expect": "sorted orders: ['B', 'D', 'C', 'A']\nfirst ts: 2026-06-01 07:00\nlast ts: 2026-06-03 10:00\n",
+    "label": "four orders in mixed order"
+   }
+  ]
+ },
+ "dates:32": {
+  "cases": [
+   {
+    "set": {
+     "ts_texts": [
+      "2026-05-04 07:15",
+      "2026-05-04 07:45",
+      "2026-05-05 07:30",
+      "2026-05-05 19:00"
+     ]
+    },
+    "expect": "hour counts: {7: 3, 19: 1}\npeak hour: 7 3\nbusiest day: Monday 2\n",
+    "label": "four timestamps with hour 7 peaking"
+   },
+   {
+    "set": {
+     "ts_texts": [
+      "2026-06-01 09:00",
+      "2026-06-01 17:30",
+      "2026-06-01 17:50",
+      "2026-06-02 17:10",
+      "2026-06-02 09:05"
+     ]
+    },
+    "expect": "hour counts: {9: 2, 17: 3}\npeak hour: 17 3\nbusiest day: Monday 3\n",
+    "label": "five timestamps with hour 17 peaking"
+   }
+  ]
+ },
+ "dates:33": {
+  "cases": [
+   {
+    "set": {
+     "texts": [
+      "2027-01-01",
+      "2027-01-15",
+      "2027-01-31"
+     ]
+    },
+    "expect": "first: 2027-01-01 last: 2027-01-31\nspan days: 30 rows: 3\ndense: False\n",
+    "label": "three January 2027 dates"
+   },
+   {
+    "set": {
+     "texts": [
+      "2026-02-01",
+      "2026-02-10",
+      "2026-02-11",
+      "2026-02-20",
+      "2026-02-28"
+     ]
+    },
+    "expect": "first: 2026-02-01 last: 2026-02-28\nspan days: 27 rows: 5\ndense: False\n",
+    "label": "five February 2026 dates"
+   }
+  ]
+ },
+ "dates:34": {
+  "cases": [
+   {
+    "set": {
+     "counts_list": [
+      5,
+      1
+     ],
+     "texts": [
+      "2026-04-01",
+      "2026-04-04"
+     ]
+    },
+    "expect": "2026-04-01    5\n2026-04-02    0\n2026-04-03    0\n2026-04-04    1\nFreq: D\nzero days: 2 total: 6\n",
+    "label": "two counts with two missing days"
+   },
+   {
+    "set": {
+     "counts_list": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "texts": [
+      "2026-05-01",
+      "2026-05-02",
+      "2026-05-03",
+      "2026-05-04"
+     ]
+    },
+    "expect": "2026-05-01    3\n2026-05-02    3\n2026-05-03    3\n2026-05-04    3\nFreq: D\nzero days: 0 total: 12\n",
+    "label": "four days with no gaps"
+   }
+  ]
+ },
+ "dates:35": {
+  "cases": [
+   {
+    "set": {
+     "ts_texts": [
+      "2027-01-15 08:00+0530",
+      "2027-01-15 09:15+0530"
+     ]
+    },
+    "expect": "              ts_text         utc_text\n2027-01-15 08:00+0530 2027-01-15 02:30\n2027-01-15 09:15+0530 2027-01-15 03:45\nzone: UTC first: 2027-01-15 02:30 last: 2027-01-15 03:45\n",
+    "label": "two January times at +0530"
+   },
+   {
+    "set": {
+     "ts_texts": [
+      "2026-12-31 23:00+0530",
+      "2027-01-01 00:30+0530"
+     ]
+    },
+    "expect": "              ts_text         utc_text\n2026-12-31 23:00+0530 2026-12-31 17:30\n2027-01-01 00:30+0530 2026-12-31 19:00\nzone: UTC first: 2026-12-31 17:30 last: 2026-12-31 19:00\n",
+    "label": "two times across the year end at +0530"
+   }
+  ]
+ },
+ "dates:37": {
+  "cases": [
+   {
+    "set": {
+     "order_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "customers": [
+      "Ada",
+      "Sam",
+      "Ada",
+      "Lee",
+      "Sam",
+      "Ada"
+     ],
+     "ts_texts": [
+      "2026-04-01 09:00",
+      "2026-04-01 11:00",
+      "2026-04-02 08:00",
+      "2026-04-03 10:00",
+      "bad-date",
+      "2026-04-04 12:00"
+     ],
+     "amounts": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60
+     ]
+    },
+    "expect": "rows: 6 good: 5 bad: 1\nbad row: [5] ['Sam'] ['bad-date']\nfirst: 2026-04-01 09:00\nlast: 2026-04-04 12:00\n",
+    "label": "six orders with a bad row at number 5"
+   },
+   {
+    "set": {
+     "order_ids": [
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "customers": [
+      "Kim",
+      "Lee",
+      "Kim",
+      "Lee",
+      "Kim"
+     ],
+     "ts_texts": [
+      "2026-05-03 10:00",
+      "2026-05-01 07:30",
+      "no-time",
+      "2026-05-02 15:00",
+      "2026-05-04 06:00"
+     ],
+     "amounts": [
+      11,
+      22,
+      33,
+      44,
+      55
+     ]
+    },
+    "expect": "rows: 5 good: 4 bad: 1\nbad row: [12] ['Kim'] ['no-time']\nfirst: 2026-05-01 07:30\nlast: 2026-05-04 06:00\n",
+    "label": "five orders with a bad row at number 12"
+   }
+  ]
+ },
+ "dates:38": {
+  "cases": [
+   {
+    "set": {
+     "order_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "customers": [
+      "Ada",
+      "Sam",
+      "Ada",
+      "Lee",
+      "Sam",
+      "Ada"
+     ],
+     "ts_texts": [
+      "2026-04-06 09:00",
+      "2026-04-07 11:00",
+      "2026-04-08 08:00",
+      "2026-04-09 10:00",
+      "bad-date",
+      "2026-04-10 12:00"
+     ],
+     "amounts": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60
+     ]
+    },
+    "expect": "ts\nMonday       1\nTuesday      1\nWednesday    1\nThursday     1\nFriday       1\ntop weekday: Monday 1\ntotal: 5\n",
+    "label": "six orders across Monday to Friday"
+   },
+   {
+    "set": {
+     "order_ids": [
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "customers": [
+      "Kim",
+      "Lee",
+      "Kim",
+      "Lee",
+      "Kim"
+     ],
+     "ts_texts": [
+      "2026-05-02 10:00",
+      "2026-05-02 07:30",
+      "no-time",
+      "2026-05-03 15:00",
+      "2026-05-03 06:00"
+     ],
+     "amounts": [
+      11,
+      22,
+      33,
+      44,
+      55
+     ]
+    },
+    "expect": "ts\nSaturday    2\nSunday      2\ntop weekday: Saturday 2\ntotal: 4\n",
+    "label": "four orders on a weekend"
+   }
+  ]
+ },
+ "dates:39": {
+  "cases": [
+   {
+    "set": {
+     "order_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "customers": [
+      "Ada",
+      "Sam",
+      "Ada",
+      "Lee",
+      "Sam",
+      "Ada"
+     ],
+     "ts_texts": [
+      "2026-04-06 09:00",
+      "2026-04-07 11:00",
+      "2026-04-08 08:00",
+      "2026-04-09 10:00",
+      "bad-date",
+      "2026-04-10 12:00"
+     ],
+     "amounts": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60
+     ]
+    },
+    "expect": "Ada gaps: [2, 2]\nLee gaps: []\nSam gaps: []\nmonth\n2026-04    160\ntotal: 160\n",
+    "label": "six orders in one month with a bad row"
+   },
+   {
+    "set": {
+     "order_ids": [
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "customers": [
+      "Kim",
+      "Lee",
+      "Kim",
+      "Lee",
+      "Kim"
+     ],
+     "ts_texts": [
+      "2026-05-02 10:00",
+      "2026-05-02 07:30",
+      "no-time",
+      "2026-06-03 15:00",
+      "2026-05-04 06:00"
+     ],
+     "amounts": [
+      11,
+      22,
+      33,
+      44,
+      55
+     ]
+    },
+    "expect": "Kim gaps: [2]\nLee gaps: [32]\nmonth\n2026-05    88\n2026-06    44\ntotal: 132\n",
+    "label": "four good orders across May and June"
+   }
+  ]
  }
 };
 

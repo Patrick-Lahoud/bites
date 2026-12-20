@@ -25,3 +25,13 @@ Items below stay output-only because the current grader cannot check their logic
 | plots | 38 | The printed answer lines are fixed text. Changing the dataset does not change what the code prints, so hidden inputs cannot catch a fixed print. | A plot inspection check that reads the four panel titles and axis labels in the Python worker. |
 | plots | 39 | Free-choice lesson: the learner picks one dataset and draws one chart, then prints their own sentence about why it helps. There is no fixed input or answer. | A choice of fixed inputs and a fixed reason sentence. |
 | plots | 40 | Free-choice exit ticket: the learner picks all shop numbers and prints their own four question-and-answer lines. No input or answer is fixed. | A choice of fixed inputs and fixed summary lines. |
+| dates | 3 | Free-choice lesson: the learner picks a day that matters and writes a short sentence about it. No input or answer is fixed. | A choice of fixed date and a fixed sentence. |
+| dates | 6 | Free-choice challenge: the learner picks two day-first date texts of their own. No input is fixed. | A choice of fixed date texts. |
+| dates | 8 | Free-choice lesson: the learner picks their own day and writes why it matters. No input or answer is fixed. | A choice of fixed date and a fixed sentence. |
+| dates | 12 | Free-choice challenge: the learner picks three ISO date texts and a number of days of their own. No input is fixed. | A choice of fixed date texts and days. |
+| dates | 16 | The printed table, clock line and error line are fixed text: naive and aware tzinfo values are always None and UTC. Changing the date numbers does not change what the code prints, so hidden inputs cannot catch a fixed print. | A datetime property check that reads tzinfo and the TypeError in the Python worker. |
+| dates | 18 | Free-choice challenge: the learner picks one leap year, one ordinary year and a local time with their own offset. No input is fixed. | A choice of fixed years and local time. |
+| dates | 24 | Free-choice challenge: the learner picks two valid ISO dates and one bad date text of their own. No input is fixed. | A choice of fixed dates and bad text. |
+| dates | 30 | Free-choice challenge: the learner picks their own dated amounts across two months. No input is fixed. | A choice of fixed date and amount rows. |
+| dates | 36 | Free-choice challenge: the learner picks two offset timestamps and two target zones of their own. No input is fixed. | A choice of fixed timestamps and zones. |
+| dates | 40 | Free-choice exit ticket: the learner picks their own order table, weekday to highlight and chart, and prints their own report lines. No input or answer is fixed. | A choice of fixed order rows and fixed report lines. |
