@@ -78062,6 +78062,852 @@ export const LOGIC_CASES = {
     "label": "reordered reviews change match number"
    }
   ]
+ },
+ "projects-ten:1": {
+  "cases": [
+   {
+    "set": {
+     "briefing": [
+      "2026-04-01 08:01:00 warn begin",
+      "2026-03-02 10:05:12 info upload ok",
+      "2026-03-02 10:05:40 warn slow disk",
+      "2026-03-02 10:06:00 error disk full",
+      "2026-03-02 10:06:15 info job start",
+      "2026-03-02 10:06:30 info job done",
+      "2026-03-02 10:06:50 error bad disk",
+      "2026-03-02 10:07:01 warn slow queue"
+     ]
+    },
+    "expect": "lines: 8\nfirst: 2026-04-01 08:01:00 warn begin\nfields: ['2026-04-01', '08:01:00', 'warn', 'begin']\n",
+    "label": "new briefing changes count and first line"
+   },
+   {
+    "set": {
+     "briefing": [
+      "2026-05-09 12:30:00 error halt",
+      "2026-05-09 12:30:20 info retry",
+      "2026-05-09 12:31:00 warn wait"
+     ]
+    },
+    "expect": "lines: 3\nfirst: 2026-05-09 12:30:00 error halt\nfields: ['2026-05-09', '12:30:00', 'error', 'halt']\n",
+    "label": "short new briefing changes fields"
+   }
+  ]
+ },
+ "projects-ten:2": {
+  "cases": [
+   {
+    "set": {
+     "digest": [
+      "2026-04-01 08:01:00 warn begin",
+      "2026-04-01 08:02:10 error halt",
+      "2026-04-01 08:02:30 info retry",
+      "2026-04-01 08:03:00 info ok",
+      "2026-04-01 08:04:00 warn wait"
+     ]
+    },
+    "expect": "first minute: 08:01\nminutes: ['08:01', '08:02', '08:02', '08:03']\nlevels: ['warn', 'error', 'info', 'info']\n",
+    "label": "new digest changes minutes and levels"
+   },
+   {
+    "set": {
+     "digest": [
+      "2026-04-01 11:40:00 info go",
+      "2026-04-01 11:41:00 info go",
+      "2026-04-01 11:41:30 info go",
+      "2026-04-01 11:42:00 warn slow"
+     ]
+    },
+    "expect": "first minute: 11:40\nminutes: ['11:40', '11:41', '11:41', '11:42']\nlevels: ['info', 'info', 'info', 'warn']\n",
+    "label": "new digest changes first four"
+   }
+  ]
+ },
+ "projects-ten:3": {
+  "cases": [
+   {
+    "set": {
+     "bulletin": [
+      "2026-04-01 08:01:00 warn begin",
+      "2026-04-01 08:02:10 error halt",
+      "2026-04-01 08:02:30 info retry",
+      "2026-04-01 08:03:00 info ok",
+      "2026-04-01 08:04:00 warn wait"
+     ]
+    },
+    "expect": "counts: {'error': 1, 'info': 2, 'warn': 2}\ntotal: 5\n",
+    "label": "new bulletin changes counts and total"
+   },
+   {
+    "set": {
+     "bulletin": [
+      "2026-04-01 08:01:00 error one",
+      "2026-04-01 08:01:20 error two",
+      "2026-04-01 08:02:00 error three"
+     ]
+    },
+    "expect": "counts: {'error': 3}\ntotal: 3\n",
+    "label": "three errors change counts"
+   }
+  ]
+ },
+ "projects-ten:4": {
+  "cases": [
+   {
+    "set": {
+     "review": [
+      "2026-04-01 08:01:00 warn begin",
+      "2026-04-01 08:02:10 error halt",
+      "2026-04-01 08:02:30 error retry",
+      "2026-04-01 08:03:00 info ok",
+      "2026-04-01 08:04:00 warn wait"
+     ]
+    },
+    "expect": "levels: {'error': 2, 'info': 1, 'warn': 2}\nminutes: {'08:01': 1, '08:02': 2, '08:03': 1, '08:04': 1}\nbusiest minute: 08:02\nlines in busiest: 2\n",
+    "label": "new review changes levels and busiest minute"
+   },
+   {
+    "set": {
+     "review": [
+      "2026-04-01 08:01:00 info a",
+      "2026-04-01 08:01:30 info b",
+      "2026-04-01 08:02:00 warn c",
+      "2026-04-01 08:03:00 error d"
+     ]
+    },
+    "expect": "levels: {'error': 1, 'info': 2, 'warn': 1}\nminutes: {'08:01': 2, '08:02': 1, '08:03': 1}\nbusiest minute: 08:01\nlines in busiest: 2\n",
+    "label": "tie breaks to earliest new minute"
+   }
+  ]
+ },
+ "projects-ten:5": {
+  "cases": [
+   {
+    "set": {
+     "lines": [
+      "2026-07-01 09:00:01 info a",
+      "2026-07-01 09:00:20 info b",
+      "2026-07-01 09:01:00 warn c",
+      "2026-07-01 09:01:30 warn d",
+      "2026-07-01 09:01:50 warn e",
+      "2026-07-01 09:02:00 error f",
+      "2026-07-01 09:03:00 error g"
+     ]
+    },
+    "expect": "levels: {'error': 2, 'info': 2, 'warn': 3}\nminutes: {'09:00': 2, '09:01': 3, '09:02': 1, '09:03': 1}\nbusiest minute: 09:01\nlines in busiest: 3\nminutes tied at top: 1\n",
+    "label": "new lines change counts and tie"
+   },
+   {
+    "set": {
+     "lines": [
+      "2026-07-01 09:00:01 info a",
+      "2026-07-01 09:01:00 warn b",
+      "2026-07-01 09:01:20 warn c",
+      "2026-07-01 09:02:00 error d",
+      "2026-07-01 09:02:30 error e",
+      "2026-07-01 09:02:50 error f"
+     ]
+    },
+    "expect": "levels: {'error': 3, 'info': 1, 'warn': 2}\nminutes: {'09:00': 1, '09:01': 2, '09:02': 3}\nbusiest minute: 09:02\nlines in busiest: 3\nminutes tied at top: 1\n",
+    "label": "new busiest minute and tie count"
+   }
+  ]
+ },
+ "projects-ten:6": {
+  "cases": [
+   {
+    "set": {
+     "memo": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70
+     ]
+    },
+    "expect": "values: 7\nfirst three: [10, 20, 30]\nlast three: [50, 60, 70]\nall numbers: True\n",
+    "label": "seven values change count and ends"
+   },
+   {
+    "set": {
+     "memo": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      9,
+      8,
+      7,
+      6,
+      11
+     ]
+    },
+    "expect": "values: 10\nfirst three: [5, 4, 3]\nlast three: [7, 6, 11]\nall numbers: True\n",
+    "label": "ten values change ends"
+   }
+  ]
+ },
+ "projects-ten:7": {
+  "cases": [
+   {
+    "set": {
+     "statement": [
+      10,
+      20,
+      30,
+      40,
+      50
+     ]
+    },
+    "expect": "total: 150\nmean: 30.0\nmin and max: 10 50\n",
+    "label": "five values change total and mean"
+   },
+   {
+    "set": {
+     "statement": [
+      5,
+      9,
+      7,
+      11,
+      13,
+      15
+     ]
+    },
+    "expect": "total: 60\nmean: 10.0\nmin and max: 5 15\n",
+    "label": "six values change min and max"
+   }
+  ]
+ },
+ "projects-ten:8": {
+  "cases": [
+   {
+    "set": {
+     "invoice": [
+      10,
+      11,
+      9,
+      12,
+      10,
+      11,
+      9,
+      12,
+      10,
+      11
+     ]
+    },
+    "expect": "mean: 10.5\nsd: 1.02\nmax z: 1.46\noutliers: []\n",
+    "label": "ten close values change mean and max z"
+   },
+   {
+    "set": {
+     "invoice": [
+      5,
+      6,
+      5,
+      7,
+      6,
+      5,
+      7,
+      6,
+      5,
+      30
+     ]
+    },
+    "expect": "mean: 8.2\nsd: 7.3\nmax z: 2.98\noutliers: [30]\n",
+    "label": "new outlier changes outliers"
+   }
+  ]
+ },
+ "projects-ten:9": {
+  "cases": [
+   {
+    "set": {
+     "values": [
+      10,
+      11,
+      9,
+      12,
+      10,
+      11,
+      9,
+      12,
+      10,
+      11
+     ]
+    },
+    "expect": "values: 10\nmean: 10.5\nsd: 1.02\nmin and max: 9 12\nstands out: value 12 is 1.46 sd above the mean\nsaved in memory: True\n",
+    "label": "ten values change count and sentence"
+   },
+   {
+    "set": {
+     "values": [
+      5,
+      6,
+      5,
+      7,
+      6,
+      5,
+      7,
+      6,
+      5,
+      30
+     ]
+    },
+    "expect": "values: 10\nmean: 8.2\nsd: 7.3\nmin and max: 5 30\nstands out: value 30 is 2.98 sd above the mean\nsaved in memory: True\n",
+    "label": "new standout changes sentence"
+   }
+  ]
+ },
+ "projects-ten:11": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      "2026-04-01,5",
+      "2026-04-02,8",
+      "2026-04-03,7",
+      "2026-04-04,9"
+     ]
+    },
+    "expect": "rows: 4\nfirst date: 2026-04-01\nlast date: 2026-04-04\nfirst pair: ('2026-04-01', 5)\n",
+    "label": "four rows change dates and pair"
+   },
+   {
+    "set": {
+     "rows": [
+      "2026-05-10,3",
+      "2026-05-11,4",
+      "2026-05-12,6",
+      "2026-05-13,2",
+      "2026-05-14,8",
+      "2026-05-15,9"
+     ]
+    },
+    "expect": "rows: 6\nfirst date: 2026-05-10\nlast date: 2026-05-15\nfirst pair: ('2026-05-10', 3)\n",
+    "label": "six rows change count and last date"
+   }
+  ]
+ },
+ "projects-ten:12": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      "2026-04-01,5",
+      "2026-04-02,8",
+      "2026-04-08,7",
+      "2026-04-09,9",
+      "2026-04-15,4"
+     ]
+    },
+    "expect": "weeks: 3\nweek 1: 13\nweek 2: 16\nweek 3: 4\n",
+    "label": "new rows change weeks and totals"
+   },
+   {
+    "set": {
+     "rows": [
+      "2026-04-05,2",
+      "2026-04-06,3",
+      "2026-04-07,4"
+     ]
+    },
+    "expect": "weeks: 1\nweek 1: 9\n",
+    "label": "one week changes count and total"
+   }
+  ]
+ },
+ "projects-ten:13": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      "2026-04-01,5",
+      "2026-04-02,8",
+      "2026-04-08,7",
+      "2026-04-09,9",
+      "2026-04-15,4"
+     ]
+    },
+    "expect": "best week: week 2\nbest total: 16\nall rows counted: True\nweek total sum: 33\n",
+    "label": "new rows change best week and sum"
+   },
+   {
+    "set": {
+     "rows": [
+      "2026-04-05,2",
+      "2026-04-06,3",
+      "2026-04-07,4"
+     ]
+    },
+    "expect": "best week: week 1\nbest total: 9\nall rows counted: True\nweek total sum: 9\n",
+    "label": "one week changes best total"
+   }
+  ]
+ },
+ "projects-ten:14": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      "2026-04-01,3",
+      "2026-04-02,4",
+      "2026-04-03,5",
+      "2026-04-04,6",
+      "2026-04-05,7",
+      "2026-04-06,8",
+      "2026-04-07,9",
+      "2026-04-08,10",
+      "2026-04-09,11",
+      "2026-04-10,12",
+      "2026-04-11,13",
+      "2026-04-12,14",
+      "2026-04-13,15",
+      "2026-04-14,16"
+     ]
+    },
+    "expect": "rows: 14\nbest week: week 2 91\n7-day average first: 6.0\n7-day average last: 13.0\nsaved in memory: True\n",
+    "label": "fourteen days change first and last average"
+   },
+   {
+    "set": {
+     "rows": [
+      "2026-04-01,4",
+      "2026-04-02,6",
+      "2026-04-03,8",
+      "2026-04-04,10",
+      "2026-04-05,12",
+      "2026-04-06,14",
+      "2026-04-07,16",
+      "2026-04-08,5",
+      "2026-04-09,7",
+      "2026-04-10,9",
+      "2026-04-11,11",
+      "2026-04-12,13",
+      "2026-04-13,15",
+      "2026-04-14,4",
+      "2026-04-15,6",
+      "2026-04-16,8",
+      "2026-04-17,10",
+      "2026-04-18,12",
+      "2026-04-19,14",
+      "2026-04-20,16",
+      "2026-04-21,5"
+     ]
+    },
+    "expect": "rows: 21\nbest week: week 3 71\n7-day average first: 10.0\n7-day average last: 10.14\nsaved in memory: True\n",
+    "label": "twenty-one days change count and best week"
+   }
+  ]
+ },
+ "projects-ten:17": {
+  "cases": [
+   {
+    "set": {
+     "p1": "Small tools read data and find clear words in a short text.",
+     "p2": "Clean words make a short report easy to read."
+    },
+    "expect": "p1 clean: 9\np1 first eight: ['small', 'tools', 'read', 'data', 'find', 'clear', 'words', 'short']\np2 clean: 7\np2 first eight: ['clean', 'words', 'make', 'short', 'report', 'easy', 'read']\n",
+    "label": "new paragraphs change counts and words"
+   },
+   {
+    "set": {
+     "p1": "Compare two short documents with care and count words.",
+     "p2": "Data tools count words and compare documents for the report."
+    },
+    "expect": "p1 clean: 7\np1 first eight: ['compare', 'two', 'short', 'documents', 'care', 'count', 'words']\np2 clean: 7\np2 first eight: ['data', 'tools', 'count', 'words', 'compare', 'documents', 'report']\n",
+    "label": "other paragraphs change first eight"
+   }
+  ]
+ },
+ "projects-ten:18": {
+  "cases": [
+   {
+    "set": {
+     "p1": "Small tools read data and find clear words in a short text.",
+     "p2": "Clean words make a short report easy to read."
+    },
+    "expect": "clean words: 16\nvocab: 13\ntop five: [('read', 2), ('short', 2), ('words', 2), ('clean', 1), ('clear', 1)]\n",
+    "label": "new paragraphs change clean words and top five"
+   },
+   {
+    "set": {
+     "p1": "Compare two short documents with care and count words.",
+     "p2": "Data tools count words and compare documents for the report."
+    },
+    "expect": "clean words: 14\nvocab: 10\ntop five: [('compare', 2), ('count', 2), ('documents', 2), ('words', 2), ('care', 1)]\n",
+    "label": "other paragraphs change vocab and top five"
+   }
+  ]
+ },
+ "projects-ten:19": {
+  "cases": [
+   {
+    "set": {
+     "p1": "Small tools read data and find clear words in a short text.",
+     "p2": "Clean words make a short report easy to read."
+    },
+    "expect": "vocab: 13\ndot: 3\nlengths: 3.0 2.65\ncosine: 0.38\nsame topic: True\ntop five: [('read', 2), ('short', 2), ('words', 2), ('clean', 1), ('clear', 1)]\n",
+    "label": "new paragraphs change vocab and cosine"
+   },
+   {
+    "set": {
+     "p1": "Compare two short documents with care and count words.",
+     "p2": "Data tools count words and compare documents for the report."
+    },
+    "expect": "vocab: 10\ndot: 4\nlengths: 2.65 2.65\ncosine: 0.57\nsame topic: True\ntop five: [('compare', 2), ('count', 2), ('documents', 2), ('words', 2), ('care', 1)]\n",
+    "label": "other paragraphs change top five and dot"
+   }
+  ]
+ },
+ "projects-ten:21": {
+  "cases": [
+   {
+    "set": {
+     "cards": [
+      2,
+      8,
+      5,
+      1
+     ]
+    },
+    "expect": "cards: 4\nfirst and last: 2 1\n",
+    "label": "four new cards change count and ends"
+   },
+   {
+    "set": {
+     "cards": [
+      10,
+      4,
+      9,
+      3,
+      8,
+      14
+     ]
+    },
+    "expect": "cards: 6\nfirst and last: 10 14\n",
+    "label": "six new cards change ends"
+   }
+  ]
+ },
+ "projects-ten:22": {
+  "cases": [
+   {
+    "set": {
+     "cards": [
+      2,
+      8,
+      5,
+      1,
+      9
+     ]
+    },
+    "expect": "2 -> 8: higher\n8 -> 5: lower\n5 -> 1: lower\n",
+    "label": "new cards change first three calls"
+   },
+   {
+    "set": {
+     "cards": [
+      10,
+      4,
+      9,
+      3,
+      8
+     ]
+    },
+    "expect": "10 -> 4: lower\n4 -> 9: higher\n9 -> 3: lower\n",
+    "label": "other cards change directions"
+   }
+  ]
+ },
+ "projects-ten:23": {
+  "cases": [
+   {
+    "set": {
+     "calls": [
+      "lower",
+      "lower",
+      "higher",
+      "lower"
+     ]
+    },
+    "expect": "round 1 right\nround 2 wrong\nround 3 wrong\nround 4 wrong\nscore: 1 of 4\ntry again\n",
+    "label": "new calls change rounds and score"
+   },
+   {
+    "set": {
+     "calls": [
+      "lower",
+      "lower",
+      "lower",
+      "lower"
+     ]
+    },
+    "expect": "round 1 right\nround 2 wrong\nround 3 right\nround 4 wrong\nscore: 2 of 4\nyou win!\n",
+    "label": "all wrong calls change win line"
+   }
+  ]
+ },
+ "projects-ten:24": {
+  "cases": [
+   {
+    "set": {
+     "calls": [
+      "higher",
+      "higher",
+      "lower",
+      "higher"
+     ]
+    },
+    "expect": "round 1: 6 -> 3, you said higher: wrong\nround 2: 3 -> 10, you said higher: right\nround 3: 10 -> 7, you said lower: right\nround 4: 7 -> 12, you said higher: right\nscore: 3 of 4\nyou win!\n",
+    "label": "new calls change rounds and score"
+   },
+   {
+    "set": {
+     "calls": [
+      "lower",
+      "lower",
+      "lower",
+      "lower"
+     ]
+    },
+    "expect": "round 1: 6 -> 3, you said lower: right\nround 2: 3 -> 10, you said lower: wrong\nround 3: 10 -> 7, you said lower: right\nround 4: 7 -> 12, you said lower: wrong\nscore: 2 of 4\nyou win!\n",
+    "label": "all wrong calls change win line"
+   }
+  ]
+ },
+ "projects-ten:26": {
+  "cases": [
+   {
+    "set": {
+     "weeks": [
+      10,
+      20,
+      30,
+      40,
+      50
+     ]
+    },
+    "expect": "weeks: 5\nfirst and last: 10 50\nplain mean: 30.0\n",
+    "label": "five weeks change count and mean"
+   },
+   {
+    "set": {
+     "weeks": [
+      5,
+      7,
+      6,
+      8,
+      9,
+      12
+     ]
+    },
+    "expect": "weeks: 6\nfirst and last: 5 12\nplain mean: 7.83\n",
+    "label": "six weeks change ends and mean"
+   }
+  ]
+ },
+ "projects-ten:27": {
+  "cases": [
+   {
+    "set": {
+     "weeks": [
+      10,
+      12,
+      11,
+      13,
+      14,
+      12,
+      15,
+      11,
+      13,
+      12
+     ]
+    },
+    "expect": "resamples: 500\ncenter: 12.29\nfirst three: [12.37, 12.07, 12.27]\n",
+    "label": "ten new weeks change center and first means"
+   },
+   {
+    "set": {
+     "weeks": [
+      100,
+      104,
+      98,
+      102,
+      106,
+      99,
+      101,
+      105,
+      97,
+      103
+     ]
+    },
+    "expect": "resamples: 500\ncenter: 101.49\nfirst three: [101.63, 101.33, 101.23]\n",
+    "label": "balanced weeks change bootstrap values"
+   }
+  ]
+ },
+ "projects-ten:28": {
+  "cases": [
+   {
+    "set": {
+     "weeks": [
+      10,
+      12,
+      11,
+      13,
+      14,
+      12,
+      15,
+      11,
+      13,
+      12
+     ]
+    },
+    "expect": "draws: 500\nmiddle count: 450\n90 percent range: 11.87 12.7\nrange width: 0.83\nplain mean inside: True\n",
+    "label": "new weeks change range and width"
+   },
+   {
+    "set": {
+     "weeks": [
+      100,
+      104,
+      98,
+      102,
+      106,
+      99,
+      101,
+      105,
+      97,
+      103
+     ]
+    },
+    "expect": "draws: 500\nmiddle count: 450\n90 percent range: 100.67 102.4\nrange width: 1.73\nplain mean inside: True\n",
+    "label": "balanced weeks change range"
+   }
+  ]
+ },
+ "projects-ten:29": {
+  "cases": [
+   {
+    "set": {
+     "weeks": [
+      10,
+      12,
+      11,
+      13,
+      14,
+      12,
+      15,
+      11,
+      13,
+      12
+     ]
+    },
+    "expect": "weeks: 10\nplain mean: 12.3\n90 percent range: 11.87 12.7\nbins: 20\nsaved in memory: True\nplain mean 12.3 is inside the 90 percent range 11.87 to 12.7: True\n",
+    "label": "new weeks change study numbers"
+   },
+   {
+    "set": {
+     "weeks": [
+      100,
+      104,
+      98,
+      102,
+      106,
+      99,
+      101,
+      105,
+      97,
+      103
+     ]
+    },
+    "expect": "weeks: 10\nplain mean: 101.5\n90 percent range: 100.67 102.4\nbins: 20\nsaved in memory: True\nplain mean 101.5 is inside the 90 percent range 100.67 to 102.4: True\n",
+    "label": "balanced weeks change sentence"
+   }
+  ]
+ },
+ "projects-ten:30": {
+  "cases": [
+   {
+    "set": {
+     "weeks": [
+      80,
+      87,
+      94,
+      101,
+      85,
+      92,
+      99,
+      83,
+      90,
+      97,
+      81,
+      88,
+      95,
+      102,
+      86,
+      93,
+      100,
+      84,
+      91,
+      98,
+      82,
+      89,
+      96,
+      80,
+      87,
+      94,
+      101,
+      85,
+      92,
+      99
+     ]
+    },
+    "expect": "weeks: 30\nplain mean: 91.03\n90 percent range: 89.03 93.17\nbins: 20\nsaved in memory: True\nplain mean 91.03 is inside the 90 percent range 89.03 to 93.17: True\nwhat you built: a simulation study with thirty weekly totals, 500 seeded bootstrap resamples, a middle 90 percent range, a marked chart and one line that compares the range with the plain mean.\n",
+    "label": "new thirty weeks change mean and range"
+   },
+   {
+    "set": {
+     "weeks": [
+      50,
+      55,
+      60,
+      65,
+      53,
+      58,
+      63,
+      51,
+      56,
+      61,
+      66,
+      54,
+      59,
+      64,
+      52,
+      57,
+      62,
+      50,
+      55,
+      60,
+      65,
+      53,
+      58,
+      63,
+      51,
+      56,
+      61,
+      66,
+      54,
+      59
+     ]
+    },
+    "expect": "weeks: 30\nplain mean: 57.9\n90 percent range: 56.53 59.5\nbins: 20\nsaved in memory: True\nplain mean 57.9 is inside the 90 percent range 56.53 to 59.5: True\nwhat you built: a simulation study with thirty weekly totals, 500 seeded bootstrap resamples, a middle 90 percent range, a marked chart and one line that compares the range with the plain mean.\n",
+    "label": "other thirty weeks change study values"
+   }
+  ]
  }
 };
 

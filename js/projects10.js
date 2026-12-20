@@ -519,7 +519,7 @@ export const PROJECTS10_ITEMS = [
       "tip": "Compare and words each appear 3 times. Clean, documents and read each appear 2 times; sorting by word breaks those ties in a stable way.",
       "output": "clean words: 31\ntop five: [('compare', 3), ('words', 3), ('clean', 2), ('documents', 2), ('read', 2)]"
     },
-    "task": "Use the same two paragraphs, stopwords and clean function. Count words across both clean lists in {{v:journal}}, pick the top five by count then word, and print the clean word count, vocabulary size and top five list. Required output: {{out:clean words: 31\\nvocab: 22\\ntop five: [('compare', 3), ('words', 3), ('clean', 2), ('documents', 2), ('read', 2)]}}.",
+    "task": "Use the same two paragraphs {{v:p1}} and {{v:p2}}, {{v:stopwords}} and {{fn:clean}} function. Count words across both clean lists in {{v:journal}}, pick the top five by count then word, and print the clean word count, vocabulary size and top five list. Required output: {{out:clean words: 31\\nvocab: 22\\ntop five: [('compare', 3), ('words', 3), ('clean', 2), ('documents', 2), ('read', 2)]}}.",
     "expected": "clean words: 31\nvocab: 22\ntop five: [('compare', 3), ('words', 3), ('clean', 2), ('documents', 2), ('read', 2)]",
     "hint": "Use journal.get(w, 0) + 1 while looping. The key (-kv[1], kv[0]) sorts by count high to low and then word A to Z.",
     "require": {
@@ -552,7 +552,7 @@ export const PROJECTS10_ITEMS = [
       "tip": "The dot product is 9 and the vector lengths are 4.0 and 4.36, so cosine is 0.52. Both paragraphs talk about tools, words and documents, so the score is well above 0.3.",
       "output": "vocab: 22\ndot: 9\nlengths: 4.0 4.36\ncosine: 0.52\nsame topic: True\ntop five: [('compare', 3), ('words', 3), ('clean', 2), ('documents', 2), ('read', 2)]"
     },
-    "task": "Use the same two paragraphs, stopwords and clean function. Build word vectors over shared vocabulary, compute the dot product and cosine similarity, and print the vocabulary size, dot product, vector lengths, cosine, the same-topic check and the top five words. Required output: {{out:vocab: 22\\ndot: 9\\nlengths: 4.0 4.36\\ncosine: 0.52\\nsame topic: true\\ntop five: [('compare', 3), ('words', 3), ('clean', 2), ('documents', 2), ('read', 2)]}}.",
+    "task": "Use the same two paragraphs {{v:p1}} and {{v:p2}}, {{v:stopwords}} and {{fn:clean}} function. Build word vectors over shared vocabulary, compute the dot product and cosine similarity, and print the vocabulary size, dot product, vector lengths, cosine, the same-topic check and the top five words. Required output: {{out:vocab: 22\\ndot: 9\\nlengths: 4.0 4.36\\ncosine: 0.52\\nsame topic: true\\ntop five: [('compare', 3), ('words', 3), ('clean', 2), ('documents', 2), ('read', 2)]}}.",
     "expected": "vocab: 22\ndot: 9\nlengths: 4.0 4.36\ncosine: 0.52\nsame topic: true\ntop five: [('compare', 3), ('words', 3), ('clean', 2), ('documents', 2), ('read', 2)]",
     "hint": "Use sorted(set(w1 + w2)) for the shared vocabulary. A word missing from one paragraph adds zero to the dot product.",
     "require": {

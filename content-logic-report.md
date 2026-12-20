@@ -159,3 +159,8 @@ Items below stay output-only because the current grader cannot check their logic
 | scaling | 30 | Free-choice challenge: learner picks their own five rate rows and query row, then writes a summary line. | A choice of fixed rows and query. |
 | scaling | 36 | Free-choice challenge: learner picks their own six rows and query, then writes a summary line. | A choice of fixed rows and query. |
 | scaling | 40 | Free-choice exit ticket: learner picks their own six rows and query, then writes a summary line. | A choice of fixed rows and query. |
+| projects-ten | 10 | Free-choice challenge: learner picks their own numbers, then writes a report and a what-you-built line. | A choice of fixed number list and description. |
+| projects-ten | 15 | Free-choice challenge: learner picks their own dated rows, then writes a daily report and a what-you-built line. | A choice of fixed dated rows and description. |
+| projects-ten | 16 | Free-choice lesson: learner writes their own two paragraphs. | A choice of fixed paragraphs. |
+| projects-ten | 20 | Free-choice challenge: learner picks their own two paragraphs, then writes a word report and a what-you-built line. | A choice of fixed paragraphs and description. |
+| projects-ten | 25 | Free-choice challenge: learner picks their own cards and calls for the game, then writes a what-you-built line. | A choice of fixed cards, calls and description. |
