@@ -75616,6 +75616,580 @@ export const LOGIC_CASES = {
     "label": "a 1 and b 2"
    }
   ]
+ },
+ "realdata:10": {
+  "cases": [
+   {
+    "set": {
+     "values": [
+      "2,400",
+      "12.5%",
+      "n/a",
+      "-",
+      "abc",
+      "0"
+     ]
+    },
+    "expect": "parsed: [2400.0, 0.125, None, None, None, 0.0]\nvalid: 3\nsum: 2400.125\n  raw   parsed\n2,400 2400.000\n12.5%    0.125\n  n/a      NaN\n    -      NaN\n  abc      NaN\n    0    0.000\nnumpy: [2400.0, 0.125, 0.0]\n",
+    "label": "comma, percent, markers, bad and zero"
+   },
+   {
+    "set": {
+     "values": [
+      "1,000.25",
+      "900",
+      "75%",
+      ""
+     ]
+    },
+    "expect": "parsed: [1000.25, 900.0, 0.75, None]\nvalid: 3\nsum: 1901.0\n     raw  parsed\n1,000.25 1000.25\n     900  900.00\n     75%    0.75\n             NaN\nnumpy: [1000.25, 900.0, 0.75]\n",
+    "label": "more comma and percent values"
+   }
+  ]
+ },
+ "realdata:11": {
+  "cases": [
+   {
+    "set": {
+     "amounts": [
+      "500",
+      "N/A",
+      "30.5",
+      "bad",
+      "-"
+     ]
+    },
+    "expect": "raw: ['500', 'n/a', '30.5', 'bad', '-']\nvalues: [500.0, 30.5]\nskipped: ['n/a', 'bad', '-']\ntotal: 530.5\ncount: 2\naverage: 265.25\n raw  kept\n 500 500.0\n n/a   NaN\n30.5  30.5\n bad   NaN\n   -   NaN\nnumpy: [500.0, 30.5]\n",
+    "label": "other missing markers and values"
+   },
+   {
+    "set": {
+     "amounts": [
+      "9",
+      "12.5",
+      "",
+      "0"
+     ]
+    },
+    "expect": "raw: ['9', '12.5', '', '0']\nvalues: [9.0, 12.5, 0.0]\nskipped: ['']\ntotal: 21.5\ncount: 3\naverage: 7.166666666666667\n raw  kept\n   9   9.0\n12.5  12.5\n       NaN\n   0   0.0\nnumpy: [9.0, 12.5, 0.0]\n",
+    "label": "short list with blank"
+   }
+  ]
+ },
+ "realdata:13": {
+  "cases": [
+   {
+    "set": {
+     "bookings": [
+      "8",
+      "3.25",
+      "bad",
+      "0"
+     ]
+    },
+    "expect": "int results: [8, None, None, 0]\nfloat results: [8.0, 3.25, None, 0.0]\nint on 12.5: None\nfloat on 12.5: 12.5\ninput  int  float\n    8  8.0   8.00\n 3.25  NaN   3.25\n  bad  NaN    NaN\n    0  0.0   0.00\nnumpy: [8.0, 3.25, 0.0]\n",
+    "label": "new whole, decimal, bad and zero"
+   },
+   {
+    "set": {
+     "bookings": [
+      "-4",
+      "6.5"
+     ]
+    },
+    "expect": "int results: [-4, None]\nfloat results: [-4.0, 6.5]\nint on 12.5: None\nfloat on 12.5: 12.5\ninput  int  float\n   -4 -4.0   -4.0\n  6.5  NaN    6.5\nnumpy: [-4.0, 6.5]\n",
+    "label": "negative and decimal texts"
+   }
+  ]
+ },
+ "realdata:14": {
+  "cases": [
+   {
+    "set": {
+     "values": [
+      "3,000",
+      "N/A",
+      "10.25",
+      "x"
+     ]
+    },
+    "expect": "parsed: [3000.0, None, 10.25, None]\nvalid: 2\ntotal: 3010.25\n  raw  parsed\n3,000 3000.00\n  n/a     NaN\n10.25   10.25\n    x     NaN\nnumpy: [3000.0, 10.25]\n",
+    "label": "different commas and marker"
+   },
+   {
+    "set": {
+     "values": [
+      "-1,500",
+      "4,200.5",
+      ""
+     ]
+    },
+    "expect": "parsed: [-1500.0, 4200.5, None]\nvalid: 2\ntotal: 2700.5\n    raw  parsed\n -1,500 -1500.0\n4,200.5  4200.5\n            NaN\nnumpy: [-1500.0, 4200.5]\n",
+    "label": "negative and blank"
+   }
+  ]
+ },
+ "realdata:16": {
+  "cases": [
+   {
+    "set": {
+     "tickets": [
+      0.6,
+      0.6,
+      0.6
+     ]
+    },
+    "expect": "each rounded: [1.0, 1.0, 1.0]\nsum of rounded: 3.0\nfull sum: 1.7999999999999998\nrounded at end: 2.0\n amount\n    0.6\n    0.6\n    0.6\nnumpy: [0.6, 0.6, 0.6]\n",
+    "label": "three 0.6 tickets"
+   },
+   {
+    "set": {
+     "tickets": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+     ]
+    },
+    "expect": "each rounded: [0.0, 0.0, 0.0, 0.0]\nsum of rounded: 0.0\nfull sum: 1.2\nrounded at end: 1.0\n amount\n    0.3\n    0.3\n    0.3\n    0.3\nnumpy: [0.3, 0.3, 0.3, 0.3]\n",
+    "label": "four 0.3 tickets"
+   }
+  ]
+ },
+ "realdata:17": {
+  "cases": [
+   {
+    "set": {
+     "raw_dates": [
+      "2027-01-02",
+      "bad",
+      "2023-11-30",
+      "2025-06-15"
+     ]
+    },
+    "expect": "raw: ['2027-01-02', 'bad', '2023-11-30', '2025-06-15']\nparsed: [datetime.date(2027, 1, 2), None, datetime.date(2023, 11, 30), datetime.date(2025, 6, 15)]\nvalid count: 3\nsorted iso: ['2023-11-30', '2025-06-15', '2027-01-02']\n       raw        iso\n2027-01-02 2027-01-02\n       bad       none\n2023-11-30 2023-11-30\n2025-06-15 2025-06-15\nnumpy: [3]\n",
+    "label": "new dates with one bad"
+   },
+   {
+    "set": {
+     "raw_dates": [
+      "nope",
+      "2024-02-29"
+     ]
+    },
+    "expect": "raw: ['nope', '2024-02-29']\nparsed: [None, datetime.date(2024, 2, 29)]\nvalid count: 1\nsorted iso: ['2024-02-29']\n       raw        iso\n      nope       none\n2024-02-29 2024-02-29\nnumpy: [1]\n",
+    "label": "one bad and one leap date"
+   }
+  ]
+ },
+ "realdata:19": {
+  "cases": [
+   {
+    "set": {
+     "orders": [
+      [
+       "5",
+       "10"
+      ],
+      [
+       "6",
+       "20"
+      ],
+      [
+       "5",
+       "10"
+      ],
+      [
+       "5",
+       "10"
+      ],
+      [
+       "7",
+       "30"
+      ]
+     ]
+    },
+    "expect": "counts: {('5', '10'): 3, ('6', '20'): 1, ('7', '30'): 1}\nduplicates: 2\nrepeated ids: ['5']\norder_id amount  count\n       5     10      3\n       6     20      1\n       7     30      1\nnumpy: [3, 1, 1]\n",
+    "label": "new ids with one tripled pair"
+   },
+   {
+    "set": {
+     "orders": [
+      [
+       "a",
+       "1"
+      ],
+      [
+       "b",
+       "2"
+      ],
+      [
+       "b",
+       "2"
+      ]
+     ]
+    },
+    "expect": "counts: {('a', '1'): 1, ('b', '2'): 2}\nduplicates: 1\nrepeated ids: ['b']\norder_id amount  count\n       a      1      1\n       b      2      2\nnumpy: [1, 2]\n",
+    "label": "letters with one duplicate"
+   }
+  ]
+ },
+ "realdata:20": {
+  "cases": [
+   {
+    "set": {
+     "records": [
+      {
+       "order": "9",
+       "amount": "10",
+       "date": "2026-01-01"
+      },
+      {
+       "order": "9",
+       "amount": "11",
+       "date": "2026-01-05"
+      },
+      {
+       "order": "8",
+       "amount": "7",
+       "date": "2026-01-02"
+      }
+     ]
+    },
+    "expect": "kept ids: ['8', '9']\nkept amounts: [7.0, 11.0]\ndropped: 1\norder_id  amount   raw_date\n       8       7 2026-01-02\n       9      11 2026-01-05\nnumpy: [2, 1]\n",
+    "label": "new orders with later date winning"
+   },
+   {
+    "set": {
+     "records": [
+      {
+       "order": "a",
+       "amount": "5",
+       "date": "2026-02-01"
+      },
+      {
+       "order": "a",
+       "amount": "6",
+       "date": "2026-02-01"
+      },
+      {
+       "order": "b",
+       "amount": "3",
+       "date": "2026-02-02"
+      }
+     ]
+    },
+    "expect": "kept ids: ['a', 'b']\nkept amounts: [6.0, 3.0]\ndropped: 1\norder_id  amount   raw_date\n       a       6 2026-02-01\n       b       3 2026-02-02\nnumpy: [2, 1]\n",
+    "label": "same date tie keeps later row"
+   }
+  ]
+ },
+ "realdata:21": {
+  "cases": [
+   {
+    "set": {
+     "rows_data": [
+      [
+       " West ",
+       "100"
+      ],
+      [
+       "west",
+       "bad"
+      ],
+      [
+       "East",
+       "200"
+      ],
+      [
+       "EAST",
+       "300"
+      ]
+     ]
+    },
+    "expect": "total skipped: 1\ntotal sum: 600.0\nregion  kept  skipped   sum average\n  east     2        0 500.0  250.00\n  west     1        1 100.0  100.00\nnumpy: [100.0, 500.0]\n",
+    "label": "new regions with bad and good rows"
+   },
+   {
+    "set": {
+     "rows_data": [
+      [
+       "north",
+       "NA"
+      ],
+      [
+       "south",
+       "40"
+      ]
+     ]
+    },
+    "expect": "total skipped: 1\ntotal sum: 40.0\nregion  kept  skipped  sum average\n north     0        1  0.0     NaN\n south     1        0 40.0   40.00\nnumpy: [0.0, 40.0]\n",
+    "label": "one skipped group and one kept"
+   }
+  ]
+ },
+ "realdata:23": {
+  "cases": [
+   {
+    "set": {
+     "amounts": [
+      "10",
+      "bad",
+      "2",
+      "NA"
+     ]
+    },
+    "expect": "broken rows: 4\nbroken total: 12.0\nbroken average: 3.0\nfixed rows: 2\nfixed total: 12.0\nfixed average: 6.0\nskipped: 2\nmethod  rows  sum average\nbroken     4 12.0    3.00\n fixed     2 12.0    6.00\nnumpy: [3.0, 6.0]\n",
+    "label": "new values change average and count"
+   },
+   {
+    "set": {
+     "amounts": [
+      "6",
+      "",
+      "4"
+     ]
+    },
+    "expect": "broken rows: 3\nbroken total: 10.0\nbroken average: 3.33\nfixed rows: 2\nfixed total: 10.0\nfixed average: 5.0\nskipped: 1\nmethod  rows  sum average\nbroken     3 10.0    3.33\n fixed     2 10.0    5.00\nnumpy: [3.33, 5.0]\n",
+    "label": "blank skipped instead of zero"
+   }
+  ]
+ },
+ "realdata:25": {
+  "cases": [
+   {
+    "set": {
+     "json_text": "{\"name\":\"A\",\"region\":\"north\",\"amount\":\"2,000\"}\n{\"name\":\"B\",\"region\":\"south\",\"amount\":null}\n{\"name\":\"C\",\"region\":\"east\",\"amount\":\"5.5\"}"
+    },
+    "expect": "records: 3\nraw amounts: ['2,000', None, '5.5']\namounts: [2000.0, None, 5.5]\nmissing: 1\nname region  amount\n   a  north  2000.0\n   b  south     NaN\n   c   east     5.5\nnumpy: [2000.0, 5.5]\n",
+    "label": "new JSON lines with comma and null"
+   },
+   {
+    "set": {
+     "json_text": "{\"name\":\"X\",\"region\":\"west\",\"amount\":0}\n{\"name\":\"Y\",\"region\":\"west\",\"amount\":\"N/A\"}"
+    },
+    "expect": "records: 2\nraw amounts: [0, 'n/a']\namounts: [0.0, None]\nmissing: 1\nname region  amount\n   x   west     0.0\n   y   west     NaN\nnumpy: [0.0]\n",
+    "label": "zero amount and missing marker"
+   }
+  ]
+ },
+ "realdata:26": {
+  "cases": [
+   {
+    "set": {
+     "json_text": "{\"name\":\" A \",\"region\":\" West \",\"amount\":\"300\"}\n{\"name\":\"B\",\"region\":\"west\",\"amount\":\"bad\"}\n{\"name\":\"C\",\"region\":\"East\",\"amount\":100}"
+    },
+    "expect": "kept: 2\nskipped: 1\nskipped values: ['bad']\ntotal: 400.0\nregion  count   sum average\n  east      1 100.0  100.00\n  west      1 300.0  300.00\nnumpy: [100.0, 300.0]\n",
+    "label": "new regions and one bad amount"
+   },
+   {
+    "set": {
+     "json_text": "{\"name\":\" A \",\"region\":\"north\",\"amount\":\"1,000\"}\n{\"name\":\"\",\"region\":\"north\",\"amount\":50}\n{\"name\":\"C\",\"region\":\"south\",\"amount\":\"NA\"}"
+    },
+    "expect": "kept: 1\nskipped: 2\nskipped values: ['50', 'na']\ntotal: 1000.0\nregion  count    sum average\n north      1 1000.0 1000.00\nnumpy: [1000.0]\n",
+    "label": "missing name and NA skipped"
+   }
+  ]
+ },
+ "realdata:27": {
+  "cases": [
+   {
+    "set": {
+     "csv_text": "name,region,amount,order_date\nA,north,10,2026-01-01\nB,south,NA,\nC,east,,"
+    },
+    "expect": "shape: (3, 4)\ncolumns: ['name', 'region', 'amount', 'order_date']\nmissing: {'name': 0, 'region': 0, 'amount': 2, 'order_date': 2}\nname region  amount order_date\n   a  north    10.0 2026-01-01\n   b  south     NaN        NaN\n   c   east     NaN        NaN\n",
+    "label": "different shape and missing counts"
+   },
+   {
+    "set": {
+     "csv_text": "name,region,amount\nA,north,5\nB,south,NA"
+    },
+    "expect": "shape: (2, 3)\ncolumns: ['name', 'region', 'amount']\nmissing: {'name': 0, 'region': 0, 'amount': 1}\nname region  amount\n   a  north     5.0\n   b  south     NaN\n",
+    "label": "three columns with one missing"
+   }
+  ]
+ },
+ "realdata:28": {
+  "cases": [
+   {
+    "set": {
+     "csv_text": "name,region,amount,order_date\n A , East ,\"1,000\",2026-01-01\nB,west,200,2026-01-02\nC,east,bad,2026-01-03"
+    },
+    "expect": "kept: 2 skipped: 1\nname region  amount order_date\n   a   east  1000.0 2026-01-01\n   b   west   200.0 2026-01-02\nregion  count    sum   mean\n  east      1 1000.0 1000.0\n  west      1  200.0  200.0\nnumpy: [1000.0, 200.0]\n",
+    "label": "new rows with one bad amount"
+   },
+   {
+    "set": {
+     "csv_text": "name,region,amount,order_date\nA,North,100,2026-02-01\nB,North,50,bad-date\nC,South,70,2026-02-03"
+    },
+    "expect": "kept: 2 skipped: 1\nname region  amount order_date\n   a  north     100 2026-02-01\n   c  south      70 2026-02-03\nregion  count  sum  mean\n north      1  100 100.0\n south      1   70  70.0\nnumpy: [100, 70]\n",
+    "label": "bad date dropped and two regions"
+   }
+  ]
+ },
+ "realdata:29": {
+  "cases": [
+   {
+    "set": {
+     "csv_text": "name,region,amount,order_date\nA,North,100,2026-01-01\nB,north,bad,2026-01-02\nC,South,\"2,000\",2026-01-03"
+    },
+    "expect": "hand kept: 2 pandas kept: 2\nhand skipped: 1 pandas skipped: 1\nsame totals: True\nmethod  kept  skipped  total\n  hand     2        1 2100.0\npandas     2        1 2100.0\nmethod region  total\n  hand  north  100.0\n  hand  south 2000.0\npandas  north  100.0\npandas  south 2000.0\nnumpy: [2100.0, 2100.0]\n",
+    "label": "different total with one bad row"
+   },
+   {
+    "set": {
+     "csv_text": "name,region,amount,order_date\nA,East,40,2026-02-01\nB,West,NA,2026-02-02"
+    },
+    "expect": "hand kept: 1 pandas kept: 1\nhand skipped: 1 pandas skipped: 1\nsame totals: True\nmethod  kept  skipped  total\n  hand     1        1   40.0\npandas     1        1   40.0\nmethod region  total\n  hand   east   40.0\npandas   east   40.0\nnumpy: [40.0, 40.0]\n",
+    "label": "one kept and one skipped"
+   }
+  ]
+ },
+ "realdata:31": {
+  "cases": [
+   {
+    "set": {
+     "json_text": "{\"name\":\"A\",\"region\":\"north\",\"date\":\"2026-05-01\"}\n{\"name\":\"B\",\"region\":\"south\",\"date\":\"bad\"}\n{\"name\":\"C\",\"region\":\"east\",\"date\":\"2026-01-09\"}"
+    },
+    "expect": "sorted names: ['a', 'c']\ninvalid names: ['b']\nname region   raw_date        iso\n   a  north 2026-05-01 2026-05-01\n   c   east 2026-01-09 2026-01-09\nnumpy: [1, 9]\n",
+    "label": "new dates sorted newest first"
+   },
+   {
+    "set": {
+     "json_text": "{\"name\":\"A\",\"region\":\"north\",\"date\":null}\n{\"name\":\"B\",\"region\":\"south\",\"date\":\"2026-07-20\"}"
+    },
+    "expect": "sorted names: ['b']\ninvalid names: ['a']\nname region   raw_date        iso\n   b  south 2026-07-20 2026-07-20\nnumpy: [20]\n",
+    "label": "null date invalid and one valid"
+   }
+  ]
+ },
+ "realdata:32": {
+  "cases": [
+   {
+    "set": {
+     "csv_text": "name,region,amount,order_date\nA,north,100,2026-01-01\nB,south,50,2026-01-02",
+     "json_text": "{\"name\":\"A\",\"region\":\"north\",\"amount\":100,\"date\":\"2026-01-01\"}\n{\"name\":\"B\",\"region\":\"south\",\"amount\":50,\"date\":\"2026-01-02\"}"
+    },
+    "expect": "same totals: True\n    source  kept  skipped  total\n  csv hand     2        0  150.0\njson lines     2        0  150.0\npandas csv     2        0  150.0\nnumpy: [150.0, 150.0, 150.0]\n",
+    "label": "same new records in all three sources"
+   },
+   {
+    "set": {
+     "csv_text": "name,region,amount,order_date\nA,north,\"2,000\",2026-02-01\nB,south,NA,2026-02-02",
+     "json_text": "{\"name\":\"A\",\"region\":\"north\",\"amount\":\"2,000\",\"date\":\"2026-02-01\"}\n{\"name\":\"B\",\"region\":\"south\",\"amount\":null,\"date\":\"2026-02-02\"}"
+    },
+    "expect": "same totals: True\n    source  kept  skipped  total\n  csv hand     1        1 2000.0\njson lines     1        1 2000.0\npandas csv     1        1 2000.0\nnumpy: [2000.0, 2000.0, 2000.0]\n",
+    "label": "comma amount and missing in all sources"
+   }
+  ]
+ },
+ "realdata:33": {
+  "cases": [
+   {
+    "set": {
+     "csv_text": "order_id,customer,region,amount,order_date\n1,Ada,north,10,2026-01-01\n2,,south,20,2026-01-02\n3,Ben,east,bad,2026-01-03\n4,Cam,west,30"
+    },
+    "expect": "kept: ['ada']\nskipped: [(2, 'missing field'), (3, 'bad amount'), (4, 'wrong field count')]\n           reason  count\nwrong field count      1\n    missing field      1\n       bad amount      1\n         bad date      0\nnumpy: [1, 1, 1, 0]\n",
+    "label": "new rows with missing field, bad amount and short row"
+   },
+   {
+    "set": {
+     "csv_text": "order_id,customer,region,amount,order_date\n1,Ada,north,50%,2026-01-01\n2,Ben,south,20,bad-date\n3,Cam,east,30,2026-01-03,extra"
+    },
+    "expect": "kept: ['ada']\nskipped: [(2, 'bad date'), (3, 'wrong field count')]\n           reason  count\nwrong field count      1\n    missing field      0\n       bad amount      0\n         bad date      1\nnumpy: [1, 0, 0, 1]\n",
+    "label": "percent amount kept and long row skipped"
+   }
+  ]
+ },
+ "realdata:34": {
+  "cases": [
+   {
+    "set": {
+     "csv_text": "order_id,customer,region,amount,order_date\n1,A,north,10,2026-01-01\n1,A,north,20,2026-01-05\n2,B,south,bad,2026-01-02"
+    },
+    "expect": "kept ids: ['1']\nskipped bad: 1\ndropped duplicates: 1\norder_id customer region  amount   raw_date\n       1        a  north    20.0 2026-01-05\nnumpy: [1, 1, 1]\n",
+    "label": "new duplicate with later date and one bad row"
+   },
+   {
+    "set": {
+     "csv_text": "order_id,customer,region,amount,order_date\n1,A,north,10,2026-01-01\n1,B,north,15,2026-01-01"
+    },
+    "expect": "kept ids: ['1']\nskipped bad: 0\ndropped duplicates: 1\norder_id customer region  amount   raw_date\n       1        b  north    15.0 2026-01-01\nnumpy: [1, 0, 1]\n",
+    "label": "same-date duplicate keeps later row"
+   }
+  ]
+ },
+ "realdata:35": {
+  "cases": [
+   {
+    "set": {
+     "csv_text": "order_id,region,amount\n1,north,100\n2,north,bad\n3,south,50"
+    },
+    "expect": "summary: {'kept': 2, 'skipped': 1, 'total': 150.0, 'average': 75.0}\nregion  kept  skipped   sum  average\n north     1        1 100.0    100.0\n south     1        0  50.0     50.0\nnumpy: [2.0, 1.0, 150.0]\n",
+    "label": "new totals with one skipped"
+   },
+   {
+    "set": {
+     "csv_text": "order_id,region,amount\n1,east,10\n2,east,20\n3,west,5"
+    },
+    "expect": "summary: {'kept': 3, 'skipped': 0, 'total': 35.0, 'average': 11.67}\nregion  kept  skipped  sum  average\n  east     2        0 30.0     15.0\n  west     1        0  5.0      5.0\nnumpy: [3.0, 0.0, 35.0]\n",
+    "label": "all rows kept in two regions"
+   }
+  ]
+ },
+ "realdata:37": {
+  "cases": [
+   {
+    "set": {
+     "raw_text": "a,b,c\n1,2,3\n4,5\n6,7,8,9\n\"A\",x,\"y\""
+    },
+    "expect": "header fields: 3 data rows: 4\n row  fields status\n   1       3     ok\n   2       2  short\n   3       4   long\n   4       3     ok\n        issue  count\n   short rows      1\n    long rows      1\n blank fields      0\n    na values      0\n upper fields      1\nspaced fields      0\nquoted fields      1\nnumpy: [3, 2, 4, 3]\n",
+    "label": "new rows with short, long and quoted fields"
+   },
+   {
+    "set": {
+     "raw_text": "a,b,c\n1,NA,3\n X ,4,5\n6,7,8"
+    },
+    "expect": "header fields: 3 data rows: 3\n row  fields status\n   1       3     ok\n   2       3     ok\n   3       3     ok\n        issue  count\n   short rows      0\n    long rows      0\n blank fields      0\n    na values      1\n upper fields      2\nspaced fields      1\nquoted fields      0\nnumpy: [3, 3, 3]\n",
+    "label": "new NA, spaced and uppercase fields"
+   }
+  ]
+ },
+ "realdata:38": {
+  "cases": [
+   {
+    "set": {
+     "raw_text": "order_id,customer,region,amount,order_date,note\n1,A,north,10,2026-01-01,x\n1,A,north,20,2026-01-05,y\n2,B,south,5,2026-01-02,z"
+    },
+    "expect": "kept: 2 skipped: 1 total: 25.0\nskipped rows: [(1, 'duplicate older')]\norder_id customer region amount   raw_date\n       1        a  north  20.00 2026-01-05\n       2        b  south   5.00 2026-01-02\nnumpy: [2, 1]\n",
+    "label": "new duplicate older skipped"
+   },
+   {
+    "set": {
+     "raw_text": "order_id,customer,region,amount,order_date,note\n1, A ,north,10,2026-01-01,x\n2,B,south,bad,2026-01-02,y\n3,C,east,4,2026-01-03"
+    },
+    "expect": "kept: 1 skipped: 2 total: 10.0\nskipped rows: [(2, 'bad amount'), (3, 'wrong field count')]\norder_id customer region amount   raw_date\n       1        a  north  10.00 2026-01-01\nnumpy: [1, 2]\n",
+    "label": "bad amount skipped and two kept"
+   }
+  ]
+ },
+ "realdata:39": {
+  "cases": [
+   {
+    "set": {
+     "raw_text": "order_id,customer,region,amount,order_date,note\n1,A,north,10,2026-01-01,x\n2,B,south,5,2026-01-02,y\n3,C,east,bad,2026-01-03,z"
+    },
+    "expect": "summary: {'kept': 2, 'skipped': 1, 'total': 15.0, 'average': 7.5}\n           reason  count\nwrong field count      0\n    missing field      0\n       bad amount      1\n         bad date      0\n  duplicate older      0\nsaved figure: True\nclosed: True\nregion  count   sum average\n north      1 10.00   10.00\n south      1  5.00    5.00\nnumpy: [2.0, 1.0, 15.0]\n",
+    "label": "new rows with bad amount"
+   },
+   {
+    "set": {
+     "raw_text": "order_id,customer,region,amount,order_date,note\n1, A ,north,10,2026-01-01,x\n1,A,north,20,2026-01-05,y\n2,B,south,30,2026-01-02"
+    },
+    "expect": "summary: {'kept': 1, 'skipped': 2, 'total': 20.0, 'average': 20.0}\n           reason  count\nwrong field count      1\n    missing field      0\n       bad amount      0\n         bad date      0\n  duplicate older      1\nsaved figure: True\nclosed: True\nregion  count   sum average\n north      1 20.00   20.00\nnumpy: [1.0, 2.0, 20.0]\n",
+    "label": "new duplicate older and two kept"
+   }
+  ]
  }
 };
 

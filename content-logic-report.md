@@ -89,3 +89,7 @@ Items below stay output-only because the current grader cannot check their logic
 | projects8 | 25 | Free-choice challenge: the learner picks their own pair of words. No input is fixed. | A choice of fixed word pair. |
 | projects8 | 28 | Free-choice lesson: the learner picks their own sorted word list and test targets. No input is fixed. | A choice of fixed word list and targets. |
 | projects8 | 30 | Free-choice exit ticket: the learner picks their own data for all six parts. No input or answer is fixed. | A choice of fixed data for all six parts. |
+| realdata | 7 | Free-choice lesson: the learner writes their own three names and the short sentence about them. No input or sentence is fixed. | A choice of fixed name list and a fixed sentence pattern. |
+| realdata | 15 | Free-choice lesson: the learner picks three of their own percent texts and writes the short sentence about the results. No input is fixed. | A choice of fixed percent texts. |
+| realdata | 24 | Free-choice challenge: the learner writes their own seven-row team CSV and chooses the team names and amounts. No input is fixed. | A choice of fixed team CSV text. |
+| realdata | 30 | Free-choice challenge: the learner writes their own order CSV, regions, dates and cutoff. No input is fixed. | A choice of fixed order CSV and cutoff date. |
