@@ -367,11 +367,11 @@ export const HINTS_ITEMS = [
       "tip": "The class fields have no values yet. Setting them on the instance gives the object its data, and get_type_hints reads the planned types.",
       "output": "fields: {'name': <class 'str'>, 'threshold': <class 'float'>}\nname: tree threshold: 0.5\npasses: True\nframe rows: 1\nnumpy check: 5"
     },
-    "task": "Define class {{fn:Settings}} with two field hints in its body: {{v:host}} as {{v:str}} and {{v:port}} as {{v:int}}. Make an instance {{v:s}}, set {{v:s.host}} to {{s:\"local\"}} and {{v:s.port}} to {{n:8080}}. Print both values on one line, then print whether the {{v:port}} field hint is {{v:int}}.\nThe output is:\n{{out:local 8080\ntrue}}",
+    "task": "Define class {{fn:Settings}} with two field hints in its body: {{v:host}} as {{v:str}} and {{v:port}} as {{v:int}}. Set {{v:host_value}} to {{s:\"local\"}} and {{v:port_value}} to {{n:8080}}. Make an instance {{v:s}}, set {{v:s.host}} to {{v:host_value}} and {{v:s.port}} to {{v:port_value}}. Print both values on one line, then print whether the {{v:port}} field hint is {{v:int}}.\nThe output is:\n{{out:local 8080\ntrue}}",
     "expected": "local 8080\ntrue",
     "hint": "In the class body write host: str and port: int with no values. Set them on s, then print(s.host, s.port) and Settings.__annotations__[\"port\"] is int.",
     "require": {
-      "re": /class\s+Settings\s*:[\s\S]*host\s*:\s*str[\s\S]*port\s*:\s*int[\s\S]*s\s*=\s*Settings\s*\(\s*\)[\s\S]*s\.host\s*=\s*["']local["'][\s\S]*s\.port\s*=\s*8080[\s\S]*print\s*\(\s*s\.host\s*,\s*s\.port\s*\)(?=[\s\S]*(?:__annotations__|get_type_hints)\s*(?:\(|\[))/,
+      "re": /class\s+Settings\s*:[\s\S]*host\s*:\s*str[\s\S]*port\s*:\s*int[\s\S]*s\s*=\s*Settings\s*\(\s*\)[\s\S]*s\.host\s*=\s*host_value[\s\S]*s\.port\s*=\s*port_value[\s\S]*print\s*\(\s*s\.host\s*,\s*s\.port\s*\)(?=[\s\S]*(?:__annotations__|get_type_hints)\s*(?:\(|\[))/,
       "message": "Define class Settings with str and int field hints, set both on an instance and print values and field hint check."
     }
   },

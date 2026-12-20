@@ -94518,6 +94518,26 @@ export const LOGIC_CASES = {
     "label": "larger sum and two repeats"
    }
   ]
+ },
+ "type-hints:14": {
+  "cases": [
+   {
+    "set": {
+     "host_value": "remote",
+     "port_value": 9090
+    },
+    "expect": "remote 9090\nTrue\n",
+    "label": "remote host and port 9090"
+   },
+   {
+    "set": {
+     "host_value": "db",
+     "port_value": 5432
+    },
+    "expect": "db 5432\nTrue\n",
+    "label": "database host and port 5432"
+   }
+  ]
  }
 };
 
