@@ -72223,6 +72223,675 @@ export const LOGIC_CASES = {
     "label": "a = [0, 2, 2] and essay = [4, 3, 0]"
    }
   ]
+ },
+ "plots:15": {
+  "cases": [
+   {
+    "set": {
+     "dates": [
+      "2027-03-01",
+      "2027-03-08",
+      "2027-03-15",
+      "2027-03-22"
+     ],
+     "orders": [
+      20,
+      18,
+      25,
+      22
+     ]
+    },
+    "expect": "x label: Date (week start)\ny label: Orders (count)\nfirst: 2027-03-01 last: 2027-03-22\npeak: 2027-03-15 25\nsaved in memory: True\n",
+    "label": "four dates in March with a later peak"
+   },
+   {
+    "set": {
+     "dates": [
+      "2025-12-29",
+      "2026-01-05",
+      "2026-01-12"
+     ],
+     "orders": [
+      9,
+      14,
+      12
+     ]
+    },
+    "expect": "x label: Date (week start)\ny label: Orders (count)\nfirst: 2025-12-29 last: 2026-01-12\npeak: 2026-01-05 14\nsaved in memory: True\n",
+    "label": "three dates across the year end"
+   }
+  ]
+ },
+ "plots:16": {
+  "cases": [
+   {
+    "set": {
+     "sales": [
+      18,
+      22,
+      31
+     ]
+    },
+    "expect": "chart: bar\ny start: 0 y top: 30\ntop plan sales: 31 honest: True\nsaved in memory: True\n",
+    "label": "sales [18, 22, 31]"
+   },
+   {
+    "set": {
+     "plan": [
+      "Free",
+      "Team",
+      "Pro"
+     ],
+     "sales": [
+      40,
+      35,
+      28
+     ]
+    },
+    "expect": "chart: bar\ny start: 0 y top: 30\ntop plan sales: 40 honest: True\nsaved in memory: True\n",
+    "label": "new plan names with sales [40, 35, 28]"
+   }
+  ]
+ },
+ "plots:17": {
+  "cases": [
+   {
+    "set": {
+     "labels": [
+      "May",
+      "Jun"
+     ],
+     "sales": [
+      150,
+      175
+     ]
+    },
+    "expect": "chart: two bar panels\nreal change: 25\nhonest bottom: 0 cropped bottom: 192\nmessage: cropped axis exaggerates the rise\nsaved in memory: True\n",
+    "label": "sales [150, 175]"
+   },
+   {
+    "set": {
+     "sales": [
+      310,
+      300
+     ]
+    },
+    "expect": "chart: two bar panels\nreal change: -10\nhonest bottom: 0 cropped bottom: 192\nmessage: cropped axis exaggerates the rise\nsaved in memory: True\n",
+    "label": "sales [310, 300] (a fall)"
+   }
+  ]
+ },
+ "plots:19": {
+  "cases": [
+   {
+    "set": {
+     "regions": [
+      "North",
+      "South",
+      "East",
+      "West"
+     ],
+     "sales": [
+      10,
+      30,
+      20,
+      5
+     ]
+    },
+    "expect": "colour meaning: orange = top region, grey = the rest\nhighlighted: South\ntop value: 30\nsaved in memory: True\n",
+    "label": "South takes the top spot with 30"
+   },
+   {
+    "set": {
+     "regions": [
+      "P",
+      "Q",
+      "R",
+      "S"
+     ],
+     "sales": [
+      17,
+      11,
+      25,
+      14
+     ]
+    },
+    "expect": "colour meaning: orange = top region, grey = the rest\nhighlighted: R\ntop value: 25\nsaved in memory: True\n",
+    "label": "R takes the top spot with 25"
+   }
+  ]
+ },
+ "plots:20": {
+  "cases": [
+   {
+    "set": {
+     "plan_a": [
+      8,
+      9,
+      11,
+      13
+     ],
+     "plan_b": [
+      10,
+      12,
+      13,
+      16
+     ]
+    },
+    "expect": "style keys: colour, marker and line style\nPlan A last: 13 Plan B last: 16\ngap: -3 colour alone: False\nsaved in memory: True\n",
+    "label": "Plan B ends above Plan A"
+   },
+   {
+    "set": {
+     "days": [
+      2,
+      4,
+      6
+     ],
+     "plan_a": [
+      15,
+      18,
+      21
+     ],
+     "plan_b": [
+      11,
+      15,
+      18
+     ]
+    },
+    "expect": "style keys: colour, marker and line style\nPlan A last: 21 Plan B last: 18\ngap: 3 colour alone: False\nsaved in memory: True\n",
+    "label": "three days with a gap of 3"
+   }
+  ]
+ },
+ "plots:21": {
+  "cases": [
+   {
+    "set": {
+     "products": [
+      "Hat",
+      "Scarf",
+      "Coat"
+     ],
+     "sales": [
+      12,
+      30,
+      25
+     ]
+    },
+    "expect": "chart: highlighted bar\ntop product: Scarf top sales: 30\ngrey bars: 2\nsaved in memory: True\n",
+    "label": "Scarf is the top product with 30"
+   },
+   {
+    "set": {
+     "sales": [
+      50,
+      20,
+      70,
+      40
+     ]
+    },
+    "expect": "chart: highlighted bar\ntop product: Bag top sales: 70\ngrey bars: 3\nsaved in memory: True\n",
+    "label": "Bag is the top product with 70"
+   }
+  ]
+ },
+ "plots:22": {
+  "cases": [
+   {
+    "set": {
+     "panels": [
+      [
+       "North",
+       [
+        1,
+        2,
+        3,
+        4
+       ]
+      ],
+      [
+       "South",
+       [
+        2,
+        3,
+        4,
+        5
+       ]
+      ],
+      [
+       "East",
+       [
+        3,
+        4,
+        5,
+        6
+       ]
+      ],
+      [
+       "West",
+       [
+        4,
+        5,
+        6,
+        7
+       ]
+      ]
+     ]
+    },
+    "expect": "chart: 2 by 2 small multiples\npanels: North, South, East, West\nshared y top: 25\nsaved in memory: True\n",
+    "label": "four compass region names"
+   },
+   {
+    "set": {
+     "months": [
+      "Q1",
+      "Q2",
+      "Q3"
+     ],
+     "panels": [
+      [
+       "Tea",
+       [
+        1,
+        2,
+        3
+       ]
+      ],
+      [
+       "Coffee",
+       [
+        2,
+        3,
+        4
+       ]
+      ],
+      [
+       "Juice",
+       [
+        1,
+        1,
+        2
+       ]
+      ],
+      [
+       "Water",
+       [
+        3,
+        2,
+        1
+       ]
+      ]
+     ]
+    },
+    "expect": "chart: 2 by 2 small multiples\npanels: Tea, Coffee, Juice, Water\nshared y top: 25\nsaved in memory: True\n",
+    "label": "drink names and three months"
+   }
+  ]
+ },
+ "plots:23": {
+  "cases": [
+   {
+    "set": {
+     "a": [
+      2,
+      5,
+      8,
+      11
+     ],
+     "stems": [
+      16,
+      19,
+      22,
+      24
+     ]
+    },
+    "expect": "chart: two panels\nshared y scale: 0 to 25\nA range: 2 11 B range: 16 24\nfair comparison: True\nsaved in memory: True\n",
+    "label": "lower group A and higher group B"
+   },
+   {
+    "set": {
+     "a": [
+      20,
+      21,
+      22,
+      23
+     ],
+     "stems": [
+      4,
+      6,
+      8,
+      10
+     ]
+    },
+    "expect": "chart: two panels\nshared y scale: 0 to 25\nA range: 20 23 B range: 4 10\nfair comparison: True\nsaved in memory: True\n",
+    "label": "group A above group B"
+   }
+  ]
+ },
+ "plots:25": {
+  "cases": [
+   {
+    "set": {
+     "petals": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "seeds": [
+      3,
+      5,
+      7,
+      9,
+      11
+     ]
+    },
+    "expect": "chart: scatter with fitted line\nslope: 2.0 intercept: 1.0\nfitted line: True\nsaved in memory: True\n",
+    "label": "petals 1 to 5 and seeds 3 to 11"
+   },
+   {
+    "set": {
+     "petals": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "seeds": [
+      5,
+      9,
+      13,
+      17
+     ]
+    },
+    "expect": "chart: scatter with fitted line\nslope: 2.0 intercept: 1.0\nfitted line: True\nsaved in memory: True\n",
+    "label": "petals 2 to 8 and seeds 5 to 17"
+   }
+  ]
+ },
+ "plots:27": {
+  "cases": [
+   {
+    "set": {
+     "actual": [
+      10,
+      12,
+      15,
+      14
+     ],
+     "predicted": [
+      9,
+      13,
+      15,
+      12
+     ]
+    },
+    "expect": "chart: actual against predicted\npairs: 4\nmean error: 0.5\nmean absolute error: 1.0\nworst error: 2.0\nsaved in memory: True\n",
+    "label": "four pairs near the line"
+   },
+   {
+    "set": {
+     "actual": [
+      8,
+      9,
+      12,
+      13,
+      16
+     ],
+     "predicted": [
+      10,
+      10,
+      14,
+      12,
+      19
+     ]
+    },
+    "expect": "chart: actual against predicted\npairs: 5\nmean error: -1.4\nmean absolute error: 1.8\nworst error: 3.0\nsaved in memory: True\n",
+    "label": "five pairs with a larger error"
+   }
+  ]
+ },
+ "plots:28": {
+  "cases": [
+   {
+    "set": {
+     "predicted": [
+      10,
+      12,
+      14,
+      16
+     ],
+     "actual": [
+      8,
+      14,
+      12,
+      19
+     ]
+    },
+    "expect": "chart: residual scatter\nresiduals: [-2.0, 2.0, -2.0, 3.0]\nmean error: 0.25\nlargest absolute error: 3.0\nsaved in memory: True\n",
+    "label": "four residuals with mixed signs"
+   },
+   {
+    "set": {
+     "predicted": [
+      5,
+      7,
+      9
+     ],
+     "actual": [
+      6,
+      6,
+      12
+     ]
+    },
+    "expect": "chart: residual scatter\nresiduals: [1.0, -1.0, 3.0]\nmean error: 1.0\nlargest absolute error: 3.0\nsaved in memory: True\n",
+    "label": "three residuals with a large miss"
+   }
+  ]
+ },
+ "plots:31": {
+  "cases": [
+   {
+    "set": {
+     "stores": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "sales": [
+      40,
+      10,
+      30,
+      20
+     ]
+    },
+    "expect": "chart: sorted horizontal bar\norder: B, D, C, A\nhighest: A 40\nsaved in memory: True\n",
+    "label": "four stores in a new order"
+   },
+   {
+    "set": {
+     "stores": [
+      "North",
+      "South",
+      "East",
+      "West",
+      "Centre"
+     ],
+     "sales": [
+      28,
+      42,
+      31,
+      25,
+      22
+     ]
+    },
+    "expect": "chart: sorted horizontal bar\norder: Centre, West, North, East, South\nhighest: South 42\nsaved in memory: True\n",
+    "label": "five region stores"
+   }
+  ]
+ },
+ "plots:32": {
+  "cases": [
+   {
+    "set": {
+     "plums": [
+      9,
+      30,
+      14
+     ],
+     "avg": [
+      6.5,
+      5.5,
+      7
+     ],
+     "product": [
+      "Tea",
+      "Coffee",
+      "Cake"
+     ]
+    },
+    "expect": "chart: bar with counts\ncounts: [9, 30, 14] largest sample: Coffee 30\ntop average: 7\nsaved in memory: True\n",
+    "label": "Coffee has the largest sample"
+   },
+   {
+    "set": {
+     "plums": [
+      12,
+      8,
+      15
+     ],
+     "avg": [
+      3,
+      4,
+      2.5
+     ],
+     "product": [
+      "Soup",
+      "Salad",
+      "Bread"
+     ]
+    },
+    "expect": "chart: bar with counts\ncounts: [12, 8, 15] largest sample: Bread 15\ntop average: 4\nsaved in memory: True\n",
+    "label": "Bread has the top average and largest sample"
+   }
+  ]
+ },
+ "plots:33": {
+  "cases": [
+   {
+    "set": {
+     "free": [
+      5,
+      6,
+      8,
+      9
+     ],
+     "paid": [
+      7,
+      9,
+      10,
+      11
+     ]
+    },
+    "expect": "chart: two lines with legend\nseries: Free, Paid\nlast gap: 2\nsaved in memory: True\n",
+    "label": "free and paid both lower with a gap of 2"
+   },
+   {
+    "set": {
+     "weeks": [
+      1,
+      2,
+      3
+     ],
+     "free": [
+      20,
+      22,
+      25
+     ],
+     "paid": [
+      15,
+      17,
+      16
+     ]
+    },
+    "expect": "chart: two lines with legend\nseries: Free, Paid\nlast gap: -9\nsaved in memory: True\n",
+    "label": "free above paid at the end"
+   }
+  ]
+ },
+ "plots:34": {
+  "cases": [
+   {
+    "set": {
+     "days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu"
+     ],
+     "visits": [
+      10,
+      25,
+      18,
+      14
+     ]
+    },
+    "expect": "chart: line with one annotation\npeak day: Tue peak visits: 25\nnote points to peak: True\nsaved in memory: True\n",
+    "label": "Tuesday is the peak with 25"
+   },
+   {
+    "set": {
+     "visits": [
+      30,
+      18,
+      20,
+      28,
+      15
+     ]
+    },
+    "expect": "chart: line with one annotation\npeak day: Mon peak visits: 30\nnote points to peak: True\nsaved in memory: True\n",
+    "label": "Monday is the peak with 30"
+   }
+  ]
+ },
+ "plots:35": {
+  "cases": [
+   {
+    "set": {
+     "stores": [
+      "North",
+      "South",
+      "East",
+      "West"
+     ],
+     "sales": [
+      15,
+      35,
+      20,
+      12
+     ],
+     "my_peaks": 35
+    },
+    "expect": "question: Which store sold most?\nchecklist complete: True checks: 6\ntop: South 35\nsaved in memory: True\n",
+    "label": "South leads with 35"
+   },
+   {
+    "set": {
+     "sales": [
+      20,
+      45,
+      30,
+      10
+     ],
+     "my_peaks": 45
+    },
+    "expect": "question: Which store sold most?\nchecklist complete: True checks: 6\ntop: B 45\nsaved in memory: True\n",
+    "label": "store B leads with 45"
+   }
+  ]
  }
 };
 
