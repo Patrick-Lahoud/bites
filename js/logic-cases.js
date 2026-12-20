@@ -41992,6 +41992,188 @@ export const LOGIC_CASES = {
    }
   ]
  },
+ "projects2:4": {
+  "cases": [
+   {
+    "set": {
+     "story": "red blue red green red blue"
+    },
+    "expect": "WORD REPORT\nwords: 6\ndifferent: 3\nword      count\nred           3\nblue          2\ngreen         1\n",
+    "label": "story = \"red blue red green red blue\""
+   },
+   {
+    "set": {
+     "story": "pea corn"
+    },
+    "expect": "WORD REPORT\nwords: 2\ndifferent: 2\nword      count\npea           1\ncorn          1\n",
+    "label": "story = \"pea corn\""
+   }
+  ]
+ },
+ "projects2:5": {
+  "cases": [
+   {
+    "set": {
+     "recipe": "corn corn bean corn leek"
+    },
+    "expect": "words: 5\ndifferent: 3\nword      count\ncorn          3\nbean          1\nleek          1\n",
+    "label": "recipe = \"corn corn bean corn leek\""
+   },
+   {
+    "set": {
+     "recipe": "mint dill mint mint"
+    },
+    "expect": "words: 4\ndifferent: 2\nword      count\nmint          3\ndill          1\n",
+    "label": "recipe = \"mint dill mint mint\""
+   }
+  ]
+ },
+ "projects2:10": {
+  "cases": [
+   {
+    "set": {
+     "spend_data": {
+      "day": [
+       "d1",
+       "d1",
+       "d2",
+       "d3"
+      ],
+      "category": [
+       "food",
+       "travel",
+       "food",
+       "books"
+      ],
+      "amount": [
+       2,
+       4,
+       10,
+       3
+      ]
+     },
+     "threshold": 3
+    },
+    "expect": "  day category  amount\n1  d1   travel       4\n2  d2     food      10\nrows over: 2\nby category:\ncategory\nbooks      3\nfood      12\ntravel     4\nName: amount, dtype: int64\nbiggest day: d2\n",
+    "label": "other spending rows and threshold = 3"
+   },
+   {
+    "set": {
+     "spend_data": {
+      "day": [
+       "d1",
+       "d2",
+       "d2",
+       "d3"
+      ],
+      "category": [
+       "food",
+       "travel",
+       "books",
+       "books"
+      ],
+      "amount": [
+       9,
+       12,
+       7,
+       5
+      ]
+     },
+     "threshold": 8
+    },
+    "expect": "  day category  amount\n0  d1     food       9\n1  d2   travel      12\nrows over: 2\nby category:\ncategory\nbooks     12\nfood       9\ntravel    12\nName: amount, dtype: int64\nbiggest day: d2\n",
+    "label": "two rows over threshold = 8"
+   }
+  ]
+ },
+ "projects2:15": {
+  "cases": [
+   {
+    "set": {
+     "scores_data": [
+      70,
+      78,
+      90
+     ],
+     "curve": 6,
+     "pass_mark": 80
+    },
+    "expect": "curved: [76 84 96]\npass line: [False  True  True]\npassing: [84 96]\ncount: 2\nmean: 85.33\nspread: 8.22\n",
+    "label": "scores_data = [70, 78, 90], curve = 6 and pass_mark = 80"
+   },
+   {
+    "set": {
+     "scores_data": [
+      52,
+      68,
+      75,
+      88,
+      94
+     ],
+     "curve": 2,
+     "pass_mark": 90
+    },
+    "expect": "curved: [54 70 77 90 96]\npass line: [False False False  True  True]\npassing: [90 96]\ncount: 2\nmean: 77.4\nspread: 14.88\n",
+    "label": "curve = 2 and pass_mark = 90"
+   }
+  ]
+ },
+ "projects2:20": {
+  "cases": [
+   {
+    "set": {
+     "weather_text": "day,temp\n2026-03-01,4\n2026-03-10,\n2026-04-02,10\n2026-04-20,12\n"
+    },
+    "expect": "missing before: 1\nmonthly means:\nmonth\n2026-03     6.333333\n2026-04    11.000000\nName: temp, dtype: float64\nhottest day: 2026-04-20\ncoldest day: 2026-03-01\n",
+    "label": "CSV with March and April rows"
+   },
+   {
+    "set": {
+     "weather_text": "day,temp\n2026-01-05,2\n2026-01-15,\n2026-01-22,10\n2026-01-30,12\n"
+    },
+    "expect": "missing before: 1\nmonthly means:\nmonth\n2026-01    8.0\nName: temp, dtype: float64\nhottest day: 2026-01-30\ncoldest day: 2026-01-05\n",
+    "label": "CSV with one missing row in January"
+   }
+  ]
+ },
+ "projects2:25": {
+  "cases": [
+   {
+    "set": {
+     "seed": 3
+    },
+    "expect": "your dice: [5, 6, 2, 1, 2] total: 16\ncpu dice: [2, 3, 4, 3, 2] total: 14\nresult: you win\n",
+    "label": "seed = 3"
+   },
+   {
+    "set": {
+     "keep": [
+      true,
+      true,
+      false,
+      false,
+      false
+     ]
+    },
+    "expect": "your dice: [1, 1, 1, 3, 1] total: 7\ncpu dice: [3, 6, 4, 1, 4] total: 18\nresult: cpu wins\n",
+    "label": "keep = [True, True, False, False, False]"
+   },
+   {
+    "set": {
+     "seed": 7,
+     "keep": [
+      false,
+      false,
+      true,
+      true,
+      false
+     ]
+    },
+    "expect": "your dice: [5, 6, 5, 6, 2] total: 24\ncpu dice: [2, 6, 6, 1, 3] total: 18\nresult: you win\n",
+    "label": "seed = 7 and a different keep list"
+   }
+  ]
+ },
  "projects3:26": {
   "cases": [
    {

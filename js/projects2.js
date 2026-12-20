@@ -115,27 +115,25 @@ export const PROJECTS2_ITEMS = [
       "output": "WORD REPORT\nwords: 18\ndifferent: 13\nword      count\nthe           4\nsmall         2\nartichoke        2\ngrows         1\nin            1\nwarm          1\nground        1\nand           1\nfeeds         1\nhappy         1",
       "tip": "This report is a real program. Change the text in story.txt and run it again to get a new report."
     },
-    "task": "Write your own short story to {{s:\"story.txt\"}}, read it back, count the words with {{fn:Counter}}, and print the total words, the number of different words and the top rows with {{fn:counts.most_common}}.",
-    "expected": "",
+    "task": "Set {{v:story}} = {{s:\"moss fern moss reed moss\"}}. Write {{v:story}} to {{s:\"story.txt\"}}, read it back, split it into words, count the words with {{fn:Counter}}, and print a report. Print {{s:\"WORD REPORT\"}} first, then {{s:\"words:\"}} and the total words, {{s:\"different:\"}} and the number of different words, then the top {{n:10}} rows with {{fn:counts.most_common}} under a header with {{s:\"word\"}} left in {{n:10}} and {{s:\"count\"}} right in {{n:5}}.",
+    "expected": "WORD REPORT\nwords: 5\ndifferent: 3\nword      count\nmoss          3\nfern          1\nreed          1",
     "require": {
-      "re": /(?=[\s\S]*story\.txt[\s\S]*read\s*\()(?=[\s\S]*Counter\s*\()(?=[\s\S]*most_common\s*\()(?=[\s\S]*print\s*\()/,
-      "message": "Read story.txt, count with Counter, show the top rows with most_common and print your report."
+      "re": /(?=[\s\S]*\bstory\s*=\s*["'][^"']+["'])(?=[\s\S]*story\.txt)(?=[\s\S]*read\s*\(\))(?=[\s\S]*Counter\s*\()(?=[\s\S]*most_common\s*\()(?=[\s\S]*:\s*<\s*10)(?=[\s\S]*:\s*>\s*5)(?=[\s\S]*WORD REPORT)(?=[\s\S]*words:)(?=[\s\S]*different:)(?=[\s\S]*print\s*\()/,
+      "message": "Set story, write and read story.txt, count with Counter, print WORD REPORT, words:, different: and the padded most_common table."
     },
-    "hint": "Write a short story to story.txt, read it with open() and .read(), count the words with Counter, then print the totals and the top rows.",
-    "open": true
+    "hint": "Write story to story.txt and read it back, then make counts = Counter(words) and print WORD REPORT, words:, different: and the padded most_common(10) table."
   },
   {
     "id": 5,
     "kind": "challenge",
     "title": "recipe word tally",
     "intro": "No new words. Your own recipe line, counted with Counter and aligned.",
-    "task": "Write {{s:\"recipe.txt\"}} with a line of your own words, with at least one word repeated. Read it, count the words with {{fn:Counter}}, and print the total words after {{s:\"words:\"}}, the number of different words after {{s:\"different:\"}}, then the top {{n:3}} rows under the header {{s:\"word\"}} left in {{n:10}} and {{s:\"count\"}} right in {{n:5}}. Pick your own words.",
-    "expected": "",
+    "task": "Set {{v:recipe}} = {{s:\"oats rye oats spelt oats rye\"}}. Write {{v:recipe}} to {{s:\"recipe.txt\"}} and read it back. Count the words with {{fn:Counter}}. Print {{s:\"words:\"}} and the total words, {{s:\"different:\"}} and the number of different words, then the top {{n:3}} rows with {{fn:counts.most_common}} under a header with {{s:\"word\"}} left in {{n:10}} and {{s:\"count\"}} right in {{n:5}}.",
+    "expected": "words: 6\ndifferent: 3\nword      count\noats          3\nrye           2\nspelt         1",
     "require": {
-      "re": /(?=[\s\S]*recipe\.txt[\s\S]*Counter\s*\()(?=[\s\S]*most_common\s*\(\s*3\s*\))/,
-      "message": "Read recipe.txt with Counter and show the top three rows with most_common(3)."
-    },
-    "open": true
+      "re": /(?=[\s\S]*\brecipe\s*=\s*["'][^"']+["'])(?=[\s\S]*recipe\.txt)(?=[\s\S]*read\s*\(\))(?=[\s\S]*Counter\s*\()(?=[\s\S]*most_common\s*\(\s*3\s*\))(?=[\s\S]*:\s*<\s*10)(?=[\s\S]*:\s*>\s*5)(?=[\s\S]*words:)(?=[\s\S]*different:)(?=[\s\S]*print\s*\()/,
+      "message": "Set recipe, write and read recipe.txt, count with Counter, print words:, different: and the top three padded rows with most_common(3)."
+    }
   },
   {
     "id": 6,
@@ -258,13 +256,12 @@ export const PROJECTS2_ITEMS = [
     "kind": "challenge",
     "title": "spending rows and biggest day",
     "intro": "No new words. Your own spending table, filter, totals and top day.",
-    "task": "Make {{v:df}} with columns {{s:\"day\"}}, {{s:\"category\"}} and {{s:\"amount\"}} from four rows of your own day words, category words and whole-number amounts. Print the rows where {{s:\"amount\"}} is greater than your own threshold and how many rows remain after {{s:\"rows over:\"}}. Then print the total by {{s:\"category\"}} for all rows after {{s:\"by category:\"}}, and the name of the biggest spending day from the daily totals with {{fn:sort_values}} and {{fn:head}} for {{n:1}} after {{s:\"biggest day:\"}}. Pick your own days, categories, amounts and threshold.",
-    "expected": "",
+    "task": "Set {{v:spend_data}} = {\"day\": [\"2026-05-01\", \"2026-05-01\", \"2026-05-02\", \"2026-05-03\"], \"category\": [\"food\", \"travel\", \"food\", \"books\"], \"amount\": [8, 4, 12, 15]} and {{v:threshold}} = {{n:9}}. Make df with {{fn:pd.DataFrame}} from {{v:spend_data}}. Print the rows where {{s:\"amount\"}} is greater than {{v:threshold}}, then print {{s:\"rows over:\"}} and how many rows remain. Print {{s:\"by category:\"}} and the total {{s:\"amount\"}} by {{s:\"category\"}} with {{fn:groupby}}. Print {{s:\"biggest day:\"}} and the name of the biggest spending day from the daily totals with {{fn:sort_values}} and {{fn:head}} for {{n:1}}.",
+    "expected": "          day category  amount\n2  2026-05-02     food      12\n3  2026-05-03    books      15\nrows over: 2\nby category:\ncategory\nbooks     15\nfood      20\ntravel     4\nName: amount, dtype: int64\nbiggest day: 2026-05-03",
     "require": {
-      "re": /(?=[\s\S]*groupby\s*\()(?=[\s\S]*sort_values\s*\()(?=[\s\S]*\.head\s*\(\s*1\s*\))(?=[\s\S]*>\s*\w)/,
-      "message": "Filter with >, group by category and day, then use sort_values and head(1)."
-    },
-    "open": true
+      "re": /(?=[\s\S]*\bspend_data\s*=\s*\{)(?=[\s\S]*\bthreshold\s*=\s*9\b)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*\[["']amount["']\]\s*>\s*threshold)(?=[\s\S]*groupby\s*\(\s*["']category["']\s*\))(?=[\s\S]*sort_values\s*\()(?=[\s\S]*\.head\s*\(\s*1\s*\))(?=[\s\S]*rows over:)(?=[\s\S]*by category:)(?=[\s\S]*biggest day:)(?=[\s\S]*print\s*\()/,
+      "message": "Set spend_data and threshold, make df, filter amount > threshold, group by category, and use sort_values with head(1) for the biggest day."
+    }
   },
   {
     "id": 11,
@@ -387,13 +384,12 @@ export const PROJECTS2_ITEMS = [
     "kind": "challenge",
     "title": "curved marks with spread",
     "intro": "No new words. Your own scores, curve and pass mark with mean and spread.",
-    "task": "Make {{v:scores}} = {{fn:np.array}} from your own list of at least four whole-number scores. Pick your own curve whole number and pass mark whole number. Set {{v:curved}} = {{v:scores}} + your curve and {{v:pass_line}} = {{v:curved}} >= your pass mark. Print {{v:curved}} after {{s:\"curved:\"}}, {{v:pass_line}} after {{s:\"pass line:\"}}, the passing scores after {{s:\"passing:\"}}, and the pass count after {{s:\"count:\"}}. Then print the mean of {{v:curved}} rounded to {{n:2}} places after {{s:\"mean:\"}} and its spread (standard deviation) rounded to {{n:2}} places after {{s:\"spread:\"}}. Pick your own scores, curve and pass mark.",
-    "expected": "",
+    "task": "Set {{v:scores_data}} = [52, 68, 75, 88, 94], {{v:curve}} = {{n:6}}, and {{v:pass_mark}} = {{n:80}}. Make scores with {{fn:np.array}} from {{v:scores_data}}. Set {{v:curved}} = {{v:scores}} + {{v:curve}} and {{v:pass_line}} = {{v:curved}} >= {{v:pass_mark}}. Print {{v:curved}} after {{s:\"curved:\"}}, {{v:pass_line}} after {{s:\"pass line:\"}}, the passing scores after {{s:\"passing:\"}}, and the pass count after {{s:\"count:\"}}. Then print the mean of {{v:curved}} rounded to {{n:2}} places after {{s:\"mean:\"}} and its spread (standard deviation) from {{fn:curved.std}} rounded to {{n:2}} places after {{s:\"spread:\"}}.",
+    "expected": "curved: [ 58  74  81  94 100]\npass line: [False False  True  True  True]\npassing: [ 81  94 100]\ncount: 3\nmean: 81.4\nspread: 14.88",
     "require": {
-      "re": /(?=[\s\S]*curved\s*=\s*scores\s*\+)(?=[\s\S]*>=)(?=[\s\S]*\.std\s*\(\s*\))/,
-      "message": "Curve with scores + a number, test curved >= a pass mark, and use .std() for the spread."
-    },
-    "open": true
+      "re": /(?=[\s\S]*\bscores_data\s*=\s*\[)(?=[\s\S]*\bcurve\s*=\s*6\b)(?=[\s\S]*\bpass_mark\s*=\s*80\b)(?=[\s\S]*np\.array\s*\(\s*scores_data\s*\))(?=[\s\S]*\bcurved\s*=\s*scores\s*\+\s*curve\b)(?=[\s\S]*\bpass_line\s*=\s*curved\s*>=\s*pass_mark\b)(?=[\s\S]*\.std\s*\(\s*\))(?=[\s\S]*round\s*\()(?=[\s\S]*curved:)(?=[\s\S]*pass line:)(?=[\s\S]*passing:)(?=[\s\S]*count:)(?=[\s\S]*mean:)(?=[\s\S]*spread:)(?=[\s\S]*print\s*\()/,
+      "message": "Set scores_data, curve and pass_mark, make scores with np.array, curve it, test with >=, and print all labels with round() and .std()."
+    }
   },
   {
     "id": 16,
@@ -516,13 +512,12 @@ export const PROJECTS2_ITEMS = [
     "kind": "challenge",
     "title": "weather gaps by month",
     "intro": "No new words. Your own weather CSV, gap fill and hot and cold days.",
-    "task": "Write {{s:\"weather.csv\"}} with header {{s:\"day,temp\"}} and four rows of your own dates and whole-number temperatures, with one empty temperature. Read it with {{fn:pd.read_csv}}, print {{s:\"missing before:\"}} and the missing count from {{fn:isna}} and {{fn:sum}} after that label, add {{s:\"month\"}} from the first {{n:7}} characters of each day, then fill missing temperatures with the column mean. Print {{s:\"monthly means:\"}} with the monthly means from {{fn:groupby}}, then print {{s:\"hottest day:\"}} and the day name, then {{s:\"coldest day:\"}} and the day name, using {{fn:sort_values}} and {{fn:head}} for {{n:1}}. Pick your own dates and temperatures.",
-    "expected": "",
+    "task": "Set {{v:weather_text}} to CSV text with header {{s:\"day,temp\"}} and rows {{s:\"2026-05-02,7\"}}, {{s:\"2026-05-19,\"}}, {{s:\"2026-06-03,14\"}} and {{s:\"2026-06-21,10\"}}. Write {{v:weather_text}} to {{s:\"weather.csv\"}} and read it with {{fn:pd.read_csv}}. Print {{s:\"missing before:\"}} and the missing count from {{fn:isna}} and {{fn:sum}}. Add a {{s:\"month\"}} column from the first {{n:7}} characters of each day, then fill missing temperatures with the column mean. Print {{s:\"monthly means:\"}} with the monthly means from {{fn:groupby}}, then print {{s:\"hottest day:\"}} and the day name, then {{s:\"coldest day:\"}} and the day name, using {{fn:sort_values}} and {{fn:head}} for {{n:1}}.",
+    "expected": "missing before: 1\nmonthly means:\nmonth\n2026-05     8.666667\n2026-06    12.000000\nName: temp, dtype: float64\nhottest day: 2026-06-03\ncoldest day: 2026-05-02",
     "require": {
-      "re": /(?=[\s\S]*read_csv\s*\()(?=[\s\S]*fillna\s*\()(?=[\s\S]*groupby\s*\()(?=[\s\S]*sort_values\s*\()(?=[\s\S]*\.head\s*\(\s*1\s*\))/,
-      "message": "Use read_csv, fillna with the mean, groupby for monthly means, and sort_values with head(1) for hottest and coldest."
-    },
-    "open": true
+      "re": /(?=[\s\S]*\bweather_text\s*=\s*["'])(?=[\s\S]*weather\.csv)(?=[\s\S]*read_csv\s*\()(?=[\s\S]*isna\s*\(\s*\))(?=[\s\S]*\.sum\s*\(\s*\))(?=[\s\S]*:\s*7\s*\])(?=[\s\S]*fillna\s*\()(?=[\s\S]*groupby\s*\()(?=[\s\S]*sort_values\s*\()(?=[\s\S]*\.head\s*\(\s*1\s*\))(?=[\s\S]*missing before:)(?=[\s\S]*monthly means:)(?=[\s\S]*hottest day:)(?=[\s\S]*coldest day:)(?=[\s\S]*print\s*\()/,
+      "message": "Set weather_text, write and read weather.csv, use isna().sum(), month from the first 7 characters, fillna with the mean, groupby, and sort_values with head(1) for hottest and coldest."
+    }
   },
   {
     "id": 21,
@@ -645,13 +640,12 @@ export const PROJECTS2_ITEMS = [
     "kind": "challenge",
     "title": "play: dice duel",
     "intro": "No new words. Play Dice Duel with your own seed and keep list.",
-    "task": "Build Dice Duel with {{fn:np.random.default_rng}} and {{fn:np.where}}. Pick your own seed and keep list of five True or False values. Roll five dice with your generator, keep the dice marked True in {{v:keep}} and reroll the rest, then roll five CPU dice. Print your dice and total after {{s:\"your dice:\"}}, the CPU dice and total after {{s:\"cpu dice:\"}}, and a win, cpu wins or tie line after {{s:\"result:\"}}. Change your seed or keep list and press Run to play again.",
-    "expected": "",
+    "task": "Set {{v:seed}} = {{n:11}} and {{v:keep}} = [True, False, True, False, True]. Build Dice Duel with {{fn:np.random.default_rng}} from {{v:seed}} and {{fn:np.where}}. Roll five dice with your generator, keep the dice marked True in {{v:keep}} and reroll the rest with a second roll of five dice, then roll five CPU dice. Print your dice and total after {{s:\"your dice:\"}}, the CPU dice and total after {{s:\"cpu dice:\"}}, and a {{s:\"result:\"}} line with {{s:\"you win\"}}, {{s:\"cpu wins\"}} or {{s:\"tie\"}}.",
+    "expected": "your dice: [1, 5, 5, 3, 4] total: 18\ncpu dice: [3, 6, 4, 1, 4] total: 18\nresult: tie",
     "require": {
-      "re": /(?=[\s\S]*default_rng\s*\()(?=[\s\S]*np\.where\s*\()(?=[\s\S]*print\s*\()/,
-      "message": "Use np.random.default_rng, np.where to keep and reroll dice, and print the results."
-    },
-    "open": true
+      "re": /(?=[\s\S]*\bseed\s*=\s*11\b)(?=[\s\S]*\bkeep\s*=\s*\[)(?=[\s\S]*default_rng\s*\(\s*seed\s*\))(?=[\s\S]*np\.where\s*\(\s*keep\b)(?=[\s\S]*your dice:)(?=[\s\S]*cpu dice:)(?=[\s\S]*result:)(?=[\s\S]*print\s*\()/,
+      "message": "Set seed and keep, use default_rng(seed) and np.where, then print your dice, the cpu dice and the result."
+    }
   },
   {
     "id": 26,
