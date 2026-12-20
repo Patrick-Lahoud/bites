@@ -73,3 +73,12 @@ Items below stay output-only because the current grader cannot check their logic
 | iterators | 30 | Free-choice challenge: the learner picks the limit for Fixed. No input is fixed. | A choice of fixed limit. |
 | iterators | 36 | Free-choice challenge: the learner writes their own CSV parts, quantities and tag. No input is fixed. | A choice of fixed CSV rows and tag. |
 | iterators | 40 | Free-choice exit ticket: the learner picks their own items, values and tag words. No input or answer is fixed. | A choice of fixed items, values and tag words. |
+| sorting | 5 | Free-choice lesson: the learner picks three words of their own. No input is fixed. | A choice of three fixed words. |
+| sorting | 6 | Free-choice challenge: the learner picks four numbers and three words of their own. No input is fixed. | A choice of fixed numbers and words. |
+| sorting | 12 | Free-choice challenge: the learner picks four players, two groups and scores of their own. No input is fixed. | A choice of fixed player rows. |
+| sorting | 18 | Free-choice challenge: the learner picks a sorted number list and a target of their own. No input is fixed. | A choice of fixed list and target. |
+| sorting | 24 | Free-choice challenge: the learner picks four number texts of their own. No input is fixed. | A choice of fixed number texts. |
+| sorting | 29 | Free-choice lesson: the learner picks three rows and a name to search for. No input is fixed. | A choice of fixed rows and name. |
+| sorting | 30 | Free-choice challenge: the learner picks a sorted number list and targets of their own. No input is fixed. | A choice of fixed list and targets. |
+| sorting | 36 | Free-choice challenge: the learner writes their own CSV items, zones and units. No input is fixed. | A choice of fixed CSV rows. |
+| sorting | 40 | Free-choice exit ticket: the learner picks their own names, scores and report data. No input or answer is fixed. | A choice of fixed CSV rows and report data. |
