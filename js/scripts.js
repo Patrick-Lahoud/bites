@@ -27,11 +27,11 @@ export const SCRIPTS_ITEMS = [
       "tip": "The file is the program. You do not need a class or a framework to start with a useful script.",
       "output": "script name: __main__\nscript started\nrows: 3\n"
     },
-    "task": "Print {{s:\"run as:\"}} and {{v:__name__}}, then print {{s:\"job started\"}} and {{s:\"rows: 5\"}}. Show this output: {{out:run as: __main__\\njob started\\nrows: 5}}.",
+    "task": "Set {{v:label}} to {{s:\"run as:\"}}, {{v:started}} to {{s:\"job started\"}} and {{v:rows_line}} to {{s:\"rows: 5\"}}. Print {{v:label}} and {{v:__name__}}, then print {{v:started}} and {{v:rows_line}}. Show this output: {{out:run as: __main__\\njob started\\nrows: 5}}.",
     "expected": "run as: __main__\njob started\nrows: 5",
     "hint": "Use print for the first script. The output is the proof that the file ran.",
     "require": {
-      "re": /^(?=[\s\S]*print\s*\(["']run as:["'],\s*__name__\))(?=[\s\S]*print\s*\(["']job started["']\))(?=[\s\S]*print\s*\(["']rows: 5["']\))/,
+      "re": /__name__[\s\S]*print/,
       "message": "Print the run name from __name__, then the two fixed lines for the script."
     }
   },
@@ -56,11 +56,11 @@ export const SCRIPTS_ITEMS = [
       "tip": "The guard is two lines. It keeps the entry point separate from the functions that do the work.",
       "output": "report ready\n"
     },
-    "task": "Define {{fn:main}} to print {{s:\"task ready\"}} and {{s:\"items: 4\"}}. Add the {{v:__name__}} guard that compares it to {{s:\"__main__\"}} and calls {{fn:main}} inside. Show this output: {{out:task ready\\nitems: 4}}.",
+    "task": "Set {{v:first_line}} to {{s:\"task ready\"}} and {{v:second_line}} to {{s:\"items: 4\"}}. Define {{fn:main}} to print {{v:first_line}} and {{v:second_line}}. Add the {{v:__name__}} guard that compares it to {{s:\"__main__\"}} and calls {{fn:main}} inside. Show this output: {{out:task ready\\nitems: 4}}.",
     "expected": "task ready\nitems: 4",
     "hint": "The guard uses two underscores on each side of name and main. Do not use one underscore.",
     "require": {
-      "re": /^(?=[\s\S]*def main\s*\(\):[\s\S]*print\s*\(["']task ready["']\))(?=[\s\S]*print\s*\(["']items: 4["']\))(?=[\s\S]*if\s+__name__\s*==\s*["']__main__["']\s*:[\s\S]*main\s*\(\))/,
+      "re": /def main[\s\S]*if __name__ == "__main__"[\s\S]*main\(\)/,
       "message": "Define main with the two fixed prints, then add the __name__ guard and call main inside it."
     }
   },
@@ -85,11 +85,11 @@ export const SCRIPTS_ITEMS = [
       "tip": "The guard does not hide the functions. It only controls the call that starts the work.",
       "output": "main ran\nguard checked\n"
     },
-    "task": "Define {{fn:main}} to print {{s:\"runner active\"}}. Add the main guard and call {{fn:main}} inside it, then print {{s:\"guard checked\"}} after the guard. Show this output: {{out:runner active\\nguard checked}}.",
+    "task": "Set {{v:main_line}} to {{s:\"runner active\"}} and {{v:after_line}} to {{s:\"guard checked\"}}. Define {{fn:main}} to print {{v:main_line}}. Add the main guard and call {{fn:main}} inside it, then print {{v:after_line}} after the guard. Show this output: {{out:runner active\\nguard checked}}.",
     "expected": "runner active\nguard checked",
     "hint": "The guard is a normal if statement. It runs at the point where it appears in the file.",
     "require": {
-      "re": /^(?=[\s\S]*def main\s*\(\):[\s\S]*print\s*\(["']runner active["']\))(?=[\s\S]*if\s+__name__\s*==\s*["']__main__["']\s*:[\s\S]*main\s*\(\)[\s\S]*print\s*\(["']guard checked["']\))/,
+      "re": /def main[\s\S]*__name__ == "__main__"[\s\S]*main\(\)[\s\S]*print/,
       "message": "Define main, call it inside the __name__ guard, then print the guard line after the guard."
     }
   },
@@ -243,11 +243,11 @@ export const SCRIPTS_ITEMS = [
       "tip": "The try block is for the demo. In a real script you can let sys.exit end the process after main returns.",
       "output": "work done\nexit code: 0\n"
     },
-    "task": "Define {{fn:main}} to print {{s:\"batch done\"}} and return {{n:0}}. Call {{fn:sys.exit}} on the result of {{fn:main}} inside a try block, catch {{v:SystemExit}} as {{v:exc}}, and print the exit code from {{v:exc.code}}. Show this output: {{out:batch done\\nexit code: 0}}.",
+    "task": "Set {{v:message}} to {{s:\"batch done\"}} and {{v:code}} to {{n:0}}. Define {{fn:main}} to print {{v:message}} and return {{v:code}}. Call {{fn:sys.exit}} on the result of {{fn:main}} inside a try block, catch {{v:SystemExit}} as {{v:exc}}, and print the exit code from {{v:exc.code}}. Show this output: {{out:batch done\\nexit code: 0}}.",
     "expected": "batch done\nexit code: 0",
     "hint": "Zero is the usual success code. The shell can check it without reading the printed text.",
     "require": {
-      "re": /^(?=[\s\S]*def main\s*\(\):[\s\S]*print\s*\(["']batch done["']\)[\s\S]*return\s+0)(?=[\s\S]*try:\s*[\s\S]*sys\.exit\s*\(main\s*\(\)\)[\s\S]*except\s+SystemExit\s+as\s+exc:[\s\S]*exc\.code)/,
+      "re": /def main[\s\S]*sys\.exit\(main\(\)\)[\s\S]*except SystemExit as exc[\s\S]*exc\.code/,
       "message": "Define main to print and return zero, catch SystemExit around sys.exit of main, and print the exit code."
     }
   },
@@ -272,11 +272,11 @@ export const SCRIPTS_ITEMS = [
       "tip": "The printed message is for the person. The exit code is for the shell or the next program in a pipeline.",
       "output": "missing rows\nexit code: 1\n"
     },
-    "task": "Define {{fn:main}} to print {{s:\"file missing\"}} and return {{n:1}}. Call {{fn:sys.exit}} on the result of {{fn:main}} inside a try block, catch {{v:SystemExit}} as {{v:exc}}, and print the exit code from {{v:exc.code}}. Show this output: {{out:file missing\\nexit code: 1}}.",
+    "task": "Set {{v:message}} to {{s:\"file missing\"}} and {{v:code}} to {{n:1}}. Define {{fn:main}} to print {{v:message}} and return {{v:code}}. Call {{fn:sys.exit}} on the result of {{fn:main}} inside a try block, catch {{v:SystemExit}} as {{v:exc}}, and print the exit code from {{v:exc.code}}. Show this output: {{out:file missing\\nexit code: 1}}.",
     "expected": "file missing\nexit code: 1",
     "hint": "A non-zero code tells the caller that the result is not complete. Use one clear failure code before you add more.",
     "require": {
-      "re": /^(?=[\s\S]*def main\s*\(\):[\s\S]*print\s*\(["']file missing["']\)[\s\S]*return\s+1)(?=[\s\S]*sys\.exit\s*\(main\s*\(\)\))(?=[\s\S]*except\s+SystemExit\s+as\s+exc:[\s\S]*exc\.code)/,
+      "re": /def main[\s\S]*sys\.exit\(main\(\)\)[\s\S]*except SystemExit as exc[\s\S]*exc\.code/,
       "message": "Define main to print and return one, catch SystemExit around sys.exit of main, and print the exit code."
     }
   },
@@ -430,7 +430,7 @@ export const SCRIPTS_ITEMS = [
       "tip": "The result stays clean on stdout. Progress and warnings can be read separately from stderr.",
       "output": "result: 2 rows\nstderr: progress: 2 rows\n"
     },
-    "task": "Create {{v:err}} as {{fn:io.StringIO}}. Inside a {{fn:redirect_stderr}} block for {{v:err}}, print {{s:\"progress: 3 rows\"}} to {{v:sys.stderr}}. Then print {{s:\"result: 3 rows\"}} and print {{s:\"stderr:\"}} with {{fn:err.getvalue}} stripped. Show this output: {{out:result: 3 rows\\nstderr: progress: 3 rows}}.",
+    "task": "Create {{v:err}} as {{fn:io.StringIO}}. Set {{v:progress}} to {{s:\"progress: 3 rows\"}} and {{v:result}} to {{s:\"result: 3 rows\"}}. Inside a {{fn:redirect_stderr}} block for {{v:err}}, print {{v:progress}} to {{v:sys.stderr}}. Then print {{v:result}} and print {{s:\"stderr:\"}} with {{fn:err.getvalue}} stripped. Show this output: {{out:result: 3 rows\\nstderr: progress: 3 rows}}.",
     "expected": "result: 3 rows\nstderr: progress: 3 rows",
     "hint": "The file argument sends the line to the error stream. The worker captures stdout, so the demo also prints the captured stderr.",
     "require": {
@@ -619,11 +619,11 @@ export const SCRIPTS_ITEMS = [
       "tip": "The help text is part of the interface. Keep each line short and say what the argument does.",
       "output": "usage: check.py [-h] [--quiet] path\n\npositional arguments:\n  path        file path to check\n\noptions:\n  -h, --help  show this help message and exit\n  --quiet     hide progress\n\n"
     },
-    "task": "Create an {{fn:argparse.ArgumentParser}} with prog {{s:\"inspect.py\"}}. Add the positional {{s:\"source\"}} with help {{s:\"source file to read\"}}, and the optional {{s:\"--brief\"}} with action {{s:\"store_true\"}} and help {{s:\"short output\"}}. Print the non-empty lines of {{fn:parser.format_help}} joined with newlines. Show this output: {{out:usage: inspect.py [-h] [--brief] source\\npositional arguments:\\nsource source file to read\\noptions:\\n-h, --help show this help message and exit\\n--brief short output}}.",
+    "task": "Set {{v:prog}} to {{s:\"inspect.py\"}}, {{v:source_help}} to {{s:\"source file to read\"}} and {{v:brief_help}} to {{s:\"short output\"}}. Create an {{fn:argparse.ArgumentParser}} with prog {{v:prog}}. Add the positional {{s:\"source\"}} with help {{v:source_help}}, and the optional {{s:\"--brief\"}} with action {{s:\"store_true\"}} and help {{v:brief_help}}. Print the non-empty lines of {{fn:parser.format_help}} joined with newlines. Show this output: {{out:usage: inspect.py [-h] [--brief] source\\npositional arguments:\\nsource source file to read\\noptions:\\n-h, --help show this help message and exit\\n--brief short output}}.",
     "expected": "usage: inspect.py [-h] [--brief] source\npositional arguments:\nsource source file to read\noptions:\n-h, --help show this help message and exit\n--brief short output",
     "hint": "format_help returns a string. Printing it shows the same text that --help would show.",
     "require": {
-      "re": /^(?=[\s\S]*ArgumentParser\s*\(prog\s*=\s*["']inspect\.py["']\))(?=[\s\S]*add_argument\s*\(["']source["'],\s*help\s*=\s*["']source file to read["']\))(?=[\s\S]*add_argument\s*\(["']--brief["'],\s*action\s*=\s*["']store_true["'],\s*help\s*=\s*["']short output["']\))(?=[\s\S]*format_help\s*\(\))/,
+      "re": /ArgumentParser[\s\S]*add_argument[\s\S]*format_help/,
       "message": "Create the parser with both arguments and their help lines, then print the formatted help."
     }
   },
@@ -778,11 +778,11 @@ export const SCRIPTS_ITEMS = [
       "tip": "Build the path from parts so the same code can work on another system. Keep the parts as plain strings.",
       "output": "folder: reports/2026/daily\npath: reports/2026/daily/summary.csv\n"
     },
-    "task": "Set {{v:folder}} to the path built by {{fn:os.path.join}} from {{s:\"exports\"}}, {{s:\"2025\"}}, and {{s:\"october\"}}, and set {{v:path}} to {{fn:os.path.join}} of {{v:folder}} and {{s:\"ledger.csv\"}}. Print the folder and the path. Show this output: {{out:folder: exports/2025/october\\npath: exports/2025/october/ledger.csv}}.",
+    "task": "Set {{v:folder_parts}} to {{s:\"exports\"}}, {{s:\"2025\"}} and {{s:\"october\"}}, {{v:folder}} to the path built by {{fn:os.path.join}} from {{v:folder_parts}}, and {{v:file_name}} to {{s:\"ledger.csv\"}}. Set {{v:path}} to {{fn:os.path.join}} of {{v:folder}} and {{v:file_name}}. Print the folder and the path. Show this output: {{out:folder: exports/2025/october\\npath: exports/2025/october/ledger.csv}}.",
     "expected": "folder: exports/2025/october\npath: exports/2025/october/ledger.csv",
     "hint": "os.path.join does not create a folder. It only builds the path text for a later step.",
     "require": {
-      "re": /^(?=[\s\S]*import os)(?=[\s\S]*folder\s*=\s*os\.path\.join\s*\(["']exports["'],\s*["']2025["'],\s*["']october["']\))(?=[\s\S]*path\s*=\s*os\.path\.join\s*\(folder,\s*["']ledger\.csv["']\))/,
+      "re": /os\.path\.join\([\s\S]*folder[\s\S]*os\.path\.join/,
       "message": "Join the fixed folder parts and file name with os.path.join, then print the folder and full path."
     }
   },
@@ -820,11 +820,11 @@ export const SCRIPTS_ITEMS = [
       "tip": "PurePosixPath is for path text only. Use it when you want to inspect or build a path without reading the disk.",
       "output": "path: data/2026/daily.csv\nparent: data/2026\nname: daily.csv\n"
     },
-    "task": "Import {{fn:PurePosixPath}} from {{v:pathlib}}. Set {{v:base}} to {{fn:PurePosixPath}} of {{s:\"archive\"}} and {{v:path}} to {{v:base}} joined with {{s:\"2025\"}} and {{s:\"notes.md\"}} using the slash operator. Print the path, its parent, and its name. Show this output: {{out:path: archive/2025/notes.md\\nparent: archive/2025\\nname: notes.md}}.",
+    "task": "Import {{fn:PurePosixPath}} from {{v:pathlib}}. Set {{v:base_name}} to {{s:\"archive\"}}, {{v:year}} to {{s:\"2025\"}} and {{v:file_name}} to {{s:\"notes.md\"}}. Set {{v:base}} to {{fn:PurePosixPath}} of {{v:base_name}} and {{v:path}} to {{v:base}} joined with {{v:year}} and {{v:file_name}} using the slash operator. Print the path, its parent, and its name. Show this output: {{out:path: archive/2025/notes.md\\nparent: archive/2025\\nname: notes.md}}.",
     "expected": "path: archive/2025/notes.md\nparent: archive/2025\nname: notes.md",
     "hint": "The slash operator joins path parts. It is not division; pathlib uses it for paths.",
     "require": {
-      "re": /^(?=[\s\S]*from pathlib import PurePosixPath)(?=[\s\S]*base\s*=\s*PurePosixPath\s*\(["']archive["']\))(?=[\s\S]*path\s*=\s*base\s*\/\s*["']2025["']\s*\/\s*["']notes\.md["'])(?=[\s\S]*path\.parent)(?=[\s\S]*path\.name)/,
+      "re": /PurePosixPath[\s\S]*\/[\s\S]*\.parent[\s\S]*\.name/,
       "message": "Join the path parts with the slash operator on a PurePosixPath, then print path, parent and name."
     }
   },
@@ -849,11 +849,11 @@ export const SCRIPTS_ITEMS = [
       "tip": "The suffix includes the dot. The stem leaves the dot and suffix out. parts keeps every folder and the file name.",
       "output": "name: daily.txt\nsuffix: .txt\nstem: daily\nparts: ('data', '2026', 'daily.txt')\n"
     },
-    "task": "Import {{fn:PurePosixPath}} from {{v:pathlib}}. Set {{v:path}} to {{fn:PurePosixPath}} of {{s:\"archive/2025/notes.md\"}}. Print its name, suffix, stem, and parts. Show this output: {{out:name: notes.md\\nsuffix: .md\\nstem: notes\\nparts: ('archive', '2025', 'notes.md')}}.",
+    "task": "Import {{fn:PurePosixPath}} from {{v:pathlib}}. Set {{v:path_text}} to {{s:\"archive/2025/notes.md\"}} and {{v:path}} to {{fn:PurePosixPath}} of {{v:path_text}}. Print its name, suffix, stem, and parts. Show this output: {{out:name: notes.md\\nsuffix: .md\\nstem: notes\\nparts: ('archive', '2025', 'notes.md')}}.",
     "expected": "name: notes.md\nsuffix: .md\nstem: notes\nparts: ('archive', '2025', 'notes.md')",
     "hint": "These properties only read the path text. They do not check whether the file exists.",
     "require": {
-      "re": /^(?=[\s\S]*from pathlib import PurePosixPath)(?=[\s\S]*path\s*=\s*PurePosixPath\s*\(["']archive\/2025\/notes\.md["']\))(?=[\s\S]*path\.name)(?=[\s\S]*path\.suffix)(?=[\s\S]*path\.stem)(?=[\s\S]*path\.parts)/,
+      "re": /PurePosixPath[\s\S]*suffix[\s\S]*stem[\s\S]*parts/,
       "message": "Create the PurePosixPath from the fixed text and print its name, suffix, stem and parts."
     }
   },
@@ -978,11 +978,11 @@ export const SCRIPTS_ITEMS = [
       "tip": "A script can stay a script. Add a function only when you need to reuse or test the core work.",
       "output": "backup done\n"
     },
-    "task": "Define {{fn:main}} to print {{s:\"sync ready\"}}. Add the main guard and call {{fn:main}} inside it. Show this output: {{out:sync ready}}.",
+    "task": "Set {{v:line}} to {{s:\"sync ready\"}}. Define {{fn:main}} to print {{v:line}}. Add the main guard and call {{fn:main}} inside it. Show this output: {{out:sync ready}}.",
     "expected": "sync ready",
     "hint": "A small script is easier to read when it has one job. Do not split it into many files before you need them.",
     "require": {
-      "re": /^(?=[\s\S]*def main\s*\(\):[\s\S]*print\s*\(["']sync ready["']\))(?=[\s\S]*if\s+__name__\s*==\s*["']__main__["']\s*:[\s\S]*main\s*\(\))/,
+      "re": /def main[\s\S]*__main__[\s\S]*main\(\)/,
       "message": "Define main to print the fixed line, add the main guard, and call main inside it."
     }
   },

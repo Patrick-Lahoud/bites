@@ -93,3 +93,10 @@ Items below stay output-only because the current grader cannot check their logic
 | realdata | 15 | Free-choice lesson: the learner picks three of their own percent texts and writes the short sentence about the results. No input is fixed. | A choice of fixed percent texts. |
 | realdata | 24 | Free-choice challenge: the learner writes their own seven-row team CSV and chooses the team names and amounts. No input is fixed. | A choice of fixed team CSV text. |
 | realdata | 30 | Free-choice challenge: the learner writes their own order CSV, regions, dates and cutoff. No input is fixed. | A choice of fixed order CSV and cutoff date. |
+| scripts | 6 | Free-choice challenge: the learner picks their own program name, flags and values for the argv audit. No input is fixed. | A choice of fixed argv list. |
+| scripts | 18 | Free-choice challenge: the learner writes their own stdin lines, numbers and ok values. No input is fixed. | A choice of fixed stdin text. |
+| scripts | 21 | Free-choice lesson: the learner chooses the program name, target and default mode string, and the page only asks to print both modes in their own format. No input or output layout is fixed. | A choice of fixed parser values and print labels. |
+| scripts | 24 | Free-choice challenge: the learner picks their own program name, label and trial count for the argparse command. No input is fixed. | A choice of fixed argparse values. |
+| scripts | 25 | Free-choice lesson: the learner picks their own environment setting name and only prints the value without a fixed label or name. No input is fixed. | A choice of fixed setting name and print label. |
+| scripts | 30 | Free-choice challenge: the learner writes their own table rows, city names, folder and file name. No input is fixed. | A choice of fixed rows and path parts. |
+| scripts | 36 | Free-choice challenge: the learner writes their own CSV rows, cities, amounts and statuses for the command-line report. No input is fixed. | A choice of fixed CSV text. |

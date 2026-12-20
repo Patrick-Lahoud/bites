@@ -76190,6 +76190,233 @@ export const LOGIC_CASES = {
     "label": "new duplicate older and two kept"
    }
   ]
+ },
+ "scripts:1": {
+  "cases": [
+   {
+    "set": {
+     "label": "script name:",
+     "started": "work began",
+     "rows_line": "rows: 9"
+    },
+    "expect": "script name: __main__\nwork began\nrows: 9\n",
+    "label": "new label and fixed lines"
+   },
+   {
+    "set": {
+     "started": "started",
+     "rows_line": "rows: 2"
+    },
+    "expect": "run as: __main__\nstarted\nrows: 2\n",
+    "label": "different two printed lines"
+   }
+  ]
+ },
+ "scripts:2": {
+  "cases": [
+   {
+    "set": {
+     "first_line": "report ready",
+     "second_line": "items: 9"
+    },
+    "expect": "report ready\nitems: 9\n",
+    "label": "new message lines"
+   },
+   {
+    "set": {
+     "first_line": "build ready",
+     "second_line": "items: 2"
+    },
+    "expect": "build ready\nitems: 2\n",
+    "label": "another pair of lines"
+   }
+  ]
+ },
+ "scripts:3": {
+  "cases": [
+   {
+    "set": {
+     "main_line": "job ran",
+     "after_line": "guard passed"
+    },
+    "expect": "job ran\nguard passed\n",
+    "label": "new main and guard lines"
+   },
+   {
+    "set": {
+     "main_line": "start",
+     "after_line": "done"
+    },
+    "expect": "start\ndone\n",
+    "label": "short lines"
+   }
+  ]
+ },
+ "scripts:9": {
+  "cases": [
+   {
+    "set": {
+     "message": "import done",
+     "code": 0
+    },
+    "expect": "import done\nexit code: 0\n",
+    "label": "new message with success code"
+   },
+   {
+    "set": {
+     "message": "batch done",
+     "code": 2
+    },
+    "expect": "batch done\nexit code: 2\n",
+    "label": "different exit code"
+   }
+  ]
+ },
+ "scripts:10": {
+  "cases": [
+   {
+    "set": {
+     "message": "rows missing",
+     "code": 1
+    },
+    "expect": "rows missing\nexit code: 1\n",
+    "label": "new failure message"
+   },
+   {
+    "set": {
+     "message": "file missing",
+     "code": 3
+    },
+    "expect": "file missing\nexit code: 3\n",
+    "label": "different failure code"
+   }
+  ]
+ },
+ "scripts:16": {
+  "cases": [
+   {
+    "set": {
+     "progress": "progress: 7 rows",
+     "result": "result: 7 rows"
+    },
+    "expect": "result: 7 rows\nstderr: progress: 7 rows\n",
+    "label": "new row counts"
+   },
+   {
+    "set": {
+     "progress": "step 1",
+     "result": "done"
+    },
+    "expect": "done\nstderr: step 1\n",
+    "label": "different progress and result"
+   }
+  ]
+ },
+ "scripts:23": {
+  "cases": [
+   {
+    "set": {
+     "prog": "review.py",
+     "source_help": "file to review",
+     "brief_help": "brief report"
+    },
+    "expect": "usage: review.py [-h] [--brief] source\npositional arguments:\n  source      file to review\noptions:\n  -h, --help  show this help message and exit\n  --brief     brief report\n",
+    "label": "new program and help texts"
+   },
+   {
+    "set": {
+     "source_help": "input path",
+     "brief_help": "quick mode"
+    },
+    "expect": "usage: inspect.py [-h] [--brief] source\npositional arguments:\n  source      input path\noptions:\n  -h, --help  show this help message and exit\n  --brief     quick mode\n",
+    "label": "new argument help only"
+   }
+  ]
+ },
+ "scripts:29": {
+  "cases": [
+   {
+    "set": {
+     "folder_parts": [
+      "archive",
+      "2026",
+      "november"
+     ],
+     "file_name": "notes.txt"
+    },
+    "expect": "folder: archive/2026/november\npath: archive/2026/november/notes.txt\n",
+    "label": "new folder parts and file"
+   },
+   {
+    "set": {
+     "folder_parts": [
+      "data",
+      "2024"
+     ],
+     "file_name": "report.csv"
+    },
+    "expect": "folder: data/2024\npath: data/2024/report.csv\n",
+    "label": "shorter folder path"
+   }
+  ]
+ },
+ "scripts:31": {
+  "cases": [
+   {
+    "set": {
+     "base_name": "data",
+     "year": "2026",
+     "file_name": "summary.csv"
+    },
+    "expect": "path: data/2026/summary.csv\nparent: data/2026\nname: summary.csv\n",
+    "label": "new base, year and file"
+   },
+   {
+    "set": {
+     "base_name": "docs",
+     "year": "2024",
+     "file_name": "readme.txt"
+    },
+    "expect": "path: docs/2024/readme.txt\nparent: docs/2024\nname: readme.txt\n",
+    "label": "another path"
+   }
+  ]
+ },
+ "scripts:32": {
+  "cases": [
+   {
+    "set": {
+     "path_text": "data/2026/daily.txt"
+    },
+    "expect": "name: daily.txt\nsuffix: .txt\nstem: daily\nparts: ('data', '2026', 'daily.txt')\n",
+    "label": "different folder and extension"
+   },
+   {
+    "set": {
+     "path_text": "one/two/three.tar.gz"
+    },
+    "expect": "name: three.tar.gz\nsuffix: .gz\nstem: three.tar\nparts: ('one', 'two', 'three.tar.gz')\n",
+    "label": "multiple suffixes"
+   }
+  ]
+ },
+ "scripts:37": {
+  "cases": [
+   {
+    "set": {
+     "line": "backup done"
+    },
+    "expect": "backup done\n",
+    "label": "different script line"
+   },
+   {
+    "set": {
+     "line": "sync complete"
+    },
+    "expect": "sync complete\n",
+    "label": "another script line"
+   }
+  ]
  }
 };
 
