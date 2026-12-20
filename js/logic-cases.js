@@ -19001,6 +19001,285 @@ export const LOGIC_CASES = {
    }
   ]
  },
+ "files:5": {
+  "cases": [
+   {
+    "set": {
+     "first": "gate 9",
+     "second": "seat 2"
+    },
+    "expect": "gate 9\nseat 2",
+    "label": "first = \"gate 9\" and second = \"seat 2\""
+   },
+   {
+    "set": {
+     "first": "row 1",
+     "second": "row 8"
+    },
+    "expect": "row 1\nrow 8",
+    "label": "first = \"row 1\" and second = \"row 8\""
+   }
+  ]
+ },
+ "files:10": {
+  "cases": [
+   {
+    "set": {
+     "names": [
+      "ana",
+      "bo",
+      "cy"
+     ],
+     "scores": [
+      1,
+      2,
+      3
+     ]
+    },
+    "expect": "3\ntotal: 6",
+    "label": "names = [ana, bo, cy] and scores = [1, 2, 3]"
+   },
+   {
+    "set": {
+     "names": [
+      "x",
+      "y",
+      "z"
+     ],
+     "scores": [
+      10,
+      20,
+      30
+     ]
+    },
+    "expect": "3\ntotal: 60",
+    "label": "names = [x, y, z] and scores = [10, 20, 30]"
+   }
+  ]
+ },
+ "files:15": {
+  "cases": [
+   {
+    "set": {
+     "draft": "oak",
+     "final": "ash"
+    },
+    "expect": "> oak\n> ash",
+    "label": "draft = \"oak\" and final = \"ash\""
+   },
+   {
+    "set": {
+     "draft": "first",
+     "final": "last"
+    },
+    "expect": "> first\n> last",
+    "label": "draft = \"first\" and final = \"last\""
+   }
+  ]
+ },
+ "files:20": {
+  "cases": [
+   {
+    "set": {
+     "folder": "farm",
+     "name": "notes.txt",
+     "lines": [
+      "x",
+      "y"
+     ],
+     "missing": "gone.txt"
+    },
+    "expect": "farm/notes.txt\n2\nmissing file gone.txt",
+    "label": "folder = \"farm\", name = \"notes.txt\", two lines and missing = \"gone.txt\""
+   },
+   {
+    "set": {
+     "folder": "shed",
+     "name": "a.txt",
+     "lines": [
+      "q"
+     ],
+     "missing": "none.txt"
+    },
+    "expect": "shed/a.txt\n1\nmissing file none.txt",
+    "label": "folder = \"shed\", name = \"a.txt\", one line and missing = \"none.txt\""
+   }
+  ]
+ },
+ "files:21": {
+  "cases": [
+   {
+    "set": {
+     "first": "one two three",
+     "second": "four five",
+     "label": "count:"
+    },
+    "expect": "count: 5",
+    "label": "first = \"one two three\", second = \"four five\" and label = \"count:\""
+   },
+   {
+    "set": {
+     "first": "a b",
+     "second": "c d e f",
+     "label": "total:"
+    },
+    "expect": "total: 6",
+    "label": "first = \"a b\", second = \"c d e f\" and label = \"total:\""
+   }
+  ]
+ },
+ "files:22": {
+  "cases": [
+   {
+    "set": {
+     "foods": [
+      "oak",
+      "ash"
+     ]
+    },
+    "expect": "oak\nash",
+    "label": "foods = [\"oak\", \"ash\"]"
+   },
+   {
+    "set": {
+     "foods": [
+      "mint"
+     ]
+    },
+    "expect": "mint",
+    "label": "foods = [\"mint\"]"
+   }
+  ]
+ },
+ "files:25": {
+  "cases": [
+   {
+    "set": {
+     "trees": [
+      "pear",
+      "fig"
+     ]
+    },
+    "expect": "2\nfirst: pear",
+    "label": "trees = [\"pear\", \"fig\"]"
+   },
+   {
+    "set": {
+     "trees": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ]
+    },
+    "expect": "4\nfirst: a",
+    "label": "trees = [\"a\", \"b\", \"c\", \"d\"]"
+   }
+  ]
+ },
+ "files:30": {
+  "cases": [
+   {
+    "set": {
+     "items": [
+      "oak",
+      "ash"
+     ],
+     "counts": [
+      5,
+      1
+     ]
+    },
+    "expect": "oak 5\nash 1\ntotal: 6",
+    "label": "items = [oak, ash] and counts = [5, 1]"
+   },
+   {
+    "set": {
+     "items": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ],
+     "counts": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "expect": "a 1\nb 2\nc 3\nd 4\ntotal: 10",
+    "label": "items = [a, b, c, d] and counts = [1, 2, 3, 4]"
+   }
+  ]
+ },
+ "files:35": {
+  "cases": [
+   {
+    "set": {
+     "grade": {
+      "owner": "leo",
+      "scores": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    "expect": "owner: leo\nsum: 6",
+    "label": "grade with owner leo and scores [1, 2, 3]"
+   },
+   {
+    "set": {
+     "grade": {
+      "owner": "kai",
+      "scores": [
+       10,
+       20
+      ]
+     }
+    },
+    "expect": "owner: kai\nsum: 30",
+    "label": "grade with owner kai and scores [10, 20]"
+   }
+  ]
+ },
+ "files:40": {
+  "cases": [
+   {
+    "set": {
+     "items": [
+      "oak",
+      "ash",
+      "elm",
+      "fig"
+     ],
+     "counts": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "expect": "oak 1\nash 2\nelm 3\nfig 4\nnames: 4\ntotal: 10",
+    "label": "items = [oak, ash, elm, fig] and counts = [1, 2, 3, 4]"
+   },
+   {
+    "set": {
+     "items": [
+      "a",
+      "b"
+     ],
+     "counts": [
+      5,
+      6
+     ]
+    },
+    "expect": "a 5\nb 6\nnames: 2\ntotal: 11",
+    "label": "items = [a, b] and counts = [5, 6]"
+   }
+  ]
+ },
  "filesjson:37": {
   "cases": [
    {

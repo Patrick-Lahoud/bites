@@ -127,13 +127,13 @@ export const FILES_ITEMS = [
     "kind": "challenge",
     "title": "gate and seat ticket",
     "intro": "No new words. Write your own two lines inside one with block.",
-    "task": "Use one with block to write two lines of your choice to {{s:\"ticket.txt\"}}, like a gate line and a seat line. Read the file and print both lines. Pick your own two short lines.",
-    "expected": "",
+    "task": "Set {{v:first}} = {{s:\"gate 4\"}} and {{v:second}} = {{s:\"seat 7\"}}. Use one with block to write {{v:first}} and {{v:second}} on separate lines to {{s:\"ticket.txt\"}}. Read the file and print both lines.",
+    "expected": "gate 4\nseat 7",
     "require": {
-      "re": /(?=[\s\S]*with\s+open\s*\()(?=[\s\S]*["']w["'])(?=[\s\S]*\.write\s*\()(?=[\s\S]*\.read\s*\(\s*\))(?=[\s\S]*print\s*\()/,
-      "message": "Write both lines inside one with open(...) block in write mode."
+      "re": /(?=[\s\S]*\bfirst\s*=\s*["']gate 4["'])(?=[\s\S]*\bsecond\s*=\s*["']seat 7["'])(?=[\s\S]*with\s+open\s*\([^)]*["']ticket\.txt["'][^)]*["']w["'])(?=[\s\S]*\.write\s*\()(?=[\s\S]*\.read\s*\(\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Set first and second, write both lines inside one with open(ticket.txt, w) block, then read the file and print it."
     },
-    "open": true
+    "hint": "Open ticket.txt with \"w\", write first + \"\\n\" and second + \"\\n\", then open it again and print(f.read())."
   },
   {
     "id": 6,
@@ -256,13 +256,13 @@ export const FILES_ITEMS = [
     "kind": "challenge",
     "title": "three trip scores",
     "intro": "No new words. Read your own three name-and-number lines and add them.",
-    "task": "Write {{s:\"trips.txt\"}} with three lines of your own. Each line must be a name word and a whole number, like {{s:\"nia 4\"}}. Read them with {{fn:readlines}}, print the line count, then add all three numbers with {{fn:int}} and print the total after {{s:\"total\"}}. Pick your own names and numbers.",
-    "expected": "",
+    "task": "Set {{v:names}} = [{{s:\"nia\"}}, {{s:\"leo\"}}, {{s:\"kai\"}}] and {{v:scores}} = [{{n:4}}, {{n:6}}, {{n:5}}]. Write {{s:\"trips.txt\"}} with one line for each pair, name and number. Read them with readlines, print the line count, then add all the numbers with int and print the total after {{s:\"total:\"}}.",
+    "expected": "3\ntotal: 15",
     "require": {
-      "re": /(?=[\s\S]*open\s*\([^)]*["']trips\.txt["'])(?=[\s\S]*\.readlines\s*\(\s*\))(?=[\s\S]*\bint\s*\()/,
-      "message": "Use readlines() to read all three lines, then add the numbers with int()."
+      "re": /(?=[\s\S]*\bnames\s*=\s*\[)(?=[\s\S]*\bscores\s*=\s*\[)(?=[\s\S]*open\s*\([^)]*["']trips\.txt["'])(?=[\s\S]*\.readlines\s*\(\s*\))(?=[\s\S]*\bint\s*\()(?=[\s\S]*total:)(?=[\s\S]*print\s*\()/,
+      "message": "Set names and scores, write trips.txt, use readlines() and int(), then print the line count and total:."
     },
-    "open": true
+    "hint": "Write each name and score as a line, read with readlines, print len(lines), then add int of the number in each line and print total:."
   },
   {
     "id": 11,
@@ -385,13 +385,13 @@ export const FILES_ITEMS = [
     "kind": "challenge",
     "title": "draft then final note",
     "intro": "No new words. Write your own draft, append your own final line.",
-    "task": "Write your own draft word and a newline to {{s:\"notes.txt\"}} with mode {{s:\"w\"}}. Then open it with mode {{s:\"a\"}} and add your own final word and a newline. Read both lines with {{fn:readlines}} and print each line after {{s:\"> \"}}. Pick your own two words.",
-    "expected": "",
+    "task": "Set {{v:draft}} = {{s:\"moss\"}} and {{v:final}} = {{s:\"fern\"}}. Write {{v:draft}} and a newline to {{s:\"notes.txt\"}} with mode {{s:\"w\"}}. Then open it with mode {{s:\"a\"}} and add {{v:final}} and a newline. Read both lines with readlines and print each line after {{s:\"> \"}}.",
+    "expected": "> moss\n> fern",
     "require": {
-      "re": /(?=[\s\S]*open\s*\([^)]*["']w["'])(?=[\s\S]*open\s*\([^)]*["']a["'])(?=[\s\S]*readlines\s*\(\s*\))/,
-      "message": "Open with mode \"w\" first, then mode \"a\", and read the lines with readlines()."
+      "re": /(?=[\s\S]*\bdraft\s*=\s*["']moss["'])(?=[\s\S]*\bfinal\s*=\s*["']fern["'])(?=[\s\S]*open\s*\([^)]*["']notes\.txt["'][^)]*["']w["'])(?=[\s\S]*open\s*\([^)]*["']notes\.txt["'][^)]*["']a["'])(?=[\s\S]*readlines\s*\(\s*\))(?=[\s\S]*["']>["'])(?=[\s\S]*print\s*\()/,
+      "message": "Set draft and final, open notes.txt with mode \"w\" then \"a\", read with readlines(), and print each line after \"> \"."
     },
-    "open": true
+    "hint": "Open notes.txt with \"w\" and write draft plus a newline, open it with \"a\" and write final plus a newline, then readlines and print(\">\", line.strip())."
   },
   {
     "id": 16,
@@ -514,13 +514,13 @@ export const FILES_ITEMS = [
     "kind": "challenge",
     "title": "field folder report",
     "intro": "No new words. Your own folder and lines, with a missing-file catch.",
-    "task": "Import {{v:os}}. Make a folder of your choice and build the path to a text file inside it with {{fn:os.path.join}}. Write three lines of your own. Print the path and the line count. Then try to read a missing file in that folder; catch {{v:FileNotFoundError}} and print {{s:\"missing file\"}} with the missing file name. Pick your own folder, file and lines.",
-    "expected": "",
+    "task": "Import {{v:os}}. Set {{v:folder}} = {{s:\"field\"}}, {{v:name}} = {{s:\"log.txt\"}}, {{v:lines}} = [{{s:\"a\"}}, {{s:\"b\"}}, {{s:\"c\"}}], and {{v:missing}} = {{s:\"lost.txt\"}}. Make the folder, build the path to the file inside it with os.path.join, and write the three lines. Print the path and the line count. Then try to read the missing file in that folder; catch FileNotFoundError and print {{s:\"missing file\"}} with the missing file name.",
+    "expected": "field/log.txt\n3\nmissing file lost.txt",
     "require": {
-      "re": /(?=[\s\S]*os\.makedirs\s*\()(?=[\s\S]*os\.path\.join\s*\()(?=[\s\S]*FileNotFoundError)/,
-      "message": "Use os.makedirs and os.path.join, then catch FileNotFoundError for the missing file."
+      "re": /(?=[\s\S]*\bos\b)(?=[\s\S]*\bfolder\s*=\s*["']field["'])(?=[\s\S]*\bname\s*=\s*["']log\.txt["'])(?=[\s\S]*\blines\s*=\s*\[)(?=[\s\S]*\bmissing\s*=\s*["']lost\.txt["'])(?=[\s\S]*os\.makedirs\s*\()(?=[\s\S]*os\.path\.join\s*\()(?=[\s\S]*FileNotFoundError)(?=[\s\S]*missing file)(?=[\s\S]*print\s*\()/,
+      "message": "Set folder, name, lines and missing, use os.makedirs and os.path.join, then catch FileNotFoundError for the missing file."
     },
-    "open": true
+    "hint": "Use os.makedirs, os.path.join and open to write the lines, print the path and count, then catch FileNotFoundError when reading the missing path."
   },
   {
     "id": 21,
@@ -543,15 +543,14 @@ export const FILES_ITEMS = [
       "output": "4 words\n  parsnip\n  3\n  shallot\n  5",
       "tip": "split() drops the empty pieces that a double space would make."
     },
-    "task": "Write your own two short lines of words to {{s:\"words.txt\"}}. Read the file, split the text into words with {{fn:split}}, and print the word count with a short label of your choice.",
-    "expected": "",
+    "task": "Set {{v:first}} = {{s:\"red fox\"}}, {{v:second}} = {{s:\"blue jay\"}}, and {{v:label}} = {{s:\"words:\"}}. Write {{v:first}} and {{v:second}} on two lines to {{s:\"words.txt\"}}. Read the file, split the text into words with split, and print {{v:label}} with the word count.",
+    "expected": "words: 4",
     "require": {
-      "re": /(?=[\s\S]*open\s*\([^)]*["']words\.txt["'])(?=[\s\S]*\.write\s*\()(?=[\s\S]*\.read\s*\(\s*\))(?=[\s\S]*\.split\s*\(\s*\))(?=[\s\S]*len\s*\()(?=[\s\S]*print\s*\()/,
-      "message": "Write two lines to words.txt, read them back, split the text and print the word count."
+      "re": /(?=[\s\S]*\bfirst\s*=\s*["']red fox["'])(?=[\s\S]*\bsecond\s*=\s*["']blue jay["'])(?=[\s\S]*\blabel\s*=\s*["']words:["'])(?=[\s\S]*open\s*\([^)]*["']words\.txt["'])(?=[\s\S]*\.write\s*\()(?=[\s\S]*\.read\s*\(\s*\))(?=[\s\S]*\.split\s*\(\s*\))(?=[\s\S]*len\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Set first, second and label, write words.txt, read it, split the text, and print the label with len()."
     },
-    "hint": "Pick any words you like. Write two lines, then print len(text.split()).",
-    "intro": "Put your own words in a file and count them.",
-    "open": true
+    "hint": "Write both lines to words.txt, read the text, then print(label, len(text.split())).",
+    "intro": "Put your own words in a file and count them."
   },
   {
     "id": 22,
@@ -574,14 +573,13 @@ export const FILES_ITEMS = [
       "output": "wrote 3 names\ncelery\npepper\nchips",
       "tip": "A file holds text only. Numbers need str() first."
     },
-    "task": "Write a few foods you like to {{s:\"foods.txt\"}}, one per line, using a loop. Print the file at the end.",
-    "expected": "",
+    "task": "Set {{v:foods}} = [{{s:\"pea\"}}, {{s:\"corn\"}}, {{s:\"beet\"}}]. Write {{v:foods}} to {{s:\"foods.txt\"}}, one item per line, using a loop. Print the file at the end.",
+    "expected": "pea\ncorn\nbeet",
     "require": {
-      "re": /(?=[\s\S]*with\s+open\s*\()(?=[\s\S]*\.write\s*\()(?=[\s\S]*for\s+\w+\s+in\s+\w+\s*:)(?=[\s\S]*print\s*\()/,
-      "message": "Use a with open(...) block and a for loop, then print the file."
+      "re": /(?=[\s\S]*\bfoods\s*=\s*\[)(?=[\s\S]*with\s+open\s*\([^)]*["']foods\.txt["'])(?=[\s\S]*\.write\s*\()(?=[\s\S]*for\s+\w+\s+in\s+foods\s*:)(?=[\s\S]*print\s*\()/,
+      "message": "Set foods, use with open(foods.txt, w), loop over foods to write each with a newline, then print the file."
     },
-    "hint": "Make a list of foods, loop over it, write each with a newline inside with open(\"foods.txt\", \"w\") as f:, then print the file.",
-    "open": true
+    "hint": "Open foods.txt with \"w\", loop over foods and write food + \"\\n\", then print(open(\"foods.txt\").read())."
   },
   {
     "id": 23,
@@ -646,13 +644,13 @@ export const FILES_ITEMS = [
     "kind": "challenge",
     "title": "tree list round trip",
     "intro": "No new words. Turn your own word list into lines and back.",
-    "task": "Make a list called {{v:trees}} with at least three words of your choice. Join them with newlines using {{fn:join}}, write the text to {{s:\"trees.txt\"}}, read it back into a list with {{fn:splitlines}}, and print the count then the first name after the label {{s:\"first:\"}}. Pick your own tree names.",
-    "expected": "",
+    "task": "Set {{v:trees}} = [{{s:\"oak\"}}, {{s:\"ash\"}}, {{s:\"elm\"}}]. Join them with newlines using join, write the text to {{s:\"trees.txt\"}}, read it back into a list with splitlines, and print the count then the first name after {{s:\"first:\"}}.",
+    "expected": "3\nfirst: oak",
     "require": {
-      "re": /(?=[\s\S]*\btrees\b)(?=[\s\S]*\.join\s*\()(?=[\s\S]*open\s*\([^)]*["']w["'])(?=[\s\S]*\.write\s*\()(?=[\s\S]*splitlines\s*\(\s*\))/,
-      "message": "Use join with newlines and splitlines() to read the names back."
+      "re": /(?=[\s\S]*\btrees\s*=\s*\[)(?=[\s\S]*\.join\s*\([^)]*\btrees\b)(?=[\s\S]*open\s*\([^)]*["']trees\.txt["'][^)]*["']w["'])(?=[\s\S]*\.write\s*\()(?=[\s\S]*\.splitlines\s*\(\s*\))(?=[\s\S]*first:)(?=[\s\S]*print\s*\()/,
+      "message": "Set trees, join with newlines, write trees.txt, read with splitlines(), and print the count and first:."
     },
-    "open": true
+    "hint": "Use \"\\n\".join(trees), write it, read it back with splitlines(), then print len and first:."
   },
   {
     "id": 26,
@@ -775,13 +773,13 @@ export const FILES_ITEMS = [
     "kind": "challenge",
     "title": "herb stock csv",
     "intro": "No new words. Write and read back your own little CSV stock.",
-    "task": "Write {{s:\"herbs.csv\"}} with {{fn:csv.writer}}: the header {{s:\"item,count\"}}, then at least three rows of your own item words and whole-number counts. Read it back with {{fn:csv.DictReader}}, print each item and count, then print the total count after {{s:\"total:\"}}. Pick your own items and numbers.",
-    "expected": "",
+    "task": "Set {{v:items}} = [{{s:\"mint\"}}, {{s:\"sage\"}}, {{s:\"dill\"}}] and {{v:counts}} = [{{n:2}}, {{n:4}}, {{n:3}}]. Write {{s:\"herbs.csv\"}} with csv.writer: the header {{s:\"item,count\"}}, then one row per item and count. Read it back with csv.DictReader, print each item and count, then print the total count after {{s:\"total:\"}}.",
+    "expected": "mint 2\nsage 4\ndill 3\ntotal: 9",
     "require": {
-      "re": /(?=[\s\S]*csv\.writer)(?=[\s\S]*DictReader)/,
-      "message": "Use csv.writer for the rows and csv.DictReader to read them back."
+      "re": /(?=[\s\S]*\bitems\s*=\s*\[)(?=[\s\S]*\bcounts\s*=\s*\[)(?=[\s\S]*csv\.writer)(?=[\s\S]*DictReader)(?=[\s\S]*total:)(?=[\s\S]*print\s*\()/,
+      "message": "Set items and counts, use csv.writer for the rows and csv.DictReader to read them back, and print the total: line."
     },
-    "open": true
+    "hint": "Write the header and one row for each item and count with csv.writer, read with csv.DictReader, print each row, then print total:."
   },
   {
     "id": 31,
@@ -904,13 +902,13 @@ export const FILES_ITEMS = [
     "kind": "challenge",
     "title": "save owner scores",
     "intro": "No new words. Save your own name and score list, load them back.",
-    "task": "Save a dictionary {{v:grade}} with {{s:\"owner\"}} set to your own name and {{s:\"scores\"}} set to a list of at least three numbers of your choice to {{s:\"grade.json\"}} with {{fn:json.dump}}. Load it back, print the owner name after {{s:\"owner:\"}}, then print the sum of the scores after {{s:\"sum:\"}}. Pick your own name and numbers.",
-    "expected": "",
+    "task": "Set {{v:grade}} = {\"owner\": {{s:\"nia\"}}, \"scores\": [{{n:4}}, {{n:6}}, {{n:5}}]}. Save {{v:grade}} to {{s:\"grade.json\"}} with json.dump. Load it back, print the owner name after {{s:\"owner:\"}}, then print the sum of the scores after {{s:\"sum:\"}}.",
+    "expected": "owner: nia\nsum: 15",
     "require": {
-      "re": /(?=[\s\S]*json\.dump\s*\()(?=[\s\S]*json\.load\s*\()/,
-      "message": "Save the dictionary with json.dump and read it back with json.load."
+      "re": /(?=[\s\S]*\bgrade\s*=\s*\{)(?=[\s\S]*json\.dump\s*\()(?=[\s\S]*json\.load\s*\()(?=[\s\S]*owner:)(?=[\s\S]*sum:)(?=[\s\S]*print\s*\()/,
+      "message": "Set grade, save it with json.dump, read it back with json.load, and print owner: and sum:."
     },
-    "open": true
+    "hint": "Save grade with json.dump, load it with json.load, then print owner: and sum: from the loaded data."
   },
   {
     "id": 36,
@@ -1033,12 +1031,12 @@ export const FILES_ITEMS = [
     "kind": "exit",
     "title": "parcel folder stock",
     "intro": "One files task. Your own folder CSV and JSON round trip.",
-    "task": "Build the folder {{s:\"parcel\"}} and the path {{s:\"parcel/items.csv\"}} with {{fn:os.makedirs}} and {{fn:os.path.join}}. Write the header {{s:\"item,count\"}} and at least three rows of your own item words and whole-number counts with {{fn:csv.writer}}. Read them with {{fn:csv.DictReader}} and print each item and count. Save the item names to {{s:\"parcel/items.json\"}} with {{fn:json.dump}}, load them back with {{fn:json.load}}, then print the name count after {{s:\"names:\"}} and the total count after {{s:\"total:\"}}. Pick your own items and counts.",
-    "expected": "",
+    "task": "Set {{v:items}} = [{{s:\"soap\"}}, {{s:\"glue\"}}, {{s:\"tape\"}}] and {{v:counts}} = [{{n:5}}, {{n:2}}, {{n:4}}]. Build the folder {{s:\"parcel\"}} and the path {{s:\"parcel/items.csv\"}} with os.makedirs and os.path.join. Write the header {{s:\"item,count\"}} and one row per item and count with csv.writer. Read them with csv.DictReader and print each item and count. Save the item names to {{s:\"parcel/items.json\"}} with json.dump, load them back with json.load, then print the name count after {{s:\"names:\"}} and the total count after {{s:\"total:\"}}.",
+    "expected": "soap 5\nglue 2\ntape 4\nnames: 3\ntotal: 11",
     "require": {
-      "re": /(?=[\s\S]*csv\.writer)(?=[\s\S]*csv\.DictReader)(?=[\s\S]*json\.dump\s*\()(?=[\s\S]*json\.load\s*\()/,
-      "message": "Use csv.writer and csv.DictReader for the rows, then json.dump and json.load for the names."
+      "re": /(?=[\s\S]*\bitems\s*=\s*\[)(?=[\s\S]*\bcounts\s*=\s*\[)(?=[\s\S]*os\.makedirs\s*\()(?=[\s\S]*os\.path\.join\s*\()(?=[\s\S]*csv\.writer)(?=[\s\S]*DictReader)(?=[\s\S]*json\.dump\s*\()(?=[\s\S]*json\.load\s*\()(?=[\s\S]*names:)(?=[\s\S]*total:)(?=[\s\S]*print\s*\()/,
+      "message": "Use os.makedirs and os.path.join, csv.writer and csv.DictReader for the rows, then json.dump and json.load for the names, and print names: and total:."
     },
-    "open": true
+    "hint": "Use os.makedirs and os.path.join, csv.writer and csv.DictReader for the rows, json.dump and json.load for the item names, then print names: and total:."
   }
 ];
