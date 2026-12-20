@@ -669,10 +669,10 @@ export const ERRORS_ITEMS = [
       "output": "FileNotFoundError: missing/data.txt\nfix -> check the path first",
       "tip": "The path is relative to where the program runs, not to where the file was written."
     },
-    "task": "Try to open {{s:\"notes.txt\"}}. When the file is not there, print {{out:no notes file}}.",
+    "task": "Set {{v:missing_file}} to {{s:\"notes.txt\"}} and {{v:reply}} to {{s:\"no notes file\"}}. Try to open {{v:missing_file}}. When the file is not there, print {{v:reply}}.",
     "expected": "no notes file",
     "require": {
-      "re": /(?=[\s\S]*open\s*\(\s*["']notes\.txt["']\s*\))(?=[\s\S]*except\s+FileNotFoundError)(?=[\s\S]*print\s*\()/,
+      "re": /(?=[\s\S]*open\s*\(\s*missing_file\s*\))(?=[\s\S]*except\s+FileNotFoundError)(?=[\s\S]*print\s*\()/,
       "message": "Catch the error with except FileNotFoundError."
     },
     "hint": "try: handle = open(\"notes.txt\") except FileNotFoundError: print(\"no notes file\")."

@@ -94006,6 +94006,26 @@ export const LOGIC_CASES = {
     "label": "other error name changes output"
    }
   ]
+ },
+ "errors:26": {
+  "cases": [
+   {
+    "set": {
+     "missing_file": "missing.csv",
+     "reply": "no file here"
+    },
+    "expect": "no file here\n",
+    "label": "new missing file still prints the reply"
+   },
+   {
+    "set": {
+     "missing_file": "diary.txt",
+     "reply": "file missing"
+    },
+    "expect": "file missing\n",
+    "label": "new file and reply change output"
+   }
+  ]
  }
 };
 
