@@ -81064,6 +81064,1414 @@ export const LOGIC_CASES = {
     "label": "other scores change validation pick"
    }
   ]
+ },
+ "projects-eleven:1": {
+  "cases": [
+   {
+    "set": {
+     "briefing": [
+      {
+       "order": "C01",
+       "city": "York",
+       "units": 2,
+       "price": 4
+      },
+      {
+       "order": "C02",
+       "city": "Bath",
+       "units": 1,
+       "price": 6
+      },
+      {
+       "order": "C03",
+       "city": "York",
+       "units": 3,
+       "price": 2
+      }
+     ]
+    },
+    "expect": "rows: 3\ncolumns: ['order', 'city', 'units', 'price']\nfirst order: C01\n",
+    "label": "three orders change count and first code"
+   },
+   {
+    "set": {
+     "briefing": [
+      {
+       "order": "Z9",
+       "city": "Hull",
+       "units": 5,
+       "price": 1.5
+      },
+      {
+       "order": "Z8",
+       "city": "Ely",
+       "units": 2,
+       "price": 3
+      }
+     ]
+    },
+    "expect": "rows: 2\ncolumns: ['order', 'city', 'units', 'price']\nfirst order: Z9\n",
+    "label": "new first order code"
+   }
+  ]
+ },
+ "projects-eleven:2": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      {
+       "order": "D01",
+       "city": "York",
+       "units": 2,
+       "price": 4
+      },
+      {
+       "order": "D02",
+       "city": "Leeds",
+       "units": 3,
+       "price": 5
+      },
+      {
+       "order": "D03",
+       "city": "York",
+       "units": 1,
+       "price": 8
+      }
+     ]
+    },
+    "expect": "loaded: 3\nfirst city: York\ncaught: units must be positive\n",
+    "label": "three valid rows change count and city"
+   },
+   {
+    "set": {
+     "rows": [
+      {
+       "order": "E1",
+       "city": "Bath",
+       "units": 4,
+       "price": 2
+      },
+      {
+       "order": "E2",
+       "city": "Hull",
+       "units": 1,
+       "price": 9
+      }
+     ]
+    },
+    "expect": "loaded: 2\nfirst city: Bath\ncaught: units must be positive\n",
+    "label": "two rows change first city"
+   }
+  ]
+ },
+ "projects-eleven:3": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      {
+       "order": "C01",
+       "city": "York",
+       "units": 1,
+       "price": 3
+      },
+      {
+       "order": "C02",
+       "city": "Bath",
+       "units": 4,
+       "price": 2
+      },
+      {
+       "order": "C03",
+       "city": "York",
+       "units": 2,
+       "price": 5
+      }
+     ]
+    },
+    "expect": "city counts: {'Bath': 1, 'York': 2}\ntotal units: 7\ntotal money: 21\nhighest line: 10\n",
+    "label": "new orders change counts and totals"
+   },
+   {
+    "set": {
+     "rows": [
+      {
+       "order": "C01",
+       "city": "Hull",
+       "units": 3,
+       "price": 7
+      },
+      {
+       "order": "C02",
+       "city": "Ely",
+       "units": 2,
+       "price": 1.5
+      }
+     ]
+    },
+    "expect": "city counts: {'Ely': 1, 'Hull': 1}\ntotal units: 5\ntotal money: 24.0\nhighest line: 21\n",
+    "label": "two orders change highest line"
+   }
+  ]
+ },
+ "projects-eleven:6": {
+  "cases": [
+   {
+    "set": {
+     "deck": [
+      {
+       "side": "order",
+       "row": 1
+      },
+      {
+       "side": "customer",
+       "row": 0
+      },
+      {
+       "side": "order",
+       "row": 2
+      },
+      {
+       "side": "customer",
+       "row": 3
+      },
+      {
+       "side": "order",
+       "row": 3
+      }
+     ]
+    },
+    "expect": "orders: 4\ncustomers: 4\ndeck: 5\nfirst card: order 1\nlast card: order 3\n",
+    "label": "five cards change size and ends"
+   },
+   {
+    "set": {
+     "deck": [
+      {
+       "side": "customer",
+       "row": 1
+      },
+      {
+       "side": "order",
+       "row": 0
+      },
+      {
+       "side": "order",
+       "row": 1
+      },
+      {
+       "side": "customer",
+       "row": 2
+      }
+     ]
+    },
+    "expect": "orders: 4\ncustomers: 4\ndeck: 4\nfirst card: customer 1\nlast card: customer 2\n",
+    "label": "four cards change first and last card"
+   }
+  ]
+ },
+ "projects-eleven:7": {
+  "cases": [
+   {
+    "set": {
+     "orders": [
+      {
+       "order": "B01",
+       "customer": "k1",
+       "units": 3
+      },
+      {
+       "order": "B02",
+       "customer": "k2",
+       "units": 2
+      },
+      {
+       "order": "B03",
+       "customer": "k2",
+       "units": 4
+      },
+      {
+       "order": "B04",
+       "customer": "k9",
+       "units": 1
+      }
+     ]
+    },
+    "expect": "pick: (4, 7)\ncards: B03 and k3\njoined city: Chichester\nmatch: False\n",
+    "label": "new order customer changes join"
+   },
+   {
+    "set": {
+     "customers": [
+      {
+       "customer": "k1",
+       "city": "Bath",
+       "tier": "gold"
+      },
+      {
+       "customer": "k2",
+       "city": "Chichester",
+       "tier": "silver"
+      },
+      {
+       "customer": "k3",
+       "city": "York",
+       "tier": "gold"
+      },
+      {
+       "customer": "k4",
+       "city": "Bath",
+       "tier": "silver"
+      }
+     ]
+    },
+    "expect": "pick: (4, 7)\ncards: B03 and k3\njoined city: York\nmatch: True\n",
+    "label": "new city changes joined city"
+   }
+  ]
+ },
+ "projects-eleven:8": {
+  "cases": [
+   {
+    "set": {
+     "orders": [
+      {
+       "order": "B01",
+       "customer": "k1",
+       "units": 3
+      },
+      {
+       "order": "B02",
+       "customer": "k8",
+       "units": 2
+      },
+      {
+       "order": "B03",
+       "customer": "k3",
+       "units": 4
+      },
+      {
+       "order": "B04",
+       "customer": "k9",
+       "units": 1
+      }
+     ]
+    },
+    "expect": "order misses: 2 ['B02', 'B04']\ncustomer misses: 2 ['k2', 'k4']\n",
+    "label": "extra order miss changes lists"
+   },
+   {
+    "set": {
+     "customers": [
+      {
+       "customer": "k1",
+       "city": "Bath",
+       "tier": "gold"
+      },
+      {
+       "customer": "k2",
+       "city": "Chichester",
+       "tier": "silver"
+      },
+      {
+       "customer": "k5",
+       "city": "Hull",
+       "tier": "gold"
+      }
+     ]
+    },
+    "expect": "order misses: 2 ['B03', 'B04']\ncustomer misses: 1 ['k5']\n",
+    "label": "missing customer changes misses"
+   }
+  ]
+ },
+ "projects-eleven:9": {
+  "cases": [
+   {
+    "set": {
+     "picks": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       4,
+       7
+      ]
+     ]
+    },
+    "expect": "pick [0, 3]: B01 + k1 -> match in Derby\npick [1, 2]: k2 + B02 -> match in Winchester\npick [4, 7]: B03 + k3 -> match in Hull\nmatched pairs: 3\npick misses: 0\nunmatched cards: 2\nunmatched keys: 2\nyou win! all pairs matched.\n",
+    "label": "three picks change report counts"
+   },
+   {
+    "set": {
+     "picks": [
+      [
+       0,
+       3
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       5,
+       6
+      ]
+     ]
+    },
+    "expect": "pick [0, 3]: B01 + k1 -> match in Derby\npick [4, 7]: B03 + k3 -> match in Hull\npick [5, 6]: k4 + B04 -> no match\nmatched pairs: 2\npick misses: 1\nunmatched cards: 4\nunmatched keys: 2\ntry again. matched pairs: 2 of 3\n",
+    "label": "other picks change misses and win line"
+   }
+  ]
+ },
+ "projects-eleven:11": {
+  "cases": [
+   {
+    "set": {
+     "raw": [
+      {
+       "date": "2026-05-04",
+       "channel": "shop",
+       "orders": 5
+      },
+      {
+       "date": "2026-05-11",
+       "channel": "web",
+       "orders": 8
+      },
+      {
+       "date": "2026-05-18",
+       "channel": "post",
+       "orders": 7
+      }
+     ]
+    },
+    "expect": "rows: 3\nfirst: {'month': 5, 'day': 4, 'channel': 'shop', 'orders': 5}\nlast day: 18\n",
+    "label": "three rows change count and first row"
+   },
+   {
+    "set": {
+     "raw": [
+      {
+       "date": "2026-06-01",
+       "channel": "post",
+       "orders": 4
+      },
+      {
+       "date": "2026-06-09",
+       "channel": "web",
+       "orders": 6
+      },
+      {
+       "date": "2026-06-15",
+       "channel": "shop",
+       "orders": 9
+      },
+      {
+       "date": "2026-06-22",
+       "channel": "web",
+       "orders": 11
+      }
+     ]
+    },
+    "expect": "rows: 4\nfirst: {'month': 6, 'day': 1, 'channel': 'post', 'orders': 4}\nlast day: 22\n",
+    "label": "four rows change last day"
+   }
+  ]
+ },
+ "projects-eleven:12": {
+  "cases": [
+   {
+    "set": {
+     "digest": [
+      "web",
+      "post"
+     ]
+    },
+    "expect": "first: {'month': 3, 'day': 2, 'orders': 9, 'channel_web': 1, 'channel_post': 0}\nsecond: {'month': 3, 'day': 9, 'orders': 11, 'channel_web': 0, 'channel_post': 0}\nflag columns: ['channel_web', 'channel_post']\n",
+    "label": "two flags change columns and keys"
+   },
+   {
+    "set": {
+     "digest": [
+      "shop",
+      "web",
+      "post"
+     ]
+    },
+    "expect": "first: {'month': 3, 'day': 2, 'orders': 9, 'channel_shop': 0, 'channel_web': 1, 'channel_post': 0}\nsecond: {'month': 3, 'day': 9, 'orders': 11, 'channel_shop': 1, 'channel_web': 0, 'channel_post': 0}\nflag columns: ['channel_shop', 'channel_web', 'channel_post']\n",
+    "label": "reordered flags change columns"
+   }
+  ]
+ },
+ "projects-eleven:13": {
+  "cases": [
+   {
+    "set": {
+     "orders": [
+      4,
+      6,
+      8,
+      10,
+      12,
+      14
+     ]
+    },
+    "expect": "rolling3: [None, None, 6.0, 8.0, 10.0, 12.0]\nlag1: [None, 4, 6, 8, 10, 12]\nrow 2: 6.0 6\n",
+    "label": "six orders change rolling and lag"
+   },
+   {
+    "set": {
+     "orders": [
+      20,
+      18,
+      16,
+      14
+     ]
+    },
+    "expect": "rolling3: [None, None, 18.0, 16.0]\nlag1: [None, 20, 18, 16]\nrow 2: 18.0 18\n",
+    "label": "four orders change lists and row 2"
+   }
+  ]
+ },
+ "projects-eleven:14": {
+  "cases": [
+   {
+    "set": {
+     "raw": [
+      {
+       "date": "2026-05-04",
+       "channel": "web",
+       "orders": 5
+      },
+      {
+       "date": "2026-05-05",
+       "channel": "web",
+       "orders": 7
+      },
+      {
+       "date": "2026-05-06",
+       "channel": "shop",
+       "orders": 6
+      },
+      {
+       "date": "2026-05-07",
+       "channel": "shop",
+       "orders": 9
+      },
+      {
+       "date": "2026-05-08",
+       "channel": "post",
+       "orders": 8
+      },
+      {
+       "date": "2026-05-09",
+       "channel": "web",
+       "orders": 10
+      }
+     ]
+    },
+    "expect": "rows kept: 4\nlabels kept: 4\ndropped: 2\nfirst kept: {'month': 5, 'day': 6, 'orders': 6, 'rolling3': 6.0, 'lag1': 7, 'channel_web': 0, 'channel_shop': 1, 'channel_post': 0}\n",
+    "label": "new raw rows change first kept"
+   },
+   {
+    "set": {
+     "raw": [
+      {
+       "date": "2026-06-01",
+       "channel": "post",
+       "orders": 4
+      },
+      {
+       "date": "2026-06-02",
+       "channel": "post",
+       "orders": 6
+      },
+      {
+       "date": "2026-06-03",
+       "channel": "post",
+       "orders": 8
+      },
+      {
+       "date": "2026-06-04",
+       "channel": "web",
+       "orders": 7
+      },
+      {
+       "date": "2026-06-05",
+       "channel": "shop",
+       "orders": 9
+      },
+      {
+       "date": "2026-06-06",
+       "channel": "web",
+       "orders": 11
+      }
+     ]
+    },
+    "expect": "rows kept: 4\nlabels kept: 4\ndropped: 2\nfirst kept: {'month': 6, 'day': 3, 'orders': 8, 'rolling3': 6.0, 'lag1': 6, 'channel_web': 0, 'channel_shop': 0, 'channel_post': 1}\n",
+    "label": "other rows change channels and first kept"
+   }
+  ]
+ },
+ "projects-eleven:16": {
+  "cases": [
+   {
+    "set": {
+     "bulletin": [
+      {
+       "orders": 5,
+       "spend": 10,
+       "label": 0
+      },
+      {
+       "orders": 7,
+       "spend": 14,
+       "label": 1
+      },
+      {
+       "orders": 9,
+       "spend": 18,
+       "label": 0
+      },
+      {
+       "orders": 6,
+       "spend": 12,
+       "label": 1
+      },
+      {
+       "orders": 8,
+       "spend": 16,
+       "label": 1
+      },
+      {
+       "orders": 11,
+       "spend": 22,
+       "label": 0
+      }
+     ]
+    },
+    "expect": "rows: 6\ntrain rows: 5\ntest rows: 1\nfirst test orders: 11\nlast train label: 1\n",
+    "label": "six rows change counts and test orders"
+   },
+   {
+    "set": {
+     "bulletin": [
+      {
+       "orders": 2,
+       "spend": 4,
+       "label": 1
+      },
+      {
+       "orders": 3,
+       "spend": 6,
+       "label": 1
+      },
+      {
+       "orders": 4,
+       "spend": 8,
+       "label": 0
+      },
+      {
+       "orders": 5,
+       "spend": 10,
+       "label": 0
+      },
+      {
+       "orders": 6,
+       "spend": 12,
+       "label": 0
+      },
+      {
+       "orders": 13,
+       "spend": 26,
+       "label": 1
+      },
+      {
+       "orders": 15,
+       "spend": 30,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "rows: 7\ntrain rows: 5\ntest rows: 2\nfirst test orders: 13\nlast train label: 0\n",
+    "label": "seven rows change test count"
+   }
+  ]
+ },
+ "projects-eleven:17": {
+  "cases": [
+   {
+    "set": {
+     "dossier": [
+      {
+       "orders": 4,
+       "spend": 8,
+       "label": 0
+      },
+      {
+       "orders": 6,
+       "spend": 12,
+       "label": 0
+      },
+      {
+       "orders": 8,
+       "spend": 16,
+       "label": 1
+      },
+      {
+       "orders": 5,
+       "spend": 10,
+       "label": 0
+      },
+      {
+       "orders": 7,
+       "spend": 14,
+       "label": 1
+      },
+      {
+       "orders": 10,
+       "spend": 20,
+       "label": 1
+      },
+      {
+       "orders": 12,
+       "spend": 24,
+       "label": 1
+      },
+      {
+       "orders": 14,
+       "spend": 28,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "orders train mean: 6.0\norders train sd: 1.41\nspend train mean: 12.0\nspend train sd: 2.83\ntrain rows: 5\n",
+    "label": "new dossier changes train mean and sd"
+   },
+   {
+    "set": {
+     "dossier": [
+      {
+       "orders": 10,
+       "spend": 30,
+       "label": 0
+      },
+      {
+       "orders": 12,
+       "spend": 34,
+       "label": 0
+      },
+      {
+       "orders": 14,
+       "spend": 38,
+       "label": 1
+      },
+      {
+       "orders": 11,
+       "spend": 32,
+       "label": 0
+      },
+      {
+       "orders": 13,
+       "spend": 36,
+       "label": 1
+      },
+      {
+       "orders": 16,
+       "spend": 44,
+       "label": 1
+      },
+      {
+       "orders": 20,
+       "spend": 52,
+       "label": 1
+      },
+      {
+       "orders": 24,
+       "spend": 60,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "orders train mean: 12.0\norders train sd: 1.41\nspend train mean: 34.0\nspend train sd: 2.83\ntrain rows: 5\n",
+    "label": "other dossier changes mean and sd"
+   }
+  ]
+ },
+ "projects-eleven:18": {
+  "cases": [
+   {
+    "set": {
+     "review": [
+      {
+       "orders": 4,
+       "spend": 8,
+       "label": 0
+      },
+      {
+       "orders": 6,
+       "spend": 12,
+       "label": 0
+      },
+      {
+       "orders": 8,
+       "spend": 16,
+       "label": 1
+      },
+      {
+       "orders": 5,
+       "spend": 10,
+       "label": 0
+      },
+      {
+       "orders": 7,
+       "spend": 14,
+       "label": 1
+      },
+      {
+       "orders": 10,
+       "spend": 20,
+       "label": 1
+      },
+      {
+       "orders": 12,
+       "spend": 24,
+       "label": 1
+      },
+      {
+       "orders": 14,
+       "spend": 28,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "first train scaled: -1.41 -1.41\nfirst test scaled: 2.83 2.83\ntrain rows: 5\n",
+    "label": "new review values change scaled rows"
+   },
+   {
+    "set": {
+     "review": [
+      {
+       "orders": 10,
+       "spend": 30,
+       "label": 0
+      },
+      {
+       "orders": 12,
+       "spend": 34,
+       "label": 0
+      },
+      {
+       "orders": 14,
+       "spend": 38,
+       "label": 1
+      },
+      {
+       "orders": 11,
+       "spend": 32,
+       "label": 0
+      },
+      {
+       "orders": 13,
+       "spend": 36,
+       "label": 1
+      },
+      {
+       "orders": 16,
+       "spend": 44,
+       "label": 1
+      },
+      {
+       "orders": 20,
+       "spend": 52,
+       "label": 1
+      },
+      {
+       "orders": 24,
+       "spend": 60,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "first train scaled: -1.41 -1.41\nfirst test scaled: 2.83 3.54\ntrain rows: 5\n",
+    "label": "other review values change scaling"
+   }
+  ]
+ },
+ "projects-eleven:19": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      {
+       "orders": 4,
+       "spend": 8,
+       "label": 0
+      },
+      {
+       "orders": 6,
+       "spend": 12,
+       "label": 0
+      },
+      {
+       "orders": 8,
+       "spend": 16,
+       "label": 1
+      },
+      {
+       "orders": 5,
+       "spend": 10,
+       "label": 0
+      },
+      {
+       "orders": 7,
+       "spend": 14,
+       "label": 1
+      },
+      {
+       "orders": 10,
+       "spend": 20,
+       "label": 1
+      },
+      {
+       "orders": 12,
+       "spend": 24,
+       "label": 1
+      },
+      {
+       "orders": 14,
+       "spend": 28,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "rows: 8\ntrain rows: 5\ntest rows: 3\nsizes add up: True\ntrain orders mean: 6.0\ntest orders mean: 12.0\nfirst test scaled: 2.83 2.83\n",
+    "label": "new rows change means and scaled test"
+   },
+   {
+    "set": {
+     "rows": [
+      {
+       "orders": 10,
+       "spend": 30,
+       "label": 0
+      },
+      {
+       "orders": 12,
+       "spend": 34,
+       "label": 0
+      },
+      {
+       "orders": 14,
+       "spend": 38,
+       "label": 1
+      },
+      {
+       "orders": 11,
+       "spend": 32,
+       "label": 0
+      },
+      {
+       "orders": 13,
+       "spend": 36,
+       "label": 1
+      },
+      {
+       "orders": 16,
+       "spend": 44,
+       "label": 1
+      },
+      {
+       "orders": 20,
+       "spend": 52,
+       "label": 1
+      },
+      {
+       "orders": 24,
+       "spend": 60,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "rows: 8\ntrain rows: 5\ntest rows: 3\nsizes add up: True\ntrain orders mean: 12.0\ntest orders mean: 20.0\nfirst test scaled: 2.83 3.54\n",
+    "label": "other rows change split means"
+   }
+  ]
+ },
+ "projects-eleven:21": {
+  "cases": [
+   {
+    "set": {
+     "points": [
+      {
+       "x": 1,
+       "y": 1,
+       "label": 1
+      },
+      {
+       "x": 2,
+       "y": 2,
+       "label": 1
+      },
+      {
+       "x": 4,
+       "y": 4,
+       "label": 0
+      }
+     ]
+    },
+    "expect": "points: 3\nlabel counts: {0: 1, 1: 2}\nheld: {'x': 3, 'y': 3, 'label': 0}\n",
+    "label": "three new points change count and labels"
+   },
+   {
+    "set": {
+     "held": {
+      "x": 2,
+      "y": 2,
+      "label": 1
+     }
+    },
+    "expect": "points: 5\nlabel counts: {0: 3, 1: 2}\nheld: {'x': 2, 'y': 2, 'label': 1}\n",
+    "label": "new held row changes held output"
+   }
+  ]
+ },
+ "projects-eleven:22": {
+  "cases": [
+   {
+    "set": {
+     "held": {
+      "x": 1,
+      "y": 1,
+      "label": 0
+     }
+    },
+    "expect": "x: 1 y: 1 label: 0 dist: 0.0\nx: 2 y: 2 label: 0 dist: 1.41\nx: 2 y: 4 label: 0 dist: 3.16\nclosest label: 0\n",
+    "label": "new query changes top three"
+   },
+   {
+    "set": {
+     "points": [
+      {
+       "x": 1,
+       "y": 1,
+       "label": 1
+      },
+      {
+       "x": 4,
+       "y": 4,
+       "label": 0
+      },
+      {
+       "x": 5,
+       "y": 5,
+       "label": 0
+      },
+      {
+       "x": 2,
+       "y": 3,
+       "label": 1
+      },
+      {
+       "x": 6,
+       "y": 1,
+       "label": 0
+      }
+     ]
+    },
+    "expect": "x: 2 y: 3 label: 1 dist: 1.0\nx: 4 y: 4 label: 0 dist: 1.41\nx: 1 y: 1 label: 1 dist: 2.83\nclosest label: 1\n",
+    "label": "new points change closest label"
+   }
+  ]
+ },
+ "projects-eleven:23": {
+  "cases": [
+   {
+    "set": {
+     "held": {
+      "x": 1,
+      "y": 1,
+      "label": 0
+     }
+    },
+    "expect": "labels: [0, 0, 0]\nvotes: {0: 3}\nprediction: 0\n",
+    "label": "new query changes nearest labels and votes"
+   },
+   {
+    "set": {
+     "points": [
+      {
+       "x": 1,
+       "y": 1,
+       "label": 1
+      },
+      {
+       "x": 4,
+       "y": 4,
+       "label": 0
+      },
+      {
+       "x": 5,
+       "y": 5,
+       "label": 0
+      },
+      {
+       "x": 2,
+       "y": 3,
+       "label": 1
+      },
+      {
+       "x": 6,
+       "y": 1,
+       "label": 0
+      }
+     ]
+    },
+    "expect": "labels: [1, 0, 1]\nvotes: {0: 1, 1: 2}\nprediction: 1\n",
+    "label": "new points change prediction"
+   }
+  ]
+ },
+ "projects-eleven:24": {
+  "cases": [
+   {
+    "set": {
+     "held": {
+      "x": 1,
+      "y": 1,
+      "label": 1
+     }
+    },
+    "expect": "true label: 1\npredict k=1: 0\npredict k=3: 0\nk=1 correct: False\nk=3 correct: False\n",
+    "label": "new query and label change predictions"
+   },
+   {
+    "set": {
+     "points": [
+      {
+       "x": 1,
+       "y": 1,
+       "label": 1
+      },
+      {
+       "x": 4,
+       "y": 4,
+       "label": 0
+      },
+      {
+       "x": 5,
+       "y": 5,
+       "label": 0
+      },
+      {
+       "x": 2,
+       "y": 3,
+       "label": 1
+      },
+      {
+       "x": 6,
+       "y": 1,
+       "label": 0
+      }
+     ]
+    },
+    "expect": "true label: 0\npredict k=1: 1\npredict k=3: 1\nk=1 correct: False\nk=3 correct: False\n",
+    "label": "new points change correctness"
+   }
+  ]
+ },
+ "projects-eleven:26": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 1,
+       "y": 1,
+       "label": 0
+      },
+      {
+       "x": 2,
+       "y": 2,
+       "label": 1
+      },
+      {
+       "x": 3,
+       "y": 1,
+       "label": 0
+      },
+      {
+       "x": 2,
+       "y": 3,
+       "label": 0
+      }
+     ]
+    },
+    "expect": "rows: 4\npairs: [(1, 1), (1, 2), (2, 1), (2, 2)]\nsettings tried: 4\n",
+    "label": "four rows change count"
+   },
+   {
+    "set": {
+     "a_values": [
+      1,
+      3
+     ],
+     "b_values": [
+      2,
+      4
+     ]
+    },
+    "expect": "rows: 6\npairs: [(1, 2), (1, 4), (3, 2), (3, 4)]\nsettings tried: 4\n",
+    "label": "new setting lists change pairs"
+   }
+  ]
+ },
+ "projects-eleven:27": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 1,
+       "y": 1,
+       "label": 0
+      },
+      {
+       "x": 2,
+       "y": 2,
+       "label": 1
+      },
+      {
+       "x": 3,
+       "y": 1,
+       "label": 0
+      },
+      {
+       "x": 2,
+       "y": 3,
+       "label": 1
+      },
+      {
+       "x": 3,
+       "y": 2,
+       "label": 0
+      },
+      {
+       "x": 3,
+       "y": 3,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "first prediction: 0\nscore a=2 b=2: 0.83\nscore a=1 b=1: 0.5\n",
+    "label": "new rows change first prediction and scores"
+   },
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 2,
+       "y": 2,
+       "label": 1
+      },
+      {
+       "x": 1,
+       "y": 1,
+       "label": 0
+      },
+      {
+       "x": 3,
+       "y": 3,
+       "label": 1
+      },
+      {
+       "x": 2,
+       "y": 1,
+       "label": 0
+      },
+      {
+       "x": 1,
+       "y": 3,
+       "label": 0
+      },
+      {
+       "x": 3,
+       "y": 2,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "first prediction: 1\nscore a=2 b=2: 1.0\nscore a=1 b=1: 0.5\n",
+    "label": "other rows change first prediction"
+   }
+  ]
+ },
+ "projects-eleven:28": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 1,
+       "y": 1,
+       "label": 0
+      },
+      {
+       "x": 2,
+       "y": 2,
+       "label": 1
+      },
+      {
+       "x": 3,
+       "y": 1,
+       "label": 0
+      },
+      {
+       "x": 2,
+       "y": 3,
+       "label": 1
+      },
+      {
+       "x": 3,
+       "y": 2,
+       "label": 0
+      },
+      {
+       "x": 3,
+       "y": 3,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "setting: (1, 1) score: 0.5\nsetting: (1, 2) score: 0.83\nsetting: (2, 1) score: 0.67\nsetting: (2, 2) score: 0.83\nbest setting: (1, 2)\nbest score: 0.83\n",
+    "label": "new rows change all scores and best"
+   },
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 2,
+       "y": 2,
+       "label": 1
+      },
+      {
+       "x": 1,
+       "y": 1,
+       "label": 0
+      },
+      {
+       "x": 3,
+       "y": 3,
+       "label": 1
+      },
+      {
+       "x": 2,
+       "y": 1,
+       "label": 0
+      },
+      {
+       "x": 1,
+       "y": 3,
+       "label": 0
+      },
+      {
+       "x": 3,
+       "y": 2,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "setting: (1, 1) score: 0.5\nsetting: (1, 2) score: 0.83\nsetting: (2, 1) score: 0.83\nsetting: (2, 2) score: 1.0\nbest setting: (2, 2)\nbest score: 1.0\n",
+    "label": "other rows change best setting"
+   }
+  ]
+ },
+ "projects-eleven:29": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 1,
+       "y": 1,
+       "label": 0
+      },
+      {
+       "x": 2,
+       "y": 2,
+       "label": 1
+      },
+      {
+       "x": 3,
+       "y": 1,
+       "label": 0
+      },
+      {
+       "x": 2,
+       "y": 3,
+       "label": 1
+      },
+      {
+       "x": 3,
+       "y": 2,
+       "label": 0
+      },
+      {
+       "x": 3,
+       "y": 3,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "rows: 6\nsettings tried: 4\nbest setting: a=1 b=2\nbest score: 0.83\n",
+    "label": "new rows change best setting and score"
+   },
+   {
+    "set": {
+     "rows": [
+      {
+       "x": 2,
+       "y": 2,
+       "label": 1
+      },
+      {
+       "x": 1,
+       "y": 1,
+       "label": 0
+      },
+      {
+       "x": 3,
+       "y": 3,
+       "label": 1
+      },
+      {
+       "x": 2,
+       "y": 1,
+       "label": 0
+      },
+      {
+       "x": 1,
+       "y": 3,
+       "label": 0
+      },
+      {
+       "x": 3,
+       "y": 2,
+       "label": 1
+      }
+     ]
+    },
+    "expect": "rows: 6\nsettings tried: 4\nbest setting: a=2 b=2\nbest score: 1.0\n",
+    "label": "other rows change best score"
+   }
+  ]
  }
 };
 

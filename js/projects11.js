@@ -62,7 +62,7 @@ export const PROJECTS11_ITEMS = [
       "tip": "A loud error stops bad data before the totals run. The good table loads and prints 8 rows. The bad row has units 0, so check_rows raises ValueError with the message units must be positive.",
       "output": "loaded: 8\nfirst city: Bristol\ncaught: units must be positive\n"
     },
-    "task": "Use the five fixed B orders from lesson one. Write {{fn:check_rows}} and {{fn:load}} with the same loud checks, then print the loaded row count and first city. Try to load one bad row with zero units and print the caught error message. Show the exact output: {{out:loaded: 5\\nfirst city: Bristol\\ncaught: units must be positive}}.",
+    "task": "Set {{v:rows}} to the five fixed B orders from lesson one. Write {{fn:check_rows}} and {{fn:load}} with the same loud checks, then print the loaded row count and first city. Try to load one bad row with zero units and print the caught error message. Show the exact output: {{out:loaded: 5\\nfirst city: Bristol\\ncaught: units must be positive}}.",
     "expected": "loaded: 5\nfirst city: Bristol\ncaught: units must be positive",
     "hint": "Define required, then check_rows(rows) with the empty, missing-column, units <= 0 and blank-text checks. Make load(rows) call check_rows and return rows. Catch ValueError as err and print \"caught:\", err.",
     "require": {
@@ -95,7 +95,7 @@ export const PROJECTS11_ITEMS = [
       "tip": "The fixed table has 26 units across 8 orders, worth 111.0 in total. Hull has 2 orders, Exeter 3 and Ripon 3. The highest single line is 16.0 from 4 units at 4.0.",
       "output": "city counts: {'Hull': 2, 'Exeter': 3, 'Ripon': 3}\ntotal units: 26\ntotal money: 111.0\nhighest line: 16.0\n"
     },
-    "task": "Using the five B orders from lesson one, compute each line total as units times price rounded to two places. Count orders by city, sum units, sum line totals and find the largest line total. Print the sorted city counts, total units, total money and highest line. Show the exact output: {{out:city counts: {'Bristol': 2, 'Ely': 2, 'Hull': 1}\\ntotal units: 12\\ntotal money: 52.5\\nhighest line: 14.0}}.",
+    "task": "Set {{v:rows}} to the five B orders from lesson one. Using {{v:rows}}, compute each line total as units times price rounded to two places. Count orders by city, sum units, sum line totals and find the largest line total. Print the sorted city counts, total units, total money and highest line. Show the exact output: {{out:city counts: {'Bristol': 2, 'Ely': 2, 'Hull': 1}\\ntotal units: 12\\ntotal money: 52.5\\nhighest line: 14.0}}.",
     "expected": "city counts: {'Bristol': 2, 'Ely': 2, 'Hull': 1}\ntotal units: 12\ntotal money: 52.5\nhighest line: 14.0",
     "hint": "Build totals = [round(r[\"units\"] * r[\"price\"], 2) for r in rows]. Count cities with counts.get(city, 0) + 1 and print the dict with keys sorted.",
     "require": {
@@ -297,7 +297,7 @@ export const PROJECTS11_ITEMS = [
       "tip": "The first row is January 5, so month is 1 and day is 5. The date text itself is not kept as an input. The channel word is still text for now, and the next lesson turns it into number columns.",
       "output": "rows: 10\nfirst: {'month': 1, 'day': 5, 'channel': 'web', 'orders': 10}\nsecond: {'month': 1, 'day': 12, 'channel': 'shop', 'orders': 12}\n"
     },
-    "task": "Build {{v:feature_rows}} from six fixed rows: {{s:\"2026-03-02\"}} web {{n:9}}; {{s:\"2026-03-09\"}} shop {{n:11}}; {{s:\"2026-03-16\"}} web {{n:13}}; {{s:\"2026-03-23\"}} post {{n:12}}; {{s:\"2026-03-30\"}} shop {{n:15}}; {{s:\"2026-04-06\"}} web {{n:17}}. Give each feature row {{v:month}}, {{v:day}}, {{v:channel}} and {{v:orders}}. Print the row count, first feature row and last day value. Show the exact output: {{out:rows: 6\\nfirst: {'month': 3, 'day': 2, 'channel': 'web', 'orders': 9}\\nlast day: 6}}.",
+    "task": "Build {{v:feature_rows}} from six fixed rows: {{s:\"2026-03-02\"}} web {{n:9}}; {{s:\"2026-03-09\"}} shop {{n:11}}; {{s:\"2026-03-16\"}} web {{n:13}}; {{s:\"2026-03-23\"}} post {{n:12}}; {{s:\"2026-03-30\"}} shop {{n:15}}; {{s:\"2026-04-06\"}} web {{n:17}}. Set {{v:raw}} to those six raw rows. Give each feature row {{v:month}}, {{v:day}}, {{v:channel}} and {{v:orders}}. Print the row count, first feature row and last day value. Show the exact output: {{out:rows: 6\\nfirst: {'month': 3, 'day': 2, 'channel': 'web', 'orders': 9}\\nlast day: 6}}.",
     "expected": "rows: 6\nfirst: {'month': 3, 'day': 2, 'channel': 'web', 'orders': 9}\nlast day: 6",
     "hint": "Slice the date text: month = int(r[\"date\"][5:7]) and day = int(r[\"date\"][8:10]). Append one dict per raw row, then print len(feature_rows), feature_rows[0] and feature_rows[-1][\"day\"].",
     "require": {
@@ -396,7 +396,7 @@ export const PROJECTS11_ITEMS = [
       "tip": "The first two raw rows have rolling3 and lag1 None, so they drop with labels[0] and labels[1]. Eight rows and eight labels remain. The first kept row comes from 2026-01-19 and has month 1, day 19 and channel_web 1.",
       "output": "rows kept: 8\nlabels kept: 8\ndropped: 2\nfirst kept: {'month': 1, 'day': 19, 'orders': 14, 'rolling3': 12.0, 'lag1': 12, 'channel_web': 1, 'channel_shop': 0, 'channel_post': 0}\n"
     },
-    "task": "Use the six dated rows from lesson eleven and {{v:labels}} = [{{n:0}}, {{n:1}}, {{n:0}}, {{n:1}}, {{n:1}}, {{n:0}}]. Build all date, channel, rolling and lag features. Keep rows and labels where every input is present, call {{fn:check_lengths}}, and print the kept row count, kept label count, dropped count and first kept row. Show the exact output: {{out:rows kept: 4\\nlabels kept: 4\\ndropped: 2\\nfirst kept: {'month': 3, 'day': 16, 'orders': 13, 'rolling3': 11.0, 'lag1': 11, 'channel_web': 1, 'channel_shop': 0, 'channel_post': 0} }}.",
+    "task": "Set {{v:raw}} to the six dated rows from lesson eleven. Use {{v:raw}} and {{v:labels}} = [{{n:0}}, {{n:1}}, {{n:0}}, {{n:1}}, {{n:1}}, {{n:0}}]. Build all date, channel, rolling and lag features. Keep rows and labels where every input is present, call {{fn:check_lengths}}, and print the kept row count, kept label count, dropped count and first kept row. Show the exact output: {{out:rows kept: 4\\nlabels kept: 4\\ndropped: 2\\nfirst kept: {'month': 3, 'day': 16, 'orders': 13, 'rolling3': 11.0, 'lag1': 11, 'channel_web': 1, 'channel_shop': 0, 'channel_post': 0} }}.",
     "expected": "rows kept: 4\nlabels kept: 4\ndropped: 2\nfirst kept: {'month': 3, 'day': 16, 'orders': 13, 'rolling3': 11.0, 'lag1': 11, 'channel_web': 1, 'channel_shop': 0, 'channel_post': 0}",
     "hint": "Build rolling with [None, None] and lags with [None] + orders[:-1]. Append full feature rows and then keep rows where all(feature_rows[i][name] is not None for name in inputs), keeping labels at the same index. Call check_lengths(kept_rows, kept_labels).",
     "require": {
@@ -541,7 +541,7 @@ export const PROJECTS11_ITEMS = [
       "tip": "The sizes add up to 10, so every row sits in exactly one set. Train and test orders means are different, which is normal. The first test row is scaled with the train numbers, not with its own set.",
       "output": "rows: 10\ntrain rows: 7\ntest rows: 3\nsizes add up: True\ntrain orders mean: 14.71\ntest orders mean: 25.33\nfirst test scaled: 2.25 2.5\n"
     },
-    "task": "Using the eight rows from lesson sixteen, split the first five as train and the rest as test. Scale both number columns from train only. Print the total, train and test row counts, whether the sizes add up, the train and test orders means, and the first scaled test row. Show the exact output: {{out:rows: 8\\ntrain rows: 5\\ntest rows: 3\\nsizes add up: true\\ntrain orders mean: 11.0\\ntest orders mean: 20.0\\nfirst test scaled: 2.5 2.83}}.",
+    "task": "Set {{v:rows}} to the eight rows from lesson sixteen. Split the first five as train and the rest as test. Scale both number columns from train only. Print the total, train and test row counts, whether the sizes add up, the train and test orders means, and the first scaled test row. Show the exact output: {{out:rows: 8\\ntrain rows: 5\\ntest rows: 3\\nsizes add up: true\\ntrain orders mean: 11.0\\ntest orders mean: 20.0\\nfirst test scaled: 2.5 2.83}}.",
     "expected": "rows: 8\ntrain rows: 5\ntest rows: 3\nsizes add up: true\ntrain orders mean: 11.0\ntest orders mean: 20.0\nfirst test scaled: 2.5 2.83",
     "hint": "Scale orders and spend on every row using train mean and sd, then print len(rows), len(train), len(test), len(train) + len(test) == len(rows), mean([r[\"orders\"] for r in train]), the test mean and test[0] scaled values.",
     "require": {

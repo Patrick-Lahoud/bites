@@ -208,3 +208,10 @@ Items below stay output-only because the current grader cannot check their logic
 | featuretable | 24 | Free-choice challenge: learner picks four rows, then writes a what-you-built line. | A choice of fixed rows and description. |
 | featuretable | 32 | Free-choice lesson: learner picks three channel names and three rows, then writes a sentence about the table. | A choice of fixed channels, rows and sentence. |
 | featuretable | 40 | Free-choice exit ticket: learner picks seven rows and seven labels, then writes a what-you-built line. | A choice of fixed rows, labels and description. |
+| projects-eleven | 4 | Free-choice lesson: learner builds their own order list with their own values. | A choice of fixed order list. |
+| projects-eleven | 5 | Free-choice challenge: learner picks their own five orders, then writes a what-you-built line. | A choice of fixed orders and description. |
+| projects-eleven | 10 | Free-choice challenge: learner picks their own orders, customers, deck and picks, then writes a what-you-built line. | A choice of fixed game data and description. |
+| projects-eleven | 15 | Free-choice challenge: learner picks their own dated rows, labels and channels, then writes a what-you-built line. | A choice of fixed rows, labels and description. |
+| projects-eleven | 20 | Free-choice challenge: learner picks their own rows, split point and summary. | A choice of fixed rows, split and description. |
+| projects-eleven | 25 | Free-choice challenge: learner picks their own points and held row, then writes a what-you-built line. | A choice of fixed points, held row and description. |
+| projects-eleven | 30 | Free-choice exit ticket: learner picks their own ten rows and threshold lists, then writes a what-you-built line. | A choice of fixed rows, lists and description. |
