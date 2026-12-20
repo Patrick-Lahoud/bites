@@ -1159,7 +1159,7 @@ export const BAGWORDS_ITEMS = [
       "tip": "Both calls give the same scores and the same line. The report is stable because every input is fixed.",
       "output": "match: True\nline: best match: review 5 with score 0.87: Sweet nectarine and fresh juice.\n"
     },
-    "task": "Use the project with query {{s:\"Cobalt berry juice.\"}}. Write {{fn:report}} that returns the scores list and the best-match line. Call {{v:my_glossary}} = {{fn:report}} and {{v:my_lexicon}} = {{fn:report}}. Print {{s:\"match:\"}} with whether the two results are equal, and {{s:\"line:\"}} with the best-match line from {{v:my_glossary}}. Print these lines: {{out:match: true\\nline: best match: review 4 with score 0.87: cobalt berry juice was too sour.}}.",
+    "task": "Set {{v:reviews}} to the five project reviews and {{v:query}} to {{s:\"Cobalt berry juice.\"}}. Use the project with query {{v:query}} and reviews {{v:reviews}}. Write {{fn:report}} that returns the scores list and the best-match line. Call {{v:my_glossary}} = {{fn:report}} and {{v:my_lexicon}} = {{fn:report}}. Print {{s:\"match:\"}} with whether the two results are equal, and {{s:\"line:\"}} with the best-match line from {{v:my_glossary}}. Print these lines: {{out:match: true\\nline: best match: review 4 with score 0.87: cobalt berry juice was too sour.}}.",
     "expected": "match: true\nline: best match: review 4 with score 0.87: cobalt berry juice was too sour.",
     "hint": "Build the vocabulary and vectors inside report(), return both values, then compare my_glossary == my_lexicon.",
     "require": {

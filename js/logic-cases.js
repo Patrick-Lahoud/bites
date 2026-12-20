@@ -78038,6 +78038,30 @@ export const LOGIC_CASES = {
     "label": "fourteen new counts change all keys"
    }
   ]
+ },
+ "bagwords:39": {
+  "cases": [
+   {
+    "set": {
+     "query": "Fresh nectarine juice."
+    },
+    "expect": "match: True\nline: best match: review 5 with score 0.87: Sweet nectarine and fresh juice.\n",
+    "label": "new query changes best match line"
+   },
+   {
+    "set": {
+     "reviews": [
+      "Cobalt berry juice was too sour.",
+      "The coral nectarine was sweet and fresh.",
+      "Sweet nectarine and fresh juice.",
+      "Fresh coral nectarine with sweet juice.",
+      "The cobalt berry was sour and the coral nectarine was better."
+     ]
+    },
+    "expect": "match: True\nline: best match: review 1 with score 0.87: Cobalt berry juice was too sour.\n",
+    "label": "reordered reviews change match number"
+   }
+  ]
  }
 };
 

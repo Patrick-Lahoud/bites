@@ -132,3 +132,12 @@ Items below stay output-only because the current grader cannot check their logic
 | averages | 30 | Free-choice challenge: the learner picks their own dated rows, actual values and predicted values and writes a summary line. No input is fixed. | A choice of fixed dated rows. |
 | averages | 36 | Free-choice challenge: the learner picks their own dated rows and values and writes a summary line. No input is fixed. | A choice of fixed dated rows. |
 | averages | 40 | Free-choice exit ticket: the learner picks their own list of at least twelve daily counts for all parts. No input is fixed. | A choice of fixed daily count list. |
+| bagwords | 6 | Free-choice challenge: learner picks their own sentence, punctuation and repeated word, then describes what they built. | A choice of fixed sentence and description. |
+| bagwords | 8 | Free-choice lesson: learner writes their own sentence of repeated words. | A choice of fixed sentence. |
+| bagwords | 10 | Free-choice lesson: learner writes their own sentence for the vocabulary. | A choice of fixed sentence. |
+| bagwords | 12 | Free-choice challenge: learner picks their own sentence and two or three stop words, then describes what they built. | A choice of fixed sentence and stop words. |
+| bagwords | 18 | Free-choice challenge: learner picks their own three words and two phrases, then describes what they built. | A choice of fixed words and phrases. |
+| bagwords | 24 | Free-choice challenge: learner picks their own two three-number vectors and writes a description line. | A choice of fixed vectors. |
+| bagwords | 30 | Free-choice challenge: learner picks their own three words, three docs and a query, then describes what they built. | A choice of fixed words, docs and query. |
+| bagwords | 36 | Free-choice challenge: learner picks their own three docs and query, then describes what they built. | A choice of fixed docs and query. |
+| bagwords | 40 | Free-choice exit ticket: learner chooses their own five reviews, stop set and query, then writes a summary line. | A choice of fixed reviews, stop set and query. |
