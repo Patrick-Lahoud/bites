@@ -86,32 +86,35 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "You can repeat text with *. Put the text first, then the number.",
-      "steps": ["Use * between text and a number.", "print(\"ha\" * 3) shows hahaha.", "A line of dashes is easy: \"-\" * 20"],
+      "steps": [
+        "Use * between text and a number.",
+        "print(\"ha\" * 3) shows hahaha.",
+        "A line of dashes is easy: \"-\" * 20"
+      ],
       "code": "print('-' * 20)\nfor trowel, n in [('ha', 3), ('leek', 2)]:\n    print(f'{trowel:<6}{trowel * n}')\nprint('-' * 20)",
       "output": "--------------------\nha    hahaha\nleek  mashmash\n--------------------",
       "tip": "This is quick for lines, borders and simple patterns."
     },
-    "task": "Use {{fn:print}} to make a line of {{n:12}} equals signs with *, then print one short sentence about your favourite food.",
-    "expected": "",
+    "task": "Set {{v:symbol}} = {{s:\"=\"}}, {{v:count}} = {{n:12}}, and {{v:favorite}} = {{s:\"lasagne\"}}. Print a line of {{v:count}} equals signs with * using {{v:symbol}}. Then print {{s:\"I love \"}} joined with {{v:favorite}} and {{s:\"!\"}}.",
+    "expected": "============\nI love lasagne!",
     "require": {
-      "re": /(?=[\s\S]*print\s*\(\s*["']=["']\s*\*\s*12\s*\))(?=[\s\S]*print\s*\([^)]*\)[\s\S]*print\s*\()/,
-      "message": "Print \"=\" * 12, then print a sentence of your own."
+      "re": /(?=[\s\S]*\bsymbol\s*=\s*["']=["'])(?=[\s\S]*\bcount\s*=\s*12\b)(?=[\s\S]*\bfavorite\s*=\s*["']lasagne["'])(?=[\s\S]*print\s*\([^)]*(?:symbol\s*\*\s*count|count\s*\*\s*symbol)[^)]*\))(?=[\s\S]*print\s*\()/,
+      "message": "Set symbol, count and favorite, print symbol * count, then print the sentence using favorite."
     },
-    "hint": "Use print(\"=\" * 12), then print(\"I love lasagne!\") with a sentence of your own.",
-    "open": true
+    "hint": "Set the three values, print(symbol * count), then print(\"I love \" + favorite + \"!\")."
   },
   {
     "id": 5,
     "kind": "challenge",
     "title": "candles in boxes",
     "intro": "Put //, %, * and labels to work in your own packing job.",
-    "task": "Pick your own whole numbers for {{v:candles}} and {{v:per_box}}. Print how many full boxes you get with // after {{s:\"full:\"}}, print the spare candles with % after {{s:\"spare:\"}}, and print a bar of {{n:16}} equals signs using *. Finish with the total of the full boxes and spares after {{s:\"total:\"}}. Choose your own numbers.",
-    "expected": "",
+    "task": "Set {{v:candles}} = {{n:29}} and {{v:per_box}} = {{n:12}}. Print how many full boxes you get with // after {{s:\"full:\"}}, print the spare candles with % after {{s:\"spare:\"}}, and print a bar of {n:16?} equals signs using *. Finish with the total of the full boxes and spare candles added together after {{s:\"total:\"}}.",
+    "expected": "full: 2\nspare: 5\n================\ntotal: 7",
     "require": {
-      "re": /(?=[\s\S]*\bcandles\s*=\s*\d+)(?=[\s\S]*\bper_box\s*=\s*\d+)(?=[\s\S]*candles\s*\/\/\s*per_box)(?=[\s\S]*candles\s*%\s*per_box)(?=[\s\S]*\*\s*16)(?=[\s\S]*full:)(?=[\s\S]*spare:)(?=[\s\S]*total:)(?=[\s\S]*print\s*\()/,
-      "message": "Set candles and per_box, then print full: with candles // per_box, spare: with candles % per_box, a bar of 16 equals signs, and total:."
+      "re": /(?=[\s\S]*\bcandles\s*=\s*29\b)(?=[\s\S]*\bper_box\s*=\s*12\b)(?=[\s\S]*candles\s*\/\/\s*per_box)(?=[\s\S]*candles\s*%\s*per_box)(?=[\s\S]*\*\s*16)(?=[\s\S]*["']full:["'])(?=[\s\S]*["']spare:["'])(?=[\s\S]*["']total:["'])(?=[\s\S]*print\s*\()/,
+      "message": "Set candles and per_box, use // and %, print 16 equals signs with *, and print full, spare and total."
     },
-    "open": true
+    "hint": "Use candles // per_box for full, candles % per_box for spare, print(\"=\" * 16), then print total as full + spare."
   },
   {
     "id": 6,
@@ -200,18 +203,22 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "print() can take more than one value. A comma adds a space between them.",
-      "steps": ["print(\"carrot\", \"pumpkin\") shows carrot pumpkin.", "sep=\"-\" puts a dash between the values instead.", "end=\"\" stops the move to a new line."],
+      "steps": [
+        "print(\"carrot\", \"pumpkin\") shows carrot pumpkin.",
+        "sep=\"-\" puts a dash between the values instead.",
+        "end=\"\" stops the move to a new line."
+      ],
       "code": "print('turnip', 'size', sep=' | ')\nprint('-' * 14)\nfor anvil, awl in [('carrot', 'big'), ('peas', 'small')]:\n    print(anvil, awl, sep=' | ')\nprint('total: ', end='')\nprint(2)",
       "output": "turnip | size\n--------------\ncarrot | big\npeas | small\ntotal: 2",
       "tip": "One print() with commas is often cleaner than joining text by hand."
     },
-    "task": "Print {{s:\"salt\"}}, {{s:\"pepper\"}} and {{s:\"oil\"}} on one line, separated by {{s:\" | \"}} using the sep keyword. Exact output: {{out:salt | pepper | oil}}.",
+    "task": "Set {{v:first}} = {{s:\"salt\"}}, {{v:second}} = {{s:\"pepper\"}}, and {{v:third}} = {{s:\"oil\"}}. Print them on one line, separated by {{s:\" | \"}} using the sep keyword.",
     "expected": "salt | pepper | oil",
     "require": {
-      "re": /(?=[\s\S]*print\s*\([^)]*["']salt["'][^)]*["']pepper["'][^)]*["']oil["'][^)]*sep\s*=\s*["']\s*\|\s*["']\s*\))/,
-      "message": "Print \"salt\", \"pepper\" and \"oil\" with sep=\" | \" between them."
+      "re": /(?=[\s\S]*\bfirst\s*=\s*["']salt["'])(?=[\s\S]*\bsecond\s*=\s*["']pepper["'])(?=[\s\S]*\bthird\s*=\s*["']oil["'])(?=[\s\S]*print\s*\([^)]*\bfirst\b[^)]*\bsecond\b[^)]*\bthird\b[^)]*sep\s*=)/,
+      "message": "Set first, second and third, then print them with sep=\" | \"."
     },
-    "hint": "Use print(\"salt\", \"pepper\", \"oil\", sep=\" | \")."
+    "hint": "Set the three words, then print(first, second, third, sep=\" | \")."
   },
   {
     "id": 10,
@@ -243,13 +250,13 @@ export const INTERMEDIATE_ITEMS = [
     "kind": "challenge",
     "title": "tins and coriander",
     "intro": "Round a decimal, test a word in a list and step through a text.",
-    "task": "Make a list called {{v:tins}} with two words of your choice. Pick your own decimal number and print it rounded to {{n:2}} places after {{s:\"rounded:\"}}. Print whether a word you choose is in {{v:tins}} after {{s:\"found:\"}}. Pick your own word and print every second letter starting from the first after {{s:\"letters:\"}}. Use your own choices.",
-    "expected": "",
+    "task": "Set {{v:tins}} = [{{s:\"leek\"}}, {{s:\"beet\"}}], {{v:value}} = {{n:3.14159}}, {{v:word}} = {{s:\"leek\"}}, and {{v:text}} = {{s:\"coriander\"}}. Print {{v:value}} rounded to {{n:2}} places after {{s:\"rounded:\"}}. Print whether {{v:word}} is in {{v:tins}} after {{s:\"found:\"}}. Print every second letter of {{v:text}} starting from the first after {{s:\"letters:\"}}.",
+    "expected": "rounded: 3.14\nfound: True\nletters: cradr",
     "require": {
-      "re": /(?=[\s\S]*\btins\s*=\s*\[)(?=[\s\S]*round\s*\([^)]*,\s*2\s*\))(?=[\s\S]*\bin\s+tins)(?=[\s\S]*\[\s*::\s*2\s*\])(?=[\s\S]*rounded:)(?=[\s\S]*found:)(?=[\s\S]*letters:)(?=[\s\S]*print\s*\()/,
-      "message": "Use round(value, 2), test a word in tins with in, a slice with step 2, and print the rounded:, found: and letters: labels."
+      "re": /(?=[\s\S]*\btins\s*=\s*\[)(?=[\s\S]*\bvalue\s*=\s*3\.14159\b)(?=[\s\S]*\bword\s*=\s*["']leek["'])(?=[\s\S]*\btext\s*=\s*["']coriander["'])(?=[\s\S]*round\s*\([^)]*,\s*2\s*\))(?=[\s\S]*\bword\s+in\s+tins\b)(?=[\s\S]*\[\s*(?:0)?\s*::\s*2\s*\])(?=[\s\S]*["']rounded:["'])(?=[\s\S]*["']found:["'])(?=[\s\S]*["']letters:["'])(?=[\s\S]*print\s*\()/,
+      "message": "Set the four values, then use round(value, 2), word in tins and text[::2], and print rounded:, found: and letters:."
     },
-    "open": true
+    "hint": "Use round(value, 2), word in tins, and text[::2], then print the three labels."
   },
   {
     "id": 12,
@@ -381,13 +388,13 @@ export const INTERMEDIATE_ITEMS = [
     "kind": "challenge",
     "title": "banana tally and reverse sort",
     "intro": "Count and find letters in a word, then sort numbers backwards.",
-    "task": "Pick your own word and a letter to count in it. Print how many times that letter appears with {{fn:count}} after {{s:\"count:\"}}. Pick another letter and print where it first appears with {{fn:find}} after {{s:\"first:\"}}. Make a tuple called {{v:prices}} with four whole numbers of your choice and print it sorted from largest to smallest after {{s:\"sorted:\"}}. Use your own word and numbers.",
-    "expected": "",
+    "task": "Set {{v:word}} = {{s:\"banana\"}}, {{v:letter}} = {{s:\"a\"}}, and {{v:other}} = {{s:\"n\"}}. Print how many times {{v:letter}} appears in {{v:word}} with count after {{s:\"count:\"}}. Print where {{v:other}} first appears in {{v:word}} with find after {{s:\"first:\"}}. Set {{v:prices}} = ({{n:12}}, {{n:5}}, {{n:20}}, {{n:8}}) as a tuple and print it sorted from largest to smallest after {{s:\"sorted:\"}}.",
+    "expected": "count: 3\nfirst: 2\nsorted: [20, 12, 8, 5]",
     "require": {
-      "re": /(?=[\s\S]*\.count\s*\()(?=[\s\S]*\.find\s*\()(?=[\s\S]*\bprices\s*=\s*\()(?=[\s\S]*sorted\s*\([^)]*reverse\s*=\s*True)(?=[\s\S]*count:)(?=[\s\S]*first:)(?=[\s\S]*sorted:)(?=[\s\S]*print\s*\()/,
-      "message": "Use .count(), .find(), sorted(prices, reverse=True) and print the count:, first: and sorted: labels."
+      "re": /(?=[\s\S]*\bword\s*=\s*["']banana["'])(?=[\s\S]*\bletter\s*=\s*["']a["'])(?=[\s\S]*\bother\s*=\s*["']n["'])(?=[\s\S]*\bprices\s*=\s*\()(?=[\s\S]*\.count\s*\([^)]*\))(?=[\s\S]*\.find\s*\([^)]*\))(?=[\s\S]*(?:sorted\s*\([^)]*prices[^)]*reverse\s*=\s*True|sorted\s*\(\s*prices\s*\)\s*\[\s*::\s*-1\s*\]))(?=[\s\S]*["']count:["'])(?=[\s\S]*["']first:["'])(?=[\s\S]*["']sorted:["'])(?=[\s\S]*print\s*\()/,
+      "message": "Set the words and prices, then use .count(), .find(), and sort prices from largest to smallest, and print count:, first: and sorted:."
     },
-    "open": true
+    "hint": "Use word.count(letter), word.find(other), and sorted(prices, reverse=True), then print the three labels."
   },
   {
     "id": 18,
@@ -519,13 +526,13 @@ export const INTERMEDIATE_ITEMS = [
     "kind": "challenge",
     "title": "market crates loop",
     "intro": "Print your own groups and numbered lists with items() and enumerate().",
-    "task": "Make a dictionary called {{v:crates}} with two group names of your choice. Each group holds a list of at least two words. Loop over {{v:crates}} with {{fn:items}}. Print each group name, then print its words numbered from {{n:1}} with {{fn:enumerate}} as a number, a dot, a space and the word. Use your own groups and words.",
-    "expected": "",
+    "task": "Set {{v:crates}} = {\"fruit\": [\"leek\", \"beet\"], \"drink\": [\"tea\", \"juice\"]}. Loop over {{v:crates}} with items. Print each group name, then print its words numbered from {{n:1}} with enumerate as a number, a dot, a space and the word.",
+    "expected": "fruit\n1. leek\n2. beet\ndrink\n1. tea\n2. juice",
     "require": {
       "re": /(?=[\s\S]*\bcrates\s*=\s*\{)(?=[\s\S]*\.items\s*\(\s*\))(?=[\s\S]*enumerate\s*\([^)]*,\s*1\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Make crates a dictionary, loop with .items(), and number each word with enumerate(..., 1)."
     },
-    "open": true
+    "hint": "Loop with crates.items(), print the group name, then print(f\"{number}. {word}\") with enumerate(words, 1)."
   },
   {
     "id": 24,
@@ -840,19 +847,22 @@ export const INTERMEDIATE_ITEMS = [
     },
     "lesson": {
       "lead": "You can chain calls. Each one works on the answer of the one before.",
-      "steps": ["\"  Parsnip  \".strip() gives \"Parsnip\".", "Then .lower() makes it parsnip.", "Left to right, with no extra brackets."],
+      "steps": [
+        "\"  Parsnip  \".strip() gives \"Parsnip\".",
+        "Then .lower() makes it parsnip.",
+        "Left to right, with no extra brackets."
+      ],
       "code": "my_chock = ['  Parsnip  ', 'Shallot', ' bake ']\nfor my_stake in my_chock:\n    clean = my_stake.strip().lower()\n    print(f'[{my_stake}] -> {clean}')",
       "output": "[  Parsnip  ] -> parsnip\n[Shallot] -> shallot\n[ bake ] -> bake",
       "tip": "Two calls are easy to read. With three or more, use a variable between."
     },
-    "task": "Choose your own word with extra spaces and capital letters, such as {{s:\"  Shallot  \"}}. Print it cleaned and lowercase in one chained line using {{fn:strip}} then {{fn:lower}}.",
-    "expected": "",
+    "task": "Set {{v:word}} = {{s:\" Shallot \"}}. Print it cleaned and lowercase in one chained line using strip then lower.",
+    "expected": "shallot",
     "require": {
-      "re": /(?=[\s\S]*print\s*\([^)]*\.strip\s*\(\s*\)\.lower\s*\(\s*\))/,
-      "message": "Print the word with strip() then lower() chained inside print()."
+      "re": /(?=[\s\S]*\bword\s*=\s*["'] Shallot ["'])(?=[\s\S]*print\s*\([^)]*\.strip\s*\(\s*\)\.lower\s*\(\s*\)[^)]*\))/,
+      "message": "Store the padded word in word, then print word.strip().lower() in one chained line."
     },
-    "hint": "Use print(\"  Shallot  \".strip().lower()) with your own word.",
-    "open": true
+    "hint": "Set word to \" Shallot \" with the spaces, then print(word.strip().lower())."
   },
   {
     "id": 38,
@@ -909,12 +919,12 @@ export const INTERMEDIATE_ITEMS = [
     "kind": "exit",
     "title": "timber rows doubled",
     "intro": "Parse lines, skip bad numbers and report doubles with a set.",
-    "task": "Make your own list called {{v:lines}} with at least four lines in the form {{s:\"name,size\"}}. One line must have a size that is not a number. Use at least one name twice. Split each line on the comma and convert each size with {{fn:int}} inside a try block. Skip any bad row with {{fn:continue}}, and store double as size times {{n:2}}. Print each good row with {{fn:enumerate}} starting at {{n:1}} as number, name and double separated by spaces. Then print the total of the doubles after {{s:\"total\"}} and the number of different names after {{s:\"names\"}}. Pick your own names, sizes and one bad row.",
-    "expected": "",
+    "task": "Set {{v:lines}} = [{{s:\"oak,3\"}}, {{s:\"pine,5\"}}, {{s:\"oak,4\"}}, {{s:\"elm,wide\"}}, {{s:\"ash,2\"}}]. Split each line on the comma and convert each size with int inside a try block. Skip any bad row with continue, and store double as size times {{n:2}}. Print each good row with enumerate starting at {{n:1}} as number, name and double separated by spaces. Then print the total of the doubles after {{s:\"total:\"}} and the number of different names after {{s:\"names:\"}}.",
+    "expected": "1 oak 6\n2 pine 10\n3 oak 8\n4 ash 4\ntotal: 28\nnames: 3",
     "require": {
-      "re": /(?=[\s\S]*\blines\s*=\s*\[)(?=[\s\S]*try\s*:)(?=[\s\S]*except\s+ValueError\s*:)(?=[\s\S]*\bcontinue\b)(?=[\s\S]*\bint\s*\()(?=[\s\S]*enumerate\s*\([^)]*,\s*1\s*\))(?=[\s\S]*\bset\s*\()(?=[\s\S]*print\s*\()/,
-      "message": "Use int() inside try, skip bad rows with continue, then enumerate(..., 1) and set() for the report."
+      "re": /(?=[\s\S]*\blines\s*=\s*\[)(?=[\s\S]*try\s*:)(?=[\s\S]*except\s+ValueError\s*:)(?=[\s\S]*\bcontinue\b)(?=[\s\S]*\bint\s*\()(?=[\s\S]*enumerate\s*\([^)]*,\s*1\s*\))(?=[\s\S]*\bset\s*\()(?=[\s\S]*["']total:["'])(?=[\s\S]*["']names:["'])(?=[\s\S]*print\s*\()/,
+      "message": "Use int() inside try, skip bad rows with continue, then use enumerate(..., 1) and set() for the report."
     },
-    "open": true
+    "hint": "Split each line, use int inside try, skip bad rows with continue, then print good rows with enumerate and the total and name count."
   }
 ];

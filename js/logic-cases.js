@@ -26777,6 +26777,216 @@ export const LOGIC_CASES = {
    }
   ]
  },
+ "intermediate:4": {
+  "cases": [
+   {
+    "set": {
+     "symbol": "#",
+     "count": 3,
+     "favorite": "kale"
+    },
+    "expect": "###\nI love kale!",
+    "label": "symbol = \"#\", count = 3 and favorite = \"kale\""
+   },
+   {
+    "set": {
+     "symbol": "-",
+     "count": 5,
+     "favorite": "soup"
+    },
+    "expect": "-----\nI love soup!",
+    "label": "symbol = \"-\", count = 5 and favorite = \"soup\""
+   }
+  ]
+ },
+ "intermediate:5": {
+  "cases": [
+   {
+    "set": {
+     "candles": 50,
+     "per_box": 6
+    },
+    "expect": "full: 8\nspare: 2\n================\ntotal: 10",
+    "label": "candles = 50 and per_box = 6"
+   },
+   {
+    "set": {
+     "candles": 17,
+     "per_box": 5
+    },
+    "expect": "full: 3\nspare: 2\n================\ntotal: 5",
+    "label": "candles = 17 and per_box = 5"
+   }
+  ]
+ },
+ "intermediate:9": {
+  "cases": [
+   {
+    "set": {
+     "first": "kale",
+     "second": "leek",
+     "third": "mint"
+    },
+    "expect": "kale | leek | mint",
+    "label": "first = \"kale\", second = \"leek\" and third = \"mint\""
+   },
+   {
+    "set": {
+     "first": "pea",
+     "second": "beet",
+     "third": "corn"
+    },
+    "expect": "pea | beet | corn",
+    "label": "first = \"pea\", second = \"beet\" and third = \"corn\""
+   }
+  ]
+ },
+ "intermediate:11": {
+  "cases": [
+   {
+    "set": {
+     "tins": [
+      "kale",
+      "mint"
+     ],
+     "value": 2.5,
+     "word": "beet",
+     "text": "tomato"
+    },
+    "expect": "rounded: 2.5\nfound: False\nletters: tmt",
+    "label": "tins = [\"kale\", \"mint\"], value = 2.5, word = \"beet\" and text = \"tomato\""
+   },
+   {
+    "set": {
+     "tins": [
+      "leek",
+      "beet"
+     ],
+     "value": 10.12345,
+     "word": "leek",
+     "text": "basil"
+    },
+    "expect": "rounded: 10.12\nfound: True\nletters: bsl",
+    "label": "tins = [\"leek\", \"beet\"], value = 10.12345, word = \"leek\" and text = \"basil\""
+   }
+  ]
+ },
+ "intermediate:17": {
+  "cases": [
+   {
+    "set": {
+     "word": "kale",
+     "letter": "k",
+     "other": "e",
+     "prices": [
+      1,
+      9,
+      3,
+      4
+     ]
+    },
+    "expect": "count: 1\nfirst: 3\nsorted: [9, 4, 3, 1]",
+    "label": "word = \"kale\", letter = \"k\", other = \"e\" and prices = (1, 9, 3, 4)"
+   },
+   {
+    "set": {
+     "word": "tomato",
+     "letter": "o",
+     "other": "t",
+     "prices": [
+      6,
+      2,
+      8,
+      4
+     ]
+    },
+    "expect": "count: 2\nfirst: 0\nsorted: [8, 6, 4, 2]",
+    "label": "word = \"tomato\", letter = \"o\", other = \"t\" and prices = (6, 2, 8, 4)"
+   }
+  ]
+ },
+ "intermediate:23": {
+  "cases": [
+   {
+    "set": {
+     "crates": {
+      "veg": [
+       "pea"
+      ],
+      "spice": [
+       "mint",
+       "dill",
+       "sage"
+      ]
+     }
+    },
+    "expect": "veg\n1. pea\nspice\n1. mint\n2. dill\n3. sage",
+    "label": "crates = {\"veg\": [\"pea\"], \"spice\": [\"mint\", \"dill\", \"sage\"]}"
+   },
+   {
+    "set": {
+     "crates": {
+      "drink": [
+       "tea",
+       "juice"
+      ],
+      "snack": [
+       "nuts"
+      ]
+     }
+    },
+    "expect": "drink\n1. tea\n2. juice\nsnack\n1. nuts",
+    "label": "crates = {\"drink\": [\"tea\", \"juice\"], \"snack\": [\"nuts\"]}"
+   }
+  ]
+ },
+ "intermediate:37": {
+  "cases": [
+   {
+    "set": {
+     "word": " Parsnip "
+    },
+    "expect": "parsnip",
+    "label": "word = \" Parsnip \""
+   },
+   {
+    "set": {
+     "word": "  BEET "
+    },
+    "expect": "beet",
+    "label": "word = \"  BEET \""
+   }
+  ]
+ },
+ "intermediate:40": {
+  "cases": [
+   {
+    "set": {
+     "lines": [
+      "bee,2",
+      "ash,x",
+      "bee,3",
+      "elm,1"
+     ]
+    },
+    "expect": "1 bee 4\n2 bee 6\n3 elm 2\ntotal: 12\nnames: 2",
+    "label": "lines = [\"bee,2\", \"ash,x\", \"bee,3\", \"elm,1\"]"
+   },
+   {
+    "set": {
+     "lines": [
+      "oak,1",
+      "pine,4",
+      "oak,2",
+      "ash,bag",
+      "elm,3"
+     ]
+    },
+    "expect": "1 oak 2\n2 pine 8\n3 oak 4\n4 elm 6\ntotal: 20\nnames: 3",
+    "label": "lines = [\"oak,1\", \"pine,4\", \"oak,2\", \"ash,bag\", \"elm,3\"]"
+   }
+  ]
+ },
  "iterators:8": {
   "cases": [
    {
