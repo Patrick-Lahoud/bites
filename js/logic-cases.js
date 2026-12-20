@@ -33862,6 +33862,42 @@ export const LOGIC_CASES = {
    }
   ]
  },
+ "objects:1": {
+  "cases": [
+   {
+    "set": {
+     "message": "jar ready"
+    },
+    "expect": "jar ready",
+    "label": "message = \"jar ready\""
+   },
+   {
+    "set": {
+     "message": "empty jar"
+    },
+    "expect": "empty jar",
+    "label": "message = \"empty jar\""
+   }
+  ]
+ },
+ "objects:2": {
+  "cases": [
+   {
+    "set": {
+     "kettle": 7
+    },
+    "expect": "<class 'int'>",
+    "label": "kettle = 7"
+   },
+   {
+    "set": {
+     "kettle": "leek"
+    },
+    "expect": "<class 'str'>",
+    "label": "kettle = \"leek\""
+   }
+  ]
+ },
  "outliers:5": {
   "cases": [
    {

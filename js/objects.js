@@ -11,18 +11,22 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "A class is a plan. It groups its own code in one place. Making the plan does not make a thing.",
-      "steps": ["Write class, then a name with a capital letter, then a colon.", "Indent the body by 4 spaces.", "pass means the body is empty for now."],
+      "steps": [
+        "Write class, then a name with a capital letter, then a colon.",
+        "Indent the body by 4 spaces.",
+        "pass means the body is empty for now."
+      ],
       "code": "class Turnip:\n    pass\n\n\nclass Basket:\n    pass\n\n\nprint(\"two plans ready\")",
       "output": "two plans ready",
       "tip": "The name of a class starts with a capital letter. It is a habit python people share."
     },
-    "task": "Make an empty class called {{v:Jar}} with {{v:pass}}, then print {{out:jar plan}}.",
+    "task": "Make an empty class called {{v:Jar}} with {{fn:pass}}. Set {{v:message}} = {{s:\"jar plan\"}} and print {{v:message}}.",
     "expected": "jar plan",
     "require": {
-      "re": /(?=[\s\S]*class\s+Jar\s*:\s*\n\s*pass)(?=[\s\S]*print\s*\(\s*["']jar plan["']\s*\))/,
-      "message": "Write class Jar: with an indented pass, then print jar plan."
+      "re": /(?=[\s\S]*class\s+Jar\s*:\s*\n\s*pass)(?=[\s\S]*\bmessage\s*=\s*["']jar plan["'])(?=[\s\S]*print\s*\(\s*message\s*\))/,
+      "message": "Write class Jar: with an indented pass, set message, then print(message)."
     },
-    "hint": "Write class Jar: then an indented pass. Put the print at the left edge."
+    "hint": "Write class Jar: then an indented pass. Set message to \"jar plan\" and print(message)."
   },
   {
     "id": 2,
@@ -36,18 +40,22 @@ export const OBJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "Calling a class makes an object. The class is the plan. The object is the thing.",
-      "steps": ["Write the class name and empty brackets.", "Save the object in a variable.", "type() shows which class made it."],
+      "steps": [
+        "Write the class name and empty brackets.",
+        "Save the object in a variable.",
+        "type() shows which class made it."
+      ],
       "code": "class Leek:\n    pass\n\n\none = Leek()\ntwo = Leek()\nprint(type(one))\nprint(\"two objects\")",
       "output": "<class '__main__.Leek'>\ntwo objects",
       "tip": "You can make many objects from one class. Each call gives a new one."
     },
-    "task": "Make a class {{v:Basket}} with {{v:pass}}. Make one object in a variable called {{v:kettle}} and print {{fn:type}} of it to show {{out:<class '__main__.basket'>}}.",
+    "task": "Make a class {{v:Basket}} with {{fn:pass}}. Make one object in a variable called {{v:kettle}} and print {{fn:type}} of it.",
     "expected": "<class '__main__.basket'>",
     "require": {
-      "re": /(?=[\s\S]*class\s+Basket\s*:\s*\n\s*pass)(?=[\s\S]*\bkettle\s*=\s*Basket\s*\(\s*\))(?=[\s\S]*print\s*\(\s*type\s*\(\s*kettle\s*\)\s*\))/,
-      "message": "Make class Basket with pass, set kettle = Basket(), then print(type(kettle))."
+      "re": /(?=[\s\S]*class\s+Basket\s*:\s*\n\s*pass)(?=[\s\S]*\bkettle\s*=\s*Basket\s*\(\s*\))(?=[\s\S]*type\s*\(\s*kettle\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Make class Basket with pass, set kettle = Basket(), and print type(kettle)."
     },
-    "hint": "Write kettle = Basket(), then print(type(kettle))."
+    "hint": "Write class Basket: with pass, set kettle = Basket(), then print(type(kettle))."
   },
   {
     "id": 3,
