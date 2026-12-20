@@ -24,11 +24,11 @@ export const TEST_ITEMS = [
       "tip": "A test in one minute is cheaper than a bug report from a user a month later.",
       "output": "caught by a test: 1 minute to fix\ncaught a month later: 43200 minutes of work\ntest early, fix early"
     },
-    "task": "Set {{v:early}} to {{n:2}} and {{v:late}} to {{n:60}} * {{n:24}} * {{n:30}}. Print {{s:\"caught early:\"}} and {{v:early}}, then {{s:\"caught late:\"}} and {{v:late}}, and finish with {{s:\"test today\"}}. Output: {{out:caught early: 2\\ncaught late: 43200\\ntest today}}",
+    "task": "Set {{v:early}} = {{n:2}}. Compute {{v:late}} = 60 * 24 * 30. Print {{s:\"caught early:\"}} and early, {{s:\"caught late:\"}} and late, then {{s:\"test today\"}}. Output: {{out:caught early: 2\\ncaught late: 43200\\ntest today}}",
     "expected": "caught early: 2\ncaught late: 43200\ntest today",
-    "hint": "Keep the two numbers, then print the three labelled lines.",
+    "hint": "Use the named values and the requested checks, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*\bearly\s*=\s*2\b)(?=[\s\S]*\blate\s*=\s*60\s*\*\s*24\s*\*\s*30)(?=[\s\S]*"caught early:")(?=[\s\S]*"test today")/,
+      "re": /(?=[\s\S]*\bearly\s*=\s*\d+)(?=[\s\S]*\blate\s*=\s*60\s*\*\s*24\s*\*\s*30)(?=[\s\S]*print\s*\()/,
       "message": "Print the early and late minutes, then the test today line."
     }
   },
@@ -53,11 +53,11 @@ export const TEST_ITEMS = [
       "tip": "If the two values are not the same, you found a problem or a wrong expectation.",
       "output": "result: 8\nexpected: 8\nmatch: True"
     },
-    "task": "Make a function {{fn:subtract}} that returns {{v:a}} minus {{v:trial}}. Set {{v:probe}} to {{fn:subtract}} of {{n:10}} and {{n:4}}, and {{v:expected}} to {{n:6}}. Print {{s:\"result:\"}} and {{v:probe}}, {{s:\"expected:\"}} and {{v:expected}}, then {{s:\"match:\"}} and whether the two values are equal. Output: {{out:result: 6\\nexpected: 6\\nmatch: true}}",
-    "expected": "result: 6\nexpected: 6\nmatch: true",
-    "hint": "Inside subtract, return a - trial. Then print the three lines.",
+    "task": "Make a function {{fn:subtract}} that returns {{v:a}} minus {{v:b}}. Set {{v:a}} = {{n:10}}, {{v:b}} = {{n:4}}, {{v:expected}} = {{n:6}}, and {{v:probe}} to subtract(a, b). Print {{s:\"result:\"}} and probe, {{s:\"expected:\"}} and expected, then {{s:\"match:\"}} and whether they are equal. Output: {{out:result: 6\\nexpected: 6\\nmatch: True}}",
+    "expected": "result: 6\nexpected: 6\nmatch: True",
+    "hint": "Use the named values and the requested checks, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*def\s+subtract)(?=[\s\S]*probe\s*=\s*subtract\s*\(\s*10\s*,\s*4\s*\))(?=[\s\S]*expected\s*=\s*6)(?=[\s\S]*"result:")(?=[\s\S]*"match:")/,
+      "re": /(?=[\s\S]*def\s+subtract\s*\(\s*a\s*,\s*b\s*\))(?=[\s\S]*return\s+a\s*-\s*b)(?=[\s\S]*\ba\s*=\s*\d+)(?=[\s\S]*\bb\s*=\s*\d+)(?=[\s\S]*\bexpected\s*=\s*\d+)(?=[\s\S]*print\s*\()/,
       "message": "Define subtract, compare probe with expected, and print the match."
     }
   },
@@ -82,11 +82,11 @@ export const TEST_ITEMS = [
       "tip": "A passing assert prints nothing. The print lines here are only to show the result.",
       "output": "pass: 2 + 2 is 4\ncaught fail: the assert stopped that block\nprogram continues"
     },
-    "task": "Run a passing {{fn:assert}} that {{n:4}} * {{n:4}} == {{n:16}}, then print {{s:\"pass: 4 * 4 is 16\"}}. Next put {{fn:assert}} with {{n:4}} * {{n:4}} == {{n:15}} inside a try block, catch AssertionError, and print {{s:\"caught fail: 4 * 4 is not 15\"}}. End with {{s:\"done\"}}. Output: {{out:pass: 4 * 4 is 16\\ncaught fail: 4 * 4 is not 15\\ndone}}",
+    "task": "Set {{v:left}} = {{n:4}}, {{v:right}} = {{n:4}}, {{v:good}} = {{n:16}} and {{v:bad}} = {{n:15}}. Assert {{v:left}} * {{v:right}} == {{v:good}} and print {{s:\"pass:\"}} with {{v:left}} * {{v:right}} is {{v:good}}. Put a failing assert left * right == bad inside a try block, catch AssertionError, and print {{s:\"caught fail:\"}} with left * right is not bad. End with {{s:\"done\"}}. Output: {{out:pass: 4 * 4 is 16\\ncaught fail: 4 * 4 is not 15\\ndone}}",
     "expected": "pass: 4 * 4 is 16\ncaught fail: 4 * 4 is not 15\ndone",
-    "hint": "Put the second assert inside try, and print the caught line in except AssertionError.",
+    "hint": "Use the named values and the requested checks, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*assert\s+4\s*\*\s*4\s*==\s*16)(?=[\s\S]*try:)(?=[\s\S]*except\s+AssertionError)(?=[\s\S]*"caught fail: 4 \* 4 is not 15")(?=[\s\S]*"done")/,
+      "re": /(?=[\s\S]*\bleft\s*=\s*\d+)(?=[\s\S]*\bright\s*=\s*\d+)(?=[\s\S]*\bgood\s*=\s*\d+)(?=[\s\S]*\bbad\s*=\s*\d+)(?=[\s\S]*assert\s+left\s*\*\s*right\s*==\s*good)(?=[\s\S]*try\s*:)(?=[\s\S]*except\s+AssertionError)(?=[\s\S]*print\s*\()/,
       "message": "Show a passing assert and a failing assert caught by try and except."
     }
   },
@@ -111,11 +111,11 @@ export const TEST_ITEMS = [
       "tip": "A good message says what you expected, for example: total of [] should be 0.",
       "output": "pass: message not needed\nmessage: 7 times 6 should be 42"
     },
-    "task": "Use a try block to catch {{fn:assert}} on {{fn:sum}} of [{{n:1}}, {{n:4}}] == {{n:6}} with the message {{s:\"the sum should be 6\"}}. Catch AssertionError as {{v:check}} and print {{s:\"message:\"}} and {{v:check}}. Then run a passing {{fn:assert}} that {{n:2}} + {{n:2}} == {{n:4}} with the message {{s:\"two plus two is four\"}} and print {{s:\"pass\"}}. Output: {{out:message: the sum should be 6\\npass}}",
+    "task": "Set {{v:first}} = {{n:1}}, {{v:second}} = {{n:4}}, {{v:wrong}} = {{n:6}} and {{v:right}} = {{n:5}}. Use a try block to catch {{fn:assert}} on sum([first, second]) == wrong with the message {{s:\"the sum should be\"}} followed by wrong. Catch AssertionError as {{v:check}} and print {{s:\"message:\"}} and check. Then run a passing assert that first + second == right with the message {{s:\"two plus two is four\"}} and print {{s:\"pass\"}}. Output: {{out:message: the sum should be 6\\npass}}",
     "expected": "message: the sum should be 6\npass",
-    "hint": "The message goes after a comma on the same assert line. Catch the error with except AssertionError as check.",
+    "hint": "Use the named values and the requested checks, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*assert\s+sum\s*\(\s*\[\s*1\s*,\s*4\s*\]\s*\)\s*==\s*6)(?=[\s\S]*"the sum should be 6")(?=[\s\S]*except\s+AssertionError\s+as\s+check)(?=[\s\S]*"message:")/,
+      "re": /(?=[\s\S]*\bfirst\s*=\s*\d+)(?=[\s\S]*\bsecond\s*=\s*\d+)(?=[\s\S]*\bwrong\s*=\s*\d+)(?=[\s\S]*\bright\s*=\s*\d+)(?=[\s\S]*try\s*:)(?=[\s\S]*sum\s*\()(?=[\s\S]*assert\s+first\s*\+\s*second\s*==\s*right)(?=[\s\S]*except\s+AssertionError\s+as\s+check)(?=[\s\S]*print\s*\()/,
       "message": "Add a message to the assert and print it from except AssertionError as check."
     }
   },
@@ -140,11 +140,11 @@ export const TEST_ITEMS = [
       "tip": "Test empty input before a user finds it for you.",
       "output": "normal double: pass\nzero double: pass\nnormal first_word: pass\nempty string first_word: pass"
     },
-    "task": "Make {{fn:square}} return its number multiplied by itself and {{fn:first_char}} return the first character of text or an empty string when text is empty. Assert that {{fn:square}} of {{n:5}} is {{n:25}}, that {{fn:square}} of {{n:0}} is {{n:0}}, that {{fn:first_char}} of {{s:\"turnip\"}} is {{s:\"s\"}}, and that {{fn:first_char}} of {{s:\"\"}} is {{s:\"\"}}. Print {{s:\"normal\"}}, {{s:\"zero\"}}, {{s:\"empty string\"}}, and {{s:\"all four passed\"}} on separate lines. Output: {{out:normal\\nzero\\nempty string\\nall four passed}}",
-    "expected": "normal\nzero\nempty string\nall four passed",
-    "hint": "Write both functions, then four asserts, then the four print lines.",
+    "task": "Make {{fn:square}} return its number multiplied by itself and {{fn:first_char}} return the first character of text or an empty string when text is empty. Set {{v:n}} = {{n:5}}, {{v:z}} = {{n:0}}, {{v:word}} = {{s:\"turnip\"}} and {{v:blank}} = {{s:\"\"}}. Assert square(n) == n * n, square(z) == z * z, first_char(word) == word[0], and first_char(blank) == {{s:\"\"}}. Print {{s:\"normal:\"}} and square(n), {{s:\"zero:\"}} and square(z), {{s:\"empty string:\"}} and the empty text, and {{s:\"all four passed\"}}. Output: {{out:normal: 25\\nzero: 0\\nempty string: ''\\nall four passed}}",
+    "expected": "normal: 25\nzero: 0\nempty string: ''\nall four passed",
+    "hint": "Use the named values and the requested checks, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*assert)(?=[\s\S]*\bsquare\b)(?=[\s\S]*\bfirst_char\b)(?=[\s\S]*"empty string")(?=[\s\S]*"all four passed")/,
+      "re": /(?=[\s\S]*def\s+square\s*\()(?=[\s\S]*def\s+first_char\s*\()(?=[\s\S]*\bn\s*=\s*\d+)(?=[\s\S]*\bz\s*=\s*\d+)(?=[\s\S]*\bword\s*=\s*["'])(?=[\s\S]*\bblank\s*=\s*["'])(?=[\s\S]*assert\s+square\s*\(\s*n\s*\))(?=[\s\S]*assert\s+square\s*\(\s*z\s*\))(?=[\s\S]*assert\s+first_char\s*\(\s*word\s*\))(?=[\s\S]*assert\s+first_char\s*\(\s*blank\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Use asserts for the normal, zero and empty string cases, then print the four lines."
     }
   },
@@ -153,13 +153,13 @@ export const TEST_ITEMS = [
     "kind": "challenge",
     "title": "hand check and caught assert",
     "intro": "No new words. Check your own square tile and catch a failing assert.",
-    "task": "Make {{fn:box_area}} return the area of a square tile with side {{v:side}}, which is {{v:side}} times itself. Pick your own whole number side of at least {{n:2}} and set {{v:result}} to {{fn:box_area}} of it. Print {{s:\"check:\"}} and {{v:result}}, {{s:\"expected:\"}} and {{v:result}}, then {{s:\"match:\"}} and whether they are equal. Use a try block to assert {{fn:box_area}} of your side == your side times itself plus {{n:1}} with a message about the tile area, catch {{fn:AssertionError}} as {{v:err}} and print {{s:\"caught:\"}} and {{v:err}}. Then assert {{fn:box_area}} of {{n:0}} == {{n:0}} and print {{s:\"zero: pass\"}}. Pick your own side and message.",
-    "expected": "",
+    "task": "Make {{fn:box_area}} return the area of a square tile with side {{v:side}}. Set {{v:side}} = {{n:4}} and {{v:message}} = {{s:\"tile area should be square\"}}. Set {{v:result}} to box_area(side) and expected to side times itself. Print {{s:\"check:\"}} and result, {{s:\"expected:\"}} and expected, then {{s:\"match:\"}} and whether they match. Use a try block to assert box_area(side) == side * side + 1 with message, catch AssertionError as {{v:err}} and print {{s:\"caught:\"}} and err. Then assert box_area(0) == 0 and print {{s:\"zero: pass\"}}. Output: {{out:check: 16\\nexpected: 16\\nmatch: True\\ncaught: tile area should be square\\nzero: pass}}",
+    "expected": "check: 16\nexpected: 16\nmatch: True\ncaught: tile area should be square\nzero: pass",
     "require": {
-      "re": /(?=[\s\S]*def\s+box_area)(?=[\s\S]*assert\s+box_area)(?=[\s\S]*except\s+AssertionError)(?=[\s\S]*box_area\s*\(\s*0\s*\)\s*==\s*0)/,
+      "re": /(?=[\s\S]*def\s+box_area\s*\()(?=[\s\S]*return\s+side\s*\*\s*side)(?=[\s\S]*\bside\s*=\s*\d+)(?=[\s\S]*\bmessage\s*=\s*["'])(?=[\s\S]*try\s*:)(?=[\s\S]*except\s+AssertionError\s+as\s+err)(?=[\s\S]*assert\s+box_area\s*\(\s*0\s*\)\s*==\s*0)(?=[\s\S]*print\s*\()/,
       "message": "Define box_area, catch the failing assert with its message, and assert the zero case."
     },
-    "open": true
+    "hint": "Use the named values and the requested checks, then print the shown lines."
   },
   {
     "id": 7,
@@ -182,11 +182,11 @@ export const TEST_ITEMS = [
       "tip": "Edge cases are still valid input. The function should handle them without a crash.",
       "output": "spaces only: pass\nsingle word: pass"
     },
-    "task": "Make {{fn:first_word}} return the first word of text, or an empty string when there are no words. Assert {{fn:first_word}} of {{s:\"   \"}} == {{s:\"\"}} and print {{s:\"spaces only: pass\"}}. Assert {{fn:first_word}} of {{s:\"fennel\"}} == {{s:\"fennel\"}} and print {{s:\"one word: pass\"}}. Output: {{out:spaces only: pass\\none word: pass}}",
-    "expected": "spaces only: pass\none word: pass",
-    "hint": "Use split() to check for words, then assert both edge cases.",
+    "task": "Make {{fn:first_word}} return the first word of text, or an empty string when there are no words. Set {{v:blank}} = {{s:\"   \"}} and {{v:word}} = {{s:\"fennel\"}}. Assert first_word(blank) == {{s:\"\"}} and print {{s:\"spaces only:\"}} and the result. Assert first_word(word) == word and print {{s:\"one word:\"}} and the result. Output: {{out:spaces only: ''\\none word: fennel}}",
+    "expected": "spaces only: ''\none word: fennel",
+    "hint": "Use the named values and the requested checks, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*def\s+first_word)(?=[\s\S]*assert)(?=[\s\S]*"\s+")(?=[\s\S]*"spaces only: pass")(?=[\s\S]*"one word: pass")/,
+      "re": /(?=[\s\S]*def\s+first_word\s*\()(?=[\s\S]*\bblank\s*=\s*["'])(?=[\s\S]*\bword\s*=\s*["'])(?=[\s\S]*assert\s+first_word\s*\(\s*blank\s*\)\s*==\s*["']["'])(?=[\s\S]*assert\s+first_word\s*\(\s*word\s*\)\s*==\s*word)(?=[\s\S]*print\s*\()/,
       "message": "Test whitespace-only and one-word inputs with asserts."
     }
   },
@@ -211,11 +211,11 @@ export const TEST_ITEMS = [
       "tip": "The edges of a range are often where the first bug appears.",
       "output": "empty list: pass\none item: pass\nnegative number: pass"
     },
-    "task": "Define {{fn:total}} to return the sum of its list. Assert {{fn:total}} of [] is {{n:0}}, {{fn:total}} of [{{n:9}}] is {{n:9}}, and {{fn:total}} of [{{n:-2}}] is {{n:-2}}. Print {{s:\"empty list: pass\"}}, {{s:\"one item: pass\"}}, and {{s:\"negative number: pass\"}}. Output: {{out:empty list: pass\\none item: pass\\nnegative number: pass}}",
-    "expected": "empty list: pass\none item: pass\nnegative number: pass",
-    "hint": "Use asserts for [], [9] and [-2], each followed by its print.",
+    "task": "Define {{fn:total}} to return the sum of its list. Set {{v:one}} = [{{n:9}}] and {{v:negative}} = [{{n:-2}}]. Assert total(empty) == {{n:0}}, total(one) == one[0], and total(negative) == negative[0]. Print {{s:\"empty list:\"}} and total of [], {{s:\"one item:\"}} and total(one), and {{s:\"negative number:\"}} and total(negative). Output: {{out:empty list: 0\\none item: 9\\nnegative number: -2}}",
+    "expected": "empty list: 0\none item: 9\nnegative number: -2",
+    "hint": "Use the named values and the requested checks, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*def\s+total)(?=[\s\S]*assert\s+total)(?=[\s\S]*\[\s*\])(?=[\s\S]*\[\s*-2\s*\])(?=[\s\S]*negative number)/,
+      "re": /(?=[\s\S]*def\s+total\s*\()(?=[\s\S]*\bone\s*=\s*\[)(?=[\s\S]*\bnegative\s*=\s*\[)(?=[\s\S]*assert\s+total\s*\(\s*empty\s*\)\s*==\s*0)(?=[\s\S]*assert\s+total\s*\(\s*one\s*\)\s*==\s*one\s*\[\s*0\s*\])(?=[\s\S]*assert\s+total\s*\(\s*negative\s*\)\s*==\s*negative\s*\[\s*0\s*\])(?=[\s\S]*print\s*\()/,
       "message": "Test an empty list, a one-item list and a negative number."
     }
   },
@@ -240,11 +240,11 @@ export const TEST_ITEMS = [
       "tip": "The three steps are: a bug, a test that catches it, and a fix that makes the test pass.",
       "output": "1 bug caught: double of 3 should be 6\n2 after fix: 6\n3 test passes again"
     },
-    "task": "Make {{fn:quad}} return its number plus itself as a bug. Use a try block to catch {{fn:assert}} that {{fn:quad}} of {{n:4}} == {{n:16}} with the message {{s:\"quad of 4 should be 16\"}} and print {{s:\"caught:\"}} and the caught message. Then make {{fn:quad_fixed}} return its number times {{n:4}}, assert {{fn:quad_fixed}} of {{n:4}} == {{n:16}}, print {{s:\"after fix:\"}} and {{fn:quad_fixed}} of {{n:4}}, and print {{s:\"test passes again\"}}. Output: {{out:caught: quad of 4 should be 16\\nafter fix: 16\\ntest passes again}}",
+    "task": "Make {{fn:quad}} return its number plus itself as a bug. Set {{v:value}} = {{n:4}} and {{v:expected}} = {{n:16}}. Use a try block to catch {{fn:assert}} that quad(value) == expected with the message {{s:\"quad of\"}} followed by value and {{s:\"should be\"}} followed by expected, and print {{s:\"caught:\"}} and the caught message. Then make {{fn:quad_fixed}} return its number times {{n:4}}, assert quad_fixed(value) == expected, print {{s:\"after fix:\"}} and quad_fixed(value), and print {{s:\"test passes again\"}}. Output: {{out:caught: quad of 4 should be 16\\nafter fix: 16\\ntest passes again}}",
     "expected": "caught: quad of 4 should be 16\nafter fix: 16\ntest passes again",
-    "hint": "Put the buggy quad and caught assert first, then define quad_fixed and assert it.",
+    "hint": "Use the named values and the requested checks, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*def\s+quad)(?=[\s\S]*assert\s+quad)(?=[\s\S]*except\s+AssertionError)(?=[\s\S]*\bquad_fixed\b)(?=[\s\S]*assert\s+quad_fixed)/,
+      "re": /(?=[\s\S]*def\s+quad\s*\()(?=[\s\S]*return\s+n\s*\+\s*n)(?=[\s\S]*def\s+quad_fixed\s*\()(?=[\s\S]*return\s+n\s*\*\s*4)(?=[\s\S]*\bvalue\s*=\s*\d+)(?=[\s\S]*\bexpected\s*=\s*\d+)(?=[\s\S]*try\s*:)(?=[\s\S]*except\s+AssertionError\s+as\s+err)(?=[\s\S]*print\s*\()/,
       "message": "Show the bug, catch the failing test, then fix and test again."
     }
   },
@@ -269,11 +269,11 @@ export const TEST_ITEMS = [
       "tip": "Separate blocks make it clear what is the tool and what is the proof.",
       "output": "2 tests passed"
     },
-    "task": "Write {{fn:join}} to return two words joined with a space between. Leave a blank line, add the comment {{s:\"# tests\"}}, then assert {{fn:join}} of {{s:\"tea\"}} and {{s:\"cake\"}} equals {{s:\"tea cake\"}}, and of {{s:\"turnip\"}} and {{s:\"cabbage\"}} equals {{s:\"turnip cabbage\"}}. Print {{s:\"2 tests passed\"}}. Output: {{out:2 tests passed}}",
-    "expected": "2 tests passed",
-    "hint": "Return a + \" \" + b. Put the two asserts under # tests.",
+    "task": "Write {{fn:join}} to return two words joined with a space between. Set {{v:left1}} = {{s:\"tea\"}}, {{v:right1}} = {{s:\"cake\"}}, {{v:left2}} = {{s:\"turnip\"}} and {{v:right2}} = {{s:\"cabbage\"}}. Leave a blank line, add the comment {{s:\"# tests\"}}, then assert join(left1, right1) equals left1 plus a space plus right1, and join(left2, right2) equals left2 plus a space plus right2. Print {{s:\"2 tests passed:\"}} with both joined results. Output: {{out:2 tests passed: tea cake | turnip cabbage}}",
+    "expected": "2 tests passed: tea cake | turnip cabbage",
+    "hint": "Use the named values and the requested checks, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*def\s+join)(?=[\s\S]*#\s*tests)(?=[\s\S]*assert\s+join)(?=[\s\S]*2 tests passed)/,
+      "re": /(?=[\s\S]*def\s+join\s*\()(?=[\s\S]*return\s+a\s*\+\s*["'] ["']\s*\+\s*b)(?=[\s\S]*\bleft1\s*=\s*["'])(?=[\s\S]*\bright1\s*=\s*["'])(?=[\s\S]*\bleft2\s*=\s*["'])(?=[\s\S]*\bright2\s*=\s*["'])(?=[\s\S]*#\s*tests)(?=[\s\S]*assert\s+join\s*\(\s*left1\s*,\s*right1\s*\))(?=[\s\S]*assert\s+join\s*\(\s*left2\s*,\s*right2\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Keep the join function first, then a # tests block with asserts."
     }
   },
@@ -298,11 +298,11 @@ export const TEST_ITEMS = [
       "tip": "The test function prints nothing and raises nothing when all is well.",
       "output": "test_total passed"
     },
-    "task": "Make {{fn:total}} return the sum of its list. Make a function {{fn:test_total}} with asserts that {{fn:total}} of [] is {{n:0}} and {{fn:total}} of [{{n:6}}] is {{n:6}}. Call {{fn:test_total}}, then print {{s:\"test_total passed\"}}. Output: {{out:test_total passed}}",
-    "expected": "test_total passed",
-    "hint": "Put both asserts inside test_total, then call test_total on its own line below it.",
+    "task": "Make {{fn:total}} return the sum of its list. Set {{v:single}} = [{{n:6}}]. Make a function {{fn:test_total}} with asserts that total of [] is {{n:0}} and total(single) equals single[0]. Call test_total(single), then print {{s:\"test_total passed:\"}} and total(single). Output: {{out:test_total passed: 6}}",
+    "expected": "test_total passed: 6",
+    "hint": "Use the named values and the requested checks, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*def\s+total)(?=[\s\S]*def\s+test_total)(?=[\s\S]*assert\s+total)(?=[\s\S]*test_total passed)/,
+      "re": /(?=[\s\S]*def\s+total\s*\()(?=[\s\S]*def\s+test_total\s*\()(?=[\s\S]*assert\s+total\s*\(\s*\[\s*\]\s*\)\s*==\s*0)(?=[\s\S]*assert\s+total\s*\(\s*single\s*\))(?=[\s\S]*\bsingle\s*=\s*\[)(?=[\s\S]*test_total\s*\(\s*single\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Define test_total with asserts, call it, then print the passed line."
     }
   },
@@ -311,13 +311,13 @@ export const TEST_ITEMS = [
     "kind": "challenge",
     "title": "label test function",
     "intro": "No new words. Test your own label wrapper with asserts.",
-    "task": "Make {{fn:wrap_label}} return the cleaned text inside square brackets: strip the outer spaces, title-case each word, and return {{s:\"[]\"}} when the text is empty. Pick your own short phrase and check it with asserts inside {{fn:test_wrap_label}}; also assert that {{fn:wrap_label}} of an empty text returns {{s:\"[]\"}}. Call {{fn:test_wrap_label}}, then print {{s:\"wrap tests passed:\"}} and your wrapped label. Pick your own phrase.",
-    "expected": "",
+    "task": "Make {{fn:wrap_label}} return the cleaned text inside square brackets: strip the outer spaces, title-case each word, and return {{s:\"[]\"}} when the text is empty. Set {{v:phrase}} = {{s:\"green tea\"}}. Make {{fn:test_wrap_label}} with asserts that wrap_label(phrase) matches the title-cased phrase in brackets and wrap_label of empty text returns {{s:\"[]\"}}. Call test_wrap_label(phrase), then print {{s:\"wrap tests passed:\"}} and wrap_label(phrase). Output: {{out:wrap tests passed: [Green Tea]}}",
+    "expected": "wrap tests passed: [Green Tea]",
     "require": {
-      "re": /(?=[\s\S]*def\s+wrap_label)(?=[\s\S]*def\s+test_wrap_label)(?=[\s\S]*assert\s+wrap_label)/,
+      "re": /(?=[\s\S]*def\s+wrap_label\s*\()(?=[\s\S]*\.strip\s*\()(?=[\s\S]*\.title\s*\()(?=[\s\S]*def\s+test_wrap_label\s*\()(?=[\s\S]*assert\s+wrap_label\s*\()(?=[\s\S]*\bphrase\s*=\s*["'])(?=[\s\S]*test_wrap_label\s*\(\s*phrase\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Write wrap_label and test_wrap_label with asserts, call the test and print the result line."
     },
-    "open": true
+    "hint": "Use the named values and the requested checks, then print the shown lines."
   },
   {
     "id": 13,
@@ -340,15 +340,14 @@ export const TEST_ITEMS = [
       "tip": "Add a new pair to the list instead of writing another assert line.",
       "output": "3 cases passed"
     },
-    "task": "Make {{fn:double}} return its number times {{n:2}}. Choose three pairs of input and expected output in your own list called {{v:cases}}, for example {{n:4}} with {{n:8}}. Loop over {{v:cases}} with {{v:value}} and {{v:expected}}, assert {{fn:double}} of {{v:value}} == {{v:expected}}, then print one short sentence in your own words that says how many of your cases passed.",
-    "expected": "",
-    "hint": "Write cases = [(4, 8), (0, 0), (-3, -6)], then for value, expected in cases: assert double(value) == expected. Print a short line with len(cases).",
+    "task": "Make {{fn:double}} return its number times {{n:2}}. Set {{v:cases}} = [({{n:4}}, {{n:8}}), ({{n:3}}, {{n:6}}), ({{n:10}}, {{n:20}})]. Loop over cases with {{v:value}} and {{v:expected}}, assert double(value) == expected, and count the passed cases. Print the count of cases passed with the list of doubled values. Output: {{out:3 cases passed: [8, 6, 20]}}",
+    "expected": "3 cases passed: [8, 6, 20]",
+    "hint": "Use the named values and the requested checks, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*def\s+double)(?=[\s\S]*assert\s+double)(?=[\s\S]*print\s*\()/,
+      "re": /(?=[\s\S]*def\s+double\s*\()(?=[\s\S]*return\s+n\s*\*\s*2)(?=[\s\S]*\bcases\s*=\s*\[)(?=[\s\S]*for\s+value\s*,\s*expected\s+in\s+cases)(?=[\s\S]*assert\s+double\s*\(\s*value\s*\)\s*==\s*expected)(?=[\s\S]*print\s*\()/,
       "message": "Define double, check your own cases in a loop with assert, then print your short sentence."
     },
-    "intro": "Pick your own inputs and check them in a loop.",
-    "open": true
+    "intro": "Pick your own inputs and check them in a loop."
   },
   {
     "id": 14,
@@ -372,11 +371,11 @@ export const TEST_ITEMS = [
       "tip": "The loop keeps going after a failed assert, so every bad case is collected.",
       "output": "failures: 3\ndouble(2) should be 4\ndouble(3) should be 6\ndouble(4) should be 8"
     },
-    "task": "Make {{fn:triple}} return its number times {{n:3}}. Set {{v:cases}} to pairs {{n:2}} with {{n:6}}, {{n:4}} with {{n:11}}, {{n:5}} with {{n:15}}, and {{n:6}} with {{n:20}}, and set {{v:bad}} to an empty list. Loop over {{v:cases}} with {{v:value}} and {{v:expected}}. In a try block assert {{fn:triple}} of {{v:value}} == {{v:expected}} with a message {{s:\"wrong at \"}} followed by the value. In except AssertionError as {{v:e}}, use {{fn:bad.append}} to add the message text. After the loop print {{s:\"failures:\"}} and {{fn:len}} of {{v:bad}}, then print each message in {{v:bad}}. Output: {{out:failures: 2\\nwrong at 4\\nwrong at 6}}",
+    "task": "Make {{fn:triple}} return its number times {{n:3}}. Set {{v:cases}} = [({{n:2}}, {{n:6}}), ({{n:4}}, {{n:11}}), ({{n:5}}, {{n:15}}), ({{n:6}}, {{n:20}})] and {{v:bad}} to an empty list. Loop over cases with {{v:value}} and {{v:expected}}. In a try block assert triple(value) == expected with a message {{s:\"wrong at\"}} followed by value. In except AssertionError as {{v:e}}, use {{fn:bad.append}} to add the message text. Print {{s:\"failures:\"}} and the length of bad, then print each message in bad. Output: {{out:failures: 2\\nwrong at 4\\nwrong at 6}}",
     "expected": "failures: 2\nwrong at 4\nwrong at 6",
-    "hint": "Create bad = []. In except AssertionError as e, use bad.append(str(e)); print len(bad) after the loop.",
+    "hint": "Use the named values and the requested checks, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*bad\s*=)(?=[\s\S]*try:)(?=[\s\S]*except\s+AssertionError)(?=[\s\S]*bad\.append)(?=[\s\S]*"failures:")(?=[\s\S]*len)/,
+      "re": /(?=[\s\S]*def\s+triple\s*\()(?=[\s\S]*return\s+n\s*\*\s*3)(?=[\s\S]*\bcases\s*=\s*\[)(?=[\s\S]*\bbad\s*=\s*\[)(?=[\s\S]*for\s+value\s*,\s*expected\s+in\s+cases)(?=[\s\S]*try\s*:)(?=[\s\S]*except\s+AssertionError\s+as\s+e)(?=[\s\S]*bad\.append\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Collect every failed case in bad, then print the count and each message."
     }
   },
@@ -401,11 +400,11 @@ export const TEST_ITEMS = [
       "tip": "Compare the whole value. A check on one key can miss a missing or wrong key.",
       "output": "dict: pass\nlist: pass"
     },
-    "task": "Make {{fn:record}} return a dict with the town and rain it receives under the keys {{s:\"town\"}} and {{s:\"rain\"}}. Make {{fn:towns}} return a list with the {{s:\"town\"}} value from each dict in its list. Assert {{fn:record}} of {{s:\"Ely\"}} and {{n:5}} equals a dict with {{s:\"town\"}} set to {{s:\"Ely\"}} and {{s:\"rain\"}} set to {{n:5}}, then print {{s:\"dict: pass\"}}. Assert {{fn:towns}} of a list of dicts with towns {{s:\"Bristol\"}} and {{s:\"Ely\"}} equals a list with {{s:\"Bristol\"}} then {{s:\"Ely\"}}, then print {{s:\"list: pass\"}}. Output: {{out:dict: pass\\nlist: pass}}",
-    "expected": "dict: pass\nlist: pass",
-    "hint": "Return a dict from record and a list of town values from towns, then assert the full expected values.",
+    "task": "Make {{fn:record}} return a dict with the {{v:town}} and {{v:rain}} it receives under the keys {{s:\"town\"}} and {{s:\"rain\"}}. Make {{fn:towns}} return a list with the {{s:\"town\"}} value from each dict in its list. Set {{v:town}} = {{s:\"Ely\"}}, {{v:rain}} = {{n:5}} and {{v:towns_in}} = [{{s:\"Bristol\"}}, {{s:\"Ely\"}}]. Assert record(town, rain) equals the matching dict and print {{s:\"dict: pass\"}} with it. Assert towns of the town dicts equals towns_in and print {{s:\"list: pass\"}} with towns_in. Output: {{out:dict: pass {'town': 'Ely', 'rain': 5}\\nlist: pass ['Bristol', 'Ely']}}",
+    "expected": "dict: pass {'town': 'Ely', 'rain': 5}\nlist: pass ['Bristol', 'Ely']",
+    "hint": "Use the named values and the requested checks, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*def\s+record)(?=[\s\S]*def\s+towns)(?=[\s\S]*assert\s+record)(?=[\s\S]*assert\s+towns)(?=[\s\S]*"dict: pass")(?=[\s\S]*"list: pass")/,
+      "re": /(?=[\s\S]*def\s+record\s*\()(?=[\s\S]*def\s+towns\s*\()(?=[\s\S]*\btown\s*=\s*["'])(?=[\s\S]*\brain\s*=\s*\d+)(?=[\s\S]*\btowns_in\s*=\s*\[)(?=[\s\S]*assert\s+record\s*\()(?=[\s\S]*assert\s+towns\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Compare the whole dict and the whole list with == inside asserts."
     }
   },
@@ -430,11 +429,11 @@ export const TEST_ITEMS = [
       "tip": "Use == for whole numbers and text. For floats, use round or a small gap.",
       "output": "x: 0.30000000000000004\nexact equal: False\nrounded: True\nsmall gap: True\ncaught: 0.1 + 0.2 is not exactly 0.3\nrounded assert: pass\ngap assert: pass"
     },
-    "task": "Set {{v:sample}} to {{n:0.2}} + {{n:0.4}}. Print {{s:\"x:\"}} and {{v:sample}}, then {{s:\"exact equal:\"}} and whether {{v:sample}} == {{n:0.6}}. Catch a failing {{fn:assert}} that {{v:sample}} == {{n:0.6}} with the message {{s:\"float equality is not exact\"}} and print {{s:\"caught:\"}} and the caught message. Then assert that {{v:sample}} rounded to {{n:1}} place equals {{n:0.6}} and print {{s:\"rounded: pass\"}}. Finally assert that the gap from {{n:0.6}} is smaller than {{n:0.000000001}} using {{fn:abs}} and print {{s:\"gap: pass\"}}. Output: {{out:x: 0.6000000000000001\\nexact equal: false\\ncaught: float equality is not exact\\nrounded: pass\\ngap: pass}}",
-    "expected": "x: 0.6000000000000001\nexact equal: false\ncaught: float equality is not exact\nrounded: pass\ngap: pass",
-    "hint": "Use round(sample, 1) == 0.6 and abs(sample - 0.6) < 0.000000001 for the passing asserts.",
+    "task": "Set {{v:a}} = {{n:0.2}}, {{v:b}} = {{n:0.4}} and {{v:target}} = {{n:0.6}}, and set {{v:sample}} to a + b. Print {{s:\"x:\"}} and sample, then {{s:\"exact equal:\"}} and whether sample == target. Catch a failing assert that sample == target with the message {{s:\"float equality is not exact\"}} and print {{s:\"caught:\"}} and the caught message. Then assert round(sample, 1) == target and print {{s:\"rounded: pass\"}} with the rounded value. Finally assert that the gap from target is smaller than 0.000000001 using {{fn:abs}} and print {{s:\"gap: pass\"}} with the gap. Output: {{out:x: 0.6000000000000001\\nexact equal: False\\ncaught: float equality is not exact\\nrounded: pass 0.6\\ngap: pass 1.1102230246251565e-16}}",
+    "expected": "x: 0.6000000000000001\nexact equal: False\ncaught: float equality is not exact\nrounded: pass 0.6\ngap: pass 1.1102230246251565e-16",
+    "hint": "Use the named values and the requested checks, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*0\.2\s*\+\s*0\.4)(?=[\s\S]*try:)(?=[\s\S]*except\s+AssertionError)(?=[\s\S]*round\s*\()(?=[\s\S]*abs\s*\()(?=[\s\S]*(?:0\.000000001|1e-9))/,
+      "re": /(?=[\s\S]*\ba\s*=\s*\d)(?=[\s\S]*\bb\s*=\s*\d)(?=[\s\S]*\btarget\s*=\s*\d)(?=[\s\S]*\bsample\s*=\s*a\s*\+\s*b)(?=[\s\S]*try\s*:)(?=[\s\S]*except\s+AssertionError\s+as\s+err)(?=[\s\S]*round\s*\(\s*sample\s*,\s*1\s*\)\s*==\s*target)(?=[\s\S]*abs\s*\(\s*sample\s*-\s*target\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Show the float equality failure caught, then compare with round and a small gap."
     }
   },
@@ -472,13 +471,13 @@ export const TEST_ITEMS = [
     "kind": "challenge",
     "title": "clinic stock and dose checks",
     "intro": "No new words. Check your own stock dict, float gap and dose error.",
-    "task": "Make {{fn:stock}} return a dict with {{s:\"item\"}} set to {{v:name}} and {{s:\"units\"}} set to {{v:units}}. Pick your own item name and unit count; assert {{fn:stock}} of your name and units equals the same dict, then print {{s:\"dict: pass\"}} and your item name. Set {{v:gap}} to {{n:0.1}} + {{n:0.2}}. Assert {{fn:abs}} of {{v:gap}} minus {{n:0.3}} is smaller than {{n:0.000000001}}, then print {{s:\"float: pass\"}}. Make {{fn:dose}} return its number when it is above {{n:0}}, and otherwise raise {{fn:ValueError}} with the text {{s:\"dose must be above zero\"}}. Call {{fn:dose}} with a negative number you pick inside a try block, use {{fn:assert}} False with the text {{s:\"expected ValueError\"}}, catch {{fn:ValueError}} as {{v:err}}, print {{s:\"raises: pass\"}} and then {{s:\"message:\"}} with {{v:err}}.",
-    "expected": "",
+    "task": "Make {{fn:stock}} return a dict with {{s:\"item\"}} set to {{v:name}} and {{s:\"units\"}} set to {{v:units}}. Set {{v:name}} = {{s:\"bandage\"}} and {{v:units}} = {{n:40}}; assert stock(name, units) equals the same dict, then print {{s:\"dict: pass\"}} and that dict. Set {{v:gap_a}} = {{n:0.1}}, {{v:gap_b}} = {{n:0.2}} and {{v:gap_target}} = {{n:0.3}}, and set {{v:gap}} to gap_a + gap_b. Assert {{fn:abs}} of gap minus gap_target is smaller than 0.000000001, then print {{s:\"float: pass\"}} and gap. Make {{fn:dose}} return its number when it is above {{n:0}}, and otherwise raise {{fn:ValueError}} with the text {{s:\"dose must be above zero\"}}. Set {{v:bad_dose}} = {{n:-2}}; call dose(bad_dose) inside a try block, use assert False with {{s:\"expected ValueError\"}}, catch ValueError as {{v:err}}, print {{s:\"raises: pass\"}} and then {{s:\"message:\"}} with err. Output: {{out:dict: pass {'item': 'bandage', 'units': 40}\\nfloat: pass 0.30000000000000004\\nraises: pass\\nmessage: dose must be above zero}}",
+    "expected": "dict: pass {'item': 'bandage', 'units': 40}\nfloat: pass 0.30000000000000004\nraises: pass\nmessage: dose must be above zero",
     "require": {
-      "re": /(?=[\s\S]*def\s+stock)(?=[\s\S]*assert\s+stock)(?=[\s\S]*abs\s*\()(?=[\s\S]*(?:0\.000000001|1e-9))(?=[\s\S]*def\s+dose)(?=[\s\S]*raise\s+ValueError)(?=[\s\S]*except\s+ValueError)/,
+      "re": /(?=[\s\S]*def\s+stock\s*\()(?=[\s\S]*def\s+dose\s*\()(?=[\s\S]*raise\s+ValueError\s*\(\s*["']dose must be above zero["']\s*\))(?=[\s\S]*\bname\s*=\s*["'])(?=[\s\S]*\bunits\s*=\s*\d+)(?=[\s\S]*\bgap_a\s*=\s*0\.1)(?=[\s\S]*\bgap_b\s*=\s*0\.2)(?=[\s\S]*\bgap_target\s*=\s*0\.3)(?=[\s\S]*abs\s*\()(?=[\s\S]*try\s*:)(?=[\s\S]*except\s+ValueError\s+as\s+err)(?=[\s\S]*print\s*\()/,
       "message": "Test the stock dict, the float gap with abs, and the ValueError from dose."
     },
-    "open": true
+    "hint": "Use the named values and the requested checks, then print the shown lines."
   },
   {
     "id": 19,
@@ -501,11 +500,11 @@ export const TEST_ITEMS = [
       "tip": "Use len(df) for rows, and round the mean to avoid float surprises.",
       "output": "rows: pass\nmean: pass"
     },
-    "task": "Import {{v:pandas}} as {{v:pd}} and make {{v:exam}} from columns {{s:\"item\"}} with values {{s:\"tea\"}}, {{s:\"cake\"}}, {{s:\"juice\"}}, {{s:\"water\"}} and {{s:\"price\"}} with values {{n:2.0}}, {{n:5.5}}, {{n:3.0}}, {{n:1.5}}. Assert {{fn:len}} of {{v:exam}} == {{n:4}} and print {{s:\"rows: pass\"}}. Assert the price mean of {{v:exam}} rounded to {{n:2}} places == {{n:3.0}} and print {{s:\"mean: pass\"}}. Output: {{out:rows: pass\\nmean: pass}}",
-    "expected": "rows: pass\nmean: pass",
-    "hint": "Create the DataFrame, assert len(exam) == 4, then assert the rounded mean is 3.0.",
+    "task": "Import {{v:pandas}} as {{v:pd}}. Set {{v:items}} = [{{s:\"tea\"}}, {{s:\"cake\"}}, {{s:\"juice\"}}, {{s:\"water\"}}], {{v:prices}} = [{{n:2.0}}, {{n:5.5}}, {{n:3.0}}, {{n:1.5}}] and {{v:expected_mean}} = {{n:3.0}}. Make {{v:exam}} from items and prices. Assert len(exam) == {{n:4}} and print {{s:\"rows: pass\"}} with len(exam) and items. Assert the price mean rounded to {{n:2}} places == expected_mean and print {{s:\"mean: pass\"}} with that rounded mean. Output: {{out:rows: pass 4 ['tea', 'cake', 'juice', 'water']\\nmean: pass 3.0}}",
+    "expected": "rows: pass 4 ['tea', 'cake', 'juice', 'water']\nmean: pass 3.0",
+    "hint": "Use the named values and the requested checks, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*import\s+pandas\s+as\s+pd)(?=[\s\S]*DataFrame)(?=[\s\S]*assert\s+len\s*\(\s*exam)(?=[\s\S]*mean)(?=[\s\S]*"rows: pass")(?=[\s\S]*"mean: pass")/,
+      "re": /(?=[\s\S]*import\s+pandas\s+as\s+pd)(?=[\s\S]*\bitems\s*=\s*\[)(?=[\s\S]*\bprices\s*=\s*\[)(?=[\s\S]*\bexpected_mean\s*=\s*\d)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*assert\s+len\s*\(\s*exam\s*\)\s*==\s*4)(?=[\s\S]*\.mean\s*\()(?=[\s\S]*round\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Test the row count with len(exam) and the mean with round(exam[\"price\"].mean(), 2)."
     }
   },
@@ -530,11 +529,11 @@ export const TEST_ITEMS = [
       "tip": "One check on a known row and column can catch a wrong value in the middle of a table.",
       "output": "first name: pass\nsecond price: pass"
     },
-    "task": "Import {{v:pandas}} as {{v:pd}} and make {{v:audit}} from columns {{s:\"item\"}} with values {{s:\"tea\"}}, {{s:\"cake\"}}, {{s:\"juice\"}}, {{s:\"water\"}} and {{s:\"price\"}} with values {{n:2.0}}, {{n:5.5}}, {{n:3.0}}, {{n:1.5}}. Assert the {{s:\"item\"}} at row {{n:0}} is {{s:\"tea\"}} and print {{s:\"first item: pass\"}}. Assert the {{s:\"price\"}} at row {{n:3}} is {{n:1.5}} and print {{s:\"last price: pass\"}}. Output: {{out:first item: pass\\nlast price: pass}}",
-    "expected": "first item: pass\nlast price: pass",
-    "hint": "audit.loc[0, \"item\"] is \"tea\". df.loc[3, \"price\"] is 1.5.",
+    "task": "Import {{v:pandas}} as {{v:pd}}. Set {{v:items}} = [{{s:\"tea\"}}, {{s:\"cake\"}}, {{s:\"juice\"}}, {{s:\"water\"}}], {{v:prices}} = [{{n:2.0}}, {{n:5.5}}, {{n:3.0}}, {{n:1.5}}], {{v:first_item}} = {{s:\"tea\"}} and {{v:last_price}} = {{n:1.5}}. Make {{v:audit}} from items and prices. Assert audit at row {{n:0}} for {{s:\"item\"}} is first_item and print {{s:\"first item: pass\"}} with that value. Assert audit at row {{n:3}} for {{s:\"price\"}} is last_price and print {{s:\"last price: pass\"}} with that value. Output: {{out:first item: pass tea\\nlast price: pass 1.5}}",
+    "expected": "first item: pass tea\nlast price: pass 1.5",
+    "hint": "Use the named values and the requested checks, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*import\s+pandas)(?=[\s\S]*DataFrame)(?=[\s\S]*assert\s+audit\.loc)(?=[\s\S]*"first item: pass")(?=[\s\S]*"last price: pass")/,
+      "re": /(?=[\s\S]*import\s+pandas\s+as\s+pd)(?=[\s\S]*\bitems\s*=\s*\[)(?=[\s\S]*\bprices\s*=\s*\[)(?=[\s\S]*\bfirst_item\s*=\s*["'])(?=[\s\S]*\blast_price\s*=\s*\d)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*\.loc\s*\[\s*0\s*,\s*["']item["']\s*\])(?=[\s\S]*\.loc\s*\[\s*3\s*,\s*["']price["']\s*\])(?=[\s\S]*print\s*\()/,
       "message": "Use audit.loc[row, \"column\"] in asserts for one item and one price."
     }
   },
@@ -559,11 +558,11 @@ export const TEST_ITEMS = [
       "tip": "Check the whole sorted order, not only the first row.",
       "output": "name order: pass\nprice order: pass"
     },
-    "task": "Import {{v:pandas}} as {{v:pd}} and make {{v:review}} from columns {{s:\"item\"}} with values {{s:\"tea\"}}, {{s:\"cake\"}}, {{s:\"juice\"}}, {{s:\"water\"}} and {{s:\"price\"}} with values {{n:2.0}}, {{n:5.5}}, {{n:3.0}}, {{n:1.5}}. Set {{v:scan}} to {{v:review}} sorted by {{s:\"price\"}} in descending order. Assert that the list of {{s:\"item\"}} values in {{v:scan}} is {{s:\"cake\"}}, {{s:\"juice\"}}, {{s:\"tea\"}}, {{s:\"water\"}} in that order, then print {{s:\"descending order: pass\"}}. Assert that the list of {{s:\"price\"}} values in {{v:scan}} is {{n:5.5}}, {{n:3.0}}, {{n:2.0}}, {{n:1.5}} in that order, then print {{s:\"price order: pass\"}}. Output: {{out:descending order: pass\\nprice order: pass}}",
-    "expected": "descending order: pass\nprice order: pass",
-    "hint": "Use ascending=False, then compare list(scan[\"item\"]) and list(scan[\"price\"]) with asserts.",
+    "task": "Import {{v:pandas}} as {{v:pd}}. Set {{v:items}} = [{{s:\"tea\"}}, {{s:\"cake\"}}, {{s:\"juice\"}}, {{s:\"water\"}}], {{v:prices}} = [{{n:2.0}}, {{n:5.5}}, {{n:3.0}}, {{n:1.5}}], {{v:expected_items}} = [{{s:\"cake\"}}, {{s:\"juice\"}}, {{s:\"tea\"}}, {{s:\"water\"}}] and {{v:expected_prices}} = [{{n:5.5}}, {{n:3.0}}, {{n:2.0}}, {{n:1.5}}]. Make {{v:review}} from items and prices and set {{v:scan}} to review sorted by {{s:\"price\"}} in descending order. Assert the item list in scan equals expected_items and print {{s:\"descending order: pass\"}} with that list. Assert the price list equals expected_prices and print {{s:\"price order: pass\"}} with that list. Output: {{out:descending order: pass ['cake', 'juice', 'tea', 'water']\\nprice order: pass [5.5, 3.0, 2.0, 1.5]}}",
+    "expected": "descending order: pass ['cake', 'juice', 'tea', 'water']\nprice order: pass [5.5, 3.0, 2.0, 1.5]",
+    "hint": "Use the named values and the requested checks, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*sort_values)(?=[\s\S]*assert\s+list\s*\(\s*scan)(?=[\s\S]*"descending order: pass")(?=[\s\S]*"price order: pass")/,
+      "re": /(?=[\s\S]*import\s+pandas\s+as\s+pd)(?=[\s\S]*\bitems\s*=\s*\[)(?=[\s\S]*\bprices\s*=\s*\[)(?=[\s\S]*\bexpected_items\s*=\s*\[)(?=[\s\S]*\bexpected_prices\s*=\s*\[)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*\.sort_values\s*\(\s*["']price["']\s*,\s*ascending\s*=\s*False\s*\))(?=[\s\S]*assert\s+list\s*\(\s*scan\s*\[\s*["']item["']\s*\]\s*\)\s*==\s*expected_items)(?=[\s\S]*assert\s+list\s*\(\s*scan\s*\[\s*["']price["']\s*\]\s*\)\s*==\s*expected_prices)(?=[\s\S]*print\s*\()/,
       "message": "Sort the table and assert the full order of items and prices."
     }
   },
@@ -588,11 +587,11 @@ export const TEST_ITEMS = [
       "tip": "An empty filter result is not a crash. It is a table with zero rows.",
       "output": "empty rows: pass\ncolumns kept: pass"
     },
-    "task": "Import {{v:pandas}} as {{v:pd}} and make {{v:sweep}} from columns {{s:\"item\"}} with values {{s:\"tea\"}}, {{s:\"cake\"}} and {{s:\"price\"}} with values {{n:2.0}}, {{n:5.5}}. Set {{v:empty}} to the rows of {{v:sweep}} with price above {{n:50}}. Assert {{fn:len}} of {{v:empty}} == {{n:0}} and print {{s:\"empty rows: pass\"}}. Assert that {{fn:list}} of the columns of {{v:empty}} equals a list with {{s:\"item\"}} then {{s:\"price\"}}, and print {{s:\"columns kept: pass\"}}. Output: {{out:empty rows: pass\\ncolumns kept: pass}}",
-    "expected": "empty rows: pass\ncolumns kept: pass",
-    "hint": "Filter price > 50, then assert len(empty) == 0 and list(empty.columns) == [\"item\", \"price\"].",
+    "task": "Import {{v:pandas}} as {{v:pd}}. Set {{v:items}} = [{{s:\"tea\"}}, {{s:\"cake\"}}], {{v:prices}} = [{{n:2.0}}, {{n:5.5}}] and {{v:cut}} = {{n:50}}. Make {{v:sweep}} from items and prices and set {{v:empty}} to the rows with price above cut. Assert len(empty) == {{n:0}} and print {{s:\"empty rows: pass\"}} with len(sweep) and cut. Assert that list of the columns of empty equals [{{s:\"item\"}}, {{s:\"price\"}}] and print {{s:\"columns kept: pass\"}} with that columns list. Output: {{out:empty rows: pass 2 checked, cut 50\\ncolumns kept: pass ['item', 'price']}}",
+    "expected": "empty rows: pass 2 checked, cut 50\ncolumns kept: pass ['item', 'price']",
+    "hint": "Use the named values and the requested checks, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*empty)(?=[\s\S]*assert\s+len\s*\(\s*empty)(?=[\s\S]*assert\s+list)(?=[\s\S]*"empty rows: pass")(?=[\s\S]*"columns kept: pass")/,
+      "re": /(?=[\s\S]*import\s+pandas\s+as\s+pd)(?=[\s\S]*\bitems\s*=\s*\[)(?=[\s\S]*\bprices\s*=\s*\[)(?=[\s\S]*\bcut\s*=\s*\d+)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*>\s*cut)(?=[\s\S]*assert\s+len\s*\(\s*empty\s*\)\s*==\s*0)(?=[\s\S]*assert\s+list\s*\(\s*empty\.columns\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Assert that the filtered table has zero rows and keeps its columns."
     }
   },
@@ -617,11 +616,11 @@ export const TEST_ITEMS = [
       "tip": "Test the exact kind of messy input a user may paste.",
       "output": "mixed case and spaces: pass\ncapitals only: pass"
     },
-    "task": "Make {{fn:clean}} return text lowercased with its words joined by single spaces. Assert {{fn:clean}} of {{s:\"  Cold   SOUP  \"}} == {{s:\"cold soup\"}} and print {{s:\"spaces and case: pass\"}}. Assert {{fn:clean}} of {{s:\"BREAD\"}} == {{s:\"bread\"}} and print {{s:\"capitals: pass\"}}. Output: {{out:spaces and case: pass\\ncapitals: pass}}",
-    "expected": "spaces and case: pass\ncapitals: pass",
-    "hint": "Use \" \".join(text.lower().split()), then assert the two cases.",
+    "task": "Make {{fn:clean}} return text lowercased with its words joined by single spaces. Set {{v:messy}} = {{s:\"  Cold   SOUP  \"}} and {{v:caps}} = {{s:\"BREAD\"}}. Assert clean(messy) equals the lowercased words of messy joined by single spaces and print {{s:\"spaces and case: pass\"}} with clean(messy). Assert clean(caps) equals the lowercased words of caps joined by single spaces and print {{s:\"capitals: pass\"}} with clean(caps). Output: {{out:spaces and case: pass cold soup\\ncapitals: pass bread}}",
+    "expected": "spaces and case: pass cold soup\ncapitals: pass bread",
+    "hint": "Use the named values and the requested checks, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*def\s+clean)(?=[\s\S]*lower\s*\(\s*\))(?=[\s\S]*split\s*\(\s*\))(?=[\s\S]*assert\s+clean)(?=[\s\S]*"spaces and case: pass")(?=[\s\S]*"capitals: pass")/,
+      "re": /(?=[\s\S]*def\s+clean\s*\()(?=[\s\S]*\.lower\s*\()(?=[\s\S]*\.split\s*\()(?=[\s\S]*\bmessy\s*=\s*["'])(?=[\s\S]*\bcaps\s*=\s*["'])(?=[\s\S]*assert\s+clean\s*\(\s*messy\s*\))(?=[\s\S]*assert\s+clean\s*\(\s*caps\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Write clean and assert the mixed-case and extra-space output."
     }
   },
@@ -630,13 +629,13 @@ export const TEST_ITEMS = [
     "kind": "challenge",
     "title": "crate frame and clean tests",
     "intro": "No new words. Test your own crate table, sort, filter and text cleaner.",
-    "task": "Import {{v:pandas}} as {{v:pd}} and make {{v:df}} with columns {{s:\"crate\"}} and {{s:\"mass\"}}. Pick your own three crate names and three mass numbers. Assert {{fn:len}} of {{v:df}} == {{n:3}} and the mean of {{s:\"mass\"}} rounded to {{n:2}} places == the mean you expect, then print {{s:\"table: pass\"}}. Set {{v:ordered}} to {{v:df}} sorted by {{s:\"mass\"}} in ascending order. Assert the crate names in {{v:ordered}} are a list equal to your crate names in that order, then print {{s:\"sort: pass\"}}. Set {{v:empty}} to the rows of {{v:df}} with mass above a high cut you pick that is above every mass, assert {{fn:len}} of {{v:empty}} == {{n:0}} and print {{s:\"filter: pass\"}}. Make {{fn:tidy}} remove each mark in {{s:\".,!?\"}}, lowercase the text and join its words with single spaces. Pick your own messy text, assert {{fn:tidy}} of it equals what you expect, and print {{s:\"text: pass\"}} with the cleaned text.",
-    "expected": "",
+    "task": "Import {{v:pandas}} as {{v:pd}} and make {{v:df}} with columns {{s:\"crate\"}} and {{s:\"mass\"}}. Set {{v:crates}} = [{{s:\"oak\"}}, {{s:\"ash\"}}, {{s:\"pine\"}}], {{v:masses}} = [{{n:12.0}}, {{n:9.5}}, {{n:15.0}}], {{v:expected_mean}} = {{n:12.17}}, {{v:expected_order}} = [{{s:\"ash\"}}, {{s:\"oak\"}}, {{s:\"pine\"}}] and {{v:high_cut}} = {{n:20.0}}. Assert len(df) == {{n:3}} and the rounded mean of {{s:\"mass\"}} equals expected_mean, then print {{s:\"table: pass\"}} with the count and rounded mean. Set {{v:ordered}} to df sorted by mass in ascending order. Assert the crate names in ordered equal expected_order and print {{s:\"sort: pass\"}} with that list. Set {{v:empty}} to rows with mass above high_cut, assert its length is {{n:0}} and print {{s:\"filter: pass\"}} with the length. Make {{fn:tidy}} remove each mark in {{s:\".,!?\"}}, lowercase the text and join its words with single spaces. Set {{v:messy}} = {{s:\"  Hello,   WORLD!  \"}} and {{v:expected_text}} = {{s:\"hello world\"}}; assert tidy(messy) == expected_text and print {{s:\"text: pass\"}} with tidy(messy). Output: {{out:table: pass 3 12.17\\nsort: pass ['ash', 'oak', 'pine']\\nfilter: pass 0\\ntext: pass hello world}}",
+    "expected": "table: pass 3 12.17\nsort: pass ['ash', 'oak', 'pine']\nfilter: pass 0\ntext: pass hello world",
     "require": {
-      "re": /(?=[\s\S]*DataFrame\s*\()(?=[\s\S]*assert\s+len\s*\(\s*df)(?=[\s\S]*mean)(?=[\s\S]*sort_values)(?=[\s\S]*assert\s+len\s*\(\s*empty)(?=[\s\S]*def\s+tidy)(?=[\s\S]*"table: pass")(?=[\s\S]*"sort: pass")(?=[\s\S]*"filter: pass")(?=[\s\S]*"text: pass")/,
+      "re": /(?=[\s\S]*import\s+pandas\s+as\s+pd)(?=[\s\S]*def\s+tidy\s*\()(?=[\s\S]*\bcrates\s*=\s*\[)(?=[\s\S]*\bmasses\s*=\s*\[)(?=[\s\S]*\bexpected_mean\s*=\s*\d)(?=[\s\S]*\bexpected_order\s*=\s*\[)(?=[\s\S]*\bhigh_cut\s*=\s*\d)(?=[\s\S]*\bmessy\s*=\s*["'])(?=[\s\S]*\bexpected_text\s*=\s*["'])(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*\.sort_values\s*\()(?=[\s\S]*assert\s+len\s*\(\s*empty\s*\)\s*==\s*0)(?=[\s\S]*assert\s+tidy\s*\(\s*messy\s*\)\s*==\s*expected_text)(?=[\s\S]*print\s*\()/,
       "message": "Use asserts for your crate table, sorted order, empty filter and tidy helper."
     },
-    "open": true
+    "hint": "Use the named values and the requested checks, then print the shown lines."
   },
   {
     "id": 25,
@@ -659,11 +658,11 @@ export const TEST_ITEMS = [
       "tip": "Test marks at the end, between words, and a string of only marks.",
       "output": "comma and mark: pass\nmarks and spaces: pass\nmarks only: pass"
     },
-    "task": "Make {{fn:clean}} remove each mark in {{s:\".,!?\"}} from text, then return the lowercased words joined by single spaces. Assert {{fn:clean}} of {{s:\"Cold, SOUP!\"}} == {{s:\"cold soup\"}} and print {{s:\"comma and mark: pass\"}}. Assert {{fn:clean}} of {{s:\"  Bread?  Cheese.  \"}} == {{s:\"bread cheese\"}} and print {{s:\"marks and spaces: pass\"}}. Assert {{fn:clean}} of {{s:\"!!!\"}} == {{s:\"\"}} and print {{s:\"marks only: pass\"}}. Output: {{out:comma and mark: pass\\nmarks and spaces: pass\\nmarks only: pass}}",
-    "expected": "comma and mark: pass\nmarks and spaces: pass\nmarks only: pass",
-    "hint": "Loop over \".,!?\" and replace each mark, then use lower and split.",
+    "task": "Make {{fn:clean}} remove each mark in {{s:\".,!?\"}} from text, then return the lowercased words joined by single spaces. Set {{v:sample1}} = {{s:\"Cold, SOUP!\"}}, {{v:sample2}} = {{s:\"  Bread?  Cheese.  \"}}, {{v:sample3}} = {{s:\"!!!\"}}, {{v:expected1}} = {{s:\"cold soup\"}}, {{v:expected2}} = {{s:\"bread cheese\"}} and {{v:expected3}} = {{s:\"\"}}. Assert clean(sample1) == expected1 and print {{s:\"comma and mark: pass\"}} with clean(sample1). Assert clean(sample2) == expected2 and print {{s:\"marks and spaces: pass\"}} with clean(sample2). Assert clean(sample3) == expected3 and print {{s:\"marks only: pass\"}} with the result. Output: {{out:comma and mark: pass cold soup\\nmarks and spaces: pass bread cheese\\nmarks only: pass ''}}",
+    "expected": "comma and mark: pass cold soup\nmarks and spaces: pass bread cheese\nmarks only: pass ''",
+    "hint": "Use the named values and the requested checks, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*def\s+clean)(?=[\s\S]*replace\s*\()(?=[\s\S]*assert\s+clean)(?=[\s\S]*"comma and mark: pass")(?=[\s\S]*"marks and spaces: pass")(?=[\s\S]*"marks only: pass")/,
+      "re": /(?=[\s\S]*def\s+clean\s*\()(?=[\s\S]*\bsample1\s*=\s*["'])(?=[\s\S]*\bsample2\s*=\s*["'])(?=[\s\S]*\bsample3\s*=\s*["'])(?=[\s\S]*\bexpected1\s*=\s*["'])(?=[\s\S]*\bexpected2\s*=\s*["'])(?=[\s\S]*\bexpected3\s*=\s*["'])(?=[\s\S]*assert\s+clean\s*\(\s*sample1\s*\)\s*==\s*expected1)(?=[\s\S]*assert\s+clean\s*\(\s*sample2\s*\)\s*==\s*expected2)(?=[\s\S]*assert\s+clean\s*\(\s*sample3\s*\)\s*==\s*expected3)(?=[\s\S]*print\s*\()/,
       "message": "Remove the punctuation marks, then assert all three cases."
     }
   },
@@ -688,11 +687,11 @@ export const TEST_ITEMS = [
       "tip": "Use a test file name for tests, and read it back to prove the write worked.",
       "output": "written text: pass"
     },
-    "task": "Make {{fn:save_note}} open its path in write mode with {{s:\"utf-8\"}} encoding and write its text. Call {{fn:save_note}} with {{s:\"testing_task_26.txt\"}} and {{s:\"bread and soup\"}}. Open that file in read mode, read it into {{v:got}}, assert {{v:got}} == {{s:\"bread and soup\"}}, and print {{s:\"written text: pass\"}}. Output: {{out:written text: pass}}",
-    "expected": "written text: pass",
-    "hint": "Use with open(path, \"w\", encoding=\"utf-8\") as f to write, then open the same file for reading.",
+    "task": "Make {{fn:save_note}} open its path in write mode with {{s:\"utf-8\"}} encoding and write its text. Set {{v:path}} = {{s:\"testing_task_26.txt\"}} and {{v:text}} = {{s:\"bread and soup\"}}. Call save_note(path, text), open that file in read mode, read it into {{v:got}}, assert got == text, and print {{s:\"written text: pass\"}} with got. Output: {{out:written text: pass bread and soup}}",
+    "expected": "written text: pass bread and soup",
+    "hint": "Use the named values and the requested checks, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*def\s+save_note)(?=[\s\S]*open\s*\([^)]*["']w["'])(?=[\s\S]*\.write\s*\()(?=[\s\S]*open\s*\([^)]*["']r["'])(?=[\s\S]*assert\s+got)(?=[\s\S]*written text: pass)/,
+      "re": /(?=[\s\S]*def\s+save_note\s*\()(?=[\s\S]*open\s*\(\s*path\s*,\s*["']w["'])(?=[\s\S]*encoding\s*=\s*["']utf-8["'])(?=[\s\S]*\.write\s*\()(?=[\s\S]*\bpath\s*=\s*["'])(?=[\s\S]*\btext\s*=\s*["'])(?=[\s\S]*save_note\s*\(\s*path\s*,\s*text\s*\))(?=[\s\S]*open\s*\(\s*path\s*,\s*["']r["'])(?=[\s\S]*assert\s+got\s*==\s*text)(?=[\s\S]*print\s*\()/,
       "message": "Write the note, open it again, assert the text and print the pass line."
     }
   },
@@ -717,11 +716,11 @@ export const TEST_ITEMS = [
       "tip": "splitlines() removes the newline characters, so the result is a clean list of lines.",
       "output": "lines: pass\nline count: pass"
     },
-    "task": "Make {{fn:save_lines}} open its path in write mode and write each line with a newline mark. Call {{fn:save_lines}} with {{s:\"testing_task_27.txt\"}} and the list {{s:\"crimson\"}}, {{s:\"green\"}}, {{s:\"indigo\"}}. Open the file, read it, and set {{v:got}} to its lines with {{fn:splitlines}}. Assert {{v:got}} equals a list with {{s:\"crimson\"}}, {{s:\"green\"}}, {{s:\"indigo\"}} in that order, then print {{s:\"lines: pass\"}}. Assert {{fn:len}} of {{v:got}} == {{n:3}} and print {{s:\"line count: pass\"}}. Output: {{out:lines: pass\\nline count: pass}}",
-    "expected": "lines: pass\nline count: pass",
-    "hint": "Write line + \"\\n\" in a loop. Read back with splitlines(), then assert the full list and len(got).",
+    "task": "Make {{fn:save_lines}} open its path in write mode and write each line with a newline mark. Set {{v:path}} = {{s:\"testing_task_27.txt\"}} and {{v:lines}} = [{{s:\"crimson\"}}, {{s:\"green\"}}, {{s:\"indigo\"}}]. Call save_lines(path, lines), open the file, read it and set {{v:got}} to its lines with {{fn:splitlines}}. Assert got equals lines and print {{s:\"lines: pass\"}} with got. Assert len(got) == len(lines) and print {{s:\"line count: pass\"}} with len(got). Output: {{out:lines: pass ['crimson', 'green', 'indigo']\\nline count: pass 3}}",
+    "expected": "lines: pass ['crimson', 'green', 'indigo']\nline count: pass 3",
+    "hint": "Use the named values and the requested checks, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*def\s+save_lines)(?=[\s\S]*["']w["'])(?=[\s\S]*splitlines)(?=[\s\S]*assert\s+got)(?=[\s\S]*lines: pass)(?=[\s\S]*line count: pass)/,
+      "re": /(?=[\s\S]*def\s+save_lines\s*\()(?=[\s\S]*open\s*\(\s*path\s*,\s*["']w["'])(?=[\s\S]*for\s+line\s+in\s+lines)(?=[\s\S]*\.write\s*\()(?=[\s\S]*\bpath\s*=\s*["'])(?=[\s\S]*\blines\s*=\s*\[)(?=[\s\S]*save_lines\s*\(\s*path\s*,\s*lines\s*\))(?=[\s\S]*splitlines\s*\(\s*\))(?=[\s\S]*assert\s+got\s*==\s*lines)(?=[\s\S]*assert\s+len\s*\(\s*got\s*\)\s*==\s*len\s*\(\s*lines\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Write the lines, read them with splitlines and assert the list and its length."
     }
   },
@@ -746,11 +745,11 @@ export const TEST_ITEMS = [
       "tip": "A slow function can still be tested quickly with a small input. The result is what matters.",
       "output": "value: pass\nempty value: pass\ntime is not tested"
     },
-    "task": "Make {{fn:slow_total}} add each number in a loop and return the total. Assert {{fn:slow_total}} of [{{n:2}}, {{n:3}}, {{n:4}}] == {{n:9}} and print {{s:\"value: pass\"}}. Assert {{fn:slow_total}} of [] == {{n:0}} and print {{s:\"empty value: pass\"}}. Print {{s:\"time is not tested\"}}. Output: {{out:value: pass\\nempty value: pass\\ntime is not tested}}",
-    "expected": "value: pass\nempty value: pass\ntime is not tested",
-    "hint": "Loop to add the numbers and return total. Assert the results, then print that time is not tested.",
+    "task": "Make {{fn:slow_total}} add each number in a loop and return the total. Set {{v:nums}} = [{{n:2}}, {{n:3}}, {{n:4}}] and {{v:expected}} = {{n:9}}. Assert slow_total(nums) == expected and print {{s:\"value: pass\"}} with slow_total(nums). Assert slow_total of [] == {{n:0}} and print {{s:\"empty value: pass\"}} with slow_total([]). Print {{s:\"time is not tested\"}}. Output: {{out:value: pass 9\\nempty value: pass 0\\ntime is not tested}}",
+    "expected": "value: pass 9\nempty value: pass 0\ntime is not tested",
+    "hint": "Use the named values and the requested checks, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*def\s+slow_total)(?=[\s\S]*assert\s+slow_total)(?=[\s\S]*"value: pass")(?=[\s\S]*"empty value: pass")(?=[\s\S]*time is not tested)/,
+      "re": /(?=[\s\S]*def\s+slow_total\s*\()(?=[\s\S]*for\s+n\s+in\s+nums)(?=[\s\S]*return\s+total)(?=[\s\S]*\bnums\s*=\s*\[)(?=[\s\S]*\bexpected\s*=\s*\d+)(?=[\s\S]*assert\s+slow_total\s*\(\s*nums\s*\)\s*==\s*expected)(?=[\s\S]*assert\s+slow_total\s*\(\s*\[\s*\]\s*\)\s*==\s*0)(?=[\s\S]*print\s*\()/,
       "message": "Test the returned value of slow_total, not the time."
     }
   },
@@ -775,11 +774,11 @@ export const TEST_ITEMS = [
       "tip": "The flat price test checks that the data still looks the same as in Projects III. If someone changes the rows by mistake, this test tells you.",
       "output": "rows: pass\ncolumns: pass\nmean price: pass"
     },
-    "task": "Import {{v:pandas}} as {{v:pd}}. Build a table called {{v:flats}} with {{fn:pd.DataFrame}} and the {{n:14}} flats from Projects III: {{s:\"size\"}} has {{n:45}}, {{n:52}}, {{n:60}}, {{n:68}}, {{n:75}}, {{n:48}}, {{n:55}}, {{n:63}}, {{n:70}}, {{n:78}}, {{n:50}}, {{n:58}}, {{n:66}}, {{n:72}}, {{s:\"age\"}} has {{n:12}}, {{n:8}}, {{n:5}}, {{n:9}}, {{n:3}}, {{n:15}}, {{n:6}}, {{n:4}}, {{n:10}}, {{n:2}}, {{n:11}}, {{n:7}}, {{n:13}}, {{n:1}}, and {{s:\"price\"}} has {{n:93}}, {{n:114}}, {{n:139.5}}, {{n:147}}, {{n:176}}, {{n:96}}, {{n:124.5}}, {{n:148}}, {{n:150}}, {{n:181.5}}, {{n:106.5}}, {{n:129}}, {{n:138}}, {{n:172}}. Assert {{fn:len}} of {{v:flats}} == {{n:14}} and print {{s:\"rows: pass\"}}. Assert the price at row {{n:0}} is {{n:93.0}} and print {{s:\"first price: pass\"}}. Assert the size mean rounded to {{n:2}} places == {{n:61.43}} and print {{s:\"mean size: pass\"}}. Output: {{out:rows: pass\\nfirst price: pass\\nmean size: pass}}",
-    "expected": "rows: pass\nfirst price: pass\nmean size: pass",
-    "hint": "Copy the three lists into the DataFrame, then test len, loc and the rounded mean.",
+    "task": "Import {{v:pandas}} as {{v:pd}}. Set {{v:sizes}} = [{{n:45}}, {{n:52}}, {{n:60}}, {{n:68}}, {{n:75}}, {{n:48}}, {{n:55}}, {{n:63}}, {{n:70}}, {{n:78}}, {{n:50}}, {{n:58}}, {{n:66}}, {{n:72}}], {{v:ages}} = [{{n:12}}, {{n:8}}, {{n:5}}, {{n:9}}, {{n:3}}, {{n:15}}, {{n:6}}, {{n:4}}, {{n:10}}, {{n:2}}, {{n:11}}, {{n:7}}, {{n:13}}, {{n:1}}], {{v:prices}} = [{{n:93}}, {{n:114}}, {{n:139.5}}, {{n:147}}, {{n:176}}, {{n:96}}, {{n:124.5}}, {{n:148}}, {{n:150}}, {{n:181.5}}, {{n:106.5}}, {{n:129}}, {{n:138}}, {{n:172}}] and {{v:expected_mean}} = {{n:61.43}}. Build {{v:flats}} with columns {{s:\"size\"}}, {{s:\"age\"}} and {{s:\"price\"}}. Assert len(flats) == {{n:14}} and print {{s:\"rows: pass\"}} with len(flats). Assert the price at row {{n:0}} equals prices[0] and print {{s:\"first price: pass\"}} with that price. Assert the size mean rounded to {{n:2}} places == expected_mean and print {{s:\"mean size: pass\"}} with that rounded mean. Output: {{out:rows: pass 14\\nfirst price: pass 93.0\\nmean size: pass 61.43}}",
+    "expected": "rows: pass 14\nfirst price: pass 93.0\nmean size: pass 61.43",
+    "hint": "Use the named values and the requested checks, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*DataFrame\s*\()(?=[\s\S]*assert\s+len\s*\(\s*flats)(?=[\s\S]*mean)(?=[\s\S]*assert\s+flats\.loc)(?=[\s\S]*"rows: pass")(?=[\s\S]*"first price: pass")(?=[\s\S]*"mean size: pass")/,
+      "re": /(?=[\s\S]*import\s+pandas\s+as\s+pd)(?=[\s\S]*\bsizes\s*=\s*\[)(?=[\s\S]*\bages\s*=\s*\[)(?=[\s\S]*\bprices\s*=\s*\[)(?=[\s\S]*\bexpected_mean\s*=\s*\d)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*assert\s+len\s*\(\s*flats\s*\)\s*==\s*14)(?=[\s\S]*\.loc\s*\[\s*0\s*,\s*["']price["']\s*\])(?=[\s\S]*assert\s+round\s*\(\s*flats\s*\[\s*["']size["']\s*\]\.mean\s*\(\s*\)\s*,\s*2\s*\)\s*==\s*expected_mean)(?=[\s\S]*print\s*\()/,
       "message": "Build the 14-flat table and assert its rows, first price and mean size."
     }
   },
@@ -788,13 +787,13 @@ export const TEST_ITEMS = [
     "kind": "challenge",
     "title": "litre file checks",
     "intro": "No new words. Check your own tank table, notes file round trip and mean.",
-    "task": "Import {{v:pandas}} as {{v:pd}} and make {{v:tanks}} with columns {{s:\"litres\"}} and {{s:\"cost\"}}, using three rows of numbers you choose. Assert {{fn:len}} of {{v:tanks}} == {{n:3}} and print {{s:\"rows: pass\"}}. Make {{fn:save_lines}} take a path and a list, open the path in write mode with {{fn:open}}, write each line with a newline mark, and close it. Call {{fn:save_lines}} with {{s:\"tank-notes.txt\"}} and a list of two note texts you choose. Open that file and read it into {{v:got}} with {{fn:splitlines}}, assert {{v:got}} == your list, print {{s:\"notes:\"}} with {{v:got}}, and print {{s:\"file: pass\"}}. Pick your own litre and cost numbers too; assert the mean of {{s:\"cost\"}} rounded to {{n:2}} places == the mean you expect and print {{s:\"mean: pass\"}}.",
-    "expected": "",
+    "task": "Import {{v:pandas}} as {{v:pd}} and make {{v:tanks}} with columns {{s:\"litres\"}} and {{s:\"cost\"}}. Set {{v:litres}} = [{{n:10.0}}, {{n:20.0}}, {{n:30.0}}], {{v:costs}} = [{{n:15.0}}, {{n:28.5}}, {{n:40.0}}] and {{v:expected_mean}} = {{n:27.83}}. Assert len(tanks) == {{n:3}} and print {{s:\"rows: pass\"}} with len(tanks). Make {{fn:save_lines}} take a path and a list, open the path in write mode with {{fn:open}}, write each line with a newline mark, and close it. Set {{v:path}} = {{s:\"tank-notes.txt\"}} and {{v:notes}} = [{{s:\"first fill\"}}, {{s:\"second fill\"}}]. Call save_lines(path, notes), open that file and read it into {{v:got}} with {{fn:splitlines}}, assert got == notes, print {{s:\"notes:\"}} with got, and print {{s:\"file: pass\"}} with len(got). Assert the mean of {{s:\"cost\"}} rounded to {{n:2}} places == expected_mean and print {{s:\"mean: pass\"}} with that rounded mean. Output: {{out:rows: pass 3\\nnotes: ['first fill', 'second fill']\\nfile: pass 2\\nmean: pass 27.83}}",
+    "expected": "rows: pass 3\nnotes: ['first fill', 'second fill']\nfile: pass 2\nmean: pass 27.83",
     "require": {
-      "re": /(?=[\s\S]*DataFrame\s*\()(?=[\s\S]*assert\s+len\s*\(\s*tanks)(?=[\s\S]*def\s+save_lines)(?=[\s\S]*open\s*\()(?=[\s\S]*splitlines)(?=[\s\S]*assert\s+got)(?=[\s\S]*mean)/,
+      "re": /(?=[\s\S]*import\s+pandas\s+as\s+pd)(?=[\s\S]*def\s+save_lines\s*\()(?=[\s\S]*\blitres\s*=\s*\[)(?=[\s\S]*\bcosts\s*=\s*\[)(?=[\s\S]*\bexpected_mean\s*=\s*\d)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*assert\s+len\s*\(\s*tanks\s*\)\s*==\s*3)(?=[\s\S]*\bpath\s*=\s*["'])(?=[\s\S]*\bnotes\s*=\s*\[)(?=[\s\S]*save_lines\s*\(\s*path\s*,\s*notes\s*\))(?=[\s\S]*splitlines\s*\(\s*\))(?=[\s\S]*assert\s+got\s*==\s*notes)(?=[\s\S]*assert\s+round\s*\(\s*tanks\s*\[\s*["']cost["']\s*\]\.mean\s*\(\s*\)\s*,\s*2\s*\)\s*==\s*expected_mean)(?=[\s\S]*print\s*\()/,
       "message": "Check the tank rows, write and read back the notes file, and check the mean cost."
     },
-    "open": true
+    "hint": "Use the named values and the requested checks, then print the shown lines."
   },
   {
     "id": 31,
@@ -875,14 +874,13 @@ export const TEST_ITEMS = [
       "tip": "A green run is proof that the tested behaviour works after your change.",
       "output": "green: 2 checks passed"
     },
-    "task": "Write one small test of your own. Make a function {{fn:double}} that returns its number times {{n:2}}, add a passing {{fn:assert}} for {{fn:double}} with an input you choose, then print a green line in your own words.",
-    "expected": "",
-    "hint": "For example, assert double(4) == 8 and then print \"green: one check passed\".",
+    "task": "Make a function {{fn:double}} that returns its number times {{n:2}}. Set {{v:value}} = {{n:6}} and {{v:expected}} = {{n:12}}, add a passing {{fn:assert}} that double(value) == expected, then print a green line: {{s:\"green: double works for\"}} value -> expected. Output: {{out:green: double works for 6 -> 12}}",
+    "expected": "green: double works for 6 -> 12",
+    "hint": "Use the named values and the requested checks, then print the shown lines.",
     "require": {
-      "re": /(?=[\s\S]*def\s+double)(?=[\s\S]*assert\s+double)(?=[\s\S]*print\s*\()/,
+      "re": /(?=[\s\S]*def\s+double\s*\()(?=[\s\S]*return\s+n\s*\*\s*2)(?=[\s\S]*\bvalue\s*=\s*\d+)(?=[\s\S]*\bexpected\s*=\s*\d+)(?=[\s\S]*assert\s+double\s*\(\s*value\s*\)\s*==\s*expected)(?=[\s\S]*print\s*\()/,
       "message": "Write double, assert a passing check, and print a green line."
-    },
-    "open": true
+    }
   },
   {
     "id": 34,
@@ -947,13 +945,13 @@ export const TEST_ITEMS = [
     "kind": "challenge",
     "title": "named checks, one fix",
     "intro": "No new words. Run your own named checks, catch a failure and fix it.",
-    "task": "Make {{fn:perimeter}} return twice {{v:width}} plus {{v:height}}. Pick your own two pairs of whole numbers for width and height, both at least {{n:1}}. Set {{v:checks}} to triples of name, result and expected: give each check a text name you write, use {{fn:perimeter}} for the result, and set expected to the right value. Loop over {{v:checks}} with {{v:name}}, {{v:got}} and {{v:expected}}; in try assert {{v:got}} == {{v:expected}} with {{v:name}} as text, catch {{fn:AssertionError}} as {{v:err}}, print {{s:\"failed:\"}} with {{v:err}}, else print {{s:\"ok:\"}} with {{v:name}}. Make buggy {{fn:double}} return its number times {{n:2}} plus {{n:1}}. Pick a whole number of your own, catch a failing assert that {{fn:double}} of it == its double with a text message you choose, and print {{s:\"first failure:\"}} and its message. Fix {{fn:double}} to return its number times {{n:2}}, assert {{fn:double}} of your number == its double, and print {{s:\"after one fix: all checks pass\"}}.",
-    "expected": "",
+    "task": "Make {{fn:perimeter}} return twice {{v:width}} plus {{v:height}}. Set {{v:width1}} = {{n:3}}, {{v:height1}} = {{n:4}}, {{v:width2}} = {{n:5}}, {{v:height2}} = {{n:2}}, and {{v:number}} = {{n:4}}. Set {{v:checks}} to triples of name, result and expected: give each check a text name you write, use perimeter for the result, and set expected to the right value. Loop over checks with {{v:name}}, {{v:got}} and {{v:expected}}; in try assert got == expected with name as text, catch {{fn:AssertionError}} as {{v:err}}, print {{s:\"failed:\"}} with err, else print {{s:\"ok:\"}} with name and got. Make buggy {{fn:double}} return its number times {{n:2}} plus {{n:1}}. Set {{v:expected_double}} to number times {{n:2}}, catch a failing assert that double(number) == expected_double with a message {{s:\"double of\"}} followed by number and {{s:\"should be\"}} followed by expected_double, and print {{s:\"first failure:\"}} and its message. Fix double to return its number times {{n:2}}, assert double(number) == expected_double, and print {{s:\"after one fix: all checks pass\"}}. Output: {{out:ok: small 14\\nok: wide 14\\nfirst failure: double of 4 should be 8\\nafter one fix: all checks pass}}",
+    "expected": "ok: small 14\nok: wide 14\nfirst failure: double of 4 should be 8\nafter one fix: all checks pass",
     "require": {
-      "re": /(?=[\s\S]*\bchecks\s*=)(?=[\s\S]*for\s+name\s*,\s*got\s*,\s*expected\s+in\s+checks)(?=[\s\S]*except\s+AssertionError)(?=[\s\S]*else:)(?=[\s\S]*def\s+double)(?=[\s\S]*after one fix: all checks pass)/,
+      "re": /(?=[\s\S]*def\s+perimeter\s*\()(?=[\s\S]*return\s+2\s*\*\s*\(\s*width\s*\+\s*height\s*\))(?=[\s\S]*\bwidth1\s*=\s*\d+)(?=[\s\S]*\bheight1\s*=\s*\d+)(?=[\s\S]*\bwidth2\s*=\s*\d+)(?=[\s\S]*\bheight2\s*=\s*\d+)(?=[\s\S]*\bnumber\s*=\s*\d+)(?=[\s\S]*\bchecks\s*=\s*\[)(?=[\s\S]*for\s+name\s*,\s*got\s*,\s*expected\s+in\s+checks)(?=[\s\S]*except\s+AssertionError\s+as\s+err)(?=[\s\S]*else\s*:)(?=[\s\S]*def\s+double\s*\()(?=[\s\S]*assert\s+double\s*\(\s*number\s*\)\s*==\s*expected_double)(?=[\s\S]*print\s*\()/,
       "message": "Run your named checks with try and else, catch the double failure, then fix double and rerun."
     },
-    "open": true
+    "hint": "Use the named values and the requested checks, then print the shown lines."
   },
   {
     "id": 37,
@@ -1047,12 +1045,12 @@ export const TEST_ITEMS = [
     "kind": "exit",
     "title": "complete test report",
     "intro": "No new words. Run a full test report with your own numbers, table and file.",
-    "task": "Import {{v:pandas}} as {{v:pd}}. Make {{fn:faces}} return an edge count times {{n:12}}. Pick your own whole edge count and print {{s:\"check:\"}} with {{fn:faces}} of it, {{s:\"expected:\"}} with the same value, and {{s:\"match:\"}} with whether they match. Assert {{fn:faces}} of {{n:0}} == {{n:0}} with a message you choose and print {{s:\"edges: pass\"}}. Set {{v:x}} to {{n:0.1}} + {{n:0.7}}. Assert {{fn:abs}} of {{v:x}} minus {{n:0.8}} < {{n:0.000000001}} and print {{s:\"float: pass\"}}. Make {{v:df}} with {{s:\"plant\"}} names and {{s:\"height\"}} numbers: pick three plants and heights you choose. Assert {{fn:len}} of {{v:df}} == {{n:3}} and the rounded mean of {{s:\"height\"}} == the mean you expect, then print {{s:\"table: pass\"}}. Make {{fn:save_notes}} take a path and a list and write each line with a newline mark. Call it with {{s:\"garden-exit.txt\"}} and a list of two plant names you choose. Read it with {{fn:splitlines}} into {{v:got}}, assert {{v:got}} == your list, print {{s:\"notes:\"}} with {{v:got}}, and print {{s:\"file: pass\"}}.",
-    "expected": "",
+    "task": "Import {{v:pandas}} as {{v:pd}}. Make {{fn:faces}} return an edge count times {{n:12}}. Set {{v:edges}} = {{n:5}} and print {{s:\"check:\"}} with faces(edges), {{s:\"expected:\"}} with expected, and {{s:\"match:\"}} with whether they match. Assert faces of {{n:0}} == {{n:0}} with the message {{s:\"zero edges is zero\"}} and print {{s:\"edges: pass\"}} with faces(0). Set {{v:float_a}} = {{n:0.1}}, {{v:float_b}} = {{n:0.7}}, {{v:float_target}} = {{n:0.8}} and {{v:x}} to float_a + float_b. Assert {{fn:abs}} of x minus float_target < 0.000000001 and print {{s:\"float: pass\"}} with the gap. Set {{v:plants}} = [{{s:\"fern\"}}, {{s:\"mint\"}}, {{s:\"rose\"}}], {{v:heights}} = [{{n:12.0}}, {{n:8.5}}, {{n:20.0}}] and {{v:expected_mean}} = {{n:13.5}}. Make {{v:df}} with columns {{s:\"plant\"}} and {{s:\"height\"}}. Assert len(df) == {{n:3}} and the rounded mean of {{s:\"height\"}} == expected_mean, then print {{s:\"table: pass\"}} with the length and rounded mean. Make {{fn:save_notes}} take a path and a list and write each line with a newline mark. Set {{v:path}} = {{s:\"garden-exit.txt\"}} and {{v:notes}} = [{{s:\"fern\"}}, {{s:\"mint\"}}]; call save_notes(path, notes), read it with {{fn:splitlines}} into {{v:got}}, assert got == notes, print {{s:\"notes:\"}} with got, and print {{s:\"file: pass\"}} with len(got). Output: {{out:check: 60\\nexpected: 60\\nmatch: True\\nedges: pass 0\\nfloat: pass 1.1102230246251565e-16\\ntable: pass 3 13.5\\nnotes: ['fern', 'mint']\\nfile: pass 2}}",
+    "expected": "check: 60\nexpected: 60\nmatch: True\nedges: pass 0\nfloat: pass 1.1102230246251565e-16\ntable: pass 3 13.5\nnotes: ['fern', 'mint']\nfile: pass 2",
     "require": {
-      "re": /(?=[\s\S]*DataFrame\s*\()(?=[\s\S]*assert\s+faces)(?=[\s\S]*abs\s*\()(?=[\s\S]*open\s*\()(?=[\s\S]*splitlines)/,
+      "re": /(?=[\s\S]*import\s+pandas\s+as\s+pd)(?=[\s\S]*def\s+faces\s*\()(?=[\s\S]*return\s+edges\s*\*\s*12)(?=[\s\S]*\bedges\s*=\s*\d+)(?=[\s\S]*assert\s+faces\s*\(\s*0\s*\)\s*==\s*0)(?=[\s\S]*\bfloat_a\s*=\s*0\.1)(?=[\s\S]*\bfloat_b\s*=\s*0\.7)(?=[\s\S]*\bfloat_target\s*=\s*0\.8)(?=[\s\S]*abs\s*\()(?=[\s\S]*\bplants\s*=\s*\[)(?=[\s\S]*\bheights\s*=\s*\[)(?=[\s\S]*\bexpected_mean\s*=\s*\d)(?=[\s\S]*pd\.DataFrame\s*\()(?=[\s\S]*def\s+save_notes\s*\()(?=[\s\S]*\bpath\s*=\s*["'])(?=[\s\S]*\bnotes\s*=\s*\[)(?=[\s\S]*save_notes\s*\(\s*path\s*,\s*notes\s*\))(?=[\s\S]*splitlines\s*\(\s*\))(?=[\s\S]*assert\s+got\s*==\s*notes)(?=[\s\S]*print\s*\()/,
       "message": "Cover the hand check, edges, float gap, table mean and file round trip."
     },
-    "open": true
+    "hint": "Use the named values and the requested checks, then print the shown lines."
   }
 ];

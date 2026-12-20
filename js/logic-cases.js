@@ -60292,6 +60292,1037 @@ export const LOGIC_CASES = {
    }
   ]
  },
+ "testing:1": {
+  "cases": [
+   {
+    "set": {
+     "early": 5
+    },
+    "expect": "caught early: 5\ncaught late: 43200\ntest today\n",
+    "label": "five minutes early"
+   },
+   {
+    "set": {
+     "early": 12
+    },
+    "expect": "caught early: 12\ncaught late: 43200\ntest today\n",
+    "label": "twelve minutes early"
+   }
+  ]
+ },
+ "testing:2": {
+  "cases": [
+   {
+    "set": {
+     "a": 15,
+     "b": 9,
+     "expected": 6
+    },
+    "expect": "result: 6\nexpected: 6\nmatch: True\n",
+    "label": "a larger pair that still matches"
+   },
+   {
+    "set": {
+     "a": 8,
+     "b": 4,
+     "expected": 6
+    },
+    "expect": "result: 4\nexpected: 6\nmatch: False\n",
+    "label": "a pair that does not match"
+   }
+  ]
+ },
+ "testing:3": {
+  "cases": [
+   {
+    "set": {
+     "left": 3,
+     "right": 5,
+     "good": 15,
+     "bad": 14
+    },
+    "expect": "pass: 3 * 5 is 15\ncaught fail: 3 * 5 is not 14\ndone\n",
+    "label": "three times five passes and fails fourteen"
+   },
+   {
+    "set": {
+     "left": 6,
+     "right": 2,
+     "good": 12,
+     "bad": 10
+    },
+    "expect": "pass: 6 * 2 is 12\ncaught fail: 6 * 2 is not 10\ndone\n",
+    "label": "six times two passes and fails ten"
+   }
+  ]
+ },
+ "testing:4": {
+  "cases": [
+   {
+    "set": {
+     "first": 2,
+     "second": 3,
+     "wrong": 9,
+     "right": 5
+    },
+    "expect": "message: the sum should be 9\npass\n",
+    "label": "the message changes with wrong and the passing sum changes"
+   },
+   {
+    "set": {
+     "first": 1,
+     "second": 1,
+     "wrong": 5,
+     "right": 2
+    },
+    "expect": "message: the sum should be 5\npass\n",
+    "label": "a shorter pair with another message"
+   }
+  ]
+ },
+ "testing:5": {
+  "cases": [
+   {
+    "set": {
+     "n": 6,
+     "z": 1,
+     "word": "apple",
+     "blank": ""
+    },
+    "expect": "normal: 36\nzero: 1\nempty string: ''\nall four passed\n",
+    "label": "other square and word values"
+   },
+   {
+    "set": {
+     "n": 9,
+     "z": -2,
+     "word": "kiwi",
+     "blank": ""
+    },
+    "expect": "normal: 81\nzero: 4\nempty string: ''\nall four passed\n",
+    "label": "a negative zero case and another word"
+   }
+  ]
+ },
+ "testing:6": {
+  "cases": [
+   {
+    "set": {
+     "side": 5,
+     "message": "area must match side squared"
+    },
+    "expect": "check: 25\nexpected: 25\nmatch: True\ncaught: area must match side squared\nzero: pass\n",
+    "label": "a side of five and another message"
+   },
+   {
+    "set": {
+     "side": 7,
+     "message": "check the tile area"
+    },
+    "expect": "check: 49\nexpected: 49\nmatch: True\ncaught: check the tile area\nzero: pass\n",
+    "label": "a side of seven with a new message"
+   }
+  ]
+ },
+ "testing:7": {
+  "cases": [
+   {
+    "set": {
+     "blank": "  \t ",
+     "word": "carrot"
+    },
+    "expect": "spaces only: ''\none word: carrot\n",
+    "label": "tabs and spaces with another word"
+   },
+   {
+    "set": {
+     "blank": "  ",
+     "word": "leek"
+    },
+    "expect": "spaces only: ''\none word: leek\n",
+    "label": "two spaces and a different word"
+   }
+  ]
+ },
+ "testing:8": {
+  "cases": [
+   {
+    "set": {
+     "one": [
+      4
+     ],
+     "negative": [
+      -7
+     ]
+    },
+    "expect": "empty list: 0\none item: 4\nnegative number: -7\n",
+    "label": "other one-item and negative values"
+   },
+   {
+    "set": {
+     "one": [
+      15
+     ],
+     "negative": [
+      -3
+     ]
+    },
+    "expect": "empty list: 0\none item: 15\nnegative number: -3\n",
+    "label": "a larger one-item value and another negative"
+   }
+  ]
+ },
+ "testing:9": {
+  "cases": [
+   {
+    "set": {
+     "value": 5,
+     "expected": 20
+    },
+    "expect": "caught: quad of 5 should be 20\nafter fix: 20\ntest passes again\n",
+    "label": "five makes twenty"
+   },
+   {
+    "set": {
+     "value": 7,
+     "expected": 28
+    },
+    "expect": "caught: quad of 7 should be 28\nafter fix: 28\ntest passes again\n",
+    "label": "seven makes twenty-eight"
+   }
+  ]
+ },
+ "testing:10": {
+  "cases": [
+   {
+    "set": {
+     "left1": "red",
+     "right1": "fox",
+     "left2": "blue",
+     "right2": "sky"
+    },
+    "expect": "2 tests passed: red fox | blue sky\n",
+    "label": "a red fox and a blue sky"
+   },
+   {
+    "set": {
+     "left1": "hot",
+     "right1": "tea",
+     "left2": "cold",
+     "right2": "milk"
+    },
+    "expect": "2 tests passed: hot tea | cold milk\n",
+    "label": "hot tea and cold milk"
+   }
+  ]
+ },
+ "testing:11": {
+  "cases": [
+   {
+    "set": {
+     "single": [
+      9
+     ]
+    },
+    "expect": "test_total passed: 9\n",
+    "label": "a single value of nine"
+   },
+   {
+    "set": {
+     "single": [
+      15
+     ]
+    },
+    "expect": "test_total passed: 15\n",
+    "label": "a single value of fifteen"
+   }
+  ]
+ },
+ "testing:12": {
+  "cases": [
+   {
+    "set": {
+     "phrase": "red fox"
+    },
+    "expect": "wrap tests passed: [Red Fox]\n",
+    "label": "a red fox label"
+   },
+   {
+    "set": {
+     "phrase": "  cold soup  "
+    },
+    "expect": "wrap tests passed: [Cold Soup]\n",
+    "label": "a messy cold soup label"
+   }
+  ]
+ },
+ "testing:13": {
+  "cases": [
+   {
+    "set": {
+     "cases": [
+      [
+       5,
+       10
+      ],
+      [
+       7,
+       14
+      ],
+      [
+       1,
+       2
+      ]
+     ]
+    },
+    "expect": "3 cases passed: [10, 14, 2]\n",
+    "label": "three other cases"
+   },
+   {
+    "set": {
+     "cases": [
+      [
+       2,
+       4
+      ],
+      [
+       9,
+       18
+      ],
+      [
+       12,
+       24
+      ],
+      [
+       6,
+       12
+      ]
+     ]
+    },
+    "expect": "4 cases passed: [4, 18, 24, 12]\n",
+    "label": "four cases with other values"
+   }
+  ]
+ },
+ "testing:14": {
+  "cases": [
+   {
+    "set": {
+     "cases": [
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       9
+      ]
+     ]
+    },
+    "expect": "failures: 1\nwrong at 2\n",
+    "label": "one failure at two"
+   },
+   {
+    "set": {
+     "cases": [
+      [
+       4,
+       12
+      ],
+      [
+       5,
+       14
+      ],
+      [
+       6,
+       20
+      ]
+     ]
+    },
+    "expect": "failures: 2\nwrong at 5\nwrong at 6\n",
+    "label": "one failure at five"
+   }
+  ]
+ },
+ "testing:15": {
+  "cases": [
+   {
+    "set": {
+     "town": "Hull",
+     "rain": 8,
+     "towns_in": [
+      "Leeds",
+      "Hull"
+     ]
+    },
+    "expect": "dict: pass {'town': 'Hull', 'rain': 8}\nlist: pass ['Leeds', 'Hull']\n",
+    "label": "another town, rain and town list"
+   },
+   {
+    "set": {
+     "town": "Derby",
+     "rain": 2,
+     "towns_in": [
+      "Ely",
+      "Derby",
+      "Hull"
+     ]
+    },
+    "expect": "dict: pass {'town': 'Derby', 'rain': 2}\nlist: pass ['Ely', 'Derby', 'Hull']\n",
+    "label": "a three-town list"
+   }
+  ]
+ },
+ "testing:16": {
+  "cases": [
+   {
+    "set": {
+     "a": 0.1,
+     "b": 0.2,
+     "target": 0.3
+    },
+    "expect": "x: 0.30000000000000004\nexact equal: False\ncaught: float equality is not exact\nrounded: pass 0.3\ngap: pass 5.551115123125783e-17\n",
+    "label": "point one plus point two against point three"
+   },
+   {
+    "set": {
+     "a": 0.7,
+     "b": 0.1,
+     "target": 0.8
+    },
+    "expect": "x: 0.7999999999999999\nexact equal: False\ncaught: float equality is not exact\nrounded: pass 0.8\ngap: pass 1.1102230246251565e-16\n",
+    "label": "point seven plus point one against point eight"
+   }
+  ]
+ },
+ "testing:18": {
+  "cases": [
+   {
+    "set": {
+     "name": "mask",
+     "units": 12,
+     "gap_a": 0.2,
+     "gap_b": 0.4,
+     "gap_target": 0.6,
+     "bad_dose": -5
+    },
+    "expect": "dict: pass {'item': 'mask', 'units': 12}\nfloat: pass 0.6000000000000001\nraises: pass\nmessage: dose must be above zero\n",
+    "label": "another item, unit count, float parts and bad dose"
+   },
+   {
+    "set": {
+     "name": "gloves",
+     "units": 75,
+     "gap_a": 0.3,
+     "gap_b": 0.6,
+     "gap_target": 0.9,
+     "bad_dose": -1
+    },
+    "expect": "dict: pass {'item': 'gloves', 'units': 75}\nfloat: pass 0.8999999999999999\nraises: pass\nmessage: dose must be above zero\n",
+    "label": "gloves with other numbers"
+   }
+  ]
+ },
+ "testing:19": {
+  "cases": [
+   {
+    "set": {
+     "items": [
+      "soup",
+      "pie",
+      "milk",
+      "water"
+     ],
+     "prices": [
+      4,
+      3.5,
+      2.5,
+      2
+     ],
+     "expected_mean": 3
+    },
+    "expect": "rows: pass 4 ['soup', 'pie', 'milk', 'water']\nmean: pass 3.0\n",
+    "label": "other item names with the same mean"
+   },
+   {
+    "set": {
+     "items": [
+      "tea",
+      "cake",
+      "juice",
+      "water"
+     ],
+     "prices": [
+      1,
+      4,
+      2,
+      5
+     ],
+     "expected_mean": 3
+    },
+    "expect": "rows: pass 4 ['tea', 'cake', 'juice', 'water']\nmean: pass 3.0\n",
+    "label": "other prices with the same mean"
+   }
+  ]
+ },
+ "testing:20": {
+  "cases": [
+   {
+    "set": {
+     "items": [
+      "soup",
+      "pie",
+      "milk",
+      "water"
+     ],
+     "prices": [
+      4,
+      3.5,
+      2.5,
+      2
+     ],
+     "first_item": "soup",
+     "last_price": 2
+    },
+    "expect": "first item: pass soup\nlast price: pass 2.0\n",
+    "label": "other row values"
+   },
+   {
+    "set": {
+     "items": [
+      "red",
+      "blue",
+      "green",
+      "pink"
+     ],
+     "prices": [
+      1,
+      2,
+      3,
+      9
+     ],
+     "first_item": "red",
+     "last_price": 9
+    },
+    "expect": "first item: pass red\nlast price: pass 9\n",
+    "label": "colour names and another last price"
+   }
+  ]
+ },
+ "testing:21": {
+  "cases": [
+   {
+    "set": {
+     "items": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ],
+     "prices": [
+      1,
+      4,
+      2,
+      3
+     ],
+     "expected_items": [
+      "b",
+      "d",
+      "c",
+      "a"
+     ],
+     "expected_prices": [
+      4,
+      3,
+      2,
+      1
+     ]
+    },
+    "expect": "descending order: pass ['b', 'd', 'c', 'a']\nprice order: pass [4, 3, 2, 1]\n",
+    "label": "other items in another price order"
+   },
+   {
+    "set": {
+     "items": [
+      "w",
+      "x",
+      "y",
+      "z"
+     ],
+     "prices": [
+      9,
+      1,
+      5,
+      3
+     ],
+     "expected_items": [
+      "w",
+      "y",
+      "z",
+      "x"
+     ],
+     "expected_prices": [
+      9,
+      5,
+      3,
+      1
+     ]
+    },
+    "expect": "descending order: pass ['w', 'y', 'z', 'x']\nprice order: pass [9, 5, 3, 1]\n",
+    "label": "a new highest price and order"
+   }
+  ]
+ },
+ "testing:22": {
+  "cases": [
+   {
+    "set": {
+     "items": [
+      "soup",
+      "pie",
+      "milk"
+     ],
+     "prices": [
+      3,
+      4,
+      2
+     ],
+     "cut": 20
+    },
+    "expect": "empty rows: pass 3 checked, cut 20\ncolumns kept: pass ['item', 'price']\n",
+    "label": "three items and a lower cut above every price"
+   },
+   {
+    "set": {
+     "items": [
+      "red",
+      "blue"
+     ],
+     "prices": [
+      1,
+      8
+     ],
+     "cut": 100
+    },
+    "expect": "empty rows: pass 2 checked, cut 100\ncolumns kept: pass ['item', 'price']\n",
+    "label": "two items and a high cut"
+   }
+  ]
+ },
+ "testing:23": {
+  "cases": [
+   {
+    "set": {
+     "messy": "  HOT   TEA ",
+     "caps": "CAKE"
+    },
+    "expect": "spaces and case: pass hot tea\ncapitals: pass cake\n",
+    "label": "hot tea and cake"
+   },
+   {
+    "set": {
+     "messy": "  Red   FOX  ",
+     "caps": "MILK"
+    },
+    "expect": "spaces and case: pass red fox\ncapitals: pass milk\n",
+    "label": "red fox and milk"
+   }
+  ]
+ },
+ "testing:24": {
+  "cases": [
+   {
+    "set": {
+     "crates": [
+      "red",
+      "blue",
+      "green"
+     ],
+     "masses": [
+      8,
+      4,
+      10
+     ],
+     "expected_mean": 7.33,
+     "expected_order": [
+      "blue",
+      "red",
+      "green"
+     ],
+     "high_cut": 15,
+     "messy": "  Cold,   SOUP!  ",
+     "expected_text": "cold soup"
+    },
+    "expect": "table: pass 3 7.33\nsort: pass ['blue', 'red', 'green']\nfilter: pass 0\ntext: pass cold soup\n",
+    "label": "other crates, masses, cut and messy text"
+   },
+   {
+    "set": {
+     "crates": [
+      "a",
+      "b",
+      "c"
+     ],
+     "masses": [
+      5.5,
+      5.5,
+      2
+     ],
+     "expected_mean": 4.33,
+     "expected_order": [
+      "c",
+      "a",
+      "b"
+     ],
+     "high_cut": 30,
+     "messy": "  Tea?  TIME. ",
+     "expected_text": "tea time"
+    },
+    "expect": "table: pass 3 4.33\nsort: pass ['c', 'a', 'b']\nfilter: pass 0\ntext: pass tea time\n",
+    "label": "a tied mass order and other text"
+   }
+  ]
+ },
+ "testing:25": {
+  "cases": [
+   {
+    "set": {
+     "sample1": "Hot, TEA!",
+     "sample2": "  Milk?  Cake.  ",
+     "sample3": "!?",
+     "expected1": "hot tea",
+     "expected2": "milk cake",
+     "expected3": ""
+    },
+    "expect": "comma and mark: pass hot tea\nmarks and spaces: pass milk cake\nmarks only: pass ''\n",
+    "label": "other words and marks"
+   },
+   {
+    "set": {
+     "sample1": "Red, FOX.",
+     "sample2": "  Jam?  Toast!  ",
+     "sample3": "...",
+     "expected1": "red fox",
+     "expected2": "jam toast",
+     "expected3": ""
+    },
+    "expect": "comma and mark: pass red fox\nmarks and spaces: pass jam toast\nmarks only: pass ''\n",
+    "label": "a third set of samples"
+   }
+  ]
+ },
+ "testing:26": {
+  "cases": [
+   {
+    "set": {
+     "path": "note-extra.txt",
+     "text": "tea and cake"
+    },
+    "expect": "written text: pass tea and cake\n",
+    "label": "another note file and text"
+   },
+   {
+    "set": {
+     "path": "note-two.txt",
+     "text": "rice and beans"
+    },
+    "expect": "written text: pass rice and beans\n",
+    "label": "a second note file and text"
+   }
+  ]
+ },
+ "testing:27": {
+  "cases": [
+   {
+    "set": {
+     "path": "lines-extra.txt",
+     "lines": [
+      "red",
+      "blue",
+      "green"
+     ]
+    },
+    "expect": "lines: pass ['red', 'blue', 'green']\nline count: pass 3\n",
+    "label": "other lines in another file"
+   },
+   {
+    "set": {
+     "path": "lines-two.txt",
+     "lines": [
+      "a",
+      "b"
+     ]
+    },
+    "expect": "lines: pass ['a', 'b']\nline count: pass 2\n",
+    "label": "two lines and another file"
+   }
+  ]
+ },
+ "testing:28": {
+  "cases": [
+   {
+    "set": {
+     "nums": [
+      5,
+      1,
+      2
+     ],
+     "expected": 8
+    },
+    "expect": "value: pass 8\nempty value: pass 0\ntime is not tested\n",
+    "label": "five one and two"
+   },
+   {
+    "set": {
+     "nums": [
+      10,
+      20,
+      30,
+      40
+     ],
+     "expected": 100
+    },
+    "expect": "value: pass 100\nempty value: pass 0\ntime is not tested\n",
+    "label": "four larger numbers"
+   }
+  ]
+ },
+ "testing:29": {
+  "cases": [
+   {
+    "set": {
+     "sizes": [
+      40,
+      42,
+      44,
+      46,
+      48,
+      50,
+      52,
+      54,
+      56,
+      58,
+      60,
+      62,
+      64,
+      66
+     ],
+     "prices": [
+      80,
+      85,
+      90,
+      95,
+      100,
+      105,
+      110,
+      115,
+      120,
+      125,
+      130,
+      135,
+      140,
+      145
+     ],
+     "expected_mean": 53
+    },
+    "expect": "rows: pass 14\nfirst price: pass 80\nmean size: pass 53.0\n",
+    "label": "a neat size list with mean fifty-three"
+   },
+   {
+    "set": {
+     "sizes": [
+      46,
+      54,
+      62,
+      70,
+      78,
+      50,
+      58,
+      66,
+      74,
+      82,
+      52,
+      60,
+      68,
+      76
+     ],
+     "prices": [
+      91,
+      100,
+      110,
+      120,
+      130,
+      140,
+      150,
+      160,
+      170,
+      180,
+      190,
+      200,
+      210,
+      220
+     ],
+     "expected_mean": 64
+    },
+    "expect": "rows: pass 14\nfirst price: pass 91\nmean size: pass 64.0\n",
+    "label": "another size list with mean sixty-four"
+   }
+  ]
+ },
+ "testing:30": {
+  "cases": [
+   {
+    "set": {
+     "litres": [
+      5,
+      15,
+      25
+     ],
+     "costs": [
+      10,
+      20,
+      30
+     ],
+     "expected_mean": 20,
+     "path": "tank-extra.txt",
+     "notes": [
+      "top up",
+      "check valve"
+     ]
+    },
+    "expect": "rows: pass 3\nnotes: ['top up', 'check valve']\nfile: pass 2\nmean: pass 20.0\n",
+    "label": "other tanks, notes and file"
+   },
+   {
+    "set": {
+     "litres": [
+      8,
+      16,
+      24
+     ],
+     "costs": [
+      12.5,
+      17.5,
+      22.5
+     ],
+     "expected_mean": 17.5,
+     "path": "tank-two.txt",
+     "notes": [
+      "drain",
+      "refill"
+     ]
+    },
+    "expect": "rows: pass 3\nnotes: ['drain', 'refill']\nfile: pass 2\nmean: pass 17.5\n",
+    "label": "three other costs and notes"
+   }
+  ]
+ },
+ "testing:33": {
+  "cases": [
+   {
+    "set": {
+     "value": 9,
+     "expected": 18
+    },
+    "expect": "green: double works for 9 -> 18\n",
+    "label": "nine doubles to eighteen"
+   },
+   {
+    "set": {
+     "value": 14,
+     "expected": 28
+    },
+    "expect": "green: double works for 14 -> 28\n",
+    "label": "fourteen doubles to twenty-eight"
+   }
+  ]
+ },
+ "testing:36": {
+  "cases": [
+   {
+    "set": {
+     "width1": 4,
+     "height1": 5,
+     "width2": 6,
+     "height2": 3,
+     "number": 5
+    },
+    "expect": "failed: small\nfailed: wide\nfirst failure: double of 5 should be 10\nafter one fix: all checks pass\n",
+    "label": "other rectangles and number"
+   },
+   {
+    "set": {
+     "width1": 2,
+     "height1": 2,
+     "width2": 7,
+     "height2": 1,
+     "number": 8
+    },
+    "expect": "failed: small\nfailed: wide\nfirst failure: double of 8 should be 16\nafter one fix: all checks pass\n",
+    "label": "a square and a thin rectangle"
+   }
+  ]
+ },
+ "testing:40": {
+  "cases": [
+   {
+    "set": {
+     "edges": 7,
+     "float_a": 0.2,
+     "float_b": 0.6,
+     "float_target": 0.8,
+     "plants": [
+      "basil",
+      "sage",
+      "thyme"
+     ],
+     "heights": [
+      10,
+      15,
+      20
+     ],
+     "expected_mean": 15,
+     "path": "garden-two.txt",
+     "notes": [
+      "basil",
+      "sage"
+     ]
+    },
+    "expect": "check: 84\nexpected: 84\nmatch: True\nedges: pass 0\nfloat: pass 0.0\ntable: pass 3 15.0\nnotes: ['basil', 'sage']\nfile: pass 2\n",
+    "label": "seven edges, three herbs and a new file"
+   },
+   {
+    "set": {
+     "edges": 3,
+     "float_a": 0.1,
+     "float_b": 0.2,
+     "float_target": 0.3,
+     "plants": [
+      "oak",
+      "ash",
+      "elm"
+     ],
+     "heights": [
+      5,
+      9,
+      10
+     ],
+     "expected_mean": 8,
+     "path": "garden-three.txt",
+     "notes": [
+      "oak",
+      "elm"
+     ]
+    },
+    "expect": "check: 36\nexpected: 36\nmatch: True\nedges: pass 0\nfloat: pass 5.551115123125783e-17\ntable: pass 3 8.0\nnotes: ['oak', 'elm']\nfile: pass 2\n",
+    "label": "three edges, three trees and another file"
+   }
+  ]
+ },
  "text:1": {
   "cases": [
    {
