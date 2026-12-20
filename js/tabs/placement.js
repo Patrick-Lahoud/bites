@@ -1,13 +1,13 @@
 // Placement picker and ladder. Loaded only when placement opens.
 
-import { CATEGORIES } from "../course-meta.js?v=209";
-import { preload, isPythonReady, runPython } from "../python.js?v=209";
-import { renderQuestion } from "../question.js?v=209";
-import { sameOutput, gradeOutput, isOpenTask, firstLogicFailure, logicFailText, logicFailCompare } from "../grader.js?v=209";
-import { playSound, primeSound } from "../sound.js?v=209";
-import { EXPERIENCE_OPTIONS, startLadder, ladderTask, ladderResult } from "../placement.js?v=209";
-import { reduceMotion } from "../motion.js?v=209";
-import { view, state, saveState, setActive, ICON, esc, openDrawer } from "../app.js?v=209";
+import { CATEGORIES } from "../course-meta.js?v=210";
+import { preload, isPythonReady, runPython } from "../python.js?v=210";
+import { renderQuestion } from "../question.js?v=210";
+import { sameOutput, gradeOutput, isOpenTask, firstLogicFailure, logicFailText, logicFailCompare } from "../grader.js?v=210";
+import { playSound, primeSound } from "../sound.js?v=210";
+import { EXPERIENCE_OPTIONS, startLadder, ladderTask, ladderResult } from "../placement.js?v=210";
+import { reduceMotion } from "../motion.js?v=210";
+import { view, state, saveState, setActive, ICON, esc, openDrawer } from "../app.js?v=210";
 
 let placement = null;
 
@@ -432,7 +432,10 @@ function renderPlacementRun() {
       }
     }
 
-    // Buffer time (build 203): read the output for about 3 seconds first.
+    // Buffer time (B-049 / B-064, build 210): keep the output on screen for
+    // 0.2 seconds after a correct Run, then show the pass screen. It was 3
+    // seconds, the same as the lesson buffer before build 206. Reduced motion
+    // skips the wait. A new Run or leaving the rung cancels the timer.
     if (reduceMotion()) {
       showPlacementPass();
       return;
@@ -441,7 +444,7 @@ function renderPlacementRun() {
       passTimer = 0;
       if (!runButton.isConnected) return;
       showPlacementPass();
-    }, 3000);
+    }, 200);
   });
 }
 

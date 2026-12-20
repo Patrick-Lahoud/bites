@@ -1,15 +1,15 @@
 // Lesson slides and the challenge editor. Loaded only when a lesson opens.
 
-import { preload, isPythonReady, runPython } from "../python.js?v=209";
-import { renderQuestion } from "../question.js?v=209";
-import { sameOutput, gradeOutput, isOpenTask, firstLogicFailure, logicFailText, logicFailCompare } from "../grader.js?v=209";
-import { LOGIC_CASES } from "../logic-cases.js?v=209";
-import { playSound, primeSound } from "../sound.js?v=209";
-import { tourAction } from "../tour.js?v=209";
-import { syncMyWeeklyXp } from "../weekly-sync.js?v=209";
-import { cleanActivity } from "../weekly.js?v=209";
-import { burst, reduceMotion, CHALLENGE_PAPER } from "../motion.js?v=209";
-import { CATEGORIES, loadCategory } from "../course-meta.js?v=209";
+import { preload, isPythonReady, runPython } from "../python.js?v=210";
+import { renderQuestion } from "../question.js?v=210";
+import { sameOutput, gradeOutput, isOpenTask, firstLogicFailure, logicFailText, logicFailCompare } from "../grader.js?v=210";
+import { LOGIC_CASES } from "../logic-cases.js?v=210";
+import { playSound, primeSound } from "../sound.js?v=210";
+import { tourAction } from "../tour.js?v=210";
+import { syncMyWeeklyXp } from "../weekly-sync.js?v=210";
+import { cleanActivity } from "../weekly.js?v=210";
+import { burst, reduceMotion, CHALLENGE_PAPER } from "../motion.js?v=210";
+import { CATEGORIES, loadCategory } from "../course-meta.js?v=210";
 import {
   view,
   state,
@@ -36,7 +36,7 @@ import {
   openDrawer,
   closeDrawer,
   trapModal
-} from "../app.js?v=209";
+} from "../app.js?v=210";
 
 let alive = false;
 let activeCat = null;
@@ -840,6 +840,10 @@ function renderChallenge(host) {
     removeTakeover();
     verdict.hidden = true;
     verdict.innerHTML = "";
+    // B-065: the challenge success screen shows what the code printed. Keep
+    // the text as printed (leading spaces matter); drop only trailing blank
+    // lines, and say so plainly when the code printed nothing.
+    const shownOutput = String(output == null ? "" : output).replace(/\s+$/, "") || "(no output)";
     const kindClass = isChallenge ? "verdict-screen--challenge" : isExit ? "verdict-screen--exit" : "verdict-screen--lesson";
     const screen = document.createElement("div");
     screen.className = `verdict-screen ${kindClass}`;
@@ -855,7 +859,7 @@ function renderChallenge(host) {
         <p class="verdict-kicker">${isChallenge ? "Challenge byte" : isExit ? "Exit ticket" : "Nice work"}</p>
         <h2 class="verdict-title" id="verdict-title">${head}</h2>
         <p class="verdict-sub">${esc(sub)}</p>
-        ${isChallenge && output ? `<div class="verdict-output"><p class="verdict-output-label">Your output</p><pre>${esc(output)}</pre></div>` : ""}
+        ${isChallenge ? `<div class="verdict-output"><p class="verdict-output-label">Your output</p><pre>${esc(shownOutput)}</pre></div>` : ""}
         ${statsHtml}
         ${unlocksExit ? '<p class="unlock-line">The exit ticket is open now</p>' : ""}
         <div class="v-actions">${actions.join("")}</div>
@@ -1019,9 +1023,10 @@ function renderChallenge(host) {
     const doneInfo = markItemDone(cat.id, item.id);
     if (doneInfo.fresh) tourAction("complete");
 
-    // Buffer time (build 206, B-064): keep the output on screen for 0.2 seconds
-    // after a correct Run, then show the acceptance screen. Reduced motion
-    // skips the wait. A new Run or leaving the task cancels it.
+    // Buffer time (B-049 / B-064): keep the output on screen for 0.2 seconds
+    // after a correct Run, then show the acceptance screen. Build 210 uses the
+    // same 0.2 seconds for the placement Run. Reduced motion skips the wait.
+    // A new Run or leaving the task cancels it.
     if (reduceMotion()) {
       await showPass(wasDoneBefore, doneInfo.streakUp, result.output);
       return;

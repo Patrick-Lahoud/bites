@@ -1,9 +1,9 @@
 // Reference sheet drawer. Loaded only when the sheet opens.
 
-import { CATEGORIES, loadCategory, loadUnitMeta } from "../course-meta.js?v=209";
-import { playSound } from "../sound.js?v=209";
-import { tourAction } from "../tour.js?v=209";
-import { state, activeCat, findCat, openCats, isDone, isActiveItem, esc, isMounted, trapModal } from "../app.js?v=209";
+import { CATEGORIES, loadCategory, loadUnitMeta } from "../course-meta.js?v=210";
+import { playSound } from "../sound.js?v=210";
+import { tourAction } from "../tour.js?v=210";
+import { state, activeCat, findCat, openCats, isDone, isActiveItem, esc, isMounted, trapModal } from "../app.js?v=210";
 
 const drawer = document.getElementById("drawer");
 const drawerBody = document.getElementById("drawer-body");

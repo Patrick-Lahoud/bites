@@ -54,7 +54,7 @@ function onTrackedPage() {
 function loadAnalytics() {
   if (!analyticsAllowed()) return Promise.resolve(null);
   if (!analyticsPromise) {
-    analyticsPromise = import("./analytics.js?v=209")
+    analyticsPromise = import("./analytics.js?v=210")
       .then((mod) => mod)
       .catch(() => {
         analyticsPromise = null;
