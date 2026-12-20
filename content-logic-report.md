@@ -279,3 +279,12 @@ Items below stay output-only because the current grader cannot check their logic
 | text-regex | 36 | Free-choice challenge: learner sets their own receipt line with a price and date. | A choice of fixed receipt line. |
 | text-regex | 40 | Free-choice challenge: learner sets their own receipt line with a price and reference. | A choice of fixed receipt line. |
 | recursion | 8 | Free-choice lesson: learner writes one printed line naming a job for a loop and a job for recursion. | A choice of fixed sentence. |
+| classes | 6 | Free-choice challenge: learner picks their own two owner names and book counts for two lockers. | A choice of fixed owner names and counts. |
+| classes | 12 | Free-choice challenge: learner picks their own notebook owner and page counts to test the page rule. | A choice of fixed owner and page counts. |
+| classes | 17 | Free-choice challenge: learner picks their own prices and extra price for the basket. | A choice of fixed price list. |
+| classes | 18 | Free-choice challenge: learner picks their own water amounts for the tank fill and drain. | A choice of fixed amounts. |
+| classes | 20 | Free-choice lesson: learner writes one printed line naming a job for plain functions and a job for a class. | A choice of fixed sentence. |
+| classes | 24 | Free-choice challenge: learner picks their own three books with title, genre and pages. | A choice of fixed book rows. |
+| classes | 30 | Free-choice challenge: learner picks their own four runner names and distances. | A choice of fixed runner rows. |
+| classes | 36 | Free-choice challenge: learner picks their own item word for the shared-list bug check. | A choice of fixed item word. |
+| classes | 40 | Free-choice exit ticket: learner picks their own cash, items and pack test values. | A choice of fixed wallet values. |
