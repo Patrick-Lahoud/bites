@@ -91260,6 +91260,142 @@ export const LOGIC_CASES = {
     "label": "new test and new rows change final report"
    }
   ]
+ },
+ "regress:37": {
+  "cases": [
+   {
+    "set": {
+     "my_rooms": [
+      [
+       1,
+       40
+      ],
+      [
+       2,
+       42
+      ],
+      [
+       3,
+       48
+      ],
+      [
+       4,
+       50
+      ]
+     ]
+    },
+    "expect": "rows: 4\nmean point: (2.5, 45.0)\nline: {'kind': 'line', 'slope': 5.0, 'intercept': 30.0, 'trained_on': 4}\nguess squared error: 404.0\nfitted squared error: 38.0\nbetter line: slope 5.0 intercept 30.0\npredictions: [67.5, 77.5, 82.5]\nmean residual: 2.5\npasses through mean point: False\n",
+    "label": "four new pairs change rows and errors"
+   },
+   {
+    "set": {
+     "my_rooms": [
+      [
+       1,
+       36
+      ],
+      [
+       2,
+       44
+      ],
+      [
+       3,
+       47
+      ],
+      [
+       4,
+       52
+      ],
+      [
+       5,
+       56
+      ],
+      [
+       6,
+       61
+      ],
+      [
+       7,
+       66
+      ],
+      [
+       8,
+       70
+      ]
+     ]
+    },
+    "expect": "rows: 8\nmean point: (4.5, 54.0)\nline: {'kind': 'line', 'slope': 5.0, 'intercept': 30.0, 'trained_on': 8}\nguess squared error: 994.0\nfitted squared error: 28.0\nbetter line: slope 5.0 intercept 30.0\npredictions: [67.5, 77.5, 82.5]\nmean residual: 1.5\npasses through mean point: False\n",
+    "label": "eight new pairs change mean and predictions check"
+   }
+  ]
+ },
+ "regress:39": {
+  "cases": [
+   {
+    "set": {
+     "my_garages": [
+      [
+       1,
+       40
+      ],
+      [
+       2,
+       42
+      ],
+      [
+       3,
+       48
+      ],
+      [
+       4,
+       50
+      ]
+     ]
+    },
+    "expect": "rows: 4\nline: {'kind': 'line', 'slope': 5.0, 'intercept': 30.0, 'trained_on': 4}\nsquared error: 38.0 guess: 404.0\npredictions: [67.5, 77.5, 82.5]\nmean residual: 2.5\npasses through mean point: False\nbetter line kept: True\nall checks ok: False\na line is only a good guess inside the x values you trained on.\n",
+    "label": "four new pairs change rows and checks"
+   },
+   {
+    "set": {
+     "my_garages": [
+      [
+       1,
+       36
+      ],
+      [
+       2,
+       44
+      ],
+      [
+       3,
+       47
+      ],
+      [
+       4,
+       52
+      ],
+      [
+       5,
+       56
+      ],
+      [
+       6,
+       61
+      ],
+      [
+       7,
+       66
+      ],
+      [
+       8,
+       70
+      ]
+     ]
+    },
+    "expect": "rows: 8\nline: {'kind': 'line', 'slope': 5.0, 'intercept': 30.0, 'trained_on': 8}\nsquared error: 28.0 guess: 994.0\npredictions: [67.5, 77.5, 82.5]\nmean residual: 1.5\npasses through mean point: False\nbetter line kept: True\nall checks ok: False\na line is only a good guess inside the x values you trained on.\n",
+    "label": "eight new pairs change mean and residual"
+   }
+  ]
  }
 };
 

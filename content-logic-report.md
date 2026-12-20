@@ -243,3 +243,8 @@ Items below stay output-only because the current grader cannot check their logic
 | savedmodel | 18 | Free-choice challenge: learner makes eight of their own rows, a trained date and validates their model. | A choice of fixed rows, date and model. |
 | savedmodel | 22 | Free-choice lesson: learner picks their own three counts. | A choice of fixed count list. |
 | savedmodel | 24 | Free-choice challenge: learner picks their own model and five rows with one missing count. | A choice of fixed model and rows. |
+| regress | 3 | Free-choice lesson: learner chooses their own slope, intercept and x value. | A choice of fixed slope, intercept and x. |
+| regress | 12 | Free-choice challenge: learner picks their own six pairs to fit a line. | A choice of fixed six pairs. |
+| regress | 15 | Free-choice lesson: learner builds their own line dict, count and new x value. | A choice of fixed line and x. |
+| regress | 18 | Free-choice challenge: learner picks their own eight pairs, two candidate lines, new x and caution sentence. | A choice of fixed pairs, lines, x and sentence. |
+| regress | 40 | Free-choice exit ticket: learner makes their own clean rows, two loud rows and a new x outside the range. | A choice of fixed clean rows, loud rows and x. |
