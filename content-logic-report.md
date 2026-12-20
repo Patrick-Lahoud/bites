@@ -253,3 +253,8 @@ Items below stay output-only because the current grader cannot check their logic
 | threshold | 12 | Free-choice challenge: learner makes their own row list and writes a what-you-built line. | A choice of fixed rows and description. |
 | threshold | 24 | Free-choice challenge: learner makes their own beacon pairs, fits a line and chooses a cut-off. | A choice of fixed pairs and cut-off. |
 | threshold | 34 | Free-choice lesson: learner makes their own row list, picks two cut-offs and writes a sentence. | A choice of fixed rows, cut-offs and sentence. |
+| weights | 3 | Free-choice lesson: learner picks their own weights and row, then prints a short line with the guess. | A choice of fixed weights, row and line. |
+| weights | 6 | Free-choice challenge: learner makes their own table of at least six rows and picks their own weights. | A choice of fixed rows and weights. |
+| weights | 12 | Free-choice challenge: learner makes their own rows and weights and chooses small weight choices. | A choice of fixed rows, weights and choices. |
+| weights | 18 | Free-choice challenge: learner makes their own table of at least six rows and picks their own weights. | A choice of fixed rows and weights. |
+| weights | 28 | Free-choice lesson: learner chooses their own weights and three new rows, then prints one line per row. | A choice of fixed weights and new rows. |

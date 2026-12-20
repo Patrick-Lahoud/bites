@@ -1004,7 +1004,7 @@ export const WEIGHTS_ITEMS = [
     "expected": "extreme train mean squared gap: 0.0\nextreme new mean squared gap: 90.0\nsimple train mean squared gap: 28.75\nsimple new mean squared gap: 0.0\nwith few rows and many inputs, weights can fit the rows you have and fail on new ones.",
     "hint": "Loop over name and weights pairs. Print the training score line then the new my_causes score line for each dict.",
     "require": {
-      "re": /^(?=[^]*print\s*\()(?=[^]*def mean_sq\(data, weights\):)(?=[^]*extreme = \{"w1": 10)(?=[^]*simple = \{"w1": 4)(?=[^]*print\("with few my_causes and many inputs)/,
+      "re": /def mean_sq\(data, weights\):[\s\S]*extreme = \{"w1": 10[\s\S]*simple = \{"w1": 4[\s\S]*print/,
       "message": "Compare extreme and simple three-input weights on training and new my_causes.",
       "safe": {
         "re": /^(?![^]*(?:\brequests\b|\burllib\b|\bsocket\b|\bsubprocess\b|\bshutil\b|\bos\.|\bsys\.|\btime\.|\bdatetime\b|date\.today|\.now\s*\(|\.today\s*\(|\btoday\b|\bnow\b|https?:\/\/|\bopen\s*\(|\binput\s*\(|\beval\s*\(|\bexec\s*\(|__file__|sys\.stdout\s*=|\bpandas\b|\bseaborn\b|\brandom\b|plt\.show|savefig\s*\((?!\s*buf\s*,\s*format\s*=\s*"png"\s*\))|(?:^|[^\w.])import\s+(?:random|os|sys|time|datetime|subprocess|shutil|socket|urllib|requests|pandas|seaborn|secrets)\b|(?:^|[^\w.])from\s+(?:random|os|sys|time|datetime|subprocess|shutil|socket|urllib|requests|pandas|seaborn|secrets)\b))/,

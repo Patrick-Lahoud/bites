@@ -93076,6 +93076,844 @@ export const LOGIC_CASES = {
     "label": "other rows change best cut-off and guesses"
    }
   ]
+ },
+ "weights:29": {
+  "cases": [
+   {
+    "set": {
+     "my_clues": [
+      [
+       2,
+       4,
+       20
+      ],
+      [
+       2.5,
+       6,
+       29
+      ],
+      [
+       3,
+       5,
+       28
+      ],
+      [
+       3.5,
+       4,
+       26
+      ],
+      [
+       4,
+       6,
+       35
+      ],
+      [
+       4.5,
+       5,
+       33
+      ],
+      [
+       5,
+       4,
+       33
+      ],
+      [
+       5.5,
+       6,
+       40
+      ],
+      [
+       6,
+       5,
+       40
+      ],
+      [
+       6.5,
+       4,
+       38
+      ],
+      [
+       7,
+       6,
+       47
+      ],
+      [
+       7.5,
+       5,
+       45
+      ]
+     ]
+    },
+    "expect": "rows: 12\nbest weights: {'w1': 6, 'w2': 1, 'b': 0}\nmean squared gap before: 416.5\nmean squared gap after: 15.5\nnew guesses: [33.0, 41.5, 51.0]\n",
+    "label": "lower scores change fit and guesses"
+   },
+   {
+    "set": {
+     "my_clues": [
+      [
+       2,
+       4,
+       20
+      ],
+      [
+       2.5,
+       6,
+       36
+      ],
+      [
+       3,
+       5,
+       25
+      ],
+      [
+       3.5,
+       4,
+       37
+      ],
+      [
+       4,
+       6,
+       31
+      ],
+      [
+       4.5,
+       5,
+       45
+      ],
+      [
+       5,
+       4,
+       33
+      ],
+      [
+       5.5,
+       6,
+       50
+      ],
+      [
+       6,
+       5,
+       38
+      ],
+      [
+       6.5,
+       4,
+       46
+      ],
+      [
+       7,
+       6,
+       47
+      ],
+      [
+       7.5,
+       5,
+       55
+      ]
+     ]
+    },
+    "expect": "rows: 12\nbest weights: {'w1': 4, 'w2': 3, 'b': 5}\nmean squared gap before: 631.417\nmean squared gap after: 29.917\nnew guesses: [41.0, 45.5, 53.0]\n",
+    "label": "mixed scores change best weights"
+   }
+  ]
+ },
+ "weights:31": {
+  "cases": [
+   {
+    "set": {
+     "rows": [
+      [
+       1,
+       1,
+       1,
+       9
+      ],
+      [
+       2,
+       1,
+       1,
+       19
+      ],
+      [
+       1,
+       2,
+       1,
+       3
+      ],
+      [
+       1,
+       1,
+       2,
+       13
+      ]
+     ]
+    },
+    "expect": "1 1 1 score: 9 guess: 11 gap: -2\n2 1 1 score: 19 guess: 21 gap: -2\n1 2 1 score: 3 guess: 5 gap: -2\n1 1 2 score: 13 guess: 15 gap: -2\ntraining mean squared gap: 4.0\nwith few rows and many inputs, weights can fit the rows you have and fail on new ones.\n",
+    "label": "new training rows change gaps and mean"
+   },
+   {
+    "set": {
+     "rows": [
+      [
+       1,
+       1,
+       1,
+       10
+      ],
+      [
+       1,
+       2,
+       1,
+       8
+      ],
+      [
+       1,
+       1,
+       2,
+       12
+      ],
+      [
+       2,
+       1,
+       1,
+       16
+      ]
+     ]
+    },
+    "expect": "1 1 1 score: 10 guess: 11 gap: -1\n1 2 1 score: 8 guess: 5 gap: 3\n1 1 2 score: 12 guess: 15 gap: -3\n2 1 1 score: 16 guess: 21 gap: -5\ntraining mean squared gap: 11.0\nwith few rows and many inputs, weights can fit the rows you have and fail on new ones.\n",
+    "label": "other rows change printed gaps"
+   }
+  ]
+ },
+ "weights:32": {
+  "cases": [
+   {
+    "set": {
+     "my_factors": [
+      [
+       2,
+       1,
+       2,
+       20
+      ],
+      [
+       1,
+       2,
+       3,
+       19
+      ],
+      [
+       3,
+       1,
+       1,
+       23
+      ]
+     ]
+    },
+    "expect": "2 1 2 score: 20 guess: 25 gap: -5\n1 2 3 score: 19 guess: 13 gap: 6\n3 1 1 score: 23 guess: 31 gap: -8\nnew mean squared gap: 41.667\n",
+    "label": "new factors change gaps and mean"
+   },
+   {
+    "set": {
+     "my_factors": [
+      [
+       1,
+       1,
+       1,
+       10
+      ],
+      [
+       2,
+       2,
+       1,
+       22
+      ],
+      [
+       3,
+       2,
+       3,
+       30
+      ]
+     ]
+    },
+    "expect": "1 1 1 score: 10 guess: 11 gap: -1\n2 2 1 score: 22 guess: 15 gap: 7\n3 2 3 score: 30 guess: 33 gap: -3\nnew mean squared gap: 19.667\n",
+    "label": "different factors change guesses"
+   }
+  ]
+ },
+ "weights:33": {
+  "cases": [
+   {
+    "set": {
+     "new_rows": [
+      [
+       1,
+       1,
+       1,
+       10
+      ],
+      [
+       2,
+       2,
+       1,
+       20
+      ],
+      [
+       1,
+       1,
+       2,
+       15
+      ]
+     ]
+    },
+    "expect": "extreme train mean squared gap: 0.0\nextreme new mean squared gap: 8.667\nsimple train mean squared gap: 28.75\nsimple new mean squared gap: 10.667\nwith few rows and many inputs, weights can fit the rows you have and fail on new ones.\n",
+    "label": "new rows change new gaps"
+   },
+   {
+    "set": {
+     "my_causes": [
+      [
+       1,
+       1,
+       1,
+       12
+      ],
+      [
+       2,
+       1,
+       1,
+       22
+      ],
+      [
+       1,
+       2,
+       1,
+       6
+      ],
+      [
+       1,
+       1,
+       2,
+       16
+      ]
+     ]
+    },
+    "expect": "extreme train mean squared gap: 1.0\nextreme new mean squared gap: 90.0\nsimple train mean squared gap: 32.25\nsimple new mean squared gap: 0.0\nwith few rows and many inputs, weights can fit the rows you have and fail on new ones.\n",
+    "label": "new training rows change train gaps"
+   }
+  ]
+ },
+ "weights:34": {
+  "cases": [
+   {
+    "set": {
+     "my_levers": [
+      [
+       1,
+       2,
+       12
+      ],
+      [
+       1.5,
+       4,
+       18
+      ],
+      [
+       2,
+       3,
+       17
+      ],
+      [
+       2.5,
+       2,
+       16
+      ],
+      [
+       3,
+       4,
+       25
+      ],
+      [
+       3.5,
+       3,
+       23
+      ],
+      [
+       4,
+       2,
+       22
+      ],
+      [
+       4.5,
+       4,
+       30
+      ],
+      [
+       5,
+       3,
+       29
+      ],
+      [
+       5.5,
+       2,
+       28
+      ],
+      [
+       6,
+       4,
+       36
+      ],
+      [
+       6.5,
+       3,
+       34
+      ]
+     ]
+    },
+    "expect": "scaled weights: {'w1': 22.0, 'w2': 6, 'b': 15}\nsame guesses: True\nrows checked: 12\n",
+    "label": "new rows change scaled weights"
+   },
+   {
+    "set": {
+     "my_levers": [
+      [
+       2,
+       2,
+       12
+      ],
+      [
+       2.5,
+       5,
+       26
+      ],
+      [
+       3,
+       3,
+       20
+      ],
+      [
+       3.5,
+       5,
+       34
+      ],
+      [
+       4,
+       2,
+       20
+      ],
+      [
+       4.5,
+       5,
+       38
+      ],
+      [
+       5,
+       3,
+       24
+      ],
+      [
+       5.5,
+       5,
+       44
+      ],
+      [
+       6,
+       2,
+       28
+      ],
+      [
+       6.5,
+       5,
+       46
+      ],
+      [
+       7,
+       3,
+       34
+      ],
+      [
+       7.5,
+       5,
+       50
+      ]
+     ]
+    },
+    "expect": "scaled weights: {'w1': 22.0, 'w2': 9, 'b': 19}\nsame guesses: True\nrows checked: 12\n",
+    "label": "other spans change scaled weights"
+   }
+  ]
+ },
+ "weights:35": {
+  "cases": [
+   {
+    "set": {
+     "my_pulls": [
+      [
+       1,
+       2,
+       12
+      ],
+      [
+       1.5,
+       4,
+       18
+      ],
+      [
+       2,
+       3,
+       17
+      ],
+      [
+       2.5,
+       2,
+       16
+      ],
+      [
+       3,
+       4,
+       25
+      ],
+      [
+       3.5,
+       3,
+       23
+      ],
+      [
+       4,
+       2,
+       22
+      ],
+      [
+       4.5,
+       4,
+       30
+      ],
+      [
+       5,
+       3,
+       29
+      ],
+      [
+       5.5,
+       2,
+       28
+      ],
+      [
+       6,
+       4,
+       36
+      ],
+      [
+       6.5,
+       3,
+       34
+      ]
+     ]
+    },
+    "expect": "scaled weights: {'w1': 22.0, 'w2': 6, 'b': 15}\nhours      sleep   guess\n4.5            6    41.0\n6            5.5    45.5\n7.5            6    53.0\nsame guesses: True\n",
+    "label": "new rows change scaled weights"
+   },
+   {
+    "set": {
+     "my_pulls": [
+      [
+       2,
+       2,
+       12
+      ],
+      [
+       2.5,
+       5,
+       26
+      ],
+      [
+       3,
+       3,
+       20
+      ],
+      [
+       3.5,
+       5,
+       34
+      ],
+      [
+       4,
+       2,
+       20
+      ],
+      [
+       4.5,
+       5,
+       38
+      ],
+      [
+       5,
+       3,
+       24
+      ],
+      [
+       5.5,
+       5,
+       44
+      ],
+      [
+       6,
+       2,
+       28
+      ],
+      [
+       6.5,
+       5,
+       46
+      ],
+      [
+       7,
+       3,
+       34
+      ],
+      [
+       7.5,
+       5,
+       50
+      ]
+     ]
+    },
+    "expect": "scaled weights: {'w1': 22.0, 'w2': 9, 'b': 19}\nhours      sleep   guess\n4.5            6    41.0\n6            5.5    45.5\n7.5            6    53.0\nsame guesses: True\n",
+    "label": "other spans change scaled weights"
+   }
+  ]
+ },
+ "weights:37": {
+  "cases": [
+   {
+    "set": {
+     "my_pushes": [
+      [
+       2,
+       4,
+       20
+      ],
+      [
+       2.5,
+       6,
+       29
+      ],
+      [
+       3,
+       5,
+       28
+      ],
+      [
+       3.5,
+       4,
+       26
+      ],
+      [
+       4,
+       6,
+       35
+      ],
+      [
+       4.5,
+       5,
+       33
+      ],
+      [
+       5,
+       4,
+       33
+      ],
+      [
+       5.5,
+       6,
+       40
+      ],
+      [
+       6,
+       5,
+       40
+      ],
+      [
+       6.5,
+       4,
+       38
+      ],
+      [
+       7,
+       6,
+       47
+      ],
+      [
+       7.5,
+       5,
+       45
+      ]
+     ]
+    },
+    "expect": "rows: 12\nbest weights: {'w1': 6, 'w2': 1, 'b': 0}\nmean squared gap before: 416.5\nmean squared gap after: 15.5\nscaled weights: {'w1': 33.0, 'w2': 2, 'b': 16}\nnew guesses: [33.0, 41.5, 51.0]\n",
+    "label": "lower scores change fit and scaled weights"
+   },
+   {
+    "set": {
+     "my_pushes": [
+      [
+       2,
+       4,
+       20
+      ],
+      [
+       2.5,
+       6,
+       36
+      ],
+      [
+       3,
+       5,
+       25
+      ],
+      [
+       3.5,
+       4,
+       37
+      ],
+      [
+       4,
+       6,
+       31
+      ],
+      [
+       4.5,
+       5,
+       45
+      ],
+      [
+       5,
+       4,
+       33
+      ],
+      [
+       5.5,
+       6,
+       50
+      ],
+      [
+       6,
+       5,
+       38
+      ],
+      [
+       6.5,
+       4,
+       46
+      ],
+      [
+       7,
+       6,
+       47
+      ],
+      [
+       7.5,
+       5,
+       55
+      ]
+     ]
+    },
+    "expect": "rows: 12\nbest weights: {'w1': 4, 'w2': 3, 'b': 5}\nmean squared gap before: 631.417\nmean squared gap after: 29.917\nscaled weights: {'w1': 22.0, 'w2': 6, 'b': 25}\nnew guesses: [41.0, 45.5, 53.0]\n",
+    "label": "mixed scores change best weights"
+   }
+  ]
+ },
+ "weights:38": {
+  "cases": [
+   {
+    "set": {
+     "new_rows": [
+      [
+       2,
+       3
+      ],
+      [
+       5,
+       4
+      ],
+      [
+       6,
+       6
+      ]
+     ]
+    },
+    "expect": "hours      sleep   guess\n2              3      22\n5              4      37\n6              6      47\nrows shown: 3\n",
+    "label": "new rows change guesses and count"
+   },
+   {
+    "set": {
+     "new_rows": [
+      [
+       3,
+       5
+      ],
+      [
+       4.5,
+       6.5
+      ],
+      [
+       7,
+       5
+      ],
+      [
+       8,
+       6
+      ]
+     ]
+    },
+    "expect": "hours      sleep   guess\n3              5      32\n4.5          6.5    42.5\n7              5      48\n8              6      55\nrows shown: 4\n",
+    "label": "four rows change table and count"
+   }
+  ]
+ },
+ "weights:39": {
+  "cases": [
+   {
+    "set": {
+     "new_rows": [
+      [
+       2,
+       3
+      ],
+      [
+       5,
+       4
+      ],
+      [
+       6,
+       6
+      ]
+     ]
+    },
+    "expect": "hours      sleep   guess\n2              3      22\n5              4      37\n6              6      47\nrows: 12\nbest weights: {'w1': 4, 'w2': 3, 'b': 5}\nmean squared gap before: 592.5\nmean squared gap after: 0.5\nscaled weights: {'w1': 22.0, 'w2': 6, 'b': 25}\nsame guesses: True\nrows guessed: 3\nlower after: True\nchecks passed: True\nwith few rows and many inputs, weights can fit the rows you have and fail on new ones.\nwhat you built: a project report with a search, scaled weights, new guesses and checks.\n",
+    "label": "new rows change table guesses"
+   },
+   {
+    "set": {
+     "new_rows": [
+      [
+       3,
+       5
+      ],
+      [
+       4.5,
+       6.5
+      ],
+      [
+       7,
+       5
+      ]
+     ]
+    },
+    "expect": "hours      sleep   guess\n3              5      32\n4.5          6.5    42.5\n7              5      48\nrows: 12\nbest weights: {'w1': 4, 'w2': 3, 'b': 5}\nmean squared gap before: 592.5\nmean squared gap after: 0.5\nscaled weights: {'w1': 22.0, 'w2': 6, 'b': 25}\nsame guesses: True\nrows guessed: 3\nlower after: True\nchecks passed: True\nwith few rows and many inputs, weights can fit the rows you have and fail on new ones.\nwhat you built: a project report with a search, scaled weights, new guesses and checks.\n",
+    "label": "other rows change guesses"
+   }
+  ]
  }
 };
 
