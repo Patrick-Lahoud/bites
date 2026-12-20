@@ -54,3 +54,12 @@ Items below stay output-only because the current grader cannot check their logic
 | lm | 30 | Free-choice challenge: the learner picks a context phrase and three next tokens with counts of their own. No input is fixed. | A choice of fixed context and follow rows. |
 | lm | 36 | Free-choice challenge: the learner picks a line of tokens and probabilities of their own. No input is fixed. | A choice of fixed line and probabilities. |
 | lm | 40 | Free-choice exit ticket: the learner picks a mini text, a prompt and report lines of their own. No input or answer is fixed. | A choice of fixed mini text and fixed report lines. |
+| decorators | 6 | Free-choice challenge: the learner picks their own label and word for add_label. No input is fixed. | A choice of fixed label and word. |
+| decorators | 9 | Free-choice lesson: the learner picks their own marks and short word. No input or answer is fixed. | A choice of fixed marks and word. |
+| decorators | 12 | Free-choice challenge: the learner picks three words for join_words. No input is fixed. | A choice of three fixed words. |
+| decorators | 18 | Free-choice challenge: the learner picks their own numbers and ValueError message. No input is fixed. | A choice of fixed numbers and message. |
+| decorators | 22 | Free-choice lesson: the learner picks their favourite short word for cheer. No input or answer is fixed. | A choice of fixed word. |
+| decorators | 24 | Free-choice challenge: the learner picks three words for the stacked tag decorators. No input is fixed. | A choice of three fixed words. |
+| decorators | 30 | Free-choice challenge: the learner picks their own function name and values. No input is fixed. | A choice of fixed function call and values. |
+| decorators | 36 | Free-choice challenge: the learner picks their own word and list with None. No input is fixed. | A choice of fixed list and word. |
+| decorators | 40 | Free-choice exit ticket: the learner picks their own words, layer names and docstring. No input or answer is fixed. | A choice of fixed words, layer names and docstring. |
