@@ -1,8 +1,8 @@
 // The Path tab: the unit trail and the lesson path for one unit.
 // Loaded only when the path or a unit opens.
 
-import { CATEGORIES, loadCategory } from "../course-meta.js?v=208";
-import { reduceMotion } from "../motion.js?v=208";
+import { CATEGORIES, loadCategory } from "../course-meta.js?v=209";
+import { reduceMotion } from "../motion.js?v=209";
 import {
   view,
   state,
@@ -22,7 +22,7 @@ import {
   esc,
   sentenceCase,
   pad
-} from "../app.js?v=208";
+} from "../app.js?v=209";
 
 let trailObserver = null;
 
@@ -58,7 +58,7 @@ function pathRow(cat, item, index) {
 
   return `
     <li class="trail-item is-${stateName}${item.kind === "challenge" ? " is-challenge" : ""}" style="--x:${WIND[index % WIND.length]}px">
-      <button class="path-row" data-item="${item.id}" ${unlocked ? "" : "disabled"} type="button" aria-label="${esc(
+      <button class="path-row" data-item="${item.id}" ${unlocked ? "" : "disabled"} type="button" data-no-sound aria-label="${esc(
         sentenceCase(item.title)
       )}${kind ? `, ${kind.toLowerCase()}` : ""}${unlocked ? "" : ", locked"}">
         <span class="node-wrap">

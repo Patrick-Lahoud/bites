@@ -7,8 +7,12 @@
 //  - The Account switch saves `prefs.sound` in the progress data, so it follows
 //    the account across devices. Default is on when signed in.
 //  - Short, quiet, warm sine and triangle tones that fit the rounded style.
+//  - Reduced motion gets a single soft note per cue instead of a run of notes.
+//  - One cue per action: a control that plays its own cue carries data-no-sound,
+//    so the shared tap listener below stays quiet for it.
 
-import { isSignedIn } from "./session.js?v=208";
+import { isSignedIn } from "./session.js?v=209";
+import { reduceMotion } from "./motion.js?v=209";
 
 const STORE_KEY = "bytelette.v2";
 
@@ -153,6 +157,29 @@ const SOUNDS = {
   switch: [
     [493.88, 0, 0.05, 0.022, "sine"],
     [659.25, 0.04, 0.06, 0.02, "sine"]
+  ],
+  // Build 209 (B-063): the rest of the menu and interaction cues. Each one is
+  // the same quiet family: two or three short sine/triangle notes.
+  next: [
+    [466.16, 0, 0.06, 0.022, "sine"],
+    [587.33, 0.055, 0.09, 0.02, "sine"]
+  ],
+  back: [
+    [554.37, 0, 0.06, 0.02, "sine"],
+    [440, 0.05, 0.09, 0.018, "sine"]
+  ],
+  copy: [
+    [783.99, 0, 0.045, 0.02, "sine"],
+    [987.77, 0.045, 0.07, 0.02, "sine"]
+  ],
+  pick: [
+    [523.25, 0, 0.05, 0.022, "triangle"],
+    [659.25, 0.045, 0.08, 0.02, "triangle"]
+  ],
+  reveal: [
+    [659.25, 0, 0.1, 0.028, "sine"],
+    [783.99, 0.08, 0.11, 0.028, "sine"],
+    [987.77, 0.16, 0.22, 0.03, "sine"]
   ]
 };
 
@@ -164,7 +191,9 @@ export function playSound(name) {
   if (!ac) return;
   try {
     const start = ac.currentTime + 0.01;
-    for (const [freq, offset, dur, gain, type] of recipe) {
+    // Reduced motion: one calm note only, never a longer run of notes.
+    const notes = reduceMotion() ? recipe.slice(0, 1) : recipe;
+    for (const [freq, offset, dur, gain, type] of notes) {
       note(ac, freq, start + offset, dur, gain, type);
     }
   } catch (err) {
@@ -175,9 +204,11 @@ export function playSound(name) {
 let tapInstalled = false;
 
 // One quiet tap for buttons and main links inside the app. Delegated, so it
-// also covers screens that render after this is installed. Build 205 covers
+// also covers screens that render after this is installed. Build 209 covers
 // every button, link, card, tab and switch; an element can opt out with
-// data-no-sound when it plays its own cue only.
+// data-no-sound when it plays its own cue or changes the screen (the route
+// change plays one nav cue instead). Hash-route links do the same, so a click
+// on Path or Units gives one cue, not a tap plus a nav cue.
 export function installTapSounds() {
   if (tapInstalled || typeof document === "undefined") return;
   tapInstalled = true;
@@ -195,6 +226,10 @@ export function installTapSounds() {
       if (!el) return;
       if (el.disabled || el.getAttribute("aria-disabled") === "true") return;
       if (el.closest("[data-no-sound]")) return;
+      const link = el.closest('a[href^="#/"]');
+      if (link) return;
+      // A download link that the page makes and clicks itself is not a tap.
+      if (el.matches('a[download], a[href^="blob:"], a[href^="data:"]')) return;
       playSound("tap");
     },
     true

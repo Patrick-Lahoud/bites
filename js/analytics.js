@@ -4,8 +4,8 @@
 // only after the visitor allows visit counts (js/consent.js). Do Not Track is
 // respected as an automatic no.
 
-import { SUPABASE } from "./config.js?v=208";
-import { analyticsAllowed } from "./consent.js?v=208";
+import { SUPABASE } from "./config.js?v=209";
+import { analyticsAllowed } from "./consent.js?v=209";
 
 const SESSION_KEY = "bytelette.analytics.sid.v1";
 const TIMEOUT = 2500;

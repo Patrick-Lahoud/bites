@@ -2,8 +2,8 @@
 // The device copy is always the fast one. The server copy is merged in, never
 // swapped in, so a person never loses work because another copy is behind.
 
-import { api, getToken, isSignedIn, refreshSession, sessionUser } from "./auth.js?v=208";
-import { cleanActivity } from "./weekly.js?v=208";
+import { api, getToken, isSignedIn, refreshSession, sessionUser } from "./auth.js?v=209";
+import { cleanActivity } from "./weekly.js?v=209";
 
 const STORE_KEY = "bytelette.v2";
 const OWNER_KEY = "bytelette.owner.v1";

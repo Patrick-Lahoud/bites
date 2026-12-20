@@ -1,12 +1,12 @@
 // The You (account) tab. Loaded only when the account screen opens.
 
-import { CATEGORIES } from "../course-meta.js?v=208";
-import { currentAccount, signOut, deleteOwnAccount } from "../auth.js?v=208";
-import { localProgress, purgeLocalData } from "../sync.js?v=208";
-import { APP_BUILD } from "../brand.js?v=208";
-import { replayTour } from "../tour.js?v=208";
-import { playSound, primeSound } from "../sound.js?v=208";
-import { initConsentControls } from "../consent.js?v=208";
+import { CATEGORIES } from "../course-meta.js?v=209";
+import { currentAccount, signOut, deleteOwnAccount } from "../auth.js?v=209";
+import { localProgress, purgeLocalData } from "../sync.js?v=209";
+import { APP_BUILD } from "../brand.js?v=209";
+import { replayTour } from "../tour.js?v=209";
+import { playSound, primeSound } from "../sound.js?v=209";
+import { initConsentControls } from "../consent.js?v=209";
 import {
   view,
   state,
@@ -18,7 +18,7 @@ import {
   setActive,
   isCurrent,
   esc
-} from "../app.js?v=208";
+} from "../app.js?v=209";
 
 // Seven small bars, one per day.
 function weekRow() {
@@ -84,9 +84,9 @@ export async function render(hash, token) {
           <h2 class="account-name">${esc(name)}</h2>
           <p class="account-mail">${esc(email)}</p>
           ${state.placement && state.placement.done && state.placement.placed ? `<p class="account-placement">Placed at Unit ${state.placement.placed}: ${esc(CATEGORIES[state.placement.placed - 1].name)}</p>` : ""}
-          <button class="link account-retake" id="account-retake" type="button">Retake placement</button>
+          <button class="link account-retake" id="account-retake" type="button" data-no-sound>Retake placement</button>
           <a class="btn btn--soft btn--block account-friends" href="#/friends">Friends and profile</a>
-          <button class="btn btn--danger btn--block" id="account-out" type="button">Sign out</button>
+          <button class="btn btn--danger btn--block" id="account-out" type="button" data-no-sound>Sign out</button>
         </section>
         <section class="account-card">
           <div class="stat-row">
@@ -104,7 +104,7 @@ export async function render(hash, token) {
             <span class="switch-track" aria-hidden="true"><span class="switch-dot"></span></span>
           </button>
           <p class="account-hint">Saved with your account, so it follows you to other devices.</p>
-          <button class="btn btn--soft btn--block account-tour" id="account-tour" type="button">Replay the tour</button>
+          <button class="btn btn--soft btn--block account-tour" id="account-tour" type="button" data-no-sound>Replay the tour</button>
           <p class="account-hint">See the first-run steps on the Path again.</p>
         </section>
         <section class="account-card account-data">
@@ -120,15 +120,15 @@ export async function render(hash, token) {
             <p class="account-hint consent-dnt" data-consent-dnt hidden>Your browser sends Do Not Track, so visit counts stay off.</p>
             <p class="account-hint consent-no-cookies">Bytelette sets no cookies.</p>
           </div>
-          <button class="btn btn--soft btn--block" id="account-export" type="button">Export my progress</button>
-          <button class="btn btn--danger btn--block" id="account-delete" type="button" aria-expanded="false" aria-controls="account-confirm">Delete my account</button>
+          <button class="btn btn--soft btn--block" id="account-export" type="button" data-no-sound>Export my progress</button>
+          <button class="btn btn--danger btn--block" id="account-delete" type="button" data-no-sound aria-expanded="false" aria-controls="account-confirm">Delete my account</button>
           <p class="account-msg" id="account-msg" role="status" hidden></p>
           <div class="account-confirm" id="account-confirm" role="alertdialog" aria-labelledby="delete-confirm-title" aria-describedby="delete-confirm-text" hidden>
             <h3 id="delete-confirm-title">Delete your account?</h3>
             <p id="delete-confirm-text">This removes your login, your progress, and your daily history. It cannot be undone. Export your progress first if you want a copy.</p>
             <div class="account-confirm-actions">
-              <button class="btn btn--danger" id="account-delete-yes" type="button">Delete forever</button>
-              <button class="btn btn--soft" id="account-delete-no" type="button">Cancel</button>
+              <button class="btn btn--danger" id="account-delete-yes" type="button" data-no-sound>Delete forever</button>
+              <button class="btn btn--soft" id="account-delete-no" type="button" data-no-sound>Cancel</button>
             </div>
           </div>
         </section>
@@ -199,6 +199,7 @@ export async function render(hash, token) {
         playSound("correct");
         showMsg("Progress file downloaded.");
       } catch (err) {
+        playSound("wrong");
         showMsg("Could not make the file. Try again.", true);
       }
     });
@@ -212,6 +213,7 @@ export async function render(hash, token) {
 
   const closeConfirm = () => {
     if (!confirmBox || deleting) return;
+    playSound("close");
     confirmBox.hidden = true;
     if (deleteBtn) {
       deleteBtn.hidden = false;
@@ -222,6 +224,7 @@ export async function render(hash, token) {
 
   if (deleteBtn && confirmBox) {
     deleteBtn.addEventListener("click", () => {
+      playSound("open");
       showMsg("");
       confirmBox.hidden = false;
       deleteBtn.hidden = true;

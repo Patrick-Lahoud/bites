@@ -1,13 +1,13 @@
 // Byte for Byte: a standalone daily Python coding game.
 // One date-seeded task, local-first history, and the signed-in daily_scores table.
 
-import { runNicheByte } from "./python.js?v=208";
-import { ENGINE_PY } from "./niche-byte-engine.js?v=208";
-import { TASKS, taskForDate, taskForKey } from "./niche-byte-tasks.js?v=208";
-import { api, getToken, isSignedIn, sessionUser } from "./auth.js?v=208";
-import { brandMarkSvg } from "./brand.js?v=208";
-import { reduceMotion, burst, countUp } from "./motion.js?v=208";
-import { playSound, primeSound } from "./sound.js?v=208";
+import { runNicheByte } from "./python.js?v=209";
+import { ENGINE_PY } from "./niche-byte-engine.js?v=209";
+import { TASKS, taskForDate, taskForKey } from "./niche-byte-tasks.js?v=209";
+import { api, getToken, isSignedIn, sessionUser } from "./auth.js?v=209";
+import { brandMarkSvg } from "./brand.js?v=209";
+import { reduceMotion, burst, countUp } from "./motion.js?v=209";
+import { playSound, primeSound } from "./sound.js?v=209";
 
 const PENDING_KEY = "bytelette.daily.pending.v1";
 const TABLE = "/rest/v1/daily_scores";
@@ -616,7 +616,7 @@ export function renderDaily(host, { getDaily, saveDailyRecord, mergeDailyRecords
           <textarea class="daily-code" id="daily-code" name="code" rows="10" maxlength="${MAX_CODE}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" wrap="off" aria-label="Python code" aria-describedby="daily-rules daily-char-count daily-feedback">${esc(stub)}</textarea>
         </div>
         <div class="daily-submit-row">
-          <button class="btn btn--primary btn--lg daily-submit" id="daily-submit" type="submit">Check my code</button>
+          <button class="btn btn--primary btn--lg daily-submit" id="daily-submit" type="submit" data-no-sound>Check my code</button>
           <span class="daily-run-status" id="daily-run-status" role="status" aria-live="polite"></span>
         </div>
         <p class="daily-error" id="daily-feedback" role="alert" hidden></p>
@@ -657,7 +657,7 @@ export function renderDaily(host, { getDaily, saveDailyRecord, mergeDailyRecords
       }
       submitting = true;
       primeSound();
-      playSound("guess");
+      playSound("pick");
       if (submit) {
         submit.disabled = true;
         submit.textContent = "Checking…";
@@ -693,11 +693,10 @@ export function renderDaily(host, { getDaily, saveDailyRecord, mergeDailyRecords
         cloudState = isSignedIn() ? "saving" : "guest";
         celebrate = true;
         paint();
-        playSound("correct");
+        // One success cue, then a single reveal cue as the score and bars open.
         playSound("daily");
-        // The score box and bar chart reveal just after the result paints.
         window.setTimeout(() => {
-          if (alive) playSound("score");
+          if (alive) playSound("reveal");
         }, 320);
         if (isSignedIn()) {
           pushDailyScore(record)

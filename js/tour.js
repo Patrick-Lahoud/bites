@@ -2,8 +2,8 @@
 // the task, running code, finishing a lesson and opening the reference sheet.
 // No "Next" button. The learner can skip it, and replay it from Account.
 
-import { sessionUser } from "./session.js?v=208";
-import { playSound } from "./sound.js?v=208";
+import { sessionUser } from "./session.js?v=209";
+import { playSound } from "./sound.js?v=209";
 
 const TOUR_KEY = "bytelette.tour.v1";
 const STORE_KEY = "bytelette.v2";
@@ -135,7 +135,6 @@ function finishTour(rec) {
   if (skipEl) skipEl.hidden = true;
   card.classList.add("is-done");
   card.hidden = false;
-  playSound("correct");
   window.clearTimeout(finishTimer);
   finishTimer = window.setTimeout(() => {
     finishTimer = 0;
@@ -186,7 +185,7 @@ export function tourAction(action) {
   rec.step += 1;
   saveRecord(rec);
   renderStep(rec);
-  playSound("tick");
+  // The action that moved the tour plays its own cue, so the card is silent.
 }
 
 // Account replay: start again from step 1. The caller moves to the Path.
@@ -198,5 +197,5 @@ export function replayTour() {
   const rec = { v: 1, userId: user.id, step: 0, done: false, skipped: false };
   saveRecord(rec);
   renderStep(rec);
-  playSound("open");
+  // No cue here: the step from the account button to Path plays one nav cue.
 }

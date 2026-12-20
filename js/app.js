@@ -1,9 +1,9 @@
-import { CATEGORIES, loadUnitMeta, prefetchCategory } from "./course-meta.js?v=208";
-import { startAutoRefresh } from "./auth.js?v=208";
-import { bootSync, installSync, queueProgress, migrateLegacyProjects } from "./sync.js?v=208";
-import { cleanActivity } from "./weekly.js?v=208";
-import { installTapSounds, playSound } from "./sound.js?v=208";
-import { startTourSession, stopTourSession, tourAction } from "./tour.js?v=208";
+import { CATEGORIES, loadUnitMeta, prefetchCategory } from "./course-meta.js?v=209";
+import { startAutoRefresh } from "./auth.js?v=209";
+import { bootSync, installSync, queueProgress, migrateLegacyProjects } from "./sync.js?v=209";
+import { cleanActivity } from "./weekly.js?v=209";
+import { installTapSounds, playSound } from "./sound.js?v=209";
+import { startTourSession, stopTourSession, tourAction } from "./tour.js?v=209";
 
 const STORE_KEY = "bytelette.v2";
 export const view = document.getElementById("view");
@@ -306,8 +306,8 @@ export function updateHeader() {
     streakEl.classList.add("is-bump");
     window.setTimeout(() => streakEl.classList.remove("is-bump"), 460);
   }
-  // A tiny streak tick only when the streak really grows, never on load.
-  if (lastStreakShown !== null && streak > lastStreakShown) playSound("tick");
+  // The streak chip bumps visually when it grows. The finish cue of the Run
+  // is the only sound for that action, so the header adds none.
   lastStreakShown = streak;
   streakEl.classList.toggle("is-cold", streak === 0);
   streakEl.innerHTML = `${ICON.flame}<span>${streak}</span>`;
@@ -422,7 +422,7 @@ const tabPromises = new Map();
 
 export function prefetchTab(name) {
   if (!tabPromises.has(name)) {
-    const job = import(`./tabs/${name}.js?v=208`).catch((err) => {
+    const job = import(`./tabs/${name}.js?v=209`).catch((err) => {
       tabPromises.delete(name);
       throw err;
     });
@@ -450,7 +450,7 @@ let sheetWanted = 0;
 function ensureSheet() {
   if (sheetMod) return Promise.resolve(sheetMod);
   if (!sheetJob) {
-    sheetJob = import("./tabs/sheet.js?v=208")
+    sheetJob = import("./tabs/sheet.js?v=209")
       .then((mod) => {
         sheetMod = mod;
         return mod;
@@ -542,12 +542,12 @@ async function routeApp(hash) {
     }
     pageCleanup = typeof cleanup === "function" ? cleanup : null;
   } else if (hash === "#/daily") {
-    const mod = await import("./daily.js?v=208");
+    const mod = await import("./daily.js?v=209");
     if (token !== routeSeq) return;
     mod.installDailySync();
     pageCleanup = mod.renderDaily(view, { getDaily: dailyRecords, saveDailyRecord, mergeDailyRecords });
   } else if (hash === "#/friends") {
-    const mod = await import("./friends.js?v=208");
+    const mod = await import("./friends.js?v=209");
     if (token !== routeSeq) return;
     pageCleanup = mod.renderFriends(view, { getActivity: () => state.activity, getStreak: currentStreak, waitForSync: () => syncReady });
   }
@@ -561,7 +561,7 @@ function renderDock() {
     <a href="#/path" data-dock="path">${ICON.path}<span>Path</span></a>
     <a href="#/categories" data-dock="units">${ICON.grid}<span>Units</span></a>
     <a href="#/friends" data-dock="friends">${ICON.users}<span>Friends</span></a>
-    <button type="button" id="dock-sheet">${ICON.book}<span>Sheet</span></button>
+    <button type="button" id="dock-sheet" data-no-sound>${ICON.book}<span>Sheet</span></button>
     <a href="#/account" data-dock="account">${ICON.user}<span>Account</span></a>`;
   const sheet = dock.querySelector("#dock-sheet");
   if (sheet) sheet.addEventListener("click", openDrawer);
@@ -595,7 +595,7 @@ function installDailyPendingRetry() {
   };
   const retry = () => {
     if (!hasPending()) return;
-    import("./daily.js?v=208")
+    import("./daily.js?v=209")
       .then((mod) => mod.flushDailyPending())
       .catch(() => {});
   };

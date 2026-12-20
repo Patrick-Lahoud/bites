@@ -1,9 +1,9 @@
 // Reference sheet drawer. Loaded only when the sheet opens.
 
-import { CATEGORIES, loadCategory, loadUnitMeta } from "../course-meta.js?v=208";
-import { playSound } from "../sound.js?v=208";
-import { tourAction } from "../tour.js?v=208";
-import { state, activeCat, findCat, openCats, isDone, isActiveItem, esc, isMounted, trapModal } from "../app.js?v=208";
+import { CATEGORIES, loadCategory, loadUnitMeta } from "../course-meta.js?v=209";
+import { playSound } from "../sound.js?v=209";
+import { tourAction } from "../tour.js?v=209";
+import { state, activeCat, findCat, openCats, isDone, isActiveItem, esc, isMounted, trapModal } from "../app.js?v=209";
 
 const drawer = document.getElementById("drawer");
 const drawerBody = document.getElementById("drawer-body");
@@ -51,17 +51,30 @@ function renderSheet() {
   // and exit ticket a reference entry, so every item has one. The lesson the
   // learner is working on shows its entry during the task, before it is done.
   // Newest first (B-062): the item being worked on sits at the top, then the
-  // most recently finished item, then older ones, so a new entry lands at the
-  // top of its tab instead of the bottom.
-  const doneAt = new Map((state.completed || []).map((key, i) => [key, i]));
+  // most recently finished item, then older ones. Build 209 sorts by the real
+  // finish time saved in state.activity: after a sync, the completed list can
+  // hold items from another device after a new one, so array order alone put
+  // a new entry below them. Old items with no time fall back to list order.
+  const doneIndex = new Map((state.completed || []).map((key, i) => [key, i]));
+  const activity = state.activity && typeof state.activity === "object" ? state.activity : {};
+  const doneTime = (key) => {
+    const event = activity[key];
+    const t = event && Date.parse(event.at);
+    return Number.isFinite(t) ? t : -1;
+  };
   const items = cat.items
     .filter((it) => it.ref && (isDone(cat.id, it.id) || isActiveItem(cat.id, it.id)))
     .sort((a, b) => {
       const aCurrent = !isDone(cat.id, a.id) && isActiveItem(cat.id, a.id);
       const bCurrent = !isDone(cat.id, b.id) && isActiveItem(cat.id, b.id);
       if (aCurrent !== bCurrent) return aCurrent ? -1 : 1;
-      const aAt = doneAt.has(`${cat.id}:${a.id}`) ? doneAt.get(`${cat.id}:${a.id}`) : -1;
-      const bAt = doneAt.has(`${cat.id}:${b.id}`) ? doneAt.get(`${cat.id}:${b.id}`) : -1;
+      const aKey = `${cat.id}:${a.id}`;
+      const bKey = `${cat.id}:${b.id}`;
+      const aTime = doneTime(aKey);
+      const bTime = doneTime(bKey);
+      if (aTime !== bTime) return bTime - aTime;
+      const aAt = doneIndex.has(aKey) ? doneIndex.get(aKey) : -1;
+      const bAt = doneIndex.has(bKey) ? doneIndex.get(bKey) : -1;
       if (aAt !== bAt) return bAt - aAt;
       return b.id - a.id;
     });

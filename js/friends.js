@@ -2,17 +2,17 @@
 // shared weekly quests. Every number comes from real weekly finishes.
 // Calls happen only when the page opens or after an action finishes.
 
-import { api, getToken, isSignedIn, sessionUser, rememberNextPage } from "./auth.js?v=208";
-import { playSound, primeSound } from "./sound.js?v=208";
-import { syncMyWeeklyXp } from "./weekly-sync.js?v=208";
-import { reduceMotion } from "./motion.js?v=208";
+import { api, getToken, isSignedIn, sessionUser, rememberNextPage } from "./auth.js?v=209";
+import { playSound, primeSound } from "./sound.js?v=209";
+import { syncMyWeeklyXp } from "./weekly-sync.js?v=209";
+import { reduceMotion } from "./motion.js?v=209";
 import {
   latestActivityIso,
   previousWeekStartKey,
   weekRangeLabel,
   weekStartKey,
   weeklySummary
-} from "./weekly.js?v=208";
+} from "./weekly.js?v=209";
 
 const R = {
   profiles: "/rest/v1/profiles",
@@ -326,7 +326,7 @@ export function renderFriends(host, context = {}) {
             <input id="profile-username" class="friends-input" name="username" type="text" inputmode="text" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="e.g. patrick_42" aria-describedby="profile-hint" />
             <p class="friends-hint" id="profile-hint">3 to 20 letters, numbers or underscores.</p>
             <p class="friends-form-msg" id="profile-msg" role="status" hidden></p>
-            <button class="btn btn--primary btn--lg" id="profile-save" type="submit">Create my profile</button>
+            <button class="btn btn--primary btn--lg" id="profile-save" type="submit" data-no-sound>Create my profile</button>
           </form>
         </div>
       </section>`;
@@ -651,15 +651,15 @@ export function renderFriends(host, context = {}) {
         <div class="friends-code-row">
           <span class="friends-code-label">Friend code</span>
           <code class="friends-code" id="friend-code">${esc(p.friendCode)}</code>
-          <button class="btn btn--primary btn--sm" id="copy-code" type="button">${ICON.copy}Copy code</button>
+          <button class="btn btn--primary btn--sm" id="copy-code" type="button" data-no-sound>${ICON.copy}Copy code</button>
         </div>
         <p class="friends-profile-hint">Share your username or code so a friend can add you. Only your username, code, streak and weekly XP are shared. Your email stays private.</p>
         <form id="username-form" class="friends-username-form" hidden novalidate>
           <label class="friends-label" for="username-input">New username</label>
           <div class="friends-add-form">
             <input id="username-input" class="friends-input" name="username" type="text" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="username-hint" />
-            <button class="btn btn--primary" type="submit">Save username</button>
-            <button class="btn btn--ghost" id="username-cancel" type="button">Cancel</button>
+            <button class="btn btn--primary" type="submit" data-no-sound>Save username</button>
+            <button class="btn btn--ghost" id="username-cancel" type="button" data-no-sound>Cancel</button>
           </div>
           <p class="friends-hint" id="username-hint">3 to 20 letters, numbers or underscores.</p>
           <p class="friends-form-msg" id="username-msg" role="status" hidden></p>
@@ -680,7 +680,7 @@ export function renderFriends(host, context = {}) {
         <form id="add-friend-form" class="friends-add-form" novalidate>
           <label class="friends-sr-only" for="friend-query">Username or friend code</label>
           <input id="friend-query" class="friends-input" name="friend" type="text" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Username or friend code" />
-          <button class="btn btn--primary btn--lg friends-add-btn" type="submit">Send request</button>
+          <button class="btn btn--primary btn--lg friends-add-btn" type="submit" data-no-sound>Send request</button>
         </form>
         <p class="friends-form-msg" id="add-friend-msg" role="status" hidden></p>
       </section>`;
@@ -779,8 +779,8 @@ export function renderFriends(host, context = {}) {
                    <span class="request-sub">Wants to be friends</span>
                  </div>
                  <div class="request-actions">
-                   <button class="btn btn--leaf btn--sm" type="button" data-accept="${esc(r.id)}" data-name="${esc(r.username)}">${ICON.check}Accept</button>
-                   <button class="btn btn--soft btn--sm" type="button" data-decline="${esc(r.id)}" data-name="${esc(r.username)}">Decline</button>
+                   <button class="btn btn--leaf btn--sm" type="button" data-accept="${esc(r.id)}" data-name="${esc(r.username)}" data-no-sound>${ICON.check}Accept</button>
+                   <button class="btn btn--soft btn--sm" type="button" data-decline="${esc(r.id)}" data-name="${esc(r.username)}" data-no-sound>Decline</button>
                  </div>
                </li>`)
              .join("")}
@@ -798,7 +798,7 @@ export function renderFriends(host, context = {}) {
                    <span class="request-sub">Waiting for a reply</span>
                  </div>
                  <div class="request-actions">
-                   <button class="btn btn--soft btn--sm" type="button" data-cancel="${esc(r.id)}" data-name="${esc(r.username)}">Cancel request</button>
+                   <button class="btn btn--soft btn--sm" type="button" data-cancel="${esc(r.id)}" data-name="${esc(r.username)}" data-no-sound>Cancel request</button>
                  </div>
                </li>`)
              .join("")}
@@ -875,7 +875,7 @@ export function renderFriends(host, context = {}) {
           </div>
           <div class="friend-xp"><b>${f.week.xp}</b><span>XP this week</span></div>
           <div class="friend-actions">
-            <button class="btn btn--ghost btn--sm friend-remove" type="button" data-remove-friend="${esc(f.friendshipId)}" data-remove-name="${esc(f.username)}">Remove</button>
+            <button class="btn btn--ghost btn--sm friend-remove" type="button" data-remove-friend="${esc(f.friendshipId)}" data-remove-name="${esc(f.username)}" data-no-sound>Remove</button>
           </div>
         </li>`)
       .join("");
@@ -1176,6 +1176,7 @@ export function renderFriends(host, context = {}) {
       button.dataset.confirm = friendshipId;
       button.textContent = "Confirm remove";
       button.classList.add("is-confirming");
+      playSound("tap");
       return;
     }
     primeSound();
@@ -1250,7 +1251,7 @@ export function renderFriends(host, context = {}) {
       copyBtn.addEventListener("click", async () => {
         primeSound();
         const ok = await copyText(p.friendCode);
-        playSound(ok ? "friend" : "wrong");
+        playSound(ok ? "copy" : "wrong");
         copyBtn.textContent = ok ? "Code copied" : "Could not copy";
       });
     }

@@ -1,13 +1,13 @@
 // Placement picker and ladder. Loaded only when placement opens.
 
-import { CATEGORIES } from "../course-meta.js?v=208";
-import { preload, isPythonReady, runPython } from "../python.js?v=208";
-import { renderQuestion } from "../question.js?v=208";
-import { sameOutput, gradeOutput, isOpenTask, firstLogicFailure, logicFailText, logicFailCompare } from "../grader.js?v=208";
-import { playSound, primeSound } from "../sound.js?v=208";
-import { EXPERIENCE_OPTIONS, startLadder, ladderTask, ladderResult } from "../placement.js?v=208";
-import { reduceMotion } from "../motion.js?v=208";
-import { view, state, saveState, setActive, ICON, esc, openDrawer } from "../app.js?v=208";
+import { CATEGORIES } from "../course-meta.js?v=209";
+import { preload, isPythonReady, runPython } from "../python.js?v=209";
+import { renderQuestion } from "../question.js?v=209";
+import { sameOutput, gradeOutput, isOpenTask, firstLogicFailure, logicFailText, logicFailCompare } from "../grader.js?v=209";
+import { playSound, primeSound } from "../sound.js?v=209";
+import { EXPERIENCE_OPTIONS, startLadder, ladderTask, ladderResult } from "../placement.js?v=209";
+import { reduceMotion } from "../motion.js?v=209";
+import { view, state, saveState, setActive, ICON, esc, openDrawer } from "../app.js?v=209";
 
 let placement = null;
 
@@ -45,13 +45,13 @@ function renderPlacement() {
           <div class="choice-cards">
             ${EXPERIENCE_OPTIONS.map(
               (opt) => `
-              <button class="choice-card experience-card" type="button" data-experience="${opt.id}">
+              <button class="choice-card experience-card" type="button" data-experience="${opt.id}" data-no-sound>
                 <span class="choice-text"><b>${esc(opt.label)}</b><span>${esc(opt.note)}</span></span>
                 <span class="choice-go" aria-hidden="true">→</span>
               </button>`
             ).join("")}
           </div>
-          <button class="link experience-skip" id="placement-skip" type="button">Skip, start at the beginning</button>
+          <button class="link experience-skip" id="placement-skip" type="button" data-no-sound>Skip, start at the beginning</button>
         </div>
       </div>
     </div>`;
@@ -154,7 +154,7 @@ function renderPlacementRun() {
           <div class="example-output"><span>Example output</span><pre class="example-lines">${esc(task.expected)}</pre><pre class="example-inline" aria-hidden="true">${esc(exampleInline(task.expected))}</pre></div>
         </div>
         <div class="ch-actions">
-          <button class="btn btn--soft" id="open-ref" type="button">${ICON.book} Reference sheet</button>
+          <button class="btn btn--soft" id="open-ref" type="button" data-no-sound>${ICON.book} Reference sheet</button>
         </div>
       </div>
       <div class="ch-grid">
@@ -168,7 +168,7 @@ function renderPlacementRun() {
             <textarea id="editor" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="Python code editor"></textarea>
           </div>
           <div class="run-row">
-            <button class="btn btn--primary" id="run" type="button" disabled>Run</button>
+            <button class="btn btn--primary" id="run" type="button" data-no-sound disabled>Run</button>
             <span class="status" id="run-status"></span>
           </div>
         </section>
@@ -364,6 +364,7 @@ function renderPlacementRun() {
     outputEl.classList.remove("bad");
     outputEl.textContent = "";
     primeSound();
+    playSound("run");
 
     const cases = task.logic && Array.isArray(task.logic.cases) && task.logic.cases.length ? task.logic.cases : null;
     const result = await runPython(editor.value, cases);
@@ -431,8 +432,6 @@ function renderPlacementRun() {
       }
     }
 
-    playSound("run");
-    playSound("correct");
     // Buffer time (build 203): read the output for about 3 seconds first.
     if (reduceMotion()) {
       showPlacementPass();

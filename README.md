@@ -9,10 +9,10 @@ This manual covers how to run it, audit it, release it, and what privacy, delete
 The site is plain HTML, CSS and JavaScript. There is no build step or server code.
 
 ```sh
-python3 -m http.server 3000 --bind 0.0.0.0 --directory out/v2-b208
+python3 -m http.server 3000 --bind 0.0.0.0 --directory out/v2-b209
 ```
 
-Open `http://localhost:3000/`. Replace `v2-b208` with the build folder you want to test.
+Open `http://localhost:3000/`. Replace `v2-b209` with the build folder you want to test.
 
 - The landing page opens signed out. Lessons, Friends, Account and Byte for Byte need an account; Byte for Byte and Friends have a public view.
 - Python (Pyodide) is downloaded from jsDelivr the first time the learner runs code. Fonts (Gabarito and JetBrains Mono) are served from `assets/fonts/` in the site files; no Google Fonts request is made. The rest of the site works offline after the first visit through `sw.js`.
@@ -46,7 +46,7 @@ node tools/check-logic.mjs
 
 This scans every unit task, placement task and Byte for Byte task. It runs good and bad Python models with real `python3`, checks hidden alternative inputs, and catches output cheats (hardcoded prints, copied expected text, stub functions). It writes `js/logic-cases.js`, `tools/logic-coverage.json` and `tools/logic-coverage.md`.
 
-Current baseline (build 208): 1794/1794 unit logic specs verified, 7164/7164 unit cheat models caught, 16/16 placement specs verified, 64/64 placement cheat models caught, 0 problems. Fixed-print tasks stay output-only with a recorded reason.
+Current baseline (build 209): 1794/1794 unit logic specs verified, 7164/7164 unit cheat models caught, 16/16 placement specs verified, 64/64 placement cheat models caught, 0 problems. Fixed-print tasks stay output-only with a recorded reason.
 
 A full run takes about three minutes. For a fast check of one or more units:
 
@@ -59,7 +59,7 @@ The full run writes scratch files in the repo root; remove them before packaging
 ### 2. Release gate
 
 ```sh
-node tools/check-release.mjs out/v2-b208
+node tools/check-release.mjs out/v2-b209
 ```
 
 It fails with exit code 1 when:

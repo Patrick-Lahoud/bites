@@ -1,15 +1,15 @@
 // Lesson slides and the challenge editor. Loaded only when a lesson opens.
 
-import { preload, isPythonReady, runPython } from "../python.js?v=208";
-import { renderQuestion } from "../question.js?v=208";
-import { sameOutput, gradeOutput, isOpenTask, firstLogicFailure, logicFailText, logicFailCompare } from "../grader.js?v=208";
-import { LOGIC_CASES } from "../logic-cases.js?v=208";
-import { playSound, primeSound } from "../sound.js?v=208";
-import { tourAction } from "../tour.js?v=208";
-import { syncMyWeeklyXp } from "../weekly-sync.js?v=208";
-import { cleanActivity } from "../weekly.js?v=208";
-import { burst, reduceMotion, CHALLENGE_PAPER } from "../motion.js?v=208";
-import { CATEGORIES, loadCategory } from "../course-meta.js?v=208";
+import { preload, isPythonReady, runPython } from "../python.js?v=209";
+import { renderQuestion } from "../question.js?v=209";
+import { sameOutput, gradeOutput, isOpenTask, firstLogicFailure, logicFailText, logicFailCompare } from "../grader.js?v=209";
+import { LOGIC_CASES } from "../logic-cases.js?v=209";
+import { playSound, primeSound } from "../sound.js?v=209";
+import { tourAction } from "../tour.js?v=209";
+import { syncMyWeeklyXp } from "../weekly-sync.js?v=209";
+import { cleanActivity } from "../weekly.js?v=209";
+import { burst, reduceMotion, CHALLENGE_PAPER } from "../motion.js?v=209";
+import { CATEGORIES, loadCategory } from "../course-meta.js?v=209";
 import {
   view,
   state,
@@ -36,7 +36,7 @@ import {
   openDrawer,
   closeDrawer,
   trapModal
-} from "../app.js?v=208";
+} from "../app.js?v=209";
 
 let alive = false;
 let activeCat = null;
@@ -336,7 +336,7 @@ function renderSlides(host) {
     body = `
       <h1 class="slide-title">${esc(slide.title)}</h1>
       <div class="code-wrap">
-        <div class="code-head"><span>example.py</span><button class="copy-btn" id="copy-code" type="button">Copy</button><span class="sr-only" id="copy-status" role="status" aria-live="polite"></span></div>
+        <div class="code-head"><span>example.py</span><button class="copy-btn" id="copy-code" type="button" data-no-sound>Copy</button><span class="sr-only" id="copy-status" role="status" aria-live="polite"></span></div>
         <pre class="code">${codeHtml(slide.code)}</pre>
       </div>
       <p class="out-label">Output</p>
@@ -349,7 +349,7 @@ function renderSlides(host) {
     body = `
       <h1 class="task slide-task">${renderQuestion(slide.task)}</h1>
       <div class="turn-actions">
-        <button class="btn btn--soft" id="open-ref-turn" type="button">${ICON.book} Open the reference sheet</button>
+        <button class="btn btn--soft" id="open-ref-turn" type="button" data-no-sound>${ICON.book} Open the reference sheet</button>
       </div>`;
   }
 
@@ -360,7 +360,7 @@ function renderSlides(host) {
           ${slides.map((_, i) => `<i class="${i < slideIndex ? "done" : i === slideIndex ? "on" : ""}"></i>`).join("")}
         </div>
         <div class="frame-actions">
-          <button class="icon-btn" id="open-ref" type="button" title="Reference sheet" aria-label="Open the reference sheet">${ICON.book}</button>
+          <button class="icon-btn" id="open-ref" type="button" data-no-sound title="Reference sheet" aria-label="Open the reference sheet">${ICON.book}</button>
           <a class="icon-btn" href="#/category/${cat.id}" title="Close the lesson" aria-label="Close the lesson">${ICON.close}</a>
         </div>
       </div>
@@ -371,8 +371,8 @@ function renderSlides(host) {
       <div class="frame-foot">
         <span class="keyhint">Use ← → to move</span>
         <div class="nav">
-          <button class="btn btn--soft" id="prev" type="button" ${slideIndex === 0 ? "disabled" : ""}>Back</button>
-          <button class="btn btn--primary" id="next" type="button">${isLast ? "Start the task" : "Next"}</button>
+          <button class="btn btn--soft" id="prev" type="button" data-no-sound ${slideIndex === 0 ? "disabled" : ""}>Back</button>
+          <button class="btn btn--primary" id="next" type="button" data-no-sound>${isLast ? "Start the task" : "Next"}</button>
         </div>
       </div>
     </div>
@@ -393,6 +393,7 @@ function renderSlides(host) {
       const finish = (ok) => {
         if (settled) return;
         settled = true;
+        playSound(ok ? "copy" : "wrong");
         if (!ok) {
           const range = document.createRange();
           range.selectNodeContents(document.querySelector(".code"));
@@ -434,9 +435,11 @@ function goSlide(delta) {
   const next = slideIndex + delta;
   if (next < 0) return;
   if (next >= slides.length) {
+    playSound("start");
     startChallenge();
     return;
   }
+  playSound(delta > 0 ? "next" : "back");
   slideIndex = next;
   saveView();
   renderStage();
@@ -482,21 +485,21 @@ function renderChallenge(host) {
         </div>
         <div class="ch-actions">
           ${isLesson ? '<button class="link" id="show-lesson" type="button">Read the lesson</button>' : ""}
-          <button class="btn btn--soft" id="open-ref" type="button">${ICON.book} Reference sheet</button>
+          <button class="btn btn--soft" id="open-ref" type="button" data-no-sound>${ICON.book} Reference sheet</button>
         </div>
       </div>
       <div class="ch-grid">
         <section class="pane">
           <div class="pane-head">
             <span>Your code${done ? ' <span class="done-chip">✓ Done</span>' : ""}</span>
-            <button class="link" id="reset" type="button">Reset</button>
+            <button class="link" id="reset" type="button" data-no-sound>Reset</button>
           </div>
           <div class="editor">
             <div class="gutter" id="gutter" aria-hidden="true"></div>
             <textarea id="editor" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="Python code editor"></textarea>
           </div>
           <div class="run-row">
-            <button class="btn btn--primary" id="run" type="button" disabled>Run</button>
+            <button class="btn btn--primary" id="run" type="button" data-no-sound disabled>Run</button>
             <span class="status" id="run-status"></span>
           </div>
         </section>
@@ -615,6 +618,7 @@ function renderChallenge(host) {
   });
 
   document.getElementById("reset").addEventListener("click", () => {
+    playSound("tap");
     editor.value = "";
     syncGutter();
     saveDraft();
@@ -640,11 +644,10 @@ function renderChallenge(host) {
   });
 
   if (done) showPass(true);
-  else if (isChallenge || item.kind === "exit") {
-    // Challenge and exit ticket start cue. The intro dialog adds its own
-    // nav tap when the learner steps into the challenge.
-    playSound("start");
-    if (isChallenge) playChallengeIntro(cat, item);
+  else if (isChallenge) {
+    // The intro dialog is the only cue here: Start challenge plays start,
+    // a backdrop tap or Escape plays close. Nothing sounds on page load.
+    playChallengeIntro(cat, item);
   }
 
   if (!isPythonReady()) runStatus.textContent = "Python is loading…";
@@ -711,7 +714,7 @@ function renderChallenge(host) {
     intro.setAttribute("aria-label", "Challenge byte");
     intro.innerHTML = `
       <div class="challenge-intro-glow" aria-hidden="true"></div>
-      <div class="challenge-intro-card">
+      <div class="challenge-intro-card" data-no-sound>
         <div class="challenge-intro-star" aria-hidden="true">${ICON.star}</div>
         <p class="challenge-intro-kicker">Challenge byte</p>
         <h2 class="challenge-intro-title">${esc(sentenceCase(item.title))}</h2>
@@ -725,10 +728,10 @@ function renderChallenge(host) {
     if (go) go.focus({ preventScroll: true });
 
     let closed = false;
-    const close = () => {
+    const close = (sound) => {
       if (closed) return;
       closed = true;
-      playSound("close");
+      playSound(typeof sound === "string" ? sound : "close");
       window.clearTimeout(introTimer);
       introTimer = 0;
       trap.release();
@@ -751,6 +754,7 @@ function renderChallenge(host) {
     const onKey = (event) => {
       if (event.key === "Escape") close();
     };
+    if (go) go.addEventListener("click", () => close("start"));
     intro.addEventListener("click", close);
     document.addEventListener("keydown", onKey);
     introCleanup = close;
@@ -846,7 +850,7 @@ function renderChallenge(host) {
     screen.innerHTML = `
       <div class="verdict-screen-glow" aria-hidden="true"></div>
       <div class="verdict-screen-card">
-        <button class="verdict-close icon-btn" type="button" aria-label="Close">${SVG_CLOSE}</button>
+        <button class="verdict-close icon-btn" type="button" data-no-sound aria-label="Close">${SVG_CLOSE}</button>
         <div class="verdict-badge" aria-hidden="true">${isChallenge ? ICON.star : ICON.check}</div>
         <p class="verdict-kicker">${isChallenge ? "Challenge byte" : isExit ? "Exit ticket" : "Nice work"}</p>
         <h2 class="verdict-title" id="verdict-title">${head}</h2>
@@ -891,8 +895,8 @@ function renderChallenge(host) {
       burst(window.innerWidth / 2, y, isChallenge ? 120 : 96, isChallenge ? CHALLENGE_PAPER : undefined);
     }
     // Warm sound for the finish. A longer lift for a challenge or a whole unit.
+    // This is the one result cue of the Run; the header and streak add none.
     playSound(isExit ? "unit" : isChallenge ? "challenge" : "lesson");
-    if (streakUp) window.setTimeout(() => playSound("streak"), 420);
   }
 
   function showFail(reason, expected, got, showHint) {
@@ -937,6 +941,8 @@ function renderChallenge(host) {
     outputEl.textContent = "";
     // Wake audio inside the tap so the result sounds can play later.
     primeSound();
+    // One cue when Run is pressed. The result adds a single finish or wrong cue.
+    playSound("run");
 
     const logic = LOGIC_CASES && LOGIC_CASES[`${cat.id}:${item.id}`];
     const cases = logic && Array.isArray(logic.cases) && logic.cases.length ? logic.cases : null;
@@ -1010,8 +1016,6 @@ function renderChallenge(host) {
       }
     }
 
-    playSound("run");
-    playSound("correct");
     const doneInfo = markItemDone(cat.id, item.id);
     if (doneInfo.fresh) tourAction("complete");
 
@@ -1052,6 +1056,7 @@ document.addEventListener("keydown", (event) => {
   } else if (event.key === "Enter" && slideIndex === slides.length - 1) {
     if (tag === "BUTTON" || tag === "A") return;
     event.preventDefault();
+    playSound("start");
     startChallenge();
   }
 });

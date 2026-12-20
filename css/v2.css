@@ -540,6 +540,28 @@
   box-shadow: 0 4px 0 #080605, inset 0 1px 0 rgba(255, 235, 210, 0.05);
 }
 
+/* Quest cards (B-071): generous padding so no word sits in the rounded
+   corner, plus wrap safety for long quest names, names and numbers. */
+.friends-screen .quest-card { padding: 26px 28px 24px; border-radius: 28px; }
+.friends-screen .quest-card .quest-title,
+.friends-screen .quest-card .quest-desc,
+.friends-screen .quest-card .quest-detail,
+.friends-screen .quest-card .quest-names { overflow-wrap: anywhere; }
+.friends-screen .quest-card .quest-people { min-width: 0; }
+.friends-screen .quest-card .quest-progress-line .progress-line-top {
+  flex-wrap: wrap;
+  gap: 2px 12px;
+}
+.friends-screen .quest-card .quest-progress-line .progress-line-top span,
+.friends-screen .quest-card .quest-progress-line .progress-line-top b {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.friends-screen .quest-card .quest-progress-line .progress-line-top b {
+  margin-left: auto;
+  text-align: right;
+}
+
 .friends-screen .friends-card-head h2,
 .friends-screen .friends-section-head h2,
 .friends-screen .league-title { font-weight: 900; letter-spacing: -0.03em; }
@@ -1353,6 +1375,7 @@
   .friends-screen .quest-card,
   .friends-screen .friends-gate,
   .friends-screen .friends-onboard { border-radius: 24px; }
+  .friends-screen .quest-card { border-radius: 24px; padding: 20px 20px 18px; }
   .daily-card { border-radius: 26px; }
   .account-card { border-radius: 26px; }
   .flow .flow-card, .flow .join-panel { border-radius: 28px; }
