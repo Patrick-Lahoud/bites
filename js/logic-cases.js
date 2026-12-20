@@ -94538,6 +94538,106 @@ export const LOGIC_CASES = {
     "label": "database host and port 5432"
    }
   ]
+ },
+ "files-and-json-deeper:15": {
+  "cases": [
+   {
+    "set": {
+     "tag_a": 9,
+     "tag_b": 4,
+     "tag_c": 7,
+     "year": 2026,
+     "month": 12,
+     "day": 25,
+     "hour": 6,
+     "minute": 5
+    },
+    "expect": "error: TypeError\n[4, 7, 9]\n2026-12-25T06:05:00\n",
+    "label": "three other tags and a December date"
+   },
+   {
+    "set": {
+     "tag_a": 5,
+     "tag_b": 5,
+     "tag_c": 2,
+     "year": 2024,
+     "month": 2,
+     "day": 29,
+     "hour": 23,
+     "minute": 59
+    },
+    "expect": "error: TypeError\n[2, 5]\n2024-02-29T23:59:00\n",
+    "label": "repeated tag value and a leap-day time"
+   }
+  ]
+ },
+ "files-and-json-deeper:28": {
+  "cases": [
+   {
+    "set": {
+     "weight_a": 3.5,
+     "weight_b": 4.5,
+     "bias_value": 0.7,
+     "bias_step": 0.25
+    },
+    "expect": "True\nTrue\nFalse\n",
+    "label": "other weights and a bias step outside tolerance"
+   },
+   {
+    "set": {
+     "weight_a": 0.5,
+     "weight_b": 1.5,
+     "bias_value": 1.2,
+     "bias_step": -0.5
+    },
+    "expect": "True\nTrue\nFalse\n",
+    "label": "small weights and a negative bias step"
+   }
+  ]
+ },
+ "files-and-json-deeper:33": {
+  "cases": [
+   {
+    "set": {
+     "indent": 2,
+     "line_extra": 20,
+     "char_extra": 0
+    },
+    "expect": "False\nTrue\nTrue\n1\n",
+    "label": "line margin hides the extra pretty lines"
+   },
+   {
+    "set": {
+     "indent": 2,
+     "line_extra": 0,
+     "char_extra": 10000
+    },
+    "expect": "True\nFalse\nTrue\n1\n",
+    "label": "char margin hides the extra pretty length"
+   }
+  ]
+ },
+ "files-and-json-deeper:38": {
+  "cases": [
+   {
+    "set": {
+     "raw_json": "[{\"x\": 5, \"y\": 1}, {\"x\": 4, \"y\": 3}]",
+     "title_one": "first bars",
+     "title_two": "second bars"
+    },
+    "expect": "first bars\nsecond bars\n2\nTrue\n",
+    "label": "two rows and new panel titles"
+   },
+   {
+    "set": {
+     "raw_json": "[{\"x\": 8, \"y\": 7}, {\"x\": 6, \"y\": 5}, {\"x\": 4, \"y\": 3}]",
+     "title_one": "left values",
+     "title_two": "right values"
+    },
+    "expect": "left values\nright values\n2\nTrue\n",
+    "label": "three falling rows and new panel titles"
+   }
+  ]
  }
 };
 
