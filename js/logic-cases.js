@@ -78908,6 +78908,1960 @@ export const LOGIC_CASES = {
     "label": "other thirty weeks change study values"
    }
   ]
+ },
+ "joins:1": {
+  "cases": [
+   {
+    "set": {
+     "customers": [
+      {
+       "id": 1,
+       "city": "York"
+      },
+      {
+       "id": 2,
+       "city": "Leeds"
+      },
+      {
+       "id": 3,
+       "city": "Hull"
+      }
+     ],
+     "orders": [
+      {
+       "order_id": 201,
+       "customer_id": 1,
+       "total": 12,
+       "month": "2026-05"
+      },
+      {
+       "order_id": 202,
+       "customer_id": 2,
+       "total": 18,
+       "month": "2026-05"
+      }
+     ]
+    },
+    "expect": "customers: 3\norders: 2\nfirst order: {'order_id': 201, 'customer_id': 1, 'total': 12, 'month': '2026-05'}\ncustomer keys: ['id', 'city']\n",
+    "label": "smaller new tables change counts and first order"
+   },
+   {
+    "set": {
+     "customers": [
+      {
+       "id": 1,
+       "city": "York",
+       "tier": 2
+      },
+      {
+       "id": 2,
+       "city": "Leeds"
+      }
+     ],
+     "orders": [
+      {
+       "order_id": 301,
+       "customer_id": 1,
+       "total": 99,
+       "month": "2026-06"
+      }
+     ]
+    },
+    "expect": "customers: 2\norders: 1\nfirst order: {'order_id': 301, 'customer_id': 1, 'total': 99, 'month': '2026-06'}\ncustomer keys: ['id', 'city', 'tier']\n",
+    "label": "new customer keys and order change output"
+   }
+  ]
+ },
+ "joins:2": {
+  "cases": [
+   {
+    "set": {
+     "customers": [
+      {
+       "id": 1,
+       "city": "York"
+      },
+      {
+       "id": 2,
+       "city": "Leeds"
+      },
+      {
+       "id": 3,
+       "city": "Hull"
+      },
+      {
+       "id": 4,
+       "city": "Ely"
+      },
+      {
+       "id": 5,
+       "city": "Bath"
+      }
+     ]
+    },
+    "expect": "lookup size: 5\ncustomer 3: {'id': 3, 'city': 'Hull'}\ncity by hand: Hull\n",
+    "label": "five customers change lookup size and city"
+   },
+   {
+    "set": {
+     "customers": [
+      {
+       "id": 3,
+       "city": "Derby"
+      },
+      {
+       "id": 4,
+       "city": "Wells"
+      }
+     ]
+    },
+    "expect": "lookup size: 2\ncustomer 3: {'id': 3, 'city': 'Derby'}\ncity by hand: Derby\n",
+    "label": "two customers change lookup size and row"
+   }
+  ]
+ },
+ "joins:3": {
+  "cases": [
+   {
+    "set": {
+     "customers": [
+      {
+       "id": 1,
+       "city": "York"
+      },
+      {
+       "id": 2,
+       "city": "Leeds"
+      },
+      {
+       "id": 3,
+       "city": "Hull"
+      }
+     ],
+     "orders": [
+      {
+       "order_id": 201,
+       "customer_id": 1,
+       "total": 12,
+       "month": "2026-05"
+      },
+      {
+       "order_id": 202,
+       "customer_id": 3,
+       "total": 18,
+       "month": "2026-05"
+      }
+     ]
+    },
+    "expect": "rows: 2\nkeys: ['order_id', 'customer_id', 'city', 'total', 'month']\nfirst: {'order_id': 201, 'customer_id': 1, 'city': 'York', 'total': 12, 'month': '2026-05'}\nlast: {'order_id': 202, 'customer_id': 3, 'city': 'Hull', 'total': 18, 'month': '2026-05'}\n",
+    "label": "new tables change count and rows"
+   },
+   {
+    "set": {
+     "customers": [
+      {
+       "id": 1,
+       "city": "York"
+      },
+      {
+       "id": 2,
+       "city": "Leeds"
+      },
+      {
+       "id": 3,
+       "city": "Hull"
+      }
+     ],
+     "orders": [
+      {
+       "order_id": 301,
+       "customer_id": 2,
+       "total": 99,
+       "month": "2026-06"
+      },
+      {
+       "order_id": 302,
+       "customer_id": 2,
+       "total": 15,
+       "month": "2026-06"
+      },
+      {
+       "order_id": 303,
+       "customer_id": 1,
+       "total": 8,
+       "month": "2026-06"
+      }
+     ]
+    },
+    "expect": "rows: 3\nkeys: ['order_id', 'customer_id', 'city', 'total', 'month']\nfirst: {'order_id': 301, 'customer_id': 2, 'city': 'Leeds', 'total': 99, 'month': '2026-06'}\nlast: {'order_id': 303, 'customer_id': 1, 'city': 'York', 'total': 8, 'month': '2026-06'}\n",
+    "label": "three orders change count and last row"
+   }
+  ]
+ },
+ "joins:5": {
+  "cases": [
+   {
+    "set": {
+     "orders": [
+      {
+       "order_id": 101,
+       "customer_id": 1,
+       "total": 30,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 102,
+       "customer_id": 2,
+       "total": 45,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 103,
+       "customer_id": 1,
+       "total": 20,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 104,
+       "customer_id": 3,
+       "total": 50,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 105,
+       "customer_id": 4,
+       "total": 25,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 106,
+       "customer_id": 2,
+       "total": 35,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 107,
+       "customer_id": 9,
+       "total": 40,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 108,
+       "customer_id": 8,
+       "total": 11,
+       "month": "2026-02"
+      }
+     ]
+    },
+    "expect": "joined: 6\nbad order ids: [107, 108]\nlast joined: {'order_id': 106, 'customer_id': 2, 'city': 'bath', 'total': 35, 'month': '2026-02'}\n",
+    "label": "two missing customers change bad ids"
+   },
+   {
+    "set": {
+     "customers": [
+      {
+       "id": 1,
+       "city": "York"
+      },
+      {
+       "id": 2,
+       "city": "Leeds"
+      },
+      {
+       "id": 3,
+       "city": "Hull"
+      },
+      {
+       "id": 4,
+       "city": "Ely"
+      }
+     ],
+     "orders": [
+      {
+       "order_id": 201,
+       "customer_id": 1,
+       "total": 12,
+       "month": "2026-05"
+      },
+      {
+       "order_id": 202,
+       "customer_id": 2,
+       "total": 18,
+       "month": "2026-05"
+      }
+     ]
+    },
+    "expect": "joined: 2\nbad order ids: []\nlast joined: {'order_id': 202, 'customer_id': 2, 'city': 'Leeds', 'total': 18, 'month': '2026-05'}\n",
+    "label": "new tables change joined count and last row"
+   }
+  ]
+ },
+ "joins:7": {
+  "cases": [
+   {
+    "set": {
+     "orders": [
+      {
+       "order_id": 101,
+       "customer_id": 1,
+       "total": 30,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 102,
+       "customer_id": 2,
+       "total": 45,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 103,
+       "customer_id": 1,
+       "total": 20,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 104,
+       "customer_id": 3,
+       "total": 50,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 105,
+       "customer_id": 4,
+       "total": 25,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 106,
+       "customer_id": 2,
+       "total": 35,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 107,
+       "customer_id": 9,
+       "total": 40,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 108,
+       "customer_id": 8,
+       "total": 11,
+       "month": "2026-02"
+      }
+     ]
+    },
+    "expect": "rows: 8\nrow count matches: True\nlast row: {'order_id': 108, 'customer_id': 8, 'city': 'unknown', 'total': 11, 'month': '2026-02'}\n",
+    "label": "eight orders change count and last row"
+   },
+   {
+    "set": {
+     "customers": [
+      {
+       "id": 1,
+       "city": "York"
+      },
+      {
+       "id": 2,
+       "city": "Leeds"
+      },
+      {
+       "id": 9,
+       "city": "Hull"
+      }
+     ],
+     "orders": [
+      {
+       "order_id": 101,
+       "customer_id": 1,
+       "total": 30,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 102,
+       "customer_id": 2,
+       "total": 45,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 103,
+       "customer_id": 1,
+       "total": 20,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 104,
+       "customer_id": 3,
+       "total": 50,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 105,
+       "customer_id": 4,
+       "total": 25,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 106,
+       "customer_id": 2,
+       "total": 35,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 107,
+       "customer_id": 9,
+       "total": 40,
+       "month": "2026-02"
+      }
+     ]
+    },
+    "expect": "rows: 7\nrow count matches: True\nlast row: {'order_id': 107, 'customer_id': 9, 'city': 'Hull', 'total': 40, 'month': '2026-02'}\n",
+    "label": "new customers give last row a real city"
+   }
+  ]
+ },
+ "joins:9": {
+  "cases": [
+   {
+    "set": {
+     "orders": [
+      {
+       "order_id": 101,
+       "customer_id": 1,
+       "total": 30,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 102,
+       "customer_id": 2,
+       "total": 45,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 103,
+       "customer_id": 1,
+       "total": 20,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 104,
+       "customer_id": 2,
+       "total": 50,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 105,
+       "customer_id": 4,
+       "total": 25,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 106,
+       "customer_id": 2,
+       "total": 35,
+       "month": "2026-02"
+      }
+     ]
+    },
+    "expect": "joined: 6\ncustomer 2 rows: 3\norder ids: [102, 104, 106]\ncities: ['bath', 'bath', 'bath']\n",
+    "label": "three customer 2 orders change ids"
+   },
+   {
+    "set": {
+     "customers": [
+      {
+       "id": 1,
+       "city": "York"
+      },
+      {
+       "id": 2,
+       "city": "Leeds"
+      },
+      {
+       "id": 3,
+       "city": "Hull"
+      }
+     ],
+     "orders": [
+      {
+       "order_id": 101,
+       "customer_id": 1,
+       "total": 30,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 102,
+       "customer_id": 2,
+       "total": 45,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 104,
+       "customer_id": 3,
+       "total": 50,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 107,
+       "customer_id": 2,
+       "total": 21,
+       "month": "2026-03"
+      }
+     ]
+    },
+    "expect": "joined: 4\ncustomer 2 rows: 2\norder ids: [102, 107]\ncities: ['Leeds', 'Leeds']\n",
+    "label": "new customers and orders change rows and cities"
+   }
+  ]
+ },
+ "joins:10": {
+  "cases": [
+   {
+    "set": {
+     "customers": [
+      {
+       "id": 1,
+       "city": "York"
+      },
+      {
+       "id": 2,
+       "city": "Bath"
+      },
+      {
+       "id": 3,
+       "city": "Hull"
+      },
+      {
+       "id": 4,
+       "city": "Ely"
+      },
+      {
+       "id": 5,
+       "city": "Derby"
+      },
+      {
+       "id": 2,
+       "city": "Worcester"
+      }
+     ]
+    },
+    "expect": "lookup size: 5\nlookup 2: {'id': 2, 'city': 'Worcester'}\nlast wins: True\n",
+    "label": "six rows change lookup size"
+   },
+   {
+    "set": {
+     "customers": [
+      {
+       "id": 1,
+       "city": "York"
+      },
+      {
+       "id": 2,
+       "city": "Bath"
+      },
+      {
+       "id": 2,
+       "city": "Worcester"
+      },
+      {
+       "id": 3,
+       "city": "Hull"
+      },
+      {
+       "id": 4,
+       "city": "Ely"
+      },
+      {
+       "id": 5,
+       "city": "Derby"
+      },
+      {
+       "id": 6,
+       "city": "Ripon"
+      }
+     ]
+    },
+    "expect": "lookup size: 6\nlookup 2: {'id': 2, 'city': 'Worcester'}\nlast wins: True\n",
+    "label": "seven rows change lookup size"
+   }
+  ]
+ },
+ "joins:11": {
+  "cases": [
+   {
+    "set": {
+     "orders": [
+      {
+       "order_id": 101,
+       "customer_id": 1,
+       "total": 30,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 102,
+       "customer_id": 2,
+       "total": 45,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 103,
+       "customer_id": 1,
+       "total": 20,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 104,
+       "customer_id": 3,
+       "total": 50,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 105,
+       "customer_id": 4,
+       "total": 25,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 106,
+       "customer_id": 2,
+       "total": 35,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 107,
+       "customer_id": 9,
+       "total": 40,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 108,
+       "customer_id": 8,
+       "total": 11,
+       "month": "2026-02"
+      }
+     ]
+    },
+    "expect": "orders: 8\njoined: 6\nmisses: [107, 108]\ncounts match: False\nkept plus misses equals orders: True\n",
+    "label": "two misses change counts"
+   },
+   {
+    "set": {
+     "orders": [
+      {
+       "order_id": 101,
+       "customer_id": 1,
+       "total": 30,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 102,
+       "customer_id": 2,
+       "total": 45,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 103,
+       "customer_id": 1,
+       "total": 20,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 104,
+       "customer_id": 3,
+       "total": 50,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 105,
+       "customer_id": 4,
+       "total": 25,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 106,
+       "customer_id": 2,
+       "total": 35,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 107,
+       "customer_id": 2,
+       "total": 40,
+       "month": "2026-02"
+      }
+     ]
+    },
+    "expect": "orders: 7\njoined: 7\nmisses: []\ncounts match: True\nkept plus misses equals orders: True\n",
+    "label": "all matched change counts and checks"
+   }
+  ]
+ },
+ "joins:15": {
+  "cases": [
+   {
+    "set": {
+     "customers": [
+      {
+       "id": 1,
+       "city": "York"
+      },
+      {
+       "id": 2,
+       "city": "Leeds"
+      },
+      {
+       "id": 3,
+       "city": "Hull"
+      }
+     ],
+     "orders": [
+      {
+       "order_id": 201,
+       "customer_id": 1,
+       "total": 12,
+       "month": "2026-05"
+      },
+      {
+       "order_id": 202,
+       "customer_id": 2,
+       "total": 18,
+       "month": "2026-05"
+      }
+     ]
+    },
+    "expect": "bars: 2\ncities: ['Leeds', 'York']\nsaved in memory: True\n",
+    "label": "two cities change bars and names"
+   },
+   {
+    "set": {
+     "customers": [
+      {
+       "id": 1,
+       "city": "york"
+      },
+      {
+       "id": 2,
+       "city": "Leeds"
+      },
+      {
+       "id": 3,
+       "city": "hull"
+      },
+      {
+       "id": 4,
+       "city": "Ely"
+      }
+     ],
+     "orders": [
+      {
+       "order_id": 101,
+       "customer_id": 1,
+       "total": 30,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 102,
+       "customer_id": 2,
+       "total": 45,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 103,
+       "customer_id": 1,
+       "total": 20,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 104,
+       "customer_id": 3,
+       "total": 50,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 105,
+       "customer_id": 4,
+       "total": 25,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 106,
+       "customer_id": 2,
+       "total": 35,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 107,
+       "customer_id": 4,
+       "total": 9,
+       "month": "2026-03"
+      }
+     ]
+    },
+    "expect": "bars: 4\ncities: ['Ely', 'hull', 'Leeds', 'york']\nsaved in memory: True\n",
+    "label": "four cities change bars and names"
+   }
+  ]
+ },
+ "joins:16": {
+  "cases": [
+   {
+    "set": {
+     "lookup": {
+      "3": {
+       "city": "Carlisle"
+      },
+      "5": {
+       "city": "York"
+      },
+      "7": {
+       "city": "Leeds"
+      }
+     },
+     "customer_id": "7"
+    },
+    "expect": "5 in lookup: True\n'5' in lookup: False\nraw lookup: missing\nfixed lookup: Leeds\n",
+    "label": "new key set changes fixed city"
+   },
+   {
+    "set": {
+     "lookup": {
+      "3": {
+       "city": "Carlisle"
+      },
+      "5": {
+       "city": "York"
+      }
+     },
+     "customer_id": "5"
+    },
+    "expect": "5 in lookup: True\n'5' in lookup: False\nraw lookup: missing\nfixed lookup: York\n",
+    "label": "same customer id with new city changes fixed lookup"
+   }
+  ]
+ },
+ "joins:17": {
+  "cases": [
+   {
+    "set": {
+     "customers": [
+      {
+       "id": 1,
+       "city": "York"
+      },
+      {
+       "id": 2,
+       "city": "Leeds"
+      }
+     ],
+     "orders": [
+      {
+       "order_id": 201,
+       "customer_id": 1,
+       "total": 10,
+       "month": "2026-05"
+      },
+      {
+       "order_id": 202,
+       "customer_id": 2,
+       "total": 21,
+       "month": "2026-05"
+      },
+      {
+       "order_id": 203,
+       "customer_id": 2,
+       "total": 19,
+       "month": "2026-05"
+      }
+     ]
+    },
+    "expect": "averages: {'Leeds': 20.0, 'York': 10.0}\n",
+    "label": "new tables change averages and order"
+   },
+   {
+    "set": {
+     "customers": [
+      {
+       "id": 1,
+       "city": "Hull"
+      },
+      {
+       "id": 2,
+       "city": "Ely"
+      },
+      {
+       "id": 3,
+       "city": "York"
+      }
+     ],
+     "orders": [
+      {
+       "order_id": 301,
+       "customer_id": 1,
+       "total": 6,
+       "month": "2026-06"
+      },
+      {
+       "order_id": 302,
+       "customer_id": 2,
+       "total": 9,
+       "month": "2026-06"
+      },
+      {
+       "order_id": 303,
+       "customer_id": 3,
+       "total": 12,
+       "month": "2026-06"
+      }
+     ]
+    },
+    "expect": "averages: {'York': 12.0, 'Ely': 9.0, 'Hull': 6.0}\n",
+    "label": "three cities change averages dict"
+   }
+  ]
+ },
+ "joins:20": {
+  "cases": [
+   {
+    "set": {
+     "orders": [
+      {
+       "order_id": 101,
+       "customer_id": 1,
+       "total": 35,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 102,
+       "customer_id": 2,
+       "total": 50,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 103,
+       "customer_id": 1,
+       "total": 25,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 104,
+       "customer_id": 3,
+       "total": 55,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 105,
+       "customer_id": 4,
+       "total": 30,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 106,
+       "customer_id": 2,
+       "total": 40,
+       "month": "2026-02"
+      }
+     ]
+    },
+    "expect": "keys: 5\nbath jan: 50\nall: {('Bristol', '2026-01'): 35, ('bath', '2026-01'): 50, ('Bristol', '2026-02'): 80, ('Winchester', '2026-01'): 30, ('bath', '2026-02'): 40}\n",
+    "label": "larger totals change bath jan and all"
+   },
+   {
+    "set": {
+     "orders": [
+      {
+       "order_id": 101,
+       "customer_id": 1,
+       "total": 30,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 102,
+       "customer_id": 2,
+       "total": 45,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 103,
+       "customer_id": 1,
+       "total": 20,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 104,
+       "customer_id": 3,
+       "total": 50,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 105,
+       "customer_id": 4,
+       "total": 25,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 106,
+       "customer_id": 2,
+       "total": 35,
+       "month": "2026-02"
+      }
+     ]
+    },
+    "expect": "keys: 5\nbath jan: 45\nall: {('Bristol', '2026-01'): 80, ('bath', '2026-01'): 45, ('Bristol', '2026-02'): 20, ('Winchester', '2026-01'): 25, ('bath', '2026-02'): 35}\n",
+    "label": "new month changes keys and all"
+   }
+  ]
+ },
+ "joins:21": {
+  "cases": [
+   {
+    "set": {
+     "orders": [
+      {
+       "order_id": 101,
+       "customer_id": 1,
+       "total": 30,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 102,
+       "customer_id": 2,
+       "total": 45,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 103,
+       "customer_id": 1,
+       "total": 20,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 104,
+       "customer_id": 3,
+       "total": 50,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 105,
+       "customer_id": 4,
+       "total": 25,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 106,
+       "customer_id": 2,
+       "total": 35,
+       "month": "2026-02"
+      }
+     ]
+    },
+    "expect": "rows: 6\nkeys: 5\nbath jan count: 1\nmax count: 2\ncounts: {('Norwich', '2026-01'): 2, ('bath', '2026-01'): 1, ('Norwich', '2026-02'): 1, ('Worcester', '2026-01'): 1, ('bath', '2026-02'): 1}\n",
+    "label": "changed month changes keys and max"
+   },
+   {
+    "set": {
+     "orders": [
+      {
+       "order_id": 101,
+       "customer_id": 1,
+       "total": 30,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 102,
+       "customer_id": 2,
+       "total": 45,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 103,
+       "customer_id": 1,
+       "total": 20,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 104,
+       "customer_id": 3,
+       "total": 50,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 105,
+       "customer_id": 4,
+       "total": 25,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 106,
+       "customer_id": 2,
+       "total": 35,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 107,
+       "customer_id": 2,
+       "total": 12,
+       "month": "2026-01"
+      }
+     ]
+    },
+    "expect": "rows: 7\nkeys: 5\nbath jan count: 2\nmax count: 2\ncounts: {('Norwich', '2026-01'): 1, ('bath', '2026-01'): 2, ('Norwich', '2026-02'): 2, ('Worcester', '2026-01'): 1, ('bath', '2026-02'): 1}\n",
+    "label": "extra order changes row count and max"
+   }
+  ]
+ },
+ "joins:22": {
+  "cases": [
+   {
+    "set": {
+     "orders": [
+      {
+       "order_id": 101,
+       "customer_id": 1,
+       "total": 30,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 102,
+       "customer_id": 2,
+       "total": 45,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 103,
+       "customer_id": 1,
+       "total": 77,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 104,
+       "customer_id": 3,
+       "total": 50,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 105,
+       "customer_id": 4,
+       "total": 25,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 106,
+       "customer_id": 2,
+       "total": 35,
+       "month": "2026-02"
+      }
+     ]
+    },
+    "expect": "found: 127\nmissing default: 0\nhas key: False\n",
+    "label": "larger Exeter total changes found"
+   },
+   {
+    "set": {
+     "orders": [
+      {
+       "order_id": 101,
+       "customer_id": 1,
+       "total": 30,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 102,
+       "customer_id": 2,
+       "total": 45,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 103,
+       "customer_id": 1,
+       "total": 20,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 104,
+       "customer_id": 3,
+       "total": 5,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 105,
+       "customer_id": 4,
+       "total": 25,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 106,
+       "customer_id": 2,
+       "total": 35,
+       "month": "2026-02"
+      }
+     ]
+    },
+    "expect": "found: 25\nmissing default: 0\nhas key: False\n",
+    "label": "different split changes found"
+   }
+  ]
+ },
+ "joins:25": {
+  "cases": [
+   {
+    "set": {
+     "customers": [
+      {
+       "id": 1,
+       "city": "York"
+      },
+      {
+       "id": 2,
+       "city": "Leeds"
+      },
+      {
+       "id": 3,
+       "city": "Hull"
+      }
+     ]
+    },
+    "expect": "manual city: Hull\ndict city: Hull\nsame result: True\n",
+    "label": "new customers change both cities"
+   },
+   {
+    "set": {
+     "customers": [
+      {
+       "id": 3,
+       "city": "Derby"
+      },
+      {
+       "id": 4,
+       "city": "Ely"
+      }
+     ]
+    },
+    "expect": "manual city: Derby\ndict city: Derby\nsame result: True\n",
+    "label": "two customers change both cities"
+   }
+  ]
+ },
+ "joins:27": {
+  "cases": [
+   {
+    "set": {
+     "customers": [
+      {
+       "id": 1,
+       "city": "York"
+      },
+      {
+       "id": 2,
+       "city": "Leeds"
+      },
+      {
+       "id": 3,
+       "city": "Hull"
+      },
+      {
+       "id": 3,
+       "city": "Ely"
+      },
+      {
+       "id": 4,
+       "city": "Bath"
+      }
+     ]
+    },
+    "expect": "duplicates: [3]\ncount for 2: 1\nkept city for 2: Leeds\n",
+    "label": "duplicate id 3 changes duplicates and count"
+   },
+   {
+    "set": {
+     "customers": [
+      {
+       "id": 1,
+       "city": "York"
+      },
+      {
+       "id": 2,
+       "city": "Leeds"
+      },
+      {
+       "id": 2,
+       "city": "Hull"
+      },
+      {
+       "id": 2,
+       "city": "Ely"
+      }
+     ]
+    },
+    "expect": "duplicates: [2]\ncount for 2: 3\nkept city for 2: Ely\n",
+    "label": "three id 2 rows change count and city"
+   }
+  ]
+ },
+ "joins:28": {
+  "cases": [
+   {
+    "set": {
+     "orders": [
+      {
+       "order_id": 101,
+       "customer_id": 1,
+       "total": 30,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 102,
+       "customer_id": 2,
+       "total": 45,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 103,
+       "customer_id": 1,
+       "total": 20,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 104,
+       "customer_id": 3,
+       "total": 50,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 105,
+       "customer_id": 4,
+       "total": 25,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 106,
+       "customer_id": 2,
+       "total": 35,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 107,
+       "customer_id": 1,
+       "total": 40,
+       "month": "2026-02"
+      }
+     ]
+    },
+    "expect": "before: 245\nafter: 245\nsame total: True\n",
+    "label": "all matched changes totals"
+   },
+   {
+    "set": {
+     "orders": [
+      {
+       "order_id": 101,
+       "customer_id": 1,
+       "total": 30,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 102,
+       "customer_id": 2,
+       "total": 45,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 103,
+       "customer_id": 1,
+       "total": 20,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 104,
+       "customer_id": 3,
+       "total": 50,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 105,
+       "customer_id": 4,
+       "total": 25,
+       "month": "2026-01"
+      }
+     ],
+     "customers": [
+      {
+       "id": 1,
+       "city": "York"
+      },
+      {
+       "id": 2,
+       "city": "Leeds"
+      }
+     ]
+    },
+    "expect": "before: 95\nafter: 95\nsame total: True\n",
+    "label": "fewer matched orders change totals"
+   }
+  ]
+ },
+ "joins:29": {
+  "cases": [
+   {
+    "set": {
+     "orders": [
+      {
+       "order_id": 101,
+       "customer_id": 1,
+       "total": 30,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 102,
+       "customer_id": 2,
+       "total": 45,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 103,
+       "customer_id": 1,
+       "total": 20,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 104,
+       "customer_id": 3,
+       "total": 50,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 105,
+       "customer_id": 4,
+       "total": 25,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 106,
+       "customer_id": 2,
+       "total": 35,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 107,
+       "customer_id": 9,
+       "total": 70,
+       "month": "2026-02"
+      }
+     ]
+    },
+    "expect": "rows: 7\ntotals: {'Bristol': 100, 'bath': 80, 'Lichfield': 25, 'unknown': 70}\nunknown total: 70\norders: 7\n",
+    "label": "larger unknown total changes dict"
+   },
+   {
+    "set": {
+     "customers": [
+      {
+       "id": 1,
+       "city": "York"
+      },
+      {
+       "id": 2,
+       "city": "Leeds"
+      },
+      {
+       "id": 3,
+       "city": "York"
+      },
+      {
+       "id": 4,
+       "city": "Hull"
+      },
+      {
+       "id": 9,
+       "city": "Ely"
+      }
+     ]
+    },
+    "expect": "rows: 7\ntotals: {'York': 100, 'Leeds': 80, 'Hull': 25, 'Ely': 40}\nunknown total: 0\norders: 7\n",
+    "label": "known missing customer changes totals"
+   }
+  ]
+ },
+ "joins:33": {
+  "cases": [
+   {
+    "set": {
+     "customers": [
+      {
+       "id": 1,
+       "city": "York"
+      },
+      {
+       "id": 2,
+       "city": "Leeds"
+      }
+     ],
+     "orders": [
+      {
+       "order_id": 201,
+       "customer_id": 1,
+       "total": 10,
+       "month": "2026-05"
+      },
+      {
+       "order_id": 202,
+       "customer_id": 2,
+       "total": 21,
+       "month": "2026-05"
+      },
+      {
+       "order_id": 203,
+       "customer_id": 2,
+       "total": 19,
+       "month": "2026-05"
+      }
+     ]
+    },
+    "expect": "Leeds: 20.00, York: 10.00\n",
+    "label": "new tables change report line"
+   },
+   {
+    "set": {
+     "customers": [
+      {
+       "id": 1,
+       "city": "hull"
+      },
+      {
+       "id": 2,
+       "city": "Ely"
+      },
+      {
+       "id": 3,
+       "city": "York"
+      }
+     ],
+     "orders": [
+      {
+       "order_id": 301,
+       "customer_id": 1,
+       "total": 6,
+       "month": "2026-06"
+      },
+      {
+       "order_id": 302,
+       "customer_id": 2,
+       "total": 9,
+       "month": "2026-06"
+      },
+      {
+       "order_id": 303,
+       "customer_id": 3,
+       "total": 12,
+       "month": "2026-06"
+      }
+     ]
+    },
+    "expect": "Ely: 9.00, hull: 6.00, York: 12.00\n",
+    "label": "three cities change report line"
+   }
+  ]
+ },
+ "joins:35": {
+  "cases": [
+   {
+    "set": {
+     "orders": [
+      {
+       "order_id": 101,
+       "customer_id": 1,
+       "total": 30,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 102,
+       "customer_id": 2,
+       "total": 45,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 103,
+       "customer_id": 1,
+       "total": 20,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 104,
+       "customer_id": 3,
+       "total": 50,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 105,
+       "customer_id": 4,
+       "total": 25,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 101,
+       "customer_id": 2,
+       "total": 35,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 107,
+       "customer_id": 9,
+       "total": 40,
+       "month": "2026-02"
+      }
+     ]
+    },
+    "expect": "order ids unique: False; total match: True; orders accounted: True\n",
+    "label": "duplicate order id changes first boolean"
+   },
+   {
+    "set": {
+     "orders": [
+      {
+       "order_id": 101,
+       "customer_id": 1,
+       "total": 30,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 101,
+       "customer_id": 2,
+       "total": 45,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 103,
+       "customer_id": 1,
+       "total": 20,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 104,
+       "customer_id": 3,
+       "total": 50,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 105,
+       "customer_id": 4,
+       "total": 25,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 106,
+       "customer_id": 2,
+       "total": 35,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 107,
+       "customer_id": 9,
+       "total": 40,
+       "month": "2026-02"
+      }
+     ]
+    },
+    "expect": "order ids unique: False; total match: True; orders accounted: True\n",
+    "label": "duplicate 101 changes first boolean"
+   }
+  ]
+ },
+ "joins:37": {
+  "cases": [
+   {
+    "set": {
+     "orders": [
+      {
+       "order_id": 101,
+       "customer_id": 1,
+       "total": 30,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 102,
+       "customer_id": 2,
+       "total": 45,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 103,
+       "customer_id": 1,
+       "total": 20,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 104,
+       "customer_id": 3,
+       "total": 50,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 105,
+       "customer_id": 4,
+       "total": 25,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 106,
+       "customer_id": 2,
+       "total": 35,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 107,
+       "customer_id": 7,
+       "total": 35,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 108,
+       "customer_id": 8,
+       "total": 10,
+       "month": "2026-01"
+      },
+      {
+       "order_id": 109,
+       "customer_id": 1,
+       "total": 22,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 110,
+       "customer_id": 5,
+       "total": 18,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 111,
+       "customer_id": 2,
+       "total": 12,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 112,
+       "customer_id": 9,
+       "total": 50,
+       "month": "2026-02"
+      },
+      {
+       "order_id": 113,
+       "customer_id": 9,
+       "total": 9,
+       "month": "2026-02"
+      }
+     ]
+    },
+    "expect": "customers: 8\norders: 13\njoined: 11\nmisses: [112, 113]\nlast joined: {'order_id': 111, 'customer_id': 2, 'city': 'bath', 'total': 12, 'month': '2026-02'}\n",
+    "label": "extra miss changes counts and misses"
+   },
+   {
+    "set": {
+     "customers": [
+      {
+       "id": 1,
+       "city": "York"
+      },
+      {
+       "id": 2,
+       "city": "Leeds"
+      },
+      {
+       "id": 3,
+       "city": "Hull"
+      }
+     ],
+     "orders": [
+      {
+       "order_id": 201,
+       "customer_id": 1,
+       "total": 12,
+       "month": "2026-05"
+      },
+      {
+       "order_id": 202,
+       "customer_id": 2,
+       "total": 18,
+       "month": "2026-05"
+      },
+      {
+       "order_id": 203,
+       "customer_id": 9,
+       "total": 5,
+       "month": "2026-05"
+      }
+     ]
+    },
+    "expect": "customers: 3\norders: 3\njoined: 2\nmisses: [203]\nlast joined: {'order_id': 202, 'customer_id': 2, 'city': 'Leeds', 'total': 18, 'month': '2026-05'}\n",
+    "label": "small new project tables change counts and last row"
+   }
+  ]
+ },
+ "joins:38": {
+  "cases": [
+   {
+    "set": {
+     "customers": [
+      {
+       "id": 1,
+       "city": "York"
+      },
+      {
+       "id": 2,
+       "city": "Leeds"
+      },
+      {
+       "id": 3,
+       "city": "Hull"
+      }
+     ],
+     "orders": [
+      {
+       "order_id": 201,
+       "customer_id": 1,
+       "total": 12,
+       "month": "2026-05"
+      },
+      {
+       "order_id": 202,
+       "customer_id": 2,
+       "total": 18,
+       "month": "2026-05"
+      },
+      {
+       "order_id": 203,
+       "customer_id": 2,
+       "total": 7,
+       "month": "2026-05"
+      }
+     ]
+    },
+    "expect": "sorted totals: [('Leeds', 25), ('York', 12)]\naverages: {'Leeds': 12.5, 'York': 12.0}\ntop average city: Leeds 12.5\n",
+    "label": "new tables change totals and top average"
+   },
+   {
+    "set": {
+     "customers": [
+      {
+       "id": 1,
+       "city": "hull"
+      },
+      {
+       "id": 2,
+       "city": "Ely"
+      },
+      {
+       "id": 3,
+       "city": "York"
+      }
+     ],
+     "orders": [
+      {
+       "order_id": 301,
+       "customer_id": 1,
+       "total": 6,
+       "month": "2026-06"
+      },
+      {
+       "order_id": 302,
+       "customer_id": 2,
+       "total": 9,
+       "month": "2026-06"
+      },
+      {
+       "order_id": 303,
+       "customer_id": 3,
+       "total": 12,
+       "month": "2026-06"
+      }
+     ]
+    },
+    "expect": "sorted totals: [('York', 12), ('Ely', 9), ('hull', 6)]\naverages: {'Ely': 9.0, 'hull': 6.0, 'York': 12.0}\ntop average city: York 12.0\n",
+    "label": "three cities change sorted totals"
+   }
+  ]
+ },
+ "joins:39": {
+  "cases": [
+   {
+    "set": {
+     "customers": [
+      {
+       "id": 1,
+       "city": "York"
+      },
+      {
+       "id": 2,
+       "city": "Leeds"
+      },
+      {
+       "id": 3,
+       "city": "Hull"
+      }
+     ],
+     "orders": [
+      {
+       "order_id": 201,
+       "customer_id": 1,
+       "total": 12,
+       "month": "2026-05"
+      },
+      {
+       "order_id": 202,
+       "customer_id": 2,
+       "total": 18,
+       "month": "2026-05"
+      },
+      {
+       "order_id": 203,
+       "customer_id": 9,
+       "total": 5,
+       "month": "2026-05"
+      }
+     ]
+    },
+    "expect": "joined 2 of 3 orders; misses: [203]\ncity totals high to low: [('Leeds', 18), ('York', 12)]\naverage order per city: {'Leeds': 18.0, 'York': 12.0}\nbar chart saved: True\n",
+    "label": "small new tables change report"
+   },
+   {
+    "set": {
+     "customers": [
+      {
+       "id": 1,
+       "city": "hull"
+      },
+      {
+       "id": 2,
+       "city": "Ely"
+      },
+      {
+       "id": 3,
+       "city": "York"
+      }
+     ],
+     "orders": [
+      {
+       "order_id": 301,
+       "customer_id": 1,
+       "total": 6,
+       "month": "2026-06"
+      },
+      {
+       "order_id": 302,
+       "customer_id": 2,
+       "total": 9,
+       "month": "2026-06"
+      },
+      {
+       "order_id": 303,
+       "customer_id": 3,
+       "total": 12,
+       "month": "2026-06"
+      }
+     ]
+    },
+    "expect": "joined 3 of 3 orders; misses: []\ncity totals high to low: [('York', 12), ('Ely', 9), ('hull', 6)]\naverage order per city: {'Ely': 9.0, 'hull': 6.0, 'York': 12.0}\nbar chart saved: True\n",
+    "label": "all matched changes counts and totals"
+   }
+  ]
  }
 };
 

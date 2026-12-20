@@ -164,3 +164,12 @@ Items below stay output-only because the current grader cannot check their logic
 | projects-ten | 16 | Free-choice lesson: learner writes their own two paragraphs. | A choice of fixed paragraphs. |
 | projects-ten | 20 | Free-choice challenge: learner picks their own two paragraphs, then writes a word report and a what-you-built line. | A choice of fixed paragraphs and description. |
 | projects-ten | 25 | Free-choice challenge: learner picks their own cards and calls for the game, then writes a what-you-built line. | A choice of fixed cards, calls and description. |
+| joins | 6 | Free-choice challenge: learner picks their own customer and order lists with a missing customer, then writes a what-you-built line. | A choice of fixed tables and description. |
+| joins | 12 | Free-choice challenge: learner picks their own seller and sales lists with a repeated seller and a missing seller, then writes a what-you-built line. | A choice of fixed seller and sales tables. |
+| joins | 13 | Free-choice lesson: learner picks their own customers, orders, cities and totals. | A choice of fixed customer and order tables. |
+| joins | 18 | Free-choice challenge: learner picks their own customer and order lists, then draws and describes their own chart. | A choice of fixed tables and description. |
+| joins | 19 | Free-choice lesson: learner picks their own customers and orders across at least two months. | A choice of fixed customer and order tables. |
+| joins | 24 | Free-choice challenge: learner picks their own customer and order lists and their own existing and missing tuple keys, then writes a what-you-built line. | A choice of fixed tables, keys and description. |
+| joins | 30 | Free-choice challenge: learner picks their own seller and sales lists with a repeat and a miss, then writes a what-you-built line. | A choice of fixed seller and sales tables. |
+| joins | 36 | Free-choice challenge: learner picks their own customer and order lists with a missing customer, then writes a what-you-built line. | A choice of fixed tables and description. |
+| joins | 40 | Free-choice exit ticket: learner picks their own customer and order lists with a missing customer, then writes a what-you-built line. | A choice of fixed tables and description. |

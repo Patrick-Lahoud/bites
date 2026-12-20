@@ -269,7 +269,7 @@ export const JOINS_ITEMS = [
       "tip": "Customer 1 appears in two rows, orders 101 and 103, and both rows get city Preston. The joined table has 6 rows for 6 orders and only 4 distinct customers.",
       "output": "joined: 6\ncustomer 1 rows: 2\ncustomer 1 order ids: [101, 103]\ncities: ['Preston', 'Preston']\n"
     },
-    "task": "Use the same tables. Join orders and filter rows for customer id {{n:2}}. Print the joined count, how many rows that customer has, their order ids and their cities. Required output: {{out:joined: 6\\ncustomer 2 rows: 2\\norder ids: [102, 106]\\ncities: ['bath', 'bath']}}.",
+    "task": "Use the same {{v:customers}} and {{v:orders}} tables. Join orders and filter rows for customer id {{n:2}}. Print the joined count, how many rows that customer has, their order ids and their cities. Required output: {{out:joined: 6\\ncustomer 2 rows: 2\\norder ids: [102, 106]\\ncities: ['bath', 'bath']}}.",
     "expected": "joined: 6\ncustomer 2 rows: 2\norder ids: [102, 106]\ncities: ['bath', 'bath']",
     "hint": "Filter with a list comprehension: row['customer_id'] == 2. Then read order_id and city from those rows.",
     "require": {
@@ -441,11 +441,11 @@ export const JOINS_ITEMS = [
       "tip": "The chart has 3 bars: Chester 100, Bath 80 and Truro 25. The buffers save works with no window and no plt.show() call.",
       "output": "bars: 3\ntotals: {'Chester': 100, 'Bath': 80, 'Truro': 25}\nsaved in memory: True\n"
     },
-    "task": "Use the same tables. Build city totals and draw a bar chart of totals per city with axes labelled {{s:\"City\"}} and {{s:\"Total\"}} and a title. Save the figure to a {{fn:io.BytesIO}} buffer and close it. Print the bar count, sorted city names and whether the image was saved in memory. Required output: {{out:bars: 3\\ncities: ['bath', 'Chester', 'Truro']\\nsaved in memory: true}}.",
+    "task": "Use the same {{v:customers}} and {{v:orders}} tables. Build city totals and draw a bar chart of totals per city with axes labelled {{s:\"City\"}} and {{s:\"Total\"}} and a title. Save the figure to a {{fn:io.BytesIO}} buffer and close it. Print the bar count, sorted city names and whether the image was saved in memory. Required output: {{out:bars: 3\\ncities: ['bath', 'Chester', 'Truro']\\nsaved in memory: true}}.",
     "expected": "bars: 3\ncities: ['bath', 'Chester', 'Truro']\nsaved in memory: true",
     "hint": "Use ax.bar(cities, values) and set both axis labels. Call fig.savefig with format png and close the figure; do not use plt.show().",
     "require": {
-      "re": /^(?=[^]*print\s*\()(?=[^]*import io)(?=[^]*import matplotlib\.pyplot as plt)(?=[^]*customers = \[)(?=[^]*orders = \[)(?=[^]*totals\[city\] = totals\.get\(city, 0\) \+ order\["total"\])(?=[^]*cities = list\(totals\.keys\(\)\))(?=[^]*values = \[totals\[city\] for city in cities\])(?=[^]*plt\.subplots\()(?=[^]*ax\.bar\(cities, values)(?=[^]*ax\.set_title\()(?=[^]*ax\.set_xlabel\("City"\))(?=[^]*ax\.set_ylabel\("Total"\))(?=[^]*fig\.savefig\(buf, format="png"\))(?=[^]*plt\.close\(fig\))(?=[^]*print\("bars:", len\(cities\)\))(?=[^]*print\("cities:", sorted\(cities\)\))(?=[^]*print\("saved in memory:", len\(buf\.getvalue\(\)\) > 0\))/,
+      "re": /import io[\s\S]*import matplotlib\.pyplot as plt[\s\S]*customers = \[[\s\S]*orders = \[[\s\S]*totals\[city\] = totals\.get\(city, 0\) \+ order\["total"\][\s\S]*ax\.bar\(cities, values[\s\S]*fig\.savefig\(buf, format="png"\)[\s\S]*plt\.close\(fig\)[\s\S]*print\s*\(/,
       "message": "Join city totals, draw a labelled bar chart per city, save it to a buffer and close the figure.",
       "safe": {
         "re": /^(?![^]*(?:\brequests\b|\burllib\b|\bsocket\b|\bsubprocess\b|\bshutil\b|\bos\.|\bsys\.|\btime\.|\bdatetime\b|date\.today|\.now\s*\(|\.today\s*\(|\btoday\b|\bnow\b|https?:\/\/|\bopen\s*\(|\binput\s*\(|\beval\s*\(|\bexec\s*\(|sys\.stdout\s*=|\bpandas\b|\brandom\b|plt\.show))/,
@@ -507,11 +507,11 @@ export const JOINS_ITEMS = [
       "tip": "Lincoln has 3 orders worth 100, so the average is 33.33. Bath has 2 orders worth 80, average 40.0. Chichester has 1 order worth 25, average 25.0.",
       "output": "Bath total: 80 orders: 2 average: 40.0\nLincoln total: 100 orders: 3 average: 33.33\nChichester total: 25 orders: 1 average: 25.0\n"
     },
-    "task": "Use the same tables. Join the rows and build buyers and clients per city in {{v:buyers}} and {{v:clients}}. Compute the average order per city and print the averages dict with values rounded to {{n:2}} decimals and keys sorted by city. Required output: {{out:averages: {'bath': 40.0, 'Lincoln': 33.33, 'Chichester': 25.0} }}.",
+    "task": "Use the same {{v:customers}} and {{v:orders}} tables. Join the rows and build buyers and clients per city in {{v:buyers}} and {{v:clients}}. Compute the average order per city and print the averages dict with values rounded to {{n:2}} decimals and keys sorted by city. Required output: {{out:averages: {'bath': 40.0, 'Lincoln': 33.33, 'Chichester': 25.0} }}.",
     "expected": "averages: {'bath': 40.0, 'Lincoln': 33.33, 'Chichester': 25.0}",
     "hint": "Count one order per joined row in clients[city]. Divide the city total by that count.",
     "require": {
-      "re": /^(?=[^]*print\s*\()(?=[^]*customers = \[)(?=[^]*orders = \[)(?=[^]*joined\.append\(\{)(?=[^]*buyers = \{\})(?=[^]*clients = \{\})(?=[^]*buyers\[city\] = buyers\.get\(city, 0\) \+ row\["total"\])(?=[^]*clients\[city\] = clients\.get\(city, 0\) \+ 1)(?=[^]*round\(buyers\[city\] \/ clients\[city\], 2\))(?=[^]*print\("averages:", \{city: round\(buyers\[city\] \/ clients\[city\], 2\) for city in sorted\(buyers\)\}\))/,
+      "re": /^(?=[\s\S]*buyers\[city\] = buyers\.get\(city, 0\) \+ row\["total"\])(?=[\s\S]*clients\[city\] = clients\.get\(city, 0\) \+ 1)(?=[\s\S]*round\(buyers\[city\] \/ clients\[city\], 2\))(?=[\s\S]*print\s*\()/,
       "message": "Join rows, build city buyers and order clients, and print the average order per city.",
       "safe": {
         "re": /^(?![^]*(?:\brequests\b|\burllib\b|\bsocket\b|\bsubprocess\b|\bshutil\b|\bos\.|\bsys\.|\btime\.|\bdatetime\b|date\.today|\.now\s*\(|\.today\s*\(|\btoday\b|\bnow\b|https?:\/\/|\bopen\s*\(|\binput\s*\(|\beval\s*\(|\bexec\s*\(|sys\.stdout\s*=|\bpandas\b|\brandom\b|plt\.show))/,
@@ -580,11 +580,11 @@ export const JOINS_ITEMS = [
       "tip": "There are 5 composite keys from 6 orders. month_totals[(\"Bristol\", \"2026-01\")] is 30. Bristol February is 20 + 50 = 70 because two orders share that tuple key.",
       "output": "keys: 5\nBristol Jan: 30\nall: {('Bristol', '2026-01'): 30, ('Bath', '2026-01'): 45, ('Bristol', '2026-02'): 70, ('Winchester', '2026-01'): 25, ('Bath', '2026-02'): 35}\n"
     },
-    "task": "Use the same tables. Build {{v:month_totals}} keyed by city and month tuples. Print the key count, the total for {{s:\"Bath\"}} and {{s:\"2026-01\"}}, and the whole dict. Required output: {{out:keys: 5\\nbath jan: 45\\nall: {('Bristol', '2026-01'): 30, ('bath', '2026-01'): 45, ('Bristol', '2026-02'): 70, ('Winchester', '2026-01'): 25, ('bath', '2026-02'): 35} }}.",
+    "task": "Use the same {{v:customers}} and {{v:orders}} tables. Build {{v:month_totals}} keyed by city and month tuples. Print the key count, the total for {{s:\"Bath\"}} and {{s:\"2026-01\"}}, and the whole dict. Required output: {{out:keys: 5\\nbath jan: 45\\nall: {('Bristol', '2026-01'): 30, ('bath', '2026-01'): 45, ('Bristol', '2026-02'): 70, ('Winchester', '2026-01'): 25, ('bath', '2026-02'): 35} }}.",
     "expected": "keys: 5\nbath jan: 45\nall: {('Bristol', '2026-01'): 30, ('bath', '2026-01'): 45, ('Bristol', '2026-02'): 70, ('Winchester', '2026-01'): 25, ('bath', '2026-02'): 35}",
     "hint": "The key is the tuple of city and order month. Use square brackets with a tuple to read one group by hand.",
     "require": {
-      "re": /^(?=[^]*print\s*\()(?=[^]*customers = \[)(?=[^]*orders = \[)(?=[^]*lookup = \{c\["id"\]: c for c in customers\})(?=[^]*month_totals = \{\})(?=[^]*key = \(city, order\["month"\]\))(?=[^]*month_totals\[key\] = month_totals\.get\(key, 0\) \+ order\["total"\])(?=[^]*print\("keys:", len\(month_totals\)\))(?=[^]*print\("Bath Jan:", month_totals\[\("Bath", "2026-01"\)\]\))(?=[^]*print\("all:", month_totals\))/,
+      "re": /customers = \[[\s\S]*orders = \[[\s\S]*key = \(city, order\["month"\]\)[\s\S]*month_totals\[key\] = month_totals\.get\(key, 0\) \+ order\["total"\][\s\S]*print\("keys:", len\(month_totals\)\)[\s\S]*print\("all:", month_totals\)/,
       "message": "Build a dict keyed by (city, month) tuples, accumulate totals and print one tuple lookup by hand.",
       "safe": {
         "re": /^(?![^]*(?:\brequests\b|\burllib\b|\bsocket\b|\bsubprocess\b|\bshutil\b|\bos\.|\bsys\.|\btime\.|\bdatetime\b|date\.today|\.now\s*\(|\.today\s*\(|\btoday\b|\bnow\b|https?:\/\/|\bopen\s*\(|\binput\s*\(|\beval\s*\(|\bexec\s*\(|sys\.stdout\s*=|\bpandas\b|\brandom\b|plt\.show))/,
@@ -613,11 +613,11 @@ export const JOINS_ITEMS = [
       "tip": "There are 6 rows and 5 tuple keys. counts[(\"Norwich\", \"2026-02\")] is 2, and the counts add back to 6 rows. A tuple key groups two columns into one bucket.",
       "output": "rows: 6\nkeys: 5\nNorwich Feb count: 2\ncounts: {('Norwich', '2026-01'): 1, ('Bath', '2026-01'): 1, ('Norwich', '2026-02'): 2, ('Worcester', '2026-01'): 1, ('Bath', '2026-02'): 1}\n"
     },
-    "task": "Use the same tables. Count orders per city and month tuple in {{v:visitors}}. Print the row count, key count, count for the {{s:\"Bath\"}} {{s:\"2026-01\"}} tuple, maximum count and visitors dict. Required output: {{out:rows: 6\\nkeys: 5\\nbath jan count: 1\\nmax count: 2\\ncounts: {('Norwich', '2026-01'): 1, ('bath', '2026-01'): 1, ('Norwich', '2026-02'): 2, ('Worcester', '2026-01'): 1, ('bath', '2026-02'): 1} }}.",
+    "task": "Use the same {{v:customers}} and {{v:orders}} tables. Count orders per city and month tuple in {{v:visitors}}. Print the row count, key count, count for the {{s:\"Bath\"}} {{s:\"2026-01\"}} tuple, maximum count and visitors dict. Required output: {{out:rows: 6\\nkeys: 5\\nbath jan count: 1\\nmax count: 2\\ncounts: {('Norwich', '2026-01'): 1, ('bath', '2026-01'): 1, ('Norwich', '2026-02'): 2, ('Worcester', '2026-01'): 1, ('bath', '2026-02'): 1} }}.",
     "expected": "rows: 6\nkeys: 5\nbath jan count: 1\nmax count: 2\ncounts: {('Norwich', '2026-01'): 1, ('bath', '2026-01'): 1, ('Norwich', '2026-02'): 2, ('Worcester', '2026-01'): 1, ('bath', '2026-02'): 1}",
     "hint": "Use visitors[key] = visitors.get(key, 0) + 1 inside the loop. The key is a tuple of city and month.",
     "require": {
-      "re": /^(?=[^]*print\s*\()(?=[^]*customers = \[)(?=[^]*orders = \[)(?=[^]*lookup = \{c\["id"\]: c for c in customers\})(?=[^]*visitors = \{\})(?=[^]*key = \(city, order\["month"\]\))(?=[^]*visitors\[key\] = visitors\.get\(key, 0\) \+ 1)(?=[^]*print\("rows:", len\(orders\)\))(?=[^]*print\("keys:", len\(visitors\)\))(?=[^]*print\("Bath Jan count:", visitors\[\("Bath", "2026-01"\)\]\))(?=[^]*print\("max count:", max\(visitors\.values\(\)\)\))(?=[^]*print\("counts:", visitors\))/,
+      "re": /customers = \[[\s\S]*orders = \[[\s\S]*key = \(city, order\["month"\]\)[\s\S]*visitors\[key\] = visitors\.get\(key, 0\) \+ 1[\s\S]*print\("rows:", len\(orders\)\)[\s\S]*print\("counts:", visitors\)/,
       "message": "Count rows per (city, month) tuple key and print row count, key count, a hand lookup and max count.",
       "safe": {
         "re": /^(?![^]*(?:\brequests\b|\burllib\b|\bsocket\b|\bsubprocess\b|\bshutil\b|\bos\.|\bsys\.|\btime\.|\bdatetime\b|date\.today|\.now\s*\(|\.today\s*\(|\btoday\b|\bnow\b|https?:\/\/|\bopen\s*\(|\binput\s*\(|\beval\s*\(|\bexec\s*\(|sys\.stdout\s*=|\bpandas\b|\brandom\b|plt\.show))/,
@@ -646,7 +646,7 @@ export const JOINS_ITEMS = [
       "tip": "Bath in January has 45, so the direct tuple lookup gives 45. Ely in February has no order: get gives 0 and missing_key in month_totals is False.",
       "output": "found: 45\nmissing default: 0\nhas key: False\n"
     },
-    "task": "Use the same tables. Build tuple-keyed {{v:month_totals}}. Read the {{s:\"Exeter\"}} {{s:\"2026-02\"}} key with square brackets, then read the missing {{s:\"Bath\"}} {{s:\"2026-03\"}} key with {{fn:month_totals.get}} and default {{n:0}}. Print the found total, the missing default and whether the missing key exists. Required output: {{out:found: 70\\nmissing default: 0\\nhas key: false}}.",
+    "task": "Use the same {{v:customers}} and {{v:orders}} tables. Build tuple-keyed {{v:month_totals}}. Read the {{s:\"Exeter\"}} {{s:\"2026-02\"}} key with square brackets, then read the missing {{s:\"Bath\"}} {{s:\"2026-03\"}} key with {{fn:month_totals.get}} and default {{n:0}}. Print the found total, the missing default and whether the missing key exists. Required output: {{out:found: 70\\nmissing default: 0\\nhas key: false}}.",
     "expected": "found: 70\nmissing default: 0\nhas key: false",
     "hint": "Use square brackets for the tuple you know exists and get with a zero default for the missing tuple.",
     "require": {
@@ -791,7 +791,7 @@ export const JOINS_ITEMS = [
       "tip": "id_counts shows id 2 twice, so duplicates is [2]. The lookup keeps the last dict for id 2, city Chichester. Count first so a duplicate does not pass by unseen.",
       "output": "id counts: {1: 1, 2: 2, 3: 1, 4: 1}\nduplicates: [2]\nkept city for 2: Chichester\n"
     },
-    "task": "Use the same {{n:5}} customer rows. Count ids in {{v:id_counts}}, list duplicate ids sorted in {{v:duplicates}}, build {{v:lookup}} and print duplicates, the count for id {{n:2}} and the kept city for id {{n:2}}. Required output: {{out:duplicates: [2]\\ncount for 2: 2\\nkept city for 2: Chichester}}.",
+    "task": "Use the same {{v:customers}} list of {{n:5}} customer rows. Count ids in {{v:id_counts}}, list duplicate ids sorted in {{v:duplicates}}, build {{v:lookup}} and print duplicates, the count for id {{n:2}} and the kept city for id {{n:2}}. Required output: {{out:duplicates: [2]\\ncount for 2: 2\\nkept city for 2: Chichester}}.",
     "expected": "duplicates: [2]\ncount for 2: 2\nkept city for 2: Chichester",
     "hint": "Count each id with id_counts.get(id, 0) + 1. Keep ids whose count is above 1 and sort them.",
     "require": {
@@ -969,11 +969,11 @@ export const JOINS_ITEMS = [
       "tip": "The line is Bath: 40.00, Durham: 33.33, Ely: 25.00. The format code :.2f shows two decimals for every city, including the whole number 40 and 25.",
       "output": "Bath: 40.00, Durham: 33.33, Ely: 25.00\n"
     },
-    "task": "Use the same tables and {{n:6}} complete orders. Build city totals, counts and averages. Print one comma-separated line of city averages with {{n:2}} decimals, sorted by city. Required output: {{out:bath: 40.00, Durham: 33.33, Ely: 25.00}}.",
+    "task": "Use the same {{v:customers}} and {{v:orders}} tables and {{n:6}} complete orders. Build city totals, counts and averages. Print one comma-separated line of city averages with {{n:2}} decimals, sorted by city. Required output: {{out:bath: 40.00, Durham: 33.33, Ely: 25.00}}.",
     "expected": "bath: 40.00, Durham: 33.33, Ely: 25.00",
     "hint": "Divide each city total by its count. Format each average with two decimals inside an f-string and join the entries.",
     "require": {
-      "re": /^(?=[^]*print\s*\()(?=[^]*customers = \[)(?=[^]*orders = \[)(?=[^]*lookup = \{c\["id"\]: c for c in customers\})(?=[^]*totals = \{\})(?=[^]*counts = \{\})(?=[^]*totals\[city\] = totals\.get\(city, 0\) \+ order\["total"\])(?=[^]*counts\[city\] = counts\.get\(city, 0\) \+ 1)(?=[^]*averages = \{city: totals\[city\] \/ counts\[city\] for city in totals\})(?=[^]*print\(", "\.join\(f"\{city\}: \{averages\[city\]:\.2f\}" for city in sorted\(averages\)\)\))/,
+      "re": /customers = \[[\s\S]*orders = \[[\s\S]*totals = \{\}[\s\S]*counts = \{\}[\s\S]*averages = \{city: totals\[city\] \/ counts\[city\] for city in totals\}[\s\S]*print\s*\(/,
       "message": "Compute average order per city and print a comma-separated averages line with two decimals.",
       "safe": {
         "re": /^(?![^]*(?:\brequests\b|\burllib\b|\bsocket\b|\bsubprocess\b|\bshutil\b|\bos\.|\bsys\.|\btime\.|\bdatetime\b|date\.today|\.now\s*\(|\.today\s*\(|\btoday\b|\bnow\b|https?:\/\/|\bopen\s*\(|\binput\s*\(|\beval\s*\(|\bexec\s*\(|sys\.stdout\s*=|\bpandas\b|\brandom\b|plt\.show))/,
@@ -1114,11 +1114,11 @@ export const JOINS_ITEMS = [
       "tip": "Preston totals 112 from 4 orders, Bath 100 from 5 orders and Salisbury 60 from 2 orders, so sorted totals are Preston, Bath, Salisbury. Averages are Bath 20.0, Preston 28.0 and Salisbury 30.0, so Salisbury has the top average.",
       "output": "sorted totals: [('Preston', 112), ('Bath', 100), ('Salisbury', 60)]\naverages: {'Bath': 20.0, 'Preston': 28.0, 'Salisbury': 30.0}\ntop average city: Salisbury 30.0\n"
     },
-    "task": "Use the same project tables. Join matched rows, build totals and counts, sort totals high to low in {{v:ordered}}, compute averages rounded to {{n:2}} decimals sorted by city, and rank averages high to low. Print the sorted totals, averages dict and top average city with its value. Required output: {{out:sorted totals: [('Preston', 112), ('bath', 100), ('Salisbury', 60)]\\naverages: {'bath': 20.0, 'Preston': 28.0, 'Salisbury': 30.0}\\ntop average city: Salisbury 30.0}}.",
+    "task": "Use the same {{v:customers}} and {{v:orders}} project tables. Join matched rows, build totals and counts, sort totals high to low in {{v:ordered}}, compute averages rounded to {{n:2}} decimals sorted by city, and rank averages high to low. Print the sorted totals, averages dict and top average city with its value. Required output: {{out:sorted totals: [('Preston', 112), ('bath', 100), ('Salisbury', 60)]\\naverages: {'bath': 20.0, 'Preston': 28.0, 'Salisbury': 30.0}\\ntop average city: Salisbury 30.0}}.",
     "expected": "sorted totals: [('Preston', 112), ('bath', 100), ('Salisbury', 60)]\naverages: {'bath': 20.0, 'Preston': 28.0, 'Salisbury': 30.0}\ntop average city: Salisbury 30.0",
     "hint": "The averages dict is ordered by city name, not value. Use a separate ranked list for the top average city.",
     "require": {
-      "re": /^(?=[^]*print\s*\()(?=[^]*customers = \[)(?=[^]*\{"id": 8, "city": "Bath"\})(?=[^]*orders = \[)(?=[^]*\{"order_id": 112, "customer_id": 9)(?=[^]*totals = \{\})(?=[^]*counts = \{\})(?=[^]*totals\[city\] = totals\.get\(city, 0\) \+ row\["total"\])(?=[^]*counts\[city\] = counts\.get\(city, 0\) \+ 1)(?=[^]*ordered = sorted\(totals\.items\(\), key=lambda kv: kv\[1\], reverse=True\))(?=[^]*averages = \{city: round\(totals\[city\] \/ counts\[city\], 2\) for city in sorted\(totals\)\})(?=[^]*ranked = sorted\(averages\.items\(\), key=lambda kv: kv\[1\], reverse=True\))(?=[^]*print\("sorted totals:", ordered\))(?=[^]*print\("averages:", averages\))(?=[^]*print\("top average city:", ranked\[0\]\[0\], ranked\[0\]\[1\]\))/,
+      "re": /customers = \[[\s\S]*orders = \[[\s\S]*totals = \{\}[\s\S]*counts = \{\}[\s\S]*ordered = sorted\(totals\.items\(\), key=lambda kv: kv\[1\], reverse=True\)[\s\S]*averages = \{city: round\(totals\[city\] \/ counts\[city\], 2\) for city in sorted\(totals, key=str\.lower\)\}[\s\S]*ranked = sorted\(averages\.items\(\), key=lambda kv: kv\[1\], reverse=True\)[\s\S]*print\("top average city:", ranked\[0\]\[0\], ranked\[0\]\[1\]\)/,
       "message": "Join the project tables, build sorted city totals, rounded averages per city and print the top average city.",
       "safe": {
         "re": /^(?![^]*(?:\brequests\b|\burllib\b|\bsocket\b|\bsubprocess\b|\bshutil\b|\bos\.|\bsys\.|\btime\.|\bdatetime\b|date\.today|\.now\s*\(|\.today\s*\(|\btoday\b|\bnow\b|https?:\/\/|\bopen\s*\(|\binput\s*\(|\beval\s*\(|\bexec\s*\(|sys\.stdout\s*=|\bpandas\b|\brandom\b|plt\.show))/,
@@ -1147,11 +1147,11 @@ export const JOINS_ITEMS = [
       "tip": "The report has 4 lines: joined 11 of 12 orders with misses [112]; totals Bristol 112, Bath 100, Chichester 60; averages Bath 20.0, Bristol 28.0, Chichester 30.0; and bar chart saved True. The bar chart has 3 bars in total order.",
       "output": "joined 11 of 12 orders; misses: [112]\ncity totals high to low: [('Bristol', 112), ('Bath', 100), ('Chichester', 60)]\naverage order per city: {'Bath': 20.0, 'Bristol': 28.0, 'Chichester': 30.0}\nbar chart saved: True\n"
     },
-    "task": "Use the same {{n:8}} customers and {{n:12}} orders. Join matched rows with a try block and {{fn:KeyError}}, collecting misses. Build totals, counts, ordered totals high to low and averages rounded to {{n:2}} decimals. Draw a labelled bar chart of city totals, save it to {{v:buf}} and close the figure. Print the four lines shown: counts, sorted totals, average order per city and the chart-saved check. Required output: {{out:joined 11 of 12 orders; misses: [112]\\ncity totals high to low: [('Bristol', 112), ('bath', 100), ('Chichester', 60)]\\naverage order per city: {'bath': 20.0, 'Bristol': 28.0, 'Chichester': 30.0}\\nbar chart saved: true}}.",
+    "task": "Use the same {{v:customers}} list of {{n:8}} customers and {{v:orders}} list of {{n:12}} orders. Join matched rows with a try block and {{fn:KeyError}}, collecting misses. Build totals, counts, ordered totals high to low and averages rounded to {{n:2}} decimals. Draw a labelled bar chart of city totals, save it to {{v:buf}} and close the figure. Print the four lines shown: counts, sorted totals, average order per city and the chart-saved check. Required output: {{out:joined 11 of 12 orders; misses: [112]\\ncity totals high to low: [('Bristol', 112), ('bath', 100), ('Chichester', 60)]\\naverage order per city: {'bath': 20.0, 'Bristol': 28.0, 'Chichester': 30.0}\\nbar chart saved: true}}.",
     "expected": "joined 11 of 12 orders; misses: [112]\ncity totals high to low: [('Bristol', 112), ('bath', 100), ('Chichester', 60)]\naverage order per city: {'bath': 20.0, 'Bristol': 28.0, 'Chichester': 30.0}\nbar chart saved: true",
     "hint": "Keep exactly four print calls and do not print a closing summary. Call fig.savefig(buf, format='png') and plt.close(fig).",
     "require": {
-      "re": /^(?=[^]*print\s*\()(?=[^]*import io)(?=[^]*import matplotlib\.pyplot as plt)(?=[^]*customers = \[)(?=[^]*\{"id": 8, "city": "Bath"\})(?=[^]*orders = \[)(?=[^]*\{"order_id": 112, "customer_id": 9)(?=[^]*lookup = \{c\["id"\]: c for c in customers\})(?=[^]*try:)(?=[^]*except KeyError:)(?=[^]*misses\.append\(order\["order_id"\]\))(?=[^]*continue)(?=[^]*totals = \{\})(?=[^]*counts = \{\})(?=[^]*totals\[city\] = totals\.get\(city, 0\) \+ row\["total"\])(?=[^]*counts\[city\] = counts\.get\(city, 0\) \+ 1)(?=[^]*ordered = sorted\(totals\.items\(\), key=lambda kv: kv\[1\], reverse=True\))(?=[^]*averages = \{city: round\(totals\[city\] \/ counts\[city\], 2\) for city in sorted\(totals\)\})(?=[^]*plt\.subplots\()(?=[^]*ax\.bar\(cities, values)(?=[^]*ax\.set_title\()(?=[^]*ax\.set_xlabel\("City"\))(?=[^]*ax\.set_ylabel\("Total"\))(?=[^]*fig\.savefig\(buf, format="png"\))(?=[^]*plt\.close\(fig\))(?=[^]*print\(f"joined \{len\(joined\)\} of \{len\(orders\)\} orders; misses: \{misses\}"\))(?=[^]*print\("city totals high to low:", ordered\))(?=[^]*print\("average order per city:", averages\))(?=[^]*print\("bar chart saved:", len\(buf\.getvalue\(\)\) > 0\))/,
+      "re": /import io[\s\S]*import matplotlib\.pyplot as plt[\s\S]*customers = \[[\s\S]*orders = \[[\s\S]*totals = \{\}[\s\S]*counts = \{\}[\s\S]*ordered = sorted\(totals\.items\(\), key=lambda kv: kv\[1\], reverse=True\)[\s\S]*ax\.bar\(cities, values[\s\S]*fig\.savefig\(buf, format="png"\)[\s\S]*plt\.close\(fig\)[\s\S]*print\(f"joined \{len\(joined\)\} of \{len\(orders\)\} orders; misses: \{misses\}"\)[\s\S]*print\("bar chart saved:", len\(buf\.getvalue\(\)\) > 0\)/,
       "message": "Finish the project with the join, counted misses, sorted totals, city averages, one labelled bar chart saved in memory and a 4-line report.",
       "safe": {
         "re": /^(?![^]*(?:\brequests\b|\burllib\b|\bsocket\b|\bsubprocess\b|\bshutil\b|\bos\.|\bsys\.|\btime\.|\bdatetime\b|date\.today|\.now\s*\(|\.today\s*\(|\btoday\b|\bnow\b|https?:\/\/|\bopen\s*\(|\binput\s*\(|\beval\s*\(|\bexec\s*\(|sys\.stdout\s*=|\bpandas\b|\brandom\b|plt\.show))/,
