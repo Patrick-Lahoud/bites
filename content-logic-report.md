@@ -263,3 +263,8 @@ Items below stay output-only because the current grader cannot check their logic
 | descent | 12 | Free-choice challenge: learner makes their own rows, intercept and two step sizes, then writes a summary line. | A choice of fixed rows, intercept, steps and summary. |
 | descent | 24 | Free-choice challenge: learner makes their own rows and picks a starting weight and intercept. | A choice of fixed rows, weight and intercept. |
 | descent | 29 | Free-choice lesson: learner sets their own best model and three new x values. | A choice of fixed model and x values. |
+| gradient | 1 | Free-choice lesson: learner picks their own five rising pairs and writes a short sentence. | A choice of fixed pairs and sentence. |
+| gradient | 6 | Free-choice challenge: learner makes their own rows, intercept, three weights and rate, then writes a summary line. | A choice of fixed rows, weights, rate and summary. |
+| gradient | 12 | Free-choice challenge: learner makes their own rows, start weights and rate, then writes a summary line. | A choice of fixed rows, weights, rate and summary. |
+| gradient | 24 | Free-choice challenge: learner makes their own rows and picks starting weights, intercept and rate. | A choice of fixed rows, weights, intercept and rate. |
+| gradient | 33 | Free-choice lesson: learner picks their own rows and rate, then writes a short sentence. | A choice of fixed rows, rate and sentence. |
