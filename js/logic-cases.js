@@ -56003,6 +56003,361 @@ export const LOGIC_CASES = {
    }
   ]
  },
+ "statistics:6": {
+  "cases": [
+   {
+    "set": {
+     "waits": [
+      2,
+      4,
+      6,
+      8,
+      40
+     ]
+    },
+    "expect": "by hand: 12.0\nnumpy: 12.0\npandas: 12.0\nfirst four mean: 5.0\n",
+    "label": "five waits with one long mean 12.0"
+   },
+   {
+    "set": {
+     "waits": [
+      5,
+      5,
+      10,
+      10,
+      70
+     ]
+    },
+    "expect": "by hand: 20.0\nnumpy: 20.0\npandas: 20.0\nfirst four mean: 7.5\n",
+    "label": "five waits mean 20.0"
+   }
+  ]
+ },
+ "statistics:11": {
+  "cases": [
+   {
+    "set": {
+     "labels": [
+      "oak",
+      "elm",
+      "oak",
+      "oak",
+      "elm"
+     ]
+    },
+    "expect": "mode: oak\ncount: 3\n",
+    "label": "oak is the most common label"
+   },
+   {
+    "set": {
+     "labels": [
+      "pea",
+      "corn",
+      "pea",
+      "bean",
+      "pea"
+     ]
+    },
+    "expect": "mode: pea\ncount: 3\n",
+    "label": "pea is the most common label"
+   }
+  ]
+ },
+ "statistics:12": {
+  "cases": [
+   {
+    "set": {
+     "tickets": [
+      10,
+      20,
+      30,
+      40,
+      50
+     ],
+     "times": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "zones": [
+      "a",
+      "b",
+      "a",
+      "c",
+      "a",
+      "b"
+     ]
+    },
+    "expect": "mean: 30.0\nmedian: 30\neven median: 5.0\nmode: a\ncount: 3\n",
+    "label": "tickets mean 30, times median 5.0 and zone a"
+   },
+   {
+    "set": {
+     "tickets": [
+      5,
+      5,
+      10,
+      20,
+      30
+     ],
+     "times": [
+      1,
+      2,
+      2,
+      9
+     ],
+     "zones": [
+      "red",
+      "blue",
+      "blue",
+      "green",
+      "blue",
+      "red"
+     ]
+    },
+    "expect": "mean: 14.0\nmedian: 10\neven median: 2.0\nmode: blue\ncount: 3\n",
+    "label": "tickets median 10, times median 2.0 and zone blue"
+   }
+  ]
+ },
+ "statistics:18": {
+  "cases": [
+   {
+    "set": {
+     "loads": [
+      2,
+      4,
+      6,
+      8,
+      10
+     ],
+     "calm": [
+      2,
+      6,
+      7,
+      8,
+      10
+     ]
+    },
+    "expect": "min: 2\nmax: 10\nrange: 8\nmean: 6.0\nvariance: 8.0\nstd: 2.83\nsame range: True\ncalm std: 2.65\n",
+    "label": "same range 8 with calm spread lower"
+   },
+   {
+    "set": {
+     "loads": [
+      0,
+      5,
+      10,
+      15,
+      20
+     ],
+     "calm": [
+      0,
+      8,
+      10,
+      12,
+      20
+     ]
+    },
+    "expect": "min: 0\nmax: 20\nrange: 20\nmean: 10.0\nvariance: 50.0\nstd: 7.07\nsame range: True\ncalm std: 6.45\n",
+    "label": "same range 20 with calm spread lower"
+   }
+  ]
+ },
+ "statistics:24": {
+  "cases": [
+   {
+    "set": {
+     "runs": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      30
+     ]
+    },
+    "expect": "var: 46.67\nstd: 6.83\nwithin one std: 5\nof: 6\nmin: 10\nq1: 11.25\nmedian: 12.5\nq3: 13.75\nmax: 30\ntrimmed mean: 12.5\n",
+    "label": "six runs with one high value"
+   },
+   {
+    "set": {
+     "runs": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      20
+     ]
+    },
+    "expect": "var: 28.89\nstd: 5.37\nwithin one std: 5\nof: 6\nmin: 4\nq1: 5.25\nmedian: 6.5\nq3: 7.75\nmax: 20\ntrimmed mean: 6.5\n",
+    "label": "six smaller runs with one high value"
+   }
+  ]
+ },
+ "statistics:29": {
+  "cases": [
+   {
+    "set": {
+     "group_x": [
+      2,
+      4,
+      6
+     ],
+     "group_y": [
+      1,
+      3,
+      10
+     ]
+    },
+    "expect": "x mean: 4.0 std: 1.63\ny mean: 4.67 std: 3.86\n",
+    "label": "three values per group"
+   },
+   {
+    "set": {
+     "group_x": [
+      1,
+      3,
+      5,
+      7
+     ],
+     "group_y": [
+      2,
+      2,
+      2,
+      10
+     ]
+    },
+    "expect": "x mean: 4.0 std: 2.24\ny mean: 4.0 std: 3.46\n",
+    "label": "four values per group"
+   }
+  ]
+ },
+ "statistics:30": {
+  "cases": [
+   {
+    "set": {
+     "delays": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      40
+     ]
+    },
+    "expect": "min: 4\nq1: 5.5\nmedian: 7.0\nq3: 8.5\nmax: 40\n[ q1 5.5 | median 7.0 | q3 8.5 ]\noutliers: [40]\nmean all: 11.29\nmean without: 6.5\nsaved delay-box.png\n",
+    "label": "delays around 6 with outlier 40"
+   },
+   {
+    "set": {
+     "delays": [
+      20,
+      22,
+      24,
+      26,
+      28,
+      30,
+      90
+     ]
+    },
+    "expect": "min: 20\nq1: 23.0\nmedian: 26.0\nq3: 29.0\nmax: 90\n[ q1 23.0 | median 26.0 | q3 29.0 ]\noutliers: [90]\nmean all: 34.29\nmean without: 25.0\nsaved delay-box.png\n",
+    "label": "delays around 25 with outlier 90"
+   }
+  ]
+ },
+ "statistics:35": {
+  "cases": [
+   {
+    "set": {
+     "team_a": [
+      10,
+      12,
+      14,
+      12,
+      12
+     ],
+     "team_b": [
+      4,
+      9,
+      14,
+      19,
+      24
+     ],
+     "quiz": [
+      12,
+      10,
+      8,
+      6,
+      4,
+      2
+     ]
+    },
+    "expect": "a mean: 12.0 std: 1.26\nb mean: 14.0 std: 7.07\nsteadier: a\ncorr: -1.0\ntrend: down\ncause: not proven\nsaved study-link.png\n",
+    "label": "team a steadier and quiz goes down with hours"
+   },
+   {
+    "set": {
+     "team_b": [
+      10,
+      10,
+      10,
+      10,
+      10
+     ],
+     "quiz": [
+      2,
+      4,
+      5,
+      4,
+      6,
+      7
+     ]
+    },
+    "expect": "a mean: 50.0 std: 1.26\nb mean: 10.0 std: 0.0\nsteadier: b\ncorr: 0.92\ntrend: up\ncause: not proven\nsaved study-link.png\n",
+    "label": "team b steadier and quiz rises with hours"
+   }
+  ]
+ },
+ "statistics:40": {
+  "cases": [
+   {
+    "set": {
+     "parcels": [
+      10,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      60
+     ]
+    },
+    "expect": "mean: 19.62\nmedian: 14.5\nstd: 15.4\nq1: 12.75\nq3: 16.25\niqr: 3.5\noutliers: [60]\ncorr: 0.68\nchoice: median and IQR\nsaved parcel-exit.png\n",
+    "label": "small parcels with one high value"
+   },
+   {
+    "set": {
+     "parcels": [
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+     ]
+    },
+    "expect": "mean: 23.5\nmedian: 23.5\nstd: 2.29\nq1: 21.75\nq3: 25.25\niqr: 3.5\noutliers: []\ncorr: 1.0\nchoice: mean and std\nsaved parcel-exit.png\n",
+    "label": "even parcels with no outlier"
+   }
+  ]
+ },
  "testing:31": {
   "cases": [
    {

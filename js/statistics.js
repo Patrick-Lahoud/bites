@@ -155,13 +155,13 @@ export const STATS_ITEMS = [
     "kind": "challenge",
     "title": "wait time means compared",
     "intro": "Pick your own waits and compare three ways to find the mean together with the mean of the first four.",
-    "task": "Pick five whole-number wait times you like and store them in {{v:df}} as the column {{s:\"wait\"}}, and also in {{v:arr}} with {{fn:np.array}}. Print the mean by hand with {{fn:sum}} and {{fn:len}}, the NumPy mean with {{fn:arr.mean}} and the pandas column mean, each after the labels {{s:\"by hand:\"}}, {{s:\"numpy:\"}} and {{s:\"pandas:\"}}. Then print the rounded mean of your first four values after {{s:\"first four mean:\"}} so the learner can see what one long wait hides.",
-    "expected": "",
+    "task": "Set {{v:waits}} = [{{n:4}}, {{n:9}}, {{n:6}}, {{n:11}}, {{n:30}}]. Store {{v:waits}} in {{v:df}} as the column {{s:\"wait\"}} and in {{v:arr}} with {{fn:np.array}}. Print the mean by hand with {{fn:sum}} and {{fn:len}} after {{s:\"by hand:\"}}, the NumPy mean with {{fn:arr.mean}} after {{s:\"numpy:\"}}, the pandas column mean after {{s:\"pandas:\"}}, then the mean of the first four values rounded to {{n:2}} places after {{s:\"first four mean:\"}}: {{out:by hand: 12.0\\nnumpy: 12.0\\npandas: 12.0\\nfirst four mean: 7.5}}.",
+    "expected": "by hand: 12.0\nnumpy: 12.0\npandas: 12.0\nfirst four mean: 7.5",
     "require": {
-      "re": /(?=[\s\S]*DataFrame\s*\()(?=[\s\S]*\bsum\s*\()(?=[\s\S]*\blen\s*\()(?=[\s\S]*\.mean\s*\()/,
-      "message": "Build the DataFrame, use sum and len for the by-hand mean, and .mean() for the NumPy and pandas means."
+      "re": /(?=[\s\S]*\bwaits\s*=\s*\[)(?=[\s\S]*DataFrame\s*\()(?=[\s\S]*np\.array\s*\(\s*waits\s*\))(?=[\s\S]*sum\s*\(\s*waits\s*\))(?=[\s\S]*len\s*\(\s*waits\s*\))(?=[\s\S]*arr\.mean\s*\(\s*\))(?=[\s\S]*df\s*\[\s*["']wait["']\s*\]\.mean\s*\(\s*\))(?=[\s\S]*round\s*\()(?=[\s\S]*print\s*\()/,
+      "message": "Build the DataFrame and array from waits, use sum and len, .mean() for both means, and round the first four mean."
     },
-    "open": true
+    "hint": "Set waits, build df and arr, then print sum(waits) / len(waits), arr.mean(), df[\"wait\"].mean() and the rounded mean of waits[:4]."
   },
   {
     "id": 7,
@@ -300,28 +300,27 @@ export const STATS_ITEMS = [
       "tip": "The mode works for words too. It tells you the most common category in the table.",
       "output": "mode: apricot\ncount: 3"
     },
-    "task": "Make {{v:df}} with a column of your own labels, with at least four values. Use {{fn:value_counts}} on that column and print the most common label and its count using {{fn:print}}. Choose your own labels.",
-    "expected": "",
+    "task": "Set {{v:labels}} = [{{s:\"apricot\"}}, {{s:\"nectarine\"}}, {{s:\"apricot\"}}, {{s:\"quince\"}}, {{s:\"apricot\"}}]. Make {{v:df}} with {{fn:pd.DataFrame}} and the column {{s:\"fruit\"}} holding {{v:labels}}. Use {{fn:value_counts}} on that column and print the most common label after {{s:\"mode:\"}} and its count after {{s:\"count:\"}}: {{out:mode: apricot\\ncount: 3}}.",
+    "expected": "mode: apricot\ncount: 3",
     "require": {
-      "re": /(?=[\s\S]*value_counts\s*\()(?=[\s\S]*print\s*\()/,
-      "message": "Use value_counts on the column and print the most common label and its count."
+      "re": /(?=[\s\S]*\blabels\s*=\s*\[)(?=[\s\S]*DataFrame\s*\()(?=[\s\S]*value_counts\s*\(\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Use value_counts on the fruit column and print the top label and count."
     },
-    "hint": "Make a table with your own labels, run value_counts on the column and print the first label and count.",
-    "intro": "Free choice. Pick your own labels for a table column and print the most common one.",
-    "open": true
+    "hint": "Set labels, make df with the fruit column, run value_counts, then print the top label and its count.",
+    "intro": "Free choice. Pick your own labels for a table column and print the most common one."
   },
   {
     "id": 12,
     "kind": "challenge",
     "title": "ticket medians and zone mode",
     "intro": "Pick your own tickets, times and zones to compare mean, median and the most common zone.",
-    "task": "Pick your own five ticket prices for {{v:tickets}} and print their mean and their sorted median after {{s:\"mean:\"}} and {{s:\"median:\"}}. Pick your own four times for {{v:times}} and print the even-count median after {{s:\"even median:\"}}. Make {{v:df}} with the column {{s:\"zone\"}} holding six zone names you choose, with one zone repeated most often. Print its most common zone and its count after {{s:\"mode:\"}} and {{s:\"count:\"}}.",
-    "expected": "",
+    "task": "Set {{v:tickets}} = [{{n:12}}, {{n:8}}, {{n:20}}, {{n:14}}, {{n:16}}], {{v:times}} = [{{n:5}}, {{n:9}}, {{n:11}}, {{n:15}}] and {{v:zones}} = [{{s:\"north\"}}, {{s:\"south\"}}, {{s:\"north\"}}, {{s:\"east\"}}, {{s:\"north\"}}, {{s:\"west\"}}]. Print the mean of {{v:tickets}} after {{s:\"mean:\"}} and its sorted median after {{s:\"median:\"}}, the sorted even-count median of {{v:times}} after {{s:\"even median:\"}}. Make {{v:df}} with the column {{s:\"zone\"}} holding {{v:zones}}, use {{fn:value_counts}} and print its most common zone after {{s:\"mode:\"}} and its count after {{s:\"count:\"}}: {{out:mean: 14.0\\nmedian: 14\\neven median: 10.0\\nmode: north\\ncount: 3}}.",
+    "expected": "mean: 14.0\nmedian: 14\neven median: 10.0\nmode: north\ncount: 3",
     "require": {
-      "re": /(?=[\s\S]*sorted\s*\()(?=[\s\S]*value_counts\s*\()(?=[\s\S]*DataFrame\s*\()/,
-      "message": "Use sorted() for both medians and value_counts() on a DataFrame column for the mode."
+      "re": /(?=[\s\S]*\btickets\s*=\s*\[)(?=[\s\S]*\btimes\s*=\s*\[)(?=[\s\S]*\bzones\s*=\s*\[)(?=[\s\S]*DataFrame\s*\()(?=[\s\S]*sorted\s*\()(?=[\s\S]*len\s*\()(?=[\s\S]*value_counts\s*\(\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Use sorted() for both medians, value_counts() for the mode and a DataFrame for the zones."
     },
-    "open": true
+    "hint": "Set tickets, times and zones, sort for both medians, make df, use value_counts, then print the mean, medians, mode and count."
   },
   {
     "id": 13,
@@ -473,13 +472,13 @@ export const STATS_ITEMS = [
     "kind": "challenge",
     "title": "loads spread versus calm spread",
     "intro": "Pick two sets of numbers with the same range but different spread and compare variance and standard deviation.",
-    "task": "Pick your own five numbers for {{v:loads}} and five numbers for {{v:calm}} with the same range but a different spread, both made with {{fn:np.array}}. Print the min, max, range and mean of {{v:loads}}, its variance from squared distances, and its standard deviation rounded to {{n:2}} decimals. Print whether both arrays have the same range, then print the calm standard deviation rounded to {{n:2}} decimals.",
-    "expected": "",
+    "task": "Set {{v:loads}} with {{fn:np.array}} from [{{n:10}}, {{n:12}}, {{n:14}}, {{n:16}}, {{n:20}}] and {{v:calm}} from [{{n:10}}, {{n:14}}, {{n:15}}, {{n:16}}, {{n:20}}]. Print the min, max, range and mean of {{v:loads}}, its variance from squared distances, and its standard deviation rounded to {{n:2}} decimals. Print whether both arrays have the same range, then print the calm standard deviation rounded to {{n:2}} decimals: {{out:min: 10\\nmax: 20\\nrange: 10\\nmean: 14.4\\nvariance: 11.84\\nstd: 3.44\\nsame range: true\\ncalm std: 3.22}}.",
+    "expected": "min: 10\nmax: 20\nrange: 10\nmean: 14.4\nvariance: 11.84\nstd: 3.44\nsame range: true\ncalm std: 3.22",
     "require": {
-      "re": /(?=[\s\S]*\.min\s*\()(?=[\s\S]*\.max\s*\()(?=[\s\S]*np\.sqrt\s*\()(?=[\s\S]*\.std\s*\()/,
-      "message": "Use min(), max(), squared distances with np.sqrt(), and .std() in this task."
+      "re": /(?=[\s\S]*\bloads\s*=\s*np\.array)(?=[\s\S]*\bcalm\s*=\s*np\.array)(?=[\s\S]*\.min\s*\(\s*\))(?=[\s\S]*\.max\s*\(\s*\))(?=[\s\S]*\*\*\s*2)(?=[\s\S]*np\.sqrt\s*\()(?=[\s\S]*\.std\s*\(\s*\))(?=[\s\S]*print\s*\()/,
+      "message": "Use min(), max(), squared distances with np.sqrt(), and .std()."
     },
-    "open": true
+    "hint": "Make loads and calm arrays, print min, max, range and mean of loads, compute variance from squared distances, take np.sqrt for std, compare the ranges, then print calm.std() rounded to two decimals."
   },
   {
     "id": 19,
@@ -631,13 +630,13 @@ export const STATS_ITEMS = [
     "kind": "challenge",
     "title": "run spread and trimmed mean",
     "intro": "Pick your own six run times and compare spread, five-number summary and a trimmed mean.",
-    "task": "Pick your own six whole-number run times and store them in {{v:df}} as the column {{s:\"run\"}} and in {{v:arr}} with {{fn:np.array}}. Print the rounded variance and standard deviation of {{v:arr}}, the count of values within one standard deviation of its mean and the total count. Print the five-number summary of the {{v:df}} column using {{fn:min}}, {{fn:quantile}} at {{n:0.25}}, the median, {{fn:quantile}} at {{n:0.75}} and {{fn:max}}. Then print the rounded mean of the middle four values after dropping the lowest and highest.",
-    "expected": "",
+    "task": "Set {{v:runs}} = [{{n:8}}, {{n:9}}, {{n:10}}, {{n:12}}, {{n:15}}, {{n:40}}]. Store {{v:runs}} in {{v:df}} as the column {{s:\"run\"}} and in {{v:arr}} with {{fn:np.array}}. Print the rounded variance and standard deviation of {{v:arr}} to {{n:2}} decimals, the count of values within one standard deviation of its mean and the total count. Print the five-number summary of the {{v:df}} column using {{fn:min}}, {{fn:quantile}} at {{n:0.25}}, the median, {{fn:quantile}} at {{n:0.75}} and {{fn:max}}, then the rounded mean of the middle four values after dropping the lowest and highest: {{out:var: 123.56\\nstd: 11.12\\nwithin one std: 5\\nof: 6\\nmin: 8\\nq1: 9.25\\nmedian: 11.0\\nq3: 14.25\\nmax: 40\\ntrimmed mean: 11.5}}.",
+    "expected": "var: 123.56\nstd: 11.12\nwithin one std: 5\nof: 6\nmin: 8\nq1: 9.25\nmedian: 11.0\nq3: 14.25\nmax: 40\ntrimmed mean: 11.5",
     "require": {
-      "re": /(?=[\s\S]*\.var\s*\()(?=[\s\S]*\.std\s*\()(?=[\s\S]*\.quantile\s*\()/,
+      "re": /(?=[\s\S]*\bruns\s*=\s*\[)(?=[\s\S]*DataFrame\s*\()(?=[\s\S]*np\.array\s*\(\s*runs\s*\))(?=[\s\S]*\.var\s*\(\s*\))(?=[\s\S]*\.std\s*\(\s*\))(?=[\s\S]*\.quantile\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Use .var(), .std() and .quantile() in this task."
     },
-    "open": true
+    "hint": "Make df and arr from runs, print arr.var() and arr.std() rounded to two decimals, count values within one std, print the five-number summary with col.quantile, then print the rounded mean of the middle four sorted runs."
   },
   {
     "id": 25,
@@ -776,27 +775,26 @@ export const STATS_ITEMS = [
       "tip": "Use the same columns and the same rounding for both rows, so the reader can compare them at a glance.",
       "output": "group   mean    std\nA       14.00   2.83\nB       14.40   6.47"
     },
-    "task": "Make two arrays called {{v:group_x}} and {{v:group_y}} of your own numbers, with the same number of values in each. Print each group mean and rounded standard deviation to {{n:2}} decimals on one line per group, using the labels {{s:\"mean:\"}} and {{s:\"std:\"}}.",
-    "expected": "",
-    "hint": "Use np.array for each group, then print each mean and its standard deviation rounded to two decimals with labels.",
+    "task": "Set {{v:group_x}} with {{fn:np.array}} from [{{n:10}}, {{n:12}}, {{n:14}}, {{n:16}}, {{n:18}}] and {{v:group_y}} from [{{n:5}}, {{n:12}}, {{n:14}}, {{n:16}}, {{n:25}}]. Print each group mean and standard deviation rounded to {{n:2}} decimals on one line per group, using the labels {{s:\"x mean:\"}}, {{s:\"y mean:\"}} and {{s:\"std:\"}}: {{out:x mean: 14.0 std: 2.83\\ny mean: 14.4 std: 6.47}}.",
+    "expected": "x mean: 14.0 std: 2.83\ny mean: 14.4 std: 6.47",
+    "hint": "Make both arrays with np.array, then print each mean and rounded std with round and the labels.",
     "require": {
-      "re": /(?=[\s\S]*\.mean\s*\()(?=[\s\S]*\.std\s*\()(?=[\s\S]*print\s*\()/,
+      "re": /(?=[\s\S]*\bgroup_x\s*=\s*np\.array)(?=[\s\S]*\bgroup_y\s*=\s*np\.array)(?=[\s\S]*\.mean\s*\(\s*\))(?=[\s\S]*\.std\s*\(\s*\))(?=[\s\S]*round\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Show the mean and std of both groups with print()."
-    },
-    "open": true
+    }
   },
   {
     "id": 30,
     "kind": "challenge",
     "title": "delay box and trimmed mean",
     "intro": "Pick seven delays with one clear outlier, then build a five-number summary, a box plot and a histogram.",
-    "task": "Pick your own seven whole-number delays, including one high value, and store them in {{v:delays}} with {{fn:np.array}}. Print the five-number summary, the bracketed box line, the outliers from the {{n:1.5}} times IQR rule, and the mean of all values and the mean without outliers rounded to {{n:2}} decimals. Draw a box plot and a histogram with {{n:5}} bins on two subplots, save it as {{s:\"delay-box.png\"}}, close it, and print the saved receipt.",
-    "expected": "",
+    "task": "Set {{v:delays}} with {{fn:np.array}} to [{{n:10}}, {{n:11}}, {{n:12}}, {{n:13}}, {{n:14}}, {{n:15}}, {{n:60}}]. Print the five-number summary with labels {{s:\"min:\"}}, {{s:\"q1:\"}}, {{s:\"median:\"}}, {{s:\"q3:\"}} and {{s:\"max:\"}}, the bracketed box line with {{fn:np.percentile}}, the outliers from the {{n:1.5}} times IQR rule, and the mean of all values and the mean without outliers rounded to {{n:2}} decimals. Draw a box plot and a histogram with {{n:5}} bins on two subplots, save it as {{s:\"delay-box.png\"}}, close it, and print the saved receipt: {{out:min: 10\\nq1: 11.5\\nmedian: 13.0\\nq3: 14.5\\nmax: 60\\n[ q1 11.5 | median 13.0 | q3 14.5 ]\\noutliers: [60]\\nmean all: 19.29\\nmean without: 12.5\\nsaved delay-box.png}}.",
+    "expected": "min: 10\nq1: 11.5\nmedian: 13.0\nq3: 14.5\nmax: 60\n[ q1 11.5 | median 13.0 | q3 14.5 ]\noutliers: [60]\nmean all: 19.29\nmean without: 12.5\nsaved delay-box.png",
     "require": {
-      "re": /(?=[\s\S]*1\.5)(?=[\s\S]*\.boxplot\s*\()(?=[\s\S]*\.hist\s*\()(?=[\s\S]*savefig\s*\()/,
+      "re": /(?=[\s\S]*\bdelays\s*=\s*np\.array)(?=[\s\S]*1\.5)(?=[\s\S]*np\.percentile\s*\()(?=[\s\S]*plt\.subplots\s*\()(?=[\s\S]*\.boxplot\s*\()(?=[\s\S]*\.hist\s*\()(?=[\s\S]*savefig\s*\(\s*["']delay-box\.png["']\s*\))(?=[\s\S]*plt\.close\s*\()(?=[\s\S]*print\s*\()/,
       "message": "Use the 1.5 * IQR rule, a box plot, a histogram and savefig() in this task."
     },
-    "open": true
+    "hint": "Set delays, find Q1 and Q3 with np.percentile, build the IQR fences, print the summary and box lines, outliers and both means, then draw boxplot and hist on subplots, save delay-box.png and close."
   },
   {
     "id": 31,
@@ -919,13 +917,13 @@ export const STATS_ITEMS = [
     "kind": "challenge",
     "title": "team spread and study link",
     "intro": "Pick two teams and a study table, compare spread and correlation, and save a scatter plot.",
-    "task": "Pick your own five scores for {{v:team_a}} and five scores for {{v:team_b}} with {{fn:np.array}}, so one team has a smaller standard deviation. Print each mean and rounded standard deviation to {{n:2}} decimals, then print the steadier team. Make {{v:df}} with your own six pairs of {{s:\"hours\"}} and {{s:\"quiz\"}} values. Find the correlation, draw a scatter of quiz against hours, save it as {{s:\"study-link.png\"}}, close it, then print the rounded correlation, the trend ({{s:\"up\"}} or {{s:\"down\"}}), the line {{s:\"cause: not proven\"}} and the saved receipt.",
-    "expected": "",
+    "task": "Set {{v:team_a}} with {{fn:np.array}} from [{{n:48}}, {{n:50}}, {{n:52}}, {{n:50}}, {{n:50}}], {{v:team_b}} from [{{n:35}}, {{n:45}}, {{n:50}}, {{n:55}}, {{n:65}}], {{v:hours}} = [{{n:1}}, {{n:2}}, {{n:3}}, {{n:4}}, {{n:5}}, {{n:6}}] and {{v:quiz}} = [{{n:2}}, {{n:4}}, {{n:6}}, {{n:8}}, {{n:10}}, {{n:12}}]. Print each team mean and rounded standard deviation to {{n:2}} decimals, then print the steadier team after {{s:\"steadier:\"}}. Make {{v:df}} with columns {{s:\"hours\"}} and {{s:\"quiz\"}}. Find the correlation, draw a scatter of {{s:\"quiz\"}} against {{s:\"hours\"}}, save it as {{s:\"study-link.png\"}}, close it, then print the rounded correlation, the trend ({{s:\"up\"}} or {{s:\"down\"}}), {{s:\"cause: not proven\"}} and the saved receipt: {{out:a mean: 50.0 std: 1.26\\nb mean: 50.0 std: 10.0\\nsteadier: a\\ncorr: 1.0\\ntrend: up\\ncause: not proven\\nsaved study-link.png}}.",
+    "expected": "a mean: 50.0 std: 1.26\nb mean: 50.0 std: 10.0\nsteadier: a\ncorr: 1.0\ntrend: up\ncause: not proven\nsaved study-link.png",
     "require": {
-      "re": /(?=[\s\S]*\.corr\s*\()(?=[\s\S]*scatter\s*\()(?=[\s\S]*savefig\s*\()/,
+      "re": /(?=[\s\S]*\bteam_a\s*=\s*np\.array)(?=[\s\S]*\bteam_b\s*=\s*np\.array)(?=[\s\S]*\bhours\s*=\s*\[)(?=[\s\S]*\bquiz\s*=\s*\[)(?=[\s\S]*DataFrame\s*\()(?=[\s\S]*\.mean\s*\(\s*\))(?=[\s\S]*\.std\s*\(\s*\))(?=[\s\S]*\.corr\s*\()(?=[\s\S]*scatter\s*\()(?=[\s\S]*savefig\s*\(\s*["']study-link\.png["']\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Use .corr(), plt.scatter() and plt.savefig() in this task."
     },
-    "open": true
+    "hint": "Make both team arrays and the study table, print each mean and rounded std, pick the smaller std, find corr, scatter quiz against hours, save study-link.png, then print the correlation, trend, cause line and receipt."
   },
   {
     "id": 36,
@@ -1048,12 +1046,12 @@ export const STATS_ITEMS = [
     "kind": "exit",
     "title": "parcel report and side choice",
     "intro": "One last program for the unit: pick your own parcel list, build a report, check outliers and choose a report side.",
-    "task": "Pick your own eight parcel values, including one high value, and make {{v:df}} with the columns {{s:\"day\"}} as {{n:1}} to {{n:8}} and {{s:\"parcel\"}} as your values. Set {{v:col}} to the parcel column and {{v:arr}} to a NumPy array of it. Find the quartiles with {{fn:col.quantile}}, the IQR, the outlier fences and outliers, and the correlation between day and parcel. Choose {{s:\"median and IQR\"}} when the gap between mean and median is above {{n:5}}, else choose {{s:\"mean and std\"}}. Draw a histogram of {{v:col}} with {{n:5}} bins, save it as {{s:\"parcel-exit.png\"}}, close it, and print the rounded mean, median, rounded standard deviation, lower quartile, upper quartile, IQR, outliers, rounded correlation, choice and saved receipt.",
-    "expected": "",
+    "task": "Set {{v:parcels}} = [{{n:10}}, {{n:12}}, {{n:14}}, {{n:16}}, {{n:18}}, {{n:20}}, {{n:22}}, {{n:80}}] and make {{v:df}} with the columns {{s:\"day\"}} ({{n:1}} to {{n:8}}) and {{s:\"parcel\"}} holding {{v:parcels}}. Set {{v:col}} to the parcel column and {{v:arr}} to a NumPy array of it. Find the quartiles with {{fn:col.quantile}}, the IQR, the outlier fences and outliers, and the correlation between day and parcel. Choose {{s:\"median and IQR\"}} when the absolute gap between mean and median is above {{n:5}}, else choose {{s:\"mean and std\"}}. Draw a histogram of {{v:col}} with {{n:5}} bins, save it as {{s:\"parcel-exit.png\"}}, close it, and print the rounded mean, median, rounded standard deviation, lower quartile, upper quartile, IQR, outliers, rounded correlation, choice and saved receipt: {{out:mean: 24.0\\nmedian: 17.0\\nstd: 21.49\\nq1: 13.5\\nq3: 20.5\\niqr: 7.0\\noutliers: [80]\\ncorr: 0.71\\nchoice: median and iqr\\nsaved parcel-exit.png}}.",
+    "expected": "mean: 24.0\nmedian: 17.0\nstd: 21.49\nq1: 13.5\nq3: 20.5\niqr: 7.0\noutliers: [80]\ncorr: 0.71\nchoice: median and iqr\nsaved parcel-exit.png",
     "require": {
-      "re": /(?=[\s\S]*\.corr\s*\()(?=[\s\S]*savefig\s*\()(?=[\s\S]*\.quantile\s*\()/,
+      "re": /(?=[\s\S]*\bparcels\s*=\s*\[)(?=[\s\S]*DataFrame\s*\()(?=[\s\S]*\bcol\s*=\s*df\s*\[\s*["']parcel["']\s*\])(?=[\s\S]*\.quantile\s*\()(?=[\s\S]*1\.5)(?=[\s\S]*\.corr\s*\()(?=[\s\S]*abs\s*\()(?=[\s\S]*hist\s*\()(?=[\s\S]*savefig\s*\(\s*["']parcel-exit\.png["']\s*\))(?=[\s\S]*print\s*\()/,
       "message": "Find the quartiles with .quantile(), the correlation with .corr() and save the histogram with savefig()."
     },
-    "open": true
+    "hint": "Set parcels and day, build the table, find quartiles, IQR fences and outliers, compute the correlation, choose based on abs(mean - median) > 5, draw and save the histogram, then print the report lines and receipt."
   }
 ];
