@@ -39096,6 +39096,154 @@ export const LOGIC_CASES = {
    }
   ]
  },
+ "projects:4": {
+  "cases": [
+   {
+    "set": {
+     "people": 5,
+     "total": 60
+    },
+    "expect": "5 people pay 12.00 each",
+    "label": "people = 5 and total = 60"
+   },
+   {
+    "set": {
+     "people": 3,
+     "total": 50
+    },
+    "expect": "3 people pay 16.67 each",
+    "label": "people = 3 and total = 50"
+   }
+  ]
+ },
+ "projects:5": {
+  "cases": [
+   {
+    "set": {
+     "bill": 100,
+     "rate": 0.13,
+     "people": 3
+    },
+    "expect": "total: 113.00\nrounded: 113\neach: 37.67",
+    "label": "bill = 100, rate = 0.13 and people = 3"
+   },
+   {
+    "set": {
+     "bill": 50,
+     "rate": 0.2,
+     "people": 4
+    },
+    "expect": "total: 60.00\nrounded: 60\neach: 15.0",
+    "label": "bill = 50, rate = 0.2 and people = 4"
+   }
+  ]
+ },
+ "projects:10": {
+  "cases": [
+   {
+    "set": {
+     "sentence": "pea pea corn pea bean corn"
+    },
+    "expect": "unique: 3\npea 3\ncorn 2\nbean 1",
+    "label": "sentence = \"pea pea corn pea bean corn\""
+   },
+   {
+    "set": {
+     "sentence": "mint mint mint dill dill sage"
+    },
+    "expect": "unique: 3\nmint 3\ndill 2\nsage 1",
+    "label": "sentence = \"mint mint mint dill dill sage\""
+   }
+  ]
+ },
+ "projects:20": {
+  "cases": [
+   {
+    "set": {
+     "moves": [
+      "north",
+      "north"
+     ]
+    },
+    "expect": "you enter garden\nyou enter tower\nyou found the bell",
+    "label": "moves = [\"north\", \"north\"]"
+   },
+   {
+    "set": {
+     "moves": [
+      "west",
+      "south"
+     ]
+    },
+    "expect": "no way\nno way\ntry again",
+    "label": "moves = [\"west\", \"south\"]"
+   }
+  ]
+ },
+ "projects:25": {
+  "cases": [
+   {
+    "set": {
+     "titles": [
+      "oak",
+      "ash",
+      "elm"
+     ],
+     "picked": "ash"
+    },
+    "expect": "ash out\nash already out\nash out again",
+    "label": "titles = [\"oak\", \"ash\", \"elm\"] and picked = \"ash\""
+   },
+   {
+    "set": {
+     "titles": [
+      "pea",
+      "corn",
+      "beet"
+     ],
+     "picked": "corn"
+    },
+    "expect": "corn out\ncorn already out\ncorn out again",
+    "label": "titles = [\"pea\", \"corn\", \"beet\"] and picked = \"corn\""
+   }
+  ]
+ },
+ "projects:30": {
+  "cases": [
+   {
+    "set": {
+     "bill": 100,
+     "rate": 0.2,
+     "items": [
+      "pea",
+      "mint"
+     ],
+     "extra": "dill",
+     "missing": "corn",
+     "sentence": "pea pea corn",
+     "word": "pea"
+    },
+    "expect": "total: 120.00\ncorn not found\nstall 3\nword: pea 2",
+    "label": "bill = 100, rate = 0.2, missing = corn and word = pea"
+   },
+   {
+    "set": {
+     "bill": 50,
+     "rate": 0.1,
+     "items": [
+      "oak",
+      "ash"
+     ],
+     "extra": "elm",
+     "missing": "fig",
+     "sentence": "beet leek leek leek",
+     "word": "leek"
+    },
+    "expect": "total: 55.00\nfig not found\nstall 3\nword: leek 3",
+    "label": "bill = 50, rate = 0.1, missing = fig and word = leek"
+   }
+  ]
+ },
  "projects10:8": {
   "cases": [
    {

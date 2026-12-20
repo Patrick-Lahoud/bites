@@ -86,32 +86,35 @@ export const PROJECTS_ITEMS = [
     },
     "lesson": {
       "lead": "The program is nearly done. One line tells the whole story.",
-      "steps": ["Write the words with gaps in an f-string.", "Put the count and the money in the gaps.", "Print it."],
+      "steps": [
+        "Write the words with gaps in an f-string.",
+        "Put the count and the money in the gaps.",
+        "Print it."
+      ],
       "code": "people = 4\neach = 11.0\ntotal = people * each\nprint(f\"{people} people pay {each:.2f} each\")\nprint(f\"that is {total:.2f} in all\")",
       "output": "4 people pay 11.00 each\nthat is 44.00 in all",
       "tip": "Read the line as a sentence. If it sounds odd, change the words around the gaps."
     },
-    "task": "Print one friendly line that tells how many people are paying and how much each pays, with the money shown to two decimals. Choose any group and any total. Example: {{out:4 people pay 11.00 each}}.",
-    "expected": "",
+    "task": "Set {{v:people}} = {{n:4}} and {{v:total}} = {{n:44}}. Set {{v:each}} = {{v:total}} / {{v:people}}. Print a friendly line that tells how many people are paying and how much each pays, with the money shown to two decimals.",
+    "expected": "4 people pay 11.00 each",
     "require": {
-      "re": /(?=[\s\S]*print\s*\(\s*f["'])(?=[\s\S]*:\s*\.2f)(?=[\s\S]*\bpeople\b)(?=[\s\S]*\bpay\b)(?=[\s\S]*\beach\b)/,
-      "message": "Print an f-string that names people, pay and each, and format the money with :.2f."
+      "re": /(?=[\s\S]*\bpeople\s*=\s*4\b)(?=[\s\S]*\btotal\s*=\s*44\b)(?=[\s\S]*\beach\s*=\s*total\s*\/\s*people)(?=[\s\S]*print\s*\(\s*f["'])(?=[\s\S]*:\s*\.2f)(?=[\s\S]*\bpeople\b)(?=[\s\S]*\bpay\b)(?=[\s\S]*\beach\b)/,
+      "message": "Set people, total and each, then print an f-string that names people, pay and each and formats the money with :.2f."
     },
-    "hint": "Make an f-string with a people variable and an each variable, format each with :.2f, then print the sentence.",
-    "open": true
+    "hint": "Set people, total and each, then print(f\"{people} people pay {each:.2f} each\")."
   },
   {
     "id": 5,
     "kind": "challenge",
     "title": "tip, total and rounded share",
     "intro": "Pick your own bill, tip rate and group size, then format the money.",
-    "task": "Pick your own {{v:bill}} amount, a tip {{v:rate}} and a number of people. Print the total with the tip added to two decimals after {{s:\"total\"}}, then print the total rounded to the nearest whole number with {{fn:round}} after {{s:\"rounded\"}}, then print each person's share to two decimals with {{fn:round}} after {{s:\"each\"}}. Use your own numbers.",
-    "expected": "",
+    "task": "Set {{v:bill}} = {{n:200}}, {{v:rate}} = {{n:0.15}}, and {{v:people}} = {{n:4}}. Print the total with the tip added, formatted to two decimals, after {{s:\"total:\"}}. Then print the total rounded to the nearest whole number with round after {{s:\"rounded:\"}}. Then print each person share rounded to two decimals with round after {{s:\"each:\"}}.",
+    "expected": "total: 230.00\nrounded: 230\neach: 57.5",
     "require": {
-      "re": /(?=[\s\S]*\.2f)(?=[\s\S]*round\s*\([^)]*\)[\s\S]*round\s*\()(?=[\s\S]*total)(?=[\s\S]*rounded)(?=[\s\S]*each)(?=[\s\S]*print\s*\()/,
-      "message": "Format money with :.2f, use round() for the total and the share, and print the total, rounded and each labels."
+      "re": /(?=[\s\S]*\bbill\s*=\s*200\b)(?=[\s\S]*\brate\s*=\s*0\.15\b)(?=[\s\S]*\bpeople\s*=\s*4\b)(?=[\s\S]*\.2f)(?=[\s\S]*round\s*\([^)]*\)[\s\S]*round\s*\()(?=[\s\S]*total:)(?=[\s\S]*rounded:)(?=[\s\S]*each:)(?=[\s\S]*print\s*\()/,
+      "message": "Set bill, rate and people, format the total with :.2f, and use round() for the total and the share."
     },
-    "open": true
+    "hint": "Compute total = bill + bill * rate, print it with :.2f, then print round(total) and round(total / people, 2)."
   },
   {
     "id": 6,
@@ -218,13 +221,13 @@ export const PROJECTS_ITEMS = [
     "kind": "challenge",
     "title": "soup words padded report",
     "intro": "Count the words in your own sentence and print a padded top three.",
-    "task": "Choose your own sentence of at least six words with some words repeated. Count the words with a dictionary. Print how many different words there are after {{s:\"unique\"}}, then print the top three words by count, one per line, with each word left-aligned in width {{n:9}} and its count right-aligned in width {{n:3}}. Use your own sentence.",
-    "expected": "",
+    "task": "Set {{v:sentence}} = {{s:\"soup soup kale soup leek kale soup leek kale beet\"}}. Count the words with a dictionary. Print how many different words there are after {{s:\"unique:\"}}, then print the top three words by count, one per line, with each word left-aligned in width {{n:9}} and its count right-aligned in width {{n:3}}.",
+    "expected": "unique: 4\nsoup 4\nkale 3\nleek 2",
     "require": {
-      "re": /(?=[\s\S]*\.split\s*\(\s*\))(?=[\s\S]*\.get\s*\()(?=[\s\S]*sorted\s*\([^)]*key\s*=)(?=[\s\S]*:\s*<\s*9)(?=[\s\S]*:\s*>\s*3)(?=[\s\S]*unique)(?=[\s\S]*print\s*\()/,
-      "message": "Split the text, count with .get(), sort the keys by count, print unique and pad with :<9 and :>3."
+      "re": /(?=[\s\S]*\bsentence\s*=\s*["'])(?=[\s\S]*\.split\s*\(\s*\))(?=[\s\S]*\.get\s*\()(?=[\s\S]*sorted\s*\([^\n]*key\s*=)(?=[\s\S]*:\s*<\s*9)(?=[\s\S]*:\s*>\s*3)(?=[\s\S]*unique:)(?=[\s\S]*print\s*\()/,
+      "message": "Set sentence, split it, count with .get(), sort the keys by count, print unique: and pad with :<9 and :>3."
     },
-    "open": true
+    "hint": "Split the sentence, count with .get(), print unique:, sort the keys by count, then print each with :<9 and :>3."
   },
   {
     "id": 11,
@@ -444,13 +447,13 @@ export const PROJECTS_ITEMS = [
     "kind": "challenge",
     "title": "play: tower of bells",
     "intro": "No new words. Build the room game and play with your own rooms, exits, moves and story lines.",
-    "task": "Build a room game with {{fn:Room}} and {{fn:move}}. Add at least three rooms with doors that lead to each other, put a bell in the last room, and let the player start in the first room. Loop over {{v:moves}}, print a line for each real move and a no-way line for a blocked door, then end with a win line or a try-again line. Choose your own rooms, exits, moves and story lines. Change {{v:moves}} and press Run to play again.",
-    "expected": "",
+    "task": "Set {{v:rooms}} = {\"hall\": {\"north\": \"garden\"}, \"garden\": {\"south\": \"hall\", \"north\": \"tower\"}, \"tower\": {\"south\": \"garden\"}}, {{v:moves}} = [{{s:\"north\"}}, {{s:\"west\"}}, {{s:\"north\"}}, {{s:\"south\"}}], and {{v:start}} = {{s:\"hall\"}}. Build a Room class that stores a name and its doors, and a move(room, exit_name) function that returns the room for a door or None when there is no door. Loop over {{v:moves}}: if the door exists, move and print {{s:\"you enter\"}} and the room name; if not, print {{s:\"no way\"}}. Put a bell in the last room {{s:\"tower\"}}. After the loop, print {{s:\"you found the bell\"}} if the player is in tower, else print {{s:\"try again\"}}.",
+    "expected": "you enter garden\nno way\nyou enter tower\nyou enter garden\ntry again",
     "require": {
-      "re": /(?=[\s\S]*class\s+Room)(?=[\s\S]*def\s+move\s*\(\s*room\s*,\s*exit_name\s*\))(?=[\s\S]*for\s+\w+\s+in\s+moves\s*:)(?=[\s\S]*\.doors)(?=[\s\S]*print\s*\()/,
-      "message": "Define Room and move, loop over moves, check the doors, and print each step and result."
+      "re": /(?=[\s\S]*class\s+Room)(?=[\s\S]*def\s+move\s*\(\s*room\s*,\s*exit_name\s*\))(?=[\s\S]*\brooms\s*=\s*\{)(?=[\s\S]*\bmoves\s*=\s*\[)(?=[\s\S]*\bstart\s*=\s*["']hall["'])(?=[\s\S]*for\s+\w+\s+in\s+moves\s*:)(?=[\s\S]*\.doors)(?=[\s\S]*you enter)(?=[\s\S]*no way)(?=[\s\S]*you found the bell)(?=[\s\S]*try again)(?=[\s\S]*print\s*\()/,
+      "message": "Define Room and move, set rooms, moves and start, loop over moves, check the doors, and print each step and result."
     },
-    "open": true
+    "hint": "Build Room and move from the rooms dictionary, start in start, loop over moves, print you enter or no way, then print the bell line or try again."
   },
   {
     "id": 21,
@@ -557,13 +560,13 @@ export const PROJECTS_ITEMS = [
     "kind": "challenge",
     "title": "library loans and returns",
     "intro": "No new words. Lend your own books, catch a double loan and return one.",
-    "task": "Make a {{fn:Library}} with three book titles of your choice. Borrow one title and print a line with the title and {{s:\"out\"}}. Try to borrow the same title again inside try and except {{fn:ValueError}} and print the title with {{s:\"already out\"}}. Give the title back with {{fn:give_back}}, borrow it again, and print the title with {{s:\"out again\"}}. Pick your own titles.",
-    "expected": "",
+    "task": "Set {{v:titles}} = [{{s:\"moss\"}}, {{s:\"fern\"}}, {{s:\"reed\"}}] and {{v:picked}} = {{s:\"moss\"}}. Make a Library with the three titles. Borrow {{v:picked}} and print {{v:picked}} with {{s:\"out\"}}. Try to borrow the same title again inside try and except ValueError and print {{v:picked}} with {{s:\"already out\"}}. Give the title back with give_back, borrow it again, and print {{v:picked}} with {{s:\"out again\"}}.",
+    "expected": "moss out\nmoss already out\nmoss out again",
     "require": {
-      "re": /(?=[\s\S]*class\s+Library\s*:)(?=[\s\S]*def\s+borrow\s*\(\s*self\s*,\s*\w+\s*\))(?=[\s\S]*def\s+give_back\s*\(\s*self\s*,\s*\w+\s*\))(?=[\s\S]*raise\s+ValueError)(?=[\s\S]*except\s+ValueError)(?=[\s\S]*already out)(?=[\s\S]*out again)(?=[\s\S]*print\s*\()/,
+      "re": /(?=[\s\S]*\btitles\s*=\s*\[)(?=[\s\S]*\bpicked\s*=\s*["']moss["'])(?=[\s\S]*class\s+Library\s*:)(?=[\s\S]*def\s+borrow\s*\(\s*self\s*,\s*\w+\s*\))(?=[\s\S]*def\s+give_back\s*\(\s*self\s*,\s*\w+\s*\))(?=[\s\S]*raise\s+ValueError)(?=[\s\S]*except\s+ValueError)(?=[\s\S]*already out)(?=[\s\S]*out again)(?=[\s\S]*print\s*\()/,
       "message": "Build Library with borrow and give_back, raise ValueError when a title is already out, catch it with try/except, and print already out and out again."
     },
-    "open": true
+    "hint": "Build Library with borrow and give_back, raise ValueError when a title is already out, catch it with try/except, and print the three lines."
   },
   {
     "id": 26,
@@ -670,12 +673,12 @@ export const PROJECTS_ITEMS = [
     "kind": "exit",
     "title": "market stall end of day",
     "intro": "No new words. Mix a tip, a Pantry report and a word count with your own data.",
-    "task": "Build a market stall checkout. Pick your own bill and tip percent and print the total to two decimals after {{s:\"total\"}}. Build a {{fn:Pantry}} with {{fn:add}}, {{fn:take}} and {{fn:count}} methods: pick two starting items of your own, add one more, then call {{fn:take}} with a missing item inside try and except {{fn:ValueError}}. Have {{fn:take}} raise {{fn:ValueError}} with the name and {{s:\" not found\"}} when the name is missing. Print the error message, then print the word stall and the pantry count. Finally choose your own short sentence and count its words with a dictionary using {{fn:get}}; print a label, a word you choose from the sentence, and its count. Use your own values and words.",
-    "expected": "",
+    "task": "Set {{v:bill}} = {{n:200}}, {{v:rate}} = {{n:0.1}}, {{v:items}} = [{{s:\"leek\"}}, {{s:\"beet\"}}], {{v:extra}} = {{s:\"kale\"}}, {{v:missing}} = {{s:\"plum\"}}, {{v:sentence}} = {{s:\"soup soup kale leek\"}}, and {{v:word}} = {{s:\"soup\"}}. Print the bill with the tip added, to two decimals, after {{s:\"total:\"}}. Build a Pantry with {{v:items}}, call add with {{v:extra}}, then call take with {{v:missing}} inside try and except ValueError. Have take raise ValueError with the missing name and {{s:\" not found\"}} when the name is missing. Print the error message, then print {{s:\"stall\"}} and the pantry count. Count the words in {{v:sentence}} with a dictionary using get; print {{s:\"word:\"}}, {{v:word}}, and its count.",
+    "expected": "total: 220.00\nplum not found\nstall 3\nword: soup 2",
     "require": {
-      "re": /(?=[\s\S]*class\s+Pantry\s*:)(?=[\s\S]*def\s+add\s*\(\s*self\s*,\s*\w+\s*\))(?=[\s\S]*def\s+take\s*\(\s*self\s*,\s*\w+\s*\))(?=[\s\S]*def\s+count\s*\(\s*self\s*\))(?=[\s\S]*raise\s+ValueError\s*\([^)]*not found)(?=[\s\S]*except\s+ValueError)(?=[\s\S]*\.get\s*\(\s*\w+\s*,\s*0\s*\)\s*\+\s*1)(?=[\s\S]*:\s*\.2f)(?=[\s\S]*print\s*\()/,
-      "message": "Combine a tip with :.2f, a Pantry with add, take, count and raise ValueError(\"... not found\"), try/except, and a word count with .get()."
+      "re": /(?=[\s\S]*\bbill\s*=\s*200\b)(?=[\s\S]*\brate\s*=\s*0\.1\b)(?=[\s\S]*\bitems\s*=\s*\[)(?=[\s\S]*\bextra\s*=\s*["']kale["'])(?=[\s\S]*\bmissing\s*=\s*["']plum["'])(?=[\s\S]*\bsentence\s*=\s*["'])(?=[\s\S]*\bword\s*=\s*["']soup["'])(?=[\s\S]*class\s+Pantry\s*:)(?=[\s\S]*def\s+add\s*\(\s*self\s*,\s*\w+\s*\))(?=[\s\S]*def\s+take\s*\(\s*self\s*,\s*\w+\s*\))(?=[\s\S]*def\s+count\s*\(\s*self\s*\))(?=[\s\S]*raise\s+ValueError\s*\([^)]*not found)(?=[\s\S]*except\s+ValueError)(?=[\s\S]*\.get\s*\(\s*\w+\s*,\s*0\s*\)\s*\+\s*1)(?=[\s\S]*:\s*\.2f)(?=[\s\S]*total:)(?=[\s\S]*stall)(?=[\s\S]*word:)(?=[\s\S]*print\s*\()/,
+      "message": "Combine a tip with :.2f, a Pantry with add, take, count and raise ValueError, try/except, and a word count with .get()."
     },
-    "open": true
+    "hint": "Combine a tip with :.2f, a Pantry with add, take, count and raise ValueError, try/except, and a word count with .get()."
   }
 ];
