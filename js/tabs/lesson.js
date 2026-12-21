@@ -1,15 +1,15 @@
 // Lesson slides and the challenge editor. Loaded only when a lesson opens.
 
-import { preload, isPythonReady, runPython } from "../python.js?v=217";
-import { renderQuestion } from "../question.js?v=217";
-import { sameOutput, gradeOutput, isOpenTask, firstLogicFailure, logicFailText, logicFailCompare } from "../grader.js?v=217";
-import { LOGIC_CASES } from "../logic-cases.js?v=217";
-import { playSound, primeSound } from "../sound.js?v=217";
-import { tourAction } from "../tour.js?v=217";
-import { syncMyWeeklyXp } from "../weekly-sync.js?v=217";
-import { cleanActivity } from "../weekly.js?v=217";
-import { burst, reduceMotion, CHALLENGE_PAPER } from "../motion.js?v=217";
-import { CATEGORIES, loadCategory, logicCasesFor } from "../course-meta.js?v=217";
+import { preload, isPythonReady, runPython } from "../python.js?v=218";
+import { renderQuestion } from "../question.js?v=218";
+import { sameOutput, gradeOutput, isOpenTask, firstLogicFailure, logicFailText, logicFailCompare } from "../grader.js?v=218";
+import { LOGIC_CASES } from "../logic-cases.js?v=218";
+import { playSound, primeSound } from "../sound.js?v=218";
+import { tourAction } from "../tour.js?v=218";
+import { syncMyWeeklyXp } from "../weekly-sync.js?v=218";
+import { cleanActivity } from "../weekly.js?v=218";
+import { burst, reduceMotion, CHALLENGE_PAPER } from "../motion.js?v=218";
+import { CATEGORIES, loadCategory, logicCasesFor } from "../course-meta.js?v=218";
 import {
   view,
   state,
@@ -36,7 +36,7 @@ import {
   openDrawer,
   closeDrawer,
   trapModal
-} from "../app.js?v=217";
+} from "../app.js?v=218";
 
 let alive = false;
 let activeCat = null;

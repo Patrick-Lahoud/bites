@@ -1,11 +1,9 @@
 // First-party traffic measurement. Sends one row per page view or key action
 // to Supabase. No cookies, no IP, no email, no user id. Fire-and-forget: a slow
-// or missing network never blocks or breaks the app. This module is loaded
-// only after the visitor allows visit counts (js/consent.js). Do Not Track is
-// respected as an automatic no.
+// or missing network never blocks or breaks the app. There is no permission
+// popup: visits are counted for every visitor.
 
-import { SUPABASE } from "./config.js?v=217";
-import { analyticsAllowed } from "./consent.js?v=217";
+import { SUPABASE } from "./config.js?v=218";
 
 const SESSION_KEY = "bytelette.analytics.sid.v1";
 const TIMEOUT = 2500;
@@ -104,7 +102,6 @@ function utm() {
 }
 
 function send(table, row) {
-  if (!analyticsAllowed()) return;
   try {
     const controller = typeof AbortController === "function" ? new AbortController() : null;
     const timer = controller ? setTimeout(() => controller.abort(), TIMEOUT) : 0;
@@ -132,7 +129,6 @@ function send(table, row) {
 
 export function trackPageView() {
   try {
-    if (!analyticsAllowed()) return;
     const { utm_source, utm_campaign } = utm();
     send("visits", {
       path: currentPath(),
@@ -149,7 +145,6 @@ export function trackPageView() {
 
 export function trackEvent(eventName, extra = {}) {
   try {
-    if (!analyticsAllowed()) return;
     if (!EVENTS.has(eventName)) return;
     send("click_events", {
       event_name: eventName,
