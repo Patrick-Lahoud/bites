@@ -1,0 +1,5 @@
+# Bytelette: all search crawlers may index the whole site.
+User-agent: *
+Allow: /
+
+Sitemap: https://patrick-lahoud.github.io/bites/sitemap.xml

@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bytelette · Edu explainers · Review</title>
+  <meta name="description" content="Bytelette edu explainer videos 01 and 02, remade in the 20 Dec quiz-video style: for loop and string slice. Review page for Patrick." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317120e'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23f6ac3c'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Bytelette review page">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-word">Bytelette</span>
+      <span class="brand-sep" aria-hidden="true">/</span>
+      <span class="brand-sub">review</span>
+    </a>
+    <nav class="topnav" aria-label="Page sections">
+      <a href="#video-01">01 · For loop</a>
+      <a href="#video-02">02 · String slice</a>
+      <a href="#style">Style match</a>
+      <a href="#changes">What changed</a>
+      <a href="#open">Not checked</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="kicker">Edu explainers · Series 01 · Re-edit 20 Dec 2026</p>
+      <h1>Two edu videos, remade in the 20 Dec quiz style.</h1>
+      <p class="lede">
+        Patrick saw the first two explainers and did not like them. Both are
+        remade to match the 20 Dec 2026 Bytelette quiz video: the same voice,
+        the same warm dark look, the same amber type and highlights, the same
+        kind of motion and pacing. The topics and the real Python output are
+        unchanged. <strong>Nothing has been posted.</strong>
+      </p>
+      <dl class="meta-strip">
+        <div><dt>Videos</dt><dd>2 (for loop, string slice)</dd></div>
+        <div><dt>Lengths</dt><dd>35.9 s &middot; 37.5 s</dd></div>
+        <div><dt>Format</dt><dd>1440&times;2560 &middot; 30 fps &middot; H.264 + AAC</dd></div>
+        <div><dt>Truth</dt><dd>python3 3.12.3, real run</dd></div>
+      </dl>
+    </section>
+
+    <!-- ===================================================== 01 FOR LOOP -->
+    <section class="video-block" id="video-01">
+      <div class="video-head">
+        <span class="num">01</span>
+        <div>
+          <p class="kicker">Python basics &middot; For loops</p>
+          <h2>How does a for loop run?</h2>
+        </div>
+        <ul class="chips">
+          <li>10 shots</li>
+          <li>35.9 s</li>
+          <li>Voice: 20 Dec quiz settings</li>
+          <li>No logo, no ad</li>
+        </ul>
+      </div>
+
+      <div class="video-grid">
+        <div class="player-col">
+          <div class="player-frame">
+            <video controls playsinline preload="metadata"
+                   poster="assets/cover-for-loop.jpg"
+                   width="1440" height="2560">
+              <source src="assets/bytelette-edu-01-for-loop.mp4" type="video/mp4" />
+              Your browser cannot play this MP4. <a href="assets/bytelette-edu-01-for-loop.mp4">Download it instead.</a>
+            </video>
+          </div>
+          <p class="player-note">Sound on: voice only, the same voice and settings as the 20 Dec quiz video. No music, no sound effects.</p>
+          <div class="dl-row">
+            <a class="btn" href="assets/bytelette-edu-01-for-loop.mp4" download>MP4 &middot; 1440&times;2560</a>
+            <a class="btn ghost" href="assets/cover-for-loop.jpg" download>Cover JPG</a>
+            <a class="btn ghost" href="assets/voiceover-for-loop.mp3" download>Voiceover MP3</a>
+          </div>
+        </div>
+
+        <div class="info-col">
+          <h3>The idea</h3>
+          <p>
+            A <code>for</code> loop takes a list and gives the loop body one
+            item at a time. Here the list is three snacks. Each turn: take an
+            item, run the indented <code>print</code>, go back to the top. When
+            the list runs out, the loop ends. The three tiles keep the current
+            <code>snack</code> on screen, and the output builds up one line at
+            a time, exactly as Python prints it.
+          </p>
+
+          <h3>Code shown in the video</h3>
+<pre class="code-block"><code>snacks = ["mash", "roast", "bake"]
+
+for snack in snacks:
+    print(snack)</code></pre>
+
+          <h3>Real output <span class="tag tag-ok">python3 3.12.3</span></h3>
+<pre class="out-block"><code>mash
+roast
+bake</code></pre>
+          <p class="fine">
+            Captured stdout: <code>mash\nroast\nbake\n</code>. Read from the actual
+            run of <code>examples/for_loop.py</code>; the video reads its code and
+            output strings from that captured run.
+          </p>
+          <ul class="truth-list">
+            <li>Loop ran <strong>3</strong> times, once per item.</li>
+            <li>Items traced in order: <code>"mash"</code>, <code>"roast"</code>, <code>"bake"</code>.</li>
+            <li>On-screen output matches stdout line for line.</li>
+          </ul>
+
+          <details class="beats">
+            <summary>Shot list &middot; 10 shots, hard cuts</summary>
+            <table>
+              <thead><tr><th>Time</th><th>Shot</th><th>Voice line (starts 0.40 s into each shot)</th></tr></thead>
+              <tbody>
+                <tr><td>0.00&ndash;3.83</td><td>Hook: giant amber <code>3</code>; three output cards snap in</td><td>&ldquo;Three snacks. One loop. Three prints.&rdquo;</td></tr>
+                <tr><td>3.83&ndash;7.07</td><td>Loop line: <code>for snack in snacks:</code> underlined; <code>mash</code> tile selected</td><td>&ldquo;A for loop takes one item at a time.&rdquo;</td></tr>
+                <tr><td>7.07&ndash;10.67</td><td>Turn 1: highlight box lands on <code>snack</code> in <code>print(snack)</code></td><td>&ldquo;First, snack gets the first item, mash.&rdquo;</td></tr>
+                <tr><td>10.67&ndash;13.83</td><td><code>print(snack)</code> underlined; <code>&rsaquo; mash</code> pops in</td><td>&ldquo;Then print runs, and mash appears.&rdquo;</td></tr>
+                <tr><td>13.83&ndash;17.37</td><td>Back to the top: loop line underlined, selection slides mash &rarr; roast, <code>&rsaquo; roast</code> pops in</td><td>&ldquo;Then it goes back to the top, and takes roast.&rdquo;</td></tr>
+                <tr><td>17.37&ndash;20.50</td><td>Same for bake: selection slides roast &rarr; bake, <code>&rsaquo; bake</code> pops in</td><td>&ldquo;The same steps run once more for bake.&rdquo;</td></tr>
+                <tr><td>20.50&ndash;23.53</td><td>The end: giant amber <code>0</code>, &ldquo;items left&rdquo;, checked tiles</td><td>&ldquo;After the last item, the loop ends.&rdquo;</td></tr>
+                <tr><td>23.53&ndash;27.03</td><td>Tally: rows <code>&rsaquo; mash</code>, <code>&rsaquo; roast</code>, <code>&rsaquo; bake</code> with turns 1&ndash;3</td><td>&ldquo;Three items, three turns, three prints.&rdquo;</td></tr>
+                <tr><td>27.03&ndash;30.13</td><td>Run it: full code card, <code>$ python3 snacks.py</code>, the three outputs</td><td>&ldquo;Run it, and Python prints all three.&rdquo;</td></tr>
+                <tr><td>30.13&ndash;35.93</td><td>Final card: full code + real output; held 2.20 s after the voice ends. No logo, no URL.</td><td>&ldquo;That is a for loop. One small bite of Python, from Byte-let.&rdquo;</td></tr>
+              </tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== 02 STRING SLICE -->
+    <section class="video-block" id="video-02">
+      <div class="video-head">
+        <span class="num">02</span>
+        <div>
+          <p class="kicker">Python basics &middot; String slices</p>
+          <h2>Where does a slice stop?</h2>
+        </div>
+        <ul class="chips">
+          <li>9 shots</li>
+          <li>37.5 s</li>
+          <li>Voice: 20 Dec quiz settings</li>
+          <li>No logo, no ad</li>
+        </ul>
+      </div>
+
+      <div class="video-grid">
+        <div class="player-col">
+          <div class="player-frame">
+            <video controls playsinline preload="metadata"
+                   poster="assets/cover-string-slice.jpg"
+                   width="1440" height="2560">
+              <source src="assets/bytelette-edu-02-string-slice.mp4" type="video/mp4" />
+              Your browser cannot play this MP4. <a href="assets/bytelette-edu-02-string-slice.mp4">Download it instead.</a>
+            </video>
+          </div>
+          <p class="player-note">Sound on: voice only, the same voice and settings as the 20 Dec quiz video. No music, no sound effects.</p>
+          <div class="dl-row">
+            <a class="btn" href="assets/bytelette-edu-02-string-slice.mp4" download>MP4 &middot; 1440&times;2560</a>
+            <a class="btn ghost" href="assets/cover-string-slice.jpg" download>Cover JPG</a>
+            <a class="btn ghost" href="assets/voiceover-string-slice.mp3" download>Voiceover MP3</a>
+          </div>
+        </div>
+
+        <div class="info-col">
+          <h3>The idea</h3>
+          <p>
+            A string is letters in a row, and each letter has an index starting
+            at 0. In a slice <code>word[start:stop]</code>, the start index is
+            included and the stop index is not. So <code>word[1:4]</code> takes
+            indices 1, 2 and 3 (<code>ota</code>). Leave the stop out and Python
+            runs to the end: <code>word[4:]</code> gives <code>to</code>. The
+            six tiles show the letters and their indices; the amber highlight
+            marks the letters a slice keeps, and the stop bar marks the letter
+            it leaves out.
+          </p>
+
+          <h3>Code shown in the video</h3>
+<pre class="code-block"><code>word = "potato"
+print(word[1:4])
+print(word[4:])</code></pre>
+
+          <h3>Real output <span class="tag tag-ok">python3 3.12.3</span></h3>
+<pre class="out-block"><code>ota
+to</code></pre>
+          <p class="fine">
+            Captured stdout: <code>ota\nto\n</code>. Read from the actual run of
+            <code>examples/string_slice.py</code>; the video reads its code and
+            output strings from that captured run.
+          </p>
+          <ul class="truth-list">
+            <li>Word: <code>"potato"</code> &rarr; indices 0&ndash;5: <code>p o t a t o</code>.</li>
+            <li><code>word[1:4]</code> = <code>"ota"</code> (indices 1, 2, 3). Index 4 is not included.</li>
+            <li><code>word[4:]</code> = <code>"to"</code> (indices 4, 5).</li>
+          </ul>
+
+          <details class="beats">
+            <summary>Shot list &middot; 9 shots, hard cuts</summary>
+            <table>
+              <thead><tr><th>Time</th><th>Shot</th><th>Voice line (starts 0.40 s into each shot)</th></tr></thead>
+              <tbody>
+                <tr><td>0.00&ndash;4.23</td><td>Hook: giant amber <code>1:4</code>; six letter tiles rise in</td><td>&ldquo;Start at one, stop at four. Which letters come out?&rdquo;</td></tr>
+                <tr><td>4.23&ndash;7.70</td><td>Index: title <code>index</code>; selection box steps across tiles 0 &rarr; 5</td><td>&ldquo;Each letter has an index, counting from zero.&rdquo;</td></tr>
+                <tr><td>7.70&ndash;11.30</td><td>Start number: highlight lands on <code>1</code>; <code>start = 1</code> tag on tile 1</td><td>&ldquo;The first number is where the slice starts: one.&rdquo;</td></tr>
+                <tr><td>11.30&ndash;15.67</td><td>Stop number: highlight slides <code>1</code> &rarr; <code>4</code>; tiles 1&ndash;3 light up; stop bar and <code>stop = 4</code> on tile 4</td><td>&ldquo;The second number is where it stops. Four is not included.&rdquo;</td></tr>
+                <tr><td>15.67&ndash;20.30</td><td>Result: highlight sweeps tiles 1&ndash;3, giant amber <code>ota</code> pops in</td><td>&ldquo;It gives letters one, two and three: o, t, a.&rdquo;</td></tr>
+                <tr><td>20.30&ndash;24.10</td><td>No stop number: highlight on <code>4</code>; tiles 4&ndash;5 light up; <code>stop = end</code></td><td>&ldquo;Leave the stop out, and Python runs to the end.&rdquo;</td></tr>
+                <tr><td>24.10&ndash;27.47</td><td>Result: giant amber <code>to</code> pops in; tiles 4&ndash;5 highlighted</td><td>&ldquo;Letters four and five: t, o.&rdquo;</td></tr>
+                <tr><td>27.47&ndash;31.63</td><td>Run it: full code card, <code>$ python3 slice.py</code>, <code>ota</code> then <code>to</code></td><td>&ldquo;Run it. Python prints o t a, then t o.&rdquo;</td></tr>
+                <tr><td>31.63&ndash;37.53</td><td>Final card: full code + real output; held 1.70 s after the voice ends. No logo, no URL.</td><td>&ldquo;Stop before the second number. One small bite of Python, from Byte-let.&rdquo;</td></tr>
+              </tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== STYLE MATCH -->
+    <section class="sheet" id="style">
+      <p class="kicker">Style match</p>
+      <h2>How these compare to the 20 Dec quiz video</h2>
+      <p class="fine" style="max-width:78ch;margin-bottom:16px;">
+        The reference is the 20 Dec 2026 Bytelette quiz video: 39.53 s, 1440&times;2560,
+        30 fps, 1,186 frames, 14 shots (2.05&ndash;3.98 s each, hard cuts). It was
+        downloaded from the link Patrick gave (12,697,805 bytes, md5
+        <code>d640e2b15affc92e1ea65bacc5b922b9</code>; same md5 as the copy in
+        <code>dist/tiktok-2026-12-20/</code>) and studied frame by frame before
+        these were rebuilt.
+      </p>
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead><tr><th>Element</th><th>20 Dec quiz video (reference)</th><th>These two explainers</th></tr></thead>
+          <tbody>
+            <tr><td>Canvas</td><td>Warm near-black with soft amber glows, top-left and bottom-left, dark corners.</td><td>Same recipe: near-black base with three soft amber glows and a slight grain. Corner and centre colours sampled from the reference were used to set it.</td></tr>
+            <tr><td>Type and colour</td><td>Nunito ExtraBold/Black for titles, numbers and phrases; JetBrains Mono for code and small captions; cream text, amber accents, amber gradient on big numbers.</td><td>Same two fonts and the same colour roles: cream headlines, amber gradient giant numbers (<code>3</code>, <code>0</code>, <code>1:4</code>, <code>ota</code>, <code>to</code>), amber kickers with a short amber bar, mono captions.</td></tr>
+            <tr><td>Code</td><td>Code cards are the only cards. Code lines sit on a dark rounded card with a thin warm border; an amber highlight box locks onto a token, or an amber underline draws under a span.</td><td>Same card, border, highlight box and underline. Code is never fully replaced: each new line is revealed on its own shot (loop: <code>for</code> line, then <code>print</code> line) and the whole program only appears on the last two shots.</td></tr>
+            <tr><td>Graphics and motion</td><td>Rounded tiles with a sliding selection box, small amber tags above the active tile, rows with checks, giant numbers with count-ups, elements rising in at the cut, one camera push or pan per shot.</td><td>Same parts: tiles and sliding selection box, <code>snack = &quot;roast&quot;</code> / <code>start = 1</code> / <code>stop = 4</code> tags, underline draws timed to the voice, highlight slides <code>1</code> &rarr; <code>4</code>, output lines and giant results popping in on the spoken word, driven by the measured voice timing.</td></tr>
+            <tr><td>Pacing and cuts</td><td>14 shots, 2.05&ndash;3.98 s each, hard cuts, one action and one camera move per shot.</td><td>Loop: 10 shots, 3.03&ndash;5.80 s. Slice: 9 shots, 3.37&ndash;5.90 s. Hard cuts on exact frames, one action and one camera move per shot. Shots end 0.9 s after the voice (the final card is held 2.20 s / 1.70 s) so a teaching line has time to land.</td></tr>
+            <tr><td>Voice</td><td>Piper <code>en_US-ryan-high</code>, length_scale 0.84, line by line. Audio is voice only: the final mix matches its voice-only track (residual about &minus;60 dB).</td><td>The same model and settings (<code>en_US-ryan-high</code>, length_scale 0.84, one line at a time, no time-stretch), voice only. No music, no clicks, no ambient bed. &ldquo;Bytelette&rdquo; is voiced &ldquo;Byte-let&rdquo; (<code>b a&#618; t l &#712;&#603; t</code>); spelled letters <code>o, t, a</code> and <code>t, o</code> were checked in the phonemes.</td></tr>
+            <tr><td>Captions</td><td>No separate subtitle track: the big on-screen phrase is what the voice says, in the middle safe area.</td><td>Same: each shot&rsquo;s on-screen phrase is its voice line (digits on screen, number words in the voice), placed with the kicker at the top of the middle safe band. Checked shot by shot against the voice script.</td></tr>
+            <tr><td>Sound level</td><td>Final MP4: true peak &minus;1.2 dBFS, RMS &minus;17.3 dBFS.</td><td>Mastered with ffmpeg loudnorm to &minus;16 LUFS. Measured in the final MP4s: &minus;16.0 LUFS (loop) and &minus;15.9 LUFS (slice), true peak &minus;2.1 dBFS (loop) and &minus;2.6 dBFS (slice).</td></tr>
+            <tr><td>End</td><td>Quiz end cards with logo, score line and URL.</td><td>No ad, no logo, no URL: the final card is the whole program, the exact output, and one closing line (&ldquo;One small bite of Python, from Bytelette.&rdquo;).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================================================== WHAT CHANGED -->
+    <section class="sheet" id="changes">
+      <p class="kicker">What changed from the first version</p>
+      <h2>Old explainers &rarr; 20 Dec quiz style</h2>
+      <ol class="bend-list">
+        <li>
+          <h3>Old obsidian look replaced with the quiz look</h3>
+          <p>The first versions used the dark obsidian palette, Inter labels, a dot grid and a diagram under a code card. All of that is gone. The videos now use the reference&rsquo;s warm near-black canvas with amber glows, Nunito and JetBrains Mono, amber gradient numbers, amber highlight boxes and underlines.</p>
+        </li>
+        <li>
+          <h3>Sound effects and ambient bed removed</h3>
+          <p>The first versions had key clicks, whooshes, pops and a quiet drone. The 20 Dec quiz video has voice only, so these do too.</p>
+        </li>
+        <li>
+          <h3>Slower typing beats replaced with hard-cut shots</h3>
+          <p>The first versions had 8 beats of 3.5&ndash;5 s with typed-in lines and eased camera moves. The remakes have 10 and 9 shots of 3.0&ndash;4.4 s (plus the final card), hard cuts, and one action per shot: rise in, underline, highlight slide, selection slide, pop, count.</p>
+        </li>
+        <li>
+          <h3>Final card cleaned up</h3>
+          <p>The wordmark and the old site URL line are removed. The final card is only the whole program, the exact output, and one short closing line. No logo, no URL, no ad.</p>
+        </li>
+        <li>
+          <h3>Captions equal the voice line</h3>
+          <p>Each shot&rsquo;s on-screen phrase now repeats its voice line word for word (numbers as digits on screen). The first versions used short caption fragments instead.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===================================================== CHECKED / NOT CHECKED -->
+    <section class="sheet" id="open">
+      <p class="kicker">Checks</p>
+      <h2>What was checked, and what was not</h2>
+      <h3 style="margin-top:0;">Checked on the final MP4s</h3>
+      <ul class="open-list">
+        <li><strong>Format:</strong> both files are 1440&times;2560 (9:16), 30 fps, H.264 High / yuv420p, AAC 48 kHz stereo, 1,078 frames (loop, 35.93 s) and 1,126 frames (slice, 37.53 s).</li>
+        <li><strong>Loudness:</strong> &minus;16.0 LUFS (loop) and &minus;15.9 LUFS (slice) integrated in the final MP4s; true peak &minus;2.1 dBFS (loop) and &minus;2.6 dBFS (slice). Master files: &minus;15.9 LUFS both.</li>
+        <li><strong>No blank frames:</strong> every frame of both files was decoded and measured. The lowest content-band contrast is about 20 (on a 0&ndash;255 scale), far above a blank frame; no frame is empty and no frame is off-palette.</li>
+        <li><strong>Cuts:</strong> the strongest frame changes in each file sit on the planned shot boundaries (within one frame).</li>
+        <li><strong>Captions and voice:</strong> each shot&rsquo;s on-screen phrase was compared with its voice line word for word (after number and letter spelling), and every voice line starts and ends inside its own shot. The final card holds 2.20 s (loop) and 1.70 s (slice) after the last word.</li>
+        <li><strong>Truth:</strong> both code files were run with python3 3.12.3 and the captured stdout (<code>mash / roast / bake</code> and <code>ota / to</code>) is what the videos show; the renderer reads the code and output strings from that captured run.</li>
+        <li><strong>Text fit:</strong> every headline, code line, tile label and output line was measured; all sit inside x 110&ndash;1290, y 186&ndash;2070, which keeps them inside the TikTok safe area (top 180 px, bottom 380 px, right 140 px).</li>
+      </ul>
+      <h3>Not checked, or not done</h3>
+      <ul class="open-list">
+        <li><strong>Nobody has listened to the audio yet.</strong> I cannot hear audio. The levels, true peak, line timing, phonemes for &ldquo;Byte-let&rdquo; and the spelled letters were checked by measurement, but a person should listen once to both files before anything goes out.</li>
+        <li><strong>Not watched on a phone or in the TikTok app.</strong> Motion was reviewed on frames pulled from the final MP4s. The safe-zone numbers come from the layout geometry.</li>
+        <li><strong>Not posted anywhere.</strong> Nothing was uploaded to TikTok or scheduled. The daily quiz series was not touched.</li>
+        <li><strong>The voice is synthetic.</strong> New lines are new Piper renders with the same model and settings as the 20 Dec build; Piper varies slightly from run to run, so timing differs by a few hundredths of a second each time it is generated.</li>
+        <li><strong>No claims about results.</strong> This page reports measurements only. There are no view counts, no approval, and no numbers beyond the measured file data.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <p class="foot-brand">Bytelette <span>&middot;</span> edu explainers</p>
+      <p class="fine">Review page prepared 20 Dec 2026. Built from <code>tools/edu/</code> (voice, timeline, renderer, audio), <code>dist/edu/examples/</code> (real scripts) and <code>dist/edu/truth/truth.json</code> (captured run). Those source files are not part of the upload package.</p>
+    </div>
+    <p class="fine">For Patrick to check. Not for posting yet.</p>
+  </footer>
+</body>
+</html>
