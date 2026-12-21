@@ -5,7 +5,8 @@
 //  3. Every internal link, script source, import and CSS url points to a file,
 //     including both footers, Account, privacy.html and terms.html.
 //  3b. Legal pages exist, fonts are self-hosted (no Google Fonts request), visit
-//     counts load only after consent, and no script writes a cookie.
+//     counts run for every visitor with no popup or stored choice, and no
+//     script writes a cookie.
 //  4. No service key, token, private key or hardcoded password is shipped.
 //
 //  5. Headless lesson audit (B-052): every logic-checked item rejects a
@@ -297,48 +298,51 @@ if (!files.some((rel) => rel.startsWith("assets/fonts/") && rel.endsWith(".woff2
   fail("fonts", "no self-hosted woff2 font files found");
 }
 
-const consentJs = files.includes("js/consent.js") ? text("js/consent.js") : "";
-if (!consentJs) {
-  fail("consent", "missing js/consent.js");
-} else {
-  if (!consentJs.includes("bytelette.analytics.consent.v1")) fail("consent", "consent choice key not found in js/consent.js");
-  if (!/import\(\s*["']\.\/analytics\.js\?v=/.test(consentJs)) fail("consent", "js/consent.js does not lazily import analytics.js");
-  if (!/function\s+analyticsAllowed\s*\(/.test(consentJs) || !/function\s+doNotTrack\s*\(/.test(consentJs)) {
-    fail("consent", "js/consent.js misses the consent or Do Not Track gate");
-  }
-  if (!/Allow visit counts/.test(consentJs) || !/No thanks/.test(consentJs)) fail("consent", "consent banner buttons not found");
-  if (!/sets no cookies/.test(consentJs)) fail("consent", "consent banner misses the no-cookies line");
+if (files.includes("js/consent.js")) {
+  fail("consent", "js/consent.js is still shipped; visit counts no longer use a consent popup");
 }
 
 const analyticsJs = files.includes("js/analytics.js") ? text("js/analytics.js") : "";
 if (!analyticsJs) {
   fail("consent", "missing js/analytics.js");
 } else {
-  if (!/from\s+["']\.\/consent\.js\?v=/.test(analyticsJs)) fail("consent", "js/analytics.js does not import the consent gate");
-  if (!/analyticsAllowed\s*\(\s*\)/.test(analyticsJs)) fail("consent", "js/analytics.js does not check analyticsAllowed()");
+  if (!/send\(\s*"visits"/.test(analyticsJs) || !/send\(\s*"click_events"/.test(analyticsJs)) {
+    fail("consent", "js/analytics.js does not send both visits and click_events");
+  }
+  for (const name of ["open_daily", "start_signup", "signup_complete"]) {
+    if (!analyticsJs.includes(`"${name}"`)) fail("consent", `js/analytics.js does not count ${name}`);
+  }
+  if (/consent|Allow visit counts|No thanks|doNotTrack/i.test(analyticsJs)) {
+    fail("consent", "js/analytics.js still carries consent popup or choice logic");
+  }
 }
 
 const bootJs = files.includes("js/boot.js") ? text("js/boot.js") : "";
-if (!/from\s+["']\.\/consent\.js\?v=/.test(bootJs)) fail("consent", "js/boot.js does not use js/consent.js");
-if (/analytics\.js/.test(bootJs)) fail("consent", "js/boot.js references analytics.js directly");
-if (!/initConsentBanner/.test(bootJs)) fail("consent", "js/boot.js does not start the consent banner");
+if (!/from\s+["']\.\/analytics\.js\?v=/.test(bootJs)) fail("consent", "js/boot.js does not import js/analytics.js");
 
 for (const rel of files) {
   if (!rel.endsWith(".js")) continue;
   const src = text(rel);
   if (/document\.cookie\s*=/.test(src)) fail("cookies", `${rel} writes a cookie`);
-  if (rel === "js/analytics.js" || rel === "js/consent.js" || rel === "sw.js") continue;
-  if (/\/rest\/v1\/(?:visits|click_events)\b/.test(src)) {
-    fail("consent", `${rel} sends visit rows without the consent gate`);
+  if (/consent\.js|bytelette\.analytics\.consent\.v1|initConsentBanner|initConsentControls/.test(src)) {
+    fail("consent", `${rel} still uses the removed visit count consent code`);
   }
-  if (/from\s+["'][^"']*analytics\.js|import\(\s*["'][^"']*analytics\.js/.test(src)) {
-    fail("consent", `${rel} loads analytics.js without the consent gate`);
+  if (rel === "js/analytics.js" || rel === "sw.js") continue;
+  if (/\/rest\/v1\/(?:visits|click_events)\b/.test(src)) {
+    fail("consent", `${rel} sends visit rows outside js/analytics.js`);
   }
 }
 
 const privacyHtml = files.includes("privacy.html") ? text("privacy.html") : "";
-if (!/data-consent-settings/.test(privacyHtml)) fail("consent", "privacy.html misses the visit count settings control");
-if (!youJs.includes("data-consent-settings")) fail("consent", "Account misses the visit count settings control");
+if (/data-consent-settings|Allow visit counts|No thanks|visit count choice|consent\.js/i.test(privacyHtml)) {
+  fail("consent", "privacy.html still carries visit count popup or choice wording");
+}
+if (!/no personal data/i.test(privacyHtml) || !/no permission popup/i.test(privacyHtml) || !/no cookies/i.test(privacyHtml)) {
+  fail("consent", "privacy.html must say visits use no cookies and no personal data and that there is no permission popup");
+}
+if (/data-consent-settings|Allow visit counts|No thanks|consent\.js|initConsentControls/i.test(youJs)) {
+  fail("consent", "Account still carries the visit count choice control");
+}
 
 /* ---------- 4. secrets ---------- */
 
@@ -354,7 +358,7 @@ const HIGH_RISK = [
 ];
 
 const SHELL_FILES =
-  /^(?:index\.html|privacy\.html|terms\.html|sw\.js|manifest\.webmanifest|css\/[^/]+\.css|js\/(?:config|auth|sync|session|analytics|consent|app|boot|brand|sound|flow|friends|daily)\.js|js\/tabs\/[^/]+\.js)$/;
+  /^(?:index\.html|privacy\.html|terms\.html|sw\.js|manifest\.webmanifest|css\/[^/]+\.css|js\/(?:config|auth|sync|session|analytics|app|boot|brand|sound|flow|friends|daily)\.js|js\/tabs\/[^/]+\.js)$/;
 
 // Literal secrets in app/config code. Lesson banks hold code examples such as
 // secret = "rocket", so this narrower pattern applies to the app shell only.
@@ -418,7 +422,7 @@ console.log(`  OK links: ${linkCount} internal references resolve`);
 console.log(`  OK search: robots.txt allows all crawlers and points to sitemap.xml; sitemap.xml lists the home page`);
 console.log(`  OK legal: privacy.html and terms.html, footers and Account links resolve`);
 console.log(`  OK fonts: self-hosted Gabarito and JetBrains Mono, ${googleFontHits} Google Fonts requests`);
-console.log(`  OK consent: analytics loads only after consent; 0 cookie writes`);
+  console.log(`  OK consent: visit counts run for every visitor with no popup or stored choice; 0 cookie writes`);
 console.log(`  OK secrets: 0 found in ${files.length} shipped files`);
 if (auditSummary) {
   const s = auditSummary;

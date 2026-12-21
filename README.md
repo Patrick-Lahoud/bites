@@ -9,7 +9,7 @@ This manual covers how to run it, run the audits and gates, cut a release, handl
 The site is plain HTML, CSS and JavaScript. There is no build step or server code.
 
 ```sh
-python3 -m http.server 3000 --bind 0.0.0.0 --directory out/v2-b217
+python3 -m http.server 3000 --bind 0.0.0.0 --directory out/v2-b218
 ```
 
 Open `http://localhost:3000/`. Replace `v2-b217` with the build folder you want to test.
@@ -20,12 +20,12 @@ Open `http://localhost:3000/`. Replace `v2-b217` with the build folder you want 
 
 ## Project layout
 
-- `out/v2-b217/`: a deploy-ready site folder. Each build is copied from the one before it.
+- `out/v2-b218/`: a deploy-ready site folder. Each build is copied from the one before it.
 - `out/bytelette-build217/`: the packaged release folder (shipped site + `README.md` + `plans/`), plus its `.tar.gz`.
 - `js/brand.js`: `APP_NAME`, `APP_BUILD`, `APP_DESCRIPTION` and the logo SVG. Every import and asset tag uses `?v=<APP_BUILD>`.
 - `js/boot.js`, `js/app.js`, `js/landing.js`, `js/flow.js`, `js/friends.js`, `js/daily.js`, `js/tabs/*.js`: page shells and screens.
 - `js/sound.js`, `js/motion.js`, `js/tour.js`: procedural Web Audio cues (no audio files) with saved mute and volume, canvas/confetti motion, and the three-step first-run tour.
-- `js/consent.js`, `js/analytics.js`: visit count consent banner and settings. Visit counts load only after "Allow visit counts"; Do Not Track is an automatic no.
+- `js/analytics.js`: first-party visit counts for page views, the daily game, sign-up and outbound clicks. They run for every visitor with no permission popup, no cookies and no personal data.
 - `js/course-meta.js`, `js/grader.js`, `js/sound.js`: unit catalog and content loaders, grading, sound.
 - `js/*.js` unit modules and `js/logic-cases.js`: lesson content and hidden logic checks. The content job owns these files; keep them byte-identical to main unless you are changing content.
 - `css/styles.css`: design tokens in `:root` (`--bg`, `--panel`, `--ink`, `--accent`, `--leaf`, `--bad`, `--brand-*` and the rest). Shell JavaScript, canvas drawing and the logo SVG read these tokens instead of hardcoded hex values.
@@ -52,7 +52,7 @@ Open `http://localhost:3000/`. Replace `v2-b217` with the build folder you want 
 1. Add the content module `js/<module>.js` with an exported items array (`export const <NAME>_ITEMS = [...]`). Use the next item ids; follow the item shape notes at the top of `js/bytelette.js` and copy the field layout from a nearby unit. Keep units to the same rhythm: a few lessons, a challenge, and an `exit` item at the end.
 2. Add `js/unit-meta/<id>.js` with `export const META = { id, tagline, blurb, items: [[id, kind, title, hasRef], ...] }` matching the items in step 1.
 3. Add the unit id and name to `js/units.js`. Add a `CATEGORIES` entry in `js/course-meta.js` and a `LOADERS[id]` entry that imports the module and returns its items array. Import the module in `js/bytelette.js` if you keep that source file in sync.
-4. Add every new file to `FILES` in `sw.js`. Use the current build number in new `?v=` tags (for example `./basics.js?v=217`).
+4. Add every new file to `FILES` in `sw.js`. Use the current build number in new `?v=` tags (for example `./basics.js?v=218`).
 5. Add hidden logic specs in `tools/specs/*.mjs` for logic-checked items. Run `node tools/check-logic-specs.mjs` to regenerate `js/logic-cases.js` and coverage, or `--no-write` if the content job owns that file.
 6. Run the gates below and check the new unit on the path, in a lesson, in the reference sheet and in the browser at phone and desktop widths.
 
@@ -74,17 +74,17 @@ node tools/check-logic-specs.mjs --no-write
 
 This scans every unit task, placement task and Byte for Byte task. It runs good and bad Python models with real `python3`, checks hidden alternative inputs, and catches output cheats (hardcoded prints, copied expected text, stub functions). It writes `js/logic-cases.js`, `tools/logic-coverage.json` and `tools/logic-coverage.md` unless you pass `--no-write`; use `--no-write` because the content job owns `js/logic-cases.js`. A full run takes about three minutes; `--only=basics,numbers` checks chosen units.
 
-Current baseline (build 217): 1794/1794 unit logic specs verified (34 base + 1760 unit files), 7164/7164 unit cheat models caught, 16/16 placement specs verified, 64/64 placement cheat models caught, 60/60 daily tasks checked, 0 problems. Fixed-print and fixed-input tasks stay output-only with a recorded reason.
+Current baseline (build 218): 1794/1794 unit logic specs verified (34 base + 1760 unit files), 7164/7164 unit cheat models caught, 16/16 placement specs verified, 64/64 placement cheat models caught, 60/60 daily tasks checked, 0 problems. Fixed-print and fixed-input tasks stay output-only with a recorded reason.
 
 ### 3. Headless lesson audit
 
 ```sh
-node tools/audit-lessons.mjs out/v2-b217
+node tools/audit-lessons.mjs out/v2-b218
 ```
 
 This drives the real grading engine from the site folder: `js/grader.js` and the Python wrapper and logic runner taken from `js/python-worker.js`, run in real `python3`. For every logic-checked item it runs a wrong-output answer (must fail the output check) and a right-output cheat (hardcoded print, copied expected text or stub function; must still fail overall). It also runs 8 grader hardening self-tests and checks the `logicCasesFor` lookup from `js/course-meta.js` for every category id.
 
-Current baseline (build 217): 2670/2670 logic-checked items (2654 unit + 16 placement), wrong-output rejected 2670/2670, right-output cheats rejected 2670/2670 (hardcoded print 889, copied text 889, stub 892), bands logic 30 / rule 2640 / fail 0, self-test 8/8, lookup 77/77 category ids (25 units use module-name keys), 2641/2641 unit logic keys reached, placement 16/16; about 5 s.
+Current baseline (build 218): 2670/2670 logic-checked items (2654 unit + 16 placement), wrong-output rejected 2670/2670, right-output cheats rejected 2670/2670 (hardcoded print 889, copied text 889, stub 892), bands logic 30 / rule 2640 / fail 0, self-test 8/8, lookup 77/77 category ids (25 units use module-name keys), 2641/2641 unit logic keys reached, placement 16/16; about 5 s.
 
 ### 4. Plain content gates
 
@@ -94,9 +94,9 @@ node tools/check-content.mjs
 node tools/check-daily.mjs
 ```
 
-- `check-logic` checks every entry in `js/logic-cases.js` and placement logic (keys, cases, named inputs). Current baseline (build 217): 2670 entries, 5143 cases (4214 with `set`, 911 with `call`), 6696 named input keys, 0 errors, 69 known legacy issues, 538 warnings.
+- `check-logic` checks every entry in `js/logic-cases.js` and placement logic (keys, cases, named inputs). Current baseline (build 218): 2670 entries, 5143 cases (4214 with `set`, 911 with `call`), 6696 named input keys, 0 errors, 69 known legacy issues, 538 warnings.
 - `content-logic-report.md` (owned by the content job) lists 2641 items that check logic, 352 free-choice items with logged reasons, and 0 output-only items with no logged reason.
-- `check-content` checks every item's fields, markup, rules and hidden inputs, and runs every lesson demo in real Python. Current baseline (build 217): 2993 tasks, 2459 lesson demos run, 0 errors, 68 known legacy issues.
+- `check-content` checks every item's fields, markup, rules and hidden inputs, and runs every lesson demo in real Python. Current baseline (build 218): 2993 tasks, 2459 lesson demos run, 0 errors, 68 known legacy issues.
 - `check-daily` checks the Byte for Byte task bank, scoring and the B-054 deterministic-daily proof: all 60 days at 7 times of day, repeated calls, a fresh module import, local-midnight resets and child Node processes in 7 time zones give the same task for the same local date. Current baseline: PASS 60 tasks, 273 approaches, 385 hidden tests.
 
 `tools/check-content-full.mjs` is an older checker with a recorded baseline; `tools/README.md` explains it.
@@ -104,10 +104,10 @@ node tools/check-daily.mjs
 ### 5. Release gate
 
 ```sh
-node tools/check-release.mjs out/_site217
+node tools/check-release.mjs out/_site218
 ```
 
-`out/_site217` is the shipped site folder inside the package. Pass `--no-audit` to skip the headless lesson audit for a quick static check; with no folder argument the tool checks the newest `out/v2-b<number>` folder.
+`out/_site218` is the shipped site folder inside the package. Pass `--no-audit` to skip the headless lesson audit for a quick static check; with no folder argument the tool checks the newest `out/v2-b<number>` folder.
 
 It fails with exit code 1 when:
 
@@ -116,7 +116,7 @@ It fails with exit code 1 when:
 - an internal link, script source, module import or CSS `url()` points to a missing file;
 - `privacy.html` or `terms.html` is missing, or a legal page or footer misses the contact email, last-updated date or required links;
 - a Google Fonts request is found, or the Gabarito/JetBrains Mono `@font-face` rules or self-hosted woff2 files are missing;
-- visit counts could load before consent (a direct analytics import or visit row endpoint outside `js/analytics.js` / `js/consent.js`), the banner buttons or no-cookies line are missing, or consent settings are missing from Account or `privacy.html`;
+- visit counts or `js/analytics.js` are missing, a consent banner or stored choice key is still present, a visit row endpoint lives outside `js/analytics.js`, or `privacy.html` or Account still shows popup or choice wording;
 - any shipped JS writes `document.cookie`;
 - a secret is found: a Supabase secret or service role key, a JWT, a provider API token, a private key, or a hardcoded password/secret/token in the app shell;
 - the headless lesson audit fails.
@@ -131,7 +131,7 @@ Test the changed screens in a real browser at 390x844 (phone) and 1440x900 (desk
 - Structure: one visible `h1` per page or screen; images have `alt` text (decorative images use `alt=""` inside an `aria-hidden` wrapper); decorative SVGs use `aria-hidden="true"`.
 - Contrast: every text and control meets WCAG AA (4.5:1 for normal text, 3:1 for large text and input borders) in every state, including hover, focus, disabled and muted text.
 - Check the main flows: landing, path, lesson, challenge, reference sheet, Account and Friends (gate and signed-in dashboard).
-- Tour, sound, sheet entries, consent banner, offline reload, footer build number and legal links.
+- Tour, sound, sheet entries, offline reload, footer build number and legal links.
 
 ## Cut a release
 
@@ -143,29 +143,29 @@ Test the changed screens in a real browser at 390x844 (phone) and 1440x900 (desk
 6. **Package.** Build `out/bytelette-build<next>/` with the shipped site files, `README.md` and `plans/`. Make `out/bytelette-build<next>.tar.gz` with a single top-level `bytelette-build<next>/` folder (for example `tar --sort=name --mtime='UTC 2026-12-20' --owner=0 --group=0 --numeric-owner -czf out/bytelette-build<next>.tar.gz -C out bytelette-build<next>`). Record the MD5 and size; upload the tarball and check that the download returns the same bytes and checksum.
 7. **Update the records.** Add the build to `out/FIX-REPORT.md` and update `plans/backlog.md` and `plans/backlog.json`.
 8. **Apply database changes.** If `supabase/migrations/` gained a file for this build, run it once in the Supabase SQL editor (or with `supabase db push`) before learners use the feature.
-9. **Deploy the site folder** (for example to Surge). Deploy is a separate, manual step; do not deploy unless asked. After deploy, open the live site and check the footer build number, Privacy/Terms links, a lesson, sound, the reference sheet, Byte for Byte, Account, the visit count banner and settings, and both legal pages.
+9. **Deploy the site folder** (for example to Surge). Deploy is a separate, manual step; do not deploy unless asked. After deploy, open the live site and check the footer build number, Privacy/Terms links, a lesson, sound, the reference sheet, Byte for Byte, Account, both legal pages, and that no visit count popup appears.
 10. **Commit to GitHub.** Commit only the site source, docs and tools; keep `plans/`, `.env` and secrets out of the repository. The site source lives at the repo root of `Patrick-Lahoud/bites`.
 
 ## Deploy
 
 The site is static files. There is no server to build or restart.
 
-1. Finish the gates and build the shipped folder (`out/_site217` or `out/v2-b217`). Apply any new SQL file in `supabase/migrations/` in the Supabase SQL editor first.
-2. Deploy the shipped files to your static host (for example Surge: `npx surge out/v2-b217`). Deploy only the site files, not `README.md`, `plans/`, `tools/`, `supabase/`, `CNAME` or `content-logic-report.md`. Keep `robots.txt` and `sitemap.xml` at the site root. Do not put secrets in the site folder.
+1. Finish the gates and build the shipped folder (`out/_site218` or `out/v2-b218`). Apply any new SQL file in `supabase/migrations/` in the Supabase SQL editor first.
+2. Deploy the shipped files to your static host (for example Surge: `npx surge out/v2-b218`). Deploy only the site files, not `README.md`, `plans/`, `tools/`, `supabase/`, `CNAME` or `content-logic-report.md`. Keep `robots.txt` and `sitemap.xml` at the site root. Do not put secrets in the site folder.
 3. Do not deploy from a normal build task unless the user asks. Deploy is a separate manual step.
-4. Open the live site after deploy and check: footer build number, Privacy/Terms links, a lesson and Run, sound, reference sheet, Byte for Byte, Account, the visit count banner and its settings, Friends, and the service worker reload to the new build.
+4. Open the live site after deploy and check: footer build number, Privacy/Terms links, a lesson and Run, sound, reference sheet, Byte for Byte, Account, Friends, the service worker reload to the new build, and that no visit count popup appears.
 
 ## Privacy and data deletion
 
 The public notice is `privacy.html` and the terms are `terms.html`. Both are linked from the landing footer, the signed-in app footer and Account. Keep them true when the data flow changes.
 
-Bytelette sets no cookies. Do not add `document.cookie` writes or third-party scripts that set cookies. Visit counts are gated by `js/consent.js`: no visit request and no `bytelette.analytics.sid.v1` tab id may happen before the visitor chooses "Allow visit counts". Do Not Track is an automatic no. The choice lives in `bytelette.analytics.consent.v1` and can be changed in Account or on `privacy.html`.
+Bytelette sets no cookies. Do not add `document.cookie` writes or third-party scripts that set cookies. Visit counts run through `js/analytics.js` for every visitor: there is no permission popup and no stored choice. They keep no personal data and are not linked to an account.
 
 ### What is stored
 
-- **On the device:** the sign-in session in `localStorage` (account id, email, name, Supabase tokens; never the password), progress under `bytelette.v2` (lessons, streak, days, drafts, placement, daily history, activity, sound preference and volume), the visit count choice, small helpers (lesson position, sign-in progress, tour record), and the analytics tab id only after consent.
+- **On the device:** the sign-in session in `localStorage` (account id, email, name, Supabase tokens; never the password), progress under `bytelette.v2` (lessons, streak, days, drafts, placement, daily history, activity, sound preference and volume), small helpers (lesson position, sign-in progress, tour record), and the analytics tab id (`bytelette.analytics.sid.v1`, session storage).
 - **In Supabase:** Auth users (email, display name, hashed password); `public.progress`; `public.daily_scores`; `public.profiles` (username, friend code, streak, last active); `public.friend_requests`, `public.friendships`, `public.weekly_xp`, `public.friend_quests`, `public.weekly_results`.
-- **Visit counts (consent only):** `public.visits` and `public.click_events` hold path, referrer hostname, UTM tags, a random per-tab id, device class and outbound host. No IP, email, user id or cookies. Visit rows are kept for 12 months, then deleted.
+- **Visit counts (no cookies, no personal data):** `public.visits` and `public.click_events` hold path, referrer hostname, UTM tags, a random per-tab id, device class and outbound host. No IP, email, user id or cookies. There is no permission popup. Visit rows are kept for 12 months, then deleted.
 - **Third parties:** Supabase (database and sign-in; project database in Boardman, Oregon, United States), Surge (static host) and jsDelivr (Pyodide runtime) receive normal request details. Fonts are self-hosted; no Google Fonts request. Python code runs in the browser. Bytelette sells no data, shows no ads and sends no marketing email.
 - Contact: Patrick Lahoud, Ontario, Canada, server.scripting.connect@gmail.com.
 
