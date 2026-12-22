@@ -33,6 +33,7 @@ const FILES = [
   "assets/icons/icon-512.png",
   "assets/icons/maskable-512.png",
   "assets/og.png",
+  "assets/landing/turtle-poster.svg",
   "css/front.css",
   "css/styles.css",
   "css/v2.css",

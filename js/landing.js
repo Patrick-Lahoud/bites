@@ -950,6 +950,11 @@ export function renderLanding(host) {
   const demoCards = DEMO_KEYS.map((key, i) => {
     const demo = DEMOS[key];
     const on = i === 0;
+    const poster = key === "turtle"
+      ? `<div class="demo-poster" data-poster="turtle">
+          <div class="demo-stage"><img class="demo-poster-img" src="assets/landing/turtle-poster.svg?v=218" width="730" height="548" alt="${esc(demo.alt)}" decoding="async" /></div>
+        </div>`
+      : "";
     return `<article class="demo demo--${key}" id="demo-panel-${key}" role="tabpanel" aria-labelledby="demo-tab-${key}" data-demo="${key}"${on ? "" : " hidden"}>
       <div class="demo-head">
         <div class="demo-title">
@@ -967,8 +972,9 @@ export function renderLanding(host) {
           <pre class="demo-code" data-code="${key}" tabindex="0" role="group" aria-label="${esc(demo.name)} Python code"></pre>
         </div>
         <div class="demo-pane demo-pane--preview">
-          <div class="demo-pane-head"><span>Output</span></div>
-          <div class="demo-placeholder" data-placeholder="${key}" aria-hidden="true">
+          <div class="demo-pane-head"><span>Output</span><span>Real output · press Run to replay</span></div>
+          ${poster}
+          <div class="demo-placeholder" data-placeholder="${key}" aria-hidden="true"${key === "turtle" ? " hidden" : ""}>
             <span class="demo-ghost"></span><span class="demo-ghost"></span><span class="demo-ghost"></span>
           </div>
           <div class="demo-preview" data-preview="${key}" hidden>
@@ -983,11 +989,6 @@ export function renderLanding(host) {
 
   host.innerHTML = `
   <div class="land">
-    <div class="land-glow" aria-hidden="true">
-      <span class="glow-a"></span>
-      <span class="glow-b"></span>
-    </div>
-
     <header class="land-top">
       <a class="brand" href="#/">
         <span class="brand-mark" aria-hidden="true">${brandMarkSvg("landtop")}</span>
@@ -1000,8 +1001,8 @@ export function renderLanding(host) {
     </header>
 
     <section class="hero">
+      <h1 class="hero-title"><span class="hero-line">Learn to code,</span> <span class="hero-line">one little byte at a time.</span></h1>
       <div class="hero-copy">
-        <h1 class="hero-title">Learn to code,<br /><em>one byte</em><br />at a time.</h1>
         <p class="hero-lead">Short, friendly Python lessons for people who never wrote code. Read four small slides. Solve one tiny task. It all runs right here in your browser.</p>
         <div class="hero-actions">
           <a class="btn btn--primary btn--lg" href="#/start">Start now</a>
@@ -1058,13 +1059,14 @@ export function renderLanding(host) {
           </div>
         </div>
         <div class="daily-call-preview" aria-hidden="true">
-          <div class="daily-call-preview-head"><span>Example approach spread</span><span>rarer scores higher</span></div>
+          <div class="daily-call-preview-head"><span>Sample approach spread</span><span>Sample data, not live</span></div>
           <p class="daily-call-preview-q">Write a Python function that returns the sum of a list of numbers.</p>
           <div class="daily-mini-row"><code>sum(items)</code><span class="daily-mini-bar"><i style="width:38%"></i></span><b>38%</b></div>
           <div class="daily-mini-row"><code>for loop</code><span class="daily-mini-bar"><i style="width:18%"></i></span><b>18%</b></div>
           <div class="daily-mini-row"><code>sum(generator)</code><span class="daily-mini-bar"><i style="width:12%"></i></span><b>12%</b></div>
           <div class="daily-mini-row"><code>functools.reduce</code><span class="daily-mini-bar"><i style="width:7%"></i></span><b>7%</b></div>
           <div class="daily-mini-row is-rare"><code>math.fsum</code><span class="daily-mini-bar"><i style="width:4%"></i></span><b>4%</b></div>
+          <p class="daily-call-preview-note">Example numbers only. Real scores come from players each day.</p>
         </div>
       </div>
     </section>
@@ -1111,10 +1113,17 @@ export function renderLanding(host) {
 
   const stopHero = startTryLesson(host);
 
+  // The code is already on show; Run types it out again and replays the output.
+  DEMO_KEYS.forEach((key) => {
+    const codeEl = host.querySelector(`[data-code="${key}"]`);
+    if (!codeEl) return;
+    codeEl.innerHTML = fullCodeHtml(DEMOS[key].code);
+    codeEl.classList.add("is-written");
+  });
+
   /* ---------- demo tabs: one big stage at a time ---------- */
 
   let activeDemo = DEMO_KEYS[0];
-  let demoSeen = false;
 
   function showDemo(key) {
     if (!DEMOS[key]) return;
@@ -1128,7 +1137,6 @@ export function renderLanding(host) {
     host.querySelectorAll("[data-demo]").forEach((card) => {
       card.hidden = card.dataset.demo !== key;
     });
-    if (demoSeen) startDemo(key);
   }
 
   host.querySelectorAll("[data-demo-tab]").forEach((tab) => {
@@ -1281,11 +1289,13 @@ export function renderLanding(host) {
 
   function showDemoError(key, label, message) {
     const status = host.querySelector(`[data-status="${key}"]`);
+    const poster = host.querySelector(`[data-poster="${key}"]`);
     const placeholder = host.querySelector(`[data-placeholder="${key}"]`);
     const preview = host.querySelector(`[data-preview="${key}"]`);
     const codeEl = host.querySelector(`[data-code="${key}"]`);
     if (status) status.textContent = `${label}: ${message}`;
-    if (placeholder) placeholder.hidden = true;
+    if (poster) poster.hidden = false;
+    if (placeholder) placeholder.hidden = Boolean(poster);
     if (preview) {
       preview.hidden = true;
       preview.classList.remove("is-error");
@@ -1299,6 +1309,7 @@ export function renderLanding(host) {
     const status = host.querySelector(`[data-status="${key}"]`);
     const canvas = host.querySelector(`[data-canvas="${key}"]`);
     const card = host.querySelector(`[data-demo="${key}"]`);
+    const poster = host.querySelector(`[data-poster="${key}"]`);
     const placeholder = host.querySelector(`[data-placeholder="${key}"]`);
     const preview = host.querySelector(`[data-preview="${key}"]`);
     const codeEl = host.querySelector(`[data-code="${key}"]`);
@@ -1316,6 +1327,7 @@ export function renderLanding(host) {
     card.classList.remove("is-running", "is-done");
     preview.hidden = true;
     preview.classList.remove("is-error");
+    if (poster) poster.hidden = true;
     placeholder.hidden = false;
     codeEl.classList.remove("is-run");
 
@@ -1378,20 +1390,8 @@ export function renderLanding(host) {
     });
   }
 
-  const started = {};
-
-  function startDemo(key) {
-    if (started[key]) return;
-    started[key] = true;
-    runDemo(key);
-  }
-
   host.querySelectorAll("[data-run]").forEach((button) => {
-    button.addEventListener("click", () => {
-      started[button.dataset.run] = true;
-      demoSeen = true;
-      runDemo(button.dataset.run);
-    });
+    button.addEventListener("click", () => runDemo(button.dataset.run));
   });
 
   // Wait until the demo area is about one screen away before loading Python.
@@ -1404,17 +1404,7 @@ export function renderLanding(host) {
     const gap = Math.round(demoSection.getBoundingClientRect().top + window.scrollY - window.innerHeight);
     const margin = gap > 0 ? Math.max(0, Math.min(screen, gap - 150)) : screen;
     cleanups.push(onceInView(demoSection, warmPython, `${margin}px 0px ${margin}px 0px`));
-    cleanups.push(
-      onceInView(
-        demoSection,
-        () => {
-          warmPython();
-          demoSeen = true;
-          startDemo(activeDemo);
-        },
-        "160px 0px 160px 0px"
-      )
-    );
+    cleanups.push(onceInView(demoSection, warmPython, "160px 0px 160px 0px"));
   }
 
   return () => {
