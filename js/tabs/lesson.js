@@ -489,7 +489,7 @@ function renderChallenge(host) {
     <div class="challenge${isChallenge ? " is-challenge" : ""}${done ? " has-run" : ""}">
       <div class="ch-top">
         <div class="ch-top-main">
-          <a class="link" href="#/category/${cat.id}">← Back to ${esc(cat.name)}</a>
+          <a class="btn btn--leaf ch-back" href="#/category/${cat.id}">← Back to ${esc(cat.name)}</a>
           ${isChallenge ? `<p class="ch-badge">${ICON.star} Challenge byte</p>` : ""}
           ${item.intro ? `<p class="ch-intro">${esc(item.intro)}</p>` : ""}
           <h1 class="task">${renderQuestion(item.task)}</h1>
