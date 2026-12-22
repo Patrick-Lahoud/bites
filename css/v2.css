@@ -1375,7 +1375,7 @@
   .friends-screen .quest-card,
   .friends-screen .friends-gate,
   .friends-screen .friends-onboard { border-radius: 24px; }
-  .friends-screen .quest-card { border-radius: 24px; padding: 20px 20px 18px; }
+  .friends-screen .quest-card { border-radius: 24px; padding: 22px 24px 22px; }
   .daily-card { border-radius: 26px; }
   .account-card { border-radius: 26px; }
   .flow .flow-card, .flow .join-panel { border-radius: 28px; }
@@ -1590,3 +1590,20 @@ body.has-takeover .tour-card { display: none; }
 .join-legal { margin: 12px 0 0; font-size: 13px; line-height: 1.45; color: var(--mute); text-align: center; }
 .join-legal a { color: var(--leaf-2); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .join-legal a:hover { color: var(--ink); }
+
+/* ---------- Lesson idle hint (B-075) ---------- */
+
+.challenge .idle-hint {
+  margin: var(--s3) 0 0;
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .challenge .idle-hint {
+    margin: 6px 8px 8px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+}
