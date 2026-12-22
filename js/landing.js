@@ -181,18 +181,21 @@ const DEMOS = {
     name: "Turtle drawing",
     alt: "A turtle drawing a glowing 16-petal mandala in amber and green, line by line.",
     activeText: "Drawing…",
+    outLine: "strokes: 17 pen points: 693",
     code: TURTLE_CODE
   },
   model: {
     name: "Model training",
     alt: "A scatter of 80 points with a best-fit line moving into place while the loss falls and accuracy rises.",
     activeText: "Training…",
+    outLine: "final loss: 0.0336 accuracy: 100.0 %",
     code: MODEL_CODE
   },
   ray: {
     name: "Ray tracer",
     alt: "A tiny ray tracer drawing glowing amber and green spheres with reflections and shadows on a checkered floor.",
     activeText: "Rendering…",
+    outLine: "pixels: 20736 rays traced",
     code: RAY_CODE
   }
 };
@@ -970,6 +973,7 @@ export function renderLanding(host) {
         <div class="demo-pane demo-pane--code">
           <div class="demo-pane-head"><span>Python</span></div>
           <pre class="demo-code" data-code="${key}" tabindex="0" role="group" aria-label="${esc(demo.name)} Python code"></pre>
+          <div class="demo-outline"><span class="demo-outline-mark" aria-hidden="true">›</span><code data-outline="${key}">${esc(demo.outLine)}</code></div>
         </div>
         <div class="demo-pane demo-pane--preview">
           <div class="demo-pane-head"><span>Output</span><span>Real output · press Run to replay</span></div>
@@ -1003,11 +1007,13 @@ export function renderLanding(host) {
     <section class="hero">
       <h1 class="hero-title"><span class="hero-line">Learn to code,</span> <span class="hero-line">one little byte at a time.</span></h1>
       <div class="hero-copy">
+        <p class="hero-kicker"><span class="hero-kicker-dot" aria-hidden="true"></span>Free to try · No signup needed</p>
         <p class="hero-lead">Short, friendly Python lessons for people who never wrote code. Read four small slides. Solve one tiny task. It all runs right here in your browser.</p>
         <div class="hero-actions">
           <a class="btn btn--primary btn--lg" href="#/start">Start now</a>
           <a class="btn btn--soft btn--lg" href="#/login">I have an account</a>
         </div>
+        <p class="hero-note">No card. No install. Your first lesson takes about five minutes.</p>
         <ul class="hero-facts">
           <li>${SVG_CHECK} 77 units, one path</li>
           <li>${SVG_CHECK} No install</li>
@@ -1022,6 +1028,7 @@ export function renderLanding(host) {
             <span class="try-step">Lesson 1 · Print</span>
             <span class="try-state" data-try-state>Ready</span>
           </div>
+          <div class="try-progress" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
           <p class="try-title">Your first line of code.</p>
           <pre class="try-code" aria-label="Python code"><code>${hl(TRY_CODE)}</code></pre>
           <button class="btn btn--primary btn--lg try-run" type="button" data-try-run>Run the code</button>
@@ -1034,7 +1041,7 @@ export function renderLanding(host) {
       </div>
     </section>
 
-    <section class="band" id="how">
+    <section class="band band--green" id="how">
       <div class="band-head">
         <h2>One lesson, four small steps.</h2>
         <p>Short enough for a coffee break. Small enough to finish.</p>
@@ -1067,11 +1074,16 @@ export function renderLanding(host) {
           <div class="daily-mini-row"><code>functools.reduce</code><span class="daily-mini-bar"><i style="width:7%"></i></span><b>7%</b></div>
           <div class="daily-mini-row is-rare"><code>math.fsum</code><span class="daily-mini-bar"><i style="width:4%"></i></span><b>4%</b></div>
           <p class="daily-call-preview-note">Example numbers only. Real scores come from players each day.</p>
+          <div class="daily-streak">
+            <span class="daily-streak-label">Sample streak</span>
+            <span class="daily-streak-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+            <b>4 / 7</b>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="band" id="demos">
+    <section class="band band--demos" id="demos">
       <div class="band-head band-head--row">
         <div>
           <h2>Watch code draw.</h2>
@@ -1287,13 +1299,27 @@ export function renderLanding(host) {
     });
   }
 
+  let cheerTimer = 0;
+  function cheerCookie() {
+    const cookie = host.querySelector(".hero-cookie");
+    if (!cookie) return;
+    cookie.classList.remove("is-cheer");
+    void cookie.offsetWidth;
+    cookie.classList.add("is-cheer");
+    clearTimeout(cheerTimer);
+    cheerTimer = setTimeout(() => cookie.classList.remove("is-cheer"), 1200);
+  }
+
   function showDemoError(key, label, message) {
     const status = host.querySelector(`[data-status="${key}"]`);
     const poster = host.querySelector(`[data-poster="${key}"]`);
     const placeholder = host.querySelector(`[data-placeholder="${key}"]`);
     const preview = host.querySelector(`[data-preview="${key}"]`);
     const codeEl = host.querySelector(`[data-code="${key}"]`);
-    if (status) status.textContent = `${label}: ${message}`;
+    if (status) {
+      status.classList.remove("is-done");
+      status.textContent = `${label}: ${message}`;
+    }
     if (poster) poster.hidden = false;
     if (placeholder) placeholder.hidden = Boolean(poster);
     if (preview) {
@@ -1321,7 +1347,10 @@ export function renderLanding(host) {
     stopDemo(key);
 
     button.disabled = true;
+    status.classList.remove("is-done");
     status.textContent = "";
+    const outline = host.querySelector(`[data-outline="${key}"]`);
+    if (outline) outline.textContent = demo.outLine;
     card.removeAttribute("aria-busy");
     card.setAttribute("aria-busy", "true");
     card.classList.remove("is-running", "is-done");
@@ -1379,6 +1408,7 @@ export function renderLanding(host) {
       player = playRay(canvas, parsed, {});
     }
 
+    if (outline && parsed && parsed.human) outline.textContent = parsed.human.trim().replace(/\n+/g, " · ");
     status.textContent = demo.activeText;
     active[key] = player;
     player.done(() => {
@@ -1387,6 +1417,8 @@ export function renderLanding(host) {
       card.classList.add("is-done");
       codeEl.classList.remove("is-run");
       status.textContent = "Done";
+      status.classList.add("is-done");
+      cheerCookie();
     });
   }
 
@@ -1409,6 +1441,7 @@ export function renderLanding(host) {
 
   return () => {
     alive = false;
+    clearTimeout(cheerTimer);
     stopHero();
     cleanups.forEach((stop) => {
       if (typeof stop === "function") stop();
