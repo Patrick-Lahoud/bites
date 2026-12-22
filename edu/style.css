@@ -242,3 +242,7 @@ footer .fine { max-width: 70ch; margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* v3 review additions */
+.script-col p { margin: 0 0 10px; font-size: 15px; color: var(--dim); line-height: 1.5; }
+.script-col b { color: var(--ink); }

@@ -1,15 +1,15 @@
 // Lesson slides and the challenge editor. Loaded only when a lesson opens.
 
-import { preload, isPythonReady, runPython } from "../python.js?v=218";
-import { renderQuestion } from "../question.js?v=218";
-import { sameOutput, gradeOutput, isOpenTask, firstLogicFailure, logicFailText, logicFailCompare } from "../grader.js?v=218";
-import { LOGIC_CASES } from "../logic-cases.js?v=218";
-import { playSound, primeSound } from "../sound.js?v=218";
-import { tourAction } from "../tour.js?v=218";
-import { syncMyWeeklyXp } from "../weekly-sync.js?v=218";
-import { cleanActivity } from "../weekly.js?v=218";
-import { burst, reduceMotion, CHALLENGE_PAPER } from "../motion.js?v=218";
-import { CATEGORIES, loadCategory, logicCasesFor } from "../course-meta.js?v=218";
+import { preload, isPythonReady, runPython } from "../python.js?v=219";
+import { renderQuestion } from "../question.js?v=219";
+import { sameOutput, gradeOutput, isOpenTask, firstLogicFailure, logicFailText, logicFailCompare } from "../grader.js?v=219";
+import { LOGIC_CASES } from "../logic-cases.js?v=219";
+import { playSound, primeSound } from "../sound.js?v=219";
+import { tourAction } from "../tour.js?v=219";
+import { syncMyWeeklyXp } from "../weekly-sync.js?v=219";
+import { cleanActivity } from "../weekly.js?v=219";
+import { burst, reduceMotion, CHALLENGE_PAPER } from "../motion.js?v=219";
+import { CATEGORIES, loadCategory, logicCasesFor } from "../course-meta.js?v=219";
 import {
   view,
   state,
@@ -36,7 +36,7 @@ import {
   openDrawer,
   closeDrawer,
   trapModal
-} from "../app.js?v=218";
+} from "../app.js?v=219";
 
 let alive = false;
 let activeCat = null;
@@ -46,6 +46,8 @@ let slideIndex = 0;
 let stage = "slides";
 let introTimer = 0;
 let passTimer = 0;
+let hintTimer = 0;
+const IDLE_HINT_MS = 60000;
 let introCleanup = null;
 let editorViewportCleanup = null;
 const seenChallengeIntro = new Set();
@@ -110,11 +112,17 @@ function revealEditorCaret(editor, gutter) {
 const SVG_CLOSE =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
+function clearHintTimer() {
+  window.clearTimeout(hintTimer);
+  hintTimer = 0;
+}
+
 function removeTakeover() {
   window.clearTimeout(introTimer);
   introTimer = 0;
   window.clearTimeout(passTimer);
   passTimer = 0;
+  clearHintTimer();
   if (introCleanup) {
     try {
       introCleanup();
@@ -302,6 +310,7 @@ export async function renderLesson(catId, id, token) {
   renderStage();
   return () => {
     alive = false;
+    clearHintTimer();
     clearView(cat.id, item.id);
     if (editorViewportCleanup) {
       editorViewportCleanup();
@@ -312,6 +321,7 @@ export async function renderLesson(catId, id, token) {
 }
 
 function renderStage() {
+  clearHintTimer();
   const host = document.getElementById("stage");
   if (!host || !activeItem) return;
   if (stage === "slides") renderSlides(host);
@@ -479,7 +489,7 @@ function renderChallenge(host) {
     <div class="challenge${isChallenge ? " is-challenge" : ""}${done ? " has-run" : ""}">
       <div class="ch-top">
         <div class="ch-top-main">
-          <a class="link" href="#/category/${cat.id}">← Back to ${esc(cat.name)}</a>
+          <a class="btn btn--leaf ch-back" href="#/category/${cat.id}">← Back to ${esc(cat.name)}</a>
           ${isChallenge ? `<p class="ch-badge">${ICON.star} Challenge byte</p>` : ""}
           ${item.intro ? `<p class="ch-intro">${esc(item.intro)}</p>` : ""}
           <h1 class="task">${renderQuestion(item.task)}</h1>
@@ -515,6 +525,7 @@ function renderChallenge(host) {
                 </div>`
           }
           <pre id="output"></pre>
+          <p class="hint idle-hint" id="idle-hint" role="status" aria-live="polite" hidden></p>
           <div id="verdict" hidden></div>
         </section>
       </div>
@@ -529,8 +540,26 @@ function renderChallenge(host) {
   const consoleState = document.getElementById("console-state");
   const verdict = document.getElementById("verdict");
   const pyState = document.getElementById("py-state");
+  const idleHintEl = document.getElementById("idle-hint");
   const challengeEl = host.querySelector(".challenge");
   let ran = false;
+
+  // B-075: after a minute with no input on a task, show the item's hint.
+  function armIdleHint() {
+    clearHintTimer();
+    if (!alive || done || !item.hint || !idleHintEl || !idleHintEl.hidden) return;
+    hintTimer = window.setTimeout(() => {
+      hintTimer = 0;
+      if (!alive || !idleHintEl || !idleHintEl.isConnected || isDone(cat.id, item.id)) return;
+      if (document.hidden) {
+        armIdleHint();
+        return;
+      }
+      idleHintEl.innerHTML = `<b>Hint:</b> ${esc(item.hint)}`;
+      idleHintEl.hidden = false;
+    }, IDLE_HINT_MS);
+  }
+  armIdleHint();
 
   // On a phone the Result pane stays a compact strip until the first Run, so
   // the editor gets the free height. Finished items open with their result.
@@ -574,6 +603,7 @@ function renderChallenge(host) {
     syncGutter();
     revealEditorCaret(editor, gutter);
     saveDraft();
+    armIdleHint();
   });
   editor.addEventListener("keyup", onEditorViewport);
   editor.addEventListener("click", onEditorViewport);
@@ -584,6 +614,7 @@ function renderChallenge(host) {
   });
 
   editor.addEventListener("keydown", (event) => {
+    armIdleHint();
     // Escape leaves the editor, so Tab can move to the next control.
     if (event.key === "Escape") {
       editor.blur();
@@ -620,6 +651,7 @@ function renderChallenge(host) {
 
   document.getElementById("reset").addEventListener("click", () => {
     playSound("tap");
+    armIdleHint();
     editor.value = "";
     syncGutter();
     saveDraft();
@@ -642,6 +674,7 @@ function renderChallenge(host) {
   document.getElementById("open-ref").addEventListener("click", () => {
     if (document.documentElement.classList.contains("kbd-open")) editor.blur();
     openDrawer();
+    armIdleHint();
   });
 
   if (done) showPass(true);
@@ -766,6 +799,7 @@ function renderChallenge(host) {
     // second finish never gets a second takeover.
     window.clearTimeout(passTimer);
     passTimer = 0;
+    clearHintTimer();
     // Hide the finished task prompt under the congrats takeover and after it.
     // A new render (next item or reopen) restores the prompt normally.
     if (!wasDoneBefore) {
@@ -806,9 +840,9 @@ function renderChallenge(host) {
       actions = next
         ? [
             `<a class="btn btn--primary" href="#/lesson/${cat.id}/${next.id}">Next lesson</a>`,
-            `<a class="btn btn--ghost" href="#/category/${cat.id}">Back to the unit</a>`
+            `<a class="btn btn--leaf" href="#/category/${cat.id}">Back to the unit</a>`
           ]
-        : [`<a class="btn btn--primary" href="#/category/${cat.id}">Back to the unit</a>`];
+        : [`<a class="btn btn--leaf" href="#/category/${cat.id}">Back to the unit</a>`];
     }
 
     const statsHtml = `
@@ -930,6 +964,7 @@ function renderChallenge(host) {
   let failedRuns = 0;
 
   runButton.addEventListener("click", async () => {
+    armIdleHint();
     if (document.documentElement.classList.contains("kbd-open")) editor.blur();
     const wasDoneBefore = isDone(cat.id, item.id);
     // A new Run cancels any pending pass screen from the last one.
