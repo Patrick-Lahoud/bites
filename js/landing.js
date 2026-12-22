@@ -1005,6 +1005,18 @@ export function renderLanding(host) {
     </header>
 
     <section class="hero">
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <defs><mask id="hero-art-bite"><rect width="64" height="64" fill="white"/><circle cx="54" cy="11" r="13" fill="black"/></mask></defs>
+          <g mask="url(#hero-art-bite)" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="7" width="52" height="51" rx="16"/></g>
+          <circle cx="22" cy="25" r="4.2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <circle cx="35.5" cy="20.5" r="3.3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <circle cx="22.5" cy="41" r="4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <rect x="34.5" y="42" width="26" height="18" rx="9" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M41.2 47.3l4 3.3-4 3.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M49.6 53h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
       <h1 class="hero-title"><span class="hero-line">Learn to code,</span> <span class="hero-line">one little byte at a time.</span></h1>
       <div class="hero-copy">
         <p class="hero-kicker"><span class="hero-kicker-dot" aria-hidden="true"></span>Free to try · No signup needed</p>

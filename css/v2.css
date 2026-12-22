@@ -614,7 +614,9 @@
   --land-ground: #17120e;
   --land-card: #241c15;
   --land-green-band: #101a15;
-  --land-warm-band: #1b1511;
+  --land-warm-band: #1b1510;
+  --land-deep-band: #0e0b09;
+  --land-heat: #1c1510;
   position: relative;
   overflow: hidden;
   background: var(--land-ground);
@@ -662,6 +664,8 @@
 /* ---------- hero ---------- */
 
 .land .hero {
+  position: relative;
+  overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
@@ -671,7 +675,53 @@
   padding: clamp(28px, 4vw, 52px) max(28px, env(safe-area-inset-right)) clamp(56px, 7vw, 96px) max(28px, env(safe-area-inset-left));
 }
 
+/* hero ground: a crisp 1px dot grid that drifts one tile, a flat warm band
+   at the bottom, and a faint outlined cookie cropped by the top-right edge. */
+.land .hero::before {
+  content: "";
+  position: absolute;
+  inset: -28px;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(255, 235, 210, 0.11) 1px, transparent 1.3px);
+  background-size: 24px 24px;
+  animation: gridDrift 24s linear infinite;
+}
+
+.land .hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44%;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--land-heat);
+  border-top: 1px solid var(--cream-a050);
+}
+
+@keyframes gridDrift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(24px, 24px, 0); }
+}
+
+.land .hero-art {
+  position: absolute;
+  top: -150px;
+  right: -100px;
+  width: clamp(300px, 34vw, 500px);
+  z-index: 1;
+  color: rgba(255, 235, 210, 0.1);
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+
+.land .hero-art svg { display: block; width: 100%; height: auto; }
+
 .land .hero-title {
+  position: relative;
+  z-index: 2;
   margin: 0;
   font-size: clamp(44px, 5.8vw, 84px);
   font-weight: 900;
@@ -726,7 +776,7 @@
 }
 
 /* the first lesson: a real run, in the first screen */
-.hero-try { position: relative; z-index: 1; width: 100%; max-width: 520px; justify-self: center; animation: riseIn var(--dur-4) var(--ease-out) 120ms both; }
+.hero-try { position: relative; z-index: 2; width: 100%; max-width: 520px; justify-self: center; animation: riseIn var(--dur-4) var(--ease-out) 120ms both; }
 
 .hero-cookie {
   position: absolute;
@@ -860,7 +910,13 @@
 /* ---------- sections: headings on the ground, not on cards ---------- */
 
 .land .band { max-width: 1240px; margin: 0 auto; padding: clamp(56px, 8vw, 112px) max(28px, env(safe-area-inset-right)) 0 max(28px, env(safe-area-inset-left)); }
-.land .band--demos { max-width: 1320px; }
+.land .band--demos {
+  max-width: 1320px;
+  padding-bottom: clamp(56px, 8vw, 112px);
+  background: var(--land-warm-band);
+  box-shadow: 0 0 0 100vmax var(--land-warm-band);
+  clip-path: inset(0 -100vmax);
+}
 .land .band--green {
   max-width: 1240px;
   padding-bottom: clamp(56px, 8vw, 112px);
@@ -1080,12 +1136,12 @@
   border: 0;
   border-radius: var(--land-radius);
   background: var(--land-card);
-  box-shadow: 0 5px 0 var(--c-080605), inset 0 1px 0 var(--cream-a060);
+  box-shadow: inset 0 0 0 1px var(--cream-a080), 0 10px 22px -14px rgba(0, 0, 0, 0.6);
   transition: transform 0.2s var(--ease-out), box-shadow 0.2s ease;
 }
 
-.land .demo:hover { transform: translateY(-3px); border-color: transparent; box-shadow: 0 8px 0 var(--c-080605), inset 0 1px 0 var(--cream-a060); }
-.land .demo:active { transform: translateY(1px); box-shadow: 0 3px 0 var(--c-080605), inset 0 1px 0 var(--cream-a060); }
+.land .demo:hover { transform: translateY(-3px); border-color: transparent; box-shadow: inset 0 0 0 1px var(--cream-a090), 0 16px 28px -16px rgba(0, 0, 0, 0.65); }
+.land .demo:active { transform: translateY(1px); box-shadow: inset 0 0 0 1px var(--cream-a080), 0 6px 14px -12px rgba(0, 0, 0, 0.6); }
 
 .land .demo-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px 14px 24px; border-bottom: 1px solid var(--cream-a070); }
 .land .demo-title { display: flex; align-items: center; gap: 12px; min-width: 0; }
@@ -1277,7 +1333,7 @@
   padding: clamp(72px, 10vw, 128px) max(28px, env(safe-area-inset-right)) clamp(72px, 10vw, 112px) max(28px, env(safe-area-inset-left));
   border-top: 1px solid var(--cream-a070);
   text-align: center;
-  background: var(--land-warm-band);
+  background: var(--land-deep-band);
 }
 
 .land .cta-cookie { width: 76px; height: 76px; transform: rotate(-8deg); filter: drop-shadow(0 4px 0 var(--black-a500)); }
@@ -1297,6 +1353,9 @@
   margin: 0 auto;
   padding: 26px max(28px, env(safe-area-inset-right)) calc(34px + env(safe-area-inset-bottom)) max(28px, env(safe-area-inset-left));
   border-top: 1px solid var(--cream-a070);
+  background: var(--land-deep-band);
+  box-shadow: 0 0 0 100vmax var(--land-deep-band);
+  clip-path: inset(0 -100vmax);
   text-align: left;
 }
 
@@ -1322,7 +1381,9 @@
   .land-top-actions { gap: 6px; }
   .land .land-top-actions .btn { min-height: 44px; padding: 0 14px; font-size: 15px; }
 
-  .land .hero { display: grid; align-items: start; gap: 26px; padding: 22px 16px 58px; overflow: visible; }
+  .land .hero { display: grid; align-items: start; gap: 26px; padding: 22px 16px 58px; overflow: hidden; }
+  .land .hero::after { height: 38%; }
+  .land .hero-art { top: -84px; right: -78px; width: 260px; }
   .land .hero-copy { max-width: none; }
   .land .hero-title { margin: 0; font-size: clamp(42px, 12vw, 54px); line-height: 1; }
   .land .hero-kicker { margin-bottom: 12px; font-size: 13px; }
@@ -1342,7 +1403,7 @@
   .land .try-note { margin-top: 12px; font-size: 13px; }
 
   .land .band { display: block; padding: 58px 16px 0; }
-  .land .band--green { padding-bottom: 58px; }
+  .land .band--green, .land .band--demos { padding-bottom: 58px; }
   .land .band-head { margin-bottom: 22px; }
   .land .band-head h2,
   .land .daily-call-copy h2,
@@ -1524,6 +1585,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .land .hero::before { animation: none !important; }
   .land .hero-copy, .hero-try { animation: none !important; }
   .land .hero-cookie, .land .hero-cookie.is-cheer,
   .land .demo-poster:not([hidden]), .land .demo-preview:not([hidden]),
