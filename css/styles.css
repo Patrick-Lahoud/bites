@@ -5452,11 +5452,19 @@ html:has(body.has-takeover) { overflow: hidden; }
   :root { --dock-h: 60px; }
 
   /* ---------- fixed app shell ---------- */
+  /* Lock the root as well as the body, so a phone browser cannot pan or
+     bounce the page itself. Only inner lists scroll. */
+  html:has(body[data-screen="app"]) {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
   body[data-screen="app"] {
     height: 100vh;
     height: 100dvh;
     min-height: 0;
     overflow: hidden;
+    overscroll-behavior: none;
     display: flex;
     flex-direction: column;
   }
@@ -5616,16 +5624,30 @@ html:has(body.has-takeover) { overflow: hidden; }
   .account-screen .screen-head { flex: none; margin-bottom: 8px; }
   .account-screen .page-title { margin: 0; font-size: 24px; }
   .account-screen .page-lead { display: none; }
+  /* Account: the grid is the only scroll area. It stays inside the screen
+     box, never scrolls the page, and keeps its cards separate. */
   .account-grid {
     flex: 1 1 auto;
     min-height: 0;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    overflow: hidden;
+    gap: 8px;
+    padding: 0 0 8px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
     align-items: stretch;
   }
-  .account-card { padding: 12px 14px; border-radius: 20px; }
+  .account-card { flex: none; padding: 12px 14px; border-radius: 20px; }
+  .account-prefs { gap: 8px; }
+  .account-card .switch-row,
+  .account-card .volume-row { padding: 10px 12px; border-radius: 14px; }
+  .account-card .account-hint { margin: 0; font-size: 12.5px; line-height: 1.35; }
+  .account-card .account-lang-row { padding: 6px 0 0; }
+  .account-card .account-tour { margin-top: 0; }
+  .account-data { gap: 8px; }
+  .account-card .account-confirm { padding: 12px; }
   .account-card .avatar { width: 46px; height: 46px; margin-bottom: 6px; border-radius: 14px; font-size: 20px; }
   .account-card .account-name { font-size: 21px; }
   .account-card .account-mail { margin: 2px 0 6px; font-size: 13.5px; }

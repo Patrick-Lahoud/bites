@@ -14,8 +14,8 @@
 //  - One cue per action: a control that plays its own cue carries data-no-sound,
 //    so the shared tap listener below stays quiet for it.
 
-import { isSignedIn } from "./session.js?v=226";
-import { reduceMotion } from "./motion.js?v=226";
+import { isSignedIn } from "./session.js?v=227";
+import { reduceMotion } from "./motion.js?v=227";
 
 const STORE_KEY = "bytelette.v2";
 export const DEFAULT_VOLUME = 70;
