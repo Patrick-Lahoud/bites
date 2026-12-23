@@ -1,10 +1,10 @@
-import { CATEGORIES, loadUnitMeta, prefetchCategory } from "./course-meta.js?v=224";
-import { startAutoRefresh } from "./auth.js?v=224";
-import { bootSync, installSync, queueProgress, migrateLegacyProjects } from "./sync.js?v=224";
-import { cleanActivity } from "./weekly.js?v=224";
-import { installTapSounds, playSound } from "./sound.js?v=224";
-import { startTourSession, stopTourSession } from "./tour.js?v=224";
-import { getLang, switchLang, retranslate } from "./i18n.js?v=224";
+import { CATEGORIES, loadUnitMeta, prefetchCategory } from "./course-meta.js?v=225";
+import { startAutoRefresh } from "./auth.js?v=225";
+import { bootSync, installSync, queueProgress, migrateLegacyProjects } from "./sync.js?v=225";
+import { cleanActivity } from "./weekly.js?v=225";
+import { installTapSounds, playSound } from "./sound.js?v=225";
+import { startTourSession, stopTourSession } from "./tour.js?v=225";
+import { getLang, switchLang, retranslate } from "./i18n.js?v=225";
 
 const STORE_KEY = "bytelette.v2";
 export const view = document.getElementById("view");
@@ -431,7 +431,7 @@ const tabPromises = new Map();
 
 export function prefetchTab(name) {
   if (!tabPromises.has(name)) {
-    const job = import(`./tabs/${name}.js?v=224`).catch((err) => {
+    const job = import(`./tabs/${name}.js?v=225`).catch((err) => {
       tabPromises.delete(name);
       throw err;
     });
@@ -459,7 +459,7 @@ let sheetWanted = 0;
 function ensureSheet() {
   if (sheetMod) return Promise.resolve(sheetMod);
   if (!sheetJob) {
-    sheetJob = import("./tabs/sheet.js?v=224")
+    sheetJob = import("./tabs/sheet.js?v=225")
       .then((mod) => {
         sheetMod = mod;
         return mod;
@@ -550,12 +550,12 @@ async function routeApp(hash) {
     }
     pageCleanup = typeof cleanup === "function" ? cleanup : null;
   } else if (hash === "#/daily") {
-    const mod = await import("./daily.js?v=224");
+    const mod = await import("./daily.js?v=225");
     if (token !== routeSeq) return;
     mod.installDailySync();
     pageCleanup = mod.renderDaily(view, { getDaily: dailyRecords, saveDailyRecord, mergeDailyRecords });
   } else if (hash === "#/friends") {
-    const mod = await import("./friends.js?v=224");
+    const mod = await import("./friends.js?v=225");
     if (token !== routeSeq) return;
     pageCleanup = mod.renderFriends(view, { getActivity: () => state.activity, getStreak: currentStreak, waitForSync: () => syncReady });
   }
@@ -608,7 +608,7 @@ function installDailyPendingRetry() {
   };
   const retry = () => {
     if (!hasPending()) return;
-    import("./daily.js?v=224")
+    import("./daily.js?v=225")
       .then((mod) => mod.flushDailyPending())
       .catch(() => {});
   };

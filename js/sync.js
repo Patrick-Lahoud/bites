@@ -2,8 +2,8 @@
 // The device copy is always the fast one. The server copy is merged in, never
 // swapped in, so a person never loses work because another copy is behind.
 
-import { api, getToken, isSignedIn, refreshSession, sessionUser } from "./auth.js?v=224";
-import { cleanActivity } from "./weekly.js?v=224";
+import { api, getToken, isSignedIn, refreshSession, sessionUser } from "./auth.js?v=225";
+import { cleanActivity } from "./weekly.js?v=225";
 
 const STORE_KEY = "bytelette.v2";
 const OWNER_KEY = "bytelette.owner.v1";
@@ -269,6 +269,14 @@ export function mergeProgress(local, remote) {
   }
 
   const activity = mergeActivity(a.activity, b.activity);
+  // Newest finish first (B-062), so the stored order matches the sheet after a
+  // merge too. Items with no saved time keep their relative order.
+  const activityTime = (key) => {
+    const event = activity[key];
+    const t = event && Date.parse(event.at);
+    return Number.isFinite(t) ? t : -1;
+  };
+  completed.sort((x, y) => activityTime(y) - activityTime(x));
 
   const aPrefs = cleanPrefs(a.prefs);
   const bPrefs = cleanPrefs(b.prefs);
