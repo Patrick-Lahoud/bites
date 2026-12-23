@@ -14,8 +14,8 @@
 //  - One cue per action: a control that plays its own cue carries data-no-sound,
 //    so the shared tap listener below stays quiet for it.
 
-import { isSignedIn } from "./session.js?v=219";
-import { reduceMotion } from "./motion.js?v=219";
+import { isSignedIn } from "./session.js?v=220";
+import { reduceMotion } from "./motion.js?v=220";
 
 const STORE_KEY = "bytelette.v2";
 export const DEFAULT_VOLUME = 70;
@@ -217,6 +217,11 @@ const SOUNDS = {
     [523.25, 0, 0.11, 0.026, "sine"],
     [659.25, 0.075, 0.12, 0.024, "sine"],
     [783.99, 0.15, 0.17, 0.026, "sine"]
+  ],
+  // Build 220 (B-075): the Show hint button plays a soft two-note lift.
+  hint: [
+    [587.33, 0, 0.08, 0.022, "sine"],
+    [739.99, 0.07, 0.13, 0.02, "sine"]
   ]
 };
 

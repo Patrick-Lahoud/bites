@@ -1,15 +1,15 @@
 // Lesson slides and the challenge editor. Loaded only when a lesson opens.
 
-import { preload, isPythonReady, runPython } from "../python.js?v=219";
-import { renderQuestion } from "../question.js?v=219";
-import { sameOutput, gradeOutput, isOpenTask, firstLogicFailure, logicFailText, logicFailCompare } from "../grader.js?v=219";
-import { LOGIC_CASES } from "../logic-cases.js?v=219";
-import { playSound, primeSound } from "../sound.js?v=219";
-import { tourAction } from "../tour.js?v=219";
-import { syncMyWeeklyXp } from "../weekly-sync.js?v=219";
-import { cleanActivity } from "../weekly.js?v=219";
-import { burst, reduceMotion, CHALLENGE_PAPER } from "../motion.js?v=219";
-import { CATEGORIES, loadCategory, logicCasesFor } from "../course-meta.js?v=219";
+import { preload, isPythonReady, runPython } from "../python.js?v=220";
+import { renderQuestion } from "../question.js?v=220";
+import { sameOutput, gradeOutput, isOpenTask, firstLogicFailure, logicFailText, logicFailCompare } from "../grader.js?v=220";
+import { LOGIC_CASES } from "../logic-cases.js?v=220";
+import { playSound, primeSound } from "../sound.js?v=220";
+import { tourAction } from "../tour.js?v=220";
+import { syncMyWeeklyXp } from "../weekly-sync.js?v=220";
+import { cleanActivity } from "../weekly.js?v=220";
+import { burst, reduceMotion, CHALLENGE_PAPER } from "../motion.js?v=220";
+import { CATEGORIES, loadCategory, logicCasesFor } from "../course-meta.js?v=220";
 import {
   view,
   state,
@@ -36,7 +36,7 @@ import {
   openDrawer,
   closeDrawer,
   trapModal
-} from "../app.js?v=219";
+} from "../app.js?v=220";
 
 let alive = false;
 let activeCat = null;
@@ -525,6 +525,7 @@ function renderChallenge(host) {
                 </div>`
           }
           <pre id="output"></pre>
+          <button class="btn btn--soft btn--sm idle-hint-btn" id="idle-hint-btn" type="button" aria-controls="idle-hint" data-no-sound hidden>Show hint</button>
           <p class="hint idle-hint" id="idle-hint" role="status" aria-live="polite" hidden></p>
           <div id="verdict" hidden></div>
         </section>
@@ -541,23 +542,39 @@ function renderChallenge(host) {
   const verdict = document.getElementById("verdict");
   const pyState = document.getElementById("py-state");
   const idleHintEl = document.getElementById("idle-hint");
+  const idleHintBtn = document.getElementById("idle-hint-btn");
   const challengeEl = host.querySelector(".challenge");
+  // Every item has either its own hint or a require message written for it.
+  const hintText = item.hint || (item.require && typeof item.require.message === "string" ? item.require.message : "");
+  let hintShown = false;
   let ran = false;
 
-  // B-075: after a minute with no input on a task, show the item's hint.
+  // B-075: after a minute with no input on a task, offer a hint button.
+  // Any input, Reset, Run or the reference sheet starts the minute again.
   function armIdleHint() {
     clearHintTimer();
-    if (!alive || done || !item.hint || !idleHintEl || !idleHintEl.hidden) return;
+    if (!alive || done || hintShown || !hintText || !idleHintEl || !idleHintBtn) return;
+    idleHintBtn.hidden = true;
     hintTimer = window.setTimeout(() => {
       hintTimer = 0;
-      if (!alive || !idleHintEl || !idleHintEl.isConnected || isDone(cat.id, item.id)) return;
+      if (!alive || !idleHintEl || !idleHintEl.isConnected || !idleHintBtn.isConnected || isDone(cat.id, item.id)) return;
       if (document.hidden) {
         armIdleHint();
         return;
       }
-      idleHintEl.innerHTML = `<b>Hint:</b> ${esc(item.hint)}`;
-      idleHintEl.hidden = false;
+      idleHintBtn.hidden = false;
     }, IDLE_HINT_MS);
+  }
+  if (idleHintBtn) {
+    idleHintBtn.addEventListener("click", () => {
+      if (hintShown || !hintText) return;
+      hintShown = true;
+      clearHintTimer();
+      idleHintBtn.hidden = true;
+      idleHintEl.innerHTML = `<b>Hint:</b> ${esc(hintText)}`;
+      idleHintEl.hidden = false;
+      playSound("hint");
+    });
   }
   armIdleHint();
 
@@ -800,6 +817,8 @@ function renderChallenge(host) {
     window.clearTimeout(passTimer);
     passTimer = 0;
     clearHintTimer();
+    if (idleHintBtn) idleHintBtn.hidden = true;
+    if (idleHintEl) idleHintEl.hidden = true;
     // Hide the finished task prompt under the congrats takeover and after it.
     // A new render (next item or reopen) restores the prompt normally.
     if (!wasDoneBefore) {
