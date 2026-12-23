@@ -1,11 +1,12 @@
 // The You (account) tab. Loaded only when the account screen opens.
 
-import { CATEGORIES } from "../course-meta.js?v=223";
-import { currentAccount, signOut, deleteOwnAccount } from "../auth.js?v=223";
-import { localProgress, purgeLocalData } from "../sync.js?v=223";
-import { APP_BUILD } from "../brand.js?v=223";
-import { replayTour } from "../tour.js?v=223";
-import { playSound, primeSound } from "../sound.js?v=223";
+import { CATEGORIES } from "../course-meta.js?v=224";
+import { currentAccount, signOut, deleteOwnAccount } from "../auth.js?v=224";
+import { localProgress, purgeLocalData } from "../sync.js?v=224";
+import { APP_BUILD } from "../brand.js?v=224";
+import { replayTour } from "../tour.js?v=224";
+import { playSound, primeSound } from "../sound.js?v=224";
+import { getLang } from "../i18n.js?v=224";
 import {
   view,
   state,
@@ -17,7 +18,7 @@ import {
   setActive,
   isCurrent,
   esc
-} from "../app.js?v=223";
+} from "../app.js?v=224";
 
 // Seven small bars, one per day.
 function weekRow() {
@@ -68,6 +69,7 @@ export async function render(hash, token) {
   const email = account.email || "";
   const initial = (account.name || account.email || "?").trim().charAt(0).toUpperCase() || "?";
   const streak = currentStreak();
+  const currentLang = getLang();
   const completeCount = CATEGORIES.filter(categoryComplete).length;
   const soundOn = !(state.prefs && state.prefs.sound === false);
   const soundVolume = (() => {
@@ -118,6 +120,13 @@ export async function render(hash, token) {
           </div>
           <p class="account-hint" id="sound-volume-hint">${soundOn ? "Tap Preview to hear the current level." : "Turn sound effects on to preview the level."}</p>
           <p class="account-hint">Saved with your account, so it follows you to other devices.</p>
+          <div class="account-lang-row">
+            <span class="switch-text"><b>Language</b><span>English or French (Canada).</span></span>
+            <div class="lang-switch" role="group" aria-label="Language">
+              <button type="button" data-set-lang="en" data-no-sound aria-pressed="${currentLang === "en" ? "true" : "false"}">English</button>
+              <button type="button" data-set-lang="fr-CA" data-no-sound aria-pressed="${currentLang === "fr-CA" ? "true" : "false"}">Français</button>
+            </div>
+          </div>
           <button class="btn btn--soft btn--block account-tour" id="account-tour" type="button" data-no-sound>Replay the tour</button>
           <p class="account-hint">See the three first-run steps on the Path again.</p>
         </section>

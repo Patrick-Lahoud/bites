@@ -1,10 +1,11 @@
 // The landing page. A real page, with live demos that run on their own.
 // It has one job: make someone press Start now.
 
-import { UNITS } from "./units.js?v=223";
-import { brandMarkSvg } from "./brand.js?v=223";
-import { countUp, reduceMotion, onceInView, cssToken } from "./motion.js?v=223";
-import { preload, runPython } from "./python.js?v=223";
+import { UNITS } from "./units.js?v=224";
+import { brandMarkSvg } from "./brand.js?v=224";
+import { countUp, reduceMotion, onceInView, cssToken } from "./motion.js?v=224";
+import { preload, runPython } from "./python.js?v=224";
+import { tr } from "./i18n.js?v=224";
 
 const esc = (value) =>
   String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -926,7 +927,7 @@ export function renderLanding(host) {
     .map(
       (group) => `<section class="unit-group">
         <button class="unit-group-toggle" type="button" aria-expanded="false" aria-controls="unit-group-${group.gi}" data-group-toggle="${group.gi}">
-          <span class="unit-group-title">${esc(group.name)}</span>
+          <span class="unit-group-title">${esc(tr(group.name))}</span>
           <span class="unit-group-count">${group.units.length} ${group.units.length === 1 ? "unit" : "units"}</span>
           <span class="unit-group-chevron" aria-hidden="true">${SVG_CHEVRON}</span>
         </button>
@@ -936,7 +937,7 @@ export function renderLanding(host) {
               .map(
                 ({ cat, n }) => `<li><a class="unit-group-link" href="#/start">
                   <span class="unit-group-num">${String(n).padStart(2, "0")}</span>
-                  <span class="unit-group-name">${esc(cat.name)}</span>
+                  <span class="unit-group-name">${esc(tr(cat.name))}</span>
                 </a></li>`
               )
               .join("")}
@@ -994,6 +995,7 @@ export function renderLanding(host) {
         <span class="brand-text">Bytelette</span>
       </a>
       <div class="land-top-actions">
+        <span class="lang-switch"><button type="button" data-lang-switch aria-label="Switch language to French (Canada)">Français</button></span>
         <a class="btn btn--ghost" href="#/login">Sign in</a>
         <a class="btn btn--primary" href="#/start">Start</a>
       </div>
@@ -1026,7 +1028,7 @@ export function renderLanding(host) {
           <button class="btn btn--primary btn--lg try-run" type="button" data-try-run>Run the code</button>
           <div class="try-out-wrap">
             <span class="try-out-label">Output</span>
-            <pre class="try-out" data-try-out aria-live="polite"><span class="try-out-hint">Press Run. Python runs on this page.</span></pre>
+            <pre class="try-out" data-try-out aria-live="polite"><span class="try-out-hint">${tr("Press Run. Python runs on this page.")}</span></pre>
           </div>
         </div>
         <p class="try-note">Real Python. It loads once, about 20 MB, then runs on your device.</p>

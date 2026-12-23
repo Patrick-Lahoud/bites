@@ -1,13 +1,14 @@
 // Byte for Byte: a standalone daily Python coding game.
 // One date-seeded task, local-first history, and the signed-in daily_scores table.
 
-import { runNicheByte } from "./python.js?v=223";
-import { ENGINE_PY } from "./niche-byte-engine.js?v=223";
-import { TASKS, taskForDate, taskForKey } from "./niche-byte-tasks.js?v=223";
-import { api, getToken, isSignedIn, sessionUser } from "./auth.js?v=223";
-import { brandMarkSvg } from "./brand.js?v=223";
-import { reduceMotion, burst, countUp } from "./motion.js?v=223";
-import { playSound, primeSound } from "./sound.js?v=223";
+import { runNicheByte } from "./python.js?v=224";
+import { ENGINE_PY } from "./niche-byte-engine.js?v=224";
+import { TASKS, taskForDate, taskForKey } from "./niche-byte-tasks.js?v=224";
+import { api, getToken, isSignedIn, sessionUser } from "./auth.js?v=224";
+import { brandMarkSvg } from "./brand.js?v=224";
+import { reduceMotion, burst, countUp } from "./motion.js?v=224";
+import { playSound, primeSound } from "./sound.js?v=224";
+import { tr, getLang } from "./i18n.js?v=224";
 
 const PENDING_KEY = "bytelette.daily.pending.v1";
 const TABLE = "/rest/v1/daily_scores";
@@ -29,7 +30,7 @@ function dateFromKey(key) {
 
 function prettyDate(key) {
   try {
-    return dateFromKey(key).toLocaleDateString("en-GB", {
+    return dateFromKey(key).toLocaleDateString(getLang() === "fr-CA" ? "fr-CA" : "en-GB", {
       day: "numeric",
       month: "long",
       year: "numeric",
@@ -42,7 +43,7 @@ function prettyDate(key) {
 
 function shortDate(key) {
   try {
-    return dateFromKey(key).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+    return dateFromKey(key).toLocaleDateString(getLang() === "fr-CA" ? "fr-CA" : "en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
   } catch {
     return key;
   }
@@ -71,8 +72,8 @@ function approachForRecord(task, rec) {
 
 function historyLabel(rec) {
   const task = taskForRecord(rec);
-  if (task) return task.title;
-  return "Older Byte for Byte task";
+  if (task) return tr(task.title);
+  return tr("Older Byte for Byte task");
 }
 
 function publicTask(task) {
@@ -450,10 +451,12 @@ export function renderDaily(host, { getDaily, saveDailyRecord, mergeDailyRecords
   const readDaily = () => (typeof getDaily === "function" ? getDaily() || {} : {});
   const now = new Date();
   const { task, index, dateKey } = taskForDate(now);
+  const taskTitle = tr(task.title);
+  const taskPrompt = tr(task.prompt);
   const total = TASKS.length;
 
   const previousTitle = document.title;
-  document.title = "Byte for Byte · Bytelette";
+  document.title = tr("Byte for Byte · Bytelette");
   document.body.dataset.daily = "1";
 
   let alive = true;
@@ -786,8 +789,8 @@ export function renderDaily(host, { getDaily, saveDailyRecord, mergeDailyRecords
             <span class="daily-locked">${record ? "Solved today" : "Today's task"}</span>
           </div>
           <div class="daily-task-head">
-            <h1 class="daily-question">${esc(task.title)}</h1>
-            <p class="daily-task-prompt">${esc(task.prompt)}</p>
+            <h1 class="daily-question">${esc(taskTitle)}</h1>
+            <p class="daily-task-prompt">${esc(taskPrompt)}</p>
           </div>
           ${record ? resultHtml(record) : formHtml()}
           <p class="daily-foot">A new task comes at midnight your time. One correct answer locks the day.</p>

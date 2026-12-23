@@ -1,8 +1,9 @@
 // Placement ladder: a short adaptive test that finds a learner's starting unit.
 // Each rung has two tasks from the same unit. One pass climbs; two misses step down.
 
-import { PLACEMENT_LOGIC } from "./logic-cases.js?v=223";
-import { logicCasesFor } from "./course-meta.js?v=223";
+import { PLACEMENT_LOGIC } from "./logic-cases.js?v=224";
+import { logicCasesFor } from "./course-meta.js?v=224";
+import { tr } from "./i18n.js?v=224";
 
 export const EXPERIENCE_OPTIONS = [
   { id: "new", label: "I'm new to Python", note: "Start with the first steps.", rungs: [1, 2, 4, 6] },
@@ -162,6 +163,16 @@ const NEW_BASICS_EXTRA = {
   expected: "artichoke\ncrunchy\n",
   require: { re: new RegExp("print\\(\\s*\"artichoke\"\\s*\\)"), message: "Print \"artichoke\" with double quotes, then 'crunchy' with single quotes." }
 };
+
+// Display text follows the chosen language. Expected output and regex rules stay as they are.
+for (const option of EXPERIENCE_OPTIONS) {
+  option.label = tr(option.label);
+  option.note = tr(option.note);
+}
+for (const task of [...Object.values(PLACEMENT_FIRST), ...Object.values(PLACEMENT_EXTRA), NEW_BASICS_FIRST, NEW_BASICS_EXTRA]) {
+  if (task && typeof task.task === "string") task.task = tr(task.task);
+  if (task && task.require && typeof task.require.message === "string") task.require.message = tr(task.require.message);
+}
 
 // Hidden logic checks for placement tasks (build 203), keyed by unit id.
 for (const [id, task] of Object.entries(PLACEMENT_FIRST)) {

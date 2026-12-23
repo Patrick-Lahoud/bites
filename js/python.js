@@ -36,7 +36,7 @@ function ensureWorker(autoPreload) {
     return;
   }
 
-  worker = new Worker(new URL("./python-worker.js?v=223", import.meta.url));
+  worker = new Worker(new URL("./python-worker.js?v=224", import.meta.url));
 
   worker.onmessage = (event) => {
     const msg = event.data;
