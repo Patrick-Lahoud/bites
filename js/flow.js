@@ -20,14 +20,14 @@ import {
   takeResetNotice,
   resetNoticeText,
   takeNextPage
-} from "./auth.js?v=225";
-import { EMAIL_CODE_LIVE, EMAIL_CODE_MIN_LENGTH, EMAIL_CODE_MAX_LENGTH } from "./config.js?v=225";
-import { bootSync, hasLocalProgress, savePlacement } from "./sync.js?v=225";
-import { EXPERIENCE_OPTIONS } from "./placement.js?v=225";
-import { brandMarkSvg } from "./brand.js?v=225";
-import { trackEvent } from "./analytics.js?v=225";
-import { burst } from "./motion.js?v=225";
-import { playSound, primeSound } from "./sound.js?v=225";
+} from "./auth.js?v=226";
+import { EMAIL_CODE_LIVE, EMAIL_CODE_MIN_LENGTH, EMAIL_CODE_MAX_LENGTH } from "./config.js?v=226";
+import { bootSync, hasLocalProgress, savePlacement } from "./sync.js?v=226";
+import { EXPERIENCE_OPTIONS } from "./placement.js?v=226";
+import { brandMarkSvg } from "./brand.js?v=226";
+import { trackEvent } from "./analytics.js?v=226";
+import { burst } from "./motion.js?v=226";
+import { playSound, primeSound } from "./sound.js?v=226";
 
 const esc = (value) =>
   String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -103,6 +103,55 @@ function keepVisible(input) {
     input.scrollIntoView({ block: "center", behavior: "smooth" });
   }, 320);
 }
+
+// Fit the flow screens to the visible box while the phone keyboard is open.
+// visualViewport gives the real visible height; 100dvh is the fallback.
+(function watchFlowViewport() {
+  const vv = typeof window !== "undefined" ? window.visualViewport : null;
+  if (!vv || typeof vv.addEventListener !== "function") return;
+  const root = document.documentElement;
+  let full = Math.round(vv.height || window.innerHeight || 0);
+  let raf = 0;
+  const phone = () => window.matchMedia("(max-width: 640px)").matches;
+  const typing = () => {
+    const el = document.activeElement;
+    return !!(el && el.closest && el.closest(".flow") && /^(INPUT|TEXTAREA)$/.test(el.tagName));
+  };
+  function sync() {
+    raf = 0;
+    if (!phone() || !typing()) {
+      full = Math.round(vv.height || window.innerHeight || 0);
+      root.classList.remove("flow-kbd");
+      document.body.classList.remove("flow-kbd");
+      return;
+    }
+    const height = Math.round(vv.height || window.innerHeight || 0);
+    const top = Math.max(0, Math.round(vv.offsetTop || 0));
+    if (!full || height > full) full = height;
+    const open = height < full - 90 || height <= 520;
+    root.style.setProperty("--flow-vvh", `${height}px`);
+    root.style.setProperty("--flow-vv-top", `${top}px`);
+    root.classList.toggle("flow-kbd", open);
+    document.body.classList.toggle("flow-kbd", open);
+    if (open) {
+      window.requestAnimationFrame(() => {
+        const el = document.activeElement;
+        const card = el && el.closest && el.closest(".flow-card");
+        const submit = card && card.querySelector(".form-submit");
+        if (submit) submit.scrollIntoView({ block: "nearest" });
+      });
+    }
+  }
+  const schedule = () => {
+    if (raf) return;
+    raf = window.requestAnimationFrame(sync);
+  };
+  vv.addEventListener("resize", schedule);
+  vv.addEventListener("scroll", schedule);
+  window.addEventListener("resize", schedule);
+  document.addEventListener("focusin", schedule);
+  document.addEventListener("focusout", schedule);
+})();
 
 function pwStrength(input) {
   const line = passwordLine(input.value);
@@ -297,6 +346,14 @@ export function renderLoginChoice(host) {
 
   send.addEventListener("click", async () => {
     if (send.disabled) return;
+    // A code was just sent to this email: keep the cooldown and go back to
+    // the code screen instead of sending another email.
+    const sent = readSignIn();
+    if (sent.email === email && Date.now() - (sent.sentAt || 0) < COOLDOWN_MS) {
+      playSound("nav");
+      location.hash = "#/login/code";
+      return;
+    }
     primeSound();
     send.disabled = true;
     send.classList.add("is-busy");
@@ -440,7 +497,13 @@ export function renderCodeLogin(host) {
     note(input, "Enter the code from the email.", "bad");
   });
 
-  input.addEventListener("focus", () => keepVisible(input));
+  input.addEventListener("focus", () => {
+    keepVisible(input);
+    // With the keyboard open, keep the Verify button in view below the boxes.
+    setTimeout(() => {
+      if (host.isConnected) submit.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }, 520);
+  });
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -510,7 +573,10 @@ export function renderCodeLogin(host) {
     }
 
     tick();
-    showError(error, result.message || "We could not send a sign-in email right now. Try again.");
+    showError(
+      error,
+      result.message || (EMAIL_CODE_LIVE ? "We could not send a code right now. Try again." : "We could not send a sign-in email right now. Try again.")
+    );
     playSound("wrong");
       shake(form);
     if (result.rateLimited) startCooldown(COOLDOWN_MS);
