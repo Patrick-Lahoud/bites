@@ -2,10 +2,10 @@
 // the visitor: landing, sign-in/onboarding, or the app. The app then loads one
 // chunk per tab, one unit metadata file and one unit lesson module on demand.
 
-import { APP_NAME, APP_DESCRIPTION, APP_BUILD, applyThemeColor } from "./brand.js?v=226";
-import { isSignedIn, SESSION_STORAGE_KEY } from "./session.js?v=226";
-import { trackPageView, trackEvent, installOutboundTracking } from "./analytics.js?v=226";
-import { initI18n, retranslate } from "./i18n.js?v=226";
+import { APP_NAME, APP_DESCRIPTION, APP_BUILD, applyThemeColor } from "./brand.js?v=227";
+import { isSignedIn, SESSION_STORAGE_KEY } from "./session.js?v=227";
+import { trackPageView, trackEvent, installOutboundTracking } from "./analytics.js?v=227";
+import { initI18n, retranslate } from "./i18n.js?v=227";
 
 const view = document.getElementById("view");
 const APP_ROUTE = /^#\/(daily|friends|path|categories|account|placement|placement\/run|category\/[a-z-]+|lesson\/[a-z-]+\/\d+)$/;
@@ -75,7 +75,7 @@ function initChrome() {
 /* ---------- auth links and queries (only loaded when one arrives) ---------- */
 
 async function loadAuth() {
-  return import("./auth.js?v=226");
+  return import("./auth.js?v=227");
 }
 
 function takeNextPage() {
@@ -109,7 +109,7 @@ async function takeAuthHash() {
     if (type === "signup" || type === "magiclink" || type === "email") {
       const session = auth.adoptSession({ access_token: access, refresh_token: refresh, expires_in: expiresIn, expires_at: expiresAt });
       if (session) {
-        import("./sync.js?v=226").then((mod) => mod.bootSync()).catch(() => {});
+        import("./sync.js?v=227").then((mod) => mod.bootSync()).catch(() => {});
         return takeNextPage() || "#/path";
       }
     }
@@ -164,30 +164,30 @@ async function handleAuthQuery() {
 /* ---------- screen modules on demand ---------- */
 
 async function getLanding() {
-  if (!landingMod) landingMod = await import("./landing.js?v=226");
+  if (!landingMod) landingMod = await import("./landing.js?v=227");
   return landingMod;
 }
 
 async function getFlow() {
-  if (!flowMod) flowMod = await import("./flow.js?v=226");
+  if (!flowMod) flowMod = await import("./flow.js?v=227");
   return flowMod;
 }
 
 async function getApp() {
-  if (!appMod) appMod = await import("./app.js?v=226");
+  if (!appMod) appMod = await import("./app.js?v=227");
   return appMod;
 }
 
 // Only the tab for the hash being opened starts with the app shell, so the
 // chunk and its static imports do not wait for the shell to run first.
 function preloadFor(hash) {
-  if (hash === "#/path" || hash.startsWith("#/category/")) return import("./tabs/path.js?v=226").catch(() => null);
-  if (hash.startsWith("#/lesson/")) return import("./tabs/lesson.js?v=226").catch(() => null);
-  if (hash === "#/categories") return import("./tabs/units.js?v=226").catch(() => null);
-  if (hash === "#/account") return import("./tabs/you.js?v=226").catch(() => null);
-  if (hash === "#/placement" || hash === "#/placement/run") return import("./tabs/placement.js?v=226").catch(() => null);
-  if (hash === "#/friends") return import("./friends.js?v=226").catch(() => null);
-  if (hash === "#/daily") return import("./daily.js?v=226").catch(() => null);
+  if (hash === "#/path" || hash.startsWith("#/category/")) return import("./tabs/path.js?v=227").catch(() => null);
+  if (hash.startsWith("#/lesson/")) return import("./tabs/lesson.js?v=227").catch(() => null);
+  if (hash === "#/categories") return import("./tabs/units.js?v=227").catch(() => null);
+  if (hash === "#/account") return import("./tabs/you.js?v=227").catch(() => null);
+  if (hash === "#/placement" || hash === "#/placement/run") return import("./tabs/placement.js?v=227").catch(() => null);
+  if (hash === "#/friends") return import("./friends.js?v=227").catch(() => null);
+  if (hash === "#/daily") return import("./daily.js?v=227").catch(() => null);
   return Promise.resolve(null);
 }
 

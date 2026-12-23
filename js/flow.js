@@ -20,14 +20,14 @@ import {
   takeResetNotice,
   resetNoticeText,
   takeNextPage
-} from "./auth.js?v=226";
-import { EMAIL_CODE_LIVE, EMAIL_CODE_MIN_LENGTH, EMAIL_CODE_MAX_LENGTH } from "./config.js?v=226";
-import { bootSync, hasLocalProgress, savePlacement } from "./sync.js?v=226";
-import { EXPERIENCE_OPTIONS } from "./placement.js?v=226";
-import { brandMarkSvg } from "./brand.js?v=226";
-import { trackEvent } from "./analytics.js?v=226";
-import { burst } from "./motion.js?v=226";
-import { playSound, primeSound } from "./sound.js?v=226";
+} from "./auth.js?v=227";
+import { EMAIL_CODE_LIVE, EMAIL_CODE_MIN_LENGTH, EMAIL_CODE_MAX_LENGTH } from "./config.js?v=227";
+import { bootSync, hasLocalProgress, savePlacement } from "./sync.js?v=227";
+import { EXPERIENCE_OPTIONS } from "./placement.js?v=227";
+import { brandMarkSvg } from "./brand.js?v=227";
+import { trackEvent } from "./analytics.js?v=227";
+import { burst } from "./motion.js?v=227";
+import { playSound, primeSound } from "./sound.js?v=227";
 
 const esc = (value) =>
   String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

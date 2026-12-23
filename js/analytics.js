@@ -3,7 +3,7 @@
 // or missing network never blocks or breaks the app. There is no permission
 // popup: visits are counted for every visitor.
 
-import { SUPABASE } from "./config.js?v=226";
+import { SUPABASE } from "./config.js?v=227";
 
 const SESSION_KEY = "bytelette.analytics.sid.v1";
 const TIMEOUT = 2500;
