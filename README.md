@@ -9,7 +9,7 @@ This manual covers how to run it, run the audits and gates, cut a release, handl
 The site is plain HTML, CSS and JavaScript. There is no build step or server code.
 
 ```sh
-python3 -m http.server 3000 --bind 0.0.0.0 --directory out/v2-b221
+python3 -m http.server 3000 --bind 0.0.0.0 --directory out/v2-b222
 ```
 
 Open `http://localhost:3000/`. Replace `v2-b217` with the build folder you want to test.
@@ -52,7 +52,7 @@ Open `http://localhost:3000/`. Replace `v2-b217` with the build folder you want 
 1. Add the content module `js/<module>.js` with an exported items array (`export const <NAME>_ITEMS = [...]`). Use the next item ids; follow the item shape notes at the top of `js/bytelette.js` and copy the field layout from a nearby unit. Keep units to the same rhythm: a few lessons, a challenge, and an `exit` item at the end.
 2. Add `js/unit-meta/<id>.js` with `export const META = { id, tagline, blurb, items: [[id, kind, title, hasRef], ...] }` matching the items in step 1.
 3. Add the unit id and name to `js/units.js`. Add a `CATEGORIES` entry in `js/course-meta.js` and a `LOADERS[id]` entry that imports the module and returns its items array. Import the module in `js/bytelette.js` if you keep that source file in sync.
-4. Add every new file to `FILES` in `sw.js`. Use the current build number in new `?v=` tags (for example `./basics.js?v=221`).
+4. Add every new file to `FILES` in `sw.js`. Use the current build number in new `?v=` tags (for example `./basics.js?v=222`).
 5. Add hidden logic specs in `tools/specs/*.mjs` for logic-checked items. Run `node tools/check-logic-specs.mjs` to regenerate `js/logic-cases.js` and coverage, or `--no-write` if the content job owns that file.
 6. Run the gates below and check the new unit on the path, in a lesson, in the reference sheet and in the browser at phone and desktop widths.
 
@@ -74,7 +74,7 @@ node tools/check-logic-specs.mjs --no-write
 
 This scans every unit task, placement task and Byte for Byte task. It runs good and bad Python models with real `python3`, checks hidden alternative inputs, and catches output cheats (hardcoded prints, copied expected text, stub functions). It writes `js/logic-cases.js`, `tools/logic-coverage.json` and `tools/logic-coverage.md` unless you pass `--no-write`; use `--no-write` because the content job owns `js/logic-cases.js`. A full run takes about three minutes; `--only=basics,numbers` checks chosen units.
 
-Current baseline (build 221): 1794/1794 unit specs checked by the original spec files (34 base + 1760 unit files), 7164/7164 unit cheat models caught, 16/16 placement specs verified, 64/64 placement cheat models caught, 60/60 daily tasks checked. The 259 newer logic items added in build 221 are verified by the extra verifier below.
+Current baseline (build 222): 1794/1794 unit specs checked by the original spec files (34 base + 1760 unit files), 7164/7164 unit cheat models caught, 16/16 placement specs verified, 64/64 placement cheat models caught, 60/60 daily tasks checked. The 259 newer logic items added in build 221 are verified by the extra verifier below.
 
 ### 2b. Extra hidden-logic verifier
 
@@ -82,17 +82,17 @@ Current baseline (build 221): 1794/1794 unit specs checked by the original spec 
 node tools/verify-extra-logic.mjs
 ```
 
-This checks every entry in `tools/extra/*.json` in real `python3`. Every good model (a reference and a correct alternative where possible) must match the default output, pass the require rule and pass every hidden case. Every bad model (wrong logic with the right default output) must pass the default output and require rule, then fail at least one hidden case. Current baseline (build 221): 352 items (259 converted with logic cases, 93 free-choice skips with recorded reasons), 545 hidden cases, 519 good models, 260 bad models, 0 problems.
+This checks every entry in `tools/extra/*.json` in real `python3`. Every good model (a reference and a correct alternative where possible) must match the default output, pass the require rule and pass every hidden case. Every bad model (wrong logic with the right default output) must pass the default output and require rule, then fail at least one hidden case. Current baseline (build 222): 352 items (259 converted with logic cases, 93 free-choice skips with recorded reasons), 545 hidden cases, 519 good models, 260 bad models, 0 problems.
 
 ### 3. Headless lesson audit
 
 ```sh
-node tools/audit-lessons.mjs out/v2-b221
+node tools/audit-lessons.mjs out/v2-b222
 ```
 
 This drives the real grading engine from the site folder: `js/grader.js` and the Python wrapper and logic runner taken from `js/python-worker.js`, run in real `python3`. For every logic-checked item it runs a wrong-output answer (must fail the output check) and a right-output cheat (hardcoded print, copied expected text or stub function; must still fail overall). It also runs 8 grader hardening self-tests and checks the `logicCasesFor` lookup from `js/course-meta.js` for every category id.
 
-Current baseline (build 221): 2929/2929 logic-checked items (2913 unit entries + 16 placement), wrong-output rejected 2929/2929, right-output cheats rejected 2929/2929 (hardcoded print 976, copied text 976, stub 977), bands logic 61 / rule 2868 / fail 0, self-test 8/8, lookup 77/77 category ids (27 units use module-name keys), 2900/2900 unit logic items reached, placement 16/16; about 5 s.
+Current baseline (build 222): 2929/2929 logic-checked items (2913 unit entries + 16 placement), wrong-output rejected 2929/2929, right-output cheats rejected 2929/2929 (hardcoded print 976, copied text 976, stub 977), bands logic 61 / rule 2868 / fail 0, self-test 8/8, lookup 77/77 category ids (27 units use module-name keys), 2900/2900 unit logic items reached, placement 16/16; about 5 s.
 
 ### 4. Plain content gates
 
@@ -102,7 +102,7 @@ node tools/check-content.mjs
 node tools/check-daily.mjs
 ```
 
-- `check-logic` checks every entry in `js/logic-cases.js` and placement logic (keys, cases, named inputs). Current baseline (build 221): 2929 entries, 5688 cases (4558 with `set`, 1112 with `call`), 7346 named input keys, 0 errors, 66 known legacy issues, 558 warnings.
+- `check-logic` checks every entry in `js/logic-cases.js` and placement logic (keys, cases, named inputs). Current baseline (build 222): 2929 entries, 5688 cases (4558 with `set`, 1112 with `call`), 7346 named input keys, 0 errors, 66 known legacy issues, 558 warnings.
 - `content-logic-report.md` lists 2900 items that check logic, 93 free-choice items with logged reasons, and 0 output-only items with no logged reason.
 - `check-content` checks every item's fields, markup, rules and hidden inputs, and runs every lesson demo in real Python. Current baseline (build 218): 2993 tasks, 2459 lesson demos run, 0 errors, 68 known legacy issues.
 - `check-daily` checks the Byte for Byte task bank, scoring and the B-054 deterministic-daily proof: all 60 days at 7 times of day, repeated calls, a fresh module import, local-midnight resets and child Node processes in 7 time zones give the same task for the same local date. Current baseline: PASS 60 tasks, 273 approaches, 385 hidden tests.
@@ -112,10 +112,10 @@ node tools/check-daily.mjs
 ### 5. Release gate
 
 ```sh
-node tools/check-release.mjs out/v2-b221
+node tools/check-release.mjs out/v2-b222
 ```
 
-`out/v2-b221` is the shipped site folder inside the package. Pass `--no-audit` to skip the headless lesson audit for a quick static check; with no folder argument the tool checks the newest `out/v2-b<number>` folder.
+`out/v2-b222` is the shipped site folder inside the package. Pass `--no-audit` to skip the headless lesson audit for a quick static check; with no folder argument the tool checks the newest `out/v2-b<number>` folder.
 
 It fails with exit code 1 when:
 
@@ -158,8 +158,8 @@ Test the changed screens in a real browser at 390x844 (phone) and 1440x900 (desk
 
 The site is static files. There is no server to build or restart.
 
-1. Finish the gates and build the shipped folder (`out/v2-b221`). Apply any new SQL file in `supabase/migrations/` in the Supabase SQL editor first.
-2. Deploy the shipped files to your static host (for example Surge: `npx surge out/v2-b221`). Deploy only the site files, not `README.md`, `plans/`, `tools/`, `supabase/`, `CNAME` or `content-logic-report.md`. Keep `robots.txt` and `sitemap.xml` at the site root. Do not put secrets in the site folder.
+1. Finish the gates and build the shipped folder (`out/v2-b222`). Apply any new SQL file in `supabase/migrations/` in the Supabase SQL editor first.
+2. Deploy the shipped files to your static host (for example Surge: `npx surge out/v2-b222`). Deploy only the site files, not `README.md`, `plans/`, `tools/`, `supabase/`, `CNAME` or `content-logic-report.md`. Keep `robots.txt` and `sitemap.xml` at the site root. Do not put secrets in the site folder.
 3. Do not deploy from a normal build task unless the user asks. Deploy is a separate manual step.
 4. Open the live site after deploy and check: footer build number, Privacy/Terms links, a lesson and Run, sound, reference sheet, Byte for Byte, Account, Friends, the service worker reload to the new build, and that no visit count popup appears.
 

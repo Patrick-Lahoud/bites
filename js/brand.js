@@ -4,7 +4,7 @@ export const APP_NAME = "Bytelette";
 
 // Build stamp. Bump this, and the ?v= numbers in index.html, with every release.
 // The service worker uses it as the cache key, so nobody keeps an old copy.
-export const APP_BUILD = "221";
+export const APP_BUILD = "222";
 
 // One line that describes the app. Used in the page description.
 export const APP_DESCRIPTION =
