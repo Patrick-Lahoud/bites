@@ -1,0 +1,205 @@
+{
+ "unit": "projects-nine",
+ "module": "projects9",
+ "items": {
+  "9": {
+   "cases": [
+    {
+     "set": {
+      "briefing": "name,amount,note\n Nora , 4 , Order 220: Nora paid $4.50 on 2026-05-09.\nZoe, 2, Order 221: Zoe paid $9.99 on 2026-06-01.\nbad, 3\nEve, nope, Order 222: Eve paid $1.00 on 2026-07-02.\n"
+     },
+     "has": [
+      "clean rows: 2",
+      "dropped: 2",
+      "Nora",
+      "2026-05-09",
+      "$4.50",
+      "Zoe",
+      "$9.99"
+     ],
+     "label": "two good rows and two dropped rows",
+     "expect": ""
+    },
+    {
+     "set": {
+      "briefing": "name,amount,note\n Ada , 6 , Order 210: Ada paid $8.00 on 2027-02-03.\nBob, 2, Order 211: Bob paid $4.50 on 2027-01-05.\nCara, 3, Order 212: Cara paid $6.00 on 2027-03-07.\nbad, 3\n"
+     },
+     "has": [
+      "clean rows: 3",
+      "dropped: 1",
+      "Cara",
+      "2027-03-07",
+      "$6.00"
+     ],
+     "label": "three good rows and one dropped row",
+     "expect": ""
+    }
+   ],
+   "good": [
+    {
+     "name": "csv reader loop",
+     "code": "import csv, io, re\nbriefing = \"name,amount,note\\n Ada , 6 , Order 210: Ada paid $8.00 on 2027-02-03.\\nBob, 2, Order 211: Bob paid $4.50 on 2027-01-05.\\nbadrow, 3\\nCara, nope, Order 212: Cara paid $6.00 on 2027-03-07.\\n\"\nmemo = io.StringIO(briefing)\nclean = []\ndropped = 0\nreader = csv.reader(memo)\nnext(reader)\nfor row in reader:\n    if len(row) != 3:\n        dropped += 1\n        continue\n    try:\n        amount = int(row[1].strip())\n    except ValueError:\n        dropped += 1\n        continue\n    note = row[2]\n    nm = re.search(r\"Order \\d+: ([A-Za-z]+) paid\", note)\n    dm = re.search(r\"\\d{4}-\\d{2}-\\d{2}\", note)\n    pm = re.search(r\"\\$[0-9.]+\", note)\n    info = {\n        \"name\": nm.group(1) if nm else \"missing\",\n        \"date\": dm.group(0) if dm else \"missing\",\n        \"price\": pm.group(0) if pm else \"missing\",\n    }\n    clean.append((row[0].strip(), amount, info))\nprint(\"clean rows:\", len(clean))\nfor item in clean:\n    print(item)\nprint(\"dropped:\", dropped)\nprint(\"what you built: a tidy table that cleans csv rows, extracts date, name and price from free text, and counts dropped rows.\")"
+    },
+    {
+     "name": "list of reader rows",
+     "code": "import csv, io, re\nbriefing = \"name,amount,note\\n Ada , 6 , Order 210: Ada paid $8.00 on 2027-02-03.\\nBob, 2, Order 211: Bob paid $4.50 on 2027-01-05.\\nbadrow, 3\\nCara, nope, Order 212: Cara paid $6.00 on 2027-03-07.\\n\"\nclean = []\ndropped = 0\nrows = list(csv.reader(io.StringIO(briefing)))[1:]\nfor row in rows:\n    if len(row) != 3:\n        dropped += 1\n        continue\n    try:\n        amount = int(row[1])\n    except ValueError:\n        dropped += 1\n        continue\n    text = row[2]\n    found = re.search(r\"Order \\d+: ([A-Za-z]+) paid \\$([0-9.]+) on (\\d{4}-\\d{2}-\\d{2})\", text)\n    if found:\n        info = {\"name\": found.group(1), \"date\": found.group(3), \"price\": \"$\" + found.group(2)}\n    else:\n        info = {\"name\": \"missing\", \"date\": \"missing\", \"price\": \"missing\"}\n    clean.append([row[0].strip(), amount, info])\nprint(\"clean rows:\", len(clean))\nfor item in clean:\n    print(item)\nprint(\"dropped:\", dropped)\nprint(\"what you built: a tidy table that cleans csv rows, extracts date, name and price from free text, and counts dropped rows.\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "prints the shown default rows instead of parsing the memo",
+     "code": "import csv, io, re\nbriefing = \"name,amount,note\\n Ada , 6 , Order 210: Ada paid $8.00 on 2027-02-03.\\nBob, 2, Order 211: Bob paid $4.50 on 2027-01-05.\\nbadrow, 3\\nCara, nope, Order 212: Cara paid $6.00 on 2027-03-07.\\n\"\nmemo = io.StringIO(briefing)\nclean = []\ndropped = 0\nreader = csv.reader(memo)\nnext(reader)\nfor row in reader:\n    if len(row) != 3:\n        dropped += 1\n        continue\n    try:\n        amount = int(row[1].strip())\n    except ValueError:\n        dropped += 1\n        continue\n    re.search(r\"Order\", row[2])\nprint(\"clean rows: 2\")\nprint((\"Ada\", 6, {\"name\": \"Ada\", \"date\": \"2027-02-03\", \"price\": \"$8.00\"}))\nprint((\"Bob\", 2, {\"name\": \"Bob\", \"date\": \"2027-01-05\", \"price\": \"$4.50\"}))\nprint(\"dropped: 2\")\nprint(\"what you built: a tidy table that cleans csv rows, extracts date, name and price from free text, and counts dropped rows.\")"
+    }
+   ]
+  },
+  "14": {
+   "cases": [
+    {
+     "set": {
+      "menu": {
+       "a": "$3.00",
+       "b": "$4.00",
+       "c": "$1.00"
+      },
+      "wallet": 2000,
+      "cart": [
+       "a",
+       "b"
+      ]
+     },
+     "has": [
+      "you win!"
+     ],
+     "lacks": [
+      "try again"
+     ],
+     "label": "total clears 700 cents and fits the wallet",
+     "expect": ""
+    },
+    {
+     "set": {
+      "menu": {
+       "a": "$3.00",
+       "b": "$4.00",
+       "c": "$1.00"
+      },
+      "wallet": 500,
+      "cart": [
+       "a",
+       "b"
+      ]
+     },
+     "has": [
+      "try again"
+     ],
+     "lacks": [
+      "you win!"
+     ],
+     "label": "total is more than the wallet",
+     "expect": ""
+    },
+    {
+     "set": {
+      "menu": {
+       "a": "$1.00",
+       "b": "$1.00",
+       "c": "$1.00"
+      },
+      "wallet": 2000,
+      "cart": [
+       "a",
+       "b"
+      ]
+     },
+     "has": [
+      "try again"
+     ],
+     "lacks": [
+      "you win!"
+     ],
+     "label": "total stays below 700 cents",
+     "expect": ""
+    }
+   ],
+   "good": [
+    {
+     "name": "for loop over the cart",
+     "code": "def to_cents(text):\n    return int(round(float(text.replace(\"$\", \"\").strip()) * 100))\nmenu = {\"tea\": \"$2.50\", \"cake\": \"$3.00\", \"jam\": \"$1.00\"}\nwallet = 700\ncart = [\"tea\", \"cake\"]\nlines = []\nsubtotal = 0\nfor item in cart:\n    cents = to_cents(menu[item])\n    lines.append((item, cents))\n    subtotal += cents\ntax = round(subtotal * 0.05)\ntotal = subtotal + tax\nprint(\"lines:\", lines)\nprint(\"subtotal:\", subtotal)\nprint(\"tax:\", tax)\nprint(\"total:\", total)\nprint(\"add up check:\", subtotal + tax == total)\nprint(\"change:\", max(wallet - total, 0))\nprint(\"shortfall:\", max(total - wallet, 0))\nif total >= 700 and total <= wallet:\n    print(\"you win!\")\nelse:\n    print(\"try again\")"
+    },
+    {
+     "name": "loop with sum",
+     "code": "def to_cents(text):\n    return int(float(text.replace(\"$\", \"\")) * 100)\nmenu = {\"tea\": \"$2.50\", \"cake\": \"$3.00\", \"jam\": \"$1.00\"}\nwallet = 700\ncart = [\"tea\", \"cake\"]\nlines = []\nfor item in cart:\n    lines.append((item, to_cents(menu[item])))\nsubtotal = sum(cents for name, cents in lines)\ntax = round(subtotal * 0.05)\ntotal = subtotal + tax\nprint(\"lines:\", lines)\nprint(\"subtotal:\", subtotal)\nprint(\"tax:\", tax)\nprint(\"total:\", total)\nprint(\"add up check:\", subtotal + tax == total)\nprint(\"change:\", wallet - total if wallet > total else 0)\nprint(\"shortfall:\", total - wallet if total > wallet else 0)\nresult = \"you win!\" if total >= 700 and total <= wallet else \"try again\"\nprint(result)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "always says try again regardless of total and wallet",
+     "code": "def to_cents(text):\n    return int(round(float(text.replace(\"$\", \"\").strip()) * 100))\nmenu = {\"tea\": \"$2.50\", \"cake\": \"$3.00\", \"jam\": \"$1.00\"}\nwallet = 700\ncart = [\"tea\", \"cake\"]\nlines = []\nsubtotal = 0\nfor item in cart:\n    cents = to_cents(menu[item])\n    lines.append((item, cents))\n    subtotal += cents\ntax = round(subtotal * 0.05)\ntotal = subtotal + tax\nprint(\"lines:\", lines)\nprint(\"subtotal:\", subtotal)\nprint(\"tax:\", tax)\nprint(\"total:\", total)\nprint(\"add up check:\", subtotal + tax == total)\nprint(\"change:\", max(wallet - total, 0))\nprint(\"shortfall:\", max(total - wallet, 0))\nprint(\"try again\")"
+    }
+   ]
+  },
+  "24": {
+   "skip": "sys.argv is an attribute assignment the hidden-input swap cannot rebind, and the temp folder report is free-form file output."
+  },
+  "25": {
+   "cases": [
+    {
+     "call": "run([[\" Bob \", 2], [\" alice \", 1], [\"Carol\", 3]])",
+     "expect": "[('alice', 1), ('bob', 2), ('carol', 3)]",
+     "label": "mixed case and spaces are cleaned and sorted"
+    },
+    {
+     "call": "run([[\"Zed\", 9], [\" amy \", 4]])",
+     "expect": "[('amy', 4), ('zed', 9)]",
+     "label": "another pair of rows"
+    }
+   ],
+   "good": [
+    {
+     "name": "generator inside sorted",
+     "code": "rows = [(\"ada\", 2), (\"bob\", 1), (\"cid\", 3)]\ndef run(rows):\n    return sorted((name.strip().lower(), value) for name, value in rows)\nprint(\"rows:\", len(rows))\nprint(\"sorted:\", run(rows))"
+    },
+    {
+     "name": "explicit loop then sort",
+     "code": "rows = [(\"ada\", 2), (\"bob\", 1), (\"cid\", 3)]\ndef run(rows):\n    out = []\n    for name, value in rows:\n        out.append((name.strip().lower(), value))\n    return sorted(out)\nprint(\"rows:\", len(rows))\nprint(\"sorted:\", run(rows))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "does not strip or lowercase names",
+     "code": "rows = [(\"ada\", 2), (\"bob\", 1), (\"cid\", 3)]\ndef run(rows):\n    return sorted((name, value) for name, value in rows)\nprint(\"rows:\", len(rows))\nprint(\"sorted:\", run(rows))"
+    }
+   ]
+  },
+  "29": {
+   "cases": [
+    {
+     "call": "pipeline([[\"Ada\", 2], [\"ada\", 1], [\"BOB\", 4]])",
+     "expect": "['ada:3', 'bob:4']",
+     "label": "mixed case names merge and sort"
+    },
+    {
+     "call": "pipeline([[\"Zed\", 1], [\"Amy\", 2], [\"zed\", 5]])",
+     "expect": "['amy:2', 'zed:6']",
+     "label": "second mixed case note"
+    }
+   ],
+   "good": [
+    {
+     "name": "dictionary counts",
+     "code": "import sys\ndef pipeline(note):\n    counts = {}\n    for name, amount in note:\n        key = name.lower()\n        counts[key] = counts.get(key, 0) + int(amount)\n    return [f\"{key}:{counts[key]}\" for key in sorted(counts)]\ndef main(args):\n    if len(args) != 1:\n        print(\"usage: report.py COUNT\")\n        return 1\n    count = int(args[0])\n    note = [[\"ada\", 2], [\"bob\", 1], [\"eve\", 3]]\n    first = pipeline(note)\n    card = pipeline(reversed(note))\n    print(\"rows:\", len(note))\n    print(\"first:\", first)\n    print(\"second:\", card)\n    print(\"match:\", first == card)\n    print(\"what you built: a command-line pipeline run twice on your rows with sorted output and a match check.\")\n    return 0 if first == card else 1\nsys.argv = [\"report.py\", \"3\"]\ntry:\n    sys.exit(main(sys.argv[1:]))\nexcept SystemExit as exc:\n    print(\"exit code:\", exc.code)"
+    },
+    {
+     "name": "loop over sorted keys",
+     "code": "import sys\ndef pipeline(note):\n    counts = {}\n    for name, amount in note:\n        key = name.lower()\n        if key in counts:\n            counts[key] += int(amount)\n        else:\n            counts[key] = int(amount)\n    lines = []\n    for key in sorted(counts):\n        lines.append(key + \":\" + str(counts[key]))\n    return lines\ndef main(args):\n    if len(args) != 1:\n        print(\"usage: report.py COUNT\")\n        return 1\n    count = int(args[0])\n    note = [[\"ada\", 2], [\"bob\", 1], [\"eve\", 3]]\n    first = pipeline(note)\n    card = pipeline(reversed(note))\n    print(\"rows:\", len(note))\n    print(\"first:\", first)\n    print(\"second:\", card)\n    print(\"match:\", first == card)\n    print(\"what you built: a command-line pipeline run twice on your rows with sorted output and a match check.\")\n    return 0 if first == card else 1\nsys.argv = [\"report.py\", \"3\"]\ntry:\n    sys.exit(main(sys.argv[1:]))\nexcept SystemExit as exc:\n    print(\"exit code:\", exc.code)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "does not lowercase names before counting",
+     "code": "import sys\ndef pipeline(note):\n    counts = {}\n    for name, amount in note:\n        key = name\n        counts[key] = counts.get(key, 0) + int(amount)\n    return [f\"{key}:{counts[key]}\" for key in sorted(counts)]\ndef main(args):\n    if len(args) != 1:\n        print(\"usage: report.py COUNT\")\n        return 1\n    count = int(args[0])\n    note = [[\"ada\", 2], [\"bob\", 1], [\"eve\", 3]]\n    first = pipeline(note)\n    card = pipeline(reversed(note))\n    print(\"rows:\", len(note))\n    print(\"first:\", first)\n    print(\"second:\", card)\n    print(\"match:\", first == card)\n    print(\"what you built: a command-line pipeline run twice on your rows with sorted output and a match check.\")\n    return 0 if first == card else 1\nsys.argv = [\"report.py\", \"3\"]\ntry:\n    sys.exit(main(sys.argv[1:]))\nexcept SystemExit as exc:\n    print(\"exit code:\", exc.code)"
+    }
+   ]
+  }
+ }
+}

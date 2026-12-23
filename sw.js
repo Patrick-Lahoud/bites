@@ -228,7 +228,6 @@ const FILES = [
   "js/words.js",
   "manifest.webmanifest",
   "privacy.html",
-  "recap-task.json",
   "robots.txt",
   "sitemap.xml",
   "terms.html"

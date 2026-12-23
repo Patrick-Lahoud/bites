@@ -1,0 +1,124 @@
+{
+ "unit": "clusters",
+ "module": "clusters",
+ "items": {
+  "6": {
+   "cases": [
+    {
+     "set": {
+      "fleets": [
+       1,
+       5,
+       1,
+       5
+      ],
+      "centres": [
+       1,
+       5
+      ]
+     },
+     "expect": "rows: 4\ngroups: [0, 1, 0, 1]\nsizes: 2 2\nmeans: 1.0 5.0\n",
+     "label": "fleets and centres split into two groups"
+    },
+    {
+     "set": {
+      "fleets": [
+       3,
+       6
+      ],
+      "centres": [
+       0,
+       6
+      ]
+     },
+     "expect": "rows: 2\ngroups: [0, 1]\nsizes: 1 1\nmeans: 3.0 6.0\n",
+     "label": "a tie goes to group zero"
+    }
+   ],
+   "good": [
+    {
+     "name": "for loop with if",
+     "code": "fleets = [1, 2, 2, 4]\ncentres = [1, 4]\nsquads = []\nfor n in fleets:\n    if abs(n - centres[1]) < abs(n - centres[0]):\n        squads.append(1)\n    else:\n        squads.append(0)\ng0 = [n for n, g in zip(fleets, squads) if g == 0]\ng1 = [n for n, g in zip(fleets, squads) if g == 1]\nprint(\"rows:\", len(fleets))\nprint(\"groups:\", squads)\nprint(\"sizes:\", squads.count(0), squads.count(1))\nprint(\"means:\", round(sum(g0) / len(g0), 2), round(sum(g1) / len(g1), 2))"
+    },
+    {
+     "name": "distances computed first",
+     "code": "fleets = [1, 2, 2, 4]\ncentres = [1, 4]\nsquads = []\nfor value in fleets:\n    near0 = abs(value - centres[0])\n    near1 = abs(value - centres[1])\n    squads.append(1 if near1 < near0 else 0)\ng0 = [fleets[i] for i in range(len(fleets)) if squads[i] == 0]\ng1 = [fleets[i] for i in range(len(fleets)) if squads[i] == 1]\nprint(\"rows:\", len(fleets))\nprint(\"groups:\", squads)\nprint(\"sizes:\", squads.count(0), squads.count(1))\nprint(\"means:\", round(sum(g0) / len(g0), 2), round(sum(g1) / len(g1), 2))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "uses <= so a tie goes to the second centre",
+     "code": "fleets = [1, 2, 2, 4]\ncentres = [1, 4]\nsquads = []\nfor n in fleets:\n    if abs(n - centres[1]) <= abs(n - centres[0]):\n        squads.append(1)\n    else:\n        squads.append(0)\ng0 = [n for n, g in zip(fleets, squads) if g == 0]\ng1 = [n for n, g in zip(fleets, squads) if g == 1]\nprint(\"rows:\", len(fleets))\nprint(\"groups:\", squads)\nprint(\"sizes:\", squads.count(0), squads.count(1))\nprint(\"means:\", round(sum(g0) / len(g0), 2), round(sum(g1) / len(g1), 2))"
+    }
+   ]
+  },
+  "13": {
+   "skip": "Free-choice pairs with no named point list and no function; hidden centre changes cannot produce a stable expected output across learners."
+  },
+  "18": {
+   "cases": [
+    {
+     "call": "print(dist((2, 1), (0, 0)))",
+     "expect": "3\n",
+     "label": "dist adds the two absolute gaps"
+    },
+    {
+     "call": "print(dist((5, 9), (2, 4)))",
+     "expect": "8\n",
+     "label": "dist works on a second pair"
+    }
+   ],
+   "good": [
+    {
+     "name": "tuple index distance",
+     "code": "def dist(point, centre):\n    return abs(point[0] - centre[0]) + abs(point[1] - centre[1])\ndef assign(point, centres):\n    return 1 if dist(point, centres[1]) < dist(point, centres[0]) else 0\ndef move(points, groups, centres):\n    out = []\n    for g in (0, 1):\n        members = [p for p, group in zip(points, groups) if group == g]\n        if members:\n            out.append((round(sum(p[0] for p in members) / len(members)), round(sum(p[1] for p in members) / len(members))))\n        else:\n            out.append(centres[g])\n    return out\npoints = [(1, 1), (2, 1), (9, 9), (10, 9)]\ncentres = [(1, 1), (10, 10)]\ngroups = [0, 0, 0, 0]\nwhile True:\n    groups = [assign(p, centres) for p in points]\n    new_centres = move(points, groups, centres)\n    if new_centres == centres:\n        break\n    centres = new_centres\nprint(\"rows:\", len(points))\nprint(\"groups:\", groups)\nprint(\"sizes:\", groups.count(0), groups.count(1))\nprint(\"means:\", centres)\nfor p, g in zip(points, groups):\n    print(p, \"group\", g, \"distance\", dist(p, centres[g]))"
+    },
+    {
+     "name": "unpacked distance helper",
+     "code": "def dist(p, c):\n    x, y = p\n    cx, cy = c\n    return abs(x - cx) + abs(y - cy)\ndef assign(p, centres):\n    d0 = dist(p, centres[0])\n    d1 = dist(p, centres[1])\n    return 1 if d1 < d0 else 0\ndef move(points, groups, centres):\n    result = []\n    for g in (0, 1):\n        pts = [points[i] for i in range(len(points)) if groups[i] == g]\n        if pts:\n            result.append((round(sum(x for x, y in pts) / len(pts)), round(sum(y for x, y in pts) / len(pts))))\n        else:\n            result.append(centres[g])\n    return result\npoints = [(0, 0), (1, 0), (8, 8), (9, 8)]\ncentres = [(0, 0), (9, 9)]\ngroups = [0, 0, 0, 0]\nchanged = True\nwhile changed:\n    groups = [assign(p, centres) for p in points]\n    nxt = move(points, groups, centres)\n    changed = nxt != centres\n    centres = nxt\nprint(\"rows:\", len(points))\nprint(\"groups:\", groups)\nprint(\"sizes:\", groups.count(0), groups.count(1))\nprint(\"means:\", centres)\nfor p, g in zip(points, groups):\n    print(p, \"group\", g, \"distance\", dist(p, centres[g]))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "distance forgets the y gap",
+     "code": "def dist(point, centre):\n    return abs(point[0] - centre[0])\ndef assign(point, centres):\n    return 1 if dist(point, centres[1]) < dist(point, centres[0]) else 0\ndef move(points, groups, centres):\n    out = []\n    for g in (0, 1):\n        members = [p for p, group in zip(points, groups) if group == g]\n        out.append(centres[g] if not members else (round(sum(p[0] for p in members) / len(members)), round(sum(p[1] for p in members) / len(members))))\n    return out\npoints = [(1, 1), (2, 1), (9, 9), (10, 9)]\ncentres = [(1, 1), (10, 10)]\ngroups = [0, 0, 0, 0]\nwhile True:\n    groups = [assign(p, centres) for p in points]\n    new_centres = move(points, groups, centres)\n    if new_centres == centres:\n        break\n    centres = new_centres\nprint(\"rows:\", len(points))\nprint(\"groups:\", groups)\nprint(\"sizes:\", groups.count(0), groups.count(1))\nprint(\"means:\", centres)\nfor p, g in zip(points, groups):\n    print(p, \"group\", g, \"distance\", dist(p, centres[g]))"
+    }
+   ]
+  },
+  "25": {
+   "cases": [
+    {
+     "call": "print(distance((2, 1), (1, 1)))",
+     "expect": "1\n",
+     "label": "distance on a close pair"
+    },
+    {
+     "call": "print(distance((8, 9), (1, 1)))",
+     "expect": "15\n",
+     "label": "distance on a far pair"
+    },
+    {
+     "call": "print(distance((0, 0), (3, 4)))",
+     "expect": "7\n",
+     "label": "distance adds both gaps"
+    }
+   ],
+   "good": [
+    {
+     "name": "tuple index helper",
+     "code": "def distance(p, c):\n    return abs(p[0] - c[0]) + abs(p[1] - c[1])\ncentre = (1, 1)\npoints = [(2, 1), (8, 9), (1, 3)]\nfor p in points:\n    print(p, \"distance:\", distance(p, centre))\nprint(\"The centre is near the first pair.\")"
+    },
+    {
+     "name": "unpacked helper",
+     "code": "def distance(point, centre):\n    x, y = point\n    cx, cy = centre\n    return abs(x - cx) + abs(y - cy)\ncentre = (2, 2)\npairs = [(0, 0), (5, 5), (2, 4)]\nfor pair in pairs:\n    print(pair, \"distance to centre:\", distance(pair, centre))\nprint(\"My centre sits between these pairs.\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "distance forgets the y gap",
+     "code": "def distance(p, c):\n    return abs(p[0] - c[0])\ncentre = (1, 1)\npoints = [(2, 1), (8, 9), (1, 3)]\nfor p in points:\n    print(p, \"distance:\", distance(p, centre))\nprint(\"The centre is near the first pair.\")"
+    }
+   ]
+  }
+ }
+}

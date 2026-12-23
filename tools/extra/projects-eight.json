@@ -1,0 +1,205 @@
+{
+ "unit": "projects-eight",
+ "module": "projects8",
+ "items": {
+  "5": {
+   "cases": [
+    {
+     "call": "print(slow_lookup([\"ant\",\"bee\",\"cat\",\"dog\",\"eel\"], \"dog\")[0], bisect_lookup([\"ant\",\"bee\",\"cat\",\"dog\",\"eel\"], \"cat\")[0], fast_lookup([\"ant\",\"bee\",\"cat\",\"dog\",\"eel\"], \"zzz\")[0])",
+     "has": [
+      "dog cat -1"
+     ],
+     "label": "dog found, cat found, zzz missing",
+     "expect": "timer: slow_lookup done\ntimer: bisect_lookup done\ntimer: fast_lookup done\ndog cat -1\n"
+    },
+    {
+     "call": "print(slow_lookup([\"ant\",\"bee\",\"cat\"], \"cat\")[0], bisect_lookup([\"ant\",\"bee\",\"cat\"], \"cat\")[0], bisect_lookup([\"ant\",\"bee\",\"cat\"], \"aardvark\")[0], fast_lookup([\"ant\",\"bee\",\"cat\"], \"zzz\")[0])",
+     "has": [
+      "cat cat -1 -1"
+     ],
+     "label": "word before the list is missing",
+     "expect": "timer: slow_lookup done\ntimer: bisect_lookup done\ntimer: bisect_lookup done\ntimer: fast_lookup done\ncat cat -1 -1\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import bisect\nimport time\nfrom functools import wraps\n\ndef timed(fn):\n    @wraps(fn)\n    def wrapper(*args, **kwargs):\n        start = time.perf_counter()\n        result = fn(*args, **kwargs)\n        wrapper.last_span = time.perf_counter() - start\n        print(\"timer:\", fn.__name__, \"done\")\n        return result\n    return wrapper\n\n@timed\ndef slow_lookup(words, target):\n    steps = 0\n    for word in words:\n        steps += 1\n        if word == target:\n            return word, steps\n        if word > target:\n            break\n    return -1, steps\n\n@timed\ndef bisect_lookup(words, target):\n    pos = bisect.bisect_left(words, target)\n    if pos < len(words) and words[pos] == target:\n        return words[pos], 1\n    return -1, 1\n\n@timed\ndef fast_lookup(words, target):\n    seen = set(words)\n    if target in seen:\n        return target, 1\n    return -1, 1\n\nwords = [\"apple\", \"berry\", \"cherry\", \"date\", \"fig\"]\ntarget = \"date\"\nslow = slow_lookup(words, target)\nbis = bisect_lookup(words, target)\nfast = fast_lookup(words, target)\nprint(\"slow result:\", slow)\nprint(\"bisect result:\", bis)\nprint(\"fast result:\", fast)\nprint(\"same value:\", slow[0] == bis[0] == fast[0])\nprint(\"steps list:\", [slow[1], bis[1], fast[1]])\nprint(\"timed lookup done\")\n"
+    },
+    {
+     "name": "alternative",
+     "code": "import bisect\nimport time\nfrom functools import wraps\n\ndef timed(fn):\n    @wraps(fn)\n    def wrapper(*args, **kwargs):\n        start = time.perf_counter()\n        result = fn(*args, **kwargs)\n        wrapper.last_span = time.perf_counter() - start\n        print(fn.__name__, \"done\")\n        return result\n    return wrapper\n\n@timed\ndef slow_lookup(words, target):\n    steps = 0\n    for i, word in enumerate(words):\n        steps += 1\n        if word == target:\n            return word, steps\n        if word > target:\n            return -1, steps\n    return -1, steps\n\n@timed\ndef bisect_lookup(words, target):\n    pos = bisect.bisect_left(words, target)\n    found = pos < len(words) and words[pos] == target\n    return (words[pos], 1) if found else (-1, 1)\n\n@timed\ndef fast_lookup(words, target):\n    return (target, 1) if target in set(words) else (-1, 1)\n\nwords = [\"apple\", \"berry\", \"cherry\", \"date\", \"fig\"]\ntarget = \"date\"\nslow = slow_lookup(words, target)\nbis = bisect_lookup(words, target)\nfast = fast_lookup(words, target)\nprint(\"same value:\", slow[0] == bis[0] == fast[0])\nprint(\"timed lookup done\")\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "bisect returns the neighbour when the word is missing",
+     "code": "import bisect\nimport time\nfrom functools import wraps\n\ndef timed(fn):\n    @wraps(fn)\n    def wrapper(*args, **kwargs):\n        start = time.perf_counter()\n        result = fn(*args, **kwargs)\n        wrapper.last_span = time.perf_counter() - start\n        print(\"timer:\", fn.__name__, \"done\")\n        return result\n    return wrapper\n\n@timed\ndef slow_lookup(words, target):\n    steps = 0\n    for word in words:\n        steps += 1\n        if word == target:\n            return word, steps\n    return -1, steps\n\n@timed\ndef bisect_lookup(words, target):\n    pos = bisect.bisect_left(words, target)\n    if pos < len(words):\n        return words[pos], 1\n    return -1, 1\n\n@timed\ndef fast_lookup(words, target):\n    seen = set(words)\n    if target in seen:\n        return target, 1\n    return -1, 1\n\nwords = [\"apple\", \"berry\", \"cherry\", \"date\", \"fig\"]\ntarget = \"date\"\nslow = slow_lookup(words, target)\nbis = bisect_lookup(words, target)\nfast = fast_lookup(words, target)\nprint(\"same value:\", slow[0] == bis[0] == fast[0])\nprint(\"timed lookup done\")\n"
+    }
+   ]
+  },
+  "10": {
+   "skip": "learner picks unnamed CSV rows and keeps output layout free; no named input or callable cleaner function"
+  },
+  "15": {
+   "skip": "learner picks unnamed shipment log text; no named input and no callable clean function"
+  },
+  "20": {
+   "cases": [
+    {
+     "set": {
+      "secret": "berry",
+      "guesses": [
+       "b",
+       "x",
+       "e",
+       "r",
+       "y",
+       "q"
+      ]
+     },
+     "label": "secret = berry, win before six misses",
+     "expect": "b -> hit: b _ _ _ _\nx -> miss: 1 of 6, b _ _ _ _\ne -> hit: b e _ _ _\nr -> hit: b e r r _\ny -> hit: b e r r y\nyou win! the word was berry\nhits: 4 misses: 1\n"
+    },
+    {
+     "set": {
+      "secret": "cat",
+      "guesses": [
+       "z",
+       "x",
+       "q",
+       "w",
+       "v",
+       "u",
+       "c"
+      ]
+     },
+     "label": "secret = cat, six misses before the win",
+     "expect": "z -> miss: 1 of 6, _ _ _\nx -> miss: 2 of 6, _ _ _\nq -> miss: 3 of 6, _ _ _\nw -> miss: 4 of 6, _ _ _\nv -> miss: 5 of 6, _ _ _\nu -> miss: 6 of 6, _ _ _\nyou lose! the word was cat\nhits: 0 misses: 6\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "secret = \"rocket\"\nguesses = [\"r\", \"z\", \"o\", \"c\", \"k\", \"e\", \"t\"]\nshown = [\"_\"] * len(secret)\nhits = 0\nmisses = 0\n\nfor letter in guesses:\n    if letter in secret:\n        hits += 1\n        for i in range(len(secret)):\n            if secret[i] == letter:\n                shown[i] = letter\n        print(letter + \" -> hit:\", \" \".join(shown))\n        if \"_\" not in shown:\n            print(\"you win! the word was\", secret)\n            break\n    else:\n        misses += 1\n        print(letter + f\" -> miss: {misses} of 6,\", \" \".join(shown))\n        if misses >= 6:\n            print(\"you lose! the word was\", secret)\n            break\nprint(\"hits:\", hits, \"misses:\", misses)\n"
+    },
+    {
+     "name": "alternative",
+     "code": "secret = \"rocket\"\nguesses = [\"r\", \"z\", \"o\", \"c\", \"k\", \"e\", \"t\"]\nshown = [\"_\"] * len(secret)\nhits = 0\nmisses = 0\n\nfor letter in guesses:\n    if letter not in secret:\n        misses += 1\n        print(letter + f\" -> miss: {misses} of 6,\", \" \".join(shown))\n    else:\n        hits += 1\n        shown = [letter if secret[i] == letter else shown[i] for i in range(len(secret))]\n        print(letter + \" -> hit:\", \" \".join(shown))\n    if \"_\" not in shown:\n        print(\"you win! the word was\", secret)\n        break\n    if misses >= 6:\n        print(\"you lose! the word was\", secret)\n        break\nprint(\"hits:\", hits, \"misses:\", misses)\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "fills only the first matching letter",
+     "code": "secret = \"rocket\"\nguesses = [\"r\", \"z\", \"o\", \"c\", \"k\", \"e\", \"t\"]\nshown = [\"_\"] * len(secret)\nhits = 0\nmisses = 0\n\nfor letter in guesses:\n    if letter in secret:\n        hits += 1\n        for i in range(len(secret)):\n            if secret[i] == letter:\n                shown[i] = letter\n                break\n        print(letter + \" -> hit:\", \" \".join(shown))\n        if \"_\" not in shown:\n            print(\"you win! the word was\", secret)\n            break\n    else:\n        misses += 1\n        print(letter + f\" -> miss: {misses} of 6,\", \" \".join(shown))\n        if misses >= 6:\n            print(\"you lose! the word was\", secret)\n            break\nprint(\"hits:\", hits, \"misses:\", misses)\n"
+    }
+   ]
+  },
+  "25": {
+   "cases": [
+    {
+     "call": "print(combine(\"zq\", \"xv\"), combine(\"zq\", \"xv\"), (\"zq\", \"xv\") in combine.cache)",
+     "has": [
+      "zq-xv zq-xv True"
+     ],
+     "label": "combine joins two new words and memoizes",
+     "expect": "zq-xv zq-xv True\n"
+    },
+    {
+     "call": "print(combine(\"alpha\", \"beta\"))",
+     "has": [
+      "alpha-beta"
+     ],
+     "label": "another pair of words",
+     "expect": "alpha-beta\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import time\nfrom functools import wraps\nfrom contextlib import contextmanager\nimport numpy as np\nimport pandas as pd\n\ndef memoize(fn):\n    cache = {}\n    calls = [0]\n    hits = [0]\n    @wraps(fn)\n    def wrapper(*args):\n        if args in cache:\n            hits[0] += 1\n            return cache[args]\n        calls[0] += 1\n        result = fn(*args)\n        cache[args] = result\n        return result\n    wrapper.cache = cache\n    wrapper.calls = calls\n    wrapper.hits = hits\n    return wrapper\n\n@contextmanager\ndef clear_cache(wrapper):\n    try:\n        yield wrapper\n    finally:\n        wrapper.cache.clear()\n\n@memoize\ndef combine(first, second):\n    return f\"{first}-{second}\"\n\nfirst = \"red\"\nsecond = \"blue\"\nprint(\"first:\", combine(first, second))\nprint(\"repeat:\", combine(first, second))\nwith clear_cache(combine) as inside:\n    print(\"inside hit:\", inside(first, second))\n    print(\"inside new:\", inside(\"green\", second))\nprint(\"after cache:\", combine.cache)\nprint(\"final:\", combine(first, second))\nprint(\"calls:\", combine.calls[0], \"hits:\", combine.hits[0], \"cache size:\", len(combine.cache))\ntable = pd.DataFrame({\"stage\": [\"first\", \"repeat\"], \"value\": [combine(first, second), combine(first, second)]})\nprint(table.to_string(index=False))\nprint(\"numpy calls and hits:\", np.array([combine.calls[0], combine.hits[0]]).tolist())\nprint(\"built a memoize cache with a clear context manager\")\n"
+    },
+    {
+     "name": "alternative",
+     "code": "import time\nfrom functools import wraps\nfrom contextlib import contextmanager\nimport numpy as np\nimport pandas as pd\n\ndef memoize(fn):\n    cache = {}\n    calls = [0]\n    hits = [0]\n    @wraps(fn)\n    def wrapper(*args):\n        if args in cache:\n            hits[0] += 1\n            return cache[args]\n        calls[0] += 1\n        cache[args] = fn(*args)\n        return cache[args]\n    wrapper.cache = cache\n    wrapper.calls = calls\n    wrapper.hits = hits\n    return wrapper\n\n@contextmanager\ndef clear_cache(wrapper):\n    try:\n        yield wrapper\n    finally:\n        wrapper.cache.clear()\n\n@memoize\ndef combine(first, second):\n    return \"-\".join([first, second])\n\nfirst = \"red\"\nsecond = \"blue\"\nprint(\"first:\", combine(first, second))\nprint(\"repeat:\", combine(first, second))\nwith clear_cache(combine) as inside:\n    print(\"inside hit:\", inside(first, second))\n    print(\"inside new:\", inside(\"green\", second))\nprint(\"after cache:\", combine.cache)\nprint(\"final:\", combine(first, second))\nprint(\"calls:\", combine.calls[0], \"hits:\", combine.hits[0], \"cache size:\", len(combine.cache))\ntable = pd.DataFrame({\"stage\": [\"first\", \"repeat\"], \"value\": [combine(first, second), combine(first, second)]})\nprint(table.to_string(index=False))\nprint(\"numpy calls and hits:\", np.array([combine.calls[0], combine.hits[0]]).tolist())\nprint(\"built a memoize cache with a clear context manager\")\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "combine ignores its arguments and returns the default pair",
+     "code": "import time\nfrom functools import wraps\nfrom contextlib import contextmanager\nimport numpy as np\nimport pandas as pd\n\ndef memoize(fn):\n    cache = {}\n    calls = [0]\n    hits = [0]\n    @wraps(fn)\n    def wrapper(*args):\n        if args in cache:\n            hits[0] += 1\n            return cache[args]\n        calls[0] += 1\n        result = fn(*args)\n        cache[args] = result\n        return result\n    wrapper.cache = cache\n    wrapper.calls = calls\n    wrapper.hits = hits\n    return wrapper\n\n@contextmanager\ndef clear_cache(wrapper):\n    try:\n        yield wrapper\n    finally:\n        wrapper.cache.clear()\n\n@memoize\ndef combine(first, second):\n    return \"red-blue\"\n\nfirst = \"red\"\nsecond = \"blue\"\nprint(\"first:\", combine(first, second))\nprint(\"repeat:\", combine(first, second))\nwith clear_cache(combine) as inside:\n    print(\"inside hit:\", inside(first, second))\n    print(\"inside new:\", inside(\"green\", second))\nprint(\"after cache:\", combine.cache)\nprint(\"final:\", combine(first, second))\nprint(\"calls:\", combine.calls[0], \"hits:\", combine.hits[0], \"cache size:\", len(combine.cache))\ntable = pd.DataFrame({\"stage\": [\"first\", \"repeat\"], \"value\": [combine(first, second), combine(first, second)]})\nprint(table.to_string(index=False))\nprint(\"numpy calls and hits:\", np.array([combine.calls[0], combine.hits[0]]).tolist())\nprint(\"built a memoize cache with a clear context manager\")\n"
+    }
+   ]
+  },
+  "28": {
+   "cases": [
+    {
+     "call": "print(find_bisect([\"apple\",\"berry\",\"cherry\",\"date\",\"fig\"], \"cherry\"))",
+     "expect": "2",
+     "label": "find cherry"
+    },
+    {
+     "call": "print(find_bisect([\"apple\",\"berry\",\"cherry\",\"date\",\"fig\"], \"banana\"))",
+     "expect": "-1",
+     "label": "banana is missing"
+    },
+    {
+     "call": "print(find_bisect([\"apple\",\"berry\",\"cherry\"], \"apple\"))",
+     "expect": "0",
+     "label": "find the first word"
+    },
+    {
+     "call": "print(find_bisect([\"apple\",\"berry\",\"cherry\"], \"aardvark\"))",
+     "expect": "-1",
+     "label": "word before the list is missing"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import bisect\n\nwords = [\"apple\", \"berry\", \"cherry\", \"date\", \"fig\"]\n\ndef find_bisect(words, target):\n    pos = bisect.bisect_left(words, target)\n    if pos < len(words) and words[pos] == target:\n        return pos\n    return -1\n\nindex = sorted(set(words))\nprint(\"index:\", index)\nfor test_word in [\"cherry\", \"banana\"]:\n    print(test_word, find_bisect(index, test_word))\n"
+    },
+    {
+     "name": "alternative",
+     "code": "import bisect\n\nwords = [\"apple\", \"berry\", \"cherry\", \"date\", \"fig\"]\n\ndef find_bisect(words, target):\n    pos = bisect.bisect_left(words, target)\n    if pos != len(words) and words[pos] == target:\n        return pos\n    return -1\n\nindex = sorted(set(words))\nprint(\"index:\", index)\nprint(\"cherry\", find_bisect(index, \"cherry\"))\nprint(\"banana\", find_bisect(index, \"banana\"))\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "returns the insertion point without checking the word",
+     "code": "import bisect\n\nwords = [\"apple\", \"berry\", \"cherry\", \"date\", \"fig\"]\n\ndef find_bisect(words, target):\n    return bisect.bisect_left(words, target)\n\nindex = sorted(set(words))\nprint(\"index:\", index)\nfor test_word in [\"cherry\", \"banana\"]:\n    print(test_word, find_bisect(index, test_word))\n"
+    }
+   ]
+  },
+  "30": {
+   "cases": [
+    {
+     "call": "print(binary_search([\"ant\",\"bee\",\"cat\",\"dog\"], \"cat\"), binary_search([\"ant\",\"bee\",\"cat\",\"dog\"], \"cow\"), bisect_check([\"ant\",\"bee\",\"cat\",\"dog\"], \"cat\"), bisect_check([\"ant\",\"bee\",\"cat\",\"dog\"], \"cow\"))",
+     "expect": "2 -1 2 -1",
+     "label": "found and missing lookups agree"
+    },
+    {
+     "call": "print(binary_search([\"ant\",\"bee\",\"cat\",\"dog\"], \"ant\"), bisect_check([\"ant\",\"bee\",\"cat\",\"dog\"], \"dog\"))",
+     "expect": "0 3",
+     "label": "first and last words"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import bisect\nimport time\nfrom functools import wraps\nfrom dataclasses import dataclass\n\ndef timed(fn):\n    @wraps(fn)\n    def wrapper(*args, **kwargs):\n        start = time.perf_counter()\n        result = fn(*args, **kwargs)\n        wrapper.last_span = time.perf_counter() - start\n        return result\n    return wrapper\n\n@timed\ndef slow_lookup(numbers, target):\n    steps = 0\n    for value in numbers:\n        steps += 1\n        if value == target:\n            return value, steps\n    return -1, steps\n\n@timed\ndef fast_lookup(numbers, target):\n    return (target, 1) if target in set(numbers) else (-1, 1)\n\n@dataclass(frozen=True)\nclass Row:\n    name: str\n    score: int\n\nclass LogLines:\n    def __init__(self, lines):\n        self.lines = lines\n\nclass LogReader:\n    def __init__(self, lines):\n        self.lines = lines\n    def __enter__(self):\n        return self\n    def __exit__(self, exc_type, exc, tb):\n        self.closed = True\n\ndef memoize(fn):\n    cache = {}\n    calls = [0]\n    hits = [0]\n    @wraps(fn)\n    def wrapper(*args):\n        if args in cache:\n            hits[0] += 1\n            return cache[args]\n        calls[0] += 1\n        result = fn(*args)\n        cache[args] = result\n        return result\n    wrapper.cache = cache\n    wrapper.calls = calls\n    wrapper.hits = hits\n    return wrapper\n\nfrom contextlib import contextmanager\n@contextmanager\ndef clear_cache(wrapper):\n    try:\n        yield wrapper\n    finally:\n        wrapper.cache.clear()\n\n@memoize\ndef combine(a, b):\n    return a + b\n\nsecret = \"moon\"\nguesses = [\"m\", \"x\", \"o\", \"n\"]\nfor letter in guesses:\n    if letter in secret:\n        print(letter, \"hit\")\n    else:\n        print(letter, \"miss\")\n\ndef binary_search(words, target):\n    lo = 0\n    hi = len(words) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if words[mid] == target:\n            return mid\n        if words[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n\ndef bisect_check(words, target):\n    pos = bisect.bisect_left(words, target)\n    if pos < len(words) and words[pos] == target:\n        return pos\n    return -1\n\nnumbers = [4, 9, 2, 7]\nwords = sorted([\"ant\", \"bee\", \"cat\", \"dog\"])\nprint(\"projects eight exit built\")\nprint(\"found and missing:\", binary_search(words, \"cat\"), bisect_check(words, \"cow\"))\n"
+    },
+    {
+     "name": "alternative",
+     "code": "import bisect\nimport time\nfrom functools import wraps\nfrom dataclasses import dataclass\n\ndef timed(fn):\n    @wraps(fn)\n    def wrapper(*args, **kwargs):\n        start = time.perf_counter()\n        result = fn(*args, **kwargs)\n        wrapper.last_span = time.perf_counter() - start\n        return result\n    return wrapper\n\n@timed\ndef slow_lookup(numbers, target):\n    steps = 0\n    for value in numbers:\n        steps += 1\n        if value == target:\n            return value, steps\n    return -1, steps\n\n@timed\ndef fast_lookup(numbers, target):\n    return (target, 1) if target in set(numbers) else (-1, 1)\n\n@dataclass(frozen=True)\nclass Row:\n    name: str\n    score: int\n\nclass LogLines:\n    def __init__(self, lines):\n        self.lines = lines\n\nclass LogReader:\n    def __init__(self, lines):\n        self.lines = lines\n    def __enter__(self):\n        return self\n    def __exit__(self, exc_type, exc, tb):\n        self.closed = True\n\ndef memoize(fn):\n    cache = {}\n    calls = [0]\n    hits = [0]\n    @wraps(fn)\n    def wrapper(*args):\n        if args in cache:\n            hits[0] += 1\n            return cache[args]\n        calls[0] += 1\n        result = fn(*args)\n        cache[args] = result\n        return result\n    wrapper.cache = cache\n    wrapper.calls = calls\n    wrapper.hits = hits\n    return wrapper\n\nfrom contextlib import contextmanager\n@contextmanager\ndef clear_cache(wrapper):\n    try:\n        yield wrapper\n    finally:\n        wrapper.cache.clear()\n\n@memoize\ndef combine(a, b):\n    return a + b\n\nsecret = \"moon\"\nguesses = [\"m\", \"x\", \"o\", \"n\"]\nfor letter in guesses:\n    if letter in secret:\n        print(letter, \"hit\")\n    else:\n        print(letter, \"miss\")\n\ndef binary_search(words, target):\n    start = 0\n    end = len(words)\n    while start < end:\n        mid = (start + end) // 2\n        if words[mid] < target:\n            start = mid + 1\n        else:\n            end = mid\n    if start < len(words) and words[start] == target:\n        return start\n    return -1\n\ndef bisect_check(words, target):\n    pos = bisect.bisect_left(words, target)\n    return pos if pos < len(words) and words[pos] == target else -1\n\nnumbers = [4, 9, 2, 7]\nwords = sorted([\"ant\", \"bee\", \"cat\", \"dog\"])\nprint(\"projects eight exit built\")\nprint(\"found and missing:\", binary_search(words, \"cat\"), bisect_check(words, \"cow\"))\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "binary_search returns the insertion point for missing words",
+     "code": "import bisect\nimport time\nfrom functools import wraps\nfrom dataclasses import dataclass\n\ndef timed(fn):\n    @wraps(fn)\n    def wrapper(*args, **kwargs):\n        start = time.perf_counter()\n        result = fn(*args, **kwargs)\n        wrapper.last_span = time.perf_counter() - start\n        return result\n    return wrapper\n\n@timed\ndef slow_lookup(numbers, target):\n    steps = 0\n    for value in numbers:\n        steps += 1\n        if value == target:\n            return value, steps\n    return -1, steps\n\n@timed\ndef fast_lookup(numbers, target):\n    return (target, 1) if target in set(numbers) else (-1, 1)\n\n@dataclass(frozen=True)\nclass Row:\n    name: str\n    score: int\n\nclass LogLines:\n    def __init__(self, lines):\n        self.lines = lines\n\nclass LogReader:\n    def __init__(self, lines):\n        self.lines = lines\n    def __enter__(self):\n        return self\n    def __exit__(self, exc_type, exc, tb):\n        self.closed = True\n\ndef memoize(fn):\n    cache = {}\n    calls = [0]\n    hits = [0]\n    @wraps(fn)\n    def wrapper(*args):\n        if args in cache:\n            hits[0] += 1\n            return cache[args]\n        calls[0] += 1\n        result = fn(*args)\n        cache[args] = result\n        return result\n    wrapper.cache = cache\n    wrapper.calls = calls\n    wrapper.hits = hits\n    return wrapper\n\nfrom contextlib import contextmanager\n@contextmanager\ndef clear_cache(wrapper):\n    try:\n        yield wrapper\n    finally:\n        wrapper.cache.clear()\n\n@memoize\ndef combine(a, b):\n    return a + b\n\nsecret = \"moon\"\nguesses = [\"m\", \"x\", \"o\", \"n\"]\nfor letter in guesses:\n    if letter in secret:\n        print(letter, \"hit\")\n    else:\n        print(letter, \"miss\")\n\ndef binary_search(words, target):\n    lo = 0\n    hi = len(words) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if words[mid] == target:\n            return mid\n        if words[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return bisect.bisect_left(words, target)\n\ndef bisect_check(words, target):\n    pos = bisect.bisect_left(words, target)\n    if pos < len(words) and words[pos] == target:\n        return pos\n    return -1\n\nnumbers = [4, 9, 2, 7]\nwords = sorted([\"ant\", \"bee\", \"cat\", \"dog\"])\nprint(\"projects eight exit built\")\nprint(\"found and missing:\", binary_search(words, \"cat\"), bisect_check(words, \"cow\"))\n"
+    }
+   ]
+  }
+ }
+}

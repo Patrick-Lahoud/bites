@@ -1,0 +1,392 @@
+{
+ "unit": "vector-search",
+ "module": "vector",
+ "items": {
+  "6": {
+   "cases": [
+    {
+     "set": {
+      "documents": [
+       "red apple pie",
+       "blue berry pie",
+       "green apple salad"
+      ],
+      "ids": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "query": "apple pie"
+     },
+     "label": "three docs with apple and pie",
+     "expect": "id  shared  cosine\na1       2   0.816\na2       1   0.408\na3       1   0.408\nbest: a1\nwhat you built: shared-word score, cosine score and sorted table\n"
+    },
+    {
+     "set": {
+      "documents": [
+       "small cat naps",
+       "small dog runs",
+       "large cat runs"
+      ],
+      "ids": [
+       "x1",
+       "x2",
+       "x3"
+      ],
+      "query": "cat runs"
+     },
+     "label": "other docs about cat and runs",
+     "expect": "id  shared  cosine\nx3       2   0.816\nx1       1   0.408\nx2       1   0.408\nbest: x3\nwhat you built: shared-word score, cosine score and sorted table\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import numpy as np\nimport pandas as pd\ndocuments = [\"fresh apples and pears\", \"burgundy wine and apples\", \"green pears\"]\nids = [\"d1\", \"d2\", \"d3\"]\nquery = \"fresh apples\"\ndef words_of(text):\n    return text.lower().split()\nquery_words = words_of(query)\nvocab = sorted(set(query_words).union(*[set(words_of(d)) for d in documents]))\ndef vector(text):\n    w = words_of(text)\n    return np.array([w.count(v) for v in vocab], float)\ndef cos(a, b):\n    denom = np.linalg.norm(a) * np.linalg.norm(b)\n    return float(np.dot(a, b) / denom) if denom else 0.0\nqv = vector(query)\nrows = []\nfor doc_id, text in zip(ids, documents):\n    dv = vector(text)\n    shared = sum(1 for w in query_words if w in words_of(text))\n    rows.append({\"id\": doc_id, \"shared\": int(shared), \"cosine\": round(cos(qv, dv), 3)})\ntable = pd.DataFrame(rows).sort_values([\"cosine\", \"id\"], ascending=[False, True])\nprint(table.to_string(index=False))\nprint(\"best:\", table.iloc[0][\"id\"])\nprint(\"what you built: shared-word score, cosine score and sorted table\")"
+    },
+    {
+     "name": "alternative sorted rows manual cosine",
+     "code": "import numpy as np\ndocuments = [\"fresh apples and pears\", \"burgundy wine and apples\", \"green pears\"]\nids = [\"d1\", \"d2\", \"d3\"]\nquery = \"fresh apples\"\ndef words_of(text):\n    return text.lower().split()\nquery_words = words_of(query)\nvocab = sorted(set(query_words).union(*[set(words_of(d)) for d in documents]))\ndef vector(text):\n    w = words_of(text)\n    out = []\n    for v in vocab:\n        out.append(w.count(v))\n    return np.array(out, float)\ndef cos(a, b):\n    dot = float(np.dot(a, b))\n    la = float(np.linalg.norm(a))\n    lb = float(np.linalg.norm(b))\n    return dot / (la * lb) if la * lb else 0.0\nqv = vector(query)\nrows = []\nfor i in range(len(ids)):\n    text = documents[i]\n    dv = vector(text)\n    shared = len(set(query_words).intersection(set(words_of(text))))\n    rows.append({\"id\": ids[i], \"shared\": int(shared), \"cosine\": round(cos(qv, dv), 3)})\nrows = sorted(rows, key=lambda r: (-r[\"cosine\"], r[\"id\"]))\nprint(\"  id  shared  cosine\")\nfor r in rows:\n    print(f\"{r['id']:>3}  {r['shared']:>6}  {r['cosine']:>7.3f}\")\nprint(\"best:\", rows[0][\"id\"])\nprint(\"what you built: shared-word score, cosine score and sorted table\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "cosine equals dot product without lengths",
+     "code": "import numpy as np\nimport pandas as pd\ndocuments = [\"fresh apples and pears\", \"burgundy wine and apples\", \"green pears\"]\nids = [\"d1\", \"d2\", \"d3\"]\nquery = \"fresh apples\"\ndef words_of(text):\n    return text.lower().split()\nquery_words = words_of(query)\nvocab = sorted(set(query_words).union(*[set(words_of(d)) for d in documents]))\ndef vector(text):\n    w = words_of(text)\n    return np.array([w.count(v) for v in vocab], float)\ndef cos(a, b):\n    return float(np.dot(a, b))\nqv = vector(query)\nrows = []\nfor doc_id, text in zip(ids, documents):\n    dv = vector(text)\n    shared = sum(1 for w in query_words if w in words_of(text))\n    rows.append({\"id\": doc_id, \"shared\": int(shared), \"cosine\": round(cos(qv, dv), 3)})\ntable = pd.DataFrame(rows).sort_values([\"cosine\", \"id\"], ascending=[False, True])\nprint(table.to_string(index=False))\nprint(\"best:\", table.iloc[0][\"id\"])\nprint(\"what you built: shared-word score, cosine score and sorted table\")"
+    }
+   ]
+  },
+  "12": {
+   "cases": [
+    {
+     "set": {
+      "documents": [
+       "red apple pie",
+       "blue berry pie",
+       "green apple salad"
+      ],
+      "ids": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "query": "apple pie"
+     },
+     "label": "three docs with apple and pie",
+     "expect": "top three: [('a1', 0.816), ('a2', 0.408), ('a3', 0.408)]\nbest: a1\nabove zero: 3\nmatrix shape: (3, 7)\nwhat you built: matrix search with a count matrix and stable ranking\n"
+    },
+    {
+     "set": {
+      "documents": [
+       "small cat naps",
+       "small dog runs",
+       "large cat runs"
+      ],
+      "ids": [
+       "x1",
+       "x2",
+       "x3"
+      ],
+      "query": "cat runs"
+     },
+     "label": "other docs about cat and runs",
+     "expect": "top three: [('x3', 0.816), ('x1', 0.408), ('x2', 0.408)]\nbest: x3\nabove zero: 3\nmatrix shape: (3, 6)\nwhat you built: matrix search with a count matrix and stable ranking\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import numpy as np\ndocuments = [\"fresh apples and pears\", \"burgundy wine and apples\", \"green pears\"]\nids = [\"d1\", \"d2\", \"d3\"]\nquery = \"fresh apples\"\ndef tokenize(text):\n    return text.lower().split()\ndoc_tokens = [tokenize(d) for d in documents]\nq_tokens = tokenize(query)\nvocab = sorted(set(q_tokens).union(*[set(t) for t in doc_tokens]))\ndef vec(words):\n    return np.array([words.count(w) for w in vocab], dtype=float)\nmatrix = np.array([vec(words) for words in doc_tokens])\nq = vec(q_tokens)\nnorms = np.linalg.norm(matrix, axis=1) * np.linalg.norm(q)\nscores = (matrix @ q) / np.where(norms == 0, 1, norms)\norder = np.argsort(-scores, kind=\"stable\")\ntop = [(ids[i], round(float(scores[i]), 3)) for i in order[:3]]\nprint(\"top three:\", top)\nprint(\"best:\", ids[order[0]])\nprint(\"above zero:\", int((scores > 0).sum()))\nprint(\"matrix shape:\", matrix.shape)\nprint(\"what you built: matrix search with a count matrix and stable ranking\")"
+    },
+    {
+     "name": "alternative np.dot and loop ranking",
+     "code": "import numpy as np\ndocuments = [\"fresh apples and pears\", \"burgundy wine and apples\", \"green pears\"]\nids = [\"d1\", \"d2\", \"d3\"]\nquery = \"fresh apples\"\ndef tokenize(text):\n    return text.lower().split()\ndoc_tokens = [tokenize(d) for d in documents]\nq_tokens = tokenize(query)\nvocab = sorted(set(q_tokens).union(*[set(t) for t in doc_tokens]))\ndef vec(words):\n    counts = []\n    for w in vocab:\n        counts.append(words.count(w))\n    return np.array(counts, dtype=float)\nmatrix = np.array([vec(words) for words in doc_tokens])\nq = vec(q_tokens)\nnorms = np.linalg.norm(matrix, axis=1) * np.linalg.norm(q)\nscores = np.dot(matrix, q) / np.where(norms == 0, 1, norms)\norder = np.argsort(-scores, kind=\"stable\")\ntop = []\nfor i in order[:3]:\n    top.append((ids[i], round(float(scores[i]), 3)))\nprint(\"top three:\", top)\nprint(\"best:\", ids[order[0]])\nprint(\"above zero:\", int(np.sum(scores > 0)))\nprint(\"matrix shape:\", matrix.shape)\nprint(\"what you built: matrix search with a count matrix and stable ranking\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "ranks lowest score first",
+     "code": "import numpy as np\ndocuments = [\"fresh apples and pears\", \"burgundy wine and apples\", \"green pears\"]\nids = [\"d1\", \"d2\", \"d3\"]\nquery = \"fresh apples\"\ndef tokenize(text):\n    return text.lower().split()\ndoc_tokens = [tokenize(d) for d in documents]\nq_tokens = tokenize(query)\nvocab = sorted(set(q_tokens).union(*[set(t) for t in doc_tokens]))\ndef vec(words):\n    return np.array([words.count(w) for w in vocab], dtype=float)\nmatrix = np.array([vec(words) for words in doc_tokens])\nq = vec(q_tokens)\nnorms = np.linalg.norm(matrix, axis=1) * np.linalg.norm(q)\nscores = (matrix @ q) / np.where(norms == 0, 1, norms)\norder = np.argsort(scores, kind=\"stable\")\ntop = [(ids[i], round(float(scores[i]), 3)) for i in order[:3]]\nprint(\"top three:\", top)\nprint(\"best:\", ids[order[0]])\nprint(\"above zero:\", int((scores > 0).sum()))\nprint(\"matrix shape:\", matrix.shape)\nprint(\"what you built: matrix search with a count matrix and stable ranking\")"
+    }
+   ]
+  },
+  "17": {
+   "cases": [
+    {
+     "set": {
+      "words": [
+       "red",
+       "blue"
+      ],
+      "numbers": [
+       [
+        1,
+        0,
+        1
+       ],
+       [
+        1,
+        1,
+        0
+       ]
+      ]
+     },
+     "label": "vectors with cosine 0.5",
+     "expect": "red blue 0.500\n"
+    },
+    {
+     "set": {
+      "words": [
+       "north",
+       "south"
+      ],
+      "numbers": [
+       [
+        2,
+        1,
+        0
+       ],
+       [
+        1,
+        2,
+        0
+       ]
+      ]
+     },
+     "label": "two close meaning vectors",
+     "expect": "north south 0.800\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import numpy as np\nwords = [\"rust\", \"teal\"]\nnumbers = [[1.0, 2.0, 3.0], [2.0, 1.0, 0.0]]\nword_a, word_b = words\nvec_a = np.array(numbers[0])\nvec_b = np.array(numbers[1])\ncos = float(np.dot(vec_a, vec_b) / (np.linalg.norm(vec_a) * np.linalg.norm(vec_b)))\nprint(word_a, word_b, f\"{cos:.3f}\")"
+    },
+    {
+     "name": "alternative sqrt norm",
+     "code": "import numpy as np\nwords = [\"rust\", \"teal\"]\nnumbers = [[1.0, 2.0, 3.0], [2.0, 1.0, 0.0]]\nword_a, word_b = words\nvec_a = np.array(numbers[0], dtype=float)\nvec_b = np.array(numbers[1], dtype=float)\nlength_a = np.sqrt(np.sum(vec_a * vec_a))\nlength_b = np.sqrt(np.sum(vec_b * vec_b))\ncos = float(np.dot(vec_a, vec_b) / (length_a * length_b))\nprint(word_a, word_b, f\"{cos:.3f}\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "uses dot product without dividing by lengths",
+     "code": "import numpy as np\nwords = [\"rust\", \"teal\"]\nnumbers = [[1.0, 2.0, 3.0], [2.0, 1.0, 0.0]]\nword_a, word_b = words\nvec_a = np.array(numbers[0])\nvec_b = np.array(numbers[1])\ncos = float(np.dot(vec_a, vec_b) / np.linalg.norm(vec_a))\nprint(word_a, word_b, f\"{cos:.3f}\")"
+    }
+   ]
+  },
+  "24": {
+   "cases": [
+    {
+     "set": {
+      "documents": [
+       "red apple pie",
+       "blue berry pie",
+       "green apple salad"
+      ],
+      "ids": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "query": "apple pie",
+      "minimum": 0.4
+     },
+     "label": "apple docs with minimum 0.4",
+     "expect": "hits: 3\nfirst: ('a1', 0.816)\narray operations: 21\nthreshold search: kept scores at or above the minimum\n"
+    },
+    {
+     "set": {
+      "documents": [
+       "small cat naps",
+       "small dog runs",
+       "large cat runs"
+      ],
+      "ids": [
+       "x1",
+       "x2",
+       "x3"
+      ],
+      "query": "cat runs",
+      "minimum": 0.3
+     },
+     "label": "cat docs with minimum 0.3",
+     "expect": "hits: 3\nfirst: ('x1', 0.408)\narray operations: 18\nthreshold search: kept scores at or above the minimum\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import numpy as np\ndocuments = [\"fresh apples and pears\", \"burgundy wine and apples\", \"green pears\"]\nids = [\"d1\", \"d2\", \"d3\"]\nquery = \"fresh apples\"\nminimum = 0.2\ndef tokenize(text):\n    return text.lower().split()\ndoc_tokens = [tokenize(d) for d in documents]\nq_tokens = tokenize(query)\nvocab = sorted(set(q_tokens).union(*[set(t) for t in doc_tokens]))\ndef vec(words_list):\n    return np.array([words_list.count(w) for w in vocab], dtype=float)\nmatrix = np.array([vec(words_list) for words_list in doc_tokens])\nq = vec(q_tokens)\nnorms = np.linalg.norm(matrix, axis=1) * np.linalg.norm(q)\nscores = (matrix @ q) / np.where(norms == 0, 1, norms)\nops = int(matrix.shape[0] * matrix.shape[1])\nkept = [(ids[i], round(float(scores[i]), 3)) for i in range(len(ids)) if scores[i] >= minimum]\nprint(\"hits:\", len(kept))\nprint(\"first:\", kept[0] if kept else \"none\")\nprint(\"array operations:\", ops)\nprint(\"threshold search: kept scores at or above the minimum\")"
+    },
+    {
+     "name": "alternative np.dot and row loop",
+     "code": "import numpy as np\ndocuments = [\"fresh apples and pears\", \"burgundy wine and apples\", \"green pears\"]\nids = [\"d1\", \"d2\", \"d3\"]\nquery = \"fresh apples\"\nminimum = 0.2\ndef tokenize(text):\n    return text.lower().split()\ndoc_tokens = [tokenize(d) for d in documents]\nq_tokens = tokenize(query)\nvocab = sorted(set(q_tokens).union(*[set(t) for t in doc_tokens]))\ndef vec(words_list):\n    return np.array([words_list.count(w) for w in vocab], dtype=float)\nmatrix = np.array([vec(words_list) for words_list in doc_tokens])\nq = vec(q_tokens)\nnorms = np.linalg.norm(matrix, axis=1) * np.linalg.norm(q)\nscores = np.dot(matrix, q) / np.where(norms == 0, 1, norms)\nops = int(matrix.shape[0] * matrix.shape[1])\nkept = []\nfor i in range(len(ids)):\n    if scores[i] >= minimum:\n        kept.append((ids[i], round(float(scores[i]), 3)))\nprint(\"hits:\", len(kept))\nprint(\"first:\", kept[0] if kept else \"none\")\nprint(\"array operations:\", ops)\nprint(\"threshold search: kept scores at or above the minimum\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "ignores the minimum and keeps every document",
+     "code": "import numpy as np\ndocuments = [\"fresh apples and pears\", \"burgundy wine and apples\", \"green pears\"]\nids = [\"d1\", \"d2\", \"d3\"]\nquery = \"fresh apples\"\nminimum = 0.2\ndef tokenize(text):\n    return text.lower().split()\ndoc_tokens = [tokenize(d) for d in documents]\nq_tokens = tokenize(query)\nvocab = sorted(set(q_tokens).union(*[set(d) for d in doc_tokens]))\ndef vec(words_list):\n    return np.array([words_list.count(w) for w in vocab], dtype=float)\nmatrix = np.array([vec(words_list) for words_list in doc_tokens])\nq = vec(q_tokens)\nnorms = np.linalg.norm(matrix, axis=1) * np.linalg.norm(q)\nscores = np.dot(matrix, q)\nops = int(matrix.shape[0] * matrix.shape[1])\nkept = [(ids[i], round(float(scores[i]), 3)) for i in range(len(ids)) if scores[i] >= minimum]\nprint(\"hits:\", len(kept))\nprint(\"first:\", kept[0] if kept else \"none\")\nprint(\"array operations:\", ops)\nprint(\"threshold search: kept scores at or above the minimum\")"
+    }
+   ]
+  },
+  "25": {
+   "cases": [
+    {
+     "set": {
+      "query": "  Hello, World!  "
+     },
+     "label": "query with punctuation and extra spaces",
+     "expect": "hello world\n"
+    },
+    {
+     "set": {
+      "query": "A, B; and C."
+     },
+     "label": "letters separated by punctuation",
+     "expect": "a b and c\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import re\nquery = \"  Fresh, Burgundy apples!  \"\nwords = re.sub(r\"[^a-z ]\", \"\", query.lower()).split()\ncleaned = \" \".join(words)\nprint(cleaned)"
+    },
+    {
+     "name": "alternative replace chain",
+     "code": "import re\nquery = \"  Fresh, Burgundy apples!  \"\ntext = query.lower().strip()\nfor mark in [\",\", \"!\", \";\", \".\"]:\n    text = text.replace(mark, \" \")\ntokens = text.split()\ncleaned = \" \".join(tokens)\nprint(cleaned)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "does not lowercase",
+     "code": "import re\nquery = \"  Fresh, Burgundy apples!  \"\ntext = query.lower().replace(\",\", \" \")\nwords = text.split()\ncleaned = \" \".join(words)\nprint(cleaned)"
+    }
+   ]
+  },
+  "30": {
+   "cases": [
+    {
+     "set": {
+      "query": "  Apple, Banana and CHERRY!  ",
+      "stop": [
+       "and",
+       "the"
+      ],
+      "documents": [
+       "apple banana",
+       "cherry apple",
+       "banana cherry"
+      ],
+      "ids": [
+       "a1",
+       "a2",
+       "a3"
+      ],
+      "threshold": 0.2
+     },
+     "label": "fruit query with stop and",
+     "expect": "cleaned words: ['apple', 'banana', 'cherry']\nhits: 3\ntop: ('a1', 0.816)\nwhat you built: cleaned query pipeline with dot products\n"
+    },
+    {
+     "set": {
+      "query": "  Cat, DOG and bird.  ",
+      "stop": [
+       "and",
+       "bird"
+      ],
+      "documents": [
+       "cat dog",
+       "dog bird",
+       "cat bird"
+      ],
+      "ids": [
+       "x1",
+       "x2",
+       "x3"
+      ],
+      "threshold": 0.1
+     },
+     "label": "animal query with bird stopped",
+     "expect": "cleaned words: ['cat', 'dog']\nhits: 3\ntop: ('x1', 1.0)\nwhat you built: cleaned query pipeline with dot products\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import numpy as np\nquery = \"  Fresh, Burgundy APPLES and pears!  \"\nstop = [\"and\", \"the\"]\ndocuments = [\"fresh apples\", \"burgundy pears\", \"green apples\"]\nids = [\"d1\", \"d2\", \"d3\"]\nthreshold = 0.1\ncleaned_words = []\nfor word in query.lower().split():\n    clean = \"\".join(ch for ch in word if ch.isalpha())\n    if clean and clean not in stop:\n        cleaned_words.append(clean)\nvocab = sorted(set(cleaned_words).union(*[set(d.split()) for d in documents]))\ndef vec(ws):\n    return np.array([ws.count(v) for v in vocab], dtype=float)\nq = vec(cleaned_words)\nmatrix = np.array([vec(d.lower().split()) for d in documents])\nnorms = np.linalg.norm(matrix, axis=1) * np.linalg.norm(q)\nscores = (matrix @ q) / np.where(norms == 0, 1, norms)\nhits = [(ids[i], round(float(scores[i]), 3)) for i in range(len(ids)) if scores[i] > threshold]\nhits.sort(key=lambda r: (-r[1], r[0]))\nprint(\"cleaned words:\", cleaned_words)\nprint(\"hits:\", len(hits))\nprint(\"top:\", hits[0] if hits else \"none\")\nprint(\"what you built: cleaned query pipeline with dot products\")"
+    },
+    {
+     "name": "alternative regex clean and loop scoring",
+     "code": "import re\nimport numpy as np\nquery = \"  Fresh, Burgundy APPLES and pears!  \"\nstop = [\"and\", \"the\"]\ndocuments = [\"fresh apples\", \"burgundy pears\", \"green apples\"]\nids = [\"d1\", \"d2\", \"d3\"]\nthreshold = 0.1\nraw = re.sub(r\"[^a-z ]\", \" \", query.lower())\ncleaned_words = [w for w in raw.split() if w not in stop]\nvocab = sorted(set(cleaned_words).union(*[set(d.split()) for d in documents]))\ndef vec(ws):\n    return np.array([ws.count(v) for v in vocab], dtype=float)\nq = vec(cleaned_words)\nmatrix = np.array([vec(d.lower().split()) for d in documents])\nnorms = np.linalg.norm(matrix, axis=1) * np.linalg.norm(q)\nscores = np.dot(matrix, q) / np.where(norms == 0, 1, norms)\nhits = []\nfor i in range(len(ids)):\n    if scores[i] > threshold:\n        hits.append((ids[i], round(float(scores[i]), 3)))\nhits.sort(key=lambda r: (-r[1], r[0]))\nprint(\"cleaned words:\", cleaned_words)\nprint(\"hits:\", len(hits))\nprint(\"top:\", hits[0] if hits else \"none\")\nprint(\"what you built: cleaned query pipeline with dot products\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "cosine ignores vector lengths",
+     "code": "import numpy as np\nquery = \"  Fresh, Burgundy APPLES and pears!  \"\nstop = [\"and\", \"the\"]\ndocuments = [\"fresh apples\", \"burgundy pears\", \"green apples\"]\nids = [\"d1\", \"d2\", \"d3\"]\nthreshold = 0.1\ncleaned_words = []\nfor word in query.lower().split():\n    clean = \"\".join(ch for ch in word if ch.isalpha())\n    if clean and clean not in stop:\n        cleaned_words.append(clean)\nvocab = sorted(set(cleaned_words).union(*[set(d.split()) for d in documents]))\ndef vec(ws):\n    return np.array([ws.count(v) for v in vocab], dtype=float)\nq = vec(cleaned_words)\nmatrix = np.array([vec(d.lower().split()) for d in documents])\nscores = np.dot(matrix, q)\nhits = [(ids[i], round(float(scores[i]), 3)) for i in range(len(ids)) if scores[i] > threshold]\nhits.sort(key=lambda r: (-r[1], r[0]))\nprint(\"cleaned words:\", cleaned_words)\nprint(\"hits:\", len(hits))\nprint(\"top:\", hits[0] if hits else \"none\")\nprint(\"what you built: cleaned query pipeline with dot products\")"
+    }
+   ]
+  },
+  "36": {
+   "cases": [
+    {
+     "set": {
+      "documents": [
+       "red apple pie",
+       "blue berry pie",
+       "green apple salad",
+       "yellow berry tart"
+      ],
+      "ids": [
+       "a1",
+       "a2",
+       "a3",
+       "a4"
+      ],
+      "query": "apple pie",
+      "threshold": 0.2
+     },
+     "label": "four docs about apple and pie",
+     "expect": "rank id score\n1 a1 0.744\n2 a2 0.372\n3 a3 0.344\nhits: 3\nbest: a1\nwhat you built: weighted search report with idf\n"
+    },
+    {
+     "set": {
+      "documents": [
+       "small cat naps",
+       "small dog runs",
+       "large cat runs",
+       "large bird flies"
+      ],
+      "ids": [
+       "x1",
+       "x2",
+       "x3",
+       "x4"
+      ],
+      "query": "cat runs",
+      "threshold": 0.1
+     },
+     "label": "other four docs about cat and runs",
+     "expect": "rank id score\n1 x3 0.816\n2 x1 0.372\n3 x2 0.372\nhits: 3\nbest: x3\nwhat you built: weighted search report with idf\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import numpy as np\ndocuments = [\"fresh apples and pears\", \"burgundy wine and apples\", \"green pears\", \"fresh pears\"]\nids = [\"d1\", \"d2\", \"d3\", \"d4\"]\nquery = \"fresh apples\"\nthreshold = 0.05\ndef tokenize(text):\n    return text.lower().split()\ndoc_tokens = [tokenize(d) for d in documents]\nq_tokens = tokenize(query)\nvocab = sorted(set(q_tokens).union(*[set(t) for t in doc_tokens]))\ndef vector(ws):\n    return np.array([ws.count(w) for w in vocab], float)\ncounts = np.array([vector(t) for t in doc_tokens])\ndf = (counts > 0).sum(axis=0)\nidf = np.log((1 + len(documents)) / (1 + df)) + 1\nweighted = counts * idf\nq = vector(q_tokens) * idf\nnorms = np.linalg.norm(weighted, axis=1) * np.linalg.norm(q)\nscores = (weighted @ q) / np.where(norms == 0, 1, norms)\nrows = sorted([(ids[i], float(scores[i])) for i in range(len(ids)) if scores[i] > threshold], key=lambda r: (-r[1], r[0]))\nprint(\"rank id score\")\nfor rank, (doc_id, score) in enumerate(rows[:3], 1):\n    print(rank, doc_id, f\"{score:.3f}\")\nprint(\"hits:\", len(rows))\nprint(\"best:\", rows[0][0] if rows else \"none\")\nprint(\"what you built: weighted search report with idf\")"
+    },
+    {
+     "name": "alternative loop idf and dot",
+     "code": "import numpy as np\ndocuments = [\"fresh apples and pears\", \"burgundy wine and apples\", \"green pears\", \"fresh pears\"]\nids = [\"d1\", \"d2\", \"d3\", \"d4\"]\nquery = \"fresh apples\"\nthreshold = 0.05\ndef tokenize(text):\n    return text.lower().split()\ndoc_tokens = [tokenize(d) for d in documents]\nq_tokens = tokenize(query)\nvocab = sorted(set(q_tokens).union(*[set(t) for t in doc_tokens]))\ndef vector(ws):\n    out = []\n    for w in vocab:\n        out.append(ws.count(w))\n    return np.array(out, float)\ncounts = np.array([vector(t) for t in doc_tokens])\ndf = (counts > 0).sum(axis=0)\nidf = np.log((1 + len(documents)) / (1 + df)) + 1\nweighted = counts * idf\nq = vector(q_tokens) * idf\nnorms = np.linalg.norm(weighted, axis=1) * np.linalg.norm(q)\nscores = np.dot(weighted, q) / np.where(norms == 0, 1, norms)\nrows = []\nfor i in range(len(ids)):\n    if scores[i] > threshold:\n        rows.append((ids[i], float(scores[i])))\nrows.sort(key=lambda r: (-r[1], r[0]))\nprint(\"rank id score\")\nfor rank, (doc_id, score) in enumerate(rows[:3], 1):\n    print(rank, doc_id, f\"{score:.3f}\")\nprint(\"hits:\", len(rows))\nprint(\"best:\", rows[0][0] if rows else \"none\")\nprint(\"what you built: weighted search report with idf\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "does not use idf in the score",
+     "code": "import numpy as np\ndocuments = [\"fresh apples and pears\", \"burgundy wine and apples\", \"green pears\", \"fresh pears\"]\nids = [\"d1\", \"d2\", \"d3\", \"d4\"]\nquery = \"fresh apples\"\nthreshold = 0.05\ndef tokenize(text):\n    return text.lower().split()\ndoc_tokens = [tokenize(d) for d in documents]\nq_tokens = tokenize(query)\nvocab = sorted(set(q_tokens).union(*[set(t) for t in doc_tokens]))\ndef vector(ws):\n    return np.array([ws.count(w) for w in vocab], float)\ncounts = np.array([vector(t) for t in doc_tokens])\ndf = (counts > 0).sum(axis=0)\nidf = np.log((1 + len(documents)) / (1 + df)) + 1\nweighted = counts * idf\nq = vector(q_tokens)\nnorms = np.linalg.norm(counts, axis=1) * np.linalg.norm(q)\nscores = (counts @ q) / np.where(norms == 0, 1, norms)\nrows = sorted([(ids[i], float(scores[i])) for i in range(len(ids)) if scores[i] > threshold], key=lambda r: (-r[1], r[0]))\nprint(\"rank id score\")\nfor rank, (doc_id, score) in enumerate(rows[:3], 1):\n    print(rank, doc_id, f\"{score:.3f}\")\nprint(\"hits:\", len(rows))\nprint(\"best:\", rows[0][0] if rows else \"none\")\nprint(\"what you built: weighted search report with idf\")"
+    }
+   ]
+  }
+ }
+}

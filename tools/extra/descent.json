@@ -1,0 +1,391 @@
+{
+ "unit": "descent",
+ "module": "descent",
+ "items": {
+  "1": {
+   "cases": [
+    {
+     "set": {
+      "pairs": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        4
+       ]
+      ],
+      "b": 0
+     },
+     "call": "print(round(score_at(1.0), 4))",
+     "label": "pairs and b changed",
+     "expect": "1.3333\n"
+    },
+    {
+     "set": {
+      "pairs": [
+       [
+        2,
+        5
+       ],
+       [
+        4,
+        9
+       ],
+       [
+        6,
+        12
+       ],
+       [
+        8,
+        17
+       ]
+      ],
+      "b": 2
+     },
+     "call": "print(round(score_at(1.5), 4))",
+     "label": "four pairs with another weight",
+     "expect": "2.75\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "loop reference",
+     "code": "pairs = [(1, 3), (2, 5)]\nb = 1\ndef score_at(w):\n    total = 0\n    for x, y in pairs:\n        gap = y - (w * x + b)\n        total += gap * gap\n    return total / len(pairs)\na = score_at(1.0)\nc = score_at(2.0)\nprint(\"score 1.0:\", a)\nprint(\"score 2.0:\", c)\nprint(\"kept weight:\", 1.0 if a < c else 2.0)"
+    },
+    {
+     "name": "comprehension alternative",
+     "code": "pairs = [(1, 3), (2, 5)]\nb = 1\ndef score_at(w):\n    return sum((y - (w * x + b)) ** 2 for x, y in pairs) / len(pairs)\nfirst = score_at(0.5)\nsecond = score_at(2.0)\nprint(\"first score:\", first)\nprint(\"second score:\", second)\nprint(\"keep:\", min([(first, 0.5), (second, 2.0)])[1])"
+    }
+   ],
+   "bad": [
+    {
+     "name": "rounds the score",
+     "code": "pairs = [(1, 3), (2, 5)]\nb = 1\ndef score_at(w):\n    total = 0\n    for x, y in pairs:\n        gap = y - (w * x + b)\n        total += gap * gap\n    return round(total / len(pairs), 1)\na = score_at(1.0)\nc = score_at(2.0)\nprint(\"score 1.0:\", a)\nprint(\"score 2.0:\", c)\nprint(\"kept weight:\", 1.0 if a < c else 2.0)"
+    }
+   ]
+  },
+  "6": {
+   "cases": [
+    {
+     "set": {
+      "rows": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        4,
+        9
+       ],
+       [
+        5,
+        11
+       ]
+      ]
+     },
+     "call": "print(round(score(rows, 1.0, 0.0), 4))",
+     "label": "flat rows with weight 1",
+     "expect": "15.1667\n"
+    },
+    {
+     "set": {
+      "rows": [
+       [
+        1,
+        4
+       ],
+       [
+        2,
+        6
+       ],
+       [
+        3,
+        8
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        12
+       ],
+       [
+        6,
+        14
+       ]
+      ]
+     },
+     "call": "print(round(score(rows, 2.0, 2.0), 4), round(score(rows, 1.0, 2.0), 4))",
+     "label": "two different weights",
+     "expect": "0.0 15.1667\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "for loop reference",
+     "code": "rows = [(1, 3), (2, 5), (3, 7), (4, 9), (5, 11), (6, 13)]\nw = 2.0\nb = 1\ndef score(rows, w, b):\n    total = 0\n    for x, y in rows:\n        gap = y - (w * x + b)\n        total += gap * gap\n    return total / len(rows)\nprint(\"round weight score\")\nstep = 0.5\nfor r in range(1, 11):\n    current = score(rows, w, b)\n    up = score(rows, w + step, b)\n    down = score(rows, w - step, b)\n    if up < current and up <= down:\n        w = w + step\n    elif down < current:\n        w = w - step\n    print(r, w, round(score(rows, w, b), 3))\nprint(\"what you built: ten steps on a straight line keep the same weight\")"
+    },
+    {
+     "name": "comprehension alternative",
+     "code": "rows = [(1, 3), (2, 5), (3, 7), (4, 9), (5, 11), (6, 13)]\nw = 2.0\nb = 1\ndef score(rows, w, b):\n    return sum((y - (w * x + b)) ** 2 for x, y in rows) / len(rows)\nprint(\"round weight score\")\nstep = 0.5\nfor i in range(1, 11):\n    here = score(rows, w, b)\n    choices = [(score(rows, w + step, b), w + step), (score(rows, w - step, b), w - step)]\n    best, at = min(choices)\n    if best < here:\n        w = at\n    print(i, w, best)\nprint(\"what you built: ten rounds of hill climbing with a fixed step\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "uses absolute gap instead of squared gap",
+     "code": "rows = [(1, 3), (2, 5), (3, 7), (4, 9), (5, 11), (6, 13)]\nw = 2.0\nb = 1\ndef score(rows, w, b):\n    total = 0\n    for x, y in rows:\n        total += abs(y - (w * x + b))\n    return total / len(rows)\nprint(\"round weight score\")\nstep = 0.5\nfor r in range(1, 11):\n    current = score(rows, w, b)\n    up = score(rows, w + step, b)\n    down = score(rows, w - step, b)\n    if up < current and up <= down:\n        w = w + step\n    elif down < current:\n        w = w - step\n    print(r, w, round(score(rows, w, b), 3))\nprint(\"what you built: ten steps on a straight line keep the same weight\")"
+    }
+   ]
+  },
+  "12": {
+   "cases": [
+    {
+     "set": {
+      "rows": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        4,
+        9
+       ],
+       [
+        5,
+        11
+       ]
+      ],
+      "b": 0
+     },
+     "call": "out = run_stop(rows, 0.0, b, 0.5, 20)\nprint(round(out[0], 4), round(out[1], 6), out[2])",
+     "label": "hill from zero on rising rows",
+     "expect": "2.5 0.791667 6\n"
+    },
+    {
+     "set": {
+      "rows": [
+       [
+        1,
+        6
+       ],
+       [
+        2,
+        8
+       ],
+       [
+        3,
+        10
+       ],
+       [
+        4,
+        12
+       ],
+       [
+        5,
+        14
+       ],
+       [
+        6,
+        16
+       ]
+      ],
+      "b": 2
+     },
+     "call": "out = run_stop(rows, 1.0, b, 0.25, 12)\nprint(round(out[0], 4), round(out[1], 6), out[2])",
+     "label": "smaller step with another intercept",
+     "expect": "2.5 0.791667 7\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "for loop reference",
+     "code": "rows = [(1, 3), (2, 5), (3, 7), (4, 9), (5, 11), (6, 13)]\nb = 1\ndef score(rows, w, b):\n    total = 0\n    for x, y in rows:\n        gap = y - (w * x + b)\n        total += gap * gap\n    return total / len(rows)\ndef run_stop(rows, start, b, step, limit):\n    w = start\n    best = score(rows, w, b)\n    rounds = 0\n    reason = \"limit reached\"\n    while rounds < limit:\n        rounds += 1\n        up = score(rows, w + step, b)\n        down = score(rows, w - step, b)\n        if up < best and up <= down:\n            w = w + step\n            best = up\n        elif down < best:\n            w = w - step\n            best = down\n        else:\n            reason = \"score stopped falling\"\n            break\n    return w, best, rounds, reason\nfor step in [0.25, 0.5]:\n    end_w, end_score, used, why = run_stop(rows, 2.0, b, step, 30)\n    print(\"step:\", step, \"end weight:\", end_w, \"end score:\", end_score, \"rounds:\", used, \"reason:\", why)\nprint(\"what you built: a hill climbing search that stops when the score stops falling\")"
+    },
+    {
+     "name": "while loop alternative",
+     "code": "rows = [(1, 3), (2, 5), (3, 7), (4, 9), (5, 11), (6, 13)]\nb = 1\ndef score(rows, w, b):\n    return sum((y - (w * x + b)) ** 2 for x, y in rows) / len(rows)\ndef run_stop(rows, start, b, step, limit):\n    w, used, why = start, 0, \"limit reached\"\n    cur = score(rows, w, b)\n    while used < limit:\n        used = used + 1\n        options = [(score(rows, w + step, b), w + step), (score(rows, w - step, b), w - step)]\n        nxt_score, nxt_w = min(options)\n        if nxt_score < cur:\n            w, cur = nxt_w, nxt_score\n        else:\n            why = \"no better neighbour\"\n            break\n    return w, cur, used, why\nfor step in [0.25, 0.5]:\n    end_w, end_score, used, why = run_stop(rows, 2.0, b, step, 30)\n    print(\"step:\", step, \"end weight:\", end_w, \"end score:\", end_score, \"rounds:\", used, \"reason:\", why)\nprint(\"what you built: two step sizes tested on the same rows\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "reports the score at the starting weight",
+     "code": "rows = [(1, 3), (2, 5), (3, 7), (4, 9), (5, 11), (6, 13)]\nb = 1\ndef score(rows, w, b):\n    total = 0\n    for x, y in rows:\n        gap = y - (w * x + b)\n        total += gap * gap\n    return total / len(rows)\ndef run_stop(rows, start, b, step, limit):\n    w = start\n    best = score(rows, w, b)\n    rounds = 0\n    reason = \"limit reached\"\n    while rounds < limit:\n        rounds += 1\n        up = score(rows, w + step, b)\n        down = score(rows, w - step, b)\n        if up < best and up <= down:\n            w = w + step\n            best = up\n        elif down < best:\n            w = w - step\n            best = down\n        else:\n            reason = \"score stopped falling\"\n            break\n    return w, score(rows, start, b), rounds, reason\nfor step in [0.25, 0.5]:\n    end_w, end_score, used, why = run_stop(rows, 2.0, b, step, 30)\n    print(\"step:\", step, \"end weight:\", end_w, \"end score:\", end_score, \"rounds:\", used, \"reason:\", why)\nprint(\"what you built: a hill climbing search that stops when the score stops falling\")"
+    }
+   ]
+  },
+  "24": {
+   "cases": [
+    {
+     "set": {
+      "rows": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        4,
+        9
+       ],
+       [
+        5,
+        11
+       ]
+      ]
+     },
+     "call": "print(round(score(rows, 1.0, 0.0), 4))",
+     "label": "flat rows with weight 1",
+     "expect": "15.1667\n"
+    },
+    {
+     "set": {
+      "rows": [
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        7
+       ],
+       [
+        3,
+        9
+       ],
+       [
+        4,
+        11
+       ],
+       [
+        5,
+        13
+       ],
+       [
+        6,
+        15
+       ]
+      ]
+     },
+     "call": "print(round(score(rows, 2.0, 3.0), 4), round(score(rows, 0.5, 1.0), 4))",
+     "label": "two weights on shifted rows",
+     "expect": "0.0 59.125\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "loop reference",
+     "code": "rows = [(1, 3), (2, 5), (3, 7), (4, 9), (5, 11), (6, 13)]\nw = 2.0\nb = 1\ndef score(rows, w, b):\n    total = 0\n    for x, y in rows:\n        gap = y - (w * x + b)\n        total += gap * gap\n    return total / len(rows)\nprint(\"x y\")\nfor x, y in rows:\n    print(x, y)\nprint(\"rows:\", len(rows))\nprint(\"starting weight:\", w, \"intercept:\", b)\nprint(\"starting score:\", score(rows, w, b))"
+    },
+    {
+     "name": "comprehension alternative",
+     "code": "rows = [(1, 3), (2, 5), (3, 7), (4, 9), (5, 11), (6, 13)]\nw = 2.0\nb = 1\ndef score(rows, w, b):\n    return sum((y - (w * x + b)) ** 2 for x, y in rows) / len(rows)\nprint(\"x y\")\nfor pair in rows:\n    print(pair[0], pair[1])\nprint(\"rows:\", len(rows))\nprint(\"starting weight:\", w, \"intercept:\", b)\nprint(\"starting score:\", score(rows, w, b))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "uses absolute gap instead of squared gap",
+     "code": "rows = [(1, 3), (2, 5), (3, 7), (4, 9), (5, 11), (6, 13)]\nw = 2.0\nb = 1\ndef score(rows, w, b):\n    total = 0\n    for x, y in rows:\n        total += abs(y - (w * x + b))\n    return total / len(rows)\nprint(\"x y\")\nfor x, y in rows:\n    print(x, y)\nprint(\"rows:\", len(rows))\nprint(\"starting weight:\", w, \"intercept:\", b)\nprint(\"starting score:\", score(rows, w, b))"
+    }
+   ]
+  },
+  "29": {
+   "cases": [
+    {
+     "set": {
+      "best_model": {
+       "w": 2,
+       "b": 1
+      },
+      "new_x": [
+       2,
+       3.25,
+       4.5
+      ]
+     },
+     "call": "print(round(best_model[\"w\"] * new_x[1] + best_model[\"b\"], 3), len(new_x))",
+     "label": "another model",
+     "expect": "7.5 3\n"
+    },
+    {
+     "set": {
+      "best_model": {
+       "w": 0.5,
+       "b": 4
+      },
+      "new_x": [
+       1.5,
+       2.5,
+       3.5
+      ]
+     },
+     "has": [
+      "5.75"
+     ],
+     "lacks": [
+      "35.0"
+     ],
+     "label": "fractional weights change guesses",
+     "expect": "x          guess\n1.5         4.75\n2.5         5.25\n3.5         5.75\nrows predicted: 3\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "for loop reference",
+     "code": "best_model = {\"w\": 4.0, \"b\": 5}\nnew_x = [5.0, 7.5, 10.0]\nprint(\"x\".ljust(8) + \"guess\".rjust(8))\nfor x in new_x:\n    guess = best_model[\"w\"] * x + best_model[\"b\"]\n    print(str(x).ljust(8) + str(round(guess, 3)).rjust(8))\nprint(\"rows predicted:\", len(new_x))"
+    },
+    {
+     "name": "list comprehension alternative",
+     "code": "best_model = {\"w\": 4.0, \"b\": 5}\nnew_x = [5.0, 7.5, 10.0]\nguesses = [best_model[\"w\"] * x + best_model[\"b\"] for x in new_x]\nprint(\"x\".ljust(8) + \"guess\".rjust(8))\nfor x, guess in zip(new_x, guesses):\n    print(str(x).ljust(8) + str(round(guess, 3)).rjust(8))\nprint(\"rows predicted:\", len(new_x))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "prints guesses for the default x values only",
+     "code": "best_model = {\"w\": 4.0, \"b\": 5}\nnew_x = [5.0, 7.5, 10.0]\nprint(\"x\".ljust(8) + \"guess\".rjust(8))\nfor x, guess in zip([5.0, 7.5, 10.0], [25.0, 35.0, 45.0]):\n    print(str(x).ljust(8) + str(round(guess, 3)).rjust(8))\nprint(\"rows predicted:\", len(new_x))"
+    }
+   ]
+  }
+ }
+}

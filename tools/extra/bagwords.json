@@ -1,0 +1,390 @@
+{
+ "unit": "bagwords",
+ "module": "bagwords",
+ "items": {
+  "6": {
+   "cases": [
+    {
+     "set": {
+      "clean": "kale leek kale mint leek mint zest zest"
+     },
+     "expect": "clean: kale leek kale mint leek mint zest zest\nwords: ['kale', 'leek', 'kale', 'mint', 'leek', 'mint', 'zest', 'zest']\ncounts: {'kale': 2, 'leek': 2, 'mint': 2, 'zest': 2}\nkeys: ['kale', 'leek', 'mint', 'zest']\nwhat you built: a loop cleaner, a splitter and a dict counter\n",
+     "label": "a clean sentence with extra words"
+    },
+    {
+     "set": {
+      "clean": "mint mint basil leek mint basil"
+     },
+     "expect": "clean: mint mint basil leek mint basil\nwords: ['mint', 'mint', 'basil', 'leek', 'mint', 'basil']\ncounts: {'mint': 3, 'basil': 2, 'leek': 1}\nkeys: ['basil', 'leek', 'mint']\nwhat you built: a loop cleaner, a splitter and a dict counter\n",
+     "label": "different counts for the dict"
+    }
+   ],
+   "good": [
+    {
+     "name": "loop cleaner",
+     "code": "sentence = \"kale leek kale mint leek mint\"\ncleaned = \"\"\nfor ch in sentence.lower():\n    if ch.isalnum() or ch == \" \":\n        cleaned += ch\nclean = cleaned\nwords = clean.split()\nspeller = {}\nfor w in words:\n    speller[w] = speller.get(w, 0) + 1\nprint(\"clean:\", clean)\nprint(\"words:\", words)\nprint(\"counts:\", speller)\nprint(\"keys:\", sorted(speller.keys()))\nprint(\"what you built: a loop cleaner, a splitter and a dict counter\")"
+    },
+    {
+     "name": "comprehension cleaner",
+     "code": "sentence = \"kale leek kale mint leek mint\"\nclean = \"\".join(ch for ch in sentence.lower() if ch.isalnum() or ch == \" \")\nwords = clean.split()\nspeller = {}\nfor w in words:\n    speller[w] = speller.get(w, 0) + 1\nprint(\"clean:\", clean)\nprint(\"words:\", words)\nprint(\"counts:\", speller)\nprint(\"keys:\", sorted(speller))\nprint(\"what you built: a loop cleaner, a splitter and a dict counter\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "counts one word twice",
+     "code": "sentence = \"kale leek kale mint leek mint\"\ncleaned = \"\"\nfor ch in sentence.lower():\n    if ch.isalnum() or ch == \" \":\n        cleaned += ch\nclean = cleaned\nwords = clean.split()\nspeller = {}\nfor w in words:\n    speller[w] = speller.get(w, 0) + (2 if w == \"zest\" else 1)\nprint(\"clean:\", clean)\nprint(\"words:\", words)\nprint(\"counts:\", speller)\nprint(\"keys:\", sorted(speller.keys()))\nprint(\"what you built: a loop cleaner, a splitter and a dict counter\")"
+    }
+   ]
+  },
+  "8": {
+   "cases": [
+    {
+     "set": {
+      "sentence": "mint mint basil leek mint basil"
+     },
+     "expect": "top: [('mint', 3), ('basil', 2)]\ntotal: 6\n",
+     "label": "new sentence with mint repeated"
+    },
+    {
+     "set": {
+      "sentence": "kale   kale leek mint"
+     },
+     "expect": "top: [('kale', 2), ('leek', 1)]\ntotal: 4\n",
+     "label": "double spaces between words"
+    }
+   ],
+   "good": [
+    {
+     "name": "direct counter",
+     "code": "from collections import Counter\nsentence = \"kale leek kale mint leek kale\"\nwords = sentence.lower().split()\ntop = Counter(words).most_common(2)\nprint(\"top:\", top)\nprint(\"total:\", len(words))"
+    },
+    {
+     "name": "counter object",
+     "code": "from collections import Counter\nsentence = \"kale leek kale mint leek kale\"\nwords = sentence.lower().split()\ncounts = Counter(words)\nprint(\"top:\", counts.most_common(2))\nprint(\"total:\", sum(counts.values()))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "splits on spaces only",
+     "code": "from collections import Counter\nsentence = \"kale leek kale mint leek kale\"\nwords = sentence.lower().split(\" \")\ntop = Counter(words).most_common(2)\nprint(\"top:\", top)\nprint(\"total:\", len(words))"
+    }
+   ]
+  },
+  "10": {
+   "cases": [
+    {
+     "set": {
+      "story": "kale leek kale mint leek"
+     },
+     "expect": "vocab: ['kale', 'leek', 'mint']\nsize: 3\n",
+     "label": "repeated words show the sorted set"
+    },
+    {
+     "set": {
+      "story": "Basil Mint basil mint"
+     },
+     "expect": "vocab: ['basil', 'mint']\nsize: 2\n",
+     "label": "mixed case and repeats"
+    }
+   ],
+   "good": [
+    {
+     "name": "set first",
+     "code": "story = \"kale leek mint basil\"\nfable = story.lower().split()\nvocab = sorted(set(fable))\nprint(\"vocab:\", vocab)\nprint(\"size:\", len(vocab))"
+    },
+    {
+     "name": "set variable",
+     "code": "story = \"kale leek mint basil\"\nfable = story.lower().split()\nunique = set(fable)\nprint(\"vocab:\", sorted(unique))\nprint(\"size:\", len(unique))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "sorts the list not the set",
+     "code": "story = \"kale leek mint basil\"\nfable = story.lower().split()\nvocab = sorted(fable)\nprint(\"vocab:\", vocab)\nprint(\"size:\", len(set(fable)))"
+    }
+   ]
+  },
+  "12": {
+   "cases": [
+    {
+     "set": {
+      "words": [
+       "kale",
+       "leek",
+       "kale",
+       "mint",
+       "basil",
+       "turnip",
+       "leek",
+       "kale"
+      ],
+      "lyric": [
+       "kale",
+       "mint"
+      ]
+     },
+     "expect": "before: [('kale', 3), ('leek', 2)]\nafter: [('leek', 2), ('basil', 1)]\nvocab size: 3\nwhat you built: a Counter with a stop-word filter loop\n",
+     "label": "both stop words appear"
+    },
+    {
+     "set": {
+      "words": [
+       "kale",
+       "sage",
+       "kale",
+       "mint",
+       "basil",
+       "sage",
+       "turnip",
+       "kale"
+      ],
+      "lyric": [
+       "kale",
+       "sage"
+      ]
+     },
+     "expect": "before: [('kale', 3), ('sage', 2)]\nafter: [('mint', 1), ('basil', 1)]\nvocab size: 3\nwhat you built: a Counter with a stop-word filter loop\n",
+     "label": "another pair of stop words"
+    }
+   ],
+   "good": [
+    {
+     "name": "loop filter",
+     "code": "from collections import Counter\nwords = \"kale leek kale mint basil turnip leek kale\".split()\nlyric = [\"kale\", \"sage\"]\nprint(\"before:\", Counter(words).most_common(2))\nkept = []\nfor w in words:\n    if w not in lyric:\n        kept.append(w)\nprint(\"after:\", Counter(kept).most_common(2))\nprint(\"vocab size:\", len(set(kept)))\nprint(\"what you built: a Counter with a stop-word filter loop\")"
+    },
+    {
+     "name": "comprehension filter",
+     "code": "from collections import Counter\nwords = \"kale leek kale mint basil turnip leek kale\".split()\nlyric = [\"kale\", \"sage\"]\nprint(\"before:\", Counter(words).most_common(2))\nkept = [w for w in words if w not in lyric]\nprint(\"after:\", Counter(kept).most_common(2))\nprint(\"vocab size:\", len(set(kept)))\nprint(\"what you built: a Counter with a stop-word filter loop\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "filters only the first stop word",
+     "code": "from collections import Counter\nwords = \"kale leek kale mint basil turnip leek kale\".split()\nlyric = [\"kale\", \"sage\"]\nprint(\"before:\", Counter(words).most_common(2))\nkept = []\nfor w in words:\n    if w not in lyric[:1]:\n        kept.append(w)\nprint(\"after:\", Counter(kept).most_common(2))\nprint(\"vocab size:\", len(set(kept)))\nprint(\"what you built: a Counter with a stop-word filter loop\")"
+    }
+   ]
+  },
+  "18": {
+   "cases": [
+    {
+     "set": {
+      "vocab": [
+       "kale",
+       "leek",
+       "mint"
+      ],
+      "first": "kale mint",
+      "second": "mint mint"
+     },
+     "expect": "word_to_index: {'kale': 0, 'leek': 1, 'mint': 2}\nindex_to_word: {0: 'kale', 1: 'leek', 2: 'mint'}\nfirst: [1, 0, 1]\nsecond: [0, 0, 1]\ndot: 1\nwhat you built: enumerate maps and an index-loop dot product\n",
+     "label": "last coordinate contributes to the dot"
+    },
+    {
+     "set": {
+      "vocab": [
+       "sage",
+       "basil",
+       "mint"
+      ],
+      "first": "sage mint",
+      "second": "mint sage"
+     },
+     "expect": "word_to_index: {'sage': 0, 'basil': 1, 'mint': 2}\nindex_to_word: {0: 'sage', 1: 'basil', 2: 'mint'}\nfirst: [1, 0, 1]\nsecond: [1, 0, 1]\ndot: 2\nwhat you built: enumerate maps and an index-loop dot product\n",
+     "label": "new vocabulary and phrases"
+    }
+   ],
+   "good": [
+    {
+     "name": "append loop",
+     "code": "vocab = [\"kale\", \"leek\", \"mint\"]\nword_to_index = {}\nindex_to_word = {}\nfor i, word in enumerate(vocab):\n    word_to_index[word] = i\n    index_to_word[i] = word\ndef vector_for(phrase):\n    words = phrase.split()\n    vec = []\n    for word in vocab:\n        vec.append(1 if word in words else 0)\n    return vec\nfirst = \"kale leek\"\nsecond = \"leek mint\"\nv1 = vector_for(first)\nv2 = vector_for(second)\nverse = 0\nfor i in range(len(v1)):\n    verse += v1[i] * v2[i]\nprint(\"word_to_index:\", word_to_index)\nprint(\"index_to_word:\", index_to_word)\nprint(\"first:\", v1)\nprint(\"second:\", v2)\nprint(\"dot:\", verse)\nprint(\"what you built: enumerate maps and an index-loop dot product\")"
+    },
+    {
+     "name": "comprehension vector",
+     "code": "vocab = [\"kale\", \"leek\", \"mint\"]\nword_to_index = {}\nindex_to_word = {}\nfor i, word in enumerate(vocab):\n    word_to_index[word] = i\n    index_to_word[i] = word\ndef vector_for(phrase):\n    words = phrase.split()\n    return [1 if word in words else 0 for word in vocab]\nfirst = \"kale leek\"\nsecond = \"leek mint\"\nv1 = vector_for(first)\nv2 = vector_for(second)\nverse = 0\nfor i in range(len(v1)):\n    verse += v1[i] * v2[i]\nprint(\"word_to_index:\", word_to_index)\nprint(\"index_to_word:\", index_to_word)\nprint(\"first:\", v1)\nprint(\"second:\", v2)\nprint(\"dot:\", verse)\nprint(\"what you built: enumerate maps and an index-loop dot product\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "skips the last coordinate",
+     "code": "vocab = [\"kale\", \"leek\", \"mint\"]\nword_to_index = {}\nindex_to_word = {}\nfor i, word in enumerate(vocab):\n    word_to_index[word] = i\n    index_to_word[i] = word\ndef vector_for(phrase):\n    words = phrase.split()\n    vec = []\n    for word in vocab:\n        vec.append(1 if word in words else 0)\n    return vec\nfirst = \"kale leek\"\nsecond = \"leek mint\"\nv1 = vector_for(first)\nv2 = vector_for(second)\nverse = 0\nfor i in range(len(v1) - 1):\n    verse += v1[i] * v2[i]\nprint(\"word_to_index:\", word_to_index)\nprint(\"index_to_word:\", index_to_word)\nprint(\"first:\", v1)\nprint(\"second:\", v2)\nprint(\"dot:\", verse)\nprint(\"what you built: enumerate maps and an index-loop dot product\")"
+    }
+   ]
+  },
+  "24": {
+   "cases": [
+    {
+     "set": {
+      "a": [
+       0,
+       0,
+       0
+      ],
+      "b": [
+       1,
+       2,
+       3
+      ]
+     },
+     "expect": "dot: 0\nlen_a: 0.0\nlen_b: 3.74\ncosine: 0.0\nzero safe: 0.0\nwhat you built: a safe cosine with a zero-length guard\n",
+     "label": "zero vector needs the zero-length guard"
+    },
+    {
+     "set": {
+      "a": [
+       3,
+       0,
+       4
+      ],
+      "b": [
+       0,
+       5,
+       12
+      ]
+     },
+     "expect": "dot: 48\nlen_a: 5.0\nlen_b: 13.0\ncosine: 0.74\nzero safe: 0.74\nwhat you built: a safe cosine with a zero-length guard\n",
+     "label": "new vectors change lengths and cosine"
+    }
+   ],
+   "good": [
+    {
+     "name": "sum squares",
+     "code": "import math\ndef cosine(v1, v2):\n    dot = 0\n    for i in range(len(v1)):\n        dot += v1[i] * v2[i]\n    len_a = math.sqrt(sum(x * x for x in v1))\n    len_b = math.sqrt(sum(x * x for x in v2))\n    if len_a == 0 or len_b == 0:\n        return 0.0\n    return dot / (len_a * len_b)\na = [0, 0, 3]\nb = [0, 4, 0]\ndot = sum(x * y for x, y in zip(a, b))\nprint(\"dot:\", dot)\nprint(\"len_a:\", round(math.sqrt(sum(x * x for x in a)), 2))\nprint(\"len_b:\", round(math.sqrt(sum(x * x for x in b)), 2))\nprint(\"cosine:\", round(cosine(a, b), 2))\nprint(\"zero safe:\", round(cosine(a, b), 2))\nprint(\"what you built: a safe cosine with a zero-length guard\")"
+    },
+    {
+     "name": "loop lengths",
+     "code": "import math\ndef cosine(v1, v2):\n    dot = sum(x * y for x, y in zip(v1, v2))\n    sa = 0.0\n    sb = 0.0\n    for x in v1:\n        sa += x * x\n    for x in v2:\n        sb += x * x\n    la = math.sqrt(sa)\n    lb = math.sqrt(sb)\n    if la == 0 or lb == 0:\n        return 0.0\n    return dot / (la * lb)\na = [0, 0, 3]\nb = [0, 4, 0]\ndot = sum(x * y for x, y in zip(a, b))\nprint(\"dot:\", dot)\nprint(\"len_a:\", round(math.sqrt(sum(x * x for x in a)), 2))\nprint(\"len_b:\", round(math.sqrt(sum(x * x for x in b)), 2))\nprint(\"cosine:\", round(cosine(a, b), 2))\nprint(\"zero safe:\", round(cosine(a, b), 2))\nprint(\"what you built: a safe cosine with a zero-length guard\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "guards list length not vector length",
+     "code": "import math\ndef cosine(v1, v2):\n    dot = 0\n    for i in range(len(v1)):\n        dot += v1[i] * v2[i]\n    len_a = math.sqrt(sum(x * x for x in v1))\n    len_b = math.sqrt(sum(x * x for x in v2))\n    if len(v1) == 0 or len(v2) == 0:\n        return 0.0\n    return dot / (len_a * len_b)\na = [0, 0, 3]\nb = [0, 4, 0]\ndot = sum(x * y for x, y in zip(a, b))\nprint(\"dot:\", dot)\nprint(\"len_a:\", round(math.sqrt(sum(x * x for x in a)), 2))\nprint(\"len_b:\", round(math.sqrt(sum(x * x for x in b)), 2))\nprint(\"cosine:\", round(cosine(a, b), 2))\nprint(\"zero safe:\", round(cosine(a, b), 2))\nprint(\"what you built: a safe cosine with a zero-length guard\")"
+    }
+   ]
+  },
+  "30": {
+   "cases": [
+    {
+     "set": {
+      "docs": [
+       "mint",
+       "mint leek",
+       "kale"
+      ]
+     },
+     "expect": "ranked: [('mint', 1.0), ('mint leek', 0.707), ('kale', 0.0)]\nwhat you built: binary vectors scored with cosine and sorted\n",
+     "label": "distinct scores separate the ranking"
+    },
+    {
+     "set": {
+      "docs": [
+       "kale leek",
+       "mint leek",
+       "mint"
+      ]
+     },
+     "expect": "ranked: [('mint', 1.0), ('mint leek', 0.707), ('kale leek', 0.0)]\nwhat you built: binary vectors scored with cosine and sorted\n",
+     "label": "another ranking order"
+    }
+   ],
+   "good": [
+    {
+     "name": "cache vectors",
+     "code": "import math\nvocab = [\"kale\", \"leek\", \"mint\"]\nindex = {word: i for i, word in enumerate(vocab)}\ndef binary_for(phrase):\n    words = phrase.split()\n    vec = [0] * len(vocab)\n    for word in words:\n        if word in index:\n            vec[index[word]] = 1\n    return vec\ndef cosine(v1, v2):\n    dot = sum(x * y for x, y in zip(v1, v2))\n    la = math.sqrt(sum(x * x for x in v1))\n    lb = math.sqrt(sum(x * x for x in v2))\n    if la == 0 or lb == 0:\n        return 0.0\n    return dot / (la * lb)\ndocs = [\"mint kale\", \"mint leek\", \"mint kale\"]\nquery = \"mint\"\nqvec = binary_for(query)\npairs = []\nfor i, doc in enumerate(docs):\n    pairs.append((doc, round(cosine(binary_for(doc), qvec), 3)))\nranked = sorted(pairs, key=lambda pair: pair[1], reverse=True)\nprint(\"ranked:\", ranked)\nprint(\"what you built: binary vectors scored with cosine and sorted\")"
+    },
+    {
+     "name": "loop cosine",
+     "code": "import math\nvocab = [\"kale\", \"leek\", \"mint\"]\nindex = {word: i for i, word in enumerate(vocab)}\ndef binary_for(phrase):\n    words = phrase.split()\n    vec = []\n    for word in vocab:\n        vec.append(1 if word in words else 0)\n    return vec\ndef cosine(v1, v2):\n    dot = 0\n    for i in range(len(v1)):\n        dot += v1[i] * v2[i]\n    la = math.sqrt(sum(x * x for x in v1))\n    lb = math.sqrt(sum(x * x for x in v2))\n    if la == 0 or lb == 0:\n        return 0.0\n    return dot / (la * lb)\ndocs = [\"mint kale\", \"mint leek\", \"mint kale\"]\nquery = \"mint\"\nqvec = binary_for(query)\npairs = []\nfor i, doc in enumerate(docs):\n    pairs.append((doc, round(cosine(binary_for(doc), qvec), 3)))\nranked = sorted(pairs, key=lambda pair: pair[1], reverse=True)\nprint(\"ranked:\", ranked)\nprint(\"what you built: binary vectors scored with cosine and sorted\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "sorts by negative score",
+     "code": "import math\nvocab = [\"kale\", \"leek\", \"mint\"]\nindex = {word: i for i, word in enumerate(vocab)}\ndef binary_for(phrase):\n    words = phrase.split()\n    vec = [0] * len(vocab)\n    for word in words:\n        if word in index:\n            vec[index[word]] = 1\n    return vec\ndef cosine(v1, v2):\n    dot = sum(x * y for x, y in zip(v1, v2))\n    la = math.sqrt(sum(x * x for x in v1))\n    lb = math.sqrt(sum(x * x for x in v2))\n    if la == 0 or lb == 0:\n        return 0.0\n    return dot / (la * lb)\ndocs = [\"mint kale\", \"mint leek\", \"mint kale\"]\nquery = \"mint\"\nqvec = binary_for(query)\npairs = []\nfor i, doc in enumerate(docs):\n    pairs.append((doc, round(cosine(binary_for(doc), qvec), 3)))\nranked = sorted(pairs, key=lambda pair: -pair[1], reverse=True)\nprint(\"ranked:\", ranked)\nprint(\"what you built: binary vectors scored with cosine and sorted\")"
+    }
+   ]
+  },
+  "36": {
+   "cases": [
+    {
+     "set": {
+      "docs": [
+       "kale",
+       "kale leek",
+       "leek"
+      ]
+     },
+     "expect": "vocab: ['kale', 'leek']\nscores: [('kale', 0.707), ('kale leek', 1.0), ('leek', 0.707)]\nranked: [('kale leek', 1.0), ('kale', 0.707), ('leek', 0.707)]\nwhat you built: a shared vocabulary with cosine-ranked documents\n",
+     "label": "different documents change the ranking"
+    },
+    {
+     "set": {
+      "docs": [
+       "leek",
+       "kale mint",
+       "mint kale leek"
+      ]
+     },
+     "expect": "vocab: ['kale', 'leek', 'mint']\nscores: [('leek', 0.707), ('kale mint', 0.5), ('mint kale leek', 0.816)]\nranked: [('mint kale leek', 0.816), ('leek', 0.707), ('kale mint', 0.5)]\nwhat you built: a shared vocabulary with cosine-ranked documents\n",
+     "label": "new documents and shared vocabulary"
+    }
+   ],
+   "good": [
+    {
+     "name": "comprehension vector",
+     "code": "import math\ndocs = [\"kale leek\", \"kale leek\", \"kale leek\"]\nquery = \"kale leek\"\nvocab = sorted(set(word for doc in docs + [query] for word in doc.split()))\nword_to_index = {word: i for i, word in enumerate(vocab)}\ndef vector_for(phrase):\n    return [1 if word in phrase.split() else 0 for word in vocab]\ndef cosine(v1, v2):\n    dot = sum(x * y for x, y in zip(v1, v2))\n    la = math.sqrt(sum(x * x for x in v1))\n    lb = math.sqrt(sum(x * x for x in v2))\n    if la == 0 or lb == 0:\n        return 0.0\n    return dot / (la * lb)\nqvec = vector_for(query)\npairs = []\nfor i, doc in enumerate(docs):\n    pairs.append((doc, round(cosine(vector_for(doc), qvec), 3)))\nranked = sorted(pairs, key=lambda pair: pair[1], reverse=True)\nprint(\"vocab:\", vocab)\nprint(\"scores:\", pairs)\nprint(\"ranked:\", ranked)\nprint(\"what you built: a shared vocabulary with cosine-ranked documents\")"
+    },
+    {
+     "name": "loop vector",
+     "code": "import math\ndocs = [\"kale leek\", \"kale leek\", \"kale leek\"]\nquery = \"kale leek\"\nvocab = sorted(set(word for doc in docs + [query] for word in doc.split()))\nword_to_index = {word: i for i, word in enumerate(vocab)}\ndef vector_for(phrase):\n    words = phrase.split()\n    vec = []\n    for word in vocab:\n        vec.append(1 if word in words else 0)\n    return vec\ndef cosine(v1, v2):\n    dot = sum(x * y for x, y in zip(v1, v2))\n    la = math.sqrt(sum(x * x for x in v1))\n    lb = math.sqrt(sum(x * x for x in v2))\n    if la == 0 or lb == 0:\n        return 0.0\n    return dot / (la * lb)\nqvec = vector_for(query)\npairs = []\nfor i, doc in enumerate(docs):\n    pairs.append((doc, round(cosine(vector_for(doc), qvec), 3)))\nranked = sorted(pairs, key=lambda pair: pair[1], reverse=True)\nprint(\"vocab:\", vocab)\nprint(\"scores:\", pairs)\nprint(\"ranked:\", ranked)\nprint(\"what you built: a shared vocabulary with cosine-ranked documents\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "sorts ascending scores",
+     "code": "import math\ndocs = [\"kale leek\", \"kale leek\", \"kale leek\"]\nquery = \"kale leek\"\nvocab = sorted(set(word for doc in docs + [query] for word in doc.split()))\nword_to_index = {word: i for i, word in enumerate(vocab)}\ndef vector_for(phrase):\n    return [1 if word in phrase.split() else 0 for word in vocab]\ndef cosine(v1, v2):\n    dot = sum(x * y for x, y in zip(v1, v2))\n    la = math.sqrt(sum(x * x for x in v1))\n    lb = math.sqrt(sum(x * x for x in v2))\n    if la == 0 or lb == 0:\n        return 0.0\n    return dot / (la * lb)\nqvec = vector_for(query)\npairs = []\nfor i, doc in enumerate(docs):\n    pairs.append((doc, round(cosine(vector_for(doc), qvec), 3)))\nranked = sorted(pairs, key=lambda pair: -pair[1], reverse=True)\nprint(\"vocab:\", vocab)\nprint(\"scores:\", pairs)\nprint(\"ranked:\", ranked)\nprint(\"what you built: a shared vocabulary with cosine-ranked documents\")"
+    }
+   ]
+  },
+  "40": {
+   "cases": [
+    {
+     "set": {
+      "stopwords": [
+       "kale",
+       "zzz"
+      ]
+     },
+     "expect": "reviews: 5\nvocab size: 2\nquery words: ['mint']\nscores: [(1, 0.0, 'kale leek kale'), (2, 0.707, 'mint leek'), (3, 1.0, 'kale mint mint'), (4, 0.0, 'leek leek'), (5, 0.707, 'mint kale leek')]\nbest match: 3 1.0 kale mint mint\nwhat you built: a stop-word cleaning and cosine matcher\n",
+     "label": "a second stop word changes the matches"
+    },
+    {
+     "set": {
+      "stopwords": [
+       "mint",
+       "leek"
+      ]
+     },
+     "expect": "reviews: 5\nvocab size: 1\nquery words: ['kale']\nscores: [(1, 1.0, 'kale leek kale'), (2, 0.0, 'mint leek'), (3, 1.0, 'kale mint mint'), (4, 0.0, 'leek leek'), (5, 1.0, 'mint kale leek')]\nbest match: 1 1.0 kale leek kale\nwhat you built: a stop-word cleaning and cosine matcher\n",
+     "label": "two frequent words become stop words"
+    }
+   ],
+   "good": [
+    {
+     "name": "list comprehension",
+     "code": "import re\ndef clean_words(text):\n    words = re.findall(r\"[a-z]+\", text.lower())\n    return [w for w in words if w not in stopwords]\ndef vector_for(words):\n    return [1 if w in words else 0 for w in vocab]\ndef cosine(v1, v2):\n    dot = sum(x * y for x, y in zip(v1, v2))\n    la = sum(x * x for x in v1) ** 0.5\n    lb = sum(x * x for x in v2) ** 0.5\n    if la == 0 or lb == 0:\n        return 0.0\n    return dot / (la * lb)\nreviews = [\"kale leek kale\", \"mint leek\", \"kale mint mint\", \"leek leek\", \"mint kale leek\"]\nstopwords = {\"zzz\"}\nquery = \"kale mint\"\nvocab = sorted(set(w for r in reviews + [query] for w in clean_words(r)))\nqvec = vector_for(clean_words(query))\nscores = []\nfor i, r in enumerate(reviews, 1):\n    scores.append((i, round(cosine(vector_for(clean_words(r)), qvec), 3), r))\nranked = sorted(scores, key=lambda item: item[1], reverse=True)\nprint(\"reviews:\", len(reviews))\nprint(\"vocab size:\", len(vocab))\nprint(\"query words:\", clean_words(query))\nprint(\"scores:\", scores)\nprint(\"best match:\", ranked[0][0], ranked[0][1], ranked[0][2])\nprint(\"what you built: a stop-word cleaning and cosine matcher\")"
+    },
+    {
+     "name": "loop cleaner",
+     "code": "import re\ndef clean_words(text):\n    found = re.findall(r\"[a-z]+\", text.lower())\n    clean = []\n    for w in found:\n        if w not in stopwords:\n            clean.append(w)\n    return clean\ndef vector_for(words):\n    vec = []\n    for w in vocab:\n        vec.append(1 if w in words else 0)\n    return vec\ndef cosine(v1, v2):\n    dot = sum(x * y for x, y in zip(v1, v2))\n    la = sum(x * x for x in v1) ** 0.5\n    lb = sum(x * x for x in v2) ** 0.5\n    if la == 0 or lb == 0:\n        return 0.0\n    return dot / (la * lb)\nreviews = [\"kale leek kale\", \"mint leek\", \"kale mint mint\", \"leek leek\", \"mint kale leek\"]\nstopwords = {\"zzz\"}\nquery = \"kale mint\"\nvocab = sorted(set(w for r in reviews + [query] for w in clean_words(r)))\nqvec = vector_for(clean_words(query))\nscores = []\nfor i, r in enumerate(reviews, 1):\n    scores.append((i, round(cosine(vector_for(clean_words(r)), qvec), 3), r))\nranked = sorted(scores, key=lambda item: item[1], reverse=True)\nprint(\"reviews:\", len(reviews))\nprint(\"vocab size:\", len(vocab))\nprint(\"query words:\", clean_words(query))\nprint(\"scores:\", scores)\nprint(\"best match:\", ranked[0][0], ranked[0][1], ranked[0][2])\nprint(\"what you built: a stop-word cleaning and cosine matcher\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "keeps the first stop word",
+     "code": "import re\ndef clean_words(text):\n    words = re.findall(r\"[a-z]+\", text.lower())\n    first_stop = sorted(stopwords)[0]\n    return [w for w in words if w not in stopwords or w == first_stop]\ndef vector_for(words):\n    return [1 if w in words else 0 for w in vocab]\ndef cosine(v1, v2):\n    dot = sum(x * y for x, y in zip(v1, v2))\n    la = sum(x * x for x in v1) ** 0.5\n    lb = sum(x * x for x in v2) ** 0.5\n    if la == 0 or lb == 0:\n        return 0.0\n    return dot / (la * lb)\nreviews = [\"kale leek kale\", \"mint leek\", \"kale mint mint\", \"leek leek\", \"mint kale leek\"]\nstopwords = {\"zzz\"}\nquery = \"kale mint\"\nvocab = sorted(set(w for r in reviews + [query] for w in clean_words(r)))\nqvec = vector_for(clean_words(query))\nscores = []\nfor i, r in enumerate(reviews, 1):\n    scores.append((i, round(cosine(vector_for(clean_words(r)), qvec), 3), r))\nranked = sorted(scores, key=lambda item: item[1], reverse=True)\nprint(\"reviews:\", len(reviews))\nprint(\"vocab size:\", len(vocab))\nprint(\"query words:\", clean_words(query))\nprint(\"scores:\", scores)\nprint(\"best match:\", ranked[0][0], ranked[0][1], ranked[0][2])\nprint(\"what you built: a stop-word cleaning and cosine matcher\")"
+    }
+   ]
+  }
+ }
+}

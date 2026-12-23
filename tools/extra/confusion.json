@@ -1,0 +1,600 @@
+{
+ "unit": "confusion",
+ "module": "confusion",
+ "items": {
+  "6": {
+   "cases": [
+    {
+     "set": {
+      "rows": [
+       [
+        1,
+        80
+       ],
+       [
+        1,
+        20
+       ],
+       [
+        0,
+        70
+       ],
+       [
+        0,
+        30
+       ],
+       [
+        1,
+        60
+       ],
+       [
+        0,
+        40
+       ],
+       [
+        1,
+        10
+       ],
+       [
+        0,
+        90
+       ],
+       [
+        1,
+        50
+       ],
+       [
+        0,
+        5
+       ]
+      ],
+      "line": 50
+     },
+     "label": "new rows with two scores exactly at the line",
+     "expect": "line: 50\npreds: [1, 0, 1, 0, 1, 0, 0, 1, 0, 0]\ntp: 2 fp: 2 fn: 3 tn: 3\nreal 0     3 2\nreal 1     3 2\nsum check: 10\n"
+    },
+    {
+     "set": {
+      "rows": [
+       [
+        0,
+        95
+       ],
+       [
+        1,
+        95
+       ],
+       [
+        0,
+        88
+       ],
+       [
+        1,
+        88
+       ],
+       [
+        0,
+        77
+       ],
+       [
+        1,
+        77
+       ],
+       [
+        0,
+        66
+       ],
+       [
+        1,
+        66
+       ],
+       [
+        0,
+        55
+       ],
+       [
+        1,
+        55
+       ]
+      ],
+      "line": 60
+     },
+     "label": "balanced rows with different labels at the line",
+     "expect": "line: 60\npreds: [1, 1, 1, 1, 1, 1, 1, 1, 0, 0]\ntp: 4 fp: 4 fn: 1 tn: 1\nreal 0     1 4\nreal 1     1 4\nsum check: 10\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "rows = [(1, 90), (0, 80), (1, 60), (0, 50), (1, 40), (0, 30), (1, 20), (0, 10), (1, 95), (0, 85)]\nlabels = [r[0] for r in rows]\nscores = [r[1] for r in rows]\nline = 55\npreds = []\nfor s in scores:\n    preds.append(1 if s > line else 0)\ntp = fp = fn = tn = 0\nfor y, p in zip(labels, preds):\n    if y == 1 and p == 1:\n        tp += 1\n    elif y == 0 and p == 1:\n        fp += 1\n    elif y == 1 and p == 0:\n        fn += 1\n    else:\n        tn += 1\nprint(\"line:\", line)\nprint(\"preds:\", preds)\nprint(\"tp:\", tp, \"fp:\", fp, \"fn:\", fn, \"tn:\", tn)\nprint(\"real 0    \", tn, fp)\nprint(\"real 1    \", fn, tp)\nprint(\"sum check:\", tp + fp + fn + tn)"
+    },
+    {
+     "name": "alternative loops",
+     "code": "rows = [(1, 90), (0, 80), (1, 60), (0, 50), (1, 40), (0, 30), (1, 20), (0, 10), (1, 95), (0, 85)]\nlabels = []\nscores = []\nfor label, score in rows:\n    labels.append(label)\n    scores.append(score)\nline = 55\npreds = [1 if s > line else 0 for s in scores]\ntp = fp = fn = tn = 0\nfor i in range(len(rows)):\n    y = labels[i]\n    p = preds[i]\n    if p == 1 and y == 1:\n        tp += 1\n    elif p == 1:\n        fp += 1\n    elif y == 1:\n        fn += 1\n    else:\n        tn += 1\nprint(\"line:\", line)\nprint(\"preds:\", preds)\nprint(\"tp:\", tp, \"fp:\", fp, \"fn:\", fn, \"tn:\", tn)\nprint(\"real 0    \", tn, fp)\nprint(\"real 1    \", fn, tp)\nprint(\"sum check:\", tp + fp + fn + tn)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "uses >= at the line",
+     "code": "rows = [(1, 90), (0, 80), (1, 60), (0, 50), (1, 40), (0, 30), (1, 20), (0, 10), (1, 95), (0, 85)]\nlabels = [r[0] for r in rows]\nscores = [r[1] for r in rows]\nline = 55\npreds = []\nfor s in scores:\n    preds.append(1 if s > line or s == line else 0)\ntp = fp = fn = tn = 0\nfor y, p in zip(labels, preds):\n    if y == 1 and p == 1:\n        tp += 1\n    elif y == 0 and p == 1:\n        fp += 1\n    elif y == 1 and p == 0:\n        fn += 1\n    else:\n        tn += 1\nprint(\"line:\", line)\nprint(\"preds:\", preds)\nprint(\"tp:\", tp, \"fp:\", fp, \"fn:\", fn, \"tn:\", tn)\nprint(\"real 0    \", tn, fp)\nprint(\"real 1    \", fn, tp)\nprint(\"sum check:\", tp + fp + fn + tn)"
+    }
+   ]
+  },
+  "12": {
+   "cases": [
+    {
+     "set": {
+      "rows": [
+       [
+        1,
+        80
+       ],
+       [
+        1,
+        20
+       ],
+       [
+        0,
+        70
+       ],
+       [
+        0,
+        30
+       ],
+       [
+        1,
+        60
+       ],
+       [
+        0,
+        40
+       ],
+       [
+        1,
+        10
+       ],
+       [
+        0,
+        90
+       ],
+       [
+        1,
+        50
+       ],
+       [
+        0,
+        5
+       ]
+      ],
+      "lines": [
+       30,
+       50,
+       80
+      ]
+     },
+     "label": "new rows and three lines, two at the scores",
+     "expect": "line: 30 tp: 3 fp: 3 fn: 2 tn: 2\nprecision: 0.5 from 3 of 6\nrecall: 0.6 from 3 of 5\nline: 50 tp: 2 fp: 2 fn: 3 tn: 3\nprecision: 0.5 from 2 of 4\nrecall: 0.4 from 2 of 5\nline: 80 tp: 0 fp: 1 fn: 5 tn: 4\nprecision: 0.0 from 0 of 1\nrecall: 0.0 from 0 of 5\nA lower line catches more true yes rows but adds false yes mistakes.\n"
+    },
+    {
+     "set": {
+      "rows": [
+       [
+        0,
+        95
+       ],
+       [
+        1,
+        85
+       ],
+       [
+        0,
+        75
+       ],
+       [
+        1,
+        65
+       ],
+       [
+        0,
+        55
+       ],
+       [
+        1,
+        45
+       ],
+       [
+        0,
+        35
+       ],
+       [
+        1,
+        25
+       ],
+       [
+        0,
+        15
+       ],
+       [
+        1,
+        5
+       ]
+      ],
+      "lines": [
+       20,
+       55,
+       90
+      ]
+     },
+     "label": "balanced rows with different lines",
+     "expect": "line: 20 tp: 4 fp: 4 fn: 1 tn: 1\nprecision: 0.5 from 4 of 8\nrecall: 0.8 from 4 of 5\nline: 55 tp: 2 fp: 2 fn: 3 tn: 3\nprecision: 0.5 from 2 of 4\nrecall: 0.4 from 2 of 5\nline: 90 tp: 0 fp: 1 fn: 5 tn: 4\nprecision: 0.0 from 0 of 1\nrecall: 0.0 from 0 of 5\nA lower line catches more true yes rows but adds false yes mistakes.\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "rows = [(1, 90), (0, 80), (1, 60), (0, 50), (1, 40), (0, 30), (1, 20), (0, 10), (1, 95), (0, 85)]\nlabels = [r[0] for r in rows]\nscores = [r[1] for r in rows]\ndef counts(labels, scores, line):\n    tp = fp = fn = tn = 0\n    for label, score in zip(labels, scores):\n        pred = 1 if score > line else 0\n        if pred == 1 and label == 1:\n            tp += 1\n        elif pred == 1 and label == 0:\n            fp += 1\n        elif pred == 0 and label == 1:\n            fn += 1\n        else:\n            tn += 1\n    return tp, fp, fn, tn\nlines = [40, 55, 65]\nfor line in lines:\n    tp, fp, fn, tn = counts(labels, scores, line)\n    precision = round(tp / (tp + fp), 2) if tp + fp else 0.0\n    recall = round(tp / (tp + fn), 2) if tp + fn else 0.0\n    print(\"line:\", line, \"tp:\", tp, \"fp:\", fp, \"fn:\", fn, \"tn:\", tn)\n    print(\"precision:\", precision, \"from\", tp, \"of\", tp + fp)\n    print(\"recall:\", recall, \"from\", tp, \"of\", tp + fn)\nprint(\"A lower line catches more true yes rows but adds false yes mistakes.\")"
+    },
+    {
+     "name": "alternative",
+     "code": "rows = [(1, 90), (0, 80), (1, 60), (0, 50), (1, 40), (0, 30), (1, 20), (0, 10), (1, 95), (0, 85)]\nlabels = [r[0] for r in rows]\nscores = [r[1] for r in rows]\ndef counts(labels, scores, line):\n    tp = fp = fn = tn = 0\n    for i in range(len(rows)):\n        pred = 1 if scores[i] > line else 0\n        if pred == 1:\n            if labels[i] == 1:\n                tp += 1\n            else:\n                fp += 1\n        else:\n            if labels[i] == 1:\n                fn += 1\n            else:\n                tn += 1\n    return tp, fp, fn, tn\nlines = [40, 55, 65]\nfor line in lines:\n    tp, fp, fn, tn = counts(labels, scores, line)\n    precision = round(tp / (tp + fp), 2) if tp + fp else 0.0\n    recall = round(tp / (tp + fn), 2) if tp + fn else 0.0\n    print(\"line:\", line, \"tp:\", tp, \"fp:\", fp, \"fn:\", fn, \"tn:\", tn)\n    print(\"precision:\", precision, \"from\", tp, \"of\", tp + fp)\n    print(\"recall:\", recall, \"from\", tp, \"of\", tp + fn)\nprint(\"A lower line catches more true yes rows but adds false yes mistakes.\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "uses >= at the line",
+     "code": "rows = [(1, 90), (0, 80), (1, 60), (0, 50), (1, 40), (0, 30), (1, 20), (0, 10), (1, 95), (0, 85)]\nlabels = [r[0] for r in rows]\nscores = [r[1] for r in rows]\ndef counts(labels, scores, line):\n    tp = fp = fn = tn = 0\n    for label, score in zip(labels, scores):\n        pred = 1 if score > line or score == line else 0\n        if pred == 1 and label == 1:\n            tp += 1\n        elif pred == 1 and label == 0:\n            fp += 1\n        elif pred == 0 and label == 1:\n            fn += 1\n        else:\n            tn += 1\n    return tp, fp, fn, tn\nlines = [40, 55, 65]\nfor line in lines:\n    tp, fp, fn, tn = counts(labels, scores, line)\n    precision = round(tp / (tp + fp), 2) if tp + fp else 0.0\n    recall = round(tp / (tp + fn), 2) if tp + fn else 0.0\n    print(\"line:\", line, \"tp:\", tp, \"fp:\", fp, \"fn:\", fn, \"tn:\", tn)\n    print(\"precision:\", precision, \"from\", tp, \"of\", tp + fp)\n    print(\"recall:\", recall, \"from\", tp, \"of\", tp + fn)\nprint(\"A lower line catches more true yes rows but adds false yes mistakes.\")"
+    }
+   ]
+  },
+  "13": {
+   "cases": [
+    {
+     "set": {
+      "rows": [
+       [
+        1,
+        80
+       ],
+       [
+        1,
+        20
+       ],
+       [
+        0,
+        70
+       ],
+       [
+        0,
+        30
+       ],
+       [
+        1,
+        60
+       ],
+       [
+        0,
+        40
+       ]
+      ],
+      "lines": [
+       25,
+       50,
+       75
+      ]
+     },
+     "label": "six rows and three new lines with scores at lines",
+     "expect": "line: 25 missed yes: 1 false yes: 3 cost: 13\nline: 50 missed yes: 1 false yes: 1 cost: 11\nline: 75 missed yes: 2 false yes: 0 cost: 20\ncheapest line: 50 cost: 11\nMissed yes costs more, so a low line pays for false alarms.\n"
+    },
+    {
+     "set": {
+      "rows": [
+       [
+        0,
+        90
+       ],
+       [
+        1,
+        85
+       ],
+       [
+        0,
+        50
+       ],
+       [
+        1,
+        45
+       ],
+       [
+        0,
+        10
+       ],
+       [
+        1,
+        5
+       ]
+      ],
+      "lines": [
+       45,
+       50,
+       90
+      ]
+     },
+     "label": "another six rows with a different cheapest line",
+     "expect": "line: 45 missed yes: 2 false yes: 2 cost: 22\nline: 50 missed yes: 2 false yes: 1 cost: 21\nline: 90 missed yes: 3 false yes: 0 cost: 30\ncheapest line: 50 cost: 21\nMissed yes costs more, so a low line pays for false alarms.\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "rows = [(1, 90), (0, 80), (1, 70), (0, 60), (0, 50), (1, 40)]\nlines = [35, 55, 75]\nmiss_cost = 10\nfalse_cost = 1\nbest_line = None\nbest_cost = None\nfor line in lines:\n    fp = fn = 0\n    for label, score in rows:\n        guess = 1 if score > line else 0\n        if label == 0 and guess == 1:\n            fp += 1\n        if label == 1 and guess == 0:\n            fn += 1\n    cost = fn * miss_cost + fp * false_cost\n    print(\"line:\", line, \"missed yes:\", fn, \"false yes:\", fp, \"cost:\", cost)\n    if best_cost is None or cost < best_cost:\n        best_cost = cost\n        best_line = line\nline = best_line\nprint(\"cheapest line:\", line, \"cost:\", best_cost)\nprint(\"Missed yes costs more, so a low line pays for false alarms.\")"
+    },
+    {
+     "name": "alternative",
+     "code": "rows = [(1, 90), (0, 80), (1, 70), (0, 60), (0, 50), (1, 40)]\nlines = [35, 55, 75]\nmiss_cost = 10\nfalse_cost = 1\nbest = None\nfor line in lines:\n    fp = sum(1 for label, score in rows if label == 0 and score > line)\n    fn = sum(1 for label, score in rows if label == 1 and score <= line)\n    cost = fn * miss_cost + fp * false_cost\n    print(\"line:\", line, \"missed yes:\", fn, \"false yes:\", fp, \"cost:\", cost)\n    if best is None or cost < best[1]:\n        best = (line, cost)\nline = best[0]\nprint(\"cheapest line:\", line, \"cost:\", best[1])\nprint(\"Missed yes costs more, so a low line pays for false alarms.\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "uses >= at the line",
+     "code": "rows = [(1, 90), (0, 80), (1, 70), (0, 60), (0, 50), (1, 40)]\nlines = [35, 55, 75]\nmiss_cost = 10\nfalse_cost = 1\nbest_line = None\nbest_cost = None\nfor line in lines:\n    fp = fn = 0\n    for label, score in rows:\n        guess = 1 if score > line or score == line else 0\n        if label == 0 and guess == 1:\n            fp += 1\n        if label == 1 and guess == 0:\n            fn += 1\n    cost = fn * miss_cost + fp * false_cost\n    print(\"line:\", line, \"missed yes:\", fn, \"false yes:\", fp, \"cost:\", cost)\n    if best_cost is None or cost < best_cost:\n        best_cost = cost\n        best_line = line\nline = best_line\nprint(\"cheapest line:\", line, \"cost:\", best_cost)\nprint(\"Missed yes costs more, so a low line pays for false alarms.\")"
+    }
+   ]
+  },
+  "18": {
+   "cases": [
+    {
+     "set": {
+      "rows": [
+       [
+        1,
+        80
+       ],
+       [
+        1,
+        20
+       ],
+       [
+        0,
+        70
+       ],
+       [
+        0,
+        30
+       ],
+       [
+        1,
+        60
+       ],
+       [
+        0,
+        40
+       ],
+       [
+        1,
+        10
+       ],
+       [
+        0,
+        90
+       ],
+       [
+        1,
+        50
+       ],
+       [
+        0,
+        5
+       ]
+      ]
+     },
+     "label": "new rows including a score at the line",
+     "expect": "line: 55\nbefore precision: 0.5 recall: 0.4 cost: 34\nafter precision: 0.5 recall: 0.5 cost: 24\ncost rise: -10\n"
+    },
+    {
+     "set": {
+      "rows": [
+       [
+        0,
+        95
+       ],
+       [
+        0,
+        85
+       ],
+       [
+        0,
+        75
+       ],
+       [
+        0,
+        65
+       ],
+       [
+        0,
+        55
+       ],
+       [
+        1,
+        45
+       ],
+       [
+        1,
+        35
+       ],
+       [
+        1,
+        25
+       ],
+       [
+        1,
+        15
+       ],
+       [
+        1,
+        5
+       ]
+      ]
+     },
+     "label": "a flipped second label with another row set",
+     "expect": "line: 55\nbefore precision: 0.0 recall: 0.0 cost: 58\nafter precision: 0.25 recall: 0.17 cost: 56\ncost rise: -2\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "rows = [(1, 90), (0, 80), (1, 60), (0, 50), (1, 40), (0, 30), (1, 20), (0, 10), (1, 95), (0, 85)]\nline = 55\nmiss_price = 10\nfalse_price = 2\ndef counts(labels, scores, line):\n    tp = fp = fn = tn = 0\n    for label, score in zip(labels, scores):\n        pred = 1 if score > line else 0\n        if pred == 1 and label == 1:\n            tp += 1\n        elif pred == 1 and label == 0:\n            fp += 1\n        elif pred == 0 and label == 1:\n            fn += 1\n        else:\n            tn += 1\n    return tp, fp, fn, tn\nlabels = [r[0] for r in rows]\nscores = [r[1] for r in rows]\ndef summary(labels, scores):\n    tp, fp, fn, tn = counts(labels, scores, line)\n    precision = round(tp / (tp + fp), 2) if tp + fp else 0.0\n    recall = round(tp / (tp + fn), 2) if tp + fn else 0.0\n    cost = fn * miss_price + fp * false_price\n    return precision, recall, cost\nbefore = summary(labels, scores)\nprint(\"line:\", line)\nprint(\"before precision:\", before[0], \"recall:\", before[1], \"cost:\", before[2])\nrows[1] = (1 - rows[1][0], rows[1][1])\nlabels = [r[0] for r in rows]\nafter = summary(labels, scores)\nprint(\"after precision:\", after[0], \"recall:\", after[1], \"cost:\", after[2])\nprint(\"cost rise:\", after[2] - before[2])"
+    },
+    {
+     "name": "alternative",
+     "code": "rows = [(1, 90), (0, 80), (1, 60), (0, 50), (1, 40), (0, 30), (1, 20), (0, 10), (1, 95), (0, 85)]\nline = 55\nmiss_price = 10\nfalse_price = 2\ndef counts(labels, scores, line):\n    tp = fp = fn = tn = 0\n    for i in range(len(labels)):\n        pred = 1 if scores[i] > line else 0\n        if pred == 1:\n            if labels[i] == 1:\n                tp += 1\n            else:\n                fp += 1\n        elif labels[i] == 1:\n            fn += 1\n        else:\n            tn += 1\n    return tp, fp, fn, tn\nlabels = [r[0] for r in rows]\nscores = [r[1] for r in rows]\ntp, fp, fn, tn = counts(labels, scores, line)\nprec = round(tp / (tp + fp), 2) if tp + fp else 0.0\nrec = round(tp / (tp + fn), 2) if tp + fn else 0.0\ncost = fn * miss_price + fp * false_price\nprint(\"line:\", line)\nprint(\"before precision:\", prec, \"recall:\", rec, \"cost:\", cost)\nrows[1] = (1 - rows[1][0], rows[1][1])\nlabels = [r[0] for r in rows]\ntp, fp, fn, tn = counts(labels, scores, line)\nprec2 = round(tp / (tp + fp), 2) if tp + fp else 0.0\nrec2 = round(tp / (tp + fn), 2) if tp + fn else 0.0\ncost2 = fn * miss_price + fp * false_price\nprint(\"after precision:\", prec2, \"recall:\", rec2, \"cost:\", cost2)\nprint(\"cost rise:\", cost2 - cost)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "uses >= at the line",
+     "code": "rows = [(1, 90), (0, 80), (1, 60), (0, 50), (1, 40), (0, 30), (1, 20), (0, 10), (1, 95), (0, 85)]\nline = 55\nmiss_price = 10\nfalse_price = 2\ndef counts(labels, scores, line):\n    tp = fp = fn = tn = 0\n    for label, score in zip(labels, scores):\n        pred = 1 if score > line or score == line else 0\n        if pred == 1 and label == 1:\n            tp += 1\n        elif pred == 1 and label == 0:\n            fp += 1\n        elif pred == 0 and label == 1:\n            fn += 1\n        else:\n            tn += 1\n    return tp, fp, fn, tn\nlabels = [r[0] for r in rows]\nscores = [r[1] for r in rows]\ndef summary(labels, scores):\n    tp, fp, fn, tn = counts(labels, scores, line)\n    precision = round(tp / (tp + fp), 2) if tp + fp else 0.0\n    recall = round(tp / (tp + fn), 2) if tp + fn else 0.0\n    cost = fn * miss_price + fp * false_price\n    return precision, recall, cost\nbefore = summary(labels, scores)\nprint(\"line:\", line)\nprint(\"before precision:\", before[0], \"recall:\", before[1], \"cost:\", before[2])\nrows[1] = (1 - rows[1][0], rows[1][1])\nlabels = [r[0] for r in rows]\nafter = summary(labels, scores)\nprint(\"after precision:\", after[0], \"recall:\", after[1], \"cost:\", after[2])\nprint(\"cost rise:\", after[2] - before[2])"
+    }
+   ]
+  },
+  "22": {
+   "cases": [
+    {
+     "call": "print(rate(3, 4, \"none\"))",
+     "label": "rate(3, 4, none)",
+     "expect": "0.75\n"
+    },
+    {
+     "call": "print(rate(0, 0, \"empty\"))",
+     "label": "rate with a zero bottom",
+     "expect": "empty\n"
+    },
+    {
+     "call": "print(rate(2, 3, \"empty\"))",
+     "label": "rate(2, 3, empty) rounds to two places",
+     "expect": "0.67\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "def rate(top, bottom, empty_message):\n    if bottom == 0:\n        return empty_message\n    return round(top / bottom, 2)\nprint(rate(3, 4, \"undefined\"))\nprint(rate(0, 0, \"undefined\"))\nprint(\"A zero bottom is guarded before dividing.\")"
+    },
+    {
+     "name": "alternative conditional expression",
+     "code": "def rate(top, bottom, empty_message):\n    return empty_message if bottom == 0 else round(top / bottom, 2)\nprint(rate(3, 4, \"undefined\"))\nprint(rate(0, 0, \"undefined\"))\nprint(\"The guard returns a message when the bottom is zero.\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "returns zero instead of the empty message",
+     "code": "def rate(top, bottom, empty_message):\n    if bottom == 0:\n        return 0\n    return round(top / bottom, 2)\nprint(rate(3, 4, \"undefined\"))\nprint(rate(0, 0, \"undefined\"))\nprint(\"A zero bottom returns zero instead of a message.\")"
+    }
+   ]
+  },
+  "36": {
+   "cases": [
+    {
+     "set": {
+      "rows": [
+       [
+        1,
+        80
+       ],
+       [
+        1,
+        20
+       ],
+       [
+        1,
+        70
+       ],
+       [
+        0,
+        30
+       ],
+       [
+        1,
+        60
+       ],
+       [
+        0,
+        40
+       ],
+       [
+        1,
+        50
+       ],
+       [
+        0,
+        10
+       ]
+      ]
+     },
+     "label": "eight new rows with five yes labels",
+     "expect": "line: 5 tp: 5 fp: 3 fn: 0 tn: 0\nprecision: 0.62 recall: 1.0\nsum ok: True\nchecks pass: True\nline: 95 tp: 0 fp: 0 fn: 5 tn: 3\nprecision: undefined recall: 0.0\nsum ok: True\nchecks pass: True\nGuards keep the rates defined at both ends.\n"
+    },
+    {
+     "set": {
+      "rows": [
+       [
+        0,
+        90
+       ],
+       [
+        1,
+        80
+       ],
+       [
+        0,
+        70
+       ],
+       [
+        1,
+        60
+       ],
+       [
+        0,
+        50
+       ],
+       [
+        1,
+        40
+       ],
+       [
+        0,
+        30
+       ],
+       [
+        0,
+        20
+       ]
+      ]
+     },
+     "label": "eight new rows with three yes labels",
+     "expect": "line: 5 tp: 3 fp: 5 fn: 0 tn: 0\nprecision: 0.38 recall: 1.0\nsum ok: True\nchecks pass: True\nline: 95 tp: 0 fp: 0 fn: 3 tn: 5\nprecision: undefined recall: 0.0\nsum ok: True\nchecks pass: True\nGuards keep the rates defined at both ends.\n"
+    },
+    {
+     "call": "print(rate(0, 0, \"empty\"))",
+     "label": "rate guard with a zero bottom",
+     "expect": "empty\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "rows = [(1, 80), (0, 70), (1, 60), (0, 50), (1, 40), (0, 30), (1, 20), (0, 10)]\nlabels = [r[0] for r in rows]\nscores = [r[1] for r in rows]\ndef counts(labels, scores, line):\n    tp = fp = fn = tn = 0\n    for label, score in zip(labels, scores):\n        pred = 1 if score > line else 0\n        if pred == 1 and label == 1:\n            tp += 1\n        elif pred == 1 and label == 0:\n            fp += 1\n        elif pred == 0 and label == 1:\n            fn += 1\n        else:\n            tn += 1\n    return tp, fp, fn, tn\ndef rate(top, bottom, message):\n    if bottom == 0:\n        return message\n    return round(top / bottom, 2)\nfor line in [5, 95]:\n    tp, fp, fn, tn = counts(labels, scores, line)\n    precision = rate(tp, tp + fp, \"undefined\")\n    recall = rate(tp, tp + fn, \"undefined\")\n    sum_ok = tp + fp + fn + tn == len(rows)\n    print(\"line:\", line, \"tp:\", tp, \"fp:\", fp, \"fn:\", fn, \"tn:\", tn)\n    print(\"precision:\", precision, \"recall:\", recall)\n    print(\"sum ok:\", sum_ok)\n    print(\"checks pass:\", sum_ok)\nprint(\"Guards keep the rates defined at both ends.\")"
+    },
+    {
+     "name": "alternative",
+     "code": "rows = [(1, 80), (0, 70), (1, 60), (0, 50), (1, 40), (0, 30), (1, 20), (0, 10)]\nlabels = [r[0] for r in rows]\nscores = [r[1] for r in rows]\ndef counts(labels, scores, line):\n    preds = [1 if s > line else 0 for s in scores]\n    tp = sum(1 for y, p in zip(labels, preds) if y == 1 and p == 1)\n    fp = sum(1 for y, p in zip(labels, preds) if y == 0 and p == 1)\n    fn = sum(1 for y, p in zip(labels, preds) if y == 1 and p == 0)\n    tn = sum(1 for y, p in zip(labels, preds) if y == 0 and p == 0)\n    return tp, fp, fn, tn\ndef rate(top, bottom, message):\n    return message if bottom == 0 else round(top / bottom, 2)\nfor line in [5, 95]:\n    tp, fp, fn, tn = counts(labels, scores, line)\n    precision = rate(tp, tp + fp, \"undefined\")\n    recall = rate(tp, tp + fn, \"undefined\")\n    sum_ok = (tp + fp + fn + tn) == len(rows)\n    print(\"line:\", line, \"tp:\", tp, \"fp:\", fp, \"fn:\", fn, \"tn:\", tn)\n    print(\"precision:\", precision, \"recall:\", recall)\n    print(\"sum ok:\", sum_ok)\n    print(\"checks pass:\", sum_ok)\nprint(\"Guards keep the rates defined at both ends.\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "hardcodes the default counts",
+     "code": "rows = [(1, 80), (0, 70), (1, 60), (0, 50), (1, 40), (0, 30), (1, 20), (0, 10)]\nlabels = [r[0] for r in rows]\nscores = [r[1] for r in rows]\ndef counts(labels, scores, line):\n    tp = fp = fn = tn = 0\n    for label, score in zip(labels, scores):\n        pred = 1 if score > line else 0\n        if pred == 1 and label == 1:\n            tp += 1\n        elif pred == 1 and label == 0:\n            fp += 1\n        elif pred == 0 and label == 1:\n            fn += 1\n        else:\n            tn += 1\n    return tp, fp, fn, tn\ndef rate(top, bottom, message):\n    return message if bottom == 0 else round(top / bottom, 2)\nfor line in [5, 95]:\n    tp, fp, fn, tn = counts(labels, scores, line)\n    if line == 5:\n        tp, fp, fn, tn = 4, 4, 0, 0\n    else:\n        tp, fp, fn, tn = 0, 0, 4, 4\n    precision = rate(tp, tp + fp, \"undefined\")\n    recall = rate(tp, tp + fn, \"undefined\")\n    sum_ok = tp + fp + fn + tn == len(rows)\n    print(\"line:\", line, \"tp:\", tp, \"fp:\", fp, \"fn:\", fn, \"tn:\", tn)\n    print(\"precision:\", precision, \"recall:\", recall)\n    print(\"sum ok:\", sum_ok)\n    print(\"checks pass:\", sum_ok)\nprint(\"Guards keep the rates defined at both ends.\")"
+    }
+   ]
+  }
+ }
+}

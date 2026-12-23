@@ -1,0 +1,416 @@
+{
+ "unit": "threshold",
+ "module": "threshold",
+ "items": {
+  "5": {
+   "cases": [
+    {
+     "set": {
+      "rows": [
+       [
+        1,
+        false
+       ],
+       [
+        2,
+        false
+       ],
+       [
+        3,
+        true
+       ],
+       [
+        4.5,
+        true
+       ],
+       [
+        8,
+        true
+       ],
+       [
+        9,
+        false
+       ]
+      ]
+     },
+     "label": "rows with hours exactly at cut-offs 1 and 8",
+     "expect": "cut-off: 1 yes guesses: 5 right: 4 accuracy: 66.67%\ncut-off: 8 yes guesses: 1 right: 2 accuracy: 33.33%\nA cut-off that is too low says yes to almost everyone and one that is too high says no to almost everyone.\n"
+    },
+    {
+     "set": {
+      "rows": [
+       [
+        2.5,
+        false
+       ],
+       [
+        3.5,
+        true
+       ],
+       [
+        5.5,
+        false
+       ],
+       [
+        6.5,
+        true
+       ],
+       [
+        7.5,
+        true
+       ],
+       [
+        8.5,
+        false
+       ],
+       [
+        9.5,
+        true
+       ]
+      ]
+     },
+     "label": "seven other mixed rows",
+     "expect": "cut-off: 1 yes guesses: 7 right: 4 accuracy: 57.14%\ncut-off: 8 yes guesses: 2 right: 3 accuracy: 42.86%\nA cut-off that is too low says yes to almost everyone and one that is too high says no to almost everyone.\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "rows = [(3.2, False), (4.1, False), (5.0, False), (6.1, True), (6.8, True), (7.4, True)]\nfor cutoff in [1, 8]:\n    yes_guesses = 0\n    right = 0\n    for hours, passed in rows:\n        guess = hours > cutoff\n        if guess:\n            yes_guesses += 1\n        if guess == passed:\n            right += 1\n    print(\"cut-off:\", cutoff, \"yes guesses:\", yes_guesses, \"right:\", right, \"accuracy:\", str(round(right / len(rows) * 100, 2)) + \"%\")\nprint(\"A cut-off that is too low says yes to almost everyone and one that is too high says no to almost everyone.\")"
+    },
+    {
+     "name": "alternative",
+     "code": "rows = [(3.2, False), (4.1, False), (5.0, False), (6.1, True), (6.8, True), (7.4, True)]\nfor cutoff in [1, 8]:\n    right = sum(1 for hours, passed in rows if (hours > cutoff) == passed)\n    yes_guesses = sum(1 for hours, passed in rows if hours > cutoff)\n    accuracy = round(right / len(rows) * 100, 2)\n    print(\"cut-off:\", cutoff, \"yes guesses:\", yes_guesses, \"right:\", right, \"accuracy:\", str(accuracy) + \"%\")\nprint(\"A cut-off that is too low says yes to almost everyone and one that is too high says no to almost everyone.\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "uses >= at the cut-off",
+     "code": "rows = [(3.2, False), (4.1, False), (5.0, False), (6.1, True), (6.8, True), (7.4, True)]\nfor cutoff in [1, 8]:\n    yes_guesses = 0\n    right = 0\n    for hours, passed in rows:\n        guess = hours > cutoff or hours == cutoff\n        if guess:\n            yes_guesses += 1\n        if guess == passed:\n            right += 1\n    print(\"cut-off:\", cutoff, \"yes guesses:\", yes_guesses, \"right:\", right, \"accuracy:\", str(round(right / len(rows) * 100, 2)) + \"%\")\nprint(\"A cut-off that is too low says yes to almost everyone and one that is too high says no to almost everyone.\")"
+    }
+   ]
+  },
+  "6": {
+   "cases": [
+    {
+     "set": {
+      "rows": [
+       [
+        2,
+        false
+       ],
+       [
+        4,
+        false
+       ],
+       [
+        6,
+        true
+       ],
+       [
+        8,
+        true
+       ],
+       [
+        9,
+        false
+       ],
+       [
+        7,
+        true
+       ]
+      ],
+      "cutoff": 6
+     },
+     "label": "new rows with two hours exactly at cut-off 6",
+     "expect": "hours passed\n2 False\n4 False\n6 True\n8 True\n9 False\n7 True\ncut-off: 6\nhours passed guess\n2 False False\n4 False False\n6 True True\n8 True True\n9 False True\n7 True True\nright: 5\nwrong: 1\naccuracy: 0.83\naccuracy percent: 83.33%\n"
+    },
+    {
+     "set": {
+      "rows": [
+       [
+        1,
+        false
+       ],
+       [
+        3,
+        true
+       ],
+       [
+        5,
+        false
+       ],
+       [
+        7,
+        true
+       ],
+       [
+        10,
+        true
+       ],
+       [
+        12,
+        false
+       ]
+      ],
+      "cutoff": 5
+     },
+     "label": "new rows with an hour exactly at cut-off 5",
+     "expect": "hours passed\n1 False\n3 True\n5 False\n7 True\n10 True\n12 False\ncut-off: 5\nhours passed guess\n1 False False\n3 True False\n5 False True\n7 True True\n10 True True\n12 False True\nright: 3\nwrong: 3\naccuracy: 0.5\naccuracy percent: 50.0%\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "rows = [(2, False), (3, False), (5, True), (6, True), (7, False), (9, True)]\ncutoff = 4\nprint(\"hours passed\")\nfor hours, passed in rows:\n    print(hours, passed)\nprint(\"cut-off:\", cutoff)\nprint(\"hours passed guess\")\nright = 0\nwrong = 0\nfor hours, passed in rows:\n    guess = hours >= cutoff\n    print(hours, passed, guess)\n    if guess == passed:\n        right += 1\n    else:\n        wrong += 1\nprint(\"right:\", right)\nprint(\"wrong:\", wrong)\nprint(\"accuracy:\", round(right / len(rows), 2))\nprint(\"accuracy percent:\", str(round(right / len(rows) * 100, 2)) + \"%\")"
+    },
+    {
+     "name": "alternative",
+     "code": "rows = [(2, False), (3, False), (5, True), (6, True), (7, False), (9, True)]\ncutoff = 4\nprint(\"hours passed\")\nfor hours, passed in rows:\n    print(hours, passed)\nprint(\"cut-off:\", cutoff)\nprint(\"hours passed guess\")\nguesses = []\nfor hours, passed in rows:\n    guess = hours >= cutoff\n    guesses.append(guess)\n    print(hours, passed, guess)\nright = sum(1 for (hours, passed), guess in zip(rows, guesses) if guess == passed)\nwrong = len(rows) - right\nprint(\"right:\", right)\nprint(\"wrong:\", wrong)\nprint(\"accuracy:\", round(right / len(rows), 2))\nprint(\"accuracy percent:\", str(round(right / len(rows) * 100, 2)) + \"%\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "uses > instead of >=",
+     "code": "rows = [(2, False), (3, False), (5, True), (6, True), (7, False), (9, True)]\ncutoff = 4\nprint(\"hours passed\")\nfor hours, passed in rows:\n    print(hours, passed)\nprint(\"cut-off:\", cutoff)\nprint(\"hours passed guess\")\nright = 0\nwrong = 0\nfor hours, passed in rows:\n    guess = hours > cutoff\n    print(hours, passed, guess)\n    if guess == passed:\n        right += 1\n    else:\n        wrong += 1\nprint(\"right:\", right)\nprint(\"wrong:\", wrong)\nprint(\"accuracy:\", round(right / len(rows), 2))\nprint(\"accuracy percent:\", str(round(right / len(rows) * 100, 2)) + \"%\")"
+    }
+   ]
+  },
+  "12": {
+   "cases": [
+    {
+     "set": {
+      "rows": [
+       [
+        1,
+        false
+       ],
+       [
+        2,
+        false
+       ],
+       [
+        3,
+        true
+       ],
+       [
+        4.5,
+        true
+       ],
+       [
+        5,
+        true
+       ],
+       [
+        6,
+        true
+       ],
+       [
+        8,
+        false
+       ],
+       [
+        9,
+        false
+       ]
+      ]
+     },
+     "label": "new rows with hours at half-step cut-offs",
+     "expect": "cut-off: 2.5\naccuracy percent: 75.0%\nbalanced percent: 75.0%\nbalanced percent below: 62.5%\nkept cut-off is better: True\nfalse yes: 2\nmissed yes: 0\nwhat you built: the first cut-off with the best balanced accuracy.\n"
+    },
+    {
+     "set": {
+      "rows": [
+       [
+        3.2,
+        false
+       ],
+       [
+        4.1,
+        false
+       ],
+       [
+        5,
+        false
+       ],
+       [
+        6.1,
+        true
+       ],
+       [
+        6.8,
+        true
+       ],
+       [
+        7.4,
+        true
+       ],
+       [
+        8.2,
+        true
+       ]
+      ]
+     },
+     "label": "seven other mixed rows",
+     "expect": "cut-off: 5.5\naccuracy percent: 100.0%\nbalanced percent: 100.0%\nbalanced percent below: 83.33%\nkept cut-off is better: True\nfalse yes: 0\nmissed yes: 0\nwhat you built: the first cut-off with the best balanced accuracy.\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "rows = [(3.2, False), (4.1, False), (4.6, False), (5.2, True), (5.9, True), (6.3, True), (7.2, True), (8.4, False)]\ndef stats(rows, cutoff):\n    right = fp = fn = tp = tn = 0\n    for hours, passed in rows:\n        guess = hours >= cutoff\n        if guess == passed:\n            right += 1\n        if guess and not passed:\n            fp += 1\n        if not guess and passed:\n            fn += 1\n        if guess and passed:\n            tp += 1\n        if not guess and not passed:\n            tn += 1\n    return right, fp, fn, tp, tn\nbest_cut = None\nbest_bal = None\nbest_acc = best_fp = best_fn = 0\nfor step in range(21):\n    cutoff = step * 0.5\n    right, fp, fn, tp, tn = stats(rows, cutoff)\n    accuracy = right / len(rows)\n    yes_total = tp + fn\n    no_total = tn + fp\n    balanced = ((tp / yes_total if yes_total else 0) + (tn / no_total if no_total else 0)) / 2\n    if best_bal is None or balanced > best_bal:\n        best_bal = balanced\n        best_cut = cutoff\n        best_acc = accuracy\n        best_fp = fp\n        best_fn = fn\nbelow = best_cut - 0.5\nright, fp, fn, tp, tn = stats(rows, below)\nyes_total = tp + fn\nno_total = tn + fp\nbal_below = ((tp / yes_total if yes_total else 0) + (tn / no_total if no_total else 0)) / 2\nprint(\"cut-off:\", best_cut)\nprint(\"accuracy percent:\", str(round(best_acc * 100, 2)) + \"%\")\nprint(\"balanced percent:\", str(round(best_bal * 100, 2)) + \"%\")\nprint(\"balanced percent below:\", str(round(bal_below * 100, 2)) + \"%\")\nprint(\"kept cut-off is better:\", best_bal > bal_below)\nprint(\"false yes:\", best_fp)\nprint(\"missed yes:\", best_fn)\nprint(\"what you built: the first cut-off with the best balanced accuracy.\")"
+    },
+    {
+     "name": "alternative",
+     "code": "rows = [(3.2, False), (4.1, False), (4.6, False), (5.2, True), (5.9, True), (6.3, True), (7.2, True), (8.4, False)]\ndef stats(rows, cutoff):\n    guesses = [hours >= cutoff for hours, passed in rows]\n    right = sum(1 for (hours, passed), guess in zip(rows, guesses) if guess == passed)\n    fp = sum(1 for (hours, passed), guess in zip(rows, guesses) if guess and not passed)\n    fn = sum(1 for (hours, passed), guess in zip(rows, guesses) if not guess and passed)\n    tp = sum(1 for (hours, passed), guess in zip(rows, guesses) if guess and passed)\n    tn = sum(1 for (hours, passed), guess in zip(rows, guesses) if not guess and not passed)\n    return right, fp, fn, tp, tn\ndef balanced_score(rows, cutoff):\n    right, fp, fn, tp, tn = stats(rows, cutoff)\n    yes_total = tp + fn\n    no_total = tn + fp\n    bal = ((tp / yes_total if yes_total else 0) + (tn / no_total if no_total else 0)) / 2\n    return right / len(rows), bal, fp, fn\nbest = None\nfor step in range(21):\n    cutoff = step * 0.5\n    acc, bal, fp, fn = balanced_score(rows, cutoff)\n    if best is None or bal > best[2]:\n        best = (cutoff, acc, bal, fp, fn)\n_, bal_below, _, _ = balanced_score(rows, best[0] - 0.5)\nprint(\"cut-off:\", best[0])\nprint(\"accuracy percent:\", str(round(best[1] * 100, 2)) + \"%\")\nprint(\"balanced percent:\", str(round(best[2] * 100, 2)) + \"%\")\nprint(\"balanced percent below:\", str(round(bal_below * 100, 2)) + \"%\")\nprint(\"kept cut-off is better:\", best[2] > bal_below)\nprint(\"false yes:\", best[3])\nprint(\"missed yes:\", best[4])\nprint(\"what you built: the first cut-off with the best balanced accuracy.\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "uses > instead of >=",
+     "code": "rows = [(3.2, False), (4.1, False), (4.6, False), (5.2, True), (5.9, True), (6.3, True), (7.2, True), (8.4, False)]\ndef stats(rows, cutoff):\n    right = fp = fn = tp = tn = 0\n    for hours, passed in rows:\n        guess = hours > cutoff\n        if guess == passed:\n            right += 1\n        if guess and not passed:\n            fp += 1\n        if not guess and passed:\n            fn += 1\n        if guess and passed:\n            tp += 1\n        if not guess and not passed:\n            tn += 1\n    return right, fp, fn, tp, tn\nbest_cut = None\nbest_bal = None\nbest_acc = best_fp = best_fn = 0\nfor step in range(21):\n    cutoff = step * 0.5\n    right, fp, fn, tp, tn = stats(rows, cutoff)\n    accuracy = right / len(rows)\n    yes_total = tp + fn\n    no_total = tn + fp\n    balanced = ((tp / yes_total if yes_total else 0) + (tn / no_total if no_total else 0)) / 2\n    if best_bal is None or balanced > best_bal:\n        best_bal = balanced\n        best_cut = cutoff\n        best_acc = accuracy\n        best_fp = fp\n        best_fn = fn\nbelow = best_cut - 0.5\nright, fp, fn, tp, tn = stats(rows, below)\nyes_total = tp + fn\nno_total = tn + fp\nbal_below = ((tp / yes_total if yes_total else 0) + (tn / no_total if no_total else 0)) / 2\nprint(\"cut-off:\", best_cut)\nprint(\"accuracy percent:\", str(round(best_acc * 100, 2)) + \"%\")\nprint(\"balanced percent:\", str(round(best_bal * 100, 2)) + \"%\")\nprint(\"balanced percent below:\", str(round(bal_below * 100, 2)) + \"%\")\nprint(\"kept cut-off is better:\", best_bal > bal_below)\nprint(\"false yes:\", best_fp)\nprint(\"missed yes:\", best_fn)\nprint(\"what you built: the first cut-off with the best balanced accuracy.\")"
+    }
+   ]
+  },
+  "24": {
+   "cases": [
+    {
+     "call": "print(mean_point([(1, 10), (3, 30)]))",
+     "label": "mean_point of two pairs",
+     "expect": "(2.0, 20.0)\n"
+    },
+    {
+     "call": "print(mean_point([(2, 5), (4, 9), (6, 13)]))",
+     "label": "mean_point of three pairs",
+     "expect": "(4.0, 9.0)\n"
+    },
+    {
+     "call": "print(predict_line({\"kind\": \"line\", \"slope\": 2.0, \"intercept\": 5.0}, 4))",
+     "label": "predict_line at x = 4",
+     "expect": "13.0\n"
+    },
+    {
+     "call": "print(predict_line({\"kind\": \"line\", \"slope\": 0.5, \"intercept\": 10.0}, 6))",
+     "label": "predict_line with slope 0.5",
+     "expect": "13.0\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "beacon = [(2, 40), (3, 45), (4, 50), (5, 58), (6, 62), (7, 68)]\ndef mean_point(rows):\n    return sum(r[0] for r in rows) / len(rows), sum(r[1] for r in rows) / len(rows)\ndef predict_line(line, x):\n    return line[\"slope\"] * x + line[\"intercept\"]\nmx, my = mean_point(beacon)\nnum = 0\nden = 0\nfor x, y in beacon:\n    num += (x - mx) * (y - my)\n    den += (x - mx) ** 2\nslope = round(num / den, 2)\nintercept = round(my - slope * mx, 2)\nline = {\"kind\": \"line\", \"slope\": slope, \"intercept\": intercept}\ncutoff = 55\nright = 0\nfor hours, score in beacon:\n    pred = predict_line(line, hours)\n    guess = pred >= cutoff\n    passed = score >= cutoff\n    if guess == passed:\n        right += 1\nprint(\"mean point:\", (round(mx, 2), round(my, 2)))\nprint(\"line:\", line)\nprint(\"right:\", right, \"of\", len(beacon))\nprint(\"accuracy:\", round(right / len(beacon), 2))"
+    },
+    {
+     "name": "alternative",
+     "code": "beacon = [(2, 40), (3, 45), (4, 50), (5, 58), (6, 62), (7, 68)]\ndef mean_point(rows):\n    sx = 0\n    sy = 0\n    for x, y in rows:\n        sx += x\n        sy += y\n    return sx / len(rows), sy / len(rows)\ndef predict_line(line, x):\n    return line[\"intercept\"] + line[\"slope\"] * x\nmx, my = mean_point(beacon)\ntop = 0\nbottom = 0\nfor x, y in beacon:\n    top += (x - mx) * (y - my)\n    bottom += (x - mx) * (x - mx)\nslope = round(top / bottom, 2)\nintercept = round(my - slope * mx, 2)\nline = {\"kind\": \"line\", \"slope\": slope, \"intercept\": intercept}\ncutoff = 55\nright = sum(1 for hours, score in beacon if (predict_line(line, hours) >= cutoff) == (score >= cutoff))\nprint(\"mean point:\", (round(mx, 2), round(my, 2)))\nprint(\"line:\", line)\nprint(\"right:\", right, \"of\", len(beacon))\nprint(\"accuracy percent:\", str(round(right / len(beacon) * 100, 2)) + \"%\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "swaps the mean point coordinates",
+     "code": "beacon = [(2, 40), (3, 45), (4, 50), (5, 58), (6, 62), (7, 68)]\ndef mean_point(rows):\n    return sum(r[1] for r in rows) / len(rows), sum(r[0] for r in rows) / len(rows)\ndef predict_line(line, x):\n    return line[\"slope\"] * x + line[\"intercept\"]\nmx, my = mean_point(beacon)\nnum = 0\nden = 0\nfor x, y in beacon:\n    num += (x - mx) * (y - my)\n    den += (x - mx) ** 2\nslope = round(num / den, 2)\nintercept = round(my - slope * mx, 2)\nline = {\"kind\": \"line\", \"slope\": slope, \"intercept\": intercept}\ncutoff = 55\nright = 0\nfor hours, score in beacon:\n    pred = predict_line(line, hours)\n    guess = pred >= cutoff\n    passed = score >= cutoff\n    if guess == passed:\n        right += 1\nprint(\"mean point:\", (round(mx, 2), round(my, 2)))\nprint(\"line:\", line)\nprint(\"right:\", right, \"of\", len(beacon))\nprint(\"accuracy:\", round(right / len(beacon), 2))"
+    }
+   ]
+  },
+  "34": {
+   "cases": [
+    {
+     "set": {
+      "rows": [
+       [
+        1,
+        false
+       ],
+       [
+        2,
+        false
+       ],
+       [
+        3,
+        true
+       ],
+       [
+        4,
+        true
+       ],
+       [
+        5,
+        false
+       ],
+       [
+        6,
+        true
+       ],
+       [
+        7,
+        true
+       ],
+       [
+        8,
+        false
+       ]
+      ]
+     },
+     "label": "rows with hours exactly at cut-offs 4 and 6",
+     "expect": "cut-off: 4.0 tp: 2 tn: 2 fp: 2 fn: 2\naccuracy: 50.0% balanced: 50.0%\ncut-off: 6.0 tp: 1 tn: 3 fp: 1 fn: 3\naccuracy: 50.0% balanced: 50.0%\nkept cut-off: 4.0\nBalanced accuracy is the better pick because it treats both answers fairly.\n"
+    },
+    {
+     "set": {
+      "rows": [
+       [
+        2.5,
+        false
+       ],
+       [
+        3.5,
+        true
+       ],
+       [
+        4.5,
+        false
+       ],
+       [
+        5.5,
+        true
+       ],
+       [
+        6.5,
+        true
+       ],
+       [
+        7.5,
+        false
+       ],
+       [
+        8.5,
+        true
+       ],
+       [
+        9.5,
+        false
+       ]
+      ]
+     },
+     "label": "eight other mixed rows",
+     "expect": "cut-off: 4.0 tp: 3 tn: 1 fp: 3 fn: 1\naccuracy: 50.0% balanced: 50.0%\ncut-off: 6.0 tp: 2 tn: 2 fp: 2 fn: 2\naccuracy: 50.0% balanced: 50.0%\nkept cut-off: 4.0\nBalanced accuracy is the better pick because it treats both answers fairly.\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "rows = [(2, False), (3, False), (4, True), (5, True), (6, False), (7, True), (8, True), (9, False)]\nscores = {}\nfor cutoff in [4.0, 6.0]:\n    tp = tn = fp = fn = 0\n    for hours, passed in rows:\n        guess = hours > cutoff\n        if guess and passed:\n            tp += 1\n        elif guess and not passed:\n            fp += 1\n        elif not guess and passed:\n            fn += 1\n        else:\n            tn += 1\n    right = tp + tn\n    yes_total = tp + fn\n    no_total = tn + fp\n    accuracy = right / len(rows)\n    balanced = ((tp / yes_total if yes_total else 0) + (tn / no_total if no_total else 0)) / 2\n    scores[cutoff] = (accuracy, balanced)\n    print(\"cut-off:\", cutoff, \"tp:\", tp, \"tn:\", tn, \"fp:\", fp, \"fn:\", fn)\n    print(\"accuracy:\", str(round(accuracy * 100, 2)) + \"%\", \"balanced:\", str(round(balanced * 100, 2)) + \"%\")\nkept = max(scores, key=lambda c: scores[c][1])\nprint(\"kept cut-off:\", kept)\nprint(\"Balanced accuracy is the better pick because it treats both answers fairly.\")"
+    },
+    {
+     "name": "alternative",
+     "code": "rows = [(2, False), (3, False), (4, True), (5, True), (6, False), (7, True), (8, True), (9, False)]\ndef score(rows, cutoff):\n    guesses = [hours > cutoff for hours, passed in rows]\n    tp = sum(1 for (hours, passed), g in zip(rows, guesses) if g and passed)\n    tn = sum(1 for (hours, passed), g in zip(rows, guesses) if not g and not passed)\n    fp = sum(1 for (hours, passed), g in zip(rows, guesses) if g and not passed)\n    fn = sum(1 for (hours, passed), g in zip(rows, guesses) if not g and passed)\n    yes_total = tp + fn\n    no_total = tn + fp\n    accuracy = (tp + tn) / len(rows)\n    balanced = ((tp / yes_total if yes_total else 0) + (tn / no_total if no_total else 0)) / 2\n    return tp, tn, fp, fn, accuracy, balanced\nscores = {}\nfor cutoff in [4.0, 6.0]:\n    tp, tn, fp, fn, accuracy, balanced = score(rows, cutoff)\n    scores[cutoff] = (accuracy, balanced)\n    print(\"cut-off:\", cutoff, \"tp:\", tp, \"tn:\", tn, \"fp:\", fp, \"fn:\", fn)\n    print(\"accuracy:\", str(round(accuracy * 100, 2)) + \"%\", \"balanced:\", str(round(balanced * 100, 2)) + \"%\")\nkept = 4.0 if scores[4.0][1] >= scores[6.0][1] else 6.0\nprint(\"kept cut-off:\", kept)\nprint(\"Balanced accuracy is the better pick because it treats both answers fairly.\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "uses >= at the cut-off",
+     "code": "rows = [(2, False), (3, False), (4, True), (5, True), (6, False), (7, True), (8, True), (9, False)]\nscores = {}\nfor cutoff in [4.0, 6.0]:\n    tp = tn = fp = fn = 0\n    for hours, passed in rows:\n        guess = hours > cutoff or hours == cutoff\n        if guess and passed:\n            tp += 1\n        elif guess and not passed:\n            fp += 1\n        elif not guess and passed:\n            fn += 1\n        else:\n            tn += 1\n    right = tp + tn\n    yes_total = tp + fn\n    no_total = tn + fp\n    accuracy = right / len(rows)\n    balanced = ((tp / yes_total if yes_total else 0) + (tn / no_total if no_total else 0)) / 2\n    scores[cutoff] = (accuracy, balanced)\n    print(\"cut-off:\", cutoff, \"tp:\", tp, \"tn:\", tn, \"fp:\", fp, \"fn:\", fn)\n    print(\"accuracy:\", str(round(accuracy * 100, 2)) + \"%\", \"balanced:\", str(round(balanced * 100, 2)) + \"%\")\nkept = max(scores, key=lambda c: scores[c][1])\nprint(\"kept cut-off:\", kept)\nprint(\"Balanced accuracy is the better pick because it treats both answers fairly.\")"
+    }
+   ]
+  }
+ }
+}

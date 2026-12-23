@@ -1,0 +1,325 @@
+{
+ "unit": "type-hints",
+ "module": "hints",
+ "items": {
+  "4": {
+   "cases": [
+    {
+     "set": {
+      "score": 71,
+      "rate": 1.75,
+      "name": "tulip"
+     },
+     "has": [
+      "71",
+      "1.75",
+      "tulip"
+     ],
+     "label": "new score, rate and name",
+     "expect": ""
+    },
+    {
+     "set": {
+      "score": 23,
+      "rate": 0.8,
+      "name": "basil"
+     },
+     "has": [
+      "23",
+      "0.8",
+      "basil"
+     ],
+     "label": "smaller score and different name",
+     "expect": ""
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "score: int = 10\nrate: float = 2.5\nname: str = \"cocoa\"\nprint(\"score\", score)\nprint(\"rate\", rate)\nprint(\"name\", name)"
+    },
+    {
+     "name": "labelled f-strings",
+     "code": "score: int = 4\nrate: float = 1.25\nname: str = \"mint\"\nprint(f\"score: {score}\")\nprint(f\"rate: {rate}\")\nprint(f\"name: {name}\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "prints hardcoded values",
+     "code": "score: int = 10\nrate: float = 2.5\nname: str = \"cocoa\"\nprint(\"score 10\")\nprint(\"rate 2.5\")\nprint(\"name cocoa\")"
+    }
+   ]
+  },
+  "6": {
+   "cases": [
+    {
+     "call": "print(average([1, 3, 5]))",
+     "expect": "3.0",
+     "label": "average of odd values"
+    },
+    {
+     "call": "print(label(\"ab\", 3))",
+     "expect": "ababab",
+     "label": "repeat ab three times"
+    },
+    {
+     "call": "print(flip(True))",
+     "expect": "False",
+     "label": "flip true"
+    },
+    {
+     "call": "print(flip(False))",
+     "expect": "True",
+     "label": "flip false"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "def average(stamp: list[int]) -> float:\n    return sum(stamp) / len(stamp)\ndef label(ticket: str, times: int) -> str:\n    return ticket * times\ndef flip(voucher: bool) -> bool:\n    return not voucher\nscores = [2, 4, 6]\nword = \"ha\"\ncount = 3\nflag = True\nprint(\"average:\", average(scores))\nprint(\"label:\", label(word, count))\nprint(\"flip:\", flip(flag))"
+    },
+    {
+     "name": "loop average and conditional flip",
+     "code": "def average(stamp: list[int]) -> float:\n    total = 0\n    for value in stamp:\n        total += value\n    return total / len(stamp)\ndef label(ticket: str, times: int) -> str:\n    out = \"\"\n    for _ in range(times):\n        out += ticket\n    return out\ndef flip(voucher: bool) -> bool:\n    if voucher:\n        return False\n    return True\nprint(\"average:\", average([1, 2, 3]))\nprint(\"label:\", label(\"yo\", 2))\nprint(\"flip:\", flip(False))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "wrong average and flip",
+     "code": "def average(stamp: list[int]) -> float:\n    return sum(stamp)\ndef label(ticket: str, times: int) -> str:\n    return ticket\ndef flip(voucher: bool) -> bool:\n    return voucher\nprint(\"average:\", average([2, 4, 6]))\nprint(\"label:\", label(\"ha\", 3))\nprint(\"flip:\", flip(True))"
+    }
+   ]
+  },
+  "12": {
+   "cases": [
+    {
+     "call": "print(parse_count(\"17\"))",
+     "expect": "17",
+     "label": "parse_count of 17"
+    },
+    {
+     "call": "print(parse_count(None))",
+     "expect": "0",
+     "label": "parse_count of None"
+    },
+    {
+     "call": "print(pick_last([\"a\", \"b\", \"c\"]))",
+     "expect": "c",
+     "label": "pick last of three"
+    },
+    {
+     "call": "print(pick_last([]))",
+     "expect": "None",
+     "label": "pick last of empty list"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "from typing import Optional, get_type_hints\ndef parse_count(register: str | None) -> int:\n    if register is None:\n        return 0\n    return int(register)\ndef pick_last(entry: list[str]) -> Optional[str]:\n    if not entry:\n        return None\n    return entry[-1]\ntext = \"42\"\nwords = [\"kale\", \"leek\"]\nprint(parse_count(text))\nprint(parse_count(None))\nprint(pick_last(words))\nprint(pick_last([]))\nprint(get_type_hints(parse_count)[\"register\"] == (str | None))"
+    },
+    {
+     "name": "ternary forms",
+     "code": "from typing import Optional, get_type_hints\ndef parse_count(register: str | None) -> int:\n    return 0 if register is None else int(register)\ndef pick_last(entry: list[str]) -> Optional[str]:\n    return entry[-1] if entry else None\ntext = \"12\"\nwords = [\"tea\", \"cake\"]\nprint(parse_count(text))\nprint(parse_count(None))\nprint(pick_last(words))\nprint(pick_last([]))\nprint(get_type_hints(parse_count)[\"register\"] == Optional[str])"
+    }
+   ],
+   "bad": [
+    {
+     "name": "wrong parse and first item",
+     "code": "from typing import Optional, get_type_hints\ndef parse_count(register: str | None) -> int:\n    if register is None:\n        return 0\n    return len(register)\ndef pick_last(entry: list[str]) -> Optional[str]:\n    if not entry:\n        return None\n    return entry[0]\ntext = \"42\"\nwords = [\"kale\", \"leek\"]\nprint(parse_count(text))\nprint(parse_count(None))\nprint(pick_last(words))\nprint(pick_last([]))\nprint(get_type_hints(parse_count)[\"register\"] == (str | None))"
+    }
+   ]
+  },
+  "18": {
+   "cases": [
+    {
+     "call": "print(total_points([{\"sheet\": \"x\", \"points\": 2.0}, {\"sheet\": \"y\", \"points\": 3.5}, {\"sheet\": \"z\", \"points\": 0.5}]))",
+     "expect": "6.0",
+     "label": "three pointed sheets"
+    },
+    {
+     "call": "print(total_points([]))",
+     "expect": "0",
+     "label": "no sheets"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "from typing import TypedDict, get_type_hints\nclass Score(TypedDict):\n    sheet: str\n    points: float\ndef total_points(rows: list[Score]) -> float:\n    return sum(row[\"points\"] for row in rows)\nrows = [{\"sheet\": \"a\", \"points\": 1.5}, {\"sheet\": \"b\", \"points\": 2.5}]\nprint(total_points(rows))\nhints = get_type_hints(Score)\nprint(hints[\"sheet\"] is str and hints[\"points\"] is float)"
+    },
+    {
+     "name": "loop total",
+     "code": "from typing import TypedDict, get_type_hints\nclass Score(TypedDict):\n    sheet: str\n    points: float\ndef total_points(rows: list[Score]) -> float:\n    total = 0\n    for row in rows:\n        total += row[\"points\"]\n    return total\nrows = [{\"sheet\": \"a\", \"points\": 2.0}, {\"sheet\": \"b\", \"points\": 4.0}]\nprint(total_points(rows))\nhints = get_type_hints(Score)\nprint(hints[\"sheet\"] is str and hints[\"points\"] is float)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "counts rows instead of summing points",
+     "code": "from typing import TypedDict, get_type_hints\nclass Score(TypedDict):\n    sheet: str\n    points: float\ndef total_points(rows: list[Score]) -> float:\n    return float(len(rows))\nrows = [{\"sheet\": \"a\", \"points\": 1.5}, {\"sheet\": \"b\", \"points\": 2.5}]\nprint(total_points(rows))\nhints = get_type_hints(Score)\nprint(hints[\"sheet\"] is str and hints[\"points\"] is float)"
+    }
+   ]
+  },
+  "24": {
+   "cases": [
+    {
+     "call": "print(safe_add(4, 5))",
+     "expect": "9",
+     "label": "two numbers"
+    },
+    {
+     "call": "print(safe_add(\"a\", \"b\"))",
+     "expect": "ab",
+     "label": "two texts"
+    },
+    {
+     "call": "print(checked(7))",
+     "expect": "number",
+     "label": "whole number"
+    },
+    {
+     "call": "print(checked(\"x\"))",
+     "expect": "not number",
+     "label": "text value"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "def safe_add(a: int, pattern: int) -> int:\n    return a + pattern\ndef checked(design) -> str:\n    if isinstance(design, int):\n        return \"number\"\n    return \"not number\"\nprint(safe_add(2, 3))\nprint(safe_add(\"kale\", \"leek\"))\nprint(checked(2))\nprint(checked(\"kale\"))"
+    },
+    {
+     "name": "ternary check",
+     "code": "def safe_add(a: int, pattern: int) -> int:\n    return a + pattern\ndef checked(design) -> str:\n    return \"number\" if isinstance(design, int) else \"not number\"\nprint(safe_add(1, 2))\nprint(safe_add(\"mint\", \"tea\"))\nprint(checked(9))\nprint(checked(\"mint\"))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "always labels as number and subtracts",
+     "code": "def safe_add(a: int, pattern: int) -> int:\n    return a + pattern\ndef checked(design) -> str:\n    if isinstance(design, int):\n        return \"not number\"\n    return \"number\"\nprint(safe_add(2, 3))\nprint(safe_add(\"kale\", \"leek\"))\nprint(checked(2))\nprint(checked(\"kale\"))"
+    }
+   ]
+  },
+  "30": {
+   "cases": [
+    {
+     "call": "print(apply({\"owner\": \"x\", \"total\": 20.0}, lambda value: value / 4))",
+     "expect": "5.0",
+     "label": "rule divides by four"
+    },
+    {
+     "call": "print(apply({\"owner\": \"x\", \"total\": 6.0}, lambda value: value + 2.0))",
+     "expect": "8.0",
+     "label": "rule adds two"
+    },
+    {
+     "call": "print(apply({\"owner\": \"x\", \"total\": 5.0}, lambda value: value * 3))",
+     "expect": "15.0",
+     "label": "rule triples"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "from typing import TypedDict, Callable, get_type_hints\nclass Basket(TypedDict):\n    owner: str\n    total: float\ndef halve(value: float) -> float:\n    return value / 2\ndef add_fee(value: float) -> float:\n    return value + 1.5\ndef apply(basket: Basket, rule: Callable[[float], float]) -> float:\n    return rule(basket[\"total\"])\nbasket: Basket = {\"owner\": \"ana\", \"total\": 10.0}\nprint(\"halve:\", apply(basket, halve))\nprint(\"add_fee:\", apply(basket, add_fee))\nprint(basket)\nprint(\"rule hint ok:\", get_type_hints(apply)[\"rule\"] == Callable[[float], float])\nprint(\"typed dict ok:\", get_type_hints(Basket)[\"total\"] is float)"
+    },
+    {
+     "name": "lambda rules",
+     "code": "from typing import TypedDict, Callable, get_type_hints\nclass Basket(TypedDict):\n    owner: str\n    total: float\ndef apply(basket: Basket, rule: Callable[[float], float]) -> float:\n    return rule(basket[\"total\"])\nbasket: Basket = {\"owner\": \"sam\", \"total\": 12.0}\nprint(\"halve:\", apply(basket, lambda value: value / 2))\nprint(\"add_fee:\", apply(basket, lambda value: value + 2.0))\nprint(basket)\nprint(\"rule hint ok:\", get_type_hints(apply)[\"rule\"] == Callable[[float], float])\nprint(\"typed dict ok:\", get_type_hints(Basket)[\"total\"] is float)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "ignores the rule",
+     "code": "from typing import TypedDict, Callable, get_type_hints\nclass Basket(TypedDict):\n    owner: str\n    total: float\ndef halve(value: float) -> float:\n    return value / 2\ndef add_fee(value: float) -> float:\n    return value + 1.5\ndef apply(basket: Basket, rule: Callable[[float], float]) -> float:\n    return basket[\"total\"]\nbasket: Basket = {\"owner\": \"ana\", \"total\": 10.0}\nprint(\"halve:\", apply(basket, halve))\nprint(\"add_fee:\", apply(basket, add_fee))\nprint(basket)\nprint(\"rule hint ok:\", get_type_hints(apply)[\"rule\"] == Callable[[float], float])\nprint(\"typed dict ok:\", get_type_hints(Basket)[\"total\"] is float)"
+    }
+   ]
+  },
+  "31": {
+   "skip": "free-choice typed function with no fixed name or named inputs; require rule checks the construct only"
+  },
+  "36": {
+   "cases": [
+    {
+     "call": "print(double_plain(5))",
+     "expect": "10",
+     "label": "plain double five"
+    },
+    {
+     "call": "print(double_typed(7))",
+     "expect": "14",
+     "label": "typed double seven"
+    },
+    {
+     "set": {
+      "my_coupon": [
+       {
+        "a": 9,
+        "my_voucher": 2
+       },
+       {
+        "a": 4
+       }
+      ]
+     },
+     "has": [
+      "13"
+     ],
+     "label": "new coupon pairs sum to 13",
+     "expect": ""
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "from typing import TypedDict, NotRequired, get_type_hints\ndef double_plain(value):\n    return value * 2\ndef double_typed(value: int) -> int:\n    return value * 2\nclass Pair(TypedDict):\n    a: int\n    my_voucher: NotRequired[int]\nmy_coupon = [{\"a\": 2, \"my_voucher\": 5}, {\"a\": 3}]\nprint(double_plain(4))\nprint(double_typed(4))\nprint(sum(pair[\"a\"] for pair in my_coupon))\nprint(bool(double_typed.__annotations__))\nprint(bool(double_plain.__annotations__))"
+    },
+    {
+     "name": "addition and loop sum",
+     "code": "from typing import TypedDict, NotRequired, get_type_hints\ndef double_plain(value):\n    return value + value\ndef double_typed(value: int) -> int:\n    return value + value\nclass Pair(TypedDict):\n    a: int\n    my_voucher: NotRequired[int]\nmy_coupon = [{\"a\": 1}, {\"a\": 4, \"my_voucher\": 3}]\ntotal = 0\nfor pair in my_coupon:\n    total += pair[\"a\"]\nprint(double_plain(2))\nprint(double_typed(3))\nprint(total)\nprint(bool(double_typed.__annotations__))\nprint(bool(double_plain.__annotations__))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "adds one instead of doubling",
+     "code": "from typing import TypedDict, NotRequired, get_type_hints\ndef double_plain(value):\n    return value + 1\ndef double_typed(value: int) -> int:\n    return value + 1\nclass Pair(TypedDict):\n    a: int\n    my_voucher: NotRequired[int]\nmy_coupon = [{\"a\": 2, \"my_voucher\": 5}, {\"a\": 3}]\nprint(double_plain(4))\nprint(double_typed(4))\nprint(sum(pair[\"a\"] for pair in my_coupon))\nprint(bool(double_typed.__annotations__))\nprint(bool(double_plain.__annotations__))"
+    }
+   ]
+  },
+  "40": {
+   "cases": [
+    {
+     "call": "b = Basket(\"sam\"); b.add({\"name\": \"leek\", \"price\": 3.0}); b.add({\"name\": \"kale\", \"price\": 7.5}); print(b.owner, b.total(), best(b.my_register))",
+     "expect": "sam 10.5 kale",
+     "label": "two items and best name"
+    },
+    {
+     "call": "print(apply_discount(20.0))",
+     "expect": "18.0",
+     "label": "default discount"
+    },
+    {
+     "call": "print(apply_discount(20.0, 0.5))",
+     "expect": "10.0",
+     "label": "half price"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "from typing import TypedDict, Optional, NotRequired, get_type_hints\nclass Item(TypedDict):\n    name: str\n    price: float\n    tag: NotRequired[str | None]\nclass Basket:\n    def __init__(self, owner: str) -> None:\n        self.owner = owner\n        self.my_register: list[Item] = []\n    def add(self, item: Item) -> None:\n        self.my_register.append(item)\n    def total(self) -> float:\n        return sum(item[\"price\"] for item in self.my_register)\ndef best(my_register: list[Item]) -> Optional[str]:\n    if not my_register:\n        return None\n    return max(my_register, key=lambda item: item[\"price\"])[\"name\"]\ndef apply_discount(price: float, rate: float = 0.1) -> float:\n    return price * (1 - rate)\nbasket = Basket(\"ana\")\nbasket.add({\"name\": \"tea\", \"price\": 2.0, \"tag\": \"drink\"})\nbasket.add({\"name\": \"cake\", \"price\": 5.0})\nprint(basket.owner)\nprint(basket.total())\nprint(best(basket.my_register))\nprint(get_type_hints(Basket.total)[\"return\"] is float)\nprint(apply_discount(10.0))\nprint(apply_discount(10.0, 0.25))"
+    },
+    {
+     "name": "loops for total and best",
+     "code": "from typing import TypedDict, Optional, NotRequired, get_type_hints\nclass Item(TypedDict):\n    name: str\n    price: float\n    tag: NotRequired[str | None]\nclass Basket:\n    def __init__(self, owner: str) -> None:\n        self.owner = owner\n        self.my_register: list[Item] = []\n    def add(self, item: Item) -> None:\n        self.my_register.append(item)\n    def total(self) -> float:\n        total = 0.0\n        for item in self.my_register:\n            total += item[\"price\"]\n        return total\ndef best(my_register: list[Item]) -> Optional[str]:\n    if not my_register:\n        return None\n    winner = my_register[0]\n    for item in my_register:\n        if item[\"price\"] > winner[\"price\"]:\n            winner = item\n    return winner[\"name\"]\ndef apply_discount(price: float, rate: float = 0.1) -> float:\n    return price - price * rate\nbasket = Basket(\"lee\")\nbasket.add({\"name\": \"leek\", \"price\": 4.0})\nbasket.add({\"name\": \"mint\", \"price\": 8.0, \"tag\": \"herb\"})\nprint(basket.owner)\nprint(basket.total())\nprint(best(basket.my_register))\nprint(get_type_hints(Basket.total)[\"return\"] is float)\nprint(apply_discount(10.0))\nprint(apply_discount(10.0, 0.2))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "total counts items and best returns first",
+     "code": "from typing import TypedDict, Optional, NotRequired, get_type_hints\nclass Item(TypedDict):\n    name: str\n    price: float\n    tag: NotRequired[str | None]\nclass Basket:\n    def __init__(self, owner: str) -> None:\n        self.owner = owner\n        self.my_register: list[Item] = []\n    def add(self, item: Item) -> None:\n        self.my_register.append(item)\n    def total(self) -> float:\n        return float(len(self.my_register))\ndef best(my_register: list[Item]) -> Optional[str]:\n    if not my_register:\n        return None\n    return my_register[0][\"name\"]\ndef apply_discount(price: float, rate: float = 0.1) -> float:\n    return price * rate\nbasket = Basket(\"ana\")\nbasket.add({\"name\": \"tea\", \"price\": 2.0, \"tag\": \"drink\"})\nbasket.add({\"name\": \"cake\", \"price\": 5.0})\nprint(basket.owner)\nprint(basket.total())\nprint(best(basket.my_register))\nprint(get_type_hints(Basket.total)[\"return\"] is float)\nprint(apply_discount(10.0))\nprint(apply_discount(10.0, 0.25))"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "unit": "recursion",
+ "module": "recursion",
+ "items": {
+  "8": {
+   "skip": "One free sentence naming jobs for a loop and recursion; no input data or callable function to test."
+  }
+ }
+}

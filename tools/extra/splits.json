@@ -1,0 +1,938 @@
+{
+ "unit": "splits",
+ "module": "splits",
+ "items": {
+  "6": {
+   "cases": [
+    {
+     "set": {
+      "values": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "seed": 3
+     },
+     "label": "twelve small rising numbers and seed 3",
+     "expect": "",
+     "has": [
+      "order: [1, 7, 10, 0, 6, 11, 4, 5, 2, 8, 9, 3]",
+      "train idx: [0, 1, 2, 4, 5, 6, 7, 10, 11]",
+      "test idx: [3, 8, 9]",
+      "mean baseline: 6.11",
+      "last baseline: 3"
+     ]
+    },
+    {
+     "set": {
+      "values": [
+       10,
+       20,
+       30,
+       40,
+       50,
+       60,
+       70,
+       80,
+       90,
+       100,
+       110,
+       120
+      ],
+      "seed": 11
+     },
+     "label": "twelve larger rising numbers and seed 11",
+     "expect": "",
+     "has": [
+      "order: [2, 5, 0, 6, 10, 4, 1, 3, 9, 11, 8, 7]",
+      "train idx: [0, 1, 2, 3, 4, 5, 6, 9, 10]",
+      "test idx: [7, 8, 11]",
+      "mean baseline: 54.44",
+      "last baseline: 100"
+     ]
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import random\nvalues = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60]\nseed = 7\norder = list(range(len(values)))\nrandom.Random(seed).shuffle(order)\ntrain_idx = order[:9]\ntest_idx = order[9:]\ntrain = [values[i] for i in train_idx]\nprint(\"order:\", order)\nprint(\"train idx:\", sorted(train_idx))\nprint(\"test idx:\", sorted(test_idx))\nprint(\"mean baseline:\", round(sum(train) / len(train), 2))\nprint(\"last baseline:\", train[-1])\nprint(\"what you built:\", \"a seeded split with mean and last baselines\")\n"
+    },
+    {
+     "name": "loop variant",
+     "code": "import random\nvalues = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60]\nseed = 7\norder = list(range(len(values)))\nrandom.Random(seed).shuffle(order)\ntrain_idx = order[:9]\ntest_idx = order[9:]\ntrain = []\nfor i in train_idx:\n    train.append(values[i])\nmean_base = sum(train) / len(train)\nprint(\"order:\", order)\nprint(\"train idx:\", sorted(train_idx))\nprint(\"test idx:\", sorted(test_idx))\nprint(\"mean baseline:\", round(mean_base, 2))\nprint(\"last baseline:\", train[-1])\nprint(\"what you built:\", \"loops build the same seeded split\")\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "ignores shuffled order",
+     "code": "import random\nvalues = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60]\nseed = 7\norder = list(range(len(values)))\nrandom.Random(seed).shuffle(order)\ntrain_idx = sorted(order)[:9]\ntest_idx = sorted(order)[9:]\ntrain = [values[i] for i in train_idx]\nprint(\"order:\", order)\nprint(\"train idx:\", sorted(train_idx))\nprint(\"test idx:\", sorted(test_idx))\nprint(\"mean baseline:\", round(sum(train) / len(train), 2))\nprint(\"last baseline:\", train[-1])\nprint(\"what you built:\", \"a split that ignores the shuffled order\")\n"
+    }
+   ]
+  },
+  "10": {
+   "cases": [
+    {
+     "set": {
+      "actual": [
+       "pass",
+       "fail",
+       "pass",
+       "pass"
+      ],
+      "pred": [
+       "pass",
+       "fail",
+       "fail",
+       "pass"
+      ]
+     },
+     "label": "three of four labels match",
+     "expect": "",
+     "has": [
+      "accuracy: 0.75"
+     ]
+    },
+    {
+     "set": {
+      "actual": [
+       "fail",
+       "fail",
+       "pass",
+       "fail",
+       "pass"
+      ],
+      "pred": [
+       "fail",
+       "pass",
+       "pass",
+       "fail",
+       "pass"
+      ]
+     },
+     "label": "four of five labels match",
+     "expect": "",
+     "has": [
+      "accuracy: 0.8"
+     ]
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "actual = [\"pass\", \"fail\", \"pass\", \"pass\", \"fail\"]\npred = [\"pass\", \"fail\", \"fail\", \"pass\", \"fail\"]\nhits = 0\ntotal = len(actual)\nfor a, p in zip(actual, pred):\n    if a == p:\n        hits += 1\naccuracy = hits / total\nprint(\"accuracy:\", round(hits / total, 2))\nprint(\"what you built:\", \"zip loop counts matching labels\")\n"
+    },
+    {
+     "name": "comprehension",
+     "code": "actual = [\"pass\", \"fail\", \"pass\", \"pass\", \"fail\"]\npred = [\"pass\", \"fail\", \"fail\", \"pass\", \"fail\"]\nhits = sum(1 for a, p in zip(actual, pred) if a == p)\ntotal = len(actual)\naccuracy = hits / total\nprint(\"accuracy:\", round(hits / total, 2))\nprint(\"what you built:\", \"comprehension counts matching labels\")\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "counts mismatches",
+     "code": "actual = [\"pass\", \"fail\", \"pass\", \"pass\", \"fail\"]\npred = [\"pass\", \"fail\", \"fail\", \"pass\", \"fail\"]\nhits = 0\ntotal = len(actual)\nfor a, p in zip(actual, pred):\n    if a != p:\n        hits += 1\naccuracy = hits / total\nprint(\"accuracy:\", round(hits / total, 2))\nprint(\"what you built:\", \"counts the mismatches instead of matches\")\n"
+    }
+   ]
+  },
+  "12": {
+   "cases": [
+    {
+     "set": {
+      "actual": [
+       5,
+       10,
+       15,
+       20
+      ],
+      "pred": [
+       7,
+       8,
+       18,
+       19
+      ],
+      "labels": [
+       "pass",
+       "fail",
+       "pass",
+       "fail",
+       "pass"
+      ],
+      "guesses": [
+       "pass",
+       "fail",
+       "fail",
+       "fail",
+       "pass"
+      ]
+     },
+     "label": "fresh numbers and labels",
+     "expect": "",
+     "has": [
+      "mae: 2.0",
+      "rmse: 2.12",
+      "accuracy: 0.8"
+     ]
+    },
+    {
+     "set": {
+      "actual": [
+       0,
+       4,
+       8,
+       12
+      ],
+      "pred": [
+       1,
+       6,
+       6,
+       16
+      ],
+      "labels": [
+       "fail",
+       "pass",
+       "pass",
+       "fail"
+      ],
+      "guesses": [
+       "fail",
+       "pass",
+       "fail",
+       "fail"
+      ]
+     },
+     "label": "different errors and label mix",
+     "expect": "",
+     "has": [
+      "mae: 2.25",
+      "rmse: 2.5",
+      "accuracy: 0.75"
+     ]
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import math\nactual = [10, 20, 30, 40]\npred = [12, 17, 33, 38]\nlabels = [\"pass\", \"pass\", \"fail\", \"fail\", \"pass\"]\nguesses = [\"pass\", \"fail\", \"fail\", \"fail\", \"pass\"]\nerrors = [abs(p - a) for a, p in zip(actual, pred)]\nmae = sum(errors) / len(errors)\nrmse = math.sqrt(sum(e * e for e in errors) / len(errors))\nhits = sum(1 for l, g in zip(labels, guesses) if l == g)\naccuracy = hits / len(labels)\nprint(\"mae:\", round(mae, 2))\nprint(\"rmse:\", round(rmse, 2))\nprint(\"accuracy:\", round(accuracy, 2))\nprint(\"what you built:\", \"error and label scores\")\n"
+    },
+    {
+     "name": "loop variant",
+     "code": "import math\nactual = [10, 20, 30, 40]\npred = [12, 17, 33, 38]\nlabels = [\"pass\", \"pass\", \"fail\", \"fail\", \"pass\"]\nguesses = [\"pass\", \"fail\", \"fail\", \"fail\", \"pass\"]\nerrors = []\nfor a, p in zip(actual, pred):\n    errors.append(abs(p - a))\nmae = sum(errors) / len(errors)\nsquared = []\nfor e in errors:\n    squared.append(e * e)\nrmse = math.sqrt(sum(squared) / len(squared))\nhits = 0\nfor l, g in zip(labels, guesses):\n    if l == g:\n        hits += 1\naccuracy = hits / len(labels)\nprint(\"mae:\", round(mae, 2))\nprint(\"rmse:\", round(rmse, 2))\nprint(\"accuracy:\", round(accuracy, 2))\nprint(\"what you built:\", \"loops compute the same error scores\")\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "forgets to square errors",
+     "code": "import math\nactual = [10, 20, 30, 40]\npred = [12, 17, 33, 38]\nlabels = [\"pass\", \"pass\", \"fail\", \"fail\", \"pass\"]\nguesses = [\"pass\", \"fail\", \"fail\", \"fail\", \"pass\"]\nerrors = [abs(p - a) for a, p in zip(actual, pred)]\nmae = sum(errors) / len(errors)\nrmse = math.sqrt(sum(errors) / len(errors))\nhits = sum(1 for l, g in zip(labels, guesses) if l == g)\naccuracy = hits / len(labels)\nprint(\"mae:\", round(mae, 2))\nprint(\"rmse:\", round(rmse, 2))\nprint(\"accuracy:\", round(accuracy, 2))\nprint(\"what you built:\", \"rmse forgets to square the errors\")\n"
+    }
+   ]
+  },
+  "18": {
+   "cases": [
+    {
+     "set": {
+      "actual": [
+       "pass",
+       "pass",
+       "pass",
+       "pass",
+       "fail",
+       "fail"
+      ],
+      "pred": [
+       "pass",
+       "fail",
+       "fail",
+       "fail",
+       "pass",
+       "pass"
+      ]
+     },
+     "label": "more actual passes than predicted passes",
+     "expect": "",
+     "has": [
+      "matrix: 1 2 3 0",
+      "precision: 0.33",
+      "recall: 0.25",
+      "accuracy: 0.17",
+      "zero guard: 0.0 0.0"
+     ]
+    },
+    {
+     "set": {
+      "actual": [
+       "pass",
+       "pass",
+       "fail",
+       "fail",
+       "fail",
+       "fail"
+      ],
+      "pred": [
+       "pass",
+       "pass",
+       "pass",
+       "pass",
+       "fail",
+       "fail"
+      ]
+     },
+     "label": "more predicted passes than actual passes",
+     "expect": "",
+     "has": [
+      "matrix: 2 2 0 2",
+      "precision: 0.5",
+      "recall: 1.0",
+      "accuracy: 0.67",
+      "zero guard: 0.0 0.0"
+     ]
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "actual = [\"pass\", \"pass\", \"fail\", \"fail\", \"pass\", \"fail\"]\npred = [\"pass\", \"fail\", \"fail\", \"pass\", \"pass\", \"fail\"]\ndef confusion(actual, pred):\n    tp = fp = fn = tn = 0\n    for a, p in zip(actual, pred):\n        if a == \"pass\" and p == \"pass\":\n            tp += 1\n        elif a == \"fail\" and p == \"pass\":\n            fp += 1\n        elif a == \"pass\" and p == \"fail\":\n            fn += 1\n        else:\n            tn += 1\n    return tp, fp, fn, tn\ndef precision(tp, fp):\n    if tp + fp == 0:\n        return 0.0\n    return tp / (tp + fp)\ndef recall(tp, fn):\n    if tp + fn == 0:\n        return 0.0\n    return tp / (tp + fn)\ntp, fp, fn, tn = confusion(actual, pred)\nacc = (tp + tn) / len(actual)\nprint(\"matrix:\", tp, fp, fn, tn)\nprint(\"precision:\", round(precision(tp, fp), 2))\nprint(\"recall:\", round(recall(tp, fn), 2))\nprint(\"accuracy:\", round(acc, 2))\nprint(\"zero guard:\", precision(0, 0), recall(0, 0))\nprint(\"what you built:\", \"confusion matrix with guarded scores\")\n"
+    },
+    {
+     "name": "sum variant",
+     "code": "actual = [\"pass\", \"pass\", \"fail\", \"fail\", \"pass\", \"fail\"]\npred = [\"pass\", \"fail\", \"fail\", \"pass\", \"pass\", \"fail\"]\ndef confusion(actual, pred):\n    tp = sum(1 for a, p in zip(actual, pred) if a == \"pass\" and p == \"pass\")\n    fp = sum(1 for a, p in zip(actual, pred) if a == \"fail\" and p == \"pass\")\n    fn = sum(1 for a, p in zip(actual, pred) if a == \"pass\" and p == \"fail\")\n    tn = sum(1 for a, p in zip(actual, pred) if a == \"fail\" and p == \"fail\")\n    return tp, fp, fn, tn\ndef precision(tp, fp):\n    if tp + fp == 0:\n        return 0.0\n    return tp / (tp + fp)\ndef recall(tp, fn):\n    if tp + fn == 0:\n        return 0.0\n    return tp / (tp + fn)\ntp, fp, fn, tn = confusion(actual, pred)\nprint(\"matrix:\", tp, fp, fn, tn)\nprint(\"precision:\", round(precision(tp, fp), 2))\nprint(\"recall:\", round(recall(tp, fn), 2))\nprint(\"accuracy:\", round((tp + tn) / len(actual), 2))\nprint(\"zero guard:\", precision(0, 0), recall(0, 0))\nprint(\"what you built:\", \"sum-based matrix with guarded scores\")\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "precision denominator wrong",
+     "code": "actual = [\"pass\", \"pass\", \"fail\", \"fail\", \"pass\", \"fail\"]\npred = [\"pass\", \"fail\", \"fail\", \"pass\", \"pass\", \"fail\"]\ndef confusion(actual, pred):\n    tp = fp = fn = tn = 0\n    for a, p in zip(actual, pred):\n        if a == \"pass\" and p == \"pass\":\n            tp += 1\n        elif a == \"fail\" and p == \"pass\":\n            fp += 1\n        elif a == \"pass\" and p == \"fail\":\n            fn += 1\n        else:\n            tn += 1\n    return tp, fp, fn, tn\ndef precision(tp, fp):\n    if tp + fp == 0:\n        return 0.0\n    return tp / (tp + fn) if tp + fn else 0.0\ndef recall(tp, fn):\n    if tp + fn == 0:\n        return 0.0\n    return tp / (tp + fn)\ntp, fp, fn, tn = confusion(actual, pred)\nprint(\"matrix:\", tp, fp, fn, tn)\nprint(\"precision:\", round(precision(tp, fp), 2))\nprint(\"recall:\", round(recall(tp, fn), 2))\nprint(\"accuracy:\", round((tp + tn) / len(actual), 2))\nprint(\"zero guard:\", precision(0, 0), recall(0, 0))\nprint(\"what you built:\", \"precision divides by the wrong total\")\n"
+    }
+   ]
+  },
+  "24": {
+   "cases": [
+    {
+     "set": {
+      "table": [
+       [
+        1,
+        0.8,
+        0.75
+       ],
+       [
+        2,
+        0.55,
+        0.6
+       ],
+       [
+        3,
+        0.45,
+        0.5
+       ],
+       [
+        4,
+        0.25,
+        0.6
+       ],
+       [
+        5,
+        0.2,
+        0.7
+       ]
+      ]
+     },
+     "label": "first row underfits and a later row overfits",
+     "expect": "",
+     "has": [
+      "underfit: True",
+      "overfit: True",
+      "lines: 2",
+      "saved in memory: True"
+     ]
+    },
+    {
+     "set": {
+      "table": [
+       [
+        1,
+        0.7,
+        0.85
+       ],
+       [
+        2,
+        0.5,
+        0.7
+       ],
+       [
+        3,
+        0.4,
+        0.6
+       ],
+       [
+        4,
+        0.2,
+        0.55
+       ],
+       [
+        5,
+        0.15,
+        0.45
+       ]
+      ]
+     },
+     "label": "another table with underfit and overfit rows",
+     "expect": "",
+     "has": [
+      "underfit: True",
+      "overfit: True",
+      "lines: 2",
+      "saved in memory: True"
+     ]
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import io\nimport matplotlib.pyplot as plt\ntable = [(1, 0.8, 0.75), (2, 0.55, 0.6), (3, 0.45, 0.5), (4, 0.25, 0.6), (5, 0.2, 0.7)]\nunderfit = any(train > 0.5 and test > 0.5 for _, train, test in table)\noverfit = any(train < 0.3 and test > 0.5 for _, train, test in table)\nfig, ax = plt.subplots()\nax.plot([row[0] for row in table], [row[1] for row in table], label=\"train error\")\nax.plot([row[0] for row in table], [row[2] for row in table], label=\"test error\")\nax.set_title(\"Error curves\")\nax.set_xlabel(\"Complexity\")\nax.set_ylabel(\"Error\")\nax.legend()\nbuf = io.BytesIO()\nfig.savefig(buf, format=\"png\")\nplt.close(fig)\nprint(\"table:\", table)\nprint(\"underfit:\", underfit)\nprint(\"overfit:\", overfit)\nprint(\"lines:\", 2)\nprint(\"saved in memory:\", len(buf.getvalue()) > 0)\nprint(\"what you built:\", \"error curves with underfit and overfit checks\")\n"
+    },
+    {
+     "name": "loop flags",
+     "code": "import io\nimport matplotlib.pyplot as plt\ntable = [(1, 0.8, 0.75), (2, 0.55, 0.6), (3, 0.45, 0.5), (4, 0.25, 0.6), (5, 0.2, 0.7)]\nunderfit = False\noverfit = False\nfor _, train, test in table:\n    if train > 0.5 and test > 0.5:\n        underfit = True\n    if train < 0.3 and test > 0.5:\n        overfit = True\nfig, ax = plt.subplots(figsize=(6, 4))\nxs = [row[0] for row in table]\nax.plot(xs, [row[1] for row in table], label=\"train error\")\nax.plot(xs, [row[2] for row in table], label=\"test error\")\nax.set_title(\"Error curves\")\nax.set_xlabel(\"Complexity\")\nax.set_ylabel(\"Error\")\nax.legend()\nbuf = io.BytesIO()\nfig.savefig(buf, format=\"png\")\nplt.close(fig)\nprint(\"table:\", table)\nprint(\"underfit:\", underfit)\nprint(\"overfit:\", overfit)\nprint(\"lines:\", 2)\nprint(\"saved in memory:\", len(buf.getvalue()) > 0)\nprint(\"what you built:\", \"loops find the two error patterns\")\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "wrong overfit test",
+     "code": "import io\nimport matplotlib.pyplot as plt\ntable = [(1, 0.8, 0.75), (2, 0.55, 0.6), (3, 0.45, 0.5), (4, 0.25, 0.6), (5, 0.2, 0.7)]\nunderfit = any(train > 0.5 and test > 0.5 for _, train, test in table)\noverfit = any(train < 0.3 and test < 0.5 for _, train, test in table)\nfig, ax = plt.subplots()\nax.plot([row[0] for row in table], [row[1] for row in table], label=\"train error\")\nax.plot([row[0] for row in table], [row[2] for row in table], label=\"test error\")\nax.set_title(\"Error curves\")\nax.set_xlabel(\"Complexity\")\nax.set_ylabel(\"Error\")\nax.legend()\nbuf = io.BytesIO()\nfig.savefig(buf, format=\"png\")\nplt.close(fig)\nprint(\"table:\", table)\nprint(\"underfit:\", underfit)\nprint(\"overfit:\", overfit)\nprint(\"lines:\", 2)\nprint(\"saved in memory:\", len(buf.getvalue()) > 0)\nprint(\"what you built:\", \"overfit uses the wrong test-error test\")\n"
+    }
+   ]
+  },
+  "25": {
+   "cases": [
+    {
+     "set": {
+      "test_rows": [
+       "one",
+       "two",
+       "three"
+      ]
+     },
+     "label": "three test rows",
+     "expect": "test rows: 3\nused for tuning: 0\nfinal checks allowed: 1\n"
+    },
+    {
+     "set": {
+      "test_rows": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ]
+     },
+     "label": "seven test rows",
+     "expect": "test rows: 7\nused for tuning: 0\nfinal checks allowed: 1\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "test_rows = [\"a\", \"b\", \"c\", \"d\", \"e\"]\nprint(\"test rows:\", len(test_rows))\nprint(\"used for tuning:\", 0)\nprint(\"final checks allowed:\", 1)\n"
+    },
+    {
+     "name": "short list",
+     "code": "test_rows = [\"one\", \"two\", \"three\"]\nprint(\"test rows:\", len(test_rows))\nprint(\"used for tuning:\", 0)\nprint(\"final checks allowed:\", 1)\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "wrong row count",
+     "code": "test_rows = [\"a\", \"b\", \"c\", \"d\", \"e\"]\nprint(\"test rows:\", len(test_rows) + 1)\nprint(\"used for tuning:\", 0)\nprint(\"final checks allowed:\", 1)\n"
+    }
+   ]
+  },
+  "30": {
+   "cases": [
+    {
+     "set": {
+      "val_scores": [
+       0.1,
+       0.5,
+       0.4
+      ],
+      "test_scores": [
+       0.9,
+       0.8,
+       0.4
+      ]
+     },
+     "label": "best validation model has the top test score",
+     "expect": "",
+     "has": [
+      "chosen:",
+      "test untouched while choosing: True",
+      "final test score: 0.9"
+     ]
+    },
+    {
+     "set": {
+      "val_scores": [
+       0.6,
+       0.2,
+       0.4
+      ],
+      "test_scores": [
+       0.4,
+       0.9,
+       0.7
+      ]
+     },
+     "label": "best validation model is in the middle",
+     "expect": "",
+     "has": [
+      "chosen:",
+      "test untouched while choosing: True",
+      "final test score: 0.9"
+     ]
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "names = [\"alpha\", \"beta\", \"gamma\"]\nval_scores = [0.4, 0.2, 0.3]\ntest_scores = [0.8, 0.9, 0.7]\nbest = min(range(len(val_scores)), key=lambda i: val_scores[i])\nchosen = names[best]\nprint(\"chosen:\", chosen)\nprint(\"test untouched while choosing:\", True)\nprint(\"final test score:\", test_scores[best])\nprint(\"what you built:\", \"picked by validation, checked once on test\")\n"
+    },
+    {
+     "name": "index variant",
+     "code": "names = [\"alpha\", \"beta\", \"gamma\"]\nval_scores = [0.4, 0.2, 0.3]\ntest_scores = [0.8, 0.9, 0.7]\nbest = val_scores.index(min(val_scores))\nchosen = names[best]\nprint(\"chosen:\", chosen)\nprint(\"test untouched while choosing:\", True)\nprint(\"final test score:\", test_scores[best])\nprint(\"what you built:\", \"index() finds the lowest validation score\")\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "chooses by test score",
+     "code": "names = [\"alpha\", \"beta\", \"gamma\"]\nval_scores = [0.4, 0.2, 0.3]\ntest_scores = [0.8, 0.9, 0.7]\nbest = test_scores.index(min(test_scores))\nchosen = names[best]\nprint(\"chosen:\", chosen)\nprint(\"test untouched while choosing:\", True)\nprint(\"final test score:\", test_scores[best])\nprint(\"what you built:\", \"picks the best test score instead of validation\")\n"
+    }
+   ]
+  },
+  "36": {
+   "cases": [
+    {
+     "set": {
+      "rows": [
+       [
+        5,
+        "pass"
+       ],
+       [
+        5,
+        "pass"
+       ],
+       [
+        5,
+        "pass"
+       ],
+       [
+        5,
+        "pass"
+       ],
+       [
+        5,
+        "pass"
+       ],
+       [
+        5,
+        "pass"
+       ],
+       [
+        5,
+        "pass"
+       ],
+       [
+        5,
+        "pass"
+       ],
+       [
+        5,
+        "pass"
+       ],
+       [
+        5,
+        "pass"
+       ],
+       [
+        5,
+        "pass"
+       ],
+       [
+        5,
+        "pass"
+       ],
+       [
+        5,
+        "pass"
+       ],
+       [
+        5,
+        "pass"
+       ]
+      ],
+      "seed": 3,
+      "threshold": 5
+     },
+     "label": "seeded split with threshold 5",
+     "expect": "",
+     "has": [
+      "majority: pass",
+      "baseline accuracy: 1.0",
+      "rule accuracy: 1.0"
+     ]
+    },
+    {
+     "set": {
+      "rows": [
+       [
+        4,
+        "fail"
+       ],
+       [
+        4,
+        "fail"
+       ],
+       [
+        4,
+        "fail"
+       ],
+       [
+        4,
+        "fail"
+       ],
+       [
+        4,
+        "fail"
+       ],
+       [
+        4,
+        "fail"
+       ],
+       [
+        4,
+        "fail"
+       ],
+       [
+        4,
+        "fail"
+       ],
+       [
+        4,
+        "fail"
+       ],
+       [
+        4,
+        "fail"
+       ],
+       [
+        4,
+        "fail"
+       ],
+       [
+        4,
+        "fail"
+       ],
+       [
+        4,
+        "fail"
+       ],
+       [
+        4,
+        "fail"
+       ]
+      ],
+      "seed": 9,
+      "threshold": 4
+     },
+     "label": "seeded split with threshold 4",
+     "expect": "",
+     "has": [
+      "majority: fail",
+      "baseline accuracy: 1.0",
+      "rule accuracy: 0.0"
+     ]
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import random\nfrom collections import Counter\nrows = [(1, \"fail\"), (2, \"fail\"), (3, \"fail\"), (4, \"fail\"), (5, \"fail\"),\n        (6, \"fail\"), (7, \"fail\"), (3, \"pass\"), (4, \"pass\"), (5, \"pass\"),\n        (6, \"pass\"), (7, \"pass\"), (8, \"pass\"), (9, \"pass\")]\nseed = 4\nthreshold = 5\norder = list(range(len(rows)))\nrandom.Random(seed).shuffle(order)\nshuffled = [rows[i] for i in order]\ntrain = shuffled[:10]\ntest = shuffled[10:]\nmajority = Counter(label for _, label in train).most_common(1)[0][0]\nbase_hits = sum(1 for _, label in test if label == majority)\nrule_hits = sum(1 for hours, label in test if (\"pass\" if hours >= threshold else \"fail\") == label)\nprint(\"majority:\", majority)\nprint(\"baseline accuracy:\", round(base_hits / len(test), 2))\nprint(\"rule accuracy:\", round(rule_hits / len(test), 2))\nprint(\"what you built:\", \"seeded split with majority and threshold baselines\")\n"
+    },
+    {
+     "name": "loop variant",
+     "code": "import random\nfrom collections import Counter\nrows = [(1, \"fail\"), (2, \"fail\"), (3, \"fail\"), (4, \"fail\"), (5, \"fail\"),\n        (6, \"fail\"), (7, \"fail\"), (3, \"pass\"), (4, \"pass\"), (5, \"pass\"),\n        (6, \"pass\"), (7, \"pass\"), (8, \"pass\"), (9, \"pass\")]\nseed = 4\nthreshold = 5\norder = list(range(len(rows)))\nrandom.Random(seed).shuffle(order)\nshuffled = []\nfor i in order:\n    shuffled.append(rows[i])\ntrain = shuffled[:10]\ntest = shuffled[10:]\nmajority = Counter([label for _, label in train]).most_common(1)[0][0]\nbase_hits = 0\nrule_hits = 0\nfor hours, label in test:\n    if label == majority:\n        base_hits += 1\n    guess = \"pass\" if hours >= threshold else \"fail\"\n    if guess == label:\n        rule_hits += 1\nprint(\"majority:\", majority)\nprint(\"baseline accuracy:\", round(base_hits / len(test), 2))\nprint(\"rule accuracy:\", round(rule_hits / len(test), 2))\nprint(\"what you built:\", \"loops score both baselines\")\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "strict threshold rule",
+     "code": "import random\nfrom collections import Counter\nrows = [(1, \"fail\"), (2, \"fail\"), (3, \"fail\"), (4, \"fail\"), (5, \"fail\"),\n        (6, \"fail\"), (7, \"fail\"), (3, \"pass\"), (4, \"pass\"), (5, \"pass\"),\n        (6, \"pass\"), (7, \"pass\"), (8, \"pass\"), (9, \"pass\")]\nseed = 4\nthreshold = 5\norder = list(range(len(rows)))\nrandom.Random(seed).shuffle(order)\nshuffled = [rows[i] for i in order]\ntrain = shuffled[:10]\ntest = shuffled[10:]\nmajority = Counter(label for _, label in train).most_common(1)[0][0]\nbase_hits = sum(1 for _, label in test if len(label) >= 0 and label == majority)\nrule_hits = sum(1 for hours, label in test if (\"pass\" if hours > threshold else \"fail\") == label)\nprint(\"majority:\", majority)\nprint(\"baseline accuracy:\", round(base_hits / len(test), 2))\nprint(\"rule accuracy:\", round(rule_hits / len(test), 2))\nprint(\"what you built:\", \"rule uses strict greater-than at the threshold\")\n"
+    }
+   ]
+  },
+  "40": {
+   "cases": [
+    {
+     "set": {
+      "rows": [
+       [
+        1,
+        "fail"
+       ],
+       [
+        2,
+        "fail"
+       ],
+       [
+        3,
+        "fail"
+       ],
+       [
+        4,
+        "fail"
+       ],
+       [
+        5,
+        "fail"
+       ],
+       [
+        6,
+        "fail"
+       ],
+       [
+        7,
+        "fail"
+       ],
+       [
+        8,
+        "fail"
+       ],
+       [
+        9,
+        "fail"
+       ],
+       [
+        2,
+        "pass"
+       ],
+       [
+        3,
+        "pass"
+       ],
+       [
+        4,
+        "pass"
+       ],
+       [
+        5,
+        "pass"
+       ],
+       [
+        6,
+        "pass"
+       ],
+       [
+        7,
+        "pass"
+       ],
+       [
+        8,
+        "pass"
+       ],
+       [
+        9,
+        "pass"
+       ],
+       [
+        1,
+        "fail"
+       ],
+       [
+        2,
+        "fail"
+       ],
+       [
+        3,
+        "pass"
+       ],
+       [
+        4,
+        "pass"
+       ],
+       [
+        5,
+        "pass"
+       ],
+       [
+        6,
+        "pass"
+       ],
+       [
+        7,
+        "pass"
+       ]
+      ],
+      "seed": 3,
+      "threshold": 5
+     },
+     "label": "24 rows with seed 3 and threshold 5",
+     "expect": "",
+     "has": [
+      "rows: 24 train: 18 test: 6",
+      "majority: pass",
+      "baseline accuracy: 0.33",
+      "baseline matrix: (2, 4, 0, 0)",
+      "rule accuracy: 0.5",
+      "rule matrix: (1, 2, 1, 2)",
+      "baseline precision, recall: 0.33 1.0",
+      "rule precision, recall: 0.33 0.5",
+      "best: threshold rule"
+     ]
+    },
+    {
+     "set": {
+      "rows": [
+       [
+        1,
+        "pass"
+       ],
+       [
+        2,
+        "fail"
+       ],
+       [
+        3,
+        "fail"
+       ],
+       [
+        4,
+        "fail"
+       ],
+       [
+        5,
+        "fail"
+       ],
+       [
+        6,
+        "fail"
+       ],
+       [
+        7,
+        "fail"
+       ],
+       [
+        8,
+        "fail"
+       ],
+       [
+        9,
+        "fail"
+       ],
+       [
+        1,
+        "pass"
+       ],
+       [
+        2,
+        "pass"
+       ],
+       [
+        3,
+        "pass"
+       ],
+       [
+        4,
+        "fail"
+       ],
+       [
+        5,
+        "fail"
+       ],
+       [
+        6,
+        "fail"
+       ],
+       [
+        7,
+        "fail"
+       ],
+       [
+        8,
+        "fail"
+       ],
+       [
+        9,
+        "fail"
+       ],
+       [
+        2,
+        "pass"
+       ],
+       [
+        3,
+        "pass"
+       ],
+       [
+        4,
+        "pass"
+       ],
+       [
+        5,
+        "pass"
+       ],
+       [
+        6,
+        "pass"
+       ],
+       [
+        7,
+        "pass"
+       ]
+      ],
+      "seed": 8,
+      "threshold": 4
+     },
+     "label": "24 rows with seed 8 and threshold 4",
+     "expect": "",
+     "has": [
+      "rows: 24 train: 18 test: 6",
+      "majority: fail",
+      "baseline accuracy: 0.83",
+      "baseline matrix: (0, 0, 1, 5)",
+      "rule accuracy: 0.17",
+      "rule matrix: (0, 4, 1, 1)",
+      "baseline precision, recall: 0.0 0.0",
+      "rule precision, recall: 0.0 0.0",
+      "best: baseline"
+     ]
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import random\nfrom collections import Counter\nrows = [(1, \"fail\"), (2, \"fail\"), (3, \"fail\"), (4, \"fail\"), (5, \"fail\"), (6, \"fail\"),\n        (7, \"fail\"), (8, \"fail\"), (2, \"pass\"), (3, \"pass\"), (4, \"pass\"), (5, \"pass\"),\n        (6, \"pass\"), (7, \"pass\"), (8, \"pass\"), (9, \"pass\"), (1, \"fail\"), (2, \"fail\"),\n        (3, \"pass\"), (4, \"pass\"), (5, \"pass\"), (6, \"pass\"), (7, \"pass\"), (8, \"pass\")]\nseed = 3\nthreshold = 5\norder = list(range(len(rows)))\nrandom.Random(seed).shuffle(order)\nshuffled = [rows[i] for i in order]\ntrain = shuffled[:18]\ntest = shuffled[18:]\nmajority = Counter(label for _, label in train).most_common(1)[0][0]\ndef confusion(actual, pred):\n    tp = fp = fn = tn = 0\n    for a, p in zip(actual, pred):\n        if a == \"pass\" and p == \"pass\":\n            tp += 1\n        elif a == \"fail\" and p == \"pass\":\n            fp += 1\n        elif a == \"pass\" and p == \"fail\":\n            fn += 1\n        else:\n            tn += 1\n    return tp, fp, fn, tn\ndef precision(tp, fp):\n    if tp + fp == 0:\n        return 0.0\n    return tp / (tp + fp)\ndef recall(tp, fn):\n    if tp + fn == 0:\n        return 0.0\n    return tp / (tp + fn)\nactual = [label for _, label in test]\nbase_pred = [majority] * len(test)\nrule_pred = [\"pass\" if hours >= threshold else \"fail\" for hours, _ in test]\nb_tp, b_fp, b_fn, b_tn = confusion(actual, base_pred)\nr_tp, r_fp, r_fn, r_tn = confusion(actual, rule_pred)\nb_acc = (b_tp + b_tn) / len(test)\nr_acc = (r_tp + r_tn) / len(test)\nprint(\"rows:\", len(rows), \"train:\", len(train), \"test:\", len(test))\nprint(\"majority:\", majority)\nprint(\"baseline accuracy:\", round(b_acc, 2))\nprint(\"baseline matrix:\", (b_tp, b_fp, b_fn, b_tn))\nprint(\"rule accuracy:\", round(r_acc, 2))\nprint(\"rule matrix:\", (r_tp, r_fp, r_fn, r_tn))\nprint(\"baseline precision, recall:\", round(precision(b_tp, b_fp), 2), round(recall(b_tp, b_fn), 2))\nprint(\"rule precision, recall:\", round(precision(r_tp, r_fp), 2), round(recall(r_tp, r_fn), 2))\nprint(\"best:\", \"threshold rule\" if r_acc > b_acc else \"baseline\")\nprint(\"what you built:\", \"full study model comparison\")\n"
+    },
+    {
+     "name": "loop variant",
+     "code": "import random\nfrom collections import Counter\nrows = [(1, \"fail\"), (2, \"fail\"), (3, \"fail\"), (4, \"fail\"), (5, \"fail\"), (6, \"fail\"),\n        (7, \"fail\"), (8, \"fail\"), (2, \"pass\"), (3, \"pass\"), (4, \"pass\"), (5, \"pass\"),\n        (6, \"pass\"), (7, \"pass\"), (8, \"pass\"), (9, \"pass\"), (1, \"fail\"), (2, \"fail\"),\n        (3, \"pass\"), (4, \"pass\"), (5, \"pass\"), (6, \"pass\"), (7, \"pass\"), (8, \"pass\")]\nseed = 3\nthreshold = 5\norder = list(range(len(rows)))\nrandom.Random(seed).shuffle(order)\nshuffled = []\nfor i in order:\n    shuffled.append(rows[i])\ntrain = shuffled[:18]\ntest = shuffled[18:]\nmajority = Counter([label for _, label in train]).most_common(1)[0][0]\ndef confusion(actual, pred):\n    tp = sum(1 for a, p in zip(actual, pred) if a == \"pass\" and p == \"pass\")\n    fp = sum(1 for a, p in zip(actual, pred) if a == \"fail\" and p == \"pass\")\n    fn = sum(1 for a, p in zip(actual, pred) if a == \"pass\" and p == \"fail\")\n    tn = sum(1 for a, p in zip(actual, pred) if a == \"fail\" and p == \"fail\")\n    return tp, fp, fn, tn\ndef precision(tp, fp):\n    if tp + fp == 0:\n        return 0.0\n    return tp / (tp + fp)\ndef recall(tp, fn):\n    if tp + fn == 0:\n        return 0.0\n    return tp / (tp + fn)\nactual = []\nrule_pred = []\nbase_pred = []\nfor hours, label in test:\n    actual.append(label)\n    base_pred.append(majority)\n    if hours >= threshold:\n        rule_pred.append(\"pass\")\n    else:\n        rule_pred.append(\"fail\")\nb_tp, b_fp, b_fn, b_tn = confusion(actual, base_pred)\nr_tp, r_fp, r_fn, r_tn = confusion(actual, rule_pred)\nb_acc = (b_tp + b_tn) / len(test)\nr_acc = (r_tp + r_tn) / len(test)\nprint(\"rows:\", len(rows), \"train:\", len(train), \"test:\", len(test))\nprint(\"majority:\", majority)\nprint(\"baseline accuracy:\", round(b_acc, 2))\nprint(\"baseline matrix:\", (b_tp, b_fp, b_fn, b_tn))\nprint(\"rule accuracy:\", round(r_acc, 2))\nprint(\"rule matrix:\", (r_tp, r_fp, r_fn, r_tn))\nprint(\"baseline precision, recall:\", round(precision(b_tp, b_fp), 2), round(recall(b_tp, b_fn), 2))\nprint(\"rule precision, recall:\", round(precision(r_tp, r_fp), 2), round(recall(r_tp, r_fn), 2))\nprint(\"best:\", \"threshold rule\" if r_acc > b_acc else \"baseline\")\nprint(\"what you built:\", \"loops build the full study model comparison\")\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "precision denominator wrong",
+     "code": "import random\nfrom collections import Counter\nrows = [(1, \"fail\"), (2, \"fail\"), (3, \"fail\"), (4, \"fail\"), (5, \"fail\"), (6, \"fail\"),\n        (7, \"fail\"), (8, \"fail\"), (2, \"pass\"), (3, \"pass\"), (4, \"pass\"), (5, \"pass\"),\n        (6, \"pass\"), (7, \"pass\"), (8, \"pass\"), (9, \"pass\"), (1, \"fail\"), (2, \"fail\"),\n        (3, \"pass\"), (4, \"pass\"), (5, \"pass\"), (6, \"pass\"), (7, \"pass\"), (8, \"pass\")]\nseed = 3\nthreshold = 5\norder = list(range(len(rows)))\nrandom.Random(seed).shuffle(order)\nshuffled = [rows[i] for i in order]\ntrain = shuffled[:18]\ntest = shuffled[18:]\nmajority = Counter(label for _, label in train).most_common(1)[0][0]\ndef confusion(actual, pred):\n    tp = fp = fn = tn = 0\n    for a, p in zip(actual, pred):\n        if a == \"pass\" and p == \"pass\":\n            tp += 1\n        elif a == \"fail\" and p == \"pass\":\n            fp += 1\n        elif a == \"pass\" and p == \"fail\":\n            fn += 1\n        else:\n            tn += 1\n    return tp, fp, fn, tn\ndef precision(tp, fp):\n    if tp + fp == 0:\n        return 0.0\n    return tp / (tp + fn) if tp + fn else 0.0\ndef recall(tp, fn):\n    if tp + fn == 0:\n        return 0.0\n    return tp / (tp + fn)\nactual = [label for _, label in test]\nbase_pred = [majority] * len(test)\nrule_pred = [\"pass\" if hours >= threshold else \"fail\" for hours, _ in test]\nb_tp, b_fp, b_fn, b_tn = confusion(actual, base_pred)\nr_tp, r_fp, r_fn, r_tn = confusion(actual, rule_pred)\nb_acc = (b_tp + b_tn) / len(test)\nr_acc = (r_tp + r_tn) / len(test)\nprint(\"rows:\", len(rows), \"train:\", len(train), \"test:\", len(test))\nprint(\"majority:\", majority)\nprint(\"baseline accuracy:\", round(b_acc, 2))\nprint(\"baseline matrix:\", (b_tp, b_fp, b_fn, b_tn))\nprint(\"rule accuracy:\", round(r_acc, 2))\nprint(\"rule matrix:\", (r_tp, r_fp, r_fn, r_tn))\nprint(\"baseline precision, recall:\", round(precision(b_tp, b_fp), 2), round(recall(b_tp, b_fn), 2))\nprint(\"rule precision, recall:\", round(precision(r_tp, r_fp), 2), round(recall(r_tp, r_fn), 2))\nprint(\"best:\", \"threshold rule\" if r_acc > b_acc else \"baseline\")\nprint(\"what you built:\", \"precision uses the recall denominator\")\n"
+    }
+   ]
+  }
+ }
+}

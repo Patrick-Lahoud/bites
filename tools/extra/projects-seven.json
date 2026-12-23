@@ -1,0 +1,162 @@
+{
+ "unit": "projects-seven",
+ "module": "projects7",
+ "items": {
+  "5": {
+   "skip": "learner picks unnamed texts and query; docs and query are not named inputs"
+  },
+  "10": {
+   "cases": [
+    {
+     "set": {
+      "image": [
+       [
+        255,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0
+       ]
+      ]
+     },
+     "label": "one bright pixel in the top left",
+     "expect": "shape: (3, 3) dtype: uint8\nflipped first row: [0, 0, 255]\nbinary: [[0, 0, 1], [0, 0, 0], [0, 0, 0]]\non pixels: 1\nsaved: True\n 0  1  2\n 0  0  1\n 0  0  0\n 0  0  0\nnumpy: [0, 0, 255, 0, 0, 0, 0, 0, 0]\nthe tool flips, thresholds and reports a grey grid\n"
+    },
+    {
+     "set": {
+      "image": [
+       [
+        0,
+        255,
+        0
+       ],
+       [
+        0,
+        255,
+        0
+       ],
+       [
+        0,
+        255,
+        0
+       ]
+      ]
+     },
+     "label": "a bright middle column",
+     "expect": "shape: (3, 3) dtype: uint8\nflipped first row: [0, 255, 0]\nbinary: [[0, 1, 0], [0, 1, 0], [0, 1, 0]]\non pixels: 3\nsaved: True\n 0  1  2\n 0  1  0\n 0  1  0\n 0  1  0\nnumpy: [0, 255, 0, 0, 255, 0, 0, 255, 0]\nthe tool flips, thresholds and reports a grey grid\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import io\nimport numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\n\nimage = np.array([[20, 80, 200], [250, 30, 90], [160, 40, 210]], dtype=np.uint8)\nthreshold = 120\nflipped = np.flip(image, axis=1)\nbinary = (flipped >= threshold).astype(int)\n\nfig, axes = plt.subplots(1, 2, figsize=(6, 3))\naxes[0].imshow(flipped, cmap=\"gray\", vmin=0, vmax=255)\naxes[1].imshow(binary, cmap=\"gray\", vmin=0, vmax=1)\nfor ax in axes:\n    ax.set_xticks([])\n    ax.set_yticks([])\nbuf = io.BytesIO()\nfig.savefig(buf, format=\"png\")\nplt.close(fig)\n\nprint(\"shape:\", flipped.shape, \"dtype:\", image.dtype)\nprint(\"flipped first row:\", flipped[0].tolist())\nprint(\"binary:\", binary.tolist())\nprint(\"on pixels:\", int(binary.sum()))\nprint(\"saved:\", len(buf.getvalue()) > 0)\nprint(pd.DataFrame(binary).to_string(index=False))\nprint(\"numpy:\", flipped.flatten().tolist())\nprint(\"the tool flips, thresholds and reports a grey grid\")\n"
+    },
+    {
+     "name": "alternative",
+     "code": "import io\nimport numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\n\nimage = np.array([[20, 80, 200], [250, 30, 90], [160, 40, 210]], dtype=np.uint8)\nthreshold = 200\nflipped = np.flip(image, axis=1)\nbinary = np.where(flipped >= threshold, 1, 0)\n\nfig, axes = plt.subplots(1, 2, figsize=(6, 3))\naxes[0].imshow(flipped, cmap=\"gray\", vmin=0, vmax=255)\naxes[1].imshow(binary, cmap=\"gray\", vmin=0, vmax=1)\nfor ax in axes:\n    ax.set_xticks([])\n    ax.set_yticks([])\nbuf = io.BytesIO()\nfig.savefig(buf, format=\"png\")\nplt.close(fig)\n\nprint(\"shape:\", flipped.shape, \"dtype:\", image.dtype)\nprint(\"flipped first row:\", flipped[0].tolist())\nprint(\"binary:\", binary.tolist())\nprint(\"on pixels:\", int(binary.sum()))\nprint(\"saved:\", len(buf.getvalue()) > 0)\nprint(pd.DataFrame(binary).to_string(index=False))\nprint(\"numpy:\", flipped.flatten().tolist())\nprint(\"the tool flips, thresholds and reports a grey grid\")\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "flips top to bottom instead of left to right",
+     "code": "import io\nimport numpy as np\nimport pandas as pd\nimport matplotlib\nmatplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\n\nimage = np.array([[20, 80, 200], [250, 30, 90], [160, 40, 210]], dtype=np.uint8)\nthreshold = 120\nflipped = np.flip(image, axis=0)\nbinary = (flipped >= threshold).astype(int)\n\nfig, axes = plt.subplots(1, 2, figsize=(6, 3))\naxes[0].imshow(flipped, cmap=\"gray\", vmin=0, vmax=255)\naxes[1].imshow(binary, cmap=\"gray\", vmin=0, vmax=1)\nfor ax in axes:\n    ax.set_xticks([])\n    ax.set_yticks([])\nbuf = io.BytesIO()\nfig.savefig(buf, format=\"png\")\nplt.close(fig)\n\nprint(\"shape:\", flipped.shape, \"dtype:\", image.dtype)\nprint(\"flipped first row:\", flipped[0].tolist())\nprint(\"binary:\", binary.tolist())\nprint(\"on pixels:\", int(binary.sum()))\nprint(\"saved:\", len(buf.getvalue()) > 0)\nprint(pd.DataFrame(binary).to_string(index=False))\nprint(\"numpy:\", flipped.flatten().tolist())\nprint(\"the tool flips, thresholds and reports a grey grid\")\n"
+    }
+   ]
+  },
+  "12": {
+   "cases": [
+    {
+     "call": "print(hint(50, 73))",
+     "label": "hint(50, 73)",
+     "expect": "higher\n"
+    },
+    {
+     "call": "print(hint(80, 73))",
+     "label": "hint(80, 73)",
+     "expect": "lower\n"
+    },
+    {
+     "call": "print(hint(73, 73))",
+     "label": "hint(73, 73)",
+     "expect": "win!\n"
+    },
+    {
+     "call": "print(hint(91, 73))",
+     "label": "hint(91, 73)",
+     "expect": "lower\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "secret = 73\nguesses = [50, 80, 73]\n\ndef hint(guess, secret):\n    if guess < secret:\n        return \"higher\"\n    elif guess > secret:\n        return \"lower\"\n    return \"win!\"\n\nfor guess in guesses:\n    print(guess, \"->\", hint(guess, secret))\n"
+    },
+    {
+     "name": "alternative",
+     "code": "secret = 73\nguesses = [50, 80, 73]\n\ndef hint(guess, secret):\n    return \"higher\" if guess < secret else (\"lower\" if guess > secret else \"win!\")\n\ni = 0\nwhile i < len(guesses):\n    guess = guesses[i]\n    print(guess, \"->\", hint(guess, secret))\n    i += 1\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "swaps higher and lower",
+     "code": "secret = 73\nguesses = [50, 80, 73]\n\ndef hint(guess, secret):\n    if guess > secret:\n        return \"higher\"\n    elif guess < secret:\n        return \"lower\"\n    return \"win!\"\n\nfor guess in guesses:\n    print(guess, \"->\", hint(guess, secret))\n"
+    }
+   ]
+  },
+  "15": {
+   "cases": [
+    {
+     "set": {
+      "secret": 30,
+      "guesses": [
+       10,
+       10,
+       50,
+       30
+      ]
+     },
+     "label": "secret = 30 with a repeat and a win",
+     "expect": "10 -> higher\n10 -> already tried, the hint was higher\n50 -> lower\n30 -> you win!\ntries: 3 hits: 1 misses: 3\n"
+    },
+    {
+     "set": {
+      "secret": 80,
+      "guesses": [
+       50,
+       90,
+       50,
+       100,
+       10
+      ]
+     },
+     "label": "secret = 80 with no win",
+     "expect": "50 -> higher\n90 -> lower\n50 -> already tried, the hint was higher\n100 -> lower\n10 -> higher\nnot this time, the secret was 80\ntries: 4 hits: 1 misses: 4\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "secret = 60\nguesses = [20, 80, 20, 60]\n\ncache = {}\ntries = 0\nhits = 0\nmisses = 0\nwon = False\n\nfor guess in guesses:\n    if guess in cache:\n        hits += 1\n        print(f\"{guess} -> already tried, the hint was {cache[guess]}\")\n        continue\n    tries += 1\n    misses += 1\n    if guess < secret:\n        hint = \"higher\"\n    elif guess > secret:\n        hint = \"lower\"\n    else:\n        hint = \"win\"\n    cache[guess] = hint\n    if guess == secret:\n        won = True\n        print(f\"{guess} -> you win!\")\n        break\n    print(f\"{guess} -> {hint}\")\n\nif not won:\n    print(f\"not this time, the secret was {secret}\")\nprint(\"tries:\", tries, \"hits:\", hits, \"misses:\", misses)\n"
+    },
+    {
+     "name": "alternative",
+     "code": "secret = 60\nguesses = [20, 80, 20, 60]\n\ncache = {}\ntries = hits = misses = 0\nwon = False\n\ni = 0\nwhile i < len(guesses) and not won:\n    guess = guesses[i]\n    i += 1\n    if guess in cache:\n        hits += 1\n        print(f\"{guess} -> already tried, the hint was {cache[guess]}\")\n    else:\n        tries += 1\n        misses += 1\n        if guess == secret:\n            cache[guess] = \"win\"\n            won = True\n            print(f\"{guess} -> you win!\")\n        else:\n            hint = \"higher\" if guess < secret else \"lower\"\n            cache[guess] = hint\n            print(f\"{guess} -> {hint}\")\n\nif not won:\n    print(f\"not this time, the secret was {secret}\")\nprint(\"tries:\", tries, \"hits:\", hits, \"misses:\", misses)\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "treats repeated guesses as new tries",
+     "code": "secret = 60\nguesses = [20, 80, 20, 60]\n\ntries = 0\nhits = 0\nmisses = 0\nwon = False\n\nfor guess in guesses:\n    tries += 1\n    misses += 1\n    if guess < secret:\n        hint = \"higher\"\n    elif guess > secret:\n        hint = \"lower\"\n    else:\n        hint = \"win\"\n    if guess == secret:\n        won = True\n        print(f\"{guess} -> you win!\")\n        break\n    print(f\"{guess} -> {hint}\")\n\nif not won:\n    print(f\"not this time, the secret was {secret}\")\nprint(\"tries:\", tries, \"hits:\", hits, \"misses:\", misses)\n"
+    }
+   ]
+  }
+ }
+}

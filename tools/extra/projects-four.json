@@ -1,0 +1,335 @@
+{
+ "unit": "projects-four",
+ "module": "projects4",
+ "items": {
+  "5": {
+   "cases": [
+    {
+     "call": "print([p.line() for p in clean_contacts(\"Zoe Park <amy@park.com> 555-0199\\nBen Ito <zed@ito.org> 555-0102\")])",
+     "expect": "['Ben Ito | zed@ito.org | 555-0102', 'Zoe Park | amy@park.com | 555-0199']\n",
+     "label": "two contacts whose email order differs from name order"
+    },
+    {
+     "call": "print([(p.name, p.email, p.phone) for p in clean_contacts(\"Mia Fox <zed@fox.io> 555-0111\\nAda Lee <ada@lee.net> 555-0188\\nZara Quinn <amy@quinn.org> 555-0143\")])",
+     "expect": "[('Ada Lee', 'ada@lee.net', '555-0188'), ('Mia Fox', 'zed@fox.io', '555-0111'), ('Zara Quinn', 'amy@quinn.org', '555-0143')]\n",
+     "label": "three freshly ordered contacts"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import re\nclass Person:\n    def __init__(self, name, email, phone):\n        self.name = name\n        self.email = email\n        self.phone = phone\n    def line(self):\n        return f\"{self.name} | {self.email} | {self.phone}\"\n\ndef clean_contacts(text):\n    names = re.findall(r\"[A-Z][a-z]+ [A-Z][a-z]+\", text)\n    emails = re.findall(r\"[\\w.+-]+@[\\w.-]+\", text)\n    phones = re.findall(r\"\\d{3}-\\d{4}\", text)\n    people = [Person(n, e, p) for n, e, p in zip(names, emails, phones)]\n    return sorted(people, key=lambda person: person.name.lower())\n\ntext = \"Ada Lee <ada@lee.net> 555-0188\\nMia Fox <mia@fox.io> 555-0111\\nZara Quinn <zara@quinn.org> 555-0143\"\npeople = clean_contacts(text)\nfor person in people:\n    print(person.line())\nprint(\"count:\", len(people))\nprint(\"What you built: three contacts sorted by name from noisy text\")"
+    },
+    {
+     "name": "loop builder",
+     "code": "import re\nclass Person:\n    def __init__(self, name, email, phone):\n        self.name = name\n        self.email = email\n        self.phone = phone\n    def line(self):\n        return self.name + \" | \" + self.email + \" | \" + self.phone\n\ndef clean_contacts(text):\n    names = re.findall(r\"[A-Z][a-z]+ [A-Z][a-z]+\", text)\n    emails = re.findall(r\"[\\w.+-]+@[\\w.-]+\", text)\n    phones = re.findall(r\"\\d{3}-\\d{4}\", text)\n    people = []\n    for n, e, p in zip(names, emails, phones):\n        people.append(Person(n, e, p))\n    return sorted(people, key=lambda person: person.name.lower())\n\ntext = \"Ada Lee <ada@lee.net> 555-0188\\nMia Fox <mia@fox.io> 555-0111\\nZara Quinn <zara@quinn.org> 555-0143\"\npeople = clean_contacts(text)\nfor person in people:\n    print(person.line())\nprint(\"count:\", len(people))\nprint(\"What you built: three contacts sorted by name from noisy text\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "sorts by email",
+     "code": "import re\nclass Person:\n    def __init__(self, name, email, phone):\n        self.name = name\n        self.email = email\n        self.phone = phone\n    def line(self):\n        return f\"{self.name} | {self.email} | {self.phone}\"\n\ndef clean_contacts(text):\n    names = re.findall(r\"[A-Z][a-z]+ [A-Z][a-z]+\", text)\n    emails = re.findall(r\"[\\w.+-]+@[\\w.-]+\", text)\n    phones = re.findall(r\"\\d{3}-\\d{4}\", text)\n    people = [Person(n, e, p) for n, e, p in zip(names, emails, phones)]\n    return sorted(people, key=lambda person: person.email)\n\ntext = \"Ada Lee <ada@lee.net> 555-0188\\nMia Fox <mia@fox.io> 555-0111\\nZara Quinn <zara@quinn.org> 555-0143\"\npeople = clean_contacts(text)\nfor person in people:\n    print(person.line())\nprint(\"count:\", len(people))\nprint(\"What you built: three contacts sorted by name from noisy text\")"
+    }
+   ]
+  },
+  "10": {
+   "cases": [
+    {
+     "set": {
+      "feed": "{\"order\":\"B7\",\"customer\":\"Mia\",\"items\":[{\"name\":\"wire\",\"qty\":3,\"price\":2},{\"name\":\"clip\",\"price\":4},{\"name\":\"nut\",\"qty\":2}]}"
+     },
+     "expect": "order: B7\ncustomer: Mia\nwire x 3 = 6\nclip x 1 = 4\nnut x 2 = 0\ngrand total: 10\nWhat you built: an order report with safe defaults from saved JSON\n",
+     "label": "three items with missing qty and price"
+    },
+    {
+     "set": {
+      "feed": "{\"order\":\"C9\",\"customer\":\"Theo\",\"items\":[{\"name\":\"box\",\"qty\":1,\"price\":5.5},{\"name\":\"tape\",\"price\":1.25}]}"
+     },
+     "expect": "order: C9\ncustomer: Theo\nbox x 1 = 5.5\ntape x 1 = 1.25\ngrand total: 6.75\nWhat you built: an order report with safe defaults from saved JSON\n",
+     "label": "two more items with defaults"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import json\nclass OrderReport:\n    def __init__(self, order, customer, items):\n        self.order = order\n        self.customer = customer\n        self.items = items\n    def item_lines(self):\n        lines = []\n        for item in self.items:\n            qty = item.get(\"qty\", 1)\n            price = item.get(\"price\", 0)\n            lines.append(f\"{item['name']} x {qty} = {qty * price}\")\n        return lines\n    def grand_total(self):\n        total = 0\n        for item in self.items:\n            total += item.get(\"qty\", 1) * item.get(\"price\", 0)\n        return total\n\nfeed = '{\"order\": \"A1\", \"customer\": \"Ada\", \"items\": [{\"name\": \"bolt\", \"qty\": 1, \"price\": 1.5}, {\"name\": \"nut\", \"price\": 2}]}'\ndata = json.loads(feed)\norder = data[\"order\"]\ncustomer = data[\"customer\"]\nitems = data[\"items\"]\nreport = OrderReport(order, customer, items)\nprint(\"order:\", report.order)\nprint(\"customer:\", report.customer)\nfor line in report.item_lines():\n    print(line)\nprint(\"grand total:\", report.grand_total())\nprint(\"What you built: an order report with safe defaults from saved JSON\")"
+    },
+    {
+     "name": "list comprehension lines",
+     "code": "import json\nclass OrderReport:\n    def __init__(self, order, customer, items):\n        self.order = order\n        self.customer = customer\n        self.items = items\n    def item_lines(self):\n        return [f\"{item['name']} x {item.get('qty', 1)} = {item.get('qty', 1) * item.get('price', 0)}\" for item in self.items]\n    def grand_total(self):\n        return sum(item.get(\"qty\", 1) * item.get(\"price\", 0) for item in self.items)\n\nfeed = '{\"order\": \"A1\", \"customer\": \"Ada\", \"items\": [{\"name\": \"bolt\", \"qty\": 1, \"price\": 1.5}, {\"name\": \"nut\", \"price\": 2}]}'\ndata = json.loads(feed)\norder = data[\"order\"]\ncustomer = data[\"customer\"]\nitems = data[\"items\"]\nreport = OrderReport(order, customer, items)\nprint(\"order:\", report.order)\nprint(\"customer:\", report.customer)\nfor line in report.item_lines():\n    print(line)\nprint(\"grand total:\", report.grand_total())\nprint(\"What you built: an order report with safe defaults from saved JSON\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "total ignores quantity",
+     "code": "import json\nclass OrderReport:\n    def __init__(self, order, customer, items):\n        self.order = order\n        self.customer = customer\n        self.items = items\n    def item_lines(self):\n        lines = []\n        for item in self.items:\n            qty = item.get(\"qty\", 1)\n            price = item.get(\"price\", 0)\n            lines.append(f\"{item['name']} x {qty} = {qty * price}\")\n        return lines\n    def grand_total(self):\n        total = 0\n        for item in self.items:\n            total += item.get(\"price\", 0)\n        return total\n\nfeed = '{\"order\": \"A1\", \"customer\": \"Ada\", \"items\": [{\"name\": \"bolt\", \"qty\": 1, \"price\": 1.5}, {\"name\": \"nut\", \"price\": 2}]}'\ndata = json.loads(feed)\norder = data[\"order\"]\ncustomer = data[\"customer\"]\nitems = data[\"items\"]\nreport = OrderReport(order, customer, items)\nprint(\"order:\", report.order)\nprint(\"customer:\", report.customer)\nfor line in report.item_lines():\n    print(line)\nprint(\"grand total:\", report.grand_total())\nprint(\"What you built: an order report with safe defaults from saved JSON\")"
+    }
+   ]
+  },
+  "15": {
+   "cases": [
+    {
+     "set": {
+      "picks": [
+       [
+        0,
+        0
+       ]
+      ]
+     },
+     "has": [
+      "safe"
+     ],
+     "lacks": [
+      "boom"
+     ],
+     "label": "a safe corner pick",
+     "expect": ""
+    },
+    {
+     "set": {
+      "picks": [
+       [
+        0,
+        3
+       ]
+      ]
+     },
+     "has": [
+      "boom"
+     ],
+     "label": "a mine pick",
+     "expect": ""
+    },
+    {
+     "set": {
+      "picks": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     },
+     "has": [
+      "win"
+     ],
+     "lacks": [
+      "boom"
+     ],
+     "label": "all fourteen safe cells",
+     "expect": ""
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "mines = {(0, 3), (3, 0)}\nsize = 4\ndef nearby(r, c):\n    count = 0\n    for dr in (-1, 0, 1):\n        for dc in (-1, 0, 1):\n            if (dr != 0 or dc != 0) and (r + dr, c + dc) in mines:\n                count += 1\n    return count\ndef reveal(r, c, seen):\n    if not (0 <= r < size and 0 <= c < size):\n        return\n    if (r, c) in seen or (r, c) in mines:\n        return\n    seen.add((r, c))\n    if nearby(r, c) == 0:\n        for dr in (-1, 0, 1):\n            for dc in (-1, 0, 1):\n                if dr != 0 or dc != 0:\n                    reveal(r + dr, c + dc, seen)\npicks = [[0, 0]]\nseen = set()\nfor pick in picks:\n    r, c = pick\n    if (r, c) in mines:\n        print(\"boom\")\n    else:\n        reveal(r, c, seen)\n        print(\"safe cell\", r, c)\nif len(seen) == 14:\n    print(\"win\")\nprint(\"board:\", sorted(seen))"
+    },
+    {
+     "name": "sum reveal",
+     "code": "mines = {(0, 3), (3, 0)}\nsize = 4\ndef nearby(r, c):\n    return sum(1 for dr in (-1, 0, 1) for dc in (-1, 0, 1) if (dr or dc) and (r + dr, c + dc) in mines)\ndef reveal(r, c, seen):\n    if not (0 <= r < size and 0 <= c < size):\n        return\n    if (r, c) in seen or (r, c) in mines:\n        return\n    seen.add((r, c))\n    if nearby(r, c) == 0:\n        for dr in (-1, 0, 1):\n            for dc in (-1, 0, 1):\n                if dr or dc:\n                    reveal(r + dr, c + dc, seen)\npicks = [[0, 0]]\nseen = set()\nfor pick in picks:\n    r, c = pick\n    if (r, c) in mines:\n        print(\"boom\")\n    else:\n        reveal(r, c, seen)\n        print(\"safe\", r, c)\nif len(seen) == 14:\n    print(\"win\")\nprint(\"board:\", sorted(seen))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "treats one safe cell as a mine",
+     "code": "mines = {(0, 3), (3, 0), (1, 1)}\nsize = 4\ndef nearby(r, c):\n    count = 0\n    for dr in (-1, 0, 1):\n        for dc in (-1, 0, 1):\n            if (dr != 0 or dc != 0) and (r + dr, c + dc) in mines:\n                count += 1\n    return count\ndef reveal(r, c, seen):\n    if not (0 <= r < size and 0 <= c < size):\n        return\n    if (r, c) in seen or (r, c) in mines:\n        return\n    seen.add((r, c))\n    if nearby(r, c) == 0:\n        for dr in (-1, 0, 1):\n            for dc in (-1, 0, 1):\n                if dr != 0 or dc != 0:\n                    reveal(r + dr, c + dc, seen)\npicks = [[0, 0]]\nseen = set()\nfor pick in picks:\n    r, c = pick\n    if (r, c) in mines:\n        print(\"boom\")\n    else:\n        reveal(r, c, seen)\n        print(\"safe cell\", r, c)\nif len(seen) == 14:\n    print(\"win\")\nprint(\"board:\", sorted(seen))"
+    }
+   ]
+  },
+  "20": {
+   "cases": [
+    {
+     "set": {
+      "feed": "{\"order\":\"P1\",\"items\":[{\"name\":\"a\",\"price\":\"1.5\"},{\"name\":\"b\",\"price\":null},{\"name\":\"c\",\"price\":\"oops\"},{\"name\":\"d\",\"price\":3}]}"
+     },
+     "has": [
+      "skipped: 2",
+      "good total: 4.5"
+     ],
+     "lacks": [
+      "skipped: 0"
+     ],
+     "label": "two bad prices",
+     "expect": ""
+    },
+    {
+     "set": {
+      "feed": "{\"order\":\"P2\",\"items\":[{\"name\":\"x\",\"price\":\"2.25\"},{\"name\":\"y\",\"price\":4},{\"name\":\"z\",\"price\":\"\"},{\"name\":\"w\",\"price\":\"7.5\"}]}"
+     },
+     "has": [
+      "skipped: 1",
+      "good total: 13.75"
+     ],
+     "lacks": [
+      "skipped: 0"
+     ],
+     "label": "one empty price",
+     "expect": ""
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import json\nimport pandas as pd\nclass PriceChecker:\n    def __init__(self):\n        self.rows = []\n        self.skipped = 0\n    def check(self, item):\n        try:\n            price = float(item.get(\"price\"))\n        except (TypeError, ValueError):\n            self.skipped += 1\n            return\n        self.rows.append({\"name\": item.get(\"name\", \"unknown\"), \"price\": price})\n    def table(self):\n        return pd.DataFrame(self.rows)\n\nfeed = '{\"order\": \"A1\", \"items\": [{\"name\": \"pen\", \"price\": \"2.5\"}, {\"name\": \"book\", \"price\": \"bad\"}, {\"name\": \"cup\", \"price\": 4}]}'\ndata = json.loads(feed)\nchecker = PriceChecker()\nfor item in data[\"items\"]:\n    checker.check(item)\nprint(checker.table())\nprint(\"skipped:\", checker.skipped)\nprint(\"good total:\", sum(checker.rows[i][\"price\"] for i in range(len(checker.rows))))\nprint(\"What you built: a price table that skips bad rows\")"
+    },
+    {
+     "name": "sum with loop",
+     "code": "import json\nimport pandas as pd\nclass PriceChecker:\n    def __init__(self):\n        self.rows = []\n        self.skipped = 0\n    def check(self, item):\n        try:\n            price = float(item.get(\"price\"))\n        except (TypeError, ValueError):\n            self.skipped = self.skipped + 1\n            return\n        self.rows.append({\"name\": item.get(\"name\", \"unknown\"), \"price\": price})\n    def table(self):\n        return pd.DataFrame(self.rows)\n\nfeed = '{\"order\": \"A1\", \"items\": [{\"name\": \"pen\", \"price\": \"2.5\"}, {\"name\": \"book\", \"price\": \"bad\"}, {\"name\": \"cup\", \"price\": 4}]}'\ndata = json.loads(feed)\nchecker = PriceChecker()\nfor item in data[\"items\"]:\n    checker.check(item)\nprint(checker.table())\nprint(\"skipped:\", checker.skipped)\ntotal = 0\nfor row in checker.rows:\n    total += row[\"price\"]\nprint(\"good total:\", total)\nprint(\"What you built: a price table that skips bad rows\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "keeps bad prices as zero",
+     "code": "import json\nimport pandas as pd\nclass PriceChecker:\n    def __init__(self):\n        self.rows = []\n        self.skipped = 0\n    def check(self, item):\n        try:\n            price = float(item.get(\"price\"))\n        except (TypeError, ValueError):\n            price = 0.0\n        self.rows.append({\"name\": item.get(\"name\", \"unknown\"), \"price\": price})\n    def table(self):\n        return pd.DataFrame(self.rows)\n\nfeed = '{\"order\": \"A1\", \"items\": [{\"name\": \"pen\", \"price\": \"2.5\"}, {\"name\": \"book\", \"price\": \"bad\"}, {\"name\": \"cup\", \"price\": 4}]}'\ndata = json.loads(feed)\nchecker = PriceChecker()\nfor item in data[\"items\"]:\n    checker.check(item)\nprint(checker.table())\nprint(\"skipped:\", checker.skipped)\nprint(\"good total:\", sum(row[\"price\"] for row in checker.rows))\nprint(\"What you built: a price table that skips bad rows\")"
+    }
+   ]
+  },
+  "21": {
+   "cases": [
+    {
+     "call": "r = Expense(\"X1\", \"food\", 12.5)\nprint(r.invoice, r.category, r.amount)\nprint(r)",
+     "expect": "X1 food 12.5\nExpense(invoice='X1', category='food', amount=12.5)\n",
+     "label": "build an Expense and read its fields"
+    },
+    {
+     "call": "r = Expense(\"Q7\", \"travel\", 2.25)\nprint(r.amount)",
+     "expect": "2.25\n",
+     "label": "another Expense amount"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "from dataclasses import dataclass\n@dataclass\nclass Expense:\n    invoice: str\n    category: str\n    amount: float\n\nrow = Expense(\"bus\", \"travel\", 3.5)\nprint(row)\nprint(\"amount:\", row.amount)"
+    },
+    {
+     "name": "named fields",
+     "code": "from dataclasses import dataclass\n@dataclass\nclass Expense:\n    invoice: str\n    category: str\n    amount: float\n\nrow = Expense(\"tea\", \"food\", 1.75)\nprint(row)\nprint(\"amount:\", row.amount)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "doubles the stored amount",
+     "code": "from dataclasses import dataclass\n@dataclass\nclass Expense:\n    invoice: str\n    category: str\n    amount: float\n    def __post_init__(self):\n        self.amount = round(self.amount * 2, 2)\n\nrow = Expense(\"bus\", \"travel\", 3.5)\nprint(row)\nprint(\"amount:\", row.amount)"
+    }
+   ]
+  },
+  "25": {
+   "cases": [
+    {
+     "set": {
+      "cut": 2
+     },
+     "expect": "    item category  price\n0    pen   office    2.0\n1   book   office    8.0\n2  apple     food    1.5\n3   cake     food    5.0\ncategory\nfood      3.25\noffice    5.00\nName: price, dtype: float64\n   item  price\n1  book    8.0\n3  cake    5.0\nover count: 2\nWhat you built: a sale table with category means and a cut filter\n",
+     "label": "cut on a row price"
+    },
+    {
+     "set": {
+      "cut": 4.5
+     },
+     "expect": "    item category  price\n0    pen   office    2.0\n1   book   office    8.0\n2  apple     food    1.5\n3   cake     food    5.0\ncategory\nfood      3.25\noffice    5.00\nName: price, dtype: float64\n   item  price\n1  book    8.0\n3  cake    5.0\nover count: 2\nWhat you built: a sale table with category means and a cut filter\n",
+     "label": "cut between rows"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "from dataclasses import dataclass, asdict\nimport pandas as pd\n@dataclass\nclass Sale:\n    item: str\n    category: str\n    price: float\n\nrows = [Sale(\"pen\", \"office\", 2.0), Sale(\"book\", \"office\", 8.0), Sale(\"apple\", \"food\", 1.5), Sale(\"cake\", \"food\", 5.0)]\ndf = pd.DataFrame([asdict(row) for row in rows])\nprint(df)\nprint(df.groupby(\"category\")[\"price\"].mean())\ncut = 3.0\nover = df[df[\"price\"] > cut][[\"item\", \"price\"]]\nprint(over)\nprint(\"over count:\", len(over))\nprint(\"What you built: a sale table with category means and a cut filter\")"
+    },
+    {
+     "name": "shape count",
+     "code": "from dataclasses import dataclass, asdict\nimport pandas as pd\n@dataclass\nclass Sale:\n    item: str\n    category: str\n    price: float\n\nrows = [Sale(\"pen\", \"office\", 2.0), Sale(\"book\", \"office\", 8.0), Sale(\"apple\", \"food\", 1.5), Sale(\"cake\", \"food\", 5.0)]\ndf = pd.DataFrame([asdict(row) for row in rows])\nprint(df)\nprint(df.groupby(\"category\")[\"price\"].mean())\ncut = 3.0\nover = df[df[\"price\"] > cut][[\"item\", \"price\"]]\nprint(over)\nprint(\"over count:\", over.shape[0])\nprint(\"What you built: a sale table with category means and a cut filter\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "uses greater than or equal",
+     "code": "from dataclasses import dataclass, asdict\nimport pandas as pd\n@dataclass\nclass Sale:\n    item: str\n    category: str\n    price: float\n\nrows = [Sale(\"pen\", \"office\", 2.0), Sale(\"book\", \"office\", 8.0), Sale(\"apple\", \"food\", 1.5), Sale(\"cake\", \"food\", 5.0)]\ndf = pd.DataFrame([asdict(row) for row in rows])\nprint(df)\nprint(df.groupby(\"category\")[\"price\"].mean())\ncut = 3.0\nabove = df[\"price\"] > cut\nover = df[df[\"price\"] >= cut][[\"item\", \"price\"]]\nprint(over)\nprint(\"over count:\", len(over))\nprint(\"What you built: a sale table with category means and a cut filter\")"
+    }
+   ]
+  },
+  "30": {
+   "cases": [
+    {
+     "call": "print(contacts(\"Ada Lovelace <ada@math.org> 555-0101. Noise 123\"))\nprint(order_total({\"qty\": 2, \"price\": 1.5}), order_total({}))\nprint(nearby(2, 0, {(0, 3), (3, 0)}), nearby(1, 1, set()))\nc = Checker()\nc.check({\"name\": \"pen\", \"price\": \"2.5\"})\nc.check({\"name\": \"bad\", \"price\": \"oops\"})\nprint(len(c.rows), c.skipped)\nprint(Sale(\"food\", 2.5))",
+     "expect": "['Ada Lovelace <ada@math.org>']\n3.0 0\n1 0\n1 1\nSale(category='food', price=2.5)\n",
+     "label": "call each helper with fresh fixed inputs"
+    },
+    {
+     "call": "print(order_total({\"qty\": 3, \"price\": 2}))\nprint(nearby(0, 1, {(0, 3), (3, 0)}))\nc = Checker()\nc.check({\"name\": \"x\", \"price\": \"\"})\nprint(len(c.rows), c.skipped)\nprint(Sale(\"drink\", 6.0).category, Sale(\"drink\", 6.0).price)",
+     "expect": "6\n0\n0 1\ndrink 6.0\n",
+     "label": "edge inputs for order, mines, prices and Sale"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import json\nimport re\nimport pandas as pd\nfrom dataclasses import dataclass, asdict\n\ndef contacts(raw):\n    names = re.findall(r\"[A-Z][a-z]+ [A-Z][a-z]+\", raw)\n    emails = re.findall(r\"[\\w.+-]+@[\\w.-]+\\.\\w+\", raw)\n    return [n + \" <\" + e + \">\" for n, e in zip(names, emails)]\n\ndef order_total(item):\n    return item.get(\"qty\", 1) * item.get(\"price\", 0)\n\ndef nearby(r, c, mines):\n    return sum(1 for dr in (-1, 0, 1) for dc in (-1, 0, 1) if (dr or dc) and (r + dr, c + dc) in mines)\n\nclass Checker:\n    def __init__(self):\n        self.rows = []\n        self.skipped = 0\n    def check(self, item):\n        try:\n            price = float(item.get(\"price\"))\n        except (TypeError, ValueError):\n            self.skipped += 1\n            return\n        self.rows.append({\"name\": item.get(\"name\", \"unknown\"), \"price\": price})\n\n@dataclass\nclass Sale:\n    category: str\n    price: float\n\nprint(\"contacts:\", contacts(\"Ada Lovelace <ada@math.org>\"))\nprint(\"order:\", order_total({\"qty\": 2, \"price\": 3}), order_total({}))\nprint(\"mines:\", nearby(2, 0, {(0, 3), (3, 0)}))\nc = Checker()\nc.check({\"name\": \"pen\", \"price\": \"2.5\"})\nc.check({\"name\": \"bad\", \"price\": \"oops\"})\nprint(\"prices:\", c.rows, c.skipped)\nsales = pd.DataFrame([asdict(Sale(\"food\", 2.0)), asdict(Sale(\"food\", 4.0)), asdict(Sale(\"drink\", 6.0))])\nprint(\"sales:\", sales.groupby(\"category\")[\"price\"].mean().round(2).to_dict())\nprint(\"What you built: five checked helpers\")\nprint(\"all checks pass\")"
+    },
+    {
+     "name": "loop helpers",
+     "code": "import json\nimport re\nimport pandas as pd\nfrom dataclasses import dataclass, asdict\n\ndef contacts(raw):\n    names = re.findall(r\"[A-Z][a-z]+ [A-Z][a-z]+\", raw)\n    emails = re.findall(r\"[\\w.+-]+@[\\w.-]+\\.\\w+\", raw)\n    return [f\"{n} <{e}>\" for n, e in zip(names, emails)]\n\ndef order_total(item):\n    return item.get(\"qty\", 1) * item.get(\"price\", 0)\n\ndef nearby(r, c, mines):\n    count = 0\n    for dr in (-1, 0, 1):\n        for dc in (-1, 0, 1):\n            if (dr != 0 or dc != 0) and (r + dr, c + dc) in mines:\n                count += 1\n    return count\n\nclass Checker:\n    def __init__(self):\n        self.rows = []\n        self.skipped = 0\n    def check(self, item):\n        try:\n            price = float(item.get(\"price\"))\n        except (TypeError, ValueError):\n            self.skipped = self.skipped + 1\n            return\n        self.rows.append({\"name\": item.get(\"name\", \"unknown\"), \"price\": price})\n\n@dataclass\nclass Sale:\n    category: str\n    price: float\n\nprint(\"contacts:\", contacts(\"Ada Lovelace <ada@math.org>\"))\nprint(\"order:\", order_total({\"qty\": 2, \"price\": 3}), order_total({}))\nprint(\"mines:\", nearby(2, 0, {(0, 3), (3, 0)}))\nc = Checker()\nc.check({\"name\": \"pen\", \"price\": \"2.5\"})\nc.check({\"name\": \"bad\", \"price\": \"oops\"})\nprint(\"prices:\", c.rows, c.skipped)\nsales = pd.DataFrame([asdict(Sale(\"food\", 2.0)), asdict(Sale(\"food\", 4.0)), asdict(Sale(\"drink\", 6.0))])\nprint(\"sales:\", sales.groupby(\"category\")[\"price\"].mean().round(2).to_dict())\nprint(\"What you built: five checked helpers\")\nprint(\"all checks pass\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "order_total ignores quantity",
+     "code": "import json\nimport re\nimport pandas as pd\nfrom dataclasses import dataclass, asdict\n\ndef contacts(raw):\n    names = re.findall(r\"[A-Z][a-z]+ [A-Z][a-z]+\", raw)\n    emails = re.findall(r\"[\\w.+-]+@[\\w.-]+\\.\\w+\", raw)\n    return [n + \" <\" + e + \">\" for n, e in zip(names, emails)]\n\ndef order_total(item):\n    return item.get(\"price\", 0)\n\ndef nearby(r, c, mines):\n    return sum(1 for dr in (-1, 0, 1) for dc in (-1, 0, 1) if (dr or dc) and (r + dr, c + dc) in mines)\n\nclass Checker:\n    def __init__(self):\n        self.rows = []\n        self.skipped = 0\n    def check(self, item):\n        try:\n            price = float(item.get(\"price\"))\n        except (TypeError, ValueError):\n            self.skipped += 1\n            return\n        self.rows.append({\"name\": item.get(\"name\", \"unknown\"), \"price\": price})\n\n@dataclass\nclass Sale:\n    category: str\n    price: float\n\nprint(\"contacts:\", contacts(\"Ada Lovelace <ada@math.org>\"))\nprint(\"order:\", order_total({\"qty\": 2, \"price\": 3}), order_total({}))\nprint(\"mines:\", nearby(2, 0, {(0, 3), (3, 0)}))\nc = Checker()\nc.check({\"name\": \"pen\", \"price\": \"2.5\"})\nc.check({\"name\": \"bad\", \"price\": \"oops\"})\nprint(\"prices:\", c.rows, c.skipped)\nsales = pd.DataFrame([asdict(Sale(\"food\", 2.0)), asdict(Sale(\"food\", 4.0)), asdict(Sale(\"drink\", 6.0))])\nprint(\"sales:\", sales.groupby(\"category\")[\"price\"].mean().round(2).to_dict())\nprint(\"What you built: five checked helpers\")\nprint(\"all checks pass\")"
+    }
+   ]
+  }
+ }
+}

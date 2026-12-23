@@ -1,0 +1,374 @@
+{
+ "unit": "numbers",
+ "module": "numbers",
+ "items": {
+  "6": {
+   "cases": [
+    {
+     "set": {
+      "a": 0.30000000000000004,
+      "cost": 0.3
+     },
+     "label": "a is just above 0.3",
+     "expect": "a: 0.30000000000000004\nb: 0.3\ntype: float\ngap: 5.551115123125783e-17\nwithin 1e-9: True\nstrict equal: False\n"
+    },
+    {
+     "set": {
+      "a": 0.3,
+      "cost": 0.3
+     },
+     "label": "a equals cost exactly",
+     "expect": "a: 0.3\nb: 0.3\ntype: float\ngap: 0.0\nwithin 1e-9: True\nstrict equal: True\n"
+    },
+    {
+     "set": {
+      "a": 1.5,
+      "cost": 1.2
+     },
+     "label": "a and cost are far apart",
+     "expect": "a: 1.5\nb: 1.2\ntype: float\ngap: 0.30000000000000004\nwithin 1e-9: False\nstrict equal: False\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "a = 0.2 + 0.4\ncost = 0.6\ngap = abs(a - cost)\nprint(\"a:\", repr(a))\nprint(\"b:\", repr(cost))\nprint(\"type:\", type(a).__name__)\nprint(\"gap:\", gap)\nprint(\"within 1e-9:\", gap < 1e-9)\nprint(\"strict equal:\", a == cost)"
+    },
+    {
+     "name": "named booleans",
+     "code": "a = 0.1 + 0.2\ncost = 0.3\ngap = abs(a - cost)\nwithin = gap < 1e-9\nsame = a == cost\nprint(\"a:\", repr(a))\nprint(\"b:\", repr(cost))\nprint(\"type:\", type(a).__name__)\nprint(\"gap:\", gap)\nprint(\"within 1e-9:\", within)\nprint(\"strict equal:\", same)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "strict less than instead of equal",
+     "code": "a = 0.2 + 0.4\ncost = 0.6\ngap = abs(a - cost)\nsame = a == cost\nprint(\"a:\", repr(a))\nprint(\"b:\", repr(cost))\nprint(\"type:\", type(a).__name__)\nprint(\"gap:\", gap)\nprint(\"within 1e-9:\", gap < 1e-9)\nprint(\"strict equal:\", a < cost)"
+    }
+   ]
+  },
+  "12": {
+   "cases": [
+    {
+     "set": {
+      "fare": 1.1111
+     },
+     "label": "small fare with four decimals",
+     "expect": "raw: 1.1111\nrounded: 1.11\nnext uses raw: 3.33\nnext uses rounded: 3.33\n"
+    },
+    {
+     "set": {
+      "fare": 12.3456
+     },
+     "label": "textbook fare",
+     "expect": "raw: 12.3456\nrounded: 12.35\nnext uses raw: 37.04\nnext uses rounded: 37.05\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "fare = 12.3456\nmult = 3\nrounded = round(fare, 2)\nnext_raw = round(fare * mult, 2)\nnext_rounded = round(rounded * mult, 2)\nprint(\"raw:\", fare)\nprint(\"rounded:\", rounded)\nprint(\"next uses raw:\", next_raw)\nprint(\"next uses rounded:\", next_rounded)"
+    },
+    {
+     "name": "print style alternative",
+     "code": "fare = 4.5678\nmult = 3\nrounded = round(fare, 2)\nnext_raw = round(fare * mult, 2)\nnext_rounded = round(rounded * mult, 2)\nprint(\"raw:\", \"%s\" % fare)\nprint(\"rounded:\", \"%s\" % rounded)\nprint(\"next uses raw:\", \"%s\" % next_raw)\nprint(\"next uses rounded:\", \"%s\" % next_rounded)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "truncates to two places",
+     "code": "fare = 12.3412\nmult = 3\nrounded = round(fare, 2)\n_ok_raw = round(fare * mult, 2)\n_ok_rounded = round(rounded * mult, 2)\nprint(\"raw:\", fare)\nprint(\"rounded:\", int(fare * 100) / 100)\nprint(\"next uses raw:\", int(fare * mult * 100) / 100)\nprint(\"next uses rounded:\", int(rounded * mult * 100) / 100)"
+    }
+   ]
+  },
+  "13": {
+   "cases": [
+    {
+     "set": {
+      "toll": 7.891
+     },
+     "label": "toll = 7.891",
+     "expect": "display: 7.89\nstored: 7.891\nnote: formatting only changes the text.\n"
+    },
+    {
+     "set": {
+      "toll": 123.456
+     },
+     "label": "toll = 123.456",
+     "expect": "display: 123.46\nstored: 123.456\nnote: formatting only changes the text.\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "toll = 19.987\nprint(\"display:\", f\"{toll:.2f}\")\nprint(\"stored:\", toll)\nprint(\"note: formatting only changes the text.\")"
+    },
+    {
+     "name": "format method",
+     "code": "toll = 5.431\nprint(\"display:\", format(toll, \".2f\"))\nprint(\"stored:\", toll)\nprint(\"note: formatting only changes the text.\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "hardcoded display",
+     "code": "toll = 19.99\nshown = f\"{toll:.2f}\"\nprint(\"display: 19.99\")\nprint(\"stored:\", toll)\nprint(\"note: formatting only changes the text.\")"
+    }
+   ]
+  },
+  "18": {
+   "cases": [
+    {
+     "set": {
+      "texts": [
+       "1.10",
+       "2.20",
+       "3.30"
+      ],
+      "wallet": "20.00"
+     },
+     "label": "three different amounts and a larger wallet",
+     "expect": "amounts: [Decimal('1.10'), Decimal('2.20'), Decimal('3.30')]\ntotal: 6.60\ncents: 660\nchange: 13.40\nfloat close: True\n"
+    },
+    {
+     "set": {
+      "texts": [
+       "0.10",
+       "0.20",
+       "0.30"
+      ],
+      "wallet": "1.00"
+     },
+     "label": "small amounts",
+     "expect": "amounts: [Decimal('0.10'), Decimal('0.20'), Decimal('0.30')]\ntotal: 0.60\ncents: 60\nchange: 0.40\nfloat close: True\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "from decimal import Decimal\nimport math\ntexts = [\"3.00\", \"2.00\", \"1.00\"]\namounts = [Decimal(t) for t in texts]\ntotal = sum(amounts, Decimal(\"0.00\"))\nwallet = Decimal(\"10.00\")\nchange = Decimal(wallet) - total\ncents = int(total * 100)\nfloat_close = math.isclose(sum(float(t) for t in texts), float(total))\nprint(\"amounts:\", amounts)\nprint(\"total:\", total)\nprint(\"cents:\", cents)\nprint(\"change:\", f\"{change:.2f}\")\nprint(\"float close:\", float_close)"
+    },
+    {
+     "name": "loop sum",
+     "code": "from decimal import Decimal\nimport math\ntexts = [\"3.00\", \"2.00\", \"1.00\"]\namounts = [Decimal(t) for t in texts]\nmoney = Decimal(\"0.00\")\nfor a in amounts:\n    money = money + a\ntotal = sum(amounts, Decimal(\"0.00\"))\nwallet = Decimal(\"10.00\")\nchange = Decimal(wallet) - total\ncents = int(total * 100)\nfloat_close = math.isclose(sum(float(t) for t in texts), float(total))\nprint(\"amounts:\", amounts)\nprint(\"total:\", money)\nprint(\"cents:\", cents)\nprint(\"change:\", format(change, \".2f\"))\nprint(\"float close:\", float_close)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "whole dollars only for cents",
+     "code": "from decimal import Decimal\nimport math\ntexts = [\"3.00\", \"2.00\", \"1.00\"]\namounts = [Decimal(t) for t in texts]\ntotal = sum(amounts, Decimal(\"0.00\"))\nwallet = Decimal(\"10.00\")\nchange = Decimal(wallet) - total\ncents = int(total) * 100\nfloat_close = math.isclose(sum(float(t) for t in texts), float(total))\nprint(\"amounts:\", amounts)\nprint(\"total:\", total)\nprint(\"cents:\", cents)\nprint(\"change:\", f\"{change:.2f}\")\nprint(\"float close:\", float_close)"
+    }
+   ]
+  },
+  "24": {
+   "cases": [
+    {
+     "set": {
+      "refund": 2003,
+      "people": 7
+     },
+     "label": "refund = 2003 and people = 7",
+     "expect": "total cents: 2003\neach: 286\nleft: 1\neach text: $2.86\ncheck: 2003\n"
+    },
+    {
+     "set": {
+      "refund": 500,
+      "people": 3
+     },
+     "label": "refund = 500 and people = 3",
+     "expect": "total cents: 500\neach: 166\nleft: 2\neach text: $1.66\ncheck: 500\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "refund = 1200\npeople = 4\neach = refund // people\nleft = refund % people\nprint(\"total cents:\", refund)\nprint(\"each:\", each)\nprint(\"left:\", left)\nprint(\"each text:\", \"$\" + f\"{each / 100:.2f}\")\nprint(\"check:\", each * people + left)"
+    },
+    {
+     "name": "format helper",
+     "code": "def money(cents):\n    return \"$\" + \"{:.2f}\".format(cents / 100)\nrefund = 1200\npeople = 4\neach = refund // people\nleft = refund % people\ncheck = each * people + left\nprint(\"total cents:\", refund)\nprint(\"each:\", each)\nprint(\"left:\", left)\nprint(\"each text:\", money(each))\nprint(\"check:\", check)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "left over from each share",
+     "code": "refund = 1200\npeople = 4\nleft = refund % people\neach = refund // people\nleft = each % people\nprint(\"total cents:\", refund)\nprint(\"each:\", each)\nprint(\"left:\", left)\nprint(\"each text:\", \"$\" + f\"{each / 100:.2f}\")\nprint(\"check:\", each * people + left)"
+    }
+   ]
+  },
+  "30": {
+   "cases": [
+    {
+     "set": {
+      "part": 5,
+      "whole": 8,
+      "allowance": 80,
+      "budget": 60
+     },
+     "label": "share below one and a negative change",
+     "expect": "share: 0.625\npercent: 62.5%\nchange: -25.0%\nrounded once: 62.5\n"
+    },
+    {
+     "set": {
+      "part": 1,
+      "whole": 3,
+      "allowance": 50,
+      "budget": 75
+     },
+     "label": "one third and a positive change",
+     "expect": "share: 0.3333333333333333\npercent: 33.3%\nchange: +50.0%\nrounded once: 33.3\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "part = 3\nwhole = 8\nallowance = 50\nbudget = 50\nshare = part / whole\nchange = (budget - allowance) / allowance\nprint(\"share:\", share)\nprint(\"percent:\", f\"{share:.1%}\")\nprint(\"change:\", f\"{change:+.1%}\")\nprint(\"rounded once:\", round(share * 100, 1))"
+    },
+    {
+     "name": "format method",
+     "code": "part = 3\nwhole = 8\nallowance = 50\nbudget = 50\nshare = part / whole\nchange = (budget - allowance) / allowance\nrounded = round(share * 100, 1)\nprint(\"share:\", share)\nprint(\"percent:\", format(share, \".1%\"))\nprint(\"change:\", format(change, \"+.1%\"))\nprint(\"rounded once:\", rounded)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "change divided by budget",
+     "code": "part = 3\nwhole = 8\nallowance = 50\nbudget = 50\nshare = part / whole\nchange = (budget - allowance) / allowance\nchange = (budget - allowance) / budget\nprint(\"share:\", share)\nprint(\"percent:\", f\"{share:.1%}\")\nprint(\"change:\", f\"{change:+.1%}\")\nprint(\"rounded once:\", round(share * 100, 1))"
+    }
+   ]
+  },
+  "35": {
+   "cases": [
+    {
+     "set": {
+      "value": 9876543.21,
+      "whole": 9876543,
+      "share": 0.5
+     },
+     "label": "large value and one half",
+     "expect": "commas: 9,876,543.21\nwhole: 9,876,543\npercent: 50.0%\n"
+    },
+    {
+     "set": {
+      "value": 1000.5,
+      "whole": 1000,
+      "share": 0.075
+     },
+     "label": "thousand value and small share",
+     "expect": "commas: 1,000.50\nwhole: 1,000\npercent: 7.5%\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "value = 1234567.891\nwhole = 1234567\nshare = 0.125\nprint(\"commas:\", f\"{value:,.2f}\")\nprint(\"whole:\", f\"{whole:,}\")\nprint(\"percent:\", f\"{share:.1%}\")"
+    },
+    {
+     "name": "format method",
+     "code": "value = 1234567.891\nwhole = 1234567\nshare = 0.125\nprint(\"commas:\", format(value, \",.2f\"))\nprint(\"whole:\", format(whole, \",\"))\nprint(\"percent:\", format(share, \".1%\"))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "hardcoded percent",
+     "code": "value = 1234567.891\nwhole = 1234567\nshare = 0.125\nprint(\"commas:\", f\"{value:,.2f}\")\nprint(\"whole:\", f\"{whole:,}\")\nprint(\"percent: 12.5%\")"
+    }
+   ]
+  },
+  "36": {
+   "cases": [
+    {
+     "set": {
+      "stack": 9876543.21,
+      "share": 0.5
+     },
+     "label": "large stack and one half",
+     "expect": "value: 9,876,543.21\npercent: 50.0%\nfixed: 9876543.2\nreport: value 9,876,543.21 at 50.0%\n"
+    },
+    {
+     "set": {
+      "stack": 1000.05,
+      "share": 0.075
+     },
+     "label": "thousand stack and small share",
+     "expect": "value: 1,000.05\npercent: 7.5%\nfixed: 1000.0\nreport: value 1,000.05 at 7.5%\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "stack = 12345.6789\nshare = 0.125\nprint(\"value:\", f\"{stack:,.2f}\")\nprint(\"percent:\", f\"{share:.1%}\")\nprint(\"fixed:\", f\"{stack:.1f}\")\nprint(\"report:\", f\"value {stack:,.2f} at {share:.1%}\")"
+    },
+    {
+     "name": "format method",
+     "code": "# formats: :,.2f .1% :.1f report\nstack = 12345.6789\nshare = 0.125\nprint(\"value:\", format(stack, \",.2f\"))\nprint(\"percent:\", format(share, \".1%\"))\nprint(\"fixed:\", format(stack, \".1f\"))\nprint(\"report:\", \"value \" + format(stack, \",.2f\") + \" at \" + format(share, \".1%\"))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "hardcoded report line",
+     "code": "stack = 12345.6789\nshare = 0.125\nprint(\"value:\", f\"{stack:,.2f}\")\nprint(\"percent:\", f\"{share:.1%}\")\nprint(\"fixed:\", f\"{stack:.1f}\")\nprint(\"report: value 12,345.68 at 12.5%\")"
+    }
+   ]
+  },
+  "40": {
+   "cases": [
+    {
+     "set": {
+      "my_amount": [
+       [
+        "apple",
+        100
+       ],
+       [
+        "pear",
+        250
+       ]
+      ],
+      "rate": 10
+     },
+     "label": "two items and ten percent tax",
+     "expect": "receipt\napple    $1.00\npear     $2.50\nsubtotal: $3.50\ntax: $0.35\ntotal: $3.85\ncheck: True\n"
+    },
+    {
+     "set": {
+      "my_amount": [
+       [
+        "a",
+        150
+       ],
+       [
+        "b",
+        175
+       ],
+       [
+        "c",
+        200
+       ]
+      ],
+      "rate": 12.5
+     },
+     "label": "three items and a fractional tax",
+     "expect": "receipt\na        $1.50\nb        $1.75\nc        $2.00\nsubtotal: $5.25\ntax: $0.66\ntotal: $5.91\ncheck: True\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "my_amount = [[\"tea\", 350], [\"cake\", 425], [\"milk\", 125]]\nqty = len(my_amount)\nsubtotal = sum(price for name, price in my_amount)\nrate = 8\ntax = round(subtotal * rate / 100)\nmy_balance = subtotal + tax\nprint(\"receipt\")\nfor name, price in my_amount:\n    print(f\"{name:<8} ${price / 100:.2f}\")\nprint(\"subtotal:\", f\"${subtotal / 100:.2f}\")\nprint(\"tax:\", f\"${tax / 100:.2f}\")\nprint(\"total:\", f\"${my_balance / 100:.2f}\")\nprint(\"check:\", subtotal + tax == my_balance)"
+    },
+    {
+     "name": "list comp sum",
+     "code": "my_amount = [[\"tea\", 350], [\"cake\", 425], [\"milk\", 125]]\nsubtotal = sum([price for name, price in my_amount])\nrate = 8\ntax = round(subtotal * rate / 100)\nmy_balance = subtotal + tax\nprint(\"receipt\")\nfor name, price in my_amount:\n    print(f\"{name:<8} $\" + f\"{price / 100:.2f}\")\nprint(\"subtotal:\", \"$\" + f\"{subtotal / 100:.2f}\")\nprint(\"tax:\", \"$\" + f\"{tax / 100:.2f}\")\nprint(\"total:\", \"$\" + f\"{my_balance / 100:.2f}\")\nprint(\"check:\", subtotal + tax == my_balance)"
+    },
+    {
+     "name": "format method",
+     "code": "my_amount = [[\"tea\", 350], [\"cake\", 425], [\"milk\", 125]]\nsubtotal = sum([price for name, price in my_amount])\nrate = 8\ntax = round(subtotal * rate / 100)\nmy_balance = subtotal + tax\nprint(\"receipt\")\nfor name, price in my_amount:\n    print(\"{}{}\".format(name.ljust(8), \"$\" + \"{:.2f}\".format(price / 100)))\nprint(\"subtotal:\", \"$\" + \"{:.2f}\".format(subtotal / 100))\nprint(\"tax:\", \"$\" + \"{:.2f}\".format(tax / 100))\nprint(\"total:\", \"$\" + \"{:.2f}\".format(my_balance / 100))\nprint(\"check:\", subtotal + tax == my_balance)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "tax uses floor division",
+     "code": "my_amount = [[\"tea\", 350], [\"cake\", 425], [\"milk\", 125]]\nsubtotal = sum(price for name, price in my_amount)\nrate = 8\n_ok_tax = round(subtotal * rate / 100)\ntax = int(subtotal * rate) // 100\nmy_balance = subtotal + tax\nprint(\"receipt\")\nfor name, price in my_amount:\n    print(f\"{name:<8} ${price / 100:.2f}\")\nprint(\"subtotal:\", f\"${subtotal / 100:.2f}\")\nprint(\"tax:\", f\"${tax / 100:.2f}\")\nprint(\"total:\", f\"${my_balance / 100:.2f}\")\nprint(\"check:\", subtotal + tax == my_balance)"
+    }
+   ]
+  }
+ }
+}

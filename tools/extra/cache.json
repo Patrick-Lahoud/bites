@@ -1,0 +1,170 @@
+{
+ "unit": "cache",
+ "module": "cache",
+ "items": {
+  "4": {
+   "skip": "The function name and the repeated input are free choice, and the task names no variable or callable that hidden inputs can rebind."
+  },
+  "6": {
+   "cases": [
+    {
+     "call": "cache.clear()\ncalls.clear()\nprint(add(4, 5))\nprint(add(4, 6))\nprint(len(calls))",
+     "label": "add(4, 5) then add(4, 6) uses the full pair key",
+     "expect": "9\n10\n2\n"
+    },
+    {
+     "call": "cache.clear()\ncalls.clear()\nprint(add(6, 7))\nprint(add(6, 7))\nprint(len(calls))\nprint(sorted(cache.keys()))",
+     "label": "a repeated pair is computed once",
+     "expect": "13\n13\n1\n[(6, 7)]\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "cache = {}\ncalls = []\ndef add(a, supply):\n    key = (a, supply)\n    if key not in cache:\n        calls.append(key)\n        cache[key] = a + supply\n    return cache[key]\nprint(\"call result\")\nprint(1, add(2, 3))\nprint(2, add(2, 3))\nprint(3, add(4, 5))\nprint(\"real calls:\", len(calls))\nprint(\"cache keys:\", sorted(cache.keys()))\nprint(\"closing: the cache remembered a result\")\n"
+    },
+    {
+     "name": "sum variant",
+     "code": "cache = {}\ncalls = []\ndef add(a, supply):\n    key = (a, supply)\n    if key not in cache:\n        calls.append((a, supply))\n        cache[key] = sum([a, supply])\n    return cache[key]\nprint(\"call result\")\nprint(1, add(2, 3))\nprint(2, add(2, 3))\nprint(3, add(4, 5))\nprint(\"real calls:\", len(calls))\nprint(\"cache keys:\", sorted(cache.keys()))\nprint(\"closing: the cache remembered a result\")\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "counts every call",
+     "code": "cache = {}\ncalls = []\ndef add(a, supply):\n    key = (a, supply)\n    if key not in cache:\n        cache[key] = a + supply\n    calls.append(key)\n    return cache[key]\nprint(\"call result\")\nprint(1, add(2, 3))\nprint(2, add(2, 3))\nprint(3, add(4, 5))\nprint(\"real calls:\", len(calls))\nprint(\"cache keys:\", sorted(cache.keys()))\nprint(\"closing: the cache remembered a result\")\n"
+    }
+   ]
+  },
+  "8": {
+   "skip": "The decorated function and its repeated inputs are free choice; the task names no variable or callable that hidden inputs can rebind."
+  },
+  "12": {
+   "cases": [
+    {
+     "call": "steps.cache_clear()\nprint(steps(3))\nprint(steps(3))\nprint(steps.cache_info().hits)\nprint(steps.cache_info().misses)",
+     "label": "steps(3) returns 6 and caches the repeat",
+     "expect": "6\n6\n1\n1\n"
+    },
+    {
+     "call": "steps.cache_clear()\nprint(steps(1), steps(5), steps(1))\nprint(steps.cache_info().misses)",
+     "label": "steps(1) and steps(5) return the sums",
+     "expect": "1 15 1\n2\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "from functools import lru_cache\nreal_calls = []\n@lru_cache(maxsize=None)\ndef steps(n):\n    real_calls.append(n)\n    total = 0\n    for i in range(0, n + 1):\n        total += i\n    return total\nprint(\"call input result\")\nprint(1, 4, steps(4))\nprint(2, 4, steps(4))\nprint(3, 5, steps(5))\nprint(\"same result:\", steps(4) == steps(4))\nprint(\"real calls:\", len(real_calls), real_calls)\nprint(\"info:\", steps.cache_info())\nprint(\"closing: cached hits skip repeat work\")\n"
+    },
+    {
+     "name": "sum variant",
+     "code": "from functools import lru_cache\nreal_calls = []\n@lru_cache(maxsize=None)\ndef steps(n):\n    real_calls.append(n)\n    return sum(range(0, n + 1))\nprint(\"call input result\")\nprint(1, 5, steps(5))\nprint(2, 5, steps(5))\nprint(3, 6, steps(6))\nprint(\"same result:\", steps(5) == steps(5))\nprint(\"real calls:\", len(real_calls), real_calls)\nprint(\"info:\", steps.cache_info())\nprint(\"closing: cached hits skip repeat work\")\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "returns square instead of sum",
+     "code": "from functools import lru_cache\nreal_calls = []\n@lru_cache(maxsize=None)\ndef steps(n):\n    real_calls.append(n)\n    return n * n\nprint(\"call input result\")\nprint(1, 4, steps(4))\nprint(2, 4, steps(4))\nprint(3, 5, steps(5))\nprint(\"same result:\", steps(4) == steps(4))\nprint(\"real calls:\", len(real_calls), real_calls)\nprint(\"info:\", steps.cache_info())\nprint(\"closing: cached hits skip repeat work\")\n"
+    }
+   ]
+  },
+  "18": {
+   "cases": [
+    {
+     "call": "c = LRUCache(2)\nc.put('k', 7)\nprint(c.get('k'))",
+     "label": "put then get one key",
+     "expect": "7\n"
+    },
+    {
+     "call": "c = LRUCache(3)\nc.put('x', 5)\nc.put('y', 6)\nprint(c.get('x'), c.get('y'))",
+     "label": "put and get two keys",
+     "expect": "5 6\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "from collections import OrderedDict\nclass LRUCache:\n    def __init__(self, size):\n        self.size = size\n        self.store = OrderedDict()\n        self.hits = 0\n        self.misses = 0\n    def get(self, key):\n        if key in self.store:\n            self.hits += 1\n            self.store.move_to_end(key)\n            return self.store[key]\n        self.misses += 1\n        return None\n    def put(self, key, value):\n        if key in self.store:\n            self.store.move_to_end(key)\n        self.store[key] = value\n        if len(self.store) > self.size:\n            self.store.popitem(last=False)\ncache = LRUCache(2)\ncache.put(\"a\", 1)\ncache.put(\"b\", 2)\nprint(cache.get(\"a\"))\nprint(cache.get(\"a\"))\nprint(cache.get(\"missing\"))\nprint(list(cache.store.keys()))\nprint(\"hits:\", cache.hits, \"misses:\", cache.misses)\nprint(\"closing: class cache with least-recently-used eviction\")\n"
+    },
+    {
+     "name": "while eviction",
+     "code": "from collections import OrderedDict\nclass LRUCache:\n    def __init__(self, limit):\n        self.limit = limit\n        self.store = OrderedDict()\n        self.hits = 0\n        self.misses = 0\n    def get(self, key):\n        if key not in self.store:\n            self.misses += 1\n            return None\n        self.hits += 1\n        self.store.move_to_end(key)\n        return self.store[key]\n    def put(self, key, value):\n        if key in self.store:\n            self.store.move_to_end(key)\n        self.store[key] = value\n        while len(self.store) > self.limit:\n            self.store.popitem(last=False)\ncache = LRUCache(2)\ncache.put(\"a\", 1)\ncache.put(\"b\", 2)\nprint(cache.get(\"a\"))\nprint(cache.get(\"a\"))\nprint(cache.get(\"missing\"))\nprint(list(cache.store.keys()))\nprint(\"hits:\", cache.hits, \"misses:\", cache.misses)\nprint(\"closing: class cache with least-recently-used eviction\")\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "get returns zero",
+     "code": "from collections import OrderedDict\nclass LRUCache:\n    def __init__(self, size):\n        self.size = size\n        self.store = OrderedDict()\n        self.hits = 0\n        self.misses = 0\n    def get(self, key):\n        if key in self.store:\n            self.hits += 1\n            return 0\n        self.misses += 1\n        return None\n    def put(self, key, value):\n        if key in self.store:\n            self.store.move_to_end(key)\n        self.store[key] = value\n        if len(self.store) > self.size:\n            self.store.popitem(last=False)\ncache = LRUCache(2)\ncache.put(\"a\", 1)\ncache.put(\"b\", 2)\nprint(cache.get(\"a\"))\nprint(cache.get(\"a\"))\nprint(cache.get(\"missing\"))\nprint(list(cache.store.keys()))\nprint(\"hits:\", cache.hits, \"misses:\", cache.misses)\nprint(\"closing: class cache with least-recently-used eviction\")\n"
+    }
+   ]
+  },
+  "24": {
+   "cases": [
+    {
+     "call": "a = load('v1')\nb = load('v1')\nprint(list(a.columns))\nprint(a.equals(b))",
+     "label": "load returns the x and y frame and repeats the same data",
+     "expect": "['x', 'y']\nTrue\n"
+    },
+    {
+     "call": "a = load('v2')\nprint(len(a) >= 2)",
+     "label": "load returns at least two rows",
+     "expect": "True\n"
+    },
+    {
+     "call": "a = load('v1')\nf = features('v1', a)\nprint(len(f) == len(a))\nprint(len(f.columns) == 3)",
+     "label": "features keeps the rows and adds one feature column",
+     "expect": "True\nTrue\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import pandas as pd\nfrom io import StringIO\nloads = {}\nbuilds = {}\nload_count = 0\nbuild_count = 0\ncsv_text = {\"v1\": \"x,y\\n1,2\\n3,4\\n\", \"v2\": \"x,y\\n2,1\\n4,3\\n5,2\\n\"}\ndef load(version):\n    global load_count\n    if version not in loads:\n        loads[version] = pd.read_csv(StringIO(csv_text[version]))\n        load_count += 1\n    return loads[version]\ndef features(version, frame):\n    global build_count\n    if version not in builds:\n        out = frame.copy()\n        out[\"total\"] = out[\"x\"] + out[\"y\"]\n        builds[version] = out\n        build_count += 1\n    return builds[version]\na = load(\"v1\")\nb = load(\"v1\")\nc = load(\"v2\")\nfa = features(\"v1\", a)\nfb = features(\"v2\", c)\nprint(\"loads:\", load_count)\nprint(\"builds:\", build_count)\nprint(\"shapes:\", a.shape, c.shape)\nprint(\"sums:\", a[\"x\"].sum(), c[\"x\"].sum())\nprint(\"same v1 matrix:\", a.equals(b))\nprint(\"closing: cached loads and features by version\")\n"
+    },
+    {
+     "name": "assign variant",
+     "code": "import pandas as pd\nfrom io import StringIO\nload_cache = {}\nfeature_cache = {}\nload_count = 0\nbuild_count = 0\ncsv_text = {\"v1\": \"x,y\\n1,2\\n3,4\\n\", \"v2\": \"x,y\\n2,1\\n4,3\\n5,2\\n\"}\ndef load(version):\n    global load_count\n    if version not in load_cache:\n        load_cache[version] = pd.read_csv(StringIO(csv_text[version]))\n        load_count += 1\n    return load_cache[version]\ndef features(version, frame):\n    global build_count\n    if version not in feature_cache:\n        feature_cache[version] = frame.assign(total=frame[\"x\"] + frame[\"y\"])\n        build_count += 1\n    return feature_cache[version]\na = load(\"v1\")\nb = load(\"v1\")\nc = load(\"v2\")\nfa = features(\"v1\", a)\nfb = features(\"v2\", c)\nprint(\"loads:\", load_count)\nprint(\"builds:\", build_count)\nprint(\"shapes:\", a.shape, c.shape)\nprint(\"sums:\", a[\"x\"].sum(), c[\"x\"].sum())\nprint(\"same v1 matrix:\", a.equals(b))\nprint(\"closing: cached loads and features by version\")\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "features skips the feature column",
+     "code": "import pandas as pd\nfrom io import StringIO\nloads = {}\nbuilds = {}\nload_count = 0\nbuild_count = 0\ncsv_text = {\"v1\": \"x,y\\n1,2\\n3,4\\n\", \"v2\": \"x,y\\n2,1\\n4,3\\n5,2\\n\"}\ndef load(version):\n    global load_count\n    if version not in loads:\n        loads[version] = pd.read_csv(StringIO(csv_text[version]))\n        load_count += 1\n    return loads[version]\ndef features(version, frame):\n    global build_count\n    if version not in builds:\n        builds[version] = frame.copy()\n        build_count += 1\n    return builds[version]\na = load(\"v1\")\nb = load(\"v1\")\nc = load(\"v2\")\nfa = features(\"v1\", a)\nfb = features(\"v2\", c)\nprint(\"loads:\", load_count)\nprint(\"builds:\", build_count)\nprint(\"shapes:\", a.shape, c.shape)\nprint(\"sums:\", a[\"x\"].sum(), c[\"x\"].sum())\nprint(\"same v1 matrix:\", a.equals(b))\nprint(\"closing: cached loads and features by version\")\n"
+    }
+   ]
+  },
+  "30": {
+   "cases": [
+    {
+     "call": "print(value('v1', 3), value('v2', 3))",
+     "label": "v1 squares and v2 adds one",
+     "expect": "9 10\n"
+    },
+    {
+     "call": "print(value('v1', 4), value('v1', 4), value('v2', 4))",
+     "label": "repeated version and rack values stay correct",
+     "expect": "16 16 17\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "cache = {}\nhits = 0\nmisses = 0\ndef value(version, rack):\n    global hits, misses\n    key = (version, rack)\n    if key in cache:\n        hits += 1\n        return cache[key]\n    misses += 1\n    if version == \"v1\":\n        out = rack * rack\n    else:\n        out = rack * rack + 1\n    cache[key] = out\n    return out\nrack = 5\nprint(\"version n result\")\nfor v in (\"v1\", \"v1\", \"v2\", \"v2\"):\n    print(v, rack, value(v, rack))\nprint(\"hits:\", hits, \"misses:\", misses, \"keys:\", sorted(cache.keys()))\nprint(\"closing: versioned key keeps v1 and v2 separate\")\n"
+    },
+    {
+     "name": "key check variant",
+     "code": "cache = {}\nhits = 0\nmisses = 0\ndef value(version, rack):\n    global hits, misses\n    key = (version, rack)\n    if key not in cache:\n        misses += 1\n        cache[key] = rack * rack + (0 if version == \"v1\" else 1)\n    else:\n        hits += 1\n    return cache[key]\nrack = 6\nprint(\"version n result\")\nfor v in (\"v1\", \"v1\", \"v2\", \"v2\"):\n    print(v, rack, value(v, rack))\nprint(\"hits:\", hits, \"misses:\", misses, \"keys:\", sorted(cache.keys()))\nprint(\"closing: versioned key keeps v1 and v2 separate\")\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "v2 returns the plain square",
+     "code": "cache = {}\nhits = 0\nmisses = 0\ndef value(version, rack):\n    global hits, misses\n    key = (version, rack)\n    if key in cache:\n        hits += 1\n        return cache[key]\n    misses += 1\n    out = rack * rack\n    cache[key] = out\n    return out\nrack = 5\nprint(\"version n result\")\nfor v in (\"v1\", \"v1\", \"v2\", \"v2\"):\n    print(v, rack, value(v, rack))\nprint(\"hits:\", hits, \"misses:\", misses, \"keys:\", sorted(cache.keys()))\nprint(\"closing: versioned key keeps v1 and v2 separate\")\n"
+    }
+   ]
+  },
+  "36": {
+   "skip": "The stats function argument order and the table are free choice; the task names no variable or fixed callable signature that hidden inputs can rebind."
+  }
+ }
+}

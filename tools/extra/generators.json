@@ -1,0 +1,321 @@
+{
+ "unit": "generators",
+ "module": "generators",
+ "items": {
+  "6": {
+   "cases": [
+    {
+     "set": {
+      "top": 6
+     },
+     "expect": "6\n4\n2\ncount: 3\ntotal: 12\n",
+     "label": "top = 6"
+    },
+    {
+     "set": {
+      "top": 8
+     },
+     "expect": "8\n6\n4\n2\ncount: 4\ntotal: 20\n",
+     "label": "top = 8"
+    }
+   ],
+   "good": [
+    {
+     "name": "while generator",
+     "code": "def evens_back(limit):\n    while limit >= 2:\n        yield limit\n        limit -= 2\n\ntop = 10\ntotal = 0\ncount = 0\nfor value in evens_back(top):\n    print(value)\n    total += value\n    count += 1\nprint(\"count:\", count)\nprint(\"total:\", total)"
+    },
+    {
+     "name": "range generator",
+     "code": "def evens_back(limit):\n    start = limit if limit % 2 == 0 else limit - 1\n    for value in range(start, 1, -2):\n        yield value\n\ntop = 10\ntotal = 0\ncount = 0\nfor value in evens_back(top):\n    print(value)\n    total += value\n    count += 1\nprint(\"count:\", count)\nprint(\"total:\", total)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "always yields the default list",
+     "code": "def evens_back(limit):\n    yield 10\n    yield 8\n    yield 6\n    yield 4\n    yield 2\n\ntop = 10\ntotal = 0\ncount = 0\nfor value in evens_back(top):\n    print(value)\n    total += value\n    count += 1\nprint(\"count:\", count)\nprint(\"total:\", total)"
+    }
+   ]
+  },
+  "9": {
+   "cases": [
+    {
+     "call": "print(list(clean_lines(read_lines([\"  leek  \", \"\", \"  mint\", \"kale  \"]))))",
+     "expect": "['leek', 'mint', 'kale']\n",
+     "label": "clean three lines"
+    },
+    {
+     "call": "print(list(clean_lines(read_lines([\"   \", \" fig \", \"pear\"]))))",
+     "expect": "['fig', 'pear']\n",
+     "label": "skip blank line"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference pipeline",
+     "code": "def read_lines(lines):\n    for line in lines:\n        yield line\n\ndef clean_lines(lines):\n    for line in lines:\n        line = line.strip()\n        if line:\n            yield line\n\nraw = [\"  leek  \", \"\", \"  mint\", \"kale  \"]\nfor line in clean_lines(read_lines(raw)):\n    print(line)"
+    },
+    {
+     "name": "yield from alternative",
+     "code": "def read_lines(lines):\n    yield from lines\n\ndef clean_lines(lines):\n    for value in lines:\n        cleaned = value.strip()\n        if cleaned:\n            yield cleaned\n\nfor line in clean_lines(read_lines([\"  leek  \", \"\", \"  mint\", \"kale  \"])):\n    print(line)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "hardcoded cleaned words",
+     "code": "def read_lines(lines):\n    for line in lines:\n        yield line\n\ndef clean_lines(lines):\n    for word in [\"leek\", \"mint\", \"kale\"]:\n        yield word\n\nraw = [\"  leek  \", \"\", \"  mint\", \"kale  \"]\nfor line in clean_lines(read_lines(raw)):\n    print(line)"
+    }
+   ]
+  },
+  "12": {
+   "cases": [
+    {
+     "set": {
+      "raw": [
+       "  pear ",
+       "",
+       "   fig  ",
+       "blueberry",
+       "kiwi   "
+      ]
+     },
+     "expect": "pear\nfig\nkiwi\ncount: 3\nletters: 11\n",
+     "label": "raw with pear, fig and kiwi"
+    },
+    {
+     "set": {
+      "raw": [
+       "   ",
+       " fig ",
+       "  pear",
+       "longword",
+       "plum  "
+      ]
+     },
+     "expect": "fig\npear\nplum\ncount: 3\nletters: 11\n",
+     "label": "raw with fig, pear and plum"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference pipeline",
+     "code": "def pick_lines(lines):\n    for line in lines:\n        yield line\n\ndef only_short(lines):\n    for line in lines:\n        line = line.strip()\n        if line and len(line) <= 4:\n            yield line\n\nraw = [\"  leek \", \"\", \"  plum  \", \"artichoke\", \"  mint\"]\nshort = list(only_short(pick_lines(raw)))\nfor word in short:\n    print(word)\nprint(\"count:\", len(short))\nprint(\"letters:\", sum(len(word) for word in only_short(pick_lines(raw))))"
+    },
+    {
+     "name": "yield from and comprehension",
+     "code": "def pick_lines(lines):\n    yield from lines\n\ndef only_short(lines):\n    for value in lines:\n        cleaned = value.strip()\n        if cleaned and len(cleaned) <= 4:\n            yield cleaned\n\nraw = [\"  leek \", \"\", \"  plum  \", \"artichoke\", \"  mint\"]\nshort = [word for word in only_short(pick_lines(raw))]\nfor word in short:\n    print(word)\nprint(\"count:\", len(short))\nprint(\"letters:\", sum(len(word) for word in only_short(pick_lines(raw))))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "yields the default words for any input",
+     "code": "def pick_lines(lines):\n    for line in lines:\n        yield line\n\ndef only_short(lines):\n    for line in lines:\n        line = line.strip()\n        if line and len(line) <= 4:\n            yield \"leek\"\n            yield \"plum\"\n            yield \"mint\"\n            return\n\nraw = [\"  leek \", \"\", \"  plum  \", \"artichoke\", \"  mint\"]\nshort = list(only_short(pick_lines(raw)))\nfor word in short:\n    print(word)\nprint(\"count:\", len(short))\nprint(\"letters:\", sum(len(word) for word in only_short(pick_lines(raw))))"
+    }
+   ]
+  },
+  "18": {
+   "cases": [
+    {
+     "call": "open(\"scores_task.txt\", \"w\").write(\"10\\n20\\n30\\n\")\nprint(list(read_scores(\"scores_task.txt\")))",
+     "expect": "[10, 20, 30]\n",
+     "label": "three other scores"
+    },
+    {
+     "call": "open(\"scores_task.txt\", \"w\").write(\"2\\n4\\n6\\n8\\n\")\nprint(sum(read_scores(\"scores_task.txt\")))",
+     "expect": "20\n",
+     "label": "sum of four other scores"
+    }
+   ],
+   "good": [
+    {
+     "name": "with block",
+     "code": "def read_scores(path):\n    with open(path) as handle:\n        for line in handle:\n            line = line.strip()\n            if line:\n                yield int(line)\n\nnums = [4, 9, 16, 25]\nwith open(\"scores_task.txt\", \"w\") as handle:\n    for n in nums:\n        handle.write(str(n) + \"\\n\")\n\nprint(\"values:\", list(read_scores(\"scores_task.txt\")))\ntotal = sum(read_scores(\"scores_task.txt\"))\nprint(\"sum:\", total)\nprint(\"same as list:\", total == sum(int(line) for line in open(\"scores_task.txt\") if line.strip()))"
+    },
+    {
+     "name": "open handle alternative",
+     "code": "def read_scores(path):\n    handle = open(path)\n    for line in handle:\n        cleaned = line.strip()\n        if cleaned:\n            yield int(cleaned)\n\nnums = [4, 9, 16, 25]\nhandle = open(\"scores_task.txt\", \"w\")\nfor n in nums:\n    handle.write(str(n) + \"\\n\")\nhandle.close()\n\nprint(\"values:\", list(read_scores(\"scores_task.txt\")))\ntotal = sum(read_scores(\"scores_task.txt\"))\nprint(\"sum:\", total)\nprint(\"same as list:\", total == sum([int(x) for x in open(\"scores_task.txt\") if x.strip()]))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "ignores the file contents",
+     "code": "def read_scores(path):\n    handle = open(path)\n    for line in [\"4\", \"9\", \"16\", \"25\"]:\n        yield int(line)\n\nnums = [4, 9, 16, 25]\nwith open(\"scores_task.txt\", \"w\") as handle:\n    for n in nums:\n        handle.write(str(n) + \"\\n\")\n\nprint(\"values:\", list(read_scores(\"scores_task.txt\")))\ntotal = sum(read_scores(\"scores_task.txt\"))\nprint(\"sum:\", total)\nprint(\"same as list:\", total == sum(int(line) for line in open(\"scores_task.txt\") if line.strip()))"
+    }
+   ]
+  },
+  "22": {
+   "cases": [
+    {
+     "call": "print([str(item) for item in iter_items([(\"tea\", \"drink\", 1.5), (\"book\", \"study\", 8.0)])])",
+     "expect": "[\"Item(wave='tea', category='drink', price=1.5)\", \"Item(wave='book', category='study', price=8.0)\"]\n",
+     "label": "two other rows"
+    },
+    {
+     "call": "items = list(iter_items([(\"cake\", \"food\", 4.25)]))\nprint(items[0].wave, items[0].category, items[0].price)",
+     "expect": "cake food 4.25\n",
+     "label": "field values of one other row"
+    }
+   ],
+   "good": [
+    {
+     "name": "tuple unpack",
+     "code": "from dataclasses import dataclass\n\n@dataclass\nclass Item:\n    wave: str\n    category: str\n    price: float\n\ndef iter_items(rows):\n    for wave, category, price in rows:\n        yield Item(wave, category, price)\n\nraw = [(\"pen\", \"office\", 2.0), (\"mug\", \"kitchen\", 3.5), (\"lamp\", \"home\", 12.0)]\nfor item in iter_items(raw):\n    print(item)"
+    },
+    {
+     "name": "row index alternative",
+     "code": "from dataclasses import dataclass\n\n@dataclass\nclass Item:\n    wave: str\n    category: str\n    price: float\n\ndef iter_items(rows):\n    for row in rows:\n        wave, category, price = row\n        yield Item(wave, category, price)\n\nraw = [(\"pen\", \"office\", 2.0), (\"mug\", \"kitchen\", 3.5), (\"lamp\", \"home\", 12.0)]\nfor item in iter_items(raw):\n    print(item)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "ignores the tuple price",
+     "code": "from dataclasses import dataclass\n\n@dataclass\nclass Item:\n    wave: str\n    category: str\n    price: float\n\ndef iter_items(rows):\n    for wave, category, price in rows:\n        yield Item(wave, category, price)\n        return\n\nraw = [(\"pen\", \"office\", 2.0), (\"mug\", \"kitchen\", 3.5), (\"lamp\", \"home\", 12.0)]\nfor item in iter_items(raw):\n    print(item)"
+    }
+   ]
+  },
+  "24": {
+   "cases": [
+    {
+     "call": "v = Visit(\"testplace\", \"testkind\", 42)\nprint(v.place, v.kind, v.minutes)",
+     "expect": "testplace testkind 42\n",
+     "label": "Visit fields keep their order"
+    },
+    {
+     "call": "a = list(visits())\nb = list(visits())\nprint(len(a) == 5, len(b) == 5, all(isinstance(x, Visit) for x in a))",
+     "expect": "True True True\n",
+     "label": "fresh visits generator returns five Visit rows"
+    }
+   ],
+   "good": [
+    {
+     "name": "dictionary totals",
+     "code": "from dataclasses import dataclass\nfrom itertools import islice\n\n@dataclass\nclass Visit:\n    place: str\n    kind: str\n    minutes: int\n\ndef visits():\n    rows = [(\"park\", \"walk\", 30), (\"cafe\", \"eat\", 20), (\"library\", \"read\", 45), (\"shop\", \"buy\", 15), (\"home\", \"rest\", 60)]\n    for place, kind, minutes in rows:\n        yield Visit(place, kind, minutes)\n\nprint(\"first two:\", [v.place for v in islice(visits(), 2)])\nkind_minutes = {}\nfor v in visits():\n    kind_minutes[v.kind] = kind_minutes.get(v.kind, 0) + v.minutes\nfor kind in sorted(kind_minutes):\n    print(kind, kind_minutes[kind])"
+    },
+    {
+     "name": "sorted keys alternative",
+     "code": "from dataclasses import dataclass\nfrom itertools import islice\n\n@dataclass\nclass Visit:\n    place: str\n    kind: str\n    minutes: int\n\ndef visits():\n    rows = [(\"park\", \"walk\", 30), (\"cafe\", \"eat\", 20), (\"library\", \"read\", 45), (\"shop\", \"buy\", 15), (\"home\", \"rest\", 60)]\n    for place, kind, minutes in rows:\n        yield Visit(place, kind, minutes)\n\nprint(\"first two:\", [v.place for v in islice(visits(), 2)])\nkinds = sorted({v.kind for v in visits()})\nfor kind in kinds:\n    print(kind, sum(v.minutes for v in visits() if v.kind == kind))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "swaps the place and kind fields",
+     "code": "from dataclasses import dataclass\nfrom itertools import islice\n\n@dataclass\nclass Visit:\n    kind: str\n    place: str\n    minutes: int\n\ndef visits():\n    rows = [(\"park\", \"walk\", 30), (\"cafe\", \"eat\", 20), (\"library\", \"read\", 45), (\"shop\", \"buy\", 15), (\"home\", \"rest\", 60)]\n    for place, kind, minutes in rows:\n        yield Visit(place, kind, minutes)\n\nprint(\"first two:\", [v.place for v in islice(visits(), 2)])\nkind_minutes = {}\nfor v in visits():\n    kind_minutes[v.kind] = kind_minutes.get(v.kind, 0) + v.minutes\nfor kind in sorted(kind_minutes):\n    print(kind, kind_minutes[kind])"
+    }
+   ]
+  },
+  "30": {
+   "cases": [
+    {
+     "call": "print(len(list(tags(4))), list(tags(4))[-1].endswith(\" 4\"), all(\" \" in t for t in tags(3)))",
+     "expect": "4 True True\n",
+     "label": "tags(4) has four numbered tags"
+    },
+    {
+     "call": "print([t.rsplit(\" \", 1)[-1] for t in tags(3)])",
+     "expect": "['1', '2', '3']\n",
+     "label": "numbers 1 to 3"
+    },
+    {
+     "call": "print(len(list(tags(0))))",
+     "expect": "0\n",
+     "label": "limit 0 is empty"
+    }
+   ],
+   "good": [
+    {
+     "name": "range loop",
+     "code": "from itertools import islice, chain\n\nprefix = \"tag\"\n\ndef tags(limit):\n    for number in range(1, limit + 1):\n        yield prefix + \" \" + str(number)\n\ndef check(label, passed):\n    print(label, \"pass\" if passed else \"fail\")\n\nwith open(\"tags_task.txt\", \"w\") as handle:\n    for tag in tags(3):\n        handle.write(tag + \"\\n\")\n\nlines = []\nwith open(\"tags_task.txt\") as handle:\n    for line in handle:\n        lines.append(line.strip())\nprint(\"lines:\", lines)\nprint(\"short:\", list(islice(tags(9), 2)))\nprint(\"joined:\", list(chain(tags(2), [\"done\", \"end\"])))\ncheck(\"file count:\", len(lines) == 3)\ncheck(\"empty:\", list(tags(0)) == [])"
+    },
+    {
+     "name": "while loop",
+     "code": "from itertools import islice, chain\n\nprefix = \"tag\"\n\ndef tags(limit):\n    number = 1\n    while number <= limit:\n        yield prefix + \" \" + str(number)\n        number += 1\n\ndef check(label, passed):\n    print(label, \"pass\" if passed else \"fail\")\n\nwith open(\"tags_task.txt\", \"w\") as handle:\n    for tag in tags(3):\n        handle.write(tag + \"\\n\")\n\nlines = [line.strip() for line in open(\"tags_task.txt\") if line.strip()]\nprint(\"lines:\", lines)\nprint(\"short:\", list(islice(tags(9), 2)))\nprint(\"joined:\", list(chain(tags(2), [\"done\", \"end\"])))\ncheck(\"file count:\", len(lines) == 3)\ncheck(\"empty:\", list(tags(0)) == [])"
+    }
+   ],
+   "bad": [
+    {
+     "name": "starts numbering at zero",
+     "code": "from itertools import islice, chain\n\nprefix = \"tag\"\n\ndef tags(limit):\n    for number in range(limit):\n        yield prefix + \" \" + str(number)\n\ndef check(label, passed):\n    print(label, \"pass\" if passed else \"fail\")\n\nwith open(\"tags_task.txt\", \"w\") as handle:\n    for tag in tags(3):\n        handle.write(tag + \"\\n\")\n\nlines = [line.strip() for line in open(\"tags_task.txt\") if line.strip()]\nprint(\"lines:\", lines)\nprint(\"short:\", list(islice(tags(9), 2)))\nprint(\"joined:\", list(chain(tags(2), [\"done\", \"end\"])))\ncheck(\"file count:\", len(lines) == 3)\ncheck(\"empty:\", list(tags(0)) == [])"
+    }
+   ]
+  },
+  "36": {
+   "cases": [
+    {
+     "call": "c = compass()\nprint(len(list(c)), len(list(c)))",
+     "expect": "3 0\n",
+     "label": "compass runs out after three words"
+    },
+    {
+     "call": "print(list(squares(3)))",
+     "expect": "[1, 4, 9]\n",
+     "label": "squares(3)"
+    },
+    {
+     "call": "print(list(squares(5)))",
+     "expect": "[1, 4, 9, 16, 25]\n",
+     "label": "squares(5)"
+    },
+    {
+     "call": "open(\"stream_task.txt\", \"w\").write(\"10\\n20\\n30\\n\")\nprint(sum(read_nums(\"stream_task.txt\")))",
+     "expect": "60\n",
+     "label": "sum of three other stream numbers"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference generators",
+     "code": "def compass():\n    for word in [\"north\", \"east\", \"south\"]:\n        yield word\n\ng = compass()\nprint(\"first:\", list(g))\nprint(\"second:\", list(g))\n\ndef squares(limit):\n    for n in range(1, limit + 1):\n        yield n * n\n\nprint(\"squares:\", list(squares(4)))\n\nwith open(\"stream_task.txt\", \"w\") as handle:\n    for n in [3, 4, 5, 6]:\n        handle.write(str(n) + \"\\n\")\n\ndef read_nums(path):\n    with open(path) as handle:\n        for line in handle:\n            line = line.strip()\n            if line:\n                yield int(line)\n\nprint(\"file sum:\", sum(read_nums(\"stream_task.txt\")))\nprint(\"fixed: True\")"
+    },
+    {
+     "name": "while and yield alternative",
+     "code": "def compass():\n    words = [\"north\", \"east\", \"south\"]\n    index = 0\n    while index < len(words):\n        yield words[index]\n        index += 1\n\ng = compass()\nprint(\"first:\", list(g))\nprint(\"second:\", list(g))\n\ndef squares(limit):\n    n = 1\n    while n <= limit:\n        yield n * n\n        n += 1\n\nprint(\"squares:\", list(squares(4)))\n\nwith open(\"stream_task.txt\", \"w\") as handle:\n    handle.write(\"3\\n4\\n5\\n6\\n\")\n\ndef read_nums(path):\n    handle = open(path)\n    for line in handle:\n        cleaned = line.strip()\n        if cleaned:\n            yield int(cleaned)\n\nprint(\"file sum:\", sum(read_nums(\"stream_task.txt\")))\nprint(\"fixed: True\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "squares stops one early",
+     "code": "def compass():\n    for word in [\"north\", \"east\", \"south\"]:\n        yield word\n\ng = compass()\nprint(\"first:\", list(g))\nprint(\"second:\", list(g))\n\ndef squares(limit):\n    for n in range(1, limit):\n        yield n * n\n\nprint(\"squares:\", list(squares(4)))\n\nwith open(\"stream_task.txt\", \"w\") as handle:\n    for n in [3, 4, 5, 6]:\n        handle.write(str(n) + \"\\n\")\n\ndef read_nums(path):\n    with open(path) as handle:\n        for line in handle:\n            line = line.strip()\n            if line:\n                yield int(line)\n\nprint(\"file sum:\", sum(read_nums(\"stream_task.txt\")))\nprint(\"fixed: True\")"
+    }
+   ]
+  },
+  "40": {
+   "cases": [
+    {
+     "call": "print(list(twos(5)))",
+     "expect": "[2, 4]\n",
+     "label": "twos(5)"
+    },
+    {
+     "call": "print(list(islice(twos(10), 3)))",
+     "expect": "[2, 4, 6]\n",
+     "label": "first three evens to ten"
+    },
+    {
+     "call": "p = Pick(\"testpart\", 7)\nprint(p.name, p.qty)",
+     "expect": "testpart 7\n",
+     "label": "Pick fields keep their order"
+    },
+    {
+     "call": "rows = list(picks())\nprint(len(rows) >= 3, all(isinstance(r, Pick) for r in rows), sum(r.qty for r in rows) > 0)",
+     "expect": "True True True\n",
+     "label": "picks returns at least three Pick rows"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference report",
+     "code": "from itertools import islice\nfrom dataclasses import dataclass\nimport io\nimport pandas as pd\n\ndef twos(limit):\n    for n in range(2, limit + 1, 2):\n        yield n\n\nprint(\"first three:\", list(islice(twos(10), 3)))\nprint(\"sum:\", sum(twos(10)))\n\n@dataclass\nclass Pick:\n    name: str\n    qty: int\n\ndef picks():\n    rows = [(\"pen\", 2), (\"mug\", 3), (\"lamp\", 1)]\n    for name, qty in rows:\n        yield Pick(name, qty)\n\nitems = list(picks())\nprint(\"names:\", [item.name for item in items])\nprint(\"qty total:\", sum(item.qty for item in items))\n\ncsv_text = \"part,qty\\na,2\\nb,3\\nc,4\\n\"\nchunks = 0\ntotal = 0\nfor chunk in pd.read_csv(io.StringIO(csv_text), chunksize=2):\n    chunks += 1\n    total += int(chunk[\"qty\"].sum())\nprint(\"chunks:\", chunks)\nprint(\"csv total:\", total)\n\ndef check(label, passed):\n    print(label, \"pass\" if passed else \"fail\")\n\ncheck(\"first three:\", list(islice(twos(10), 3)) == [2, 4, 6])\ncheck(\"empty:\", list(twos(0)) == [])\nprint(\"generator report done\")"
+    },
+    {
+     "name": "while twos and list chunks",
+     "code": "from itertools import islice\nfrom dataclasses import dataclass\nimport io\nimport pandas as pd\n\ndef twos(limit):\n    n = 2\n    while n <= limit:\n        yield n\n        n += 2\n\nprint(\"first three:\", list(islice(twos(10), 3)))\nprint(\"sum:\", sum(twos(10)))\n\n@dataclass\nclass Pick:\n    name: str\n    qty: int\n\ndef picks():\n    for name, qty in [(\"pen\", 2), (\"mug\", 3), (\"lamp\", 1)]:\n        yield Pick(name, qty)\n\nitems = list(picks())\nprint(\"names:\", [item.name for item in items])\nprint(\"qty total:\", sum(item.qty for item in items))\n\ncsv_text = \"part,qty\\na,2\\nb,3\\nc,4\\n\"\nchunks = list(pd.read_csv(io.StringIO(csv_text), chunksize=2))\nprint(\"chunks:\", len(chunks))\nprint(\"csv total:\", sum(int(c[\"qty\"].sum()) for c in chunks))\n\ndef check(label, passed):\n    print(label, \"pass\" if passed else \"fail\")\n\ncheck(\"first three:\", list(islice(twos(10), 3)) == [2, 4, 6])\ncheck(\"empty:\", list(twos(0)) == [])\nprint(\"generator report done\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "twos yields every number",
+     "code": "from itertools import islice\nfrom dataclasses import dataclass\nimport io\nimport pandas as pd\n\ndef twos(limit):\n    for n in range(1, limit + 1):\n        yield n\n\nprint(\"first three:\", list(islice(twos(10), 3)))\nprint(\"sum:\", sum(twos(10)))\n\n@dataclass\nclass Pick:\n    name: str\n    qty: int\n\ndef picks():\n    for name, qty in [(\"pen\", 2), (\"mug\", 3), (\"lamp\", 1)]:\n        yield Pick(name, qty)\n\nitems = list(picks())\nprint(\"names:\", [item.name for item in items])\nprint(\"qty total:\", sum(item.qty for item in items))\n\ncsv_text = \"part,qty\\na,2\\nb,3\\nc,4\\n\"\nchunks = 0\ntotal = 0\nfor chunk in pd.read_csv(io.StringIO(csv_text), chunksize=2):\n    chunks += 1\n    total += int(chunk[\"qty\"].sum())\nprint(\"chunks:\", chunks)\nprint(\"csv total:\", total)\n\ndef check(label, passed):\n    print(label, \"pass\" if passed else \"fail\")\n\ncheck(\"first three:\", list(islice(twos(10), 3)) == [2, 4, 6])\ncheck(\"empty:\", list(twos(0)) == [])\nprint(\"generator report done\")"
+    }
+   ]
+  }
+ }
+}

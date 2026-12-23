@@ -1,0 +1,404 @@
+{
+ "unit": "projects-eleven",
+ "module": "projects11",
+ "items": {
+  "4": {
+   "skip": "Free-choice table with no named list variable and no callable function; only dict key names are fixed."
+  },
+  "5": {
+   "cases": [
+    {
+     "call": "print(len(load([{\"order\": \"A1\", \"city\": \"C\", \"units\": 2, \"price\": 3.0}])))",
+     "label": "load returns valid rows",
+     "expect": "1\n"
+    },
+    {
+     "call": "try:\n    check_rows([{\"order\": \"A1\", \"city\": \"C\", \"units\": 0, \"price\": 3.0}])\nexcept ValueError:\n    print(\"bad row\")",
+     "label": "zero units raises",
+     "expect": "bad row\n"
+    },
+    {
+     "call": "try:\n    check_rows([{\"order\": \"A1\", \"city\": \"C\", \"units\": -1, \"price\": 3.0}])\nexcept ValueError:\n    print(\"negative row\")",
+     "label": "negative units raises",
+     "expect": "negative row\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "for loop reference",
+     "code": "def check_rows(rows):\n    for row in rows:\n        if row[\"units\"] <= 0:\n            raise ValueError(\"units must be positive\")\n    return rows\ndef load(rows):\n    return check_rows(rows)\nrows = [\n    {\"order\": \"A01\", \"city\": \"Hull\", \"units\": 1, \"price\": 2.0},\n    {\"order\": \"A02\", \"city\": \"Hull\", \"units\": 2, \"price\": 3.0},\n    {\"order\": \"A03\", \"city\": \"York\", \"units\": 3, \"price\": 1.5},\n    {\"order\": \"A04\", \"city\": \"York\", \"units\": 1, \"price\": 4.0},\n    {\"order\": \"A05\", \"city\": \"Bath\", \"units\": 2, \"price\": 2.5}\n]\nrows = load(rows)\nprint(\"rows:\", len(rows))\ncities = {}\nfor row in rows:\n    cities[row[\"city\"]] = cities.get(row[\"city\"], 0) + 1\nprint(\"cities:\", cities)\nprint(\"units:\", sum(r[\"units\"] for r in rows))\nprint(\"money:\", round(sum(r[\"units\"] * r[\"price\"] for r in rows), 1))\nprint(\"order\".ljust(6) + \"units\".rjust(6) + \"total\".rjust(8))\nfor row in rows:\n    line = round(row[\"units\"] * row[\"price\"], 2)\n    print(str(row[\"order\"]).ljust(6) + str(row[\"units\"]).rjust(6) + str(line).rjust(8))\nprint(\"what you built: validated orders with an aligned table\")"
+    },
+    {
+     "name": "all() alternative",
+     "code": "def check_rows(rows):\n    if not all(r[\"units\"] > 0 for r in rows):\n        raise ValueError(\"units must be positive\")\n    return rows\ndef load(rows):\n    check_rows(rows)\n    return rows\nrows = [\n    {\"order\": \"A01\", \"city\": \"Hull\", \"units\": 1, \"price\": 2.0},\n    {\"order\": \"A02\", \"city\": \"Hull\", \"units\": 2, \"price\": 3.0},\n    {\"order\": \"A03\", \"city\": \"York\", \"units\": 3, \"price\": 1.5},\n    {\"order\": \"A04\", \"city\": \"York\", \"units\": 1, \"price\": 4.0},\n    {\"order\": \"A05\", \"city\": \"Bath\", \"units\": 2, \"price\": 2.5}\n]\nrows = load(rows)\nprint(\"rows:\", len(rows))\ncities = {}\nfor row in rows:\n    cities[row[\"city\"]] = cities.get(row[\"city\"], 0) + 1\nprint(\"cities:\", cities)\nprint(\"units:\", sum(r[\"units\"] for r in rows))\nprint(\"money:\", round(sum(r[\"units\"] * r[\"price\"] for r in rows), 1))\nprint(\"order\".ljust(6) + \"units\".rjust(6) + \"total\".rjust(8))\nfor row in rows:\n    line = round(row[\"units\"] * row[\"price\"], 2)\n    print(str(row[\"order\"]).ljust(6) + str(row[\"units\"]).rjust(6) + str(line).rjust(8))\nprint(\"what you built: validated orders with an aligned table\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "allows zero units",
+     "code": "def check_rows(rows):\n    for row in rows:\n        if row[\"units\"] < 0:\n            raise ValueError(\"units must be positive\")\n    return rows\ndef load(rows):\n    return check_rows(rows)\nrows = [\n    {\"order\": \"A01\", \"city\": \"Hull\", \"units\": 1, \"price\": 2.0},\n    {\"order\": \"A02\", \"city\": \"Hull\", \"units\": 2, \"price\": 3.0},\n    {\"order\": \"A03\", \"city\": \"York\", \"units\": 3, \"price\": 1.5},\n    {\"order\": \"A04\", \"city\": \"York\", \"units\": 1, \"price\": 4.0},\n    {\"order\": \"A05\", \"city\": \"Bath\", \"units\": 2, \"price\": 2.5}\n]\nrows = load(rows)\nprint(\"rows:\", len(rows))\ncities = {}\nfor row in rows:\n    cities[row[\"city\"]] = cities.get(row[\"city\"], 0) + 1\nprint(\"cities:\", cities)\nprint(\"units:\", sum(r[\"units\"] for r in rows))\nprint(\"money:\", round(sum(r[\"units\"] * r[\"price\"] for r in rows), 1))\nprint(\"order\".ljust(6) + \"units\".rjust(6) + \"total\".rjust(8))\nfor row in rows:\n    line = round(row[\"units\"] * row[\"price\"], 2)\n    print(str(row[\"order\"]).ljust(6) + str(row[\"units\"]).rjust(6) + str(line).rjust(8))\nprint(\"what you built: validated orders with an aligned table\")"
+    }
+   ]
+  },
+  "10": {
+   "skip": "Free-choice memory game: picks depend on the learner's own card layout and only the win line wording is fixed; no named deck/data variables."
+  },
+  "15": {
+   "skip": "Free-choice dated rows and labels have no named data variables; only the small check_lengths helper is named."
+  },
+  "20": {
+   "cases": [
+    {
+     "set": {
+      "memo": [
+       {
+        "orders": 2,
+        "spend": 4,
+        "label": 0
+       },
+       {
+        "orders": 4,
+        "spend": 8,
+        "label": 1
+       },
+       {
+        "orders": 6,
+        "spend": 12,
+        "label": 0
+       },
+       {
+        "orders": 8,
+        "spend": 16,
+        "label": 1
+       },
+       {
+        "orders": 10,
+        "spend": 20,
+        "label": 0
+       },
+       {
+        "orders": 12,
+        "spend": 24,
+        "label": 1
+       },
+       {
+        "orders": 3,
+        "spend": 5,
+        "label": 0
+       },
+       {
+        "orders": 9,
+        "spend": 15,
+        "label": 1
+       },
+       {
+        "orders": 1,
+        "spend": 2,
+        "label": 0
+       }
+      ]
+     },
+     "call": "print(round(mean([row[\"orders\"] for row in train]), 2), round(sd([row[\"orders\"] for row in train]), 2))",
+     "label": "helper mean and sd on changed memo",
+     "expect": "7.0 3.42\n"
+    },
+    {
+     "set": {
+      "memo": [
+       {
+        "orders": 2,
+        "spend": 4,
+        "label": 0
+       },
+       {
+        "orders": 4,
+        "spend": 8,
+        "label": 1
+       },
+       {
+        "orders": 6,
+        "spend": 12,
+        "label": 0
+       },
+       {
+        "orders": 8,
+        "spend": 16,
+        "label": 1
+       },
+       {
+        "orders": 10,
+        "spend": 20,
+        "label": 0
+       },
+       {
+        "orders": 12,
+        "spend": 24,
+        "label": 1
+       },
+       {
+        "orders": 3,
+        "spend": 5,
+        "label": 0
+       },
+       {
+        "orders": 9,
+        "spend": 15,
+        "label": 1
+       },
+       {
+        "orders": 1,
+        "spend": 2,
+        "label": 0
+       }
+      ]
+     },
+     "call": "print(len(train), len(test), sum(row[\"orders\"] for row in train))",
+     "label": "split sizes and train sum",
+     "expect": "6 3 42\n"
+    },
+    {
+     "set": {
+      "memo": [
+       {
+        "orders": 2,
+        "spend": 2,
+        "label": 0
+       },
+       {
+        "orders": 4,
+        "spend": 4,
+        "label": 1
+       },
+       {
+        "orders": 6,
+        "spend": 6,
+        "label": 0
+       },
+       {
+        "orders": 8,
+        "spend": 8,
+        "label": 1
+       },
+       {
+        "orders": 10,
+        "spend": 10,
+        "label": 0
+       },
+       {
+        "orders": 12,
+        "spend": 12,
+        "label": 1
+       },
+       {
+        "orders": 100,
+        "spend": 100,
+        "label": 0
+       },
+       {
+        "orders": 110,
+        "spend": 110,
+        "label": 1
+       }
+      ]
+     },
+     "has": [
+      "27.23"
+     ],
+     "lacks": [
+      "1.51"
+     ],
+     "label": "scaling uses train values only",
+     "expect": "rows: 8 train: 6 test: 2 adds up: True\ntrain means: 7.0 7.0\nfirst test: 27.23 27.23\nwhat you built: a split with scaling fitted on train only\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "helper reference",
+     "code": "def mean(values):\n    return sum(values) / len(values)\ndef sd(values):\n    m = mean(values)\n    return (sum((v - m) ** 2 for v in values) / len(values)) ** 0.5\nmemo = [\n    {\"orders\": 2, \"spend\": 4, \"label\": 0},\n    {\"orders\": 4, \"spend\": 8, \"label\": 1},\n    {\"orders\": 6, \"spend\": 12, \"label\": 0},\n    {\"orders\": 8, \"spend\": 16, \"label\": 1},\n    {\"orders\": 10, \"spend\": 20, \"label\": 0},\n    {\"orders\": 12, \"spend\": 24, \"label\": 1},\n    {\"orders\": 3, \"spend\": 5, \"label\": 0},\n    {\"orders\": 9, \"spend\": 15, \"label\": 1}\n]\ntrain = memo[:6]\ntest = memo[6:]\nfor col in [\"orders\", \"spend\"]:\n    mu = mean([r[col] for r in train])\n    sigma = sd([r[col] for r in train]) or 1\n    for r in memo:\n        r[\"scaled_\" + col] = (r[col] - mu) / sigma\nprint(\"rows:\", len(memo), \"train:\", len(train), \"test:\", len(test), \"adds up:\", len(train) + len(test) == len(memo))\nprint(\"train means:\", round(mean([r[\"orders\"] for r in train]), 2), round(mean([r[\"spend\"] for r in train]), 2))\nprint(\"first test:\", round(test[0][\"scaled_orders\"], 2), round(test[0][\"scaled_spend\"], 2))\nprint(\"what you built: a split with scaling fitted on train only\")"
+    },
+    {
+     "name": "loop alternative",
+     "code": "def mean(values):\n    total = 0\n    for v in values:\n        total += v\n    return total / len(values)\ndef sd(values):\n    m = mean(values)\n    total = 0\n    for v in values:\n        total += (v - m) ** 2\n    return (total / len(values)) ** 0.5\nmemo = [\n    {\"orders\": 2, \"spend\": 4, \"label\": 0},\n    {\"orders\": 4, \"spend\": 8, \"label\": 1},\n    {\"orders\": 6, \"spend\": 12, \"label\": 0},\n    {\"orders\": 8, \"spend\": 16, \"label\": 1},\n    {\"orders\": 10, \"spend\": 20, \"label\": 0},\n    {\"orders\": 12, \"spend\": 24, \"label\": 1},\n    {\"orders\": 3, \"spend\": 5, \"label\": 0},\n    {\"orders\": 9, \"spend\": 15, \"label\": 1}\n]\ntrain = memo[:6]\ntest = memo[6:]\nstats = {}\nfor col in [\"orders\", \"spend\"]:\n    vals = [r[col] for r in train]\n    stats[col] = (mean(vals), sd(vals))\nfor r in memo:\n    r[\"scaled_orders\"] = (r[\"orders\"] - stats[\"orders\"][0]) / stats[\"orders\"][1]\n    r[\"scaled_spend\"] = (r[\"spend\"] - stats[\"spend\"][0]) / stats[\"spend\"][1]\nprint(\"rows:\", len(memo), \"train:\", len(train), \"test:\", len(test), \"adds up:\", len(train) + len(test) == len(memo))\nprint(\"train means:\", round(stats[\"orders\"][0], 2), round(stats[\"spend\"][0], 2))\nprint(\"first test:\", round(test[0][\"scaled_orders\"], 2), round(test[0][\"scaled_spend\"], 2))\nprint(\"what you built: a split with scaling fitted on train only\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "scales with all rows instead of train only",
+     "code": "def mean(values):\n    return sum(values) / len(values)\ndef sd(values):\n    m = mean(values)\n    return (sum((v - m) ** 2 for v in values) / len(values)) ** 0.5\nmemo = [\n    {\"orders\": 2, \"spend\": 4, \"label\": 0},\n    {\"orders\": 4, \"spend\": 8, \"label\": 1},\n    {\"orders\": 6, \"spend\": 12, \"label\": 0},\n    {\"orders\": 8, \"spend\": 16, \"label\": 1},\n    {\"orders\": 10, \"spend\": 20, \"label\": 0},\n    {\"orders\": 12, \"spend\": 24, \"label\": 1},\n    {\"orders\": 3, \"spend\": 5, \"label\": 0},\n    {\"orders\": 9, \"spend\": 15, \"label\": 1}\n]\ntrain = memo[:6]\ntest = memo[6:]\nfor col in [\"orders\", \"spend\"]:\n    check = [r[col] for r in train]\n    mu = mean([r[col] for r in memo])\n    sigma = sd([r[col] for r in memo]) or 1\n    for r in memo:\n        r[\"scaled_\" + col] = (r[col] - mu) / sigma\nprint(\"rows:\", len(memo), \"train:\", len(train), \"test:\", len(test), \"adds up:\", len(train) + len(test) == len(memo))\nprint(\"train means:\", round(mean([r[\"orders\"] for r in train]), 2), round(mean([r[\"spend\"] for r in train]), 2))\nprint(\"first test:\", round(test[0][\"scaled_orders\"], 2), round(test[0][\"scaled_spend\"], 2))\nprint(\"what you built: a split with scaling fitted on train only\")"
+    }
+   ]
+  },
+  "25": {
+   "cases": [
+    {
+     "set": {
+      "points": [
+       {
+        "x": 0,
+        "y": 0,
+        "label": 0
+       },
+       {
+        "x": 1,
+        "y": 0,
+        "label": 0
+       },
+       {
+        "x": 0,
+        "y": 1,
+        "label": 0
+       },
+       {
+        "x": 5,
+        "y": 5,
+        "label": 1
+       },
+       {
+        "x": 6,
+        "y": 5,
+        "label": 1
+       },
+       {
+        "x": 5,
+        "y": 6,
+        "label": 1
+       },
+       {
+        "x": 10,
+        "y": 10,
+        "label": 0
+       }
+      ],
+      "held": {
+       "x": 0.5,
+       "y": 0.5,
+       "label": 0
+      }
+     },
+     "call": "print(pred1, pred3)",
+     "label": "three near zero all label zero",
+     "expect": "0 0\n"
+    },
+    {
+     "set": {
+      "points": [
+       {
+        "x": 0,
+        "y": 0,
+        "label": 1
+       },
+       {
+        "x": 1,
+        "y": 0,
+        "label": 0
+       },
+       {
+        "x": 0,
+        "y": 1,
+        "label": 0
+       },
+       {
+        "x": 5,
+        "y": 5,
+        "label": 1
+       },
+       {
+        "x": 6,
+        "y": 5,
+        "label": 1
+       },
+       {
+        "x": 5,
+        "y": 6,
+        "label": 1
+       },
+       {
+        "x": 10,
+        "y": 10,
+        "label": 0
+       }
+      ],
+      "held": {
+       "x": 0.2,
+       "y": 0.2,
+       "label": 1
+      }
+     },
+     "call": "print(pred1, pred3)",
+     "label": "nearest is one but majority is zero",
+     "expect": "1 0\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "loop reference",
+     "code": "points = [\n    {\"x\": 0, \"y\": 0, \"label\": 0},\n    {\"x\": 1, \"y\": 0, \"label\": 0},\n    {\"x\": 0, \"y\": 1, \"label\": 0},\n    {\"x\": 5, \"y\": 5, \"label\": 1},\n    {\"x\": 6, \"y\": 5, \"label\": 1},\n    {\"x\": 5, \"y\": 6, \"label\": 1},\n    {\"x\": 10, \"y\": 10, \"label\": 0}\n]\nheld = {\"x\": 0.5, \"y\": 0.5, \"label\": 0}\nranked = []\nfor p in points:\n    dx = p[\"x\"] - held[\"x\"]\n    dy = p[\"y\"] - held[\"y\"]\n    ranked.append(((dx * dx + dy * dy) ** 0.5, p[\"label\"]))\nranked.sort(key=lambda row: row[0])\nclosest = ranked[:3]\nlabels = [row[1] for row in closest]\nvotes = {}\nfor lab in labels:\n    votes[lab] = votes.get(lab, 0) + 1\npred1 = labels[0]\npred3 = max(sorted(votes), key=lambda k: votes[k])\nprint(\"closest labels:\", labels)\nprint(\"votes:\", votes)\nprint(\"pred1:\", pred1, \"pred3:\", pred3, \"true:\", held[\"label\"])\nprint(\"correct1:\", pred1 == held[\"label\"], \"correct3:\", pred3 == held[\"label\"])\nprint(\"what you built: a nearest neighbour vote from a manual loop\")"
+    },
+    {
+     "name": "sort tuple alternative",
+     "code": "points = [\n    {\"x\": 0, \"y\": 0, \"label\": 0},\n    {\"x\": 1, \"y\": 0, \"label\": 0},\n    {\"x\": 0, \"y\": 1, \"label\": 0},\n    {\"x\": 5, \"y\": 5, \"label\": 1},\n    {\"x\": 6, \"y\": 5, \"label\": 1},\n    {\"x\": 5, \"y\": 6, \"label\": 1},\n    {\"x\": 10, \"y\": 10, \"label\": 0}\n]\nheld = {\"x\": 0.5, \"y\": 0.5, \"label\": 0}\nranked = []\nfor p in points:\n    dx = p[\"x\"] - held[\"x\"]\n    dy = p[\"y\"] - held[\"y\"]\n    ranked.append(((dx * dx + dy * dy) ** 0.5, p[\"label\"], p))\nranked.sort(key=lambda t: t[0])\nclosest = ranked[:3]\nlabels = [t[1] for t in closest]\nvotes = {0: labels.count(0), 1: labels.count(1)}\npred1 = labels[0]\npred3 = 1 if votes[1] > votes[0] else 0\nprint(\"closest labels:\", labels)\nprint(\"votes:\", votes)\nprint(\"pred1:\", pred1, \"pred3:\", pred3, \"true:\", held[\"label\"])\nprint(\"correct1:\", pred1 == held[\"label\"], \"correct3:\", pred3 == held[\"label\"])\nprint(\"what you built: a nearest neighbour vote from a manual loop\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "always predicts the nearest label for k of three",
+     "code": "points = [\n    {\"x\": 0, \"y\": 0, \"label\": 0},\n    {\"x\": 1, \"y\": 0, \"label\": 0},\n    {\"x\": 0, \"y\": 1, \"label\": 0},\n    {\"x\": 5, \"y\": 5, \"label\": 1},\n    {\"x\": 6, \"y\": 5, \"label\": 1},\n    {\"x\": 5, \"y\": 6, \"label\": 1},\n    {\"x\": 10, \"y\": 10, \"label\": 0}\n]\nheld = {\"x\": 0.5, \"y\": 0.5, \"label\": 0}\nranked = []\nfor p in points:\n    dx = p[\"x\"] - held[\"x\"]\n    dy = p[\"y\"] - held[\"y\"]\n    ranked.append(((dx * dx + dy * dy) ** 0.5, p[\"label\"]))\nranked.sort(key=lambda row: row[0])\nclosest = ranked[:3]\nlabels = [row[1] for row in closest]\nvotes = {0: 3, 1: 0}\npred1 = labels[0]\npred3 = labels[0]\nprint(\"closest labels:\", labels)\nprint(\"votes:\", votes)\nprint(\"pred1:\", pred1, \"pred3:\", pred3, \"true:\", held[\"label\"])\nprint(\"correct1:\", pred1 == held[\"label\"], \"correct3:\", pred3 == held[\"label\"])\nprint(\"what you built: a nearest neighbour vote from a manual loop\")"
+    }
+   ]
+  },
+  "30": {
+   "cases": [
+    {
+     "call": "print(predict({\"x\": 2, \"y\": 3, \"label\": 1}, 2, 3), predict({\"x\": 1, \"y\": 3, \"label\": 0}, 2, 3))",
+     "label": "threshold equality counts",
+     "expect": "1 0\n"
+    },
+    {
+     "set": {
+      "rows": [
+       {
+        "x": 1,
+        "y": 1,
+        "label": 0
+       },
+       {
+        "x": 3,
+        "y": 3,
+        "label": 1
+       },
+       {
+        "x": 3,
+        "y": 4,
+        "label": 1
+       },
+       {
+        "x": 2,
+        "y": 2,
+        "label": 0
+       }
+      ]
+     },
+     "call": "print(round(score(rows, 3, 3), 3))",
+     "label": "score on four rows",
+     "expect": "1.0\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "function reference",
+     "code": "rows = [{\"x\": 1, \"y\": 1, \"label\": 0}, {\"x\": 4, \"y\": 4, \"label\": 1}, {\"x\": 4, \"y\": 2, \"label\": 0}, {\"x\": 2, \"y\": 4, \"label\": 0}]\na_values = [2, 3]\nb_values = [2, 3]\ndef predict(row, a, b):\n    return 1 if row[\"x\"] >= a and row[\"y\"] >= b else 0\ndef score(rows, a, b):\n    good = 0\n    for row in rows:\n        if predict(row, a, b) == row[\"label\"]:\n            good += 1\n    return round(good / len(rows), 3)\nscores = {}\nfor a in a_values:\n    for b in b_values:\n        scores[(a, b)] = score(rows, a, b)\nbest = max(sorted(scores), key=lambda p: scores[p])\nprint(\"rows:\", len(rows), \"settings tried:\", len(scores))\nprint(\"best setting:\", best, \"best score:\", scores[best])\nprint(\"what you built: a threshold grid scored by hand\")"
+    },
+    {
+     "name": "comprehension alternative",
+     "code": "rows = [{\"x\": 1, \"y\": 1, \"label\": 0}, {\"x\": 4, \"y\": 4, \"label\": 1}, {\"x\": 4, \"y\": 2, \"label\": 0}, {\"x\": 2, \"y\": 4, \"label\": 0}]\na_values = [2, 3]\nb_values = [2, 3]\ndef predict(row, a, b):\n    return 1 if row[\"x\"] >= a and row[\"y\"] >= b else 0\ndef score(rows, a, b):\n    return round(sum(1 for row in rows if predict(row, a, b) == row[\"label\"]) / len(rows), 3)\nscores = {}\nfor a in a_values:\n    for b in b_values:\n        scores[(a, b)] = score(rows, a, b)\nbest = max(sorted(scores), key=lambda p: scores[p])\nprint(\"rows:\", len(rows), \"settings tried:\", len(scores))\nprint(\"best setting:\", best, \"best score:\", scores[best])\nprint(\"what you built: a threshold grid scored by hand\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "uses strict greater than for both thresholds",
+     "code": "rows = [{\"x\": 1, \"y\": 1, \"label\": 0}, {\"x\": 4, \"y\": 4, \"label\": 1}, {\"x\": 4, \"y\": 2, \"label\": 0}, {\"x\": 2, \"y\": 4, \"label\": 0}]\na_values = [2, 3]\nb_values = [2, 3]\ndef predict(row, a, b):\n    return 1 if row[\"x\"] >= a and row[\"y\"] >= b and row[\"x\"] > a else 0\ndef score(rows, a, b):\n    good = 0\n    for row in rows:\n        if predict(row, a, b) == row[\"label\"]:\n            good += 1\n    return round(good / len(rows), 3)\nscores = {}\nfor a in a_values:\n    for b in b_values:\n        scores[(a, b)] = score(rows, a, b)\nbest = max(sorted(scores), key=lambda p: scores[p])\nprint(\"rows:\", len(rows), \"settings tried:\", len(scores))\nprint(\"best setting:\", best, \"best score:\", scores[best])\nprint(\"what you built: a threshold grid scored by hand\")"
+    }
+   ]
+  }
+ }
+}

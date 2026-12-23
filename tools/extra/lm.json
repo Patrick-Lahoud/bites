@@ -1,0 +1,109 @@
+{
+ "unit": "lm",
+ "module": "lm",
+ "items": {
+  "6": {
+   "skip": "learner picks unnamed tokens and scores; no named input or callable function/class"
+  },
+  "12": {
+   "skip": "learner picks unnamed rounds and losses and a free table layout; no named input or callable function/class"
+  },
+  "13": {
+   "cases": [
+    {
+     "set": {
+      "line": "the sun rises in the west"
+     },
+     "label": "line = a false smooth claim",
+     "expect": "the sun rises in the west\ncheck outside: true\n"
+    },
+    {
+     "set": {
+      "line": "fish can walk to work"
+     },
+     "label": "another false smooth claim",
+     "expect": "fish can walk to work\ncheck outside: true\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "line = \"the moon is made of green cheese\"\nprint(line)\nprint(\"check outside: true\")\n"
+    },
+    {
+     "name": "alternative",
+     "code": "line = \"the moon is made of green cheese\"\nprint(line)\nprint(\"check \" + \"outside: true\")\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "prints a fixed line instead of the variable",
+     "code": "line = \"the moon is made of green cheese\"\nprint(\"the moon is made of green cheese\")\nprint(\"check outside: true\")\n"
+    }
+   ]
+  },
+  "14": {
+   "cases": [
+    {
+     "set": {
+      "claim": "fish grow on trees",
+      "check": "a garden guide",
+      "result": "false"
+     },
+     "has": [
+      "fish grow on trees",
+      "a garden guide",
+      "false"
+     ],
+     "label": "new claim, check and result",
+     "expect": "fish grow on trees | a garden guide | false\n"
+    },
+    {
+     "set": {
+      "claim": "ice is hot",
+      "check": "a thermometer",
+      "result": "false"
+     },
+     "has": [
+      "ice is hot",
+      "a thermometer",
+      "false"
+     ],
+     "label": "another claim, check and result",
+     "expect": "ice is hot | a thermometer | false\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "claim = \"the moon is made of cheese\"\ncheck = \"a book about the moon\"\nresult = \"false\"\nprint(claim, \"|\", check, \"|\", result)\n"
+    },
+    {
+     "name": "alternative",
+     "code": "claim = \"the moon is made of cheese\"\ncheck = \"a book about the moon\"\nresult = \"false\"\nprint(f\"{claim}; {check}; {result}\")\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "prints a fixed line instead of the three variables",
+     "code": "claim = \"the moon is made of cheese\"\ncheck = \"a book about the moon\"\nresult = \"false\"\nprint(\"the moon is made of cheese | a book about the moon | false\")\n"
+    }
+   ]
+  },
+  "18": {
+   "skip": "learner picks unnamed context and prompts; no named input or callable function/class"
+  },
+  "24": {
+   "skip": "learner picks unnamed lines and questions; no named input or callable function/class"
+  },
+  "30": {
+   "skip": "learner picks unnamed context/tokens/counts; no named input or callable function/class"
+  },
+  "36": {
+   "skip": "learner picks unnamed tokens/probabilities; no named input or callable function/class"
+  },
+  "40": {
+   "skip": "learner picks unnamed mini text and prompt; no named input or callable function/class"
+  }
+ }
+}

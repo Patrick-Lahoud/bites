@@ -1,0 +1,451 @@
+{
+ "unit": "images-as-numbers",
+ "module": "images",
+ "items": {
+  "5": {
+   "skip": "free-choice drawing with no named variables or callable function to feed hidden inputs into"
+  },
+  "6": {
+   "skip": "free-choice grey grid with no named variable or callable function for hidden inputs"
+  },
+  "12": {
+   "cases": [
+    {
+     "set": {
+      "shape_pic": [
+       [
+        10,
+        20,
+        30,
+        40
+       ],
+       [
+        50,
+        60,
+        70,
+        80
+       ],
+       [
+        90,
+        100,
+        110,
+        120
+       ]
+      ]
+     },
+     "has": [
+      "(2, 3)",
+      "40.0"
+     ],
+     "label": "new 3x4 picture crop shape and mean",
+     "expect": ""
+    },
+    {
+     "set": {
+      "shape_pic": [
+       [
+        0,
+        1,
+        2,
+        3
+       ],
+       [
+        4,
+        5,
+        6,
+        7
+       ],
+       [
+        8,
+        9,
+        10,
+        11
+       ]
+      ]
+     },
+     "has": [
+      "(2, 3)",
+      "3.0"
+     ],
+     "label": "small values picture crop mean",
+     "expect": ""
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import io\nimport numpy as np\nimport matplotlib.pyplot as plt\ndef savefig(fig):\n    buf = io.BytesIO()\n    fig.savefig(buf, format=\"png\")\n    plt.close(fig)\n    return len(buf.getvalue()) > 0\nshape_pic = np.array([[1, 2, 3, 4], [1, 2, 3, 4], [1, 2, 3, 4]], dtype=float)\nflipped = np.flip(shape_pic)\ncrop = flipped[1:3, 1:4]\nprint(\"original shape:\", shape_pic.shape)\nprint(\"flipped shape:\", flipped.shape)\nprint(\"crop shape:\", crop.shape)\nprint(\"original mean:\", round(float(shape_pic.mean()), 1))\nprint(\"crop mean:\", round(float(crop.mean()), 1))\nfig, axes = plt.subplots(1, 3, figsize=(9, 3))\naxes[0].imshow(shape_pic, cmap=\"gray\")\naxes[1].imshow(flipped, cmap=\"gray\")\naxes[2].imshow(crop, cmap=\"gray\")\nprint(\"saved:\", savefig(fig))\nprint(\"I flipped and cropped my picture.\")"
+    },
+    {
+     "name": "explicit axes",
+     "code": "import io\nimport numpy as np\nimport matplotlib.pyplot as plt\ndef savefig(fig):\n    buf = io.BytesIO()\n    fig.savefig(buf, format=\"png\")\n    plt.close(fig)\n    return len(buf.getvalue()) > 0\nshape_pic = np.array([[2, 3, 4, 5], [2, 3, 4, 5], [2, 3, 4, 5]], dtype=float)\nflipped = np.flip(shape_pic, axis=(0, 1))\ncrop = flipped[1:3, 1:4]\nprint(\"original shape:\", shape_pic.shape)\nprint(\"flipped shape:\", flipped.shape)\nprint(\"crop shape:\", crop.shape)\nprint(\"original mean:\", round(float(shape_pic.mean()), 1))\nprint(\"crop mean:\", round(float(crop.mean()), 1))\nfig, axes = plt.subplots(1, 3, figsize=(9, 3))\naxes[0].imshow(shape_pic, cmap=\"gray\")\naxes[1].imshow(flipped, cmap=\"gray\")\naxes[2].imshow(crop, cmap=\"gray\")\nprint(\"saved:\", savefig(fig))\nprint(\"I flipped both axes and cropped.\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "flips only rows",
+     "code": "import io\nimport numpy as np\nimport matplotlib.pyplot as plt\ndef savefig(fig):\n    buf = io.BytesIO()\n    fig.savefig(buf, format=\"png\")\n    plt.close(fig)\n    return len(buf.getvalue()) > 0\nshape_pic = np.array([[1, 2, 3, 4], [1, 2, 3, 4], [1, 2, 3, 4]], dtype=float)\nflipped = np.flip(shape_pic, axis=0)\ncrop = flipped[1:3, 1:4]\nprint(\"original shape:\", shape_pic.shape)\nprint(\"flipped shape:\", flipped.shape)\nprint(\"crop shape:\", crop.shape)\nprint(\"original mean:\", round(float(shape_pic.mean()), 1))\nprint(\"crop mean:\", round(float(crop.mean()), 1))\nfig, axes = plt.subplots(1, 3, figsize=(9, 3))\naxes[0].imshow(shape_pic, cmap=\"gray\")\naxes[1].imshow(flipped, cmap=\"gray\")\naxes[2].imshow(crop, cmap=\"gray\")\nprint(\"saved:\", savefig(fig))\nprint(\"I flipped and cropped my picture.\")"
+    }
+   ]
+  },
+  "18": {
+   "cases": [
+    {
+     "set": {
+      "rgb": [
+       [
+        [
+         10,
+         20,
+         30
+        ],
+        [
+         40,
+         50,
+         60
+        ],
+        [
+         70,
+         80,
+         90
+        ]
+       ],
+       [
+        [
+         100,
+         110,
+         120
+        ],
+        [
+         130,
+         140,
+         150
+        ],
+        [
+         160,
+         170,
+         180
+        ]
+       ],
+       [
+        [
+         190,
+         200,
+         210
+        ],
+        [
+         220,
+         230,
+         240
+        ],
+        [
+         250,
+         10,
+         20
+        ]
+       ]
+      ]
+     },
+     "has": [
+      "(3, 3)",
+      "118.7",
+      "13.2"
+     ],
+     "label": "new colour grid grey and edge means",
+     "expect": ""
+    },
+    {
+     "set": {
+      "rgb": [
+       [
+        [
+         0,
+         0,
+         0
+        ],
+        [
+         255,
+         255,
+         255
+        ],
+        [
+         128,
+         128,
+         128
+        ]
+       ],
+       [
+        [
+         64,
+         64,
+         64
+        ],
+        [
+         32,
+         32,
+         32
+        ],
+        [
+         16,
+         16,
+         16
+        ]
+       ],
+       [
+        [
+         200,
+         100,
+         50
+        ],
+        [
+         20,
+         40,
+         60
+        ],
+        [
+         80,
+         120,
+         160
+        ]
+       ]
+      ]
+     },
+     "has": [
+      "(3, 3)",
+      "85.3",
+      "12.9"
+     ],
+     "label": "second colour grid grey and edge means",
+     "expect": ""
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import io\nimport numpy as np\nimport matplotlib.pyplot as plt\ndef savefig(fig):\n    buf = io.BytesIO()\n    fig.savefig(buf, format=\"png\")\n    plt.close(fig)\n    return len(buf.getvalue()) > 0\nrgb = np.array([[[255, 0, 0], [0, 255, 0], [0, 0, 255]], [[255, 255, 0], [0, 255, 255], [255, 0, 255]], [[10, 20, 30], [40, 50, 60], [70, 80, 90]]], dtype=float)\ngrey = 0.299 * rgb[:, :, 0] + 0.587 * rgb[:, :, 1] + 0.114 * rgb[:, :, 2]\npadded = np.pad(grey, 1, mode=\"edge\")\nrows, cols = grey.shape\nblur = np.zeros_like(grey)\nfor r in range(rows):\n    for c in range(cols):\n        blur[r, c] = padded[r:r+3, c:c+3].sum() / 9\nedge = np.abs(blur[:, 1:] - blur[:, :-1])\nprint(\"grey shape:\", grey.shape)\nprint(\"blur shape:\", blur.shape)\nprint(\"edge shape:\", edge.shape)\nprint(\"grey mean:\", round(float(grey.mean()), 1))\nprint(\"blur mean:\", round(float(blur.mean()), 1))\nprint(\"edge mean:\", round(float(edge.mean()), 1))\nfig, axes = plt.subplots(1, 3, figsize=(9, 3))\naxes[0].imshow(grey, cmap=\"gray\", vmin=0, vmax=255)\naxes[1].imshow(blur, cmap=\"gray\", vmin=0, vmax=255)\naxes[2].imshow(edge, cmap=\"gray\")\nprint(\"saved:\", savefig(fig))\nprint(\"I made grey, blur and edge steps.\")"
+    },
+    {
+     "name": "vectorised loop",
+     "code": "import io\nimport numpy as np\nimport matplotlib.pyplot as plt\ndef savefig(fig):\n    buf = io.BytesIO()\n    fig.savefig(buf, format=\"png\")\n    plt.close(fig)\n    return len(buf.getvalue()) > 0\nrgb = np.array([[[10, 20, 30], [40, 50, 60], [0, 0, 0]], [[255, 255, 255], [128, 128, 128], [64, 64, 64]], [[16, 16, 16], [200, 100, 50], [80, 120, 160]]], dtype=float)\ngrey = 0.299 * rgb[:, :, 0] + 0.587 * rgb[:, :, 1] + 0.114 * rgb[:, :, 2]\npadded = np.pad(grey, 1, mode=\"edge\")\nblur = np.zeros_like(grey)\nfor r in range(grey.shape[0]):\n    for c in range(grey.shape[1]):\n        blur[r, c] = np.mean(padded[r:r+3, c:c+3])\nedge = np.abs(np.diff(blur, axis=1))\nprint(\"grey shape:\", grey.shape)\nprint(\"blur shape:\", blur.shape)\nprint(\"edge shape:\", edge.shape)\nprint(\"grey mean:\", round(float(grey.mean()), 1))\nprint(\"blur mean:\", round(float(blur.mean()), 1))\nprint(\"edge mean:\", round(float(edge.mean()), 1))\nfig, axes = plt.subplots(1, 3, figsize=(9, 3))\naxes[0].imshow(grey, cmap=\"gray\")\naxes[1].imshow(blur, cmap=\"gray\")\naxes[2].imshow(edge, cmap=\"gray\")\nprint(\"saved:\", savefig(fig))\nprint(\"I built grey, blur and edge pictures.\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "divides blur by eight",
+     "code": "import io\nimport numpy as np\nimport matplotlib.pyplot as plt\ndef savefig(fig):\n    buf = io.BytesIO()\n    fig.savefig(buf, format=\"png\")\n    plt.close(fig)\n    return len(buf.getvalue()) > 0\nrgb = np.array([[[255, 0, 0], [0, 255, 0], [0, 0, 255]], [[255, 255, 0], [0, 255, 255], [255, 0, 255]], [[10, 20, 30], [40, 50, 60], [70, 80, 90]]], dtype=float)\ngrey = 0.299 * rgb[:, :, 0] + 0.587 * rgb[:, :, 1] + 0.114 * rgb[:, :, 2]\npadded = np.pad(grey, 1, mode=\"edge\")\nblur = np.zeros_like(grey)\nfor r in range(3):\n    for c in range(3):\n        blur[r, c] = padded[r:r+3, c:c+3].sum() / 8\nedge = np.abs(blur[:, 1:] - blur[:, :-1])\nprint(\"grey shape:\", grey.shape)\nprint(\"blur shape:\", blur.shape)\nprint(\"edge shape:\", edge.shape)\nprint(\"grey mean:\", round(float(grey.mean()), 1))\nprint(\"blur mean:\", round(float(blur.mean()), 1))\nprint(\"edge mean:\", round(float(edge.mean()), 1))\nfig, axes = plt.subplots(1, 3, figsize=(9, 3))\naxes[0].imshow(grey, cmap=\"gray\")\naxes[1].imshow(blur, cmap=\"gray\")\naxes[2].imshow(edge, cmap=\"gray\")\nprint(\"saved:\", savefig(fig))\nprint(\"I made grey, blur and edge steps.\")"
+    }
+   ]
+  },
+  "24": {
+   "cases": [
+    {
+     "set": {
+      "shape_pic": [
+       [
+        1,
+        2,
+        3
+       ],
+       [
+        4,
+        5,
+        6
+       ],
+       [
+        7,
+        8,
+        9
+       ]
+      ]
+     },
+     "has": [
+      "(6, 6)"
+     ],
+     "label": "3x3 picture zooms to 6x6",
+     "expect": ""
+    },
+    {
+     "set": {
+      "shape_pic": [
+       [
+        2,
+        4
+       ],
+       [
+        6,
+        8
+       ]
+      ]
+     },
+     "has": [
+      "(4, 4)"
+     ],
+     "label": "2x2 picture zooms to 4x4",
+     "expect": ""
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import io\nimport numpy as np\nimport matplotlib.pyplot as plt\ndef savefig(fig):\n    buf = io.BytesIO()\n    fig.savefig(buf, format=\"png\")\n    plt.close(fig)\n    return len(buf.getvalue()) > 0\nshape_pic = np.array([[10, 20, 30], [40, 50, 60], [70, 80, 90]], dtype=float)\nzoomed = np.repeat(np.repeat(shape_pic, 2, axis=0), 2, axis=1)\nprint(\"zoom shape:\", zoomed.shape)\nphoto_width, photo_height, channels = 3000, 2000, 3\nrow_len = 100\nphoto_numbers = np.prod([photo_width, photo_height, channels])\nrow_numbers = np.prod([row_len])\nprint(\"photo size:\", photo_numbers)\nprint(\"table row size:\", row_numbers)\nprint(\"ratio:\", photo_numbers / row_numbers)\nprint(\"thousands more:\", photo_numbers > 1000 * row_numbers)\nfig, axes = plt.subplots(1, 2, figsize=(6, 3))\naxes[0].imshow(shape_pic, cmap=\"gray\")\naxes[1].imshow(zoomed, cmap=\"gray\")\nprint(\"saved:\", savefig(fig))\nprint(\"I zoomed my picture and counted photo numbers.\")"
+    },
+    {
+     "name": "row then column repeat",
+     "code": "import io\nimport numpy as np\nimport matplotlib.pyplot as plt\ndef savefig(fig):\n    buf = io.BytesIO()\n    fig.savefig(buf, format=\"png\")\n    plt.close(fig)\n    return len(buf.getvalue()) > 0\nshape_pic = np.array([[1, 2], [3, 4]], dtype=float)\nzoomed = np.repeat(np.repeat(shape_pic, 2, axis=1), 2, axis=0)\nprint(\"zoom shape:\", zoomed.shape)\nphoto_width, photo_height, channels = 2000, 1500, 3\nrow_len = 50\nphoto_numbers = np.prod([photo_width, photo_height, channels])\nrow_numbers = np.prod([row_len])\nprint(\"photo size:\", photo_numbers)\nprint(\"table row size:\", row_numbers)\nprint(\"ratio:\", photo_numbers / row_numbers)\nprint(\"thousands more:\", photo_numbers > 1000 * row_numbers)\nfig, axes = plt.subplots(1, 2, figsize=(6, 3))\naxes[0].imshow(shape_pic, cmap=\"gray\")\naxes[1].imshow(zoomed, cmap=\"gray\")\nprint(\"saved:\", savefig(fig))\nprint(\"I zoomed and measured the photo table.\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "repeats three times",
+     "code": "import io\nimport numpy as np\nimport matplotlib.pyplot as plt\ndef savefig(fig):\n    buf = io.BytesIO()\n    fig.savefig(buf, format=\"png\")\n    plt.close(fig)\n    return len(buf.getvalue()) > 0\nshape_pic = np.array([[10, 20, 30], [40, 50, 60], [70, 80, 90]], dtype=float)\nzoomed = np.repeat(np.repeat(shape_pic, 3, axis=0), 3, axis=1)\nprint(\"zoom shape:\", zoomed.shape)\nphoto_width, photo_height, channels = 3000, 2000, 3\nrow_len = 100\nphoto_numbers = np.prod([photo_width, photo_height, channels])\nrow_numbers = np.prod([row_len])\nprint(\"photo size:\", photo_numbers)\nprint(\"table row size:\", row_numbers)\nprint(\"ratio:\", photo_numbers / row_numbers)\nprint(\"thousands more:\", photo_numbers > 1000 * row_numbers)\nfig, axes = plt.subplots(1, 2, figsize=(6, 3))\naxes[0].imshow(shape_pic, cmap=\"gray\")\naxes[1].imshow(zoomed, cmap=\"gray\")\nprint(\"saved:\", savefig(fig))\nprint(\"I zoomed my picture and counted photo numbers.\")"
+    }
+   ]
+  },
+  "29": {
+   "cases": [
+    {
+     "set": {
+      "pic": [
+       [
+        0,
+        10,
+        20,
+        30
+       ],
+       [
+        40,
+        50,
+        60,
+        70
+       ],
+       [
+        80,
+        90,
+        100,
+        110
+       ]
+      ]
+     },
+     "has": [
+      "(3, 4)",
+      "80 90 100 110"
+     ],
+     "label": "new 3x4 table values",
+     "expect": ""
+    },
+    {
+     "set": {
+      "pic": [
+       [
+        5,
+        15,
+        25,
+        35
+       ],
+       [
+        45,
+        55,
+        65,
+        75
+       ],
+       [
+        85,
+        95,
+        105,
+        115
+       ]
+      ]
+     },
+     "has": [
+      "(3, 4)",
+      "85 95 105 115"
+     ],
+     "label": "second 3x4 table values",
+     "expect": ""
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import io\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\ndef savefig(fig):\n    buf = io.BytesIO()\n    fig.savefig(buf, format=\"png\")\n    plt.close(fig)\n    return len(buf.getvalue()) > 0\npic = np.array([[0, 40, 80, 120], [40, 200, 240, 120], [80, 120, 120, 40]], dtype=float)\ntable = pd.DataFrame(pic.astype(int))\nprint(\"table shape:\", table.shape)\nprint(table.to_string(index=False))\nfig, ax = plt.subplots(figsize=(4, 3))\nax.imshow(pic, cmap=\"gray\", vmin=0, vmax=255)\nax.axis(\"off\")\nprint(\"saved:\", savefig(fig))\nprint(\"My picture looks like a bright square with dark corners.\")"
+    },
+    {
+     "name": "int frame after DataFrame",
+     "code": "import io\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\ndef savefig(fig):\n    buf = io.BytesIO()\n    fig.savefig(buf, format=\"png\")\n    plt.close(fig)\n    return len(buf.getvalue()) > 0\npic = np.array([[10, 20, 30, 40], [50, 60, 70, 80], [90, 100, 110, 120]], dtype=float)\ntable = pd.DataFrame(pic).astype(int)\nprint(\"table shape:\", table.shape)\nprint(table.to_string(index=False))\nfig, ax = plt.subplots(figsize=(4, 3))\nax.imshow(pic, cmap=\"gray\", vmin=0, vmax=255)\nax.axis(\"off\")\nprint(\"saved:\", savefig(fig))\nprint(\"My picture shows a gentle ramp.\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "transposed table",
+     "code": "import io\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\ndef savefig(fig):\n    buf = io.BytesIO()\n    fig.savefig(buf, format=\"png\")\n    plt.close(fig)\n    return len(buf.getvalue()) > 0\npic = np.array([[0, 40, 80, 120], [40, 200, 240, 120], [80, 120, 120, 40]], dtype=float)\ntable = pd.DataFrame(pic.astype(int)).T\nprint(\"table shape:\", table.shape)\nprint(table.to_string(index=False))\nfig, ax = plt.subplots(figsize=(4, 3))\nax.imshow(pic, cmap=\"gray\", vmin=0, vmax=255)\nax.axis(\"off\")\nprint(\"saved:\", savefig(fig))\nprint(\"My picture looks like a bright square with dark corners.\")"
+    }
+   ]
+  },
+  "30": {
+   "cases": [
+    {
+     "set": {
+      "pic": [
+       [
+        0,
+        51,
+        102
+       ],
+       [
+        153,
+        204,
+        255
+       ]
+      ]
+     },
+     "has": [
+      "(2, 3)",
+      "0.0",
+      "1.0",
+      "0.5"
+     ],
+     "label": "new 2x3 picture scaled range",
+     "expect": ""
+    },
+    {
+     "set": {
+      "pic": [
+       [
+        10,
+        20
+       ],
+       [
+        30,
+        40
+       ]
+      ]
+     },
+     "has": [
+      "(2, 2)",
+      "0.04",
+      "0.16",
+      "0.1"
+     ],
+     "label": "small digit values scaled stats",
+     "expect": ""
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import io\nimport numpy as np\nimport matplotlib.pyplot as plt\ndef savefig(fig):\n    buf = io.BytesIO()\n    fig.savefig(buf, format=\"png\")\n    plt.close(fig)\n    return len(buf.getvalue()) > 0\npic = np.array([[0, 51, 102], [153, 204, 255]], dtype=float)\nscaled = pic / 255\nprint(\"shape:\", scaled.shape)\nprint(\"min:\", round(float(scaled.min()), 2))\nprint(\"max:\", round(float(scaled.max()), 2))\nprint(\"mean:\", round(float(scaled.mean()), 2))\nfig, axes = plt.subplots(1, 2, figsize=(6, 3))\naxes[0].imshow(pic, cmap=\"gray\", vmin=0, vmax=255)\naxes[1].imshow(scaled, cmap=\"gray\", vmin=0, vmax=1)\nprint(\"saved:\", savefig(fig))\nprint(\"I scaled my image from zero to one.\")"
+    },
+    {
+     "name": "np.divide",
+     "code": "import io\nimport numpy as np\nimport matplotlib.pyplot as plt\ndef savefig(fig):\n    buf = io.BytesIO()\n    fig.savefig(buf, format=\"png\")\n    plt.close(fig)\n    return len(buf.getvalue()) > 0\npic = np.array([[255, 128], [64, 32]], dtype=float)\nscaled = pic.astype(float) / 255.0\nprint(\"shape:\", scaled.shape)\nprint(\"min:\", round(float(np.min(scaled)), 2))\nprint(\"max:\", round(float(np.max(scaled)), 2))\nprint(\"mean:\", round(float(np.mean(scaled)), 2))\nfig, axes = plt.subplots(1, 2, figsize=(6, 3))\naxes[0].imshow(pic, cmap=\"gray\", vmin=0, vmax=255)\naxes[1].imshow(scaled, cmap=\"gray\", vmin=0, vmax=1)\nprint(\"saved:\", savefig(fig))\nprint(\"I rescaled a tiny grid.\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "prints raw stats instead of scaled",
+     "code": "import io\nimport numpy as np\nimport matplotlib.pyplot as plt\ndef savefig(fig):\n    buf = io.BytesIO()\n    fig.savefig(buf, format=\"png\")\n    plt.close(fig)\n    return len(buf.getvalue()) > 0\npic = np.array([[0, 51, 102], [153, 204, 255]], dtype=float)\nscaled = pic / 255\nprint(\"shape:\", scaled.shape)\nprint(\"min:\", round(float(pic.min()), 2))\nprint(\"max:\", round(float(pic.max()), 2))\nprint(\"mean:\", round(float(pic.mean()), 2))\nfig, axes = plt.subplots(1, 2, figsize=(6, 3))\naxes[0].imshow(pic, cmap=\"gray\", vmin=0, vmax=255)\naxes[1].imshow(scaled, cmap=\"gray\", vmin=0, vmax=1)\nprint(\"saved:\", savefig(fig))\nprint(\"I scaled my image from zero to one.\")"
+    }
+   ]
+  }
+ }
+}

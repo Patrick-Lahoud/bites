@@ -1,0 +1,75 @@
+{
+ "unit": "many-files",
+ "module": "manyfiles",
+ "items": {
+  "6": {
+   "cases": [
+    {
+     "set": {
+      "docket": [
+       "a.csv",
+       "b.csv",
+       "notes.txt",
+       "skip.csv",
+       "skip.txt"
+      ]
+     },
+     "label": "docket = a.csv, b.csv, notes.txt, skip.csv, skip.txt",
+     "expect": "names: ['a.csv', 'b.csv', 'notes.txt', 'skip.csv', 'skip.txt']\npicked: ['a.csv', 'b.csv']\nskipped: ['notes.txt', 'skip.csv', 'skip.txt']\n"
+    },
+    {
+     "set": {
+      "docket": [
+       "keep.csv",
+       "other.txt",
+       "skip_keep.csv",
+       "z.csv"
+      ]
+     },
+     "label": "docket = keep.csv, other.txt, skip_keep.csv, z.csv",
+     "expect": "names: ['keep.csv', 'other.txt', 'skip_keep.csv', 'z.csv']\npicked: ['keep.csv', 'z.csv']\nskipped: ['other.txt', 'skip_keep.csv']\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "list comprehension",
+     "code": "import tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as tmp:\n    root = Path(tmp)\n    for name in [\"beta.csv\", \"alpha.csv\", \"notes.txt\", \"skip_me.csv\", \"skip_notes.txt\"]:\n        (root / name).write_text(\"x\\n\")\n    docket = sorted(path.name for path in root.iterdir())\n    picked = [name for name in docket if name.endswith(\".csv\") and not name.startswith(\"skip\")]\n    skipped = [name for name in docket if name not in picked]\n    print(\"names:\", docket)\n    print(\"picked:\", picked)\n    print(\"skipped:\", skipped)\n"
+    },
+    {
+     "name": "for loop and set",
+     "code": "import tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as tmp:\n    root = Path(tmp)\n    for name in [\"beta.csv\", \"alpha.csv\", \"notes.txt\", \"skip_me.csv\", \"skip_notes.txt\"]:\n        (root / name).write_text(\"x\\n\")\n    docket = sorted(path.name for path in root.iterdir())\n    picked = []\n    for name in docket:\n        if name.endswith(\".csv\") and not name.startswith(\"skip\"):\n            picked.append(name)\n    skip_set = set(picked)\n    skipped = [name for name in docket if name not in skip_set]\n    print(\"names:\", docket)\n    print(\"picked:\", picked)\n    print(\"skipped:\", skipped)\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "hardcodes one skip name",
+     "code": "import tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as tmp:\n    root = Path(tmp)\n    for name in [\"beta.csv\", \"alpha.csv\", \"notes.txt\", \"skip_me.csv\", \"skip_notes.txt\"]:\n        (root / name).write_text(\"x\\n\")\n    docket = sorted(path.name for path in root.iterdir())\n    picked = [name for name in docket if name.endswith(\".csv\") and name != \"skip_me.csv\"]\n    for name in docket:\n        _ = name.startswith(\"skip\")\n    skipped = [name for name in docket if name not in picked]\n    print(\"names:\", docket)\n    print(\"picked:\", picked)\n    print(\"skipped:\", skipped)\n"
+    }
+   ]
+  },
+  "12": {
+   "skip": "Free-choice file names and line counts are chosen inline in the task; no named variable controls the created files, so hidden file counts cannot be fixed."
+  },
+  "18": {
+   "skip": "Free-choice file names, counts and backup manifest are built in a loop over the learner own temp files; no named input controls the created files."
+  },
+  "23": {
+   "skip": "Free-choice explanation sentence with no input or calculation to check."
+  },
+  "24": {
+   "skip": "Free-choice temp file names and start number are chosen in the task; renaming depends on those files and hidden inputs cannot fix them."
+  },
+  "26": {
+   "skip": "Free-choice csv file names and amounts with no named input or require rule."
+  },
+  "30": {
+   "skip": "Free-choice ledger files and amounts are created in the task; rows, skipped and grand are accumulated from those learner files."
+  },
+  "36": {
+   "skip": "Free-choice source files and counts are created in the task; archive manifest depends on those learner files."
+  },
+  "40": {
+   "skip": "Free-choice inbox files and amounts are created in the task; rows, grand and skipped are accumulated from those learner files."
+  }
+ }
+}

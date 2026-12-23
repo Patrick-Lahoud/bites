@@ -1,0 +1,260 @@
+{
+ "unit": "files-and-json-deeper",
+ "module": "filesjson",
+ "items": {
+  "6": {
+   "skip": "Free-choice three words with no named input variable or callable function; output is a report about the chosen text."
+  },
+  "12": {
+   "skip": "Free-choice names, comment and marks with no named input variable or callable function; no hidden input can reach the CSV."
+  },
+  "18": {
+   "cases": [
+    {
+     "set": {
+      "roster": {
+       "model": "mint-model",
+       "count": 4,
+       "xs": [
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     },
+     "expect": "model: mint-model\ncount: 4\nxs: [1, 2, 3, 4]\nsame: True\n",
+     "label": "a different roster round-trips through JSON"
+    },
+    {
+     "set": {
+      "roster": {
+       "model": "sage-model",
+       "count": 2,
+       "xs": [
+        7,
+        8
+       ]
+      }
+     },
+     "expect": "model: sage-model\ncount: 2\nxs: [7, 8]\nsame: True\n",
+     "label": "smaller roster with new values"
+    }
+   ],
+   "good": [
+    {
+     "name": "append loop",
+     "code": "import json\ndata = {\"model\": \"linear-kale\", \"rows\": [{\"x\": 2}, {\"x\": 5}, {\"x\": 9}], \"tags\": [\"fresh\", \"green\"]}\nparsed = json.loads(json.dumps(data))\nrows = parsed[\"rows\"]\nxs = []\nfor row in rows:\n    xs.append(row[\"x\"])\nroster = {\"model\": parsed[\"model\"], \"count\": len(rows), \"xs\": xs}\ntext = json.dumps(roster, sort_keys=True)\ncopy = json.loads(text)\nprint(\"model:\", copy[\"model\"])\nprint(\"count:\", copy[\"count\"])\nprint(\"xs:\", copy[\"xs\"])\nprint(\"same:\", copy == roster)"
+    },
+    {
+     "name": "comprehension xs",
+     "code": "import json\ndata = {\"model\": \"linear-kale\", \"rows\": [{\"x\": 2}, {\"x\": 5}, {\"x\": 9}], \"tags\": [\"fresh\", \"green\"]}\nparsed = json.loads(json.dumps(data))\nrows = parsed[\"rows\"]\nxs = [row[\"x\"] for row in rows]\nroster = {\"model\": parsed[\"model\"], \"count\": len(rows), \"xs\": xs}\ntext = json.dumps(roster, sort_keys=True)\ncopy = json.loads(text)\nprint(\"model:\", copy[\"model\"])\nprint(\"count:\", copy[\"count\"])\nprint(\"xs:\", copy[\"xs\"])\nprint(\"same:\", copy == roster)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "prints original model not the round trip",
+     "code": "import json\ndata = {\"model\": \"linear-kale\", \"rows\": [{\"x\": 2}, {\"x\": 5}, {\"x\": 9}], \"tags\": [\"fresh\", \"green\"]}\nparsed = json.loads(json.dumps(data))\nrows = parsed[\"rows\"]\nxs = []\nfor row in rows:\n    xs.append(row[\"x\"])\nroster = {\"model\": parsed[\"model\"], \"count\": len(rows), \"xs\": xs}\ntext = json.dumps(roster, sort_keys=True)\ncopy = json.loads(text)\nprint(\"model:\", parsed[\"model\"])\nprint(\"count:\", copy[\"count\"])\nprint(\"xs:\", copy[\"xs\"])\nprint(\"same:\", copy == roster)"
+    }
+   ]
+  },
+  "22": {
+   "skip": "Free-choice dictionary and JSON stream with no named input variable or callable function."
+  },
+  "24": {
+   "cases": [
+    {
+     "set": {
+      "xs": [
+       5,
+       0,
+       5
+      ]
+     },
+     "expect": "count: 3\nids: ['a', 'b', 'c']\nxs: [5, 0, 5]\nmean: 3.3333333333333335\nwhat you built: JSON lines read back into a table\n",
+     "label": "new x values change the frame and mean"
+    },
+    {
+     "set": {
+      "xs": [
+       1,
+       3,
+       2
+      ]
+     },
+     "expect": "count: 3\nids: ['a', 'b', 'c']\nxs: [1, 3, 2]\nmean: 2.0\nwhat you built: JSON lines read back into a table\n",
+     "label": "another set of x values"
+    }
+   ],
+   "good": [
+    {
+     "name": "list get",
+     "code": "import json\nimport io\nimport pandas as pd\nrecords = [{\"id\": \"a\"}, {\"id\": \"b\", \"x\": 2}, {\"id\": \"c\", \"x\": 4}]\nlines = \"\\n\".join(json.dumps(r) for r in records)\nback = []\nstream = io.StringIO(lines)\nfor line in stream:\n    line = line.strip()\n    if line:\n        back.append(json.loads(line))\nxs = [r.get(\"x\", 0.0) for r in back]\npacket = pd.DataFrame({\"id\": [r[\"id\"] for r in back], \"x\": xs})\nprint(\"count:\", len(back))\nprint(\"ids:\", list(packet[\"id\"]))\nprint(\"xs:\", xs)\nprint(\"mean:\", float(packet[\"x\"].mean()))\nprint(\"what you built: JSON lines read back into a table\")"
+    },
+    {
+     "name": "loop get",
+     "code": "import json\nimport io\nimport pandas as pd\nrecords = [{\"id\": \"a\"}, {\"id\": \"b\", \"x\": 2}, {\"id\": \"c\", \"x\": 4}]\nlines = \"\\n\".join(json.dumps(r) for r in records)\nstream = io.StringIO(lines)\nback = []\nfor line in stream:\n    if line.strip():\n        back.append(json.loads(line))\nvalues = []\nfor r in back:\n    values.append(r.get(\"x\", 0.0))\nxs = values\npacket = pd.DataFrame({\"id\": [r[\"id\"] for r in back], \"x\": xs})\nprint(\"count:\", len(back))\nprint(\"ids:\", list(packet[\"id\"]))\nprint(\"xs:\", xs)\nprint(\"mean:\", float(packet[\"x\"].mean()))\nprint(\"what you built: JSON lines read back into a table\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "prints xs sorted instead of in order",
+     "code": "import json\nimport io\nimport pandas as pd\nrecords = [{\"id\": \"a\"}, {\"id\": \"b\", \"x\": 2}, {\"id\": \"c\", \"x\": 4}]\nlines = \"\\n\".join(json.dumps(r) for r in records)\nback = []\nstream = io.StringIO(lines)\nfor line in stream:\n    line = line.strip()\n    if line:\n        back.append(json.loads(line))\nxs = [r.get(\"x\", 0.0) for r in back]\npacket = pd.DataFrame({\"id\": [r[\"id\"] for r in back], \"x\": xs})\nprint(\"count:\", len(back))\nprint(\"ids:\", list(packet[\"id\"]))\nprint(\"xs:\", sorted(xs))\nprint(\"mean:\", float(packet[\"x\"].mean()))\nprint(\"what you built: JSON lines read back into a table\")"
+    }
+   ]
+  },
+  "25": {
+   "cases": [
+    {
+     "set": {
+      "settings": {
+       "name": "mint",
+       "epochs": 9,
+       "rate": 0.25
+      }
+     },
+     "expect": "epochs: 10\nrate: 0.25\n",
+     "label": "new settings change the edited value and rate"
+    },
+    {
+     "set": {
+      "settings": {
+       "name": "sage",
+       "epochs": 12,
+       "rate": 0.5
+      }
+     },
+     "expect": "epochs: 13\nrate: 0.5\n",
+     "label": "another settings dict"
+    }
+   ],
+   "good": [
+    {
+     "name": "increment loaded epoch",
+     "code": "import io\nimport json\nsettings = {\"name\": \"kale\", \"epochs\": 5, \"rate\": 0.1}\nbuf = io.StringIO()\njson.dump(settings, buf, indent=2, sort_keys=True)\nbuf.seek(0)\nloaded = json.load(buf)\nloaded[\"epochs\"] = loaded[\"epochs\"] + 1\nprint(\"epochs:\", loaded[\"epochs\"])\nprint(\"rate:\", loaded[\"rate\"])"
+    },
+    {
+     "name": "temp value",
+     "code": "import io\nimport json\nsettings = {\"name\": \"kale\", \"epochs\": 5, \"rate\": 0.1}\nbuf = io.StringIO()\njson.dump(settings, buf, indent=2, sort_keys=True)\nbuf.seek(0)\nloaded = json.load(buf)\nnext_epochs = loaded[\"epochs\"] + 1\nloaded[\"epochs\"] = next_epochs\nprint(\"epochs:\", next_epochs)\nprint(\"rate:\", loaded[\"rate\"])"
+    }
+   ],
+   "bad": [
+    {
+     "name": "hardcodes the new epoch count",
+     "code": "import io\nimport json\nsettings = {\"name\": \"kale\", \"epochs\": 5, \"rate\": 0.1}\nbuf = io.StringIO()\njson.dump(settings, buf, indent=2, sort_keys=True)\nbuf.seek(0)\nloaded = json.load(buf)\nloaded[\"epochs\"] = 6\nprint(\"epochs:\", loaded[\"epochs\"])\nprint(\"rate:\", loaded[\"rate\"])"
+    }
+   ]
+  },
+  "30": {
+   "cases": [
+    {
+     "set": {
+      "loaded": {
+       "name": "mint",
+       "weights": [
+        9,
+        8
+       ],
+       "bias": 1.5
+      }
+     },
+     "expect": "same: False\nweight: 9\nbias: 1.5\nerror: JSONDecodeError\nfallback: fallback-kale 0.0\n",
+     "label": "a changed loaded model breaks equality and weights"
+    },
+    {
+     "set": {
+      "loaded": {
+       "name": "sage",
+       "weights": [
+        3.25
+       ],
+       "bias": -0.5
+      }
+     },
+     "expect": "same: False\nweight: 3.25\nbias: -0.5\nerror: JSONDecodeError\nfallback: fallback-kale 0.0\n",
+     "label": "another loaded model"
+    }
+   ],
+   "good": [
+    {
+     "name": "direct equality",
+     "code": "import io\nimport json\nmodel = {\"name\": \"kale\", \"weights\": [0.5, 1.5], \"bias\": 0.25}\nbuf = io.StringIO()\njson.dump(model, buf, sort_keys=True)\nbuf.seek(0)\nloaded = json.load(buf)\nprint(\"same:\", loaded == model)\nprint(\"weight:\", loaded[\"weights\"][0])\nprint(\"bias:\", loaded[\"bias\"])\nbroken = '{\"name\": \"kale\", \"weights\": ['\ntry:\n    json.loads(broken)\nexcept json.JSONDecodeError as err:\n    print(\"error:\", type(err).__name__)\nfallback = {\"name\": \"fallback-kale\", \"weights\": [], \"bias\": 0.0}\nprint(\"fallback:\", fallback[\"name\"], fallback[\"bias\"])"
+    },
+    {
+     "name": "not equal form",
+     "code": "import io\nimport json\nmodel = {\"name\": \"kale\", \"weights\": [0.5, 1.5], \"bias\": 0.25}\nbuf = io.StringIO()\njson.dump(model, buf, sort_keys=True)\nbuf.seek(0)\nloaded = json.load(buf)\nprint(\"same:\", not (loaded != model))\nprint(\"weight:\", loaded[\"weights\"][0])\nprint(\"bias:\", loaded[\"bias\"])\nbroken = '{\"name\": \"kale\", \"weights\": ['\ntry:\n    json.loads(broken)\nexcept json.JSONDecodeError as err:\n    print(\"error:\", type(err).__name__)\nfallback = {\"name\": \"fallback-kale\", \"weights\": [], \"bias\": 0.0}\nprint(\"fallback:\", fallback[\"name\"], fallback[\"bias\"])"
+    }
+   ],
+   "bad": [
+    {
+     "name": "always claims the load matches",
+     "code": "import io\nimport json\nmodel = {\"name\": \"kale\", \"weights\": [0.5, 1.5], \"bias\": 0.25}\nbuf = io.StringIO()\njson.dump(model, buf, sort_keys=True)\nbuf.seek(0)\nloaded = json.load(buf)\nprint(\"same:\", True)\nprint(\"weight:\", loaded[\"weights\"][0])\nprint(\"bias:\", loaded[\"bias\"])\nbroken = '{\"name\": \"kale\", \"weights\": ['\ntry:\n    json.loads(broken)\nexcept json.JSONDecodeError as err:\n    print(\"error:\", type(err).__name__)\nfallback = {\"name\": \"fallback-kale\", \"weights\": [], \"bias\": 0.0}\nprint(\"fallback:\", fallback[\"name\"], fallback[\"bias\"])"
+    }
+   ]
+  },
+  "36": {
+   "cases": [
+    {
+     "set": {
+      "back": {
+       "version": 1,
+       "count": 2,
+       "rows": [
+        {
+         "name": "a",
+         "note": "mint, sweet",
+         "score": 3.5
+        },
+        {
+         "name": "b",
+         "note": "leek",
+         "score": 1.5
+        }
+       ]
+      }
+     },
+     "expect": "count matches: True\nfirst note: mint, sweet\nfirst score: 3.5\nsum: 5.0\n",
+     "label": "a loaded result with two scored rows"
+    },
+    {
+     "set": {
+      "back": {
+       "version": 1,
+       "count": 3,
+       "rows": [
+        {
+         "name": "a",
+         "note": "sage",
+         "score": 2
+        },
+        {
+         "name": "b",
+         "note": "basil",
+         "score": 4
+        }
+       ]
+      }
+     },
+     "expect": "count matches: False\nfirst note: sage\nfirst score: 2\nsum: 6.0\n",
+     "label": "a loaded result whose count does not match"
+    }
+   ],
+   "good": [
+    {
+     "name": "generator sum",
+     "code": "import csv\nimport io\nimport json\ntext = 'user,note,mark\\nana,\"kale, fresh\",4\\nben,mint,\\n'\nrecords = list(csv.DictReader(io.StringIO(text)))\ncleaned = []\nfor rec in records:\n    cleaned.append({\"name\": rec[\"user\"], \"note\": rec[\"note\"], \"score\": float(rec[\"mark\"] or 0.0)})\nresult = {\"version\": 1, \"count\": len(cleaned), \"rows\": cleaned}\nbuf = io.StringIO()\njson.dump(result, buf, sort_keys=True)\nbuf.seek(0)\nback = json.load(buf)\nprint(\"count matches:\", back[\"count\"] == len(back[\"rows\"]))\nprint(\"first note:\", back[\"rows\"][0][\"note\"])\nprint(\"first score:\", back[\"rows\"][0][\"score\"])\nprint(\"sum:\", float(sum(row[\"score\"] for row in back[\"rows\"])))"
+    },
+    {
+     "name": "loop sum",
+     "code": "import csv\nimport io\nimport json\ntext = 'user,note,mark\\nana,\"kale, fresh\",4\\nben,mint,\\n'\nrecords = list(csv.DictReader(io.StringIO(text)))\ncleaned = []\nfor rec in records:\n    cleaned.append({\"name\": rec[\"user\"], \"note\": rec[\"note\"], \"score\": float(rec[\"mark\"] or 0.0)})\nresult = {\"version\": 1, \"count\": len(cleaned), \"rows\": cleaned}\nbuf = io.StringIO()\njson.dump(result, buf, sort_keys=True)\nbuf.seek(0)\nback = json.load(buf)\nprint(\"count matches:\", back[\"count\"] == len(back[\"rows\"]))\nprint(\"first note:\", back[\"rows\"][0][\"note\"])\nprint(\"first score:\", back[\"rows\"][0][\"score\"])\ntotal = 0.0\nfor row in back[\"rows\"]:\n    total = total + row[\"score\"]\nprint(\"sum:\", float(sum([total])))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "sums only the first row score",
+     "code": "import csv\nimport io\nimport json\ntext = 'user,note,mark\\nana,\"kale, fresh\",4\\nben,mint,\\n'\nrecords = list(csv.DictReader(io.StringIO(text)))\ncleaned = []\nfor rec in records:\n    cleaned.append({\"name\": rec[\"user\"], \"note\": rec[\"note\"], \"score\": float(rec[\"mark\"] or 0.0)})\nresult = {\"version\": 1, \"count\": len(cleaned), \"rows\": cleaned}\nbuf = io.StringIO()\njson.dump(result, buf, sort_keys=True)\nbuf.seek(0)\nback = json.load(buf)\nprint(\"count matches:\", back[\"count\"] == len(back[\"rows\"]))\nprint(\"first note:\", back[\"rows\"][0][\"note\"])\nprint(\"first score:\", back[\"rows\"][0][\"score\"])\nprint(\"sum:\", float(sum([back[\"rows\"][0][\"score\"]])))"
+    }
+   ]
+  }
+ }
+}

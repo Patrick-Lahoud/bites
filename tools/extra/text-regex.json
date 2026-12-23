@@ -1,0 +1,250 @@
+{
+ "unit": "text-regex",
+ "module": "text",
+ "items": {
+  "6": {
+   "cases": [
+    {
+     "set": {
+      "label": "parcel 8 then parcel 451"
+     },
+     "label": "two other parcel tags",
+     "expect": "first: parcel 8\nnone: True\nall parcel: ['parcel', 'parcel'] 2\n"
+    },
+    {
+     "set": {
+      "label": "box parcel 100 with parcel 2"
+     },
+     "label": "parcel tags inside a sentence",
+     "expect": "first: parcel 100\nnone: True\nall parcel: ['parcel', 'parcel'] 2\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import re\nlabel = \"parcel 42 and parcel 7\"\nmatch = re.search(r\"parcel\\s+[0-9]+\", label)\nprint(\"first:\", match.group())\nprint(\"none:\", re.search(\"missing\", label) is None)\nfound = re.findall(r\"parcel\", label)\nprint(\"all parcel:\", found, len(found))"
+    },
+    {
+     "name": "alternative",
+     "code": "import re\nlabel = \"parcel 42 and parcel 7\"\nm = re.search(\"parcel [0-9]+\", label)\nnone = re.search(\"absent\", label)\nprint(\"first:\", m.group())\nprint(\"none:\", none == None)\nwords = re.findall(\"parcel\", label)\nprint(\"all parcel:\", words, words.count(\"parcel\"))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "ignores the label variable",
+     "code": "import re\nlabel = \"parcel 42 and parcel 7\"\ntext = \"parcel 42 and parcel 7\"\nmatch = re.search(r\"parcel\\s+[0-9]+\", text)\nprint(\"first:\", match.group())\nprint(\"none:\", re.search(\"missing\", text) is None)\nfound = re.findall(r\"parcel\", text)\nprint(\"all parcel:\", found, len(found))"
+    }
+   ]
+  },
+  "12": {
+   "cases": [
+    {
+     "set": {
+      "code": "xy4za8"
+     },
+     "label": "code = xy4za8",
+     "expect": "around: ['y4z']\ndigits: ['4', '8']\nletters: ['x', 'y', 'z', 'a']\nvowels: ['a']\nothers: ['x', 'y', 'z', 'a']\n"
+    },
+    {
+     "set": {
+      "code": "m1n2o3p"
+     },
+     "label": "code = m1n2o3p",
+     "expect": "around: ['m1n', 'o3p']\ndigits: ['1', '2', '3']\nletters: ['m', 'n', 'o', 'p']\nvowels: ['o']\nothers: ['m', 'n', 'o', 'p']\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import re\ncode = \"ab3cd9\"\naround = re.findall(\"[a-z][0-9][a-z]\", code)\ndigits = re.findall(\"[0-9]\", code)\nletters = re.findall(\"[a-z]\", code)\nvowels = re.findall(\"[aeiou]\", code)\nothers = re.findall(\"[^0-9]\", code)\nprint(\"around:\", around)\nprint(\"digits:\", digits)\nprint(\"letters:\", letters)\nprint(\"vowels:\", vowels)\nprint(\"others:\", others)"
+    },
+    {
+     "name": "alternative compiled patterns",
+     "code": "import re\ncode = \"ab3cd9\"\npatterns = [\"[a-z][0-9][a-z]\", \"[0-9]\", \"[a-z]\", \"[aeiou]\", \"[^0-9]\"]\nlabels = [\"around\", \"digits\", \"letters\", \"vowels\", \"others\"]\nfor name, pattern in zip(labels, patterns):\n    print(name + \":\", re.findall(pattern, code))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "scans a fixed literal code",
+     "code": "import re\ncode = \"ab3cd9\"\ntext = \"ab3cd9\"\naround = re.findall(\"[a-z][0-9][a-z]\", text)\ndigits = re.findall(\"[0-9]\", text)\nletters = re.findall(\"[a-z]\", text)\nvowels = re.findall(\"[aeiou]\", text)\nothers = re.findall(\"[^0-9]\", text)\nprint(\"around:\", around)\nprint(\"digits:\", digits)\nprint(\"letters:\", letters)\nprint(\"vowels:\", vowels)\nprint(\"others:\", others)"
+    }
+   ]
+  },
+  "13": {
+   "skip": "No named variable or callable function in the task; the learner writes a free message."
+  },
+  "18": {
+   "cases": [
+    {
+     "set": {
+      "text": "Receipts 7 123 4567"
+     },
+     "label": "three different number lengths",
+     "expect": "starts with receipts: True\none or more: ['7', '123', '4567']\nexact three: ['123', '456']\ntwo to four: ['123', '4567']\n"
+    },
+    {
+     "set": {
+      "text": "Receipts 99 888 12"
+     },
+     "label": "two-digit and three-digit lengths",
+     "expect": "starts with receipts: True\none or more: ['99', '888', '12']\nexact three: ['888']\ntwo to four: ['99', '888', '12']\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import re\ntext = \"Receipts 12 345 6789\"\nmany = re.findall(\"[0-9]+\", text)\nexact = re.findall(\"[0-9]{3}\", text)\nbetween = re.findall(\"[0-9]{2,4}\", text)\nprint(\"starts with receipts:\", bool(re.search(\"^Receipts\", text)))\nprint(\"one or more:\", many)\nprint(\"exact three:\", exact)\nprint(\"two to four:\", between)"
+    },
+    {
+     "name": "alternative match check",
+     "code": "import re\ntext = \"Receipts 12 345 6789\"\nmany = re.findall(\"[0-9]+\", text)\nexact = re.findall(\"[0-9]{3}\", text)\nbetween = re.findall(\"[0-9]{2,4}\", text)\nstarts = re.search(\"^Receipts\", text)\nprint(\"starts with receipts:\", starts is not None)\nprint(\"one or more:\", many)\nprint(\"exact three:\", exact)\nprint(\"two to four:\", between)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "searches a fixed literal receipt",
+     "code": "import re\ntext = \"Receipts 12 345 6789\"\nfixed = \"Receipts 12 345 6789\"\nmany = re.findall(\"[0-9]+\", fixed)\nexact = re.findall(\"[0-9]{3}\", fixed)\nbetween = re.findall(\"[0-9]{2,4}\", fixed)\nprint(\"starts with receipts:\", bool(re.search(\"^Receipts\", fixed)))\nprint(\"one or more:\", many)\nprint(\"exact three:\", exact)\nprint(\"two to four:\", between)"
+    }
+   ]
+  },
+  "24": {
+   "cases": [
+    {
+     "set": {
+      "row": "item: ZX-12"
+     },
+     "label": "row = item: ZX-12",
+     "expect": "letters: zx\ndigits: 12\nwhole shape: True\n"
+    },
+    {
+     "set": {
+      "row": "box: ABC-7"
+     },
+     "label": "row = box: ABC-7",
+     "expect": "letters: abc\ndigits: 7\nwhole shape: True\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import re\nrow = \"slug: PQ-408\"\nm = re.search(r\"(?P<letters>[A-Z]+)-(?P<digits>[0-9]+)\", row)\nprint(\"letters:\", m.group(\"letters\").lower())\nprint(\"digits:\", m.group(\"digits\"))\nprint(\"whole shape:\", bool(re.search(r\"^[a-z]+: [A-Z]+-[0-9]+$\", row)))"
+    },
+    {
+     "name": "alternative",
+     "code": "import re\nrow = \"slug: PQ-408\"\nshape = re.search(r\"^[a-z]+: [A-Z]+-[0-9]+$\", row)\nm = re.search(r\"(?P<letters>[A-Z]+)-(?P<digits>[0-9]+)\", row)\nprint(\"letters:\", m.group(\"letters\").lower())\nprint(\"digits:\", m.group(\"digits\"))\nprint(\"whole shape:\", shape is not None)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "checks a fixed literal row",
+     "code": "import re\nrow = \"slug: PQ-408\"\nfixed = \"slug: PQ-408\"\nm = re.search(r\"(?P<letters>[A-Z]+)-(?P<digits>[0-9]+)\", fixed)\nprint(\"letters:\", m.group(\"letters\").lower())\nprint(\"digits:\", m.group(\"digits\"))\nprint(\"whole shape:\", bool(re.search(r\"^[a-z]+: [A-Z]+-[0-9]+$\", fixed)))"
+    }
+   ]
+  },
+  "30": {
+   "cases": [
+    {
+     "set": {
+      "line": "jo   smith; 111-222-3333; note 01-02-2026"
+     },
+     "label": "another contact line",
+     "expect": "parts: ['jo   smith', '111-222-3333', 'note 01-02-2026']\nname: jo smith\nphone: 1112223333\n"
+    },
+    {
+     "set": {
+      "line": "sam  lee; 905-555-0100; joined 04-06-2025"
+     },
+     "label": "contact line with a different phone",
+     "expect": "parts: ['sam  lee', '905-555-0100', 'joined 04-06-2025']\nname: sam lee\nphone: 9055550100\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import re\nline = \"ana   lima; 333-444-5555; started 12-03-2027\"\nparts = re.split(r\";\\s*\", line)\nname = re.sub(r\"\\s+\", \" \", parts[0])\nphone = re.sub(r\"-\", \"\", parts[1])\nprint(\"parts:\", parts)\nprint(\"name:\", name)\nprint(\"phone:\", phone)"
+    },
+    {
+     "name": "alternative",
+     "code": "import re\nline = \"ana   lima; 333-444-5555; started 12-03-2027\"\nparts = re.split(\"; *\", line)\nname = re.sub(\" +\", \" \", parts[0])\nphone = parts[1].replace(\"-\", \"\")\nprint(\"parts:\", parts)\nprint(\"name:\", name)\nprint(\"phone:\", phone)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "cleans a fixed literal line",
+     "code": "import re\nline = \"ana   lima; 333-444-5555; started 12-03-2027\"\nfixed = \"ana   lima; 333-444-5555; started 12-03-2027\"\nparts = re.split(r\";\\s*\", fixed)\nname = re.sub(r\"\\s+\", \" \", parts[0])\nphone = re.sub(r\"-\", \"\", parts[1])\nprint(\"parts:\", parts)\nprint(\"name:\", name)\nprint(\"phone:\", phone)"
+    }
+   ]
+  },
+  "32": {
+   "skip": "No named variable or callable function in the task; the learner writes a free shopping line."
+  },
+  "36": {
+   "cases": [
+    {
+     "set": {
+      "line": "paid $9.05 on 03/11/2026 for order 12"
+     },
+     "label": "another receipt line",
+     "expect": "numbers: ['9', '05', '03', '11', '2026', '12']\nprices: ['$9.05']\ndate: 2026-11-03\nemail shape: True\norders: 2\ntable:\n    text number\norder 12     12\nrefund 5      5\n order 8      8\nshape only, not real validation\n"
+    },
+    {
+     "set": {
+      "line": "paid $105.50 on 28/01/2025 for order 77"
+     },
+     "label": "a receipt line with a larger price",
+     "expect": "numbers: ['105', '50', '28', '01', '2025', '77']\nprices: ['$105.50']\ndate: 2025-01-28\nemail shape: True\norders: 2\ntable:\n    text number\norder 12     12\nrefund 5      5\n order 8      8\nshape only, not real validation\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import re\nimport pandas as pd\nline = \"paid $27.60 on 14/02/2027 for order 58\"\nprint(\"numbers:\", re.findall(r\"[0-9]+\", line))\nprint(\"prices:\", re.findall(r\"\\$[0-9]+\\.[0-9]{2}\", line))\nm = re.search(r\"([0-9]{2})/([0-9]{2})/([0-9]{4})\", line)\nday, month, year = m.groups()\nprint(\"date:\", f\"{year}-{month}-{day}\")\nemail = \"user@example.test\"\nprint(\"email shape:\", bool(re.search(r\"^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$\", email)))\ndf = pd.DataFrame({\"text\": [\"order 12\", \"refund 5\", \"order 8\"]})\nprint(\"orders:\", int(df[\"text\"].str.contains(\"order\").sum()))\ndf[\"number\"] = df[\"text\"].str.extract(r\"([0-9]+)\")\nprint(\"table:\")\nprint(df.to_string(index=False))\nprint(\"shape only, not real validation\")"
+    },
+    {
+     "name": "alternative group order",
+     "code": "import re\nimport pandas as pd\nline = \"paid $27.60 on 14/02/2027 for order 58\"\nprint(\"numbers:\", re.findall(\"[0-9]+\", line))\nprint(\"prices:\", re.findall(\"\\\\$[0-9]+\\\\.[0-9]{2}\", line))\nday, month, year = re.search(r\"([0-9]{2})/([0-9]{2})/([0-9]{4})\", line).groups()\nprint(\"date:\", year + \"-\" + month + \"-\" + day)\nemail = \"user@example.test\"\nprint(\"email shape:\", re.search(r\"^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$\", email) is not None)\ndf = pd.DataFrame({\"text\": [\"order 12\", \"refund 5\", \"order 8\"]})\nprint(\"orders:\", df[\"text\"].str.contains(\"order\").sum())\ndf[\"number\"] = df[\"text\"].str.extract(r\"([0-9]+)\")\nprint(\"table:\")\nprint(df.to_string(index=False))\nprint(\"shape only, not real validation\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "audits a fixed literal receipt",
+     "code": "import re\nimport pandas as pd\nline = \"paid $27.60 on 14/02/2027 for order 58\"\nfixed = \"paid $27.60 on 14/02/2027 for order 58\"\nprint(\"numbers:\", re.findall(r\"[0-9]+\", fixed))\nprint(\"prices:\", re.findall(r\"\\$[0-9]+\\.[0-9]{2}\", fixed))\nm = re.search(r\"([0-9]{2})/([0-9]{2})/([0-9]{4})\", fixed)\nday, month, year = m.groups()\nprint(\"date:\", f\"{year}-{month}-{day}\")\nemail = \"user@example.test\"\nprint(\"email shape:\", bool(re.search(r\"^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$\", email)))\ndf = pd.DataFrame({\"text\": [\"order 12\", \"refund 5\", \"order 8\"]})\nprint(\"orders:\", int(df[\"text\"].str.contains(\"order\").sum()))\ndf[\"number\"] = df[\"text\"].str.extract(r\"([0-9]+)\")\nprint(\"table:\")\nprint(df.to_string(index=False))\nprint(\"shape only, not real validation\")"
+    }
+   ]
+  },
+  "40": {
+   "cases": [
+    {
+     "set": {
+      "line": "paid $12.05 on 07/09/2026; ref AB-901"
+     },
+     "label": "another customer line",
+     "expect": "numbers: ['12', '05', '07', '09', '2026', '901']\nprices: ['$12.05']\nparts: ['paid $12.05 on 07/09/2026', 'ref ab-901']\nref letters: ab\nref digits: 901\ndate: 2026-09-07\nclean line: one two three\nnames: ['Ana Lima', 'Jo Smith']\naudit complete\n"
+    },
+    {
+     "set": {
+      "line": "paid $5.99 on 01/12/2024; ref ZZ-10"
+     },
+     "label": "a customer line with another reference",
+     "expect": "numbers: ['5', '99', '01', '12', '2024', '10']\nprices: ['$5.99']\nparts: ['paid $5.99 on 01/12/2024', 'ref zz-10']\nref letters: zz\nref digits: 10\ndate: 2024-12-01\nclean line: one two three\nnames: ['Ana Lima', 'Jo Smith']\naudit complete\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import re\nimport pandas as pd\nline = \"paid $31.40 on 22/05/2027; ref QX-582\"\nlower = line.lower()\nprint(\"numbers:\", re.findall(r\"[0-9]+\", lower))\nprint(\"prices:\", re.findall(r\"\\$[0-9]+\\.[0-9]{2}\", lower))\nparts = re.split(r\";\\s*\", lower)\nprint(\"parts:\", parts)\nm = re.search(r\"(?P<letters>[A-Z]+)-(?P<digits>[0-9]+)\", line)\nprint(\"ref letters:\", m.group(\"letters\").lower())\nprint(\"ref digits:\", m.group(\"digits\"))\nd = re.search(r\"([0-9]{2})/([0-9]{2})/([0-9]{4})\", lower)\nday, month, year = d.groups()\nprint(\"date:\", f\"{year}-{month}-{day}\")\nclean = re.sub(r\"\\s+\", \" \", \"one   two   three\")\nprint(\"clean line:\", clean)\ndf = pd.DataFrame({\"name\": [\"Ana   Lima\", \"Jo   Smith\"]})\nprint(\"names:\", list(df[\"name\"].str.replace(r\"\\s+\", \" \", regex=True)))\nprint(\"audit complete\")"
+    },
+    {
+     "name": "alternative",
+     "code": "import re\nimport pandas as pd\nline = \"paid $31.40 on 22/05/2027; ref QX-582\"\nlower = line.lower()\nprint(\"numbers:\", re.findall(\"[0-9]+\", lower))\nprint(\"prices:\", re.findall(\"\\\\$[0-9]+\\\\.[0-9]{2}\", lower))\nparts = re.split(\"; *\", lower)\nprint(\"parts:\", parts)\nm = re.search(r\"(?P<letters>[A-Z]+)-(?P<digits>[0-9]+)\", line)\nprint(\"ref letters:\", m.group(\"letters\").lower())\nprint(\"ref digits:\", m.group(\"digits\"))\nday, month, year = re.search(r\"([0-9]{2})/([0-9]{2})/([0-9]{4})\", lower).groups()\nprint(\"date:\", year + \"-\" + month + \"-\" + day)\nclean = re.sub(\" +\", \" \", \"one   two   three\")\nprint(\"clean line:\", clean)\ndf = pd.DataFrame({\"name\": [\"Ana   Lima\", \"Jo   Smith\"]})\nprint(\"names:\", list(df[\"name\"].str.replace(r\"\\s+\", \" \", regex=True)))\nprint(\"audit complete\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "audits a fixed literal customer line",
+     "code": "import re\nimport pandas as pd\nline = \"paid $31.40 on 22/05/2027; ref QX-582\"\nfixed = \"paid $31.40 on 22/05/2027; ref QX-582\"\nlower = fixed.lower()\nprint(\"numbers:\", re.findall(r\"[0-9]+\", lower))\nprint(\"prices:\", re.findall(r\"\\$[0-9]+\\.[0-9]{2}\", lower))\nparts = re.split(r\";\\s*\", lower)\nprint(\"parts:\", parts)\nm = re.search(r\"(?P<letters>[A-Z]+)-(?P<digits>[0-9]+)\", fixed)\nprint(\"ref letters:\", m.group(\"letters\").lower())\nprint(\"ref digits:\", m.group(\"digits\"))\nd = re.search(r\"([0-9]{2})/([0-9]{2})/([0-9]{4})\", lower)\nday, month, year = d.groups()\nprint(\"date:\", f\"{year}-{month}-{day}\")\nclean = re.sub(r\"\\s+\", \" \", \"one   two   three\")\nprint(\"clean line:\", clean)\ndf = pd.DataFrame({\"name\": [\"Ana   Lima\", \"Jo   Smith\"]})\nprint(\"names:\", list(df[\"name\"].str.replace(r\"\\s+\", \" \", regex=True)))\nprint(\"audit complete\")"
+    }
+   ]
+  }
+ }
+}

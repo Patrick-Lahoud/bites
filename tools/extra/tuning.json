@@ -1,0 +1,432 @@
+{
+ "unit": "tuning",
+ "module": "tuning",
+ "items": {
+  "6": {
+   "cases": [
+    {
+     "set": {
+      "scores": {
+       "1": 100,
+       "2": 90,
+       "3": 100,
+       "4": 80,
+       "5": 70
+      }
+     },
+     "label": "tie at the top keeps the first sorted key",
+     "expect": "best setting: 1\nbest score: 100\nmax agrees: True\nwhat you built: a score table search\n"
+    },
+    {
+     "set": {
+      "scores": {
+       "1": 10,
+       "2": 20,
+       "3": 70,
+       "4": 70,
+       "5": 40
+      }
+     },
+     "label": "keys out of order with a tie",
+     "expect": "best setting: 3\nbest score: 70\nmax agrees: True\nwhat you built: a score table search\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "scores = {1: 50, 2: 70, 3: 70, 4: 60, 5: 80}\ndef score(handle):\n    return scores[handle]\nbest_k = min(scores)\nbest_score = scores[best_k]\nfor handle in sorted(scores):\n    slider = scores[handle]\n    if slider > best_score:\n        best_k = handle\n        best_score = slider\ntop = max(scores, key=score)\nprint(\"best setting:\", best_k)\nprint(\"best score:\", best_score)\nprint(\"max agrees:\", top == best_k)\nprint(\"what you built: a score table search\")"
+    },
+    {
+     "name": "sorted items loop",
+     "code": "scores = {1: 50, 2: 70, 3: 70, 4: 60, 5: 80}\ndef score(handle):\n    return scores[handle]\nkeys = sorted(scores)\nbest_k = keys[0]\nbest_score = score(keys[0])\nfor handle in sorted(scores):\n    slider = score(handle)\n    if slider > best_score:\n        best_k, best_score = handle, slider\ntop = max(scores, key=score)\nprint(\"best setting:\", best_k)\nprint(\"best score:\", best_score)\nprint(\"max agrees:\", top == best_k)\nprint(\"what you built: a score table search\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "updates on ties too",
+     "code": "scores = {1: 50, 2: 70, 3: 70, 4: 60, 5: 80}\ndef score(handle):\n    return scores[handle]\n# update only when slider > best_score\nbest_k = min(scores)\nbest_score = scores[best_k]\nfor handle in sorted(scores):\n    slider = scores[handle]\n    if slider >= best_score:\n        best_k = handle\n        best_score = slider\ntop = max(scores, key=score)\nprint(\"best setting:\", best_k)\nprint(\"best score:\", best_score)\nprint(\"max agrees:\", top == best_k)\nprint(\"what you built: a score table search\")"
+    }
+   ]
+  },
+  "12": {
+   "cases": [
+    {
+     "set": {
+      "scores": {
+       "0.0": 0.1,
+       "0.1": 0.9,
+       "0.2": 0.4,
+       "0.3": 0.5,
+       "0.4": 0.6,
+       "0.5": 0.7,
+       "0.6": 0.8,
+       "0.7": 0.9,
+       "0.8": 0.2,
+       "0.9": 0.3,
+       "1.0": 0.2
+      }
+     },
+     "label": "top score ties at 0.1 and 0.7",
+     "expect": "threshold count: 11\ntop score: 0.9\ntied thresholds: ['0.1', '0.7']\nchosen threshold: 0.1\ntied count: 2\nwhat you built: threshold grid\n"
+    },
+    {
+     "set": {
+      "scores": {
+       "0.0": 0.4,
+       "0.1": 0.1,
+       "0.2": 0.2,
+       "0.3": 0.3,
+       "0.4": 0.5,
+       "0.5": 0.6,
+       "0.6": 0.7,
+       "0.7": 0.8,
+       "0.8": 0.7,
+       "0.9": 0.5,
+       "1.0": 0.9
+      }
+     },
+     "label": "top score at the last threshold",
+     "expect": "threshold count: 11\ntop score: 0.9\ntied thresholds: ['1.0']\nchosen threshold: 1.0\ntied count: 1\nwhat you built: threshold grid\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "scores = {\"0.0\": 0.2, \"0.1\": 0.5, \"0.2\": 0.8, \"0.3\": 0.6, \"0.4\": 0.8, \"0.5\": 0.4, \"0.6\": 0.3, \"0.7\": 0.7, \"0.8\": 0.1, \"0.9\": 0.5, \"1.0\": 0.0}\nbest_t = None\nbest_score = -1\nfor i in range(11):\n    t = f\"{round(i * 0.1, 1):.1f}\"\n    s = scores[t]\n    if s > best_score:\n        best_t = t\n        best_score = s\ntop = max(scores.values())\ntied = [t for t in scores if scores[t] == top]\nprint(\"threshold count:\", len(scores))\nprint(\"top score:\", best_score)\nprint(\"tied thresholds:\", tied)\nprint(\"chosen threshold:\", best_t)\nprint(\"tied count:\", len(tied))\nprint(\"what you built: threshold grid\")"
+    },
+    {
+     "name": "sorted thresholds",
+     "code": "scores = {\"0.0\": 0.2, \"0.1\": 0.5, \"0.2\": 0.8, \"0.3\": 0.6, \"0.4\": 0.8, \"0.5\": 0.4, \"0.6\": 0.3, \"0.7\": 0.7, \"0.8\": 0.1, \"0.9\": 0.5, \"1.0\": 0.0}\nbest_t = None\nbest_score = -1\nthresholds = []\nfor i in range(11):\n    thresholds.append(f\"{round(i * 0.1, 1):.1f}\")\nfor t in thresholds:\n    s = scores[t]\n    if s > best_score:\n        best_t = t\n        best_score = s\ntop = max(scores.values())\ntied = sorted([t for t in scores if scores[t] == top], key=float)\nprint(\"threshold count:\", len(scores))\nprint(\"top score:\", best_score)\nprint(\"tied thresholds:\", tied)\nprint(\"chosen threshold:\", best_t)\nprint(\"tied count:\", len(tied))\nprint(\"what you built: threshold grid\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "misses the last threshold",
+     "code": "scores = {\"0.0\": 0.2, \"0.1\": 0.5, \"0.2\": 0.8, \"0.3\": 0.6, \"0.4\": 0.8, \"0.5\": 0.4, \"0.6\": 0.3, \"0.7\": 0.7, \"0.8\": 0.1, \"0.9\": 0.5, \"1.0\": 0.0}\nbest_t = None\nbest_score = -1\nfor i in range(10):\n    t = f\"{round(i * 0.1, 1):.1f}\"\n    s = scores[t]\n    if s > best_score:\n        best_t = t\n        best_score = s\ntop = max(scores.values())\ntied = [t for t in scores if scores[t] == top]\nprint(\"threshold count:\", len(scores))\nprint(\"top score:\", best_score)\nprint(\"tied thresholds:\", tied)\nprint(\"chosen threshold:\", best_t)\nprint(\"tied count:\", len(tied))\nprint(\"what you built: threshold grid\")"
+    }
+   ]
+  },
+  "18": {
+   "cases": [
+    {
+     "set": {
+      "scores": {
+       "1": 0.2,
+       "2": 0.9,
+       "3": 0.9,
+       "4": 0.7
+      },
+      "held": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     "label": "four perfect held rows",
+     "expect": "best setting: 2\nbest score: 0.9\nheld rows: 4\nheld score: 1.0\nproved little: True\nwhat you built: held-out check\n"
+    },
+    {
+     "set": {
+      "scores": {
+       "1": 0.6,
+       "2": 0.4,
+       "3": 0.9,
+       "4": 0.8
+      },
+      "held": [
+       true,
+       false,
+       false,
+       false
+      ]
+     },
+     "label": "one of four correct",
+     "expect": "best setting: 3\nbest score: 0.9\nheld rows: 4\nheld score: 0.25\nproved little: False\nwhat you built: held-out check\n"
+    },
+    {
+     "set": {
+      "scores": {
+       "1": 0.6,
+       "2": 0.4,
+       "3": 0.9,
+       "4": 0.8
+      },
+      "held": [
+       true,
+       true,
+       true
+      ]
+     },
+     "label": "three perfect held rows",
+     "expect": "best setting: 3\nbest score: 0.9\nheld rows: 3\nheld score: 1.0\nproved little: False\nwhat you built: held-out check\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "scores = {1: 0.5, 2: 0.8, 3: 0.8, 4: 0.6}\nheld = [True, False, True, True]\ndef score(k):\n    return scores[k]\nbest_k = max(scores, key=score)\nbest_score = scores[best_k]\nheld_score = sum(held) / len(held)\nproved_little = len(held) == 4 and held_score == 1.0\nprint(\"best setting:\", best_k)\nprint(\"best score:\", best_score)\nprint(\"held rows:\", len(held))\nprint(\"held score:\", held_score)\nprint(\"proved little:\", proved_little)\nprint(\"what you built: held-out check\")"
+    },
+    {
+     "name": "lambda max",
+     "code": "scores = {1: 0.5, 2: 0.8, 3: 0.8, 4: 0.6}\nheld = [True, False, True, True]\nbest_k = max(scores, key=lambda k: scores[k])\nbest_score = scores[best_k]\nheld_score = sum(held) / len(held)\nproved_little = len(held) == 4 and held_score == 1.0\nprint(\"best setting:\", best_k)\nprint(\"best score:\", best_score)\nprint(\"held rows:\", len(held))\nprint(\"held score:\", held_score)\nprint(\"proved little:\", proved_little)\nprint(\"what you built: held-out check\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "ignores the four-row size check",
+     "code": "scores = {1: 0.5, 2: 0.8, 3: 0.8, 4: 0.6}\nheld = [True, False, True, True]\ndef score(k):\n    return scores[k]\nbest_k = max(scores, key=score)\nbest_score = scores[best_k]\nheld_score = sum(held) / len(held)\nsize_check = len(held) == 4\nproved_little = held_score == 1.0\nprint(\"best setting:\", best_k)\nprint(\"best score:\", best_score)\nprint(\"held rows:\", len(held))\nprint(\"held score:\", held_score)\nprint(\"proved little:\", proved_little)\nprint(\"what you built: held-out check\")"
+    }
+   ]
+  },
+  "24": {
+   "cases": [
+    {
+     "set": {
+      "ks": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "rates": [
+       0.1,
+       0.2
+      ],
+      "scores": {
+       "1:0.1": 0.9,
+       "1:0.2": 0.4,
+       "2:0.1": 0.5,
+       "3:0.1": 0.3,
+       "3:0.2": 0.9,
+       "4:0.2": 0.2
+      }
+     },
+     "label": "two missing pairs and a tie at the top",
+     "expect": "grid size: 8\ntested pairs: 6\ntop score: 0.9\ntied pairs: ['1:0.1', '3:0.2']\nchosen pair: 1:0.1\nuntested pairs: 2\nwhat you built: tuning grid with a missing pair\n"
+    },
+    {
+     "set": {
+      "ks": [
+       2,
+       4,
+       6
+      ],
+      "rates": [
+       0.05,
+       0.15,
+       0.25
+      ],
+      "scores": {
+       "2:0.05": 0.2,
+       "2:0.15": 0.3,
+       "2:0.25": 0.4,
+       "4:0.05": 0.7,
+       "4:0.15": 0.8,
+       "4:0.25": 0.5,
+       "6:0.05": 0.8,
+       "6:0.15": 0.6,
+       "6:0.25": 0.1
+      }
+     },
+     "label": "one missing pair and a tie",
+     "expect": "grid size: 9\ntested pairs: 9\ntop score: 0.8\ntied pairs: ['4:0.15', '6:0.05']\nchosen pair: 4:0.15\nuntested pairs: 0\nwhat you built: tuning grid with a missing pair\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "ks = [1, 2, 3]\nrates = [0.1, 0.2, 0.3]\nscores = {\"1:0.1\": 0.6, \"1:0.2\": 0.8, \"1:0.3\": 0.5, \"2:0.1\": 0.8, \"2:0.2\": 0.7, \"2:0.3\": 0.4, \"3:0.1\": 0.3, \"3:0.2\": 0.2}\nbest_pair = None\nbest_score = -1\nfor pair in sorted(scores):\n    if scores[pair] > best_score:\n        best_pair = pair\n        best_score = scores[pair]\ntop = best_score\ntied = [pair for pair in sorted(scores) if scores[pair] == top]\nall_pairs = [f\"{k}:{r}\" for k in ks for r in rates]\nmissing = [pair for pair in all_pairs if pair not in scores]\nprint(\"grid size:\", len(ks) * len(rates))\nprint(\"tested pairs:\", len(scores))\nprint(\"top score:\", top)\nprint(\"tied pairs:\", tied)\nprint(\"chosen pair:\", best_pair)\nprint(\"untested pairs:\", len(missing))\nprint(\"what you built: tuning grid with a missing pair\")"
+    },
+    {
+     "name": "items loop",
+     "code": "ks = [1, 2, 3]\nrates = [0.1, 0.2, 0.3]\nscores = {\"1:0.1\": 0.6, \"1:0.2\": 0.8, \"1:0.3\": 0.5, \"2:0.1\": 0.8, \"2:0.2\": 0.7, \"2:0.3\": 0.4, \"3:0.1\": 0.3, \"3:0.2\": 0.2}\nbest_pair = None\nbest_score = -1\nfor pair, value in sorted(scores.items()):\n    if value > best_score:\n        best_pair = pair\n        best_score = value\ntop = max(scores.values())\ntied = [pair for pair in sorted(scores) if scores[pair] == top]\nmissing_count = 0\nfor k in ks:\n    for r in rates:\n        if f\"{k}:{r}\" not in scores:\n            missing_count += 1\nprint(\"grid size:\", len(ks) * len(rates))\nprint(\"tested pairs:\", len(scores))\nprint(\"top score:\", top)\nprint(\"tied pairs:\", tied)\nprint(\"chosen pair:\", best_pair)\nprint(\"untested pairs:\", missing_count)\nprint(\"what you built: tuning grid with a missing pair\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "updates on ties too",
+     "code": "ks = [1, 2, 3]\nrates = [0.1, 0.2, 0.3]\nscores = {\"1:0.1\": 0.6, \"1:0.2\": 0.8, \"1:0.3\": 0.5, \"2:0.1\": 0.9, \"2:0.2\": 0.7, \"2:0.3\": 0.4, \"3:0.1\": 0.3, \"3:0.2\": 0.2}\n# update only when score > best_score\nbest_pair = None\nbest_score = -1\nfor pair in sorted(scores):\n    if scores[pair] >= best_score:\n        best_pair = pair\n        best_score = scores[pair]\ntop = best_score\ntied = [pair for pair in sorted(scores) if scores[pair] == top]\nall_pairs = [f\"{k}:{r}\" for k in ks for r in rates]\nmissing = [pair for pair in all_pairs if pair not in scores]\nprint(\"grid size:\", len(ks) * len(rates))\nprint(\"tested pairs:\", len(scores))\nprint(\"top score:\", top)\nprint(\"tied pairs:\", tied)\nprint(\"chosen pair:\", best_pair)\nprint(\"untested pairs:\", len(missing))\nprint(\"what you built: tuning grid with a missing pair\")"
+    }
+   ]
+  },
+  "30": {
+   "cases": [
+    {
+     "set": {
+      "validation_scores": {
+       "1": 0.3,
+       "2": 0.9,
+       "3": 0.9,
+       "4": 0.9
+      },
+      "test_scores": {
+       "1": 0.1,
+       "2": 0.4,
+       "3": 0.5,
+       "4": 0.6
+      }
+     },
+     "label": "three-way tie in validation",
+     "expect": "chosen setting: 2\nvalidation score: 0.9\ntest score: 0.4\ntest used for choosing: False\nwhat you built: validation choice checked once on test\n"
+    },
+    {
+     "set": {
+      "validation_scores": {
+       "1": 0.8,
+       "2": 0.8,
+       "3": 0.5,
+       "4": 0.7
+      },
+      "test_scores": {
+       "1": 0.2,
+       "2": 0.9,
+       "3": 0.1,
+       "4": 0.3
+      }
+     },
+     "label": "unsorted validation dict with a tie",
+     "expect": "chosen setting: 1\nvalidation score: 0.8\ntest score: 0.2\ntest used for choosing: False\nwhat you built: validation choice checked once on test\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "validation_scores = {1: 0.8, 2: 0.7, 3: 0.6, 4: 0.5}\ntest_scores = {1: 0.65, 2: 0.7, 3: 0.75, 4: 0.5}\nbest_k = min(validation_scores)\nbest_score = validation_scores[best_k]\nfor k in sorted(validation_scores):\n    if validation_scores[k] > best_score:\n        best_k = k\n        best_score = validation_scores[k]\nprint(\"chosen setting:\", best_k)\nprint(\"validation score:\", best_score)\nprint(\"test score:\", test_scores[best_k])\nprint(\"test used for choosing:\", False)\nprint(\"what you built: validation choice checked once on test\")"
+    },
+    {
+     "name": "items loop",
+     "code": "validation_scores = {1: 0.8, 2: 0.7, 3: 0.6, 4: 0.5}\ntest_scores = {1: 0.65, 2: 0.7, 3: 0.75, 4: 0.5}\nkeys = sorted(validation_scores)\nbest_k = keys[0]\nbest_score = validation_scores[best_k]\nfor k in sorted(validation_scores):\n    if validation_scores[k] > best_score:\n        best_k = k\n        best_score = validation_scores[k]\nprint(\"chosen setting:\", best_k)\nprint(\"validation score:\", best_score)\nprint(\"test score:\", test_scores[best_k])\nprint(\"test used for choosing:\", False)\nprint(\"what you built: validation choice checked once on test\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "test score from the smallest key",
+     "code": "validation_scores = {1: 0.8, 2: 0.7, 3: 0.6, 4: 0.5}\ntest_scores = {1: 0.65, 2: 0.7, 3: 0.75, 4: 0.5}\nbest_k = max(validation_scores, key=validation_scores.get)\nbest_score = validation_scores[best_k]\nfor k in sorted(validation_scores):\n    if validation_scores[k] > best_score + 1:\n        best_k = k\n        best_score = validation_scores[k]\nchosen_test = test_scores[best_k]\nprint(\"chosen setting:\", best_k)\nprint(\"validation score:\", best_score)\nprint(\"test score:\", test_scores[min(test_scores)])\nprint(\"test used for choosing:\", False)\nprint(\"what you built: validation choice checked once on test\")"
+    }
+   ]
+  },
+  "33": {
+   "cases": [
+    {
+     "set": {
+      "correct": 7,
+      "total": 9
+     },
+     "label": "seven of nine",
+     "expect": "correct: 7 of 9\nscore: 0.78\npercent: 77.8\nnote: sixteen of twenty is a strong score.\n"
+    },
+    {
+     "set": {
+      "correct": 1,
+      "total": 3
+     },
+     "label": "one of three",
+     "expect": "correct: 1 of 3\nscore: 0.33\npercent: 33.3\nnote: sixteen of twenty is a strong score.\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "correct = 16\ntotal = 20\nscore = correct / total\nprint(\"correct:\", correct, \"of\", total)\nprint(\"score:\", round(score, 2))\nprint(\"percent:\", round(score * 100, 1))\nprint(\"note: sixteen of twenty is a strong score.\")"
+    },
+    {
+     "name": "named percent",
+     "code": "correct = 16\ntotal = 20\nscore = correct / total\npercent = round(score * 100, 1)\nprint(\"correct:\", correct, \"of\", total)\nprint(\"score:\", round(score, 2))\nprint(\"percent:\", percent)\nprint(\"note: sixteen of twenty is a strong score.\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "percentage rounded to whole numbers",
+     "code": "correct = 16\ntotal = 20\nscore = correct / total\nprint(\"correct:\", correct, \"of\", total)\nprint(\"score:\", round(score, 2))\nprint(\"percent:\", round(score * 100, 0))\nprint(\"note: sixteen of twenty is a strong score.\")"
+    }
+   ]
+  },
+  "34": {
+   "cases": [
+    {
+     "set": {
+      "train_best": 7,
+      "train_score": 0.72,
+      "test_best": 3,
+      "test_score": 0.65
+     },
+     "label": "train 7 and test 3",
+     "expect": "train: 7 0.72\ntest: 3 0.65\nnote: train picked k=7 at 0.72; test picked k=3 at 0.65; a small test set is weak proof.\n"
+    },
+    {
+     "set": {
+      "train_best": 2,
+      "train_score": 0.91,
+      "test_best": 4,
+      "test_score": 0.88
+     },
+     "label": "train 2 and test 4",
+     "expect": "train: 2 0.91\ntest: 4 0.88\nnote: train picked k=2 at 0.91; test picked k=4 at 0.88; a small test set is weak proof.\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "train_best = 5\ntrain_score = 0.80\ntest_best = 1\ntest_score = 1.00\nnote = f\"train picked k={train_best} at {train_score}; test picked k={test_best} at {test_score}; a small test set is weak proof.\"\nprint(\"train:\", train_best, train_score)\nprint(\"test:\", test_best, test_score)\nprint(\"note:\", note)"
+    },
+    {
+     "name": "print note directly",
+     "code": "train_best = 5\ntrain_score = 0.80\ntest_best = 1\ntest_score = 1.00\nprint(\"train:\", train_best, train_score)\nprint(\"test:\", test_best, test_score)\nprint(\"note:\", f\"train picked k={train_best} at {train_score}; test picked k={test_best} at {test_score}; a small test set is weak proof.\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "note hardcodes the train setting",
+     "code": "train_best = 5\ntrain_score = 0.80\ntest_best = 1\ntest_score = 1.00\nnote = f\"train picked k=5 at {train_score}; test picked k={test_best} at {test_score}; a small test set is weak proof.\"\nprint(\"train:\", train_best, train_score)\nprint(\"test:\", test_best, test_score)\nprint(\"note:\", note)"
+    }
+   ]
+  },
+  "36": {
+   "cases": [
+    {
+     "set": {
+      "scores": {
+       "2": 0.5,
+       "4": 0.9,
+       "6": 0.9,
+       "8": 0.7,
+       "10": 0.6
+      }
+     },
+     "label": "non-contiguous keys with a tie",
+     "expect": "best setting: 4\nbest score: 0.9\nbest percent: 90.0\nevery key in range: True\nwhat you built: score report\n"
+    },
+    {
+     "set": {
+      "scores": {
+       "1": 0.2,
+       "2": 0.9,
+       "3": 0.9,
+       "4": 0.9,
+       "5": 0.9
+      }
+     },
+     "label": "contiguous keys with four-way tie",
+     "expect": "best setting: 2\nbest score: 0.9\nbest percent: 90.0\nevery key in range: True\nwhat you built: score report\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "scores = {\"1\": 0.55, \"2\": 0.72, \"3\": 0.85, \"4\": 0.8, \"5\": 0.65}\nscore_map = {int(k): v for k, v in scores.items()}\nbest_k = min(score_map)\nbest_score = score_map[best_k]\nfor k in sorted(scores):\n    num = int(k)\n    if score_map[num] > best_score:\n        best_k = num\n        best_score = score_map[num]\nks = list(range(min(score_map), max(score_map) + 1))\nsame_range = all(k in ks for k in score_map)\nprint(\"best setting:\", best_k)\nprint(\"best score:\", round(best_score, 2))\nprint(\"best percent:\", round(best_score * 100, 1))\nprint(\"every key in range:\", same_range)\nprint(\"what you built: score report\")"
+    },
+    {
+     "name": "sorted keys with int parsing",
+     "code": "scores = {\"1\": 0.55, \"2\": 0.72, \"3\": 0.85, \"4\": 0.8, \"5\": 0.65}\nscore_map = {int(k): v for k, v in scores.items()}\nbest_k = min(score_map)\nbest_score = score_map[best_k]\nfor k in sorted(scores):\n    num = int(k)\n    value = score_map[num]\n    if value > best_score:\n        best_k = num\n        best_score = value\nks = list(range(min(score_map), max(score_map) + 1))\nsame_range = all(k in ks for k in score_map)\nprint(\"best setting:\", best_k)\nprint(\"best score:\", round(best_score, 2))\nprint(\"best percent:\", round(best_score * 100, 1))\nprint(\"every key in range:\", same_range)\nprint(\"what you built: score report\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "updates on ties too",
+     "code": "scores = {\"1\": 0.55, \"2\": 0.72, \"3\": 0.85, \"4\": 0.8, \"5\": 0.65}\nscore_map = {int(k): v for k, v in scores.items()}\n# update only when score > best_score\nbest_k = min(score_map)\nbest_score = score_map[best_k]\nfor k in sorted(scores):\n    num = int(k)\n    if score_map[num] >= best_score:\n        best_k = num\n        best_score = score_map[num]\nks = list(range(min(score_map), max(score_map) + 1))\nsame_range = all(k in ks for k in score_map)\nprint(\"best setting:\", best_k)\nprint(\"best score:\", round(best_score, 2))\nprint(\"best percent:\", round(best_score * 100, 1))\nprint(\"every key in range:\", same_range)\nprint(\"what you built: score report\")"
+    }
+   ]
+  }
+ }
+}

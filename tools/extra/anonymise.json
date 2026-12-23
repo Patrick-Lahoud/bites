@@ -1,0 +1,193 @@
+{
+ "unit": "anonymise",
+ "module": "anonymise",
+ "items": {
+  "6": {
+   "cases": [
+    {
+     "set": {
+      "rows": [
+       {
+        "fake_id": "a1",
+        "name": "A",
+        "phone": "111",
+        "email": "one@example.test",
+        "score": 1
+       },
+       {
+        "fake_id": "a2",
+        "name": "B",
+        "phone": "222",
+        "email": "two@example.test",
+        "score": 2
+       },
+       {
+        "fake_id": "a3",
+        "name": "C",
+        "phone": "333",
+        "email": "one@example.test",
+        "score": 3
+       }
+      ],
+      "ids": [
+       "a1",
+       "a2",
+       "a3"
+      ]
+     },
+     "label": "three new fake rows with first and third email shared",
+     "expect": "id map: {'a1': 1, 'a2': 2, 'a3': 3}\nrows: 3\nfirst sheet: {'fake_id': 'a1', 'email': 'one@example.test', 'score': 1}\nfirst short id: 18168b37\nemails match: True\nid map same twice: True\nwhat you built: id map, sheet, short ids and email check\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import hashlib\nrows = [\n {\"fake_id\": \"f1\", \"name\": \"Ada\", \"phone\": \"555-0101\", \"email\": \"same@example.test\", \"score\": 80},\n {\"fake_id\": \"f2\", \"name\": \"Ben\", \"phone\": \"555-0102\", \"email\": \"other@example.test\", \"score\": 90},\n {\"fake_id\": \"f3\", \"name\": \"Cara\", \"phone\": \"555-0103\", \"email\": \"same@example.test\", \"score\": 70},\n]\nids = [\"f1\", \"f2\", \"f3\"]\nid_map = {fake_id: i for i, fake_id in enumerate(ids, start=1)}\nsheets = [{k: v for k, v in row.items() if k not in [\"name\", \"phone\"]} for row in rows]\nshort_ids = [hashlib.sha256(row[\"email\"].encode(\"utf-8\")).hexdigest()[:8] for row in rows]\nprint(\"id map:\", id_map)\nprint(\"rows:\", len(rows))\nprint(\"first sheet:\", sheets[0])\nprint(\"first short id:\", short_ids[0])\nprint(\"emails match:\", rows[0][\"email\"] == rows[2][\"email\"])\nprint(\"id map same twice:\", id_map[ids[0]] == id_map[ids[0]])\nprint(\"what you built: id map, sheet, short ids and email check\")"
+    },
+    {
+     "name": "alternative loop and enumerate",
+     "code": "import hashlib\nrows = [\n {\"fake_id\": \"f1\", \"name\": \"Ada\", \"phone\": \"555-0101\", \"email\": \"same@example.test\", \"score\": 80},\n {\"fake_id\": \"f2\", \"name\": \"Ben\", \"phone\": \"555-0102\", \"email\": \"other@example.test\", \"score\": 90},\n {\"fake_id\": \"f3\", \"name\": \"Cara\", \"phone\": \"555-0103\", \"email\": \"same@example.test\", \"score\": 70},\n]\nids = [\"f1\", \"f2\", \"f3\"]\nid_map = {}\nfor i, fake_id in enumerate(ids, 1):\n    id_map[fake_id] = i\nsheets = []\nfor row in rows:\n    sheets.append({key: val for key, val in row.items() if key not in [\"name\", \"phone\"]})\nshort_ids = []\nfor row in rows:\n    digest = hashlib.sha256(row[\"email\"].encode(\"utf-8\")).hexdigest()\n    short_ids.append(digest[:8])\nprint(\"id map:\", id_map)\nprint(\"rows:\", len(rows))\nprint(\"first sheet:\", sheets[0])\nprint(\"first short id:\", short_ids[0])\nprint(\"emails match:\", rows[0][\"email\"] == rows[2][\"email\"])\nprint(\"id map same twice:\", id_map[ids[0]] == id_map[ids[0]])\nprint(\"what you built: id map, sheet, short ids and email check\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "compares first and second email instead of first and third",
+     "code": "import hashlib\nrows = [\n {\"fake_id\": \"f1\", \"name\": \"Ada\", \"phone\": \"555-0101\", \"email\": \"same@example.test\", \"score\": 80},\n {\"fake_id\": \"f2\", \"name\": \"Ben\", \"phone\": \"555-0102\", \"email\": \"other@example.test\", \"score\": 90},\n {\"fake_id\": \"f3\", \"name\": \"Cara\", \"phone\": \"555-0103\", \"email\": \"same@example.test\", \"score\": 70},\n]\nids = [\"f1\", \"f2\", \"f3\"]\nid_map = {fake_id: i for i, fake_id in enumerate(ids, start=1)}\nsheets = [{k: v for k, v in row.items() if k not in [\"name\", \"phone\"]} for row in rows]\nshort_ids = [hashlib.sha256(row[\"email\"].encode(\"utf-8\")).hexdigest()[:8] for row in rows]\nprint(\"id map:\", id_map)\nprint(\"rows:\", len(rows))\nprint(\"first sheet:\", sheets[0])\nprint(\"first short id:\", short_ids[0])\nprint(\"emails match:\", rows[0][\"email\"] == rows[1][\"email\"])\nprint(\"id map same twice:\", id_map[ids[0]] == id_map[ids[0]])\nprint(\"what you built: id map, sheet, short ids and email check\")"
+    }
+   ]
+  },
+  "12": {
+   "cases": [
+    {
+     "set": {
+      "rows": [
+       {
+        "id": "r1",
+        "email": "one@example.test",
+        "phone": "555-0001"
+       },
+       {
+        "id": "r2",
+        "email": "one@example.test",
+        "phone": "44-22"
+       },
+       {
+        "id": "r3",
+        "email": "two@example.test",
+        "phone": "999"
+       }
+      ],
+      "secret": "saltX"
+     },
+     "label": "three new rows with saltX",
+     "expect": "shared first two match: True\nper-row first two match: False\nshared matching rows: [2]\nmasked: ['******01', '***22', '*99']\nwhat you built: salted hashes and masked phones\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import hashlib\nrows = [\n {\"id\": \"r1\", \"email\": \"same@example.test\", \"phone\": \"555-0101\"},\n {\"id\": \"r2\", \"email\": \"same@example.test\", \"phone\": \"555-0202\"},\n {\"id\": \"r3\", \"email\": \"third@example.test\", \"phone\": \"555-0303\"},\n]\nsecret = \"pepper7\"\ndef sha(text):\n    return hashlib.sha256(text.encode(\"utf-8\")).hexdigest()\nshared = [sha(secret + row[\"email\"]) for row in rows]\nper_row = [sha(secret + row[\"id\"] + row[\"email\"]) for row in rows]\nmasked = [\"*\" * (len(row[\"phone\"]) - 2) + row[\"phone\"][-2:] for row in rows]\nmatches = [i + 1 for i in range(1, len(rows)) if shared[i] == shared[0]]\nprint(\"shared first two match:\", shared[0] == shared[1])\nprint(\"per-row first two match:\", per_row[0] == per_row[1])\nprint(\"shared matching rows:\", matches)\nprint(\"masked:\", masked)\nprint(\"what you built: salted hashes and masked phones\")"
+    },
+    {
+     "name": "alternative append loops",
+     "code": "import hashlib\nrows = [\n {\"id\": \"r1\", \"email\": \"same@example.test\", \"phone\": \"555-0101\"},\n {\"id\": \"r2\", \"email\": \"same@example.test\", \"phone\": \"555-0202\"},\n {\"id\": \"r3\", \"email\": \"third@example.test\", \"phone\": \"555-0303\"},\n]\nsecret = \"pepper7\"\ndef sha(text):\n    return hashlib.sha256(text.encode(\"utf-8\")).hexdigest()\nshared = []\nper_row = []\nmasked = []\nfor row in rows:\n    shared.append(sha(secret + row[\"email\"]))\n    per_row.append(sha(secret + row[\"id\"] + row[\"email\"]))\n    masked.append(\"*\" * (len(row[\"phone\"]) - 2) + row[\"phone\"][-2:])\nmatches = []\nfor i in range(1, len(rows)):\n    if shared[i] == shared[0]:\n        matches.append(i + 1)\nprint(\"shared first two match:\", shared[0] == shared[1])\nprint(\"per-row first two match:\", per_row[0] == per_row[1])\nprint(\"shared matching rows:\", matches)\nprint(\"masked:\", masked)\nprint(\"what you built: salted hashes and masked phones\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "shared hash includes the row id",
+     "code": "import hashlib\nrows = [\n {\"id\": \"r1\", \"email\": \"same@example.test\", \"phone\": \"555-0101\"},\n {\"id\": \"r2\", \"email\": \"same@example.test\", \"phone\": \"555-0202\"},\n {\"id\": \"r3\", \"email\": \"third@example.test\", \"phone\": \"555-0303\"},\n]\nsecret = \"pepper7\"\ndef sha(text):\n    return hashlib.sha256(text.encode(\"utf-8\")).hexdigest()\nshared = [sha(secret + row[\"id\"] + row[\"email\"]) for row in rows]\nper_row = [sha(secret + row[\"id\"] + row[\"email\"]) for row in rows]\nmasked = [\"*\" * (len(row[\"phone\"]) - 2) + row[\"phone\"][-2:] for row in rows]\nmatches = [i + 1 for i in range(1, len(rows)) if shared[i] == shared[0]]\nprint(\"shared first two match:\", shared[0] == shared[1])\nprint(\"per-row first two match:\", per_row[0] == per_row[1])\nprint(\"shared matching rows:\", matches)\nprint(\"masked:\", masked)\nprint(\"what you built: salted hashes and masked phones\")"
+    }
+   ]
+  },
+  "17": {
+   "cases": [
+    {
+     "set": {
+      "rules": [
+       "r1",
+       "r2",
+       "r3",
+       "r4"
+      ]
+     },
+     "label": "four rules",
+     "expect": "rules: 4\n- r1\n- r2\n- r3\n- r4\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "rules = [\"never print a name\", \"never print a key\", \"never print a raw row\"]\nprint(\"rules:\", len(rules))\nfor rule in rules:\n    print(\"- \" + rule)"
+    },
+    {
+     "name": "alternative f-string dash",
+     "code": "rules = [\"never print a name\", \"never print a key\", \"never print a raw row\"]\nprint(\"rules:\", len(rules))\nfor rule in rules:\n    print(f\"- {rule}\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "prints the default rule count",
+     "code": "rules = [\"never print a name\", \"never print a key\", \"never print a raw row\"]\ncount = len(rules) if len(rules) == 3 else 3\nprint(\"rules:\", count)\nfor rule in rules:\n    print(\"- \" + rule)"
+    }
+   ]
+  },
+  "18": {
+   "cases": [
+    {
+     "set": {
+      "rows": [
+       {
+        "city": "East",
+        "score": 10
+       },
+       {
+        "city": "East",
+        "score": 20
+       },
+       {
+        "city": "East",
+        "score": 30
+       },
+       {
+        "city": "East",
+        "score": 40
+       },
+       {
+        "city": "West",
+        "score": 5
+       },
+       {
+        "city": "North",
+        "score": 7
+       }
+      ],
+      "rules": [
+       "keep ids",
+       "hide names",
+       "mask phones"
+      ]
+     },
+     "label": "one city with four rows and two small cities",
+     "expect": "counts: {'East': 4, 'West': 1, 'North': 1}\nreport: {'East': 'hidden', 'West': 'hidden', 'North': 'hidden'}\nhidden groups: 3\nvisible averages: {}\nshuffled cities: ['North', 'East', 'West']\nrules: 3\n- keep ids\n- hide names\n- mask phones\nwhat you built: small group hiding, averages, shuffle and rules\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import random\nrows = [\n {\"city\": \"North\", \"score\": 10},\n {\"city\": \"North\", \"score\": 20},\n {\"city\": \"North\", \"score\": 30},\n {\"city\": \"North\", \"score\": 40},\n {\"city\": \"North\", \"score\": 50},\n {\"city\": \"East\", \"score\": 12},\n {\"city\": \"East\", \"score\": 18},\n {\"city\": \"South\", \"score\": 25},\n]\nrules = [\"never print a name\", \"never print a phone\", \"hide small groups\"]\ncounts = {}\nfor row in rows:\n    city = row[\"city\"]\n    counts[city] = counts.get(city, 0) + 1\nreport = {city: (\"hidden\" if n < 5 else n) for city, n in counts.items()}\nhidden_groups = sum(1 for n in counts.values() if n < 5)\naverages = {}\nfor city in counts:\n    if counts[city] >= 5:\n        vals = [r[\"score\"] for r in rows if r[\"city\"] == city]\n        averages[city] = round(sum(vals) / len(vals), 1)\ncity_names = list(counts.keys())\nrandom.Random(7).shuffle(city_names)\nprint(\"counts:\", counts)\nprint(\"report:\", report)\nprint(\"hidden groups:\", hidden_groups)\nprint(\"visible averages:\", averages)\nprint(\"shuffled cities:\", city_names)\nprint(\"rules:\", len(rules))\nfor rule in rules:\n    print(\"- \" + rule)\nprint(\"what you built: small group hiding, averages, shuffle and rules\")"
+    },
+    {
+     "name": "alternative counter and loops",
+     "code": "import random\nfrom collections import Counter\nrows = [\n {\"city\": \"North\", \"score\": 10},\n {\"city\": \"North\", \"score\": 20},\n {\"city\": \"North\", \"score\": 30},\n {\"city\": \"North\", \"score\": 40},\n {\"city\": \"North\", \"score\": 50},\n {\"city\": \"East\", \"score\": 12},\n {\"city\": \"East\", \"score\": 18},\n {\"city\": \"South\", \"score\": 25},\n]\nrules = [\"never print a name\", \"never print a phone\", \"hide small groups\"]\ncounts = dict(Counter(row[\"city\"] for row in rows))\nreport = {}\nfor city, n in counts.items():\n    report[city] = \"hidden\" if n < 5 else n\nhidden_groups = 0\nfor n in counts.values():\n    if n < 5:\n        hidden_groups += 1\naverages = {}\nfor city, n in counts.items():\n    if n >= 5:\n        vals = []\n        for row in rows:\n            if row[\"city\"] == city:\n                vals.append(row[\"score\"])\n        averages[city] = round(sum(vals) / len(vals), 1)\ncity_names = list(counts.keys())\nrandom.Random(7).shuffle(city_names)\nprint(\"counts:\", counts)\nprint(\"report:\", report)\nprint(\"hidden groups:\", hidden_groups)\nprint(\"visible averages:\", averages)\nprint(\"shuffled cities:\", city_names)\nprint(\"rules:\", len(rules))\nfor rule in rules:\n    print(\"- \" + rule)\nprint(\"what you built: small group hiding, averages, shuffle and rules\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "hides groups with fewer than four rows instead of five",
+     "code": "import random\nrows = [\n {\"city\": \"North\", \"score\": 10},\n {\"city\": \"North\", \"score\": 20},\n {\"city\": \"North\", \"score\": 30},\n {\"city\": \"North\", \"score\": 40},\n {\"city\": \"North\", \"score\": 50},\n {\"city\": \"East\", \"score\": 12},\n {\"city\": \"East\", \"score\": 18},\n {\"city\": \"South\", \"score\": 25},\n]\nrules = [\"never print a name\", \"never print a phone\", \"hide small groups\"]\ncounts = {}\nfor row in rows:\n    city = row[\"city\"]\n    counts[city] = counts.get(city, 0) + 1\nreport = {city: (\"hidden\" if n < 4 else n) for city, n in counts.items()}\nhidden_groups = sum(1 for n in counts.values() if n < 4)\naverages = {}\nfor city in counts:\n    if counts[city] >= 5:\n        vals = [r[\"score\"] for r in rows if r[\"city\"] == city]\n        averages[city] = round(sum(vals) / len(vals), 1)\ncity_names = list(counts.keys())\nrandom.Random(7).shuffle(city_names)\nprint(\"counts:\", counts)\nprint(\"report:\", report)\nprint(\"hidden groups:\", hidden_groups)\nprint(\"visible averages:\", averages)\nprint(\"shuffled cities:\", city_names)\nprint(\"rules:\", len(rules))\nfor rule in rules:\n    print(\"- \" + rule)\nprint(\"what you built: small group hiding, averages, shuffle and rules\")"
+    }
+   ]
+  }
+ }
+}

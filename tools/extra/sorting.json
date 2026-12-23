@@ -1,0 +1,313 @@
+{
+ "unit": "sorting",
+ "module": "sorting",
+ "items": {
+  "5": {
+   "cases": [
+    {
+     "set": {
+      "words": [
+       "Zebra",
+       "apple",
+       "Mango"
+      ]
+     },
+     "expect": "['Mango', 'Zebra', 'apple']\n['apple', 'Mango', 'Zebra']\n",
+     "label": "three mixed-case words"
+    },
+    {
+     "set": {
+      "words": [
+       "fig",
+       "Apple",
+       "pear"
+      ]
+     },
+     "expect": "['Apple', 'fig', 'pear']\n['Apple', 'fig', 'pear']\n",
+     "label": "another mixed-case list"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "words = [\"peach\", \"Apricot\", \"fig\"]\nprint(sorted(words))\nprint(sorted(words, key=str.lower))"
+    },
+    {
+     "name": "stored orders",
+     "code": "words = [\"pear\", \"Banana\", \"kiwi\"]\nordered_plain = sorted(words)\nordered_lower = sorted(words, key=str.lower)\nprint(ordered_plain)\nprint(ordered_lower)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "prints lower order twice",
+     "code": "words = [\"peach\", \"Apricot\", \"fig\"]\nprint(sorted(words, key=str.lower))\nprint(sorted(words, key=str.lower))"
+    }
+   ]
+  },
+  "6": {
+   "cases": [
+    {
+     "set": {
+      "inventory": [
+       10,
+       3,
+       7,
+       1
+      ],
+      "listing": [
+       "Zinc",
+       "apple",
+       "fig"
+      ]
+     },
+     "expect": "[1, 3, 7, 10]\n[10, 7, 3, 1]\n[1, 3, 7, 10]\n['apple', 'fig', 'Zinc']\n['fig', 'Zinc', 'apple']\n",
+     "label": "new numbers and words"
+    },
+    {
+     "set": {
+      "inventory": [
+       4,
+       9,
+       2,
+       8
+      ],
+      "listing": [
+       "Oak",
+       "pine",
+       "elm"
+      ]
+     },
+     "expect": "[2, 4, 8, 9]\n[9, 8, 4, 2]\n[2, 4, 8, 9]\n['elm', 'Oak', 'pine']\n['Oak', 'elm', 'pine']\n",
+     "label": "another set of values"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "inventory = [7, 2, 9, 4]\nprint(sorted(inventory))\nprint(sorted(inventory, reverse=True))\ncopy = inventory[:]\ncopy.sort()\nprint(copy)\nlisting = [\"kale\", \"Leek\", \"mint\"]\nprint(sorted(listing, key=str.lower))\nprint(sorted(listing, key=len))"
+    },
+    {
+     "name": "named results",
+     "code": "inventory = [5, 8, 1, 3]\nascending = sorted(inventory)\ndescending = sorted(inventory, reverse=True)\nprint(ascending)\nprint(descending)\ncopy = list(inventory)\ncopy.sort()\nprint(copy)\nlisting = [\"Mint\", \"kale\", \"leek\"]\nprint(sorted(listing, key=str.lower))\nprint(sorted(listing, key=len))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "descending line is ascending",
+     "code": "inventory = [7, 2, 9, 4]\nprint(sorted(inventory))\nprint(sorted(inventory))\ncopy = inventory[:]\ncopy.sort()\nprint(copy)\nlisting = [\"kale\", \"Leek\", \"mint\"]\nprint(sorted(listing, key=str.lower))\nprint(sorted(listing, key=len))\nunused = sorted(inventory, reverse=True)"
+    }
+   ]
+  },
+  "12": {
+   "cases": [
+    {
+     "set": {
+      "players": [
+       {
+        "name": "Amy",
+        "group": "X",
+        "score": 4
+       },
+       {
+        "name": "Cara",
+        "group": "X",
+        "score": 8
+       },
+       {
+        "name": "Bartholomew",
+        "group": "Y",
+        "score": 8
+       },
+       {
+        "name": "Dan",
+        "group": "Y",
+        "score": 1
+       }
+      ]
+     },
+     "expect": "['Dan', 'Amy', 'Cara', 'Bartholomew']\n['Amy', 'Cara', 'Dan', 'Bartholomew']\n['Bartholomew', 'Cara', 'Amy', 'Dan']\n",
+     "label": "new players with two equal scores"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "players = [\n    {\"name\": \"Ada\", \"group\": \"A\", \"score\": 5},\n    {\"name\": \"Bob\", \"group\": \"B\", \"score\": 3},\n    {\"name\": \"Cid\", \"group\": \"A\", \"score\": 5},\n    {\"name\": \"Dee\", \"group\": \"B\", \"score\": 2},\n]\nprint([p[\"name\"] for p in sorted(players, key=lambda p: p[\"score\"])])\nprint([p[\"name\"] for p in sorted(players, key=lambda p: (p[\"group\"], p[\"score\"]))])\nprint([p[\"name\"] for p in sorted(players, key=lambda p: p[\"score\"] * 10 + len(p[\"name\"]), reverse=True)])"
+    },
+    {
+     "name": "loop collector",
+     "code": "players = [\n    {\"name\": \"Ada\", \"group\": \"A\", \"score\": 5},\n    {\"name\": \"Bob\", \"group\": \"B\", \"score\": 3},\n    {\"name\": \"Cid\", \"group\": \"A\", \"score\": 5},\n    {\"name\": \"Dee\", \"group\": \"B\", \"score\": 2},\n]\nby_score = []\nfor p in sorted(players, key=lambda p: p[\"score\"]):\n    by_score.append(p[\"name\"])\nprint(by_score)\nby_group = []\nfor p in sorted(players, key=lambda p: (p[\"group\"], p[\"score\"])):\n    by_group.append(p[\"name\"])\nprint(by_group)\nby_weight = []\nfor p in sorted(players, key=lambda p: p[\"score\"] * 10 + len(p[\"name\"]), reverse=True):\n    by_weight.append(p[\"name\"])\nprint(by_weight)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "computed key drops name length",
+     "code": "players = [\n    {\"name\": \"Ada\", \"group\": \"A\", \"score\": 5},\n    {\"name\": \"Bob\", \"group\": \"B\", \"score\": 3},\n    {\"name\": \"Cid\", \"group\": \"A\", \"score\": 5},\n    {\"name\": \"Dee\", \"group\": \"B\", \"score\": 2},\n]\nunused = [len(p[\"name\"]) for p in players]\nprint([p[\"name\"] for p in sorted(players, key=lambda p: p[\"score\"])])\nprint([p[\"name\"] for p in sorted(players, key=lambda p: (p[\"group\"], p[\"score\"]))])\nprint([p[\"name\"] for p in sorted(players, key=lambda p: p[\"score\"] * 10, reverse=True)])"
+    }
+   ]
+  },
+  "18": {
+   "cases": [
+    {
+     "set": {
+      "rank": [
+       3,
+       7,
+       11,
+       15,
+       19,
+       23
+      ],
+      "target": 11
+     },
+     "expect": "linear: 2\ninside: True\nindex: 2\nbisect: 2\n",
+     "label": "target in the middle"
+    },
+    {
+     "set": {
+      "rank": [
+       1,
+       5,
+       9,
+       13,
+       17
+      ],
+      "target": 17
+     },
+     "expect": "linear: 4\ninside: True\nindex: 4\nbisect: 4\n",
+     "label": "target at the end"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import bisect\nrank = [2, 4, 6, 8, 10]\ntarget = 2\nfound = -1\nfor i, value in enumerate(rank):\n    if value == target:\n        found = i\n        break\nprint(\"linear:\", found)\nprint(\"inside:\", target in rank)\nprint(\"index:\", rank.index(target))\nprint(\"bisect:\", bisect.bisect_left(rank, target))"
+    },
+    {
+     "name": "range loop",
+     "code": "import bisect\nrank = [2, 4, 6, 8, 10]\ntarget = 2\nfound = None\nfor i in range(len(rank)):\n    if rank[i] == target:\n        found = i\n        break\nprint(\"linear:\", found)\nprint(\"inside:\", target in rank)\nprint(\"index:\", rank.index(target))\nprint(\"bisect:\", bisect.bisect_left(rank, target))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "stops on the first item",
+     "code": "import bisect\nrank = [2, 4, 6, 8, 10]\ntarget = 2\nfound = 0\nfor i, value in enumerate(rank):\n    found = i\n    break\nprint(\"linear:\", found)\nprint(\"inside:\", target in rank)\nprint(\"index:\", rank.index(target))\nprint(\"bisect:\", bisect.bisect_left(rank, target))"
+    }
+   ]
+  },
+  "24": {
+   "cases": [
+    {
+     "set": {
+      "index": [
+       "12",
+       "5",
+       "103",
+       "9"
+      ]
+     },
+     "expect": "as text: ['103', '12', '5', '9']\nas numbers: ['5', '9', '12', '103']\n",
+     "label": "two-digit and three-digit texts"
+    },
+    {
+     "set": {
+      "index": [
+       "7",
+       "40",
+       "2",
+       "18"
+      ]
+     },
+     "expect": "as text: ['18', '2', '40', '7']\nas numbers: ['2', '7', '18', '40']\n",
+     "label": "another set of number texts"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "index = [\"10\", \"2\", \"21\", \"3\"]\nprint(\"as text:\", sorted(index, key=lambda x: x))\nprint(\"as numbers:\", sorted(index, key=int))"
+    },
+    {
+     "name": "stored lists",
+     "code": "index = [\"30\", \"4\", \"100\", \"25\"]\nas_text = sorted(index, key=lambda item: item)\nas_numbers = sorted(index, key=int)\nprint(\"as text:\", as_text)\nprint(\"as numbers:\", as_numbers)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "text order for the number line",
+     "code": "index = [\"10\", \"2\", \"21\", \"3\"]\ntext_sorted = sorted(index, key=lambda x: x)\nnum_sorted = sorted(index, key=int)\nprint(\"as text:\", text_sorted)\nprint(\"as numbers:\", text_sorted)"
+    }
+   ]
+  },
+  "29": {
+   "skip": "The searched name is a free choice printed in the answer; hidden rows cannot fix its expected output, and the task names no function to call."
+  },
+  "30": {
+   "cases": [
+    {
+     "call": "print(\"b\", buggy([2, 4, 6, 8, 10], 8), \"f\", fixed([2, 4, 6, 8, 10], 8), \"m\", fixed([2, 4, 6, 8, 10], 9))",
+     "expect": "b 3 f 3 m -1\n",
+     "label": "target in the middle and a missing target"
+    },
+    {
+     "call": "print(\"b\", buggy([1, 3, 5], 1), \"f\", fixed([1, 3, 5], 1), \"m\", fixed([1, 3, 5], 0))",
+     "expect": "b 0 f 0 m -1\n",
+     "label": "first item and a missing low target"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "box = [1, 3, 5, 7]\ndef buggy(values, target):\n    low = 0\n    high = len(values) - 1\n    while low < high:\n        mid = (low + high) // 2\n        if values[mid] < target:\n            low = mid + 1\n        else:\n            high = mid\n    return low\ndef fixed(values, target):\n    low = 0\n    high = len(values) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if values[mid] == target:\n            return mid\n        if values[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1\nprint(\"buggy:\", buggy(box, 1))\nprint(\"fixed:\", fixed(box, 1))\nprint(\"missing:\", fixed(box, 4))"
+    },
+    {
+     "name": "different branch order",
+     "code": "box = [1, 3, 5, 7]\ndef buggy(values, target):\n    low = 0\n    high = len(values) - 1\n    while low < high:\n        mid = (low + high) // 2\n        if values[mid] >= target:\n            high = mid\n        else:\n            low = mid + 1\n    return low\ndef fixed(values, target):\n    low = 0\n    high = len(values) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if values[mid] < target:\n            low = mid + 1\n        elif values[mid] > target:\n            high = mid - 1\n        else:\n            return mid\n    return -1\nprint(\"buggy:\", buggy(box, 1))\nprint(\"fixed:\", fixed(box, 1))\nprint(\"missing:\", fixed(box, 4))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "buggy always returns zero",
+     "code": "box = [1, 3, 5, 7]\ndef buggy(values, target):\n    low = 0\n    high = len(values) - 1\n    while low < high:\n        mid = (low + high) // 2\n        if values[mid] >= target:\n            high = mid\n        else:\n            low = mid + 1\n    return 0\ndef fixed(values, target):\n    low = 0\n    high = len(values) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if values[mid] == target:\n            return mid\n        if values[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1\nprint(\"buggy:\", buggy(box, 1))\nprint(\"fixed:\", fixed(box, 1))\nprint(\"missing:\", fixed(box, 4))"
+    }
+   ]
+  },
+  "36": {
+   "cases": [
+    {
+     "set": {
+      "text": "name,zone,units\ncrow,A,10\nfinch,B,2\nwren,A,21\nrobin,B,3"
+     },
+     "expect": "['finch', 'robin', 'crow', 'wren']\n[('wren', 21), ('crow', 10)]\n0\n[('crow', 'A', 10), ('wren', 'A', 21), ('finch', 'B', 2), ('robin', 'B', 3)]\n",
+     "label": "mixed two-digit units"
+    },
+    {
+     "set": {
+      "text": "name,zone,units\nowl,B,5\nhawk,A,12\nkite,B,30\njay,A,1"
+     },
+     "expect": "['jay', 'owl', 'hawk', 'kite']\n[('kite', 30), ('hawk', 12)]\n3\n[('jay', 'A', 1), ('hawk', 'A', 12), ('owl', 'B', 5), ('kite', 'B', 30)]\n",
+     "label": "another CSV with two zones"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import csv\nimport io\nimport heapq\ntext = \"\"\"name,zone,units\nbolt,A,2\nnut,B,7\nwire,A,3\nclip,B,5\"\"\"\nrows = list(csv.DictReader(io.StringIO(text)))\nnames = [row[\"name\"] for row in sorted(rows, key=lambda row: int(row[\"units\"]))]\nprint(names)\ntop = [(row[\"name\"], int(row[\"units\"])) for row in heapq.nlargest(2, rows, key=lambda row: int(row[\"units\"]))]\nprint(top)\nalpha = sorted(row[\"name\"] for row in rows)\nprint(alpha.index(rows[0][\"name\"]))\ntriples = sorted([(row[\"name\"], row[\"zone\"], int(row[\"units\"])) for row in rows], key=lambda triple: (triple[1], triple[2]))\nprint(triples)"
+    },
+    {
+     "name": "loop builder",
+     "code": "import csv\nimport io\nimport heapq\ntext = \"\"\"name,zone,units\nbolt,A,2\nnut,B,7\nwire,A,3\nclip,B,5\"\"\"\nrows = list(csv.DictReader(io.StringIO(text)))\nnames = []\nfor row in sorted(rows, key=lambda row: int(row[\"units\"])):\n    names.append(row[\"name\"])\nprint(names)\ntop = []\nfor row in heapq.nlargest(2, rows, key=lambda row: int(row[\"units\"])):\n    top.append((row[\"name\"], int(row[\"units\"])))\nprint(top)\nalpha = sorted([row[\"name\"] for row in rows])\nprint(alpha.index(rows[0][\"name\"]))\ntriples = []\nfor row in rows:\n    triples.append((row[\"name\"], row[\"zone\"], int(row[\"units\"])))\ntriples = sorted(triples, key=lambda triple: (triple[1], triple[2]))\nprint(triples)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "sorts units as text",
+     "code": "import csv\nimport io\nimport heapq\ntext = \"\"\"name,zone,units\nbolt,A,2\nnut,B,7\nwire,A,3\nclip,B,5\"\"\"\nrows = list(csv.DictReader(io.StringIO(text)))\nnames = [row[\"name\"] for row in sorted(rows, key=lambda row: row[\"units\"])]\nprint(names)\ntop = [(row[\"name\"], int(row[\"units\"])) for row in heapq.nlargest(2, rows, key=lambda row: int(row[\"units\"]))]\nprint(top)\nalpha = sorted(row[\"name\"] for row in rows)\nprint(alpha.index(rows[0][\"name\"]))\ntriples = sorted([(row[\"name\"], row[\"zone\"], int(row[\"units\"])) for row in rows], key=lambda triple: (triple[1], triple[2]))\nprint(triples)"
+    }
+   ]
+  },
+  "40": {
+   "skip": "The exit program names no top-level variable or function that hidden cases can rebind or call; all data names are free learner choices."
+  }
+ }
+}

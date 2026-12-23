@@ -1,0 +1,439 @@
+{
+ "unit": "outliers",
+ "module": "outliers",
+ "items": {
+  "6": {
+   "cases": [
+    {
+     "set": {
+      "values": [
+       10,
+       11,
+       12,
+       12,
+       13,
+       13,
+       14,
+       15,
+       99
+      ]
+     },
+     "has": [
+      "7.0",
+      "19.0",
+      "22.11",
+      "99",
+      "outside:",
+      "count:"
+     ],
+     "lacks": [
+      "20",
+      "4.89"
+     ],
+     "label": "a new nine-number list changes fences, mean and outside value",
+     "expect": ""
+    },
+    {
+     "set": {
+      "values": [
+       -50,
+       4,
+       5,
+       5,
+       6,
+       6,
+       7,
+       7,
+       8
+      ]
+     },
+     "has": [
+      "-50",
+      "0.75",
+      "10.75",
+      "outside:"
+     ],
+     "lacks": [
+      "20"
+     ],
+     "label": "a very small value sits below the low fence",
+     "expect": ""
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "def median(values):\n    ordered = sorted(values)\n    n = len(ordered)\n    mid = n // 2\n    if n % 2 == 0:\n        return (ordered[mid - 1] + ordered[mid]) / 2\n    return ordered[mid]\ndef quartiles(values):\n    ordered = sorted(values)\n    n = len(ordered)\n    half = n // 2\n    q1 = median(ordered[:half])\n    q3 = median(ordered[n - half:])\n    return q1, q3\nvalues = [1, 2, 2, 3, 3, 4, 4, 5, 20]\nq1, q3 = quartiles(values)\niqr = q3 - q1\nlow = round(q1 - 1.5 * iqr, 2)\nhigh = round(q3 + 1.5 * iqr, 2)\noutside = [v for v in values if v < low or v > high]\nprint(\"sorted:\", sorted(values))\nprint(\"mean:\", round(sum(values) / len(values), 2))\nprint(\"median:\", median(values))\nprint(\"q1:\", q1, \"q3:\", q3, \"iqr:\", iqr)\nprint(\"low fence:\", low, \"high fence:\", high)\nprint(\"outside:\", outside, \"count:\", len(outside))\n"
+    },
+    {
+     "name": "alternative",
+     "code": "def median(values):\n    ordered = sorted(values)\n    n = len(ordered)\n    if n % 2 == 1:\n        return ordered[n // 2]\n    return (ordered[n // 2 - 1] + ordered[n // 2]) / 2\ndef quartiles(values):\n    ordered = sorted(values)\n    n = len(ordered)\n    half = n // 2\n    return median(ordered[:half]), median(ordered[n - half:])\nvalues = [2, 3, 3, 4, 4, 5, 5, 6, 30]\nq1, q3 = quartiles(values)\niqr = q3 - q1\nlow = round(q1 - 1.5 * iqr, 2)\nhigh = round(q3 + 1.5 * iqr, 2)\noutside = []\nfor v in values:\n    if v < low or v > high:\n        outside.append(v)\nprint(\"sorted:\", sorted(values))\nprint(\"mean:\", round(sum(values) / len(values), 2))\nprint(\"median:\", median(values))\nprint(\"q1:\", q1, \"q3:\", q3, \"iqr:\", iqr)\nprint(\"low fence:\", low, \"high fence:\", high)\nprint(\"outside:\", outside, \"count:\", len(outside))\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "hardcoded report",
+     "code": "def median(values):\n    ordered = sorted(values)\n    n = len(ordered)\n    mid = n // 2\n    if n % 2 == 0:\n        return (ordered[mid - 1] + ordered[mid]) / 2\n    return ordered[mid]\ndef quartiles(values):\n    ordered = sorted(values)\n    n = len(ordered)\n    half = n // 2\n    q1 = median(ordered[:half])\n    q3 = median(ordered[n - half:])\n    return q1, q3\nvalues = [1, 2, 2, 3, 3, 4, 4, 5, 20]\nq1, q3 = quartiles(values)\niqr = q3 - q1\nlow = round(q1 - 1.5 * iqr, 2)\nhigh = round(q3 + 1.5 * iqr, 2)\noutside = [v for v in values if v < low or v > high]\nprint(\"sorted:\", [1, 2, 2, 3, 3, 4, 4, 5, 20])\nprint(\"mean:\", 4.89)\nprint(\"median:\", 3)\nprint(\"q1:\", 1.25, \"q3:\", 4)\nprint(\"low fence:\", -2.88, \"high fence:\", 8.12)\nprint(\"outside:\", [20], \"count:\", 1)\n"
+    }
+   ]
+  },
+  "8": {
+   "cases": [
+    {
+     "set": {
+      "values": [
+       3,
+       5,
+       5,
+       6,
+       6,
+       6,
+       77
+      ]
+     },
+     "has": [
+      "77",
+      "15.43",
+      "6"
+     ],
+     "lacks": [
+      "100",
+      "23.0"
+     ],
+     "label": "a new seven-number list changes sorted list, max, mean and median",
+     "expect": ""
+    },
+    {
+     "set": {
+      "values": [
+       2,
+       2,
+       4,
+       4,
+       6,
+       50
+      ]
+     },
+     "has": [
+      "50",
+      "11.33",
+      "4"
+     ],
+     "lacks": [
+      "100",
+      "23.0"
+     ],
+     "label": "a six-number list changes sum and mean",
+     "expect": ""
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "def median(values):\n    ordered = sorted(values)\n    n = len(ordered)\n    mid = n // 2\n    if n % 2 == 0:\n        return (ordered[mid - 1] + ordered[mid]) / 2\n    return ordered[mid]\nvalues = [4, 7, 7, 9, 11, 100]\nsmallest = values[0]\nlargest = values[0]\ntotal = 0\nfor v in values:\n    if v < smallest:\n        smallest = v\n    if v > largest:\n        largest = v\n    total = total + v\nprint(\"sorted list:\", sorted(values))\nprint(\"smallest:\", smallest)\nprint(\"largest:\", largest)\nprint(\"mean:\", round(total / len(values), 2))\nprint(\"median:\", median(values))\n"
+    },
+    {
+     "name": "alternative",
+     "code": "values = [1, 3, 3, 4, 8, 90]\nsmallest = min(values)\nlargest = max(values)\ntotal = sum(values)\nordered = sorted(values)\nn = len(ordered)\nif n % 2 == 0:\n    middle = (ordered[n // 2 - 1] + ordered[n // 2]) / 2\nelse:\n    middle = ordered[n // 2]\nprint(\"list sorted:\", ordered)\nprint(\"lowest:\", smallest)\nprint(\"highest:\", largest)\nprint(\"average:\", round(total / n, 2))\nprint(\"middle value:\", middle)\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "hardcoded report",
+     "code": "values = [4, 7, 7, 9, 11, 100]\nsmallest = values[0]\nlargest = values[0]\ntotal = 0\nfor v in values:\n    if v < smallest:\n        smallest = v\n    if v > largest:\n        largest = v\n    total = total + v\nprint(\"sorted list:\", [4, 7, 7, 9, 11, 100])\nprint(\"smallest:\", 4)\nprint(\"largest:\", 100)\nprint(\"mean:\", 23.0)\nprint(\"median:\", 8.0)\n"
+    }
+   ]
+  },
+  "12": {
+   "cases": [
+    {
+     "set": {
+      "values": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       60
+      ]
+     },
+     "has": [
+      "60",
+      "15.5",
+      "6.05",
+      "10.5",
+      "outside:",
+      "drop mean:"
+     ],
+     "lacks": [
+      "99"
+     ],
+     "label": "a new ten-number list changes fences, outside count and drop mean",
+     "expect": ""
+    },
+    {
+     "set": {
+      "values": [
+       -40,
+       5,
+       5,
+       6,
+       6,
+       6,
+       7,
+       7,
+       7,
+       8
+      ]
+     },
+     "has": [
+      "-40",
+      "2.0",
+      "10.0",
+      "outside:",
+      "drop mean:",
+      "6.33",
+      "5.9"
+     ],
+     "lacks": [
+      "99"
+     ],
+     "label": "a small value is found outside the low fence",
+     "expect": ""
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "def median(values):\n    ordered = sorted(values)\n    n = len(ordered)\n    mid = n // 2\n    if n % 2 == 0:\n        return (ordered[mid - 1] + ordered[mid]) / 2\n    return ordered[mid]\ndef quartiles(values):\n    ordered = sorted(values)\n    n = len(ordered)\n    half = n // 2\n    q1 = median(ordered[:half])\n    q3 = median(ordered[n - half:])\n    return q1, q3\nvalues = [10, 11, 12, 12, 13, 13, 14, 15, 16, 99]\nsmallest = values[0]\nlargest = values[0]\ntotal = 0\nfor v in values:\n    if v < smallest:\n        smallest = v\n    if v > largest:\n        largest = v\n    total += v\nq1, q3 = quartiles(values)\niqr = q3 - q1\nlow = round(q1 - 1.5 * iqr, 2)\nhigh = round(q3 + 1.5 * iqr, 2)\noutside = [v for v in values if v < low or v > high]\ndropped = [v for v in values if not (v < low or v > high)]\ncapped = [min(max(v, low), high) for v in values]\nprint(\"smallest:\", smallest, \"largest:\", largest)\nprint(\"mean:\", round(total / len(values), 2))\nprint(\"median:\", median(values))\nprint(\"low fence:\", low, \"high fence:\", high)\nprint(\"outside:\", outside, \"count:\", len(outside))\nprint(\"drop mean:\", round(sum(dropped) / len(dropped), 2))\nprint(\"cap mean:\", round(sum(capped) / len(capped), 2))\n"
+    },
+    {
+     "name": "alternative",
+     "code": "def median(values):\n    ordered = sorted(values)\n    n = len(ordered)\n    if n % 2 == 0:\n        return (ordered[n // 2 - 1] + ordered[n // 2]) / 2\n    return ordered[n // 2]\ndef quartiles(values):\n    ordered = sorted(values)\n    n = len(ordered)\n    half = n // 2\n    return median(ordered[:half]), median(ordered[n - half:])\nvalues = [2, 3, 4, 4, 5, 5, 6, 6, 7, 30]\nsmallest = values[0]\nlargest = values[0]\ntotal = 0\nfor v in values:\n    if v < smallest:\n        smallest = v\n    if v > largest:\n        largest = v\n    total = total + v\nq1, q3 = quartiles(values)\niqr = q3 - q1\nlow = round(q1 - 1.5 * iqr, 2)\nhigh = round(q3 + 1.5 * iqr, 2)\noutside = []\ndropped = []\ncapped = []\nfor v in values:\n    if v < low or v > high:\n        outside.append(v)\n    if not (v < low or v > high):\n        dropped.append(v)\n    capped.append(min(max(v, low), high))\nprint(\"smallest:\", smallest, \"largest:\", largest)\nprint(\"mean:\", round(total / len(values), 2))\nprint(\"median:\", median(values))\nprint(\"low fence:\", low, \"high fence:\", high)\nprint(\"outside:\", outside, \"count:\", len(outside))\nprint(\"drop mean:\", round(sum(dropped) / len(dropped), 2))\nprint(\"cap mean:\", round(sum(capped) / len(capped), 2))\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "hardcoded report",
+     "code": "def median(values):\n    ordered = sorted(values)\n    n = len(ordered)\n    mid = n // 2\n    if n % 2 == 0:\n        return (ordered[mid - 1] + ordered[mid]) / 2\n    return ordered[mid]\ndef quartiles(values):\n    ordered = sorted(values)\n    n = len(ordered)\n    half = n // 2\n    return median(ordered[:half]), median(ordered[n - half:])\nvalues = [10, 11, 12, 12, 13, 13, 14, 15, 16, 99]\nsmallest = values[0]\nlargest = values[0]\ntotal = 0\nfor v in values:\n    if v < smallest:\n        smallest = v\n    if v > largest:\n        largest = v\n    total += v\nq1, q3 = quartiles(values)\niqr = q3 - q1\nlow = round(q1 - 1.5 * iqr, 2)\nhigh = round(q3 + 1.5 * iqr, 2)\noutside = [v for v in values if v < low or v > high]\ndropped = [v for v in values if not (v < low or v > high)]\ncapped = [min(max(v, low), high) for v in values]\nprint(\"smallest:\", 10, \"largest:\", 99)\nprint(\"mean:\", 12.5)\nprint(\"median:\", 13)\nprint(\"low fence:\", 10.75, \"high fence:\", 15.25)\nprint(\"outside:\", [99], \"count:\", 1)\nprint(\"drop mean:\", 12.5)\nprint(\"cap mean:\", 12.9)\n"
+    }
+   ]
+  },
+  "18": {
+   "cases": [
+    {
+     "set": {
+      "rows": [
+       [
+        "a1",
+        20
+       ],
+       [
+        "a2",
+        21
+       ],
+       [
+        "a3",
+        22
+       ],
+       [
+        "a4",
+        22
+       ],
+       [
+        "a5",
+        23
+       ],
+       [
+        "a6",
+        23
+       ],
+       [
+        "a7",
+        24
+       ],
+       [
+        "a8",
+        25
+       ],
+       [
+        "a9",
+        26
+       ],
+       [
+        "a10",
+        24
+       ],
+       [
+        "a11",
+        22
+       ],
+       [
+        "z9",
+        250
+       ]
+      ]
+     },
+     "has": [
+      "z9",
+      "250",
+      "largest row:",
+      "outside rows:",
+      "rows: 12"
+     ],
+     "lacks": [
+      "99",
+      "'z'"
+     ],
+     "label": "new named rows change the largest row and outside rows",
+     "expect": ""
+    },
+    {
+     "set": {
+      "rows": [
+       [
+        "b1",
+        8
+       ],
+       [
+        "b2",
+        9
+       ],
+       [
+        "b3",
+        9
+       ],
+       [
+        "b4",
+        10
+       ],
+       [
+        "b5",
+        10
+       ],
+       [
+        "b6",
+        11
+       ],
+       [
+        "b7",
+        11
+       ],
+       [
+        "b8",
+        12
+       ],
+       [
+        "b9",
+        12
+       ],
+       [
+        "b10",
+        13
+       ],
+       [
+        "b11",
+        10
+       ],
+       [
+        "b12",
+        1
+       ]
+      ]
+     },
+     "has": [
+      "b12",
+      "1",
+      "largest row:",
+      "outside rows:",
+      "rows: 12"
+     ],
+     "lacks": [
+      "99",
+      "'z'"
+     ],
+     "label": "a very small row appears in the outside rows",
+     "expect": ""
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "def median(values):\n    ordered = sorted(values)\n    n = len(ordered)\n    mid = n // 2\n    if n % 2 == 0:\n        return (ordered[mid - 1] + ordered[mid]) / 2\n    return ordered[mid]\ndef quartiles(values):\n    ordered = sorted(values)\n    n = len(ordered)\n    half = n // 2\n    return median(ordered[:half]), median(ordered[n - half:])\ndef fences(values):\n    q1, q3 = quartiles(values)\n    iqr = q3 - q1\n    return round(q1 - 1.5 * iqr, 2), round(q3 + 1.5 * iqr, 2)\nrows = [(\"a\", 10), (\"b\", 11), (\"c\", 12), (\"d\", 12), (\"e\", 13), (\"f\", 13), (\"g\", 14), (\"h\", 15), (\"i\", 16), (\"j\", 15), (\"k\", 12), (\"z\", 99)]\namounts = [row[1] for row in rows]\nlow, high = fences(amounts)\nbiggest = rows[0]\nfor row in rows:\n    if row[1] > biggest[1]:\n        biggest = row\noutside = [row for row in rows if row[1] < low or row[1] > high]\nprint(\"rows:\", len(rows))\nprint(\"largest row:\", biggest)\nprint(\"low fence:\", low, \"high fence:\", high)\nprint(\"outside rows:\", outside)\nprint(\"mean:\", round(sum(amounts) / len(amounts), 2))\nprint(\"median:\", median(amounts))\n"
+    },
+    {
+     "name": "alternative",
+     "code": "def median(values):\n    ordered = sorted(values)\n    n = len(ordered)\n    if n % 2 == 0:\n        return (ordered[n // 2 - 1] + ordered[n // 2]) / 2\n    return ordered[n // 2]\ndef quartiles(values):\n    ordered = sorted(values)\n    n = len(ordered)\n    half = n // 2\n    return median(ordered[:half]), median(ordered[n - half:])\ndef fences(values):\n    q1, q3 = quartiles(values)\n    iqr = q3 - q1\n    return round(q1 - 1.5 * iqr, 2), round(q3 + 1.5 * iqr, 2)\nrows = [(\"p\", 9), (\"q\", 10), (\"r\", 10), (\"s\", 11), (\"t\", 11), (\"u\", 12), (\"v\", 12), (\"w\", 13), (\"x\", 14), (\"y\", 12), (\"z\", 10), (\"big\", 120)]\namounts = []\nfor row in rows:\n    amounts.append(row[1])\nlow, high = fences(amounts)\nbiggest = rows[0]\nfor row in rows:\n    if row[1] > biggest[1]:\n        biggest = row\noutside = []\nfor row in rows:\n    if row[1] < low or row[1] > high:\n        outside.append(row)\nprint(\"rows:\", len(rows))\nprint(\"largest row:\", biggest)\nprint(\"low fence:\", low, \"high fence:\", high)\nprint(\"outside rows:\", outside)\nprint(\"mean:\", round(sum(amounts) / len(amounts), 2))\nprint(\"median:\", median(amounts))\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "hardcoded report",
+     "code": "def median(values):\n    ordered = sorted(values)\n    n = len(ordered)\n    mid = n // 2\n    if n % 2 == 0:\n        return (ordered[mid - 1] + ordered[mid]) / 2\n    return ordered[mid]\ndef quartiles(values):\n    ordered = sorted(values)\n    n = len(ordered)\n    half = n // 2\n    return median(ordered[:half]), median(ordered[n - half:])\ndef fences(values):\n    q1, q3 = quartiles(values)\n    iqr = q3 - q1\n    return round(q1 - 1.5 * iqr, 2), round(q3 + 1.5 * iqr, 2)\nrows = [(\"a\", 10), (\"b\", 11), (\"c\", 12), (\"d\", 12), (\"e\", 13), (\"f\", 13), (\"g\", 14), (\"h\", 15), (\"i\", 16), (\"j\", 15), (\"k\", 12), (\"z\", 99)]\namounts = [row[1] for row in rows]\nlow, high = fences(amounts)\nbiggest = rows[0]\nfor row in rows:\n    if row[1] > biggest[1]:\n        biggest = row\noutside = [row for row in rows if row[1] < low or row[1] > high]\nprint(\"rows:\", 12)\nprint(\"largest row:\", (\"z\", 99))\nprint(\"low fence:\", 11.75, \"high fence:\", 15.5)\nprint(\"outside rows:\", [(\"z\", 99)])\nprint(\"mean:\", 12.83)\nprint(\"median:\", 12.5)\n"
+    }
+   ]
+  },
+  "26": {
+   "cases": [
+    {
+     "set": {
+      "row": "row 7 amount 5000",
+      "choice": "drop the row",
+      "reason": "duplicate entry in the ledger"
+     },
+     "has": [
+      "row 7 amount 5000",
+      "drop the row",
+      "duplicate entry in the ledger",
+      "written down: true"
+     ],
+     "lacks": [
+      "order 1042",
+      "cap the amount"
+     ],
+     "label": "new row, choice and reason change the printed note",
+     "expect": ""
+    },
+    {
+     "set": {
+      "row": "row 12 amount -80",
+      "choice": "cap the amount",
+      "reason": "a negative price cannot be real"
+     },
+     "has": [
+      "row 12 amount -80",
+      "cap the amount",
+      "a negative price cannot be real",
+      "written down: true"
+     ],
+     "lacks": [
+      "order 1042",
+      "typing mistake"
+     ],
+     "label": "another row and reason change the printed note",
+     "expect": ""
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "row = \"order 1042 total 9999 typo\"\nchoice = \"cap the amount\"\nreason = \"the total is a typing mistake\"\nprint(\"row:\", row)\nprint(\"choice:\", choice)\nprint(\"reason:\", reason)\nprint(\"written down:\", True)\nprint(\"a report without the reason cannot be checked later.\")\n"
+    },
+    {
+     "name": "alternative",
+     "code": "row = \"invoice 88 total 7777\"\nchoice = \"drop the row\"\nreason = \"the same invoice appears twice\"\nprint(\"row:\", row)\nprint(\"choice:\", choice)\nprint(\"reason:\", reason)\nprint(\"written down:\", True)\nprint(\"the reason belongs beside the summary so a reader can check it.\")\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "hardcoded note",
+     "code": "row = \"order 1042 total 9999 typo\"\nchoice = \"cap the amount\"\nreason = \"the total is a typing mistake\"\nprint(\"row:\", \"order 1042 total 9999 typo\")\nprint(\"choice:\", \"cap the amount\")\nprint(\"reason:\", \"the total is a typing mistake\")\nprint(\"written down:\", True)\nprint(\"a report without the reason cannot be checked later.\")\n"
+    }
+   ]
+  }
+ }
+}

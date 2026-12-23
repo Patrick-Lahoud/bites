@@ -1,0 +1,173 @@
+{
+ "unit": "shipping",
+ "module": "shipping",
+ "items": {
+  "6": {
+   "cases": [
+    {
+     "call": "import inspect as _i\n_b = {\"scaling\": {\"mean\": 2.0, \"std\": 2.0}, \"fitted\": {\"slope\": 4.0, \"intercept\": 10.0}}\n_p = [q for q in _i.signature(quote_raw).parameters.values() if q.default is q.empty]\nif len(_p) == 1:\n    _r = quote_raw(4.0)\nelif any(w in _p[0].name.lower() for w in (\"raw\", \"distance\", \"x\", \"size\")):\n    _r = quote_raw(4.0, _b)\nelse:\n    _r = quote_raw(_b, 4.0)\nprint(round(float(_r), 2))",
+     "expect": "14.0\n",
+     "label": "quote_raw scales a raw distance with a new bundle"
+    },
+    {
+     "call": "import inspect as _i, json as _j, os as _o, tempfile as _t\n_fn = load_checked\n_params = [q for q in _i.signature(_fn).parameters.values() if q.default is q.empty]\n_args = []\nfor _q in _params:\n    _n = _q.name.lower()\n    if \"path\" in _n or \"file\" in _n:\n        _f = _o.path.join(_t.mkdtemp(), \"old.json\")\n        _j.dump({\"version\": 1}, open(_f, \"w\"))\n        _args.append(_f)\n    elif \"version\" in _n or \"expected\" in _n:\n        _args.append(2)\n    else:\n        _args.append({\"version\": 1})\ntry:\n    _fn(*_args)\n    print(\"no error\")\nexcept ValueError:\n    print(\"refused\")",
+     "expect": "refused\n",
+     "label": "load_checked refuses version 1"
+    },
+    {
+     "call": "import inspect as _i, json as _j, os as _o, tempfile as _t\n_fn = load_checked\n_params = [q for q in _i.signature(_fn).parameters.values() if q.default is q.empty]\n_args = []\nfor _q in _params:\n    _n = _q.name.lower()\n    if \"path\" in _n or \"file\" in _n:\n        _f = _o.path.join(_t.mkdtemp(), \"new.json\")\n        _j.dump({\"version\": 2}, open(_f, \"w\"))\n        _args.append(_f)\n    elif \"version\" in _n or \"expected\" in _n:\n        _args.append(2)\n    else:\n        _args.append({\"version\": 2})\ntry:\n    _fn(*_args)\n    print(\"accepted\")\nexcept ValueError:\n    print(\"refused\")",
+     "expect": "accepted\n",
+     "label": "load_checked accepts version 2"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import json\nimport os\nimport tempfile\n\nkm = [1.0, 2.0, 3.0, 4.0, 5.0]\nfare = [10.0, 14.0, 19.0, 23.0, 28.0]\nmean = sum(km) / len(km)\nvariance = sum((x - mean) ** 2 for x in km) / len(km)\nstd = variance ** 0.5\nn = len(km)\nsxy = sum((km[i] - mean) * (fare[i] - sum(fare) / n) for i in range(n))\nsxx = sum((km[i] - mean) ** 2 for i in range(n))\nslope = sxy / sxx\nintercept = sum(fare) / n - slope * mean\nbundle = {\n    \"version\": 2,\n    \"feature\": \"distance\",\n    \"unit\": \"euros\",\n    \"date\": \"2027-01-01\",\n    \"scaling\": {\"mean\": mean, \"std\": std},\n    \"fitted\": {\"slope\": slope, \"intercept\": intercept},\n    \"range\": {\"min\": min(km), \"max\": max(km)},\n}\ndef quote_raw(distance, bundle):\n    scaled = (float(distance) - bundle[\"scaling\"][\"mean\"]) / bundle[\"scaling\"][\"std\"]\n    return round(bundle[\"fitted\"][\"slope\"] * scaled + bundle[\"fitted\"][\"intercept\"], 2)\ndef load_checked(bundle):\n    if bundle[\"version\"] != 2:\n        raise ValueError(\"only version 2 is accepted\")\n    return bundle\nfolder = tempfile.mkdtemp()\npath = os.path.join(folder, \"kiosk_model.json\")\nold_path = os.path.join(folder, \"kiosk_old.json\")\nwith open(path, \"w\") as f:\n    json.dump(bundle, f)\nwith open(path) as f:\n    loaded = json.load(f)\nquote = quote_raw(3.0, loaded)\nwith open(old_path, \"w\") as f:\n    json.dump({**bundle, \"version\": 1}, f)\nold = json.load(open(old_path))\ntry:\n    load_checked(old)\nexcept ValueError as err:\n    print(\"caught:\", err)\nprint(\"loaded version:\", loaded[\"version\"], \"quote:\", quote, \"match:\", quote_raw(3.0, bundle) == quote)"
+    },
+    {
+     "name": "alternative",
+     "code": "import json\nimport os\nimport tempfile\n\nkm = [1, 2, 3, 4, 5, 6]\nfare = [4, 7, 9, 13, 15, 19]\nmean = sum(km) / len(km)\nstd = (sum((x - mean) ** 2 for x in km) / len(km)) ** 0.5\nn = len(km)\nslope = sum((km[i] - mean) * (fare[i] - sum(fare) / n) for i in range(n)) / sum((x - mean) ** 2 for x in km)\nintercept = sum(fare) / n - slope * mean\nbundle = {\"version\": 2, \"feature\": \"size\", \"unit\": \"dollars\", \"date\": \"2027-02-02\", \"scaling\": {\"mean\": mean, \"std\": std}, \"fitted\": {\"slope\": slope, \"intercept\": intercept}, \"range\": {\"min\": min(km), \"max\": max(km)}}\ndef quote_raw(bundle, raw):\n    scaled = (raw - bundle[\"scaling\"][\"mean\"]) / bundle[\"scaling\"][\"std\"]\n    value = bundle[\"fitted\"][\"slope\"] * scaled + bundle[\"fitted\"][\"intercept\"]\n    return round(float(value), 2)\ndef load_checked(items):\n    version = items.get(\"version\")\n    if version != 2:\n        raise ValueError(\"bundle version must be 2\")\n    return items\nfolder = tempfile.mkdtemp()\nwith open(os.path.join(folder, \"kiosk_model.json\"), \"w\") as f:\n    json.dump(bundle, f)\nwith open(os.path.join(folder, \"kiosk_model.json\")) as f:\n    loaded = json.load(f)\nquote = quote_raw(loaded, 3)\nold = {\"version\": 1}\ntry:\n    load_checked(old)\nexcept ValueError as err:\n    print(\"caught:\", err)\nprint(\"saved line: kiosk_model.json version\", loaded[\"version\"], \"quote:\", quote, \"match check:\", quote_raw(loaded, 3) == quote)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "wrong logic with right default output",
+     "code": "import json\nimport os\nimport tempfile\n\nkm = [1.0, 2.0, 3.0, 4.0, 5.0]\nfare = [10.0, 14.0, 19.0, 23.0, 28.0]\nmean = sum(km) / len(km)\nstd = (sum((x - mean) ** 2 for x in km) / len(km)) ** 0.5\nslope = 4.5\nintercept = 5.5\nbundle = {\"version\": 2, \"feature\": \"distance\", \"unit\": \"euros\", \"date\": \"2027-01-01\", \"scaling\": {\"mean\": mean, \"std\": std}, \"fitted\": {\"slope\": slope, \"intercept\": intercept}, \"range\": {\"min\": min(km), \"max\": max(km)}}\ndef quote_raw(distance, bundle):\n    return round(bundle[\"fitted\"][\"slope\"] * float(distance) + bundle[\"fitted\"][\"intercept\"], 2)\ndef load_checked(bundle):\n    if bundle[\"version\"] != 2:\n        raise ValueError(\"only version 2 is accepted\")\n    return bundle\nfolder = tempfile.mkdtemp()\npath = os.path.join(folder, \"kiosk_model.json\")\nold_path = os.path.join(folder, \"kiosk_old.json\")\nwith open(path, \"w\") as f:\n    json.dump(bundle, f)\nwith open(path) as f:\n    loaded = json.load(f)\nquote = quote_raw(3.0, loaded)\nwith open(old_path, \"w\") as f:\n    json.dump({**bundle, \"version\": 1}, f)\ntry:\n    load_checked(json.load(open(old_path)))\nexcept ValueError as err:\n    print(\"caught:\", err)\nprint(\"loaded version:\", loaded[\"version\"], \"quote:\", quote, \"match:\", quote_raw(3.0, bundle) == quote)"
+    }
+   ],
+   "note": ""
+  },
+  "12": {
+   "cases": [
+    {
+     "set": {
+      "km": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "fare": [
+       4,
+       7,
+       9,
+       13,
+       15,
+       19
+      ],
+      "date": "2027-01-01"
+     },
+     "call": "import inspect as _i\n_p = [q for q in _i.signature(quote_row).parameters.values() if q.default is q.empty]\n_mod = globals().get(\"bundle\") or globals().get(\"model\")\ndef _call(row):\n    if len(_p) == 1:\n        return quote_row(row)\n    if \"row\" in _p[0].name.lower() or \"item\" in _p[0].name.lower():\n        return quote_row(row, _mod)\n    return quote_row(_mod, row)\ndef _status(row):\n    try:\n        _r = _call(row)\n        return _r\n    except ValueError:\n        return \"refused\"\n_ok = _status({\"distance\": 3.0, \"size\": 3.0})\nprint(_status({\"unit\": \"x\"}) == \"refused\", _status({\"distance\": \"far\", \"size\": \"far\"}) == \"refused\", _status({\"distance\": 99.0, \"size\": 99.0}) == \"refused\", _ok != \"refused\")\nif isinstance(_ok, tuple):\n    _n = _ok[0]\nelse:\n    _n = _ok\nprint(round(float(_n), 2))",
+     "expect": "True True True True\n0.01\n",
+     "label": "new six-row bundle: missing, text and above-range rows refused"
+    },
+    {
+     "set": {
+      "km": [
+       2,
+       4,
+       6,
+       8,
+       10,
+       12
+      ],
+      "fare": [
+       5,
+       9,
+       14,
+       18,
+       23,
+       27
+      ],
+      "date": "2027-04-04"
+     },
+     "call": "import inspect as _i\n_p = [q for q in _i.signature(quote_row).parameters.values() if q.default is q.empty]\n_mod = globals().get(\"bundle\") or globals().get(\"model\")\ndef _call(row):\n    if len(_p) == 1:\n        return quote_row(row)\n    if \"row\" in _p[0].name.lower() or \"item\" in _p[0].name.lower():\n        return quote_row(row, _mod)\n    return quote_row(_mod, row)\ndef _status(row):\n    try:\n        _r = _call(row)\n        return _r\n    except ValueError:\n        return \"refused\"\n_ok = _status({\"distance\": 3.0, \"size\": 3.0})\nprint(_status({\"unit\": \"x\"}) == \"refused\", _status({\"distance\": \"far\", \"size\": \"far\"}) == \"refused\", _status({\"distance\": 99.0, \"size\": 99.0}) == \"refused\", _ok != \"refused\")\nif isinstance(_ok, tuple):\n    _n = _ok[0]\nelse:\n    _n = _ok\nprint(round(float(_n), 2))",
+     "expect": "True True True True\n-2.21\n",
+     "label": "wider six-row bundle: refusals and quote change"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import numpy as np\n\nkm = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]\nfare = [4.0, 7.0, 9.0, 13.0, 15.0, 19.0]\nmean = float(np.mean(km))\nstd = float(np.std(km))\nslope, intercept = np.polyfit(km, fare, 1)\nbundle = {\n    \"version\": 2,\n    \"unit\": \"euros\",\n    \"date\": \"2027-01-01\",\n    \"scaling\": {\"mean\": mean, \"std\": std},\n    \"fitted\": {\"slope\": float(slope), \"intercept\": float(intercept)},\n    \"range\": {\"min\": min(km), \"max\": max(km)},\n}\ndef quote_row(row, bundle=bundle):\n    raw = row.get(\"distance\", row.get(\"size\"))\n    if raw is None:\n        raise ValueError(\"distance is missing\")\n    try:\n        value = float(raw)\n    except (TypeError, ValueError):\n        raise ValueError(\"distance must be a number\")\n    if value > bundle[\"range\"][\"max\"]:\n        raise ValueError(\"distance is above the largest distance the model saw\")\n    scaled = (value - bundle[\"scaling\"][\"mean\"]) / bundle[\"scaling\"][\"std\"]\n    quote = bundle[\"fitted\"][\"slope\"] * scaled + bundle[\"fitted\"][\"intercept\"]\n    return round(float(quote), 2), bundle[\"unit\"]\nrows = [{\"size\": 3.0}, {\"distance\": \"far\"}, {\"distance\": 12.0}]\nfor row in rows:\n    try:\n        quote_row(row)\n    except ValueError as err:\n        print(\"refused:\", err)\nquote, unit = quote_row({\"distance\": 4.0})\nprint(\"quote:\", quote, unit)"
+    },
+    {
+     "name": "alternative",
+     "code": "import numpy as np\n\nkm = [1, 2, 3, 4, 5, 6]\nfare = [4, 7, 9, 13, 15, 19]\nmean = sum(km) / len(km)\nstd = (sum((x - mean) ** 2 for x in km) / len(km)) ** 0.5\nslope, intercept = np.polyfit(np.array(km), np.array(fare), 1)\nbundle = {\"version\": 2, \"unit\": \"dollars\", \"date\": \"2027-03-03\", \"scaling\": {\"mean\": mean, \"std\": std}, \"fitted\": {\"slope\": float(slope), \"intercept\": float(intercept)}, \"range\": {\"min\": min(km), \"max\": max(km)}}\ndef quote_row(row):\n    if \"size\" not in row or row[\"size\"] is None:\n        raise ValueError(\"missing size\")\n    try:\n        distance = float(row[\"size\"])\n    except (TypeError, ValueError):\n        raise ValueError(\"size is not a number\")\n    if distance > bundle[\"range\"][\"max\"]:\n        raise ValueError(\"size is above range\")\n    scaled = (distance - bundle[\"scaling\"][\"mean\"]) / bundle[\"scaling\"][\"std\"]\n    return round(float(bundle[\"fitted\"][\"slope\"] * scaled + bundle[\"fitted\"][\"intercept\"]), 2)\nfor row in [{\"unit\": \"x\"}, {\"size\": \"far\"}, {\"size\": 20.0}]:\n    try:\n        quote_row(row)\n    except ValueError as err:\n        print(\"refused:\", err)\nprint(\"quote:\", quote_row({\"size\": 4.0}), bundle[\"unit\"])"
+    }
+   ],
+   "bad": [
+    {
+     "name": "wrong logic with right default output",
+     "code": "import numpy as np\n\nkm = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]\nfare = [4.0, 7.0, 9.0, 13.0, 15.0, 19.0]\nmean = float(np.mean(km))\nstd = float(np.std(km))\nslope, intercept = np.polyfit(km, fare, 1)\nbundle = {\"version\": 2, \"unit\": \"euros\", \"date\": \"2027-01-01\", \"scaling\": {\"mean\": mean, \"std\": std}, \"fitted\": {\"slope\": float(slope), \"intercept\": float(intercept)}, \"range\": {\"min\": min(km), \"max\": max(km)}}\ndef quote_row(row, bundle=bundle):\n    raw = row.get(\"distance\", row.get(\"size\"))\n    if raw is None:\n        raise ValueError(\"distance is missing\")\n    try:\n        value = float(raw)\n    except (TypeError, ValueError):\n        raise ValueError(\"distance must be a number\")\n    if value < bundle[\"range\"][\"min\"]:\n        raise ValueError(\"distance is below range\")\n    scaled = (value - bundle[\"scaling\"][\"mean\"]) / bundle[\"scaling\"][\"std\"]\n    return round(float(bundle[\"fitted\"][\"slope\"] * scaled + bundle[\"fitted\"][\"intercept\"]), 2), bundle[\"unit\"]\nfor row in [{\"size\": 3.0}, {\"distance\": \"far\"}, {\"distance\": 12.0}]:\n    try:\n        quote_row(row)\n    except ValueError as err:\n        print(\"refused:\", err)\nquote, unit = quote_row({\"distance\": 4.0})\nprint(\"quote:\", quote, unit)"
+    }
+   ],
+   "note": ""
+  },
+  "16": {
+   "cases": [
+    {
+     "call": "print(honest_line(12.5, 1.25))",
+     "expect": "Prediction: 12.50 dollars. Honest gap: plus or minus 1.25 dollars.\n",
+     "label": "honest_line at 12.5 and gap 1.25"
+    },
+    {
+     "call": "print(honest_line(0.0, 0.5))",
+     "expect": "Prediction: 0.00 dollars. Honest gap: plus or minus 0.50 dollars.\n",
+     "label": "honest_line at zero with half gap"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "def honest_line(value, gap):\n    return f\"Prediction: {round(value, 2):.2f} dollars. Honest gap: plus or minus {round(gap, 2):.2f} dollars.\"\n\ntry:\n    single = \"18.60 dollars\"\n    if \"plus or minus\" not in single:\n        raise ValueError(\"do not show a single number without its gap\")\nexcept ValueError as err:\n    print(\"caught:\", err)\nprint(honest_line(18.6, 1.33))"
+    },
+    {
+     "name": "alternative",
+     "code": "def honest_line(value, gap):\n    return \"Prediction: {:.2f} dollars. Honest gap: plus or minus {:.2f} dollars.\".format(value, gap)\n\nsingle = \"18.60 dollars\"\ntry:\n    if \"plus or minus\" not in single:\n        raise ValueError(\"do not show a single number without its gap\")\nexcept ValueError as err:\n    print(\"caught:\", err)\nprint(honest_line(18.6, 1.33))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "wrong logic with right default output",
+     "code": "def honest_line(value, gap):\n    return f\"Prediction: {value:.2f} dollars. Honest gap: plus or minus {gap:.1f} dollars.\"\n\ntry:\n    single = \"18.60 dollars\"\n    if \"plus or minus\" not in single:\n        raise ValueError(\"do not show a single number without its gap\")\nexcept ValueError as err:\n    print(\"caught:\", err)\nprint(honest_line(18.6, 1.33))"
+    }
+   ],
+   "note": ""
+  },
+  "20": {
+   "cases": [
+    {
+     "call": "print(batch_predict({\"scaling\": {\"mean\": 2.0, \"std\": 2.0}, \"fitted\": {\"slope\": 4.0, \"intercept\": 10.0}, \"range\": {\"min\": 1.0, \"max\": 6.0}}, [2.0, 4.0]))",
+     "expect": "[10.0, 14.0]\n",
+     "label": "new model with two sizes inside range"
+    },
+    {
+     "call": "try:\n    batch_predict({\"scaling\": {\"mean\": 2.0, \"std\": 2.0}, \"fitted\": {\"slope\": 4.0, \"intercept\": 10.0}, \"range\": {\"min\": 1.0, \"max\": 6.0}}, [6.5])\n    print(\"no error\")\nexcept ValueError:\n    print(\"refused\")",
+     "expect": "refused\n",
+     "label": "size above range must raise ValueError"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "model = {\n    \"scaling\": {\"mean\": 3.5, \"std\": 1.707825127659933},\n    \"fitted\": {\"slope\": 5.465040408511786, \"intercept\": 17.0},\n    \"range\": {\"min\": 1.0, \"max\": 6.0},\n}\ndef batch_predict(model, sizes):\n    answers = []\n    for value in sizes:\n        if value < model[\"range\"][\"min\"] or value > model[\"range\"][\"max\"]:\n            raise ValueError(\"size is outside the model range\")\n        scaled = (value - model[\"scaling\"][\"mean\"]) / model[\"scaling\"][\"std\"]\n        number = model[\"fitted\"][\"slope\"] * scaled + model[\"fitted\"][\"intercept\"]\n        answers.append(round(float(number), 2))\n    return answers\nsizes = [2.0, 3.5, 5.0]\nfirst = batch_predict(model, sizes)\nsecond = batch_predict(model, sizes)\nprint(\"first run:\", first)\nprint(\"second run:\", second)\nprint(\"repeat check:\", first == second)\nprint(\"A repeat check matters because the same rows must always get the same safe answer.\")"
+    },
+    {
+     "name": "alternative",
+     "code": "model = {\n    \"scaling\": {\"mean\": 2.0, \"std\": 2.0},\n    \"fitted\": {\"slope\": 4.0, \"intercept\": 10.0},\n    \"range\": {\"min\": 1.0, \"max\": 7.0},\n}\ndef batch_predict(bundle, sizes):\n    out = []\n    for value in sizes:\n        if not (bundle[\"range\"][\"min\"] <= value <= bundle[\"range\"][\"max\"]):\n            raise ValueError(\"size is outside the range the model saw\")\n        out.append(round(float(bundle[\"fitted\"][\"slope\"] * ((value - bundle[\"scaling\"][\"mean\"]) / bundle[\"scaling\"][\"std\"]) + bundle[\"fitted\"][\"intercept\"]), 2))\n    return out\nsizes = [2.0, 4.0, 6.0]\nfirst = batch_predict(model, sizes)\nsecond = batch_predict(model, sizes)\nprint(\"run one:\", first)\nprint(\"run two:\", second)\nprint(\"agree:\", first == second)\nprint(\"A repeat check shows the same rows get the same answer every time.\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "wrong logic with right default output",
+     "code": "model = {\n    \"scaling\": {\"mean\": 3.5, \"std\": 1.707825127659933},\n    \"fitted\": {\"slope\": 5.465040408511786, \"intercept\": 17.0},\n    \"range\": {\"min\": 1.0, \"max\": 6.0},\n}\ndef batch_predict(model, sizes):\n    answers = []\n    for value in sizes:\n        number = model[\"fitted\"][\"slope\"] * value + model[\"fitted\"][\"intercept\"]\n        answers.append(round(float(number), 2))\n    return answers\nsizes = [2.0, 3.5, 5.0]\nfirst = batch_predict(model, sizes)\nsecond = batch_predict(model, sizes)\nprint(\"first run:\", first)\nprint(\"second run:\", second)\nprint(\"repeat check:\", first == second)\nprint(\"A repeat check matters because the same rows must always get the same safe answer.\")"
+    }
+   ],
+   "note": ""
+  }
+ }
+}

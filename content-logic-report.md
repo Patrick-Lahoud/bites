@@ -1,374 +1,115 @@
 # Content logic conversion report
 
-Items below stay output-only because the current grader cannot check their logic with other inputs. They need the check named in the third column.
+Items below stay output-only because the grader cannot check their logic with other hidden inputs: the learner picks their own words, numbers, rows or chart data and the task names no input variable or callable function/class to rebind. Every other graded item checks hidden logic cases in `js/logic-cases.js`.
 
-| Unit | Item | Why it stayed as it is | Check it needs |
-| --- | --- | --- | --- |
-| ml | 39 | The task asks for one free sentence about what the learner would like a model to predict. There is no input, calculation or fixed answer to check. | None; output matching plus print() is the whole skill, like basics 1. |
-| more-ml | 39 | The task asks for one free sentence about the learner's favourite model prediction. There is no input, calculation or fixed answer to check. | None; output matching plus print() is the whole skill, like basics 1. |
-| recursion | 8 | The task asks for one free sentence naming a job for a loop and a job for recursion. There is no fixed answer or input to change. | A fixed choice of jobs or a keyword check for loop and recursion examples, like basics 1. |
-| plots | 6 | Free-choice challenge: the learner picks their own store names and sales. No input is fixed, so other input values cannot test the logic. | A choice of fixed inputs, or a check of the sorted bar values from the learner's own lists. |
-| plots | 12 | Free-choice challenge: the learner picks their own numbers, bins and fences. No input is fixed, so other input values cannot test the logic. | A choice of fixed inputs, or a structural check of the quartiles and outliers in the Python worker. |
-| plots | 13 | Free-choice lesson: the learner picks their own labels and sales and writes their own message. There is no fixed input or answer to change. | A choice of fixed inputs and a fixed message. |
-| plots | 18 | Free-choice challenge: the learner picks their own date labels and sales, axis labels and title. No input is fixed. | A choice of fixed inputs and fixed title and label text. |
-| plots | 24 | Free-choice challenge: the learner picks four groups and their weekly numbers. No input is fixed. | A choice of fixed groups and weekly numbers. |
-| plots | 30 | Free-choice challenge: the learner picks six x and y values. No input is fixed. | A choice of fixed pairs and a fitted-line check. |
-| plots | 36 | Free-choice challenge: the learner picks their own weeks and two series. No input is fixed. | A choice of fixed weeks and series. |
-| plots | 39 | Free-choice lesson: the learner picks one dataset and draws one chart, then prints their own sentence about why it helps. There is no fixed input or answer. | A choice of fixed inputs and a fixed reason sentence. |
-| plots | 40 | Free-choice exit ticket: the learner picks all shop numbers and prints their own four question-and-answer lines. No input or answer is fixed. | A choice of fixed inputs and fixed summary lines. |
-| dates | 3 | Free-choice lesson: the learner picks a day that matters and writes a short sentence about it. No input or answer is fixed. | A choice of fixed date and a fixed sentence. |
-| dates | 6 | Free-choice challenge: the learner picks two day-first date texts of their own. No input is fixed. | A choice of fixed date texts. |
-| dates | 8 | Free-choice lesson: the learner picks their own day and writes why it matters. No input or answer is fixed. | A choice of fixed date and a fixed sentence. |
-| dates | 12 | Free-choice challenge: the learner picks three ISO date texts and a number of days of their own. No input is fixed. | A choice of fixed date texts and days. |
-| dates | 16 | The printed table, clock line and error line are fixed text: naive and aware tzinfo values are always None and UTC. Changing the date numbers does not change what the code prints, so hidden inputs cannot catch a fixed print. | A datetime property check that reads tzinfo and the TypeError in the Python worker. |
-| dates | 18 | Free-choice challenge: the learner picks one leap year, one ordinary year and a local time with their own offset. No input is fixed. | A choice of fixed years and local time. |
-| dates | 24 | Free-choice challenge: the learner picks two valid ISO dates and one bad date text of their own. No input is fixed. | A choice of fixed dates and bad text. |
-| dates | 30 | Free-choice challenge: the learner picks their own dated amounts across two months. No input is fixed. | A choice of fixed date and amount rows. |
-| dates | 36 | Free-choice challenge: the learner picks two offset timestamps and two target zones of their own. No input is fixed. | A choice of fixed timestamps and zones. |
-| dates | 40 | Free-choice exit ticket: the learner picks their own order table, weekday to highlight and chart, and prints their own report lines. No input or answer is fixed. | A choice of fixed order rows and fixed report lines. |
-| words | 4 | Free-choice lesson: the learner writes a sentence about their own favourite food. No input is fixed. | A choice of fixed sentence. |
-| words | 6 | Free-choice challenge: the learner picks three sentences of their own. No input is fixed. | A choice of fixed sentences and labels. |
-| words | 12 | Free-choice challenge: the learner picks two sentences of their own. No input is fixed. | A choice of fixed sentences. |
-| words | 18 | Free-choice challenge: the learner picks three sentences and own word vectors. No input is fixed. | A choice of fixed sentences and vectors. |
-| words | 21 | Free-choice lesson: the learner picks a context, next-word counts and writes their own guess sentence. No input or answer is fixed. | A choice of fixed context, rows and answer. |
-| words | 24 | Free-choice challenge: the learner picks a context, three next words and counts. No input is fixed. | A choice of fixed context and follow rows. |
-| words | 30 | Free-choice challenge: the learner picks their own article, counts and missing word. No input is fixed. | A choice of fixed article and counts. |
-| words | 35 | The score levels 0.0, 0.5 and 1.0 and their three printed label lines are fixed teaching values. Changing the numbers breaks the meaning of each label, so hidden inputs cannot catch a fixed print. | A score-to-label lookup check on fixed pairs. |
-| words | 36 | Free-choice challenge: the learner picks three sentences of their own. No input is fixed. | A choice of fixed sentences. |
-| words | 40 | Free-choice exit ticket: the learner picks four sentences and writes their own report lines. No input or answer is fixed. | A choice of fixed sentences and fixed report lines. |
-| lm | 6 | Free-choice challenge: the learner picks three tokens, scores and a seed of their own. No input is fixed. | A choice of fixed tokens, scores and seed. |
-| lm | 12 | Free-choice challenge: the learner picks three training rounds and losses of their own. No input is fixed. | A choice of fixed rounds and losses. |
-| lm | 13 | Free-choice lesson: the learner writes their own smooth but false line. No input or answer is fixed. | A choice of fixed line. |
-| lm | 14 | Free-choice lesson: the learner picks their own claim, outside check and result. No input or answer is fixed. | A choice of fixed claim, check and result. |
-| lm | 18 | Free-choice challenge: the learner picks a context phrase and two prompts of their own. No input is fixed. | A choice of fixed context and prompts. |
-| lm | 24 | Free-choice challenge: the learner picks two known lines and two questions of their own. No input is fixed. | A choice of fixed known lines and questions. |
-| lm | 30 | Free-choice challenge: the learner picks a context phrase and three next tokens with counts of their own. No input is fixed. | A choice of fixed context and follow rows. |
-| lm | 36 | Free-choice challenge: the learner picks a line of tokens and probabilities of their own. No input is fixed. | A choice of fixed line and probabilities. |
-| lm | 40 | Free-choice exit ticket: the learner picks a mini text, a prompt and report lines of their own. No input or answer is fixed. | A choice of fixed mini text and fixed report lines. |
-| decorators | 6 | Free-choice challenge: the learner picks their own label and word for add_label. No input is fixed. | A choice of fixed label and word. |
-| decorators | 9 | Free-choice lesson: the learner picks their own marks and short word. No input or answer is fixed. | A choice of fixed marks and word. |
-| decorators | 12 | Free-choice challenge: the learner picks three words for join_words. No input is fixed. | A choice of three fixed words. |
-| decorators | 18 | Free-choice challenge: the learner picks their own numbers and ValueError message. No input is fixed. | A choice of fixed numbers and message. |
-| decorators | 22 | Free-choice lesson: the learner picks their favourite short word for cheer. No input or answer is fixed. | A choice of fixed word. |
-| decorators | 24 | Free-choice challenge: the learner picks three words for the stacked tag decorators. No input is fixed. | A choice of three fixed words. |
-| decorators | 30 | Free-choice challenge: the learner picks their own function name and values. No input is fixed. | A choice of fixed function call and values. |
-| decorators | 36 | Free-choice challenge: the learner picks their own word and list with None. No input is fixed. | A choice of fixed list and word. |
-| decorators | 40 | Free-choice exit ticket: the learner picks their own words, layer names and docstring. No input or answer is fixed. | A choice of fixed words, layer names and docstring. |
-| iterators | 4 | The two printed lines are identity checks that always print true and false for any list: an iterator returns itself, and a list makes a new iterator. Hidden list values do not change the output, so they cannot catch a fixed print. | A check that runs the identity test on a fixed iterator object. |
-| iterators | 6 | Free-choice challenge: the learner picks three words of their own. No input is fixed. | A choice of three fixed words. |
-| iterators | 10 | Free-choice lesson: the learner picks their own words, start number and closing sentence. No input or answer is fixed. | A choice of fixed list and start number. |
-| iterators | 12 | Free-choice challenge: the learner picks their own limits, steps, words and numbers. No input is fixed. | A choice of fixed limits, steps, words and numbers. |
-| iterators | 18 | Free-choice challenge: the learner writes their own four lines of text. No input is fixed. | A choice of four fixed lines. |
-| iterators | 24 | Free-choice challenge: the learner picks their own log words and printed words. No input is fixed. | A choice of fixed log and printed words. |
-| iterators | 27 | Free-choice lesson: the learner picks two section names and prints their own lines. No input or answer is fixed. | A choice of two fixed section names. |
-| iterators | 30 | Free-choice challenge: the learner picks the limit for Fixed. No input is fixed. | A choice of fixed limit. |
-| iterators | 36 | Free-choice challenge: the learner writes their own CSV parts, quantities and tag. No input is fixed. | A choice of fixed CSV rows and tag. |
-| iterators | 40 | Free-choice exit ticket: the learner picks their own items, values and tag words. No input or answer is fixed. | A choice of fixed items, values and tag words. |
-| sorting | 5 | Free-choice lesson: the learner picks three words of their own. No input is fixed. | A choice of three fixed words. |
-| sorting | 6 | Free-choice challenge: the learner picks four numbers and three words of their own. No input is fixed. | A choice of fixed numbers and words. |
-| sorting | 12 | Free-choice challenge: the learner picks four players, two groups and scores of their own. No input is fixed. | A choice of fixed player rows. |
-| sorting | 18 | Free-choice challenge: the learner picks a sorted number list and a target of their own. No input is fixed. | A choice of fixed list and target. |
-| sorting | 24 | Free-choice challenge: the learner picks four number texts of their own. No input is fixed. | A choice of fixed number texts. |
-| sorting | 29 | Free-choice lesson: the learner picks three rows and a name to search for. No input is fixed. | A choice of fixed rows and name. |
-| sorting | 30 | Free-choice challenge: the learner picks a sorted number list and targets of their own. No input is fixed. | A choice of fixed list and targets. |
-| sorting | 36 | Free-choice challenge: the learner writes their own CSV items, zones and units. No input is fixed. | A choice of fixed CSV rows. |
-| sorting | 40 | Free-choice exit ticket: the learner picks their own names, scores and report data. No input or answer is fixed. | A choice of fixed CSV rows and report data. |
-| projects8 | 5 | Free-choice challenge: the learner picks their own sorted words and target. No input is fixed. | A choice of fixed word list and target. |
-| projects8 | 10 | Free-choice challenge: the learner writes their own CSV rows, names, groups and scores. No input is fixed. | A choice of fixed CSV rows. |
-| projects8 | 15 | Free-choice challenge: the learner writes their own shipment log lines and levels. No input is fixed. | A choice of fixed log lines. |
-| projects8 | 20 | Free-choice challenge: the learner picks their own secret word and guesses. No input is fixed. | A choice of fixed word and guesses. |
-| projects8 | 25 | Free-choice challenge: the learner picks their own pair of words. No input is fixed. | A choice of fixed word pair. |
-| projects8 | 28 | Free-choice lesson: the learner picks their own sorted word list and test targets. No input is fixed. | A choice of fixed word list and targets. |
-| projects8 | 30 | Free-choice exit ticket: the learner picks their own data for all six parts. No input or answer is fixed. | A choice of fixed data for all six parts. |
-| realdata | 7 | Free-choice lesson: the learner writes their own three names and the short sentence about them. No input or sentence is fixed. | A choice of fixed name list and a fixed sentence pattern. |
-| realdata | 15 | Free-choice lesson: the learner picks three of their own percent texts and writes the short sentence about the results. No input is fixed. | A choice of fixed percent texts. |
-| realdata | 24 | Free-choice challenge: the learner writes their own seven-row team CSV and chooses the team names and amounts. No input is fixed. | A choice of fixed team CSV text. |
-| realdata | 30 | Free-choice challenge: the learner writes their own order CSV, regions, dates and cutoff. No input is fixed. | A choice of fixed order CSV and cutoff date. |
-| scripts | 6 | Free-choice challenge: the learner picks their own program name, flags and values for the argv audit. No input is fixed. | A choice of fixed argv list. |
-| scripts | 18 | Free-choice challenge: the learner writes their own stdin lines, numbers and ok values. No input is fixed. | A choice of fixed stdin text. |
-| scripts | 21 | Free-choice lesson: the learner chooses the program name, target and default mode string, and the page only asks to print both modes in their own format. No input or output layout is fixed. | A choice of fixed parser values and print labels. |
-| scripts | 24 | Free-choice challenge: the learner picks their own program name, label and trial count for the argparse command. No input is fixed. | A choice of fixed argparse values. |
-| scripts | 25 | Free-choice lesson: the learner picks their own environment setting name and only prints the value without a fixed label or name. No input is fixed. | A choice of fixed setting name and print label. |
-| scripts | 30 | Free-choice challenge: the learner writes their own table rows, city names, folder and file name. No input is fixed. | A choice of fixed rows and path parts. |
-| scripts | 36 | Free-choice challenge: the learner writes their own CSV rows, cities, amounts and statuses for the command-line report. No input is fixed. | A choice of fixed CSV text. |
-| numbers | 6 | Free-choice challenge: the learner picks their own two decimals for the float gap example. No input is fixed. | A choice of fixed decimal pair. |
-| numbers | 12 | Free-choice challenge: the learner picks their own fare and multiplier. No input is fixed. | A choice of fixed fare and multiplier. |
-| numbers | 13 | Free-choice lesson: the learner picks their own price and writes a short note in their own words. No input or sentence is fixed. | A choice of fixed price and note text. |
-| numbers | 18 | Free-choice challenge: the learner picks their own three amounts and wallet amount. No input is fixed. | A choice of fixed amounts and wallet. |
-| numbers | 24 | Free-choice challenge: the learner picks their own total cents and number of people. No input is fixed. | A choice of fixed cents total and people count. |
-| numbers | 30 | Free-choice challenge: the learner picks their own part, whole, allowance and budget numbers. No input is fixed. | A choice of fixed four numbers. |
-| numbers | 35 | Free-choice lesson: the learner picks their own large number, whole number and share. No input is fixed. | A choice of fixed value, whole and share. |
-| numbers | 36 | Free-choice challenge: the learner picks their own large number and share for the report. No input is fixed. | A choice of fixed number and share. |
-| numbers | 40 | Free-choice exit ticket: the learner picks their own three items, prices and tax rate. No input is fixed. | A choice of fixed item list and tax rate. |
-| manyfiles | 6 | Free-choice challenge: the learner makes their own five files with their own names. No input is fixed. | A choice of fixed file names. |
-| manyfiles | 12 | Free-choice challenge: the learner picks their own three text files and line counts. No input is fixed. | A choice of fixed file names and line counts. |
-| manyfiles | 18 | Free-choice challenge: the learner picks their own text files and line counts for the manifest. No input is fixed. | A choice of fixed text files and line counts. |
-| manyfiles | 23 | Free-choice lesson: the learner writes their own short explanation about sorted keys and the clock. No sentence is fixed. | A choice of fixed explanation text. |
-| manyfiles | 24 | Free-choice challenge: the learner picks their own file names and two-digit start number for the rename plan. No input is fixed. | A choice of fixed file names and start number. |
-| manyfiles | 26 | Free-choice lesson: the learner writes their own two CSV files with their own amounts and report text. No input is fixed. | A choice of fixed amounts and file names. |
-| manyfiles | 30 | Free-choice challenge: the learner writes their own ledger CSV files, amounts and bad file. No input is fixed. | A choice of fixed ledger files and amounts. |
-| manyfiles | 36 | Free-choice challenge: the learner picks their own source files, line counts and new name for the archive. No input is fixed. | A choice of fixed source files and new name. |
-| manyfiles | 40 | Free-choice exit ticket: the learner writes their own inbox CSV files, amounts and report. No input is fixed. | A choice of fixed inbox files and amounts. |
-| projects9 | 9 | Free-choice challenge: the learner writes their own CSV memo text, names, amounts, dates and prices. No input is fixed. | A choice of fixed memo CSV text. |
-| projects9 | 14 | Free-choice challenge: the learner picks their own shop menu, wallet and cart. No input is fixed. | A choice of fixed menu, wallet and cart. |
-| projects9 | 24 | Free-choice challenge: the learner picks their own script name, folder name, CSV files and amounts. No input is fixed. | A choice of fixed folder files and amounts. |
-| projects9 | 25 | Free-choice lesson: the learner makes their own list of three name and value pairs. No input is fixed. | A choice of fixed name and value pairs. |
-| projects9 | 29 | Free-choice challenge: the learner picks their own note rows, names, amounts and count argument. No input is fixed. | A choice of fixed pipeline rows. |
-| averages | 2 | Free-choice lesson: the learner picks their own four positive daily counts. No input is fixed. | A choice of fixed four counts. |
-| averages | 3 | Free-choice lesson: the learner picks their own five positive daily counts. No input is fixed. | A choice of fixed five counts. |
-| averages | 6 | Free-choice challenge: the learner picks their own list of seven numbers and writes a summary line. No input is fixed. | A choice of fixed number list. |
-| averages | 12 | Free-choice challenge: the learner picks their own eight daily levels and four weights and writes a summary line. No input is fixed. | A choice of fixed levels and weights. |
-| averages | 18 | Free-choice challenge: the learner picks their own list of numbers starting with zero and writes a summary line. No input is fixed. | A choice of fixed number list. |
-| averages | 24 | Free-choice challenge: the learner picks their own list of numbers and writes a summary line. No input is fixed. | A choice of fixed number list. |
-| averages | 30 | Free-choice challenge: the learner picks their own dated rows, actual values and predicted values and writes a summary line. No input is fixed. | A choice of fixed dated rows. |
-| averages | 36 | Free-choice challenge: the learner picks their own dated rows and values and writes a summary line. No input is fixed. | A choice of fixed dated rows. |
-| averages | 40 | Free-choice exit ticket: the learner picks their own list of at least twelve daily counts for all parts. No input is fixed. | A choice of fixed daily count list. |
-| bagwords | 6 | Free-choice challenge: learner picks their own sentence, punctuation and repeated word, then describes what they built. | A choice of fixed sentence and description. |
-| bagwords | 8 | Free-choice lesson: learner writes their own sentence of repeated words. | A choice of fixed sentence. |
-| bagwords | 10 | Free-choice lesson: learner writes their own sentence for the vocabulary. | A choice of fixed sentence. |
-| bagwords | 12 | Free-choice challenge: learner picks their own sentence and two or three stop words, then describes what they built. | A choice of fixed sentence and stop words. |
-| bagwords | 18 | Free-choice challenge: learner picks their own three words and two phrases, then describes what they built. | A choice of fixed words and phrases. |
-| bagwords | 24 | Free-choice challenge: learner picks their own two three-number vectors and writes a description line. | A choice of fixed vectors. |
-| bagwords | 30 | Free-choice challenge: learner picks their own three words, three docs and a query, then describes what they built. | A choice of fixed words, docs and query. |
-| bagwords | 36 | Free-choice challenge: learner picks their own three docs and query, then describes what they built. | A choice of fixed docs and query. |
-| bagwords | 40 | Free-choice exit ticket: learner chooses their own five reviews, stop set and query, then writes a summary line. | A choice of fixed reviews, stop set and query. |
-| splits | 6 | Free-choice challenge: learner picks their own rising number list and seed, then writes a summary line. | A choice of fixed number list and seed. |
-| splits | 10 | Free-choice lesson: learner chooses their own actual and predicted labels and writes a sensible report. | A choice of fixed label lists. |
-| splits | 12 | Free-choice challenge: learner picks their own actual and predicted numbers and labels, then writes a summary line. | A choice of fixed numbers, labels and guesses. |
-| splits | 18 | Free-choice challenge: learner picks their own six actual and predicted labels, then writes a summary line. | A choice of fixed label lists. |
-| splits | 24 | Free-choice challenge: learner picks their own error table of five rows and writes a summary line. | A choice of fixed error table. |
-| splits | 25 | Free-choice lesson: learner makes their own list of test rows. | A choice of fixed test rows. |
-| splits | 30 | Free-choice challenge: learner picks their own three model names, validation scores and test scores, then writes a summary line. | A choice of fixed model names and scores. |
-| splits | 36 | Free-choice challenge: learner picks their own seed, fourteen rows and threshold, then writes a summary line. | A choice of fixed seed, rows and threshold. |
-| splits | 40 | Free-choice exit ticket: learner picks their own 24 study rows, seed and threshold, then writes a summary line. | A choice of fixed rows, seed and threshold. |
-| scaling | 4 | Free-choice lesson: learner chooses their own list of at least four numbers. | A choice of fixed number list. |
-| scaling | 6 | Free-choice challenge: learner picks their own five delivery costs. | A choice of fixed cost list. |
-| scaling | 12 | Free-choice challenge: learner picks their own list of at least five numbers and writes a summary line. | A choice of fixed number list. |
-| scaling | 13 | Free-choice lesson: learner chooses their own list of at least five numbers. | A choice of fixed number list. |
-| scaling | 18 | Free-choice challenge: learner picks their own train and test lists, multiplier and shift, then writes a summary line. | A choice of fixed lists, multiplier and shift. |
-| scaling | 24 | Free-choice challenge: learner picks their own prices, years, query point and three parts, then writes a summary line. | A choice of fixed rows and parts. |
-| scaling | 30 | Free-choice challenge: learner picks their own five rate rows and query row, then writes a summary line. | A choice of fixed rows and query. |
-| scaling | 36 | Free-choice challenge: learner picks their own six rows and query, then writes a summary line. | A choice of fixed rows and query. |
-| scaling | 40 | Free-choice exit ticket: learner picks their own six rows and query, then writes a summary line. | A choice of fixed rows and query. |
-| projects-ten | 10 | Free-choice challenge: learner picks their own numbers, then writes a report and a what-you-built line. | A choice of fixed number list and description. |
-| projects-ten | 15 | Free-choice challenge: learner picks their own dated rows, then writes a daily report and a what-you-built line. | A choice of fixed dated rows and description. |
-| projects-ten | 16 | Free-choice lesson: learner writes their own two paragraphs. | A choice of fixed paragraphs. |
-| projects-ten | 20 | Free-choice challenge: learner picks their own two paragraphs, then writes a word report and a what-you-built line. | A choice of fixed paragraphs and description. |
-| projects-ten | 25 | Free-choice challenge: learner picks their own cards and calls for the game, then writes a what-you-built line. | A choice of fixed cards, calls and description. |
-| joins | 6 | Free-choice challenge: learner picks their own customer and order lists with a missing customer, then writes a what-you-built line. | A choice of fixed tables and description. |
-| joins | 12 | Free-choice challenge: learner picks their own seller and sales lists with a repeated seller and a missing seller, then writes a what-you-built line. | A choice of fixed seller and sales tables. |
-| joins | 13 | Free-choice lesson: learner picks their own customers, orders, cities and totals. | A choice of fixed customer and order tables. |
-| joins | 18 | Free-choice challenge: learner picks their own customer and order lists, then draws and describes their own chart. | A choice of fixed tables and description. |
-| joins | 19 | Free-choice lesson: learner picks their own customers and orders across at least two months. | A choice of fixed customer and order tables. |
-| joins | 24 | Free-choice challenge: learner picks their own customer and order lists and their own existing and missing tuple keys, then writes a what-you-built line. | A choice of fixed tables, keys and description. |
-| joins | 30 | Free-choice challenge: learner picks their own seller and sales lists with a repeat and a miss, then writes a what-you-built line. | A choice of fixed seller and sales tables. |
-| joins | 36 | Free-choice challenge: learner picks their own customer and order lists with a missing customer, then writes a what-you-built line. | A choice of fixed tables and description. |
-| joins | 40 | Free-choice exit ticket: learner picks their own customer and order lists with a missing customer, then writes a what-you-built line. | A choice of fixed tables and description. |
-| simulate | 1 | Free-choice lesson: learner picks their own seed and coin flips. | A choice of fixed seed. |
-| simulate | 6 | Free-choice challenge: learner picks their own seed and coin outcomes, then writes a what-you-built line. | A choice of fixed seed, outcomes and description. |
-| simulate | 12 | Free-choice challenge: learner picks their own seed, roll count and word cards, then writes a what-you-built line. | A choice of fixed seed, rolls, cards and description. |
-| simulate | 14 | Free-choice lesson: learner picks their own seed and float count. | A choice of fixed seed and float count. |
-| simulate | 18 | Free-choice challenge: learner picks their own seed, arrival counts and chips, then writes a what-you-built line. | A choice of fixed seed, arrivals, chips and description. |
-| simulate | 24 | Free-choice challenge: learner picks their own numbers, groups and seeds, then writes a what-you-built line. | A choice of fixed numbers, groups, seeds and description. |
-| simulate | 30 | Free-choice challenge: learner picks their own seed for the arrivals, then writes a what-you-built line. | A choice of fixed seed and description. |
-| simulate | 36 | Free-choice challenge: learner picks their own weeks and two seeds, then writes a what-you-built line. | A choice of fixed weeks, seeds and description. |
-| neighbours | 6 | Free-choice challenge: learner picks their own five points and query, then writes a what-you-built line. | A choice of fixed points, query and description. |
-| neighbours | 12 | Free-choice challenge: learner picks their own eight points and two queries, then writes a what-you-built line. | A choice of fixed points, queries and description. |
-| neighbours | 18 | Free-choice challenge: learner picks their own six rows and query, then compares raw and scaled answers. | A choice of fixed rows and query. |
-| neighbours | 24 | Free-choice challenge: learner picks their own four rows and query, then picks a grid size and writes a what-you-built line. | A choice of fixed rows, query and grid. |
-| neighbours | 30 | Free-choice challenge: learner picks their own training and held-out rows, then writes a what-you-built line. | A choice of fixed rows and description. |
-| neighbours | 33 | Free-choice lesson: learner picks their own query point on the lesson points. | A choice of fixed query point. |
-| neighbours | 35 | Free-choice lesson: learner makes their own ten points and chooses three queries of their own. | A choice of fixed points and queries. |
-| neighbours | 36 | Free-choice challenge: learner picks their own eight points and query, then writes a what-you-built line. | A choice of fixed points, query and description. |
-| anonymise | 6 | Free-choice challenge: learner picks their own three fake rows and emails, then writes a what-you-built line. | A choice of fixed rows, emails and description. |
-| anonymise | 12 | Free-choice challenge: learner picks their own three rows and salt text, then writes a what-you-built line. | A choice of fixed rows, salt and description. |
-| anonymise | 17 | Free-choice lesson: learner writes their own list of privacy rules. | A choice of fixed rule list. |
-| anonymise | 18 | Free-choice challenge: learner picks their own city rows, seed, shuffled cities and privacy rules, then writes a what-you-built line. | A choice of fixed rows, seed, rules and description. |
-| tuning | 6 | Free-choice challenge: learner picks their own score table, then writes a what-you-built line. | A choice of fixed score table and description. |
-| tuning | 12 | Free-choice challenge: learner picks their own threshold score table with ties, then writes a what-you-built line. | A choice of fixed score table and description. |
-| tuning | 18 | Free-choice challenge: learner picks their own score table and held-out answers, then writes a what-you-built line. | A choice of fixed scores, held answers and description. |
-| tuning | 24 | Free-choice challenge: learner picks their own settings, rates and score grid, then writes a what-you-built line. | A choice of fixed settings, rates and description. |
-| tuning | 30 | Free-choice challenge: learner picks their own validation and test score tables, then writes a what-you-built line. | A choice of fixed score tables and description. |
-| tuning | 33 | Free-choice lesson: learner picks their own correct and total counts and writes a short sentence. | A choice of fixed counts and sentence. |
-| tuning | 34 | Free-choice lesson: learner picks their own training and test settings, scores and note. | A choice of fixed settings, scores and note. |
-| tuning | 36 | Free-choice challenge: learner picks their own score table, then writes a what-you-built line. | A choice of fixed score table and description. |
-| featuretable | 4 | Free-choice lesson: learner picks two or three categories and at least four rows, then writes a sentence about the flags. | A choice of fixed categories, rows and sentence. |
-| featuretable | 6 | Free-choice challenge: learner picks five raw rows, then writes a what-you-built line. | A choice of fixed raw rows and description. |
-| featuretable | 12 | Free-choice challenge: learner picks six dated rows, then writes a what-you-built line. | A choice of fixed dated rows and description. |
-| featuretable | 18 | Free-choice challenge: learner picks eight rows with two missing values, then writes a what-you-built line. | A choice of fixed rows and description. |
-| featuretable | 24 | Free-choice challenge: learner picks four rows, then writes a what-you-built line. | A choice of fixed rows and description. |
-| featuretable | 32 | Free-choice lesson: learner picks three channel names and three rows, then writes a sentence about the table. | A choice of fixed channels, rows and sentence. |
-| featuretable | 40 | Free-choice exit ticket: learner picks seven rows and seven labels, then writes a what-you-built line. | A choice of fixed rows, labels and description. |
-| projects-eleven | 4 | Free-choice lesson: learner builds their own order list with their own values. | A choice of fixed order list. |
-| projects-eleven | 5 | Free-choice challenge: learner picks their own five orders, then writes a what-you-built line. | A choice of fixed orders and description. |
-| projects-eleven | 10 | Free-choice challenge: learner picks their own orders, customers, deck and picks, then writes a what-you-built line. | A choice of fixed game data and description. |
-| projects-eleven | 15 | Free-choice challenge: learner picks their own dated rows, labels and channels, then writes a what-you-built line. | A choice of fixed rows, labels and description. |
-| projects-eleven | 20 | Free-choice challenge: learner picks their own rows, split point and summary. | A choice of fixed rows, split and description. |
-| projects-eleven | 25 | Free-choice challenge: learner picks their own points and held row, then writes a what-you-built line. | A choice of fixed points, held row and description. |
-| projects-eleven | 30 | Free-choice exit ticket: learner picks their own ten rows and threshold lists, then writes a what-you-built line. | A choice of fixed rows, lists and description. |
-| ensemble | 7 | Free-choice lesson: learner chooses their own three numbers and target value. | A choice of fixed numbers and target. |
-| ensemble | 12 | Free-choice challenge: learner picks their own four rows and three scores. | A choice of fixed rows and scores. |
-| ensemble | 18 | Free-choice challenge: learner picks their own six rows and labels. | A choice of fixed rows and labels. |
-| clusters | 6 | Free-choice challenge: learner picks eight numbers of their own and two starting centres. | A choice of fixed numbers and centres. |
-| clusters | 13 | Free-choice lesson: learner chooses four of their own two-number pairs and one centre. | A choice of fixed pairs and centre. |
-| clusters | 18 | Free-choice challenge: learner picks eight points of their own and two starting centres. | A choice of fixed points and centres. |
-| clusters | 25 | Free-choice lesson: learner picks their own centre and three pairs, then writes a sentence about the centre. | A choice of fixed centre, pairs and sentence. |
-| outliers | 6 | Free-choice challenge: learner picks nine of their own numbers and includes any unusual value they like. | A choice of fixed number list. |
-| outliers | 8 | Free-choice lesson: learner picks at least six numbers of their own with one unusual value. | A choice of fixed number list. |
-| outliers | 12 | Free-choice challenge: learner picks ten of their own numbers and checks drop and cap fixes. | A choice of fixed number list. |
-| outliers | 18 | Free-choice challenge: learner makes twelve named rows of their own with an optional unusual amount. | A choice of fixed named rows. |
-| outliers | 26 | Free-choice lesson: learner thinks of their own suspicious row, choice, reason and closing sentence. | A choice of fixed row, choice, reason and sentence. |
-| confusion | 6 | Free-choice challenge: learner picks their own ten rows and line, then prints their own table. | A choice of fixed rows and line. |
-| confusion | 12 | Free-choice challenge: learner picks their own ten rows and three lines, then writes a trade-off sentence. | A choice of fixed rows, lines and sentence. |
-| confusion | 13 | Free-choice lesson: learner makes up their own rows, costs and lines, then writes a sentence. | A choice of fixed rows, costs, lines and sentence. |
-| confusion | 18 | Free-choice challenge: learner picks their own ten rows, line and two prices, then flips one label. | A choice of fixed rows, prices and line. |
-| confusion | 22 | Free-choice lesson: learner picks their own counts and writes a sentence about the guard. | A choice of fixed counts and sentence. |
-| confusion | 36 | Free-choice challenge: learner picks their own eight rows, low line and high line, then writes a summary sentence. | A choice of fixed rows, lines and sentence. |
-| backtest | 3 | Free-choice lesson: learner makes their own dated rows, chooses dates, values and labels, and picks a split. | A choice of fixed dated rows and split. |
-| backtest | 6 | Free-choice challenge: learner picks ten dated rows with their own dates, counts and labels. | A choice of fixed dated rows. |
-| backtest | 11 | Free-choice lesson: learner makes their own dated rows with labels of their choice. | A choice of fixed dated rows and labels. |
-| backtest | 12 | Free-choice challenge: learner picks ten dated rows with their own dates, counts and labels. | A choice of fixed dated rows. |
-| savedmodel | 2 | Free-choice lesson: learner picks their own limit and count and writes a short note. | A choice of fixed limit, count and note. |
-| savedmodel | 6 | Free-choice challenge: learner picks their own model, four fresh rows and date and count values. | A choice of fixed model and rows. |
-| savedmodel | 12 | Free-choice challenge: learner makes eight of their own rows, a trained date and saves and reloads their model. | A choice of fixed rows, date and model text. |
-| savedmodel | 18 | Free-choice challenge: learner makes eight of their own rows, a trained date and validates their model. | A choice of fixed rows, date and model. |
-| savedmodel | 22 | Free-choice lesson: learner picks their own three counts. | A choice of fixed count list. |
-| savedmodel | 24 | Free-choice challenge: learner picks their own model and five rows with one missing count. | A choice of fixed model and rows. |
-| regress | 3 | Free-choice lesson: learner chooses their own slope, intercept and x value. | A choice of fixed slope, intercept and x. |
-| regress | 12 | Free-choice challenge: learner picks their own six pairs to fit a line. | A choice of fixed six pairs. |
-| regress | 15 | Free-choice lesson: learner builds their own line dict, count and new x value. | A choice of fixed line and x. |
-| regress | 18 | Free-choice challenge: learner picks their own eight pairs, two candidate lines, new x and caution sentence. | A choice of fixed pairs, lines, x and sentence. |
-| regress | 40 | Free-choice exit ticket: learner makes their own clean rows, two loud rows and a new x outside the range. | A choice of fixed clean rows, loud rows and x. |
-| threshold | 5 | Free-choice lesson: learner makes their own row list and writes a sentence about low and high cut-offs. | A choice of fixed rows and sentence. |
-| threshold | 6 | Free-choice challenge: learner makes their own table of rows and chooses their own cut-off. | A choice of fixed rows and cut-off. |
-| threshold | 12 | Free-choice challenge: learner makes their own row list and writes a what-you-built line. | A choice of fixed rows and description. |
-| threshold | 24 | Free-choice challenge: learner makes their own beacon pairs, fits a line and chooses a cut-off. | A choice of fixed pairs and cut-off. |
-| threshold | 34 | Free-choice lesson: learner makes their own row list, picks two cut-offs and writes a sentence. | A choice of fixed rows, cut-offs and sentence. |
-| weights | 3 | Free-choice lesson: learner picks their own weights and row, then prints a short line with the guess. | A choice of fixed weights, row and line. |
-| weights | 6 | Free-choice challenge: learner makes their own table of at least six rows and picks their own weights. | A choice of fixed rows and weights. |
-| weights | 12 | Free-choice challenge: learner makes their own rows and weights and chooses small weight choices. | A choice of fixed rows, weights and choices. |
-| weights | 18 | Free-choice challenge: learner makes their own table of at least six rows and picks their own weights. | A choice of fixed rows and weights. |
-| weights | 28 | Free-choice lesson: learner chooses their own weights and three new rows, then prints one line per row. | A choice of fixed weights and new rows. |
-| descent | 1 | Free-choice lesson: learner picks their own pairs and intercept, then prints their own score lines. | A choice of fixed pairs, intercept and lines. |
-| descent | 6 | Free-choice challenge: learner makes their own rows, start weight, intercept and summary line. | A choice of fixed rows, start weight, intercept and summary. |
-| descent | 12 | Free-choice challenge: learner makes their own rows, intercept and two step sizes, then writes a summary line. | A choice of fixed rows, intercept, steps and summary. |
-| descent | 24 | Free-choice challenge: learner makes their own rows and picks a starting weight and intercept. | A choice of fixed rows, weight and intercept. |
-| descent | 29 | Free-choice lesson: learner sets their own best model and three new x values. | A choice of fixed model and x values. |
-| gradient | 1 | Free-choice lesson: learner picks their own five rising pairs and writes a short sentence. | A choice of fixed pairs and sentence. |
-| gradient | 6 | Free-choice challenge: learner makes their own rows, intercept, three weights and rate, then writes a summary line. | A choice of fixed rows, weights, rate and summary. |
-| gradient | 12 | Free-choice challenge: learner makes their own rows, start weights and rate, then writes a summary line. | A choice of fixed rows, weights, rate and summary. |
-| gradient | 24 | Free-choice challenge: learner makes their own rows and picks starting weights, intercept and rate. | A choice of fixed rows, weights, intercept and rate. |
-| gradient | 33 | Free-choice lesson: learner picks their own rows and rate, then writes a short sentence. | A choice of fixed rows, rate and sentence. |
-| text-regex | 6 | Free-choice challenge: learner sets their own label text with parcel tags and a number after each. | A choice of fixed label text. |
-| text-regex | 12 | Free-choice challenge: learner sets their own short code of lowercase letters and digits. | A choice of fixed code text. |
-| text-regex | 13 | Free-choice challenge: learner writes their own short message with digit runs. | A choice of fixed message text. |
-| text-regex | 18 | Free-choice challenge: learner makes up their own receipt line starting with Receipts and three numbers. | A choice of fixed receipt text. |
-| text-regex | 24 | Free-choice challenge: learner sets their own line shaped like a slug reference. | A choice of fixed slug line. |
-| text-regex | 30 | Free-choice challenge: learner sets their own contact line with name, phone and note. | A choice of fixed contact line. |
-| text-regex | 32 | Free-choice challenge: learner writes their own shopping line with at least three prices. | A choice of fixed shopping line. |
-| text-regex | 36 | Free-choice challenge: learner sets their own receipt line with a price and date. | A choice of fixed receipt line. |
-| text-regex | 40 | Free-choice challenge: learner sets their own receipt line with a price and reference. | A choice of fixed receipt line. |
-| classes | 6 | Free-choice challenge: learner picks their own two owner names and book counts for two lockers. | A choice of fixed owner names and counts. |
-| classes | 12 | Free-choice challenge: learner picks their own notebook owner and page counts to test the page rule. | A choice of fixed owner and page counts. |
-| classes | 17 | Free-choice challenge: learner picks their own prices and extra price for the basket. | A choice of fixed price list. |
-| classes | 18 | Free-choice challenge: learner picks their own water amounts for the tank fill and drain. | A choice of fixed amounts. |
-| classes | 24 | Free-choice challenge: learner picks their own three books with title, genre and pages. | A choice of fixed book rows. |
-| classes | 30 | Free-choice challenge: learner picks their own four runner names and distances. | A choice of fixed runner rows. |
-| classes | 36 | Free-choice challenge: learner picks their own item word for the shared-list bug check. | A choice of fixed item word. |
-| classes | 40 | Free-choice exit ticket: learner picks their own cash, items and pack test values. | A choice of fixed wallet values. |
-| projects-four | 5 | Free-choice challenge: learner writes their own noisy contact text with three people. | A choice of fixed contact text. |
-| projects-four | 10 | Free-choice challenge: learner sets their own JSON order feed with items and optional fields. | A choice of fixed JSON feed. |
-| projects-four | 15 | Free-choice challenge: learner picks their own cells to play Minesweeper-lite on the board. | A choice of fixed cell picks. |
-| projects-four | 20 | Free-choice challenge: learner sets their own price-check feed with rows to skip. | A choice of fixed feed rows. |
-| projects-four | 21 | Free-choice challenge: learner picks their own values for the one-row dataclass. | A choice of fixed row values. |
-| projects-four | 25 | Free-choice challenge: learner picks their own sale rows across categories and their own price cut. | A choice of fixed sale rows and cut. |
-| projects-four | 30 | Free-choice challenge: learner supplies their own cases to test the five helpers. | A choice of fixed helper test cases. |
-| generators | 6 | Free-choice challenge: learner picks their own top number for the even countdown generator. | A choice of fixed top number. |
-| generators | 9 | Free-choice challenge: learner chooses their own list of lines for the read and clean pipeline. | A choice of fixed line list. |
-| generators | 12 | Free-choice challenge: learner picks their own raw lines for the short-word generator pipeline. | A choice of fixed raw lines. |
-| generators | 18 | Free-choice challenge: learner chooses their own whole numbers to write and read as scores. | A choice of fixed score values. |
-| generators | 22 | Free-choice challenge: learner picks their own item tuples with wave, category and price. | A choice of fixed item rows. |
-| generators | 24 | Free-choice challenge: learner picks their own visits with places, kinds and minutes. | A choice of fixed visit rows. |
-| generators | 30 | Free-choice challenge: learner picks their own tag prefix and limit for the tag generator. | A choice of fixed prefix and limit. |
-| generators | 36 | Free-choice challenge: learner picks three direction words for the compass generator. | A choice of fixed direction words. |
-| generators | 40 | Free-choice exit ticket: learner builds their own generator report with limits and chunks. | A choice of fixed report values. |
-| classes | 20 | Free-choice lesson: learner writes one printed line naming a job for plain functions and a job for a class. | A choice of fixed sentence. |
-| shipping | 6 | Free-choice challenge: learner picks their own distances, fares, feature word, unit word, date text and quote values. | A choice of fixed data and labels. |
-| shipping | 12 | Free-choice challenge: learner picks their own distances, fares, unit word, date text and three refusal rows. | A choice of fixed data and rows. |
-| shipping | 16 | Free-choice lesson: learner chooses any sensible prediction value and gap, then prints their own honest sentence. | A choice of fixed value and gap. |
-| shipping | 20 | Free-choice lesson: learner picks their own model values and sizes, then writes their own sentence about repeat checks. | A choice of fixed model values and sentence. |
-| projects-six | 5 | Free-choice challenge: learner makes their own sales table and picks their own amount threshold. | A choice of fixed table rows and threshold. |
-| projects-six | 9 | Free-choice lesson: learner writes one plain reading sentence in their own words about the drink bar chart. | A choice of fixed sentence. |
-| projects-six | 10 | Free-choice challenge: learner makes their own sales table or arrays and builds three charts. | A choice of fixed sales data. |
-| projects-six | 15 | Free-choice challenge: learner makes their own orders table with bad date rows for parsing and gaps. | A choice of fixed order rows. |
-| projects-six | 20 | Free-choice challenge: learner edits the Wordle-lite guesses list with their own five-letter words. | A choice of fixed guesses and secret word. |
-| projects-six | 25 | Free-choice challenge: learner picks three categories and starting seeds for the text lines. | A choice of fixed categories and seeds. |
-| projects-six | 30 | Free-choice challenge: learner builds their own whole-unit check run with their own cases. | A choice of fixed check cases. |
-| vector-search | 6 | Free-choice prompt "score and cosine": the learner chooses their own values, words or approach. Pick your own three short documents with ids "d1", "d2" and "d3", and your own query with at least one word in common. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| vector-search | 12 | Free-choice prompt "matrix search top three": the learner chooses their own values, words or approach. Pick your own three short documents with ids "d1", "d2" and "d3", and your own query. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| vector-search | 17 | Free-choice prompt "close meaning, new words": the learner chooses their own values, words or approach. Choose your own two words and give each word a list of three meaning numbers. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| vector-search | 24 | Free-choice prompt "threshold, fast search": the learner chooses their own values, words or approach. Pick your own three short documents with ids "d1", "d2" and "d3", your own query, and your own minimum cosine score between 0 and 1. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| vector-search | 25 | Free-choice prompt "clean the query": the learner chooses their own values, words or approach. Clean your own query that has capitals, extra spaces and punctuation. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| vector-search | 30 | Free-choice prompt "query pipeline": the learner chooses their own values, words or approach. Pick your own noisy raw query with extra spaces, capital letters and punctuation, your own stop words, and your own three short documents with ids.... Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| vector-search | 36 | Free-choice prompt "weighted search report": the learner chooses their own values, words or approach. Pick your own four short documents with ids "d1", "d2", "d3" and "d4", and your own query with at least one word in common. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| images-as-numbers | 5 | Free-choice prompt "draw a small image": the learner chooses their own values, words or approach. Draw your own small grey picture as a NumPy array. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| images-as-numbers | 6 | Free-choice prompt "draw grey image": the learner chooses their own values, words or approach. Pick your own small grid of grey pixel values between 0 and 255 with np.array (for example a 4 by 4 grid). Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| images-as-numbers | 12 | Free-choice prompt "flip and crop": the learner chooses their own values, words or approach. Pick your own small 2D array shape_pic with np.array of at least 3 rows and 4 columns. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| images-as-numbers | 18 | Free-choice prompt "grey, blur, edge": the learner chooses their own values, words or approach. Build your own small colour picture rgb with np.array of at least 3 by 3 by 3, with values between 0 and 255. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| images-as-numbers | 24 | Free-choice prompt "zoom and photo size": the learner chooses their own values, words or approach. Pick your own small picture shape_pic with np.array of at least 3 rows and 3 columns. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| images-as-numbers | 29 | Free-choice prompt "image as a table": the learner chooses their own values, words or approach. Make your own 3 by 4 grey picture pic with whole numbers from 0 to 255. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| images-as-numbers | 30 | Free-choice prompt "scaled image": the learner chooses their own values, words or approach. Pick your own small grid of whole numbers between 0 and 255 with np.array called pic. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| caching-memoizing | 4 | Free-choice prompt "memoize with a dict": the learner chooses their own values, words or approach. Memoize a small function of your choice with a dictionary called cache. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| caching-memoizing | 6 | Free-choice prompt "dict cache": the learner chooses their own values, words or approach. Build a dictionary cache and a list calls. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| caching-memoizing | 8 | Free-choice prompt "your own hits and misses": the learner chooses their own values, words or approach. Pick a small function of your choice and decorate it with lru_cache. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| caching-memoizing | 12 | Free-choice prompt "lru_cache proof": the learner chooses their own values, words or approach. Decorate steps with lru_cache. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| caching-memoizing | 18 | Free-choice prompt "class cache": the learner chooses their own values, words or approach. Write a class LRUCache with a size limit, an OrderedDict store, a hit count and a miss count, plus get and put methods. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| caching-memoizing | 24 | Free-choice prompt "pipeline cache": the learner chooses their own values, words or approach. Cache CSV loads and feature builds by version. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| caching-memoizing | 30 | Free-choice prompt "version cache": the learner chooses their own values, words or approach. Use a versioned value cache with key version and rack. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| caching-memoizing | 36 | Free-choice prompt "stats cache": the learner chooses their own values, words or approach. Use a table with your own columns "x" and "y", each with at least four numbers. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| type-hints | 4 | Free-choice prompt "hints on variables": the learner chooses their own values, words or approach. Choose your own value for three hinted variables: one int, one float and one str. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| type-hints | 6 | Free-choice prompt "basic hints": the learner chooses their own values, words or approach. Define three hinted functions: average takes stamp as a list of int and returns a float; label takes ticket as str and times as int and returns str.... Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| type-hints | 12 | Free-choice prompt "union and None": the learner chooses their own values, words or approach. Import Optional and get_type_hints from typing. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| type-hints | 18 | Free-choice prompt "TypedDict shape": the learner chooses their own values, words or approach. Import get_type_hints and TypedDict from typing. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| type-hints | 24 | Free-choice prompt "manual check": the learner chooses their own values, words or approach. Define safe_add with a and pattern hinted as int and a return hint of int, returning their sum. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| type-hints | 30 | Free-choice prompt "basket with a callable rule": the learner chooses their own values, words or approach. Import TypedDict, Callable and get_type_hints from typing. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| type-hints | 31 | Free-choice prompt "hints as team docs": the learner chooses their own values, words or approach. Write your own small typed function with a one-line docstring, call it, and print the result and the docstring with print. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| type-hints | 36 | Free-choice prompt "gradual check": the learner chooses their own values, words or approach. Import TypedDict, NotRequired and get_type_hints from typing. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| type-hints | 40 | Free-choice prompt "type hints exit": the learner chooses their own values, words or approach. Build your own typed shopping basket. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| files-and-json-deeper | 6 | Free-choice prompt "files and text": the learner chooses their own values, words or approach. Pick your own three short words. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| files-and-json-deeper | 12 | Free-choice prompt "CSV reading": the learner chooses their own values, words or approach. Pick your own two names, one comment with a comma inside quotes, and two marks where one mark is missing. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| files-and-json-deeper | 18 | Free-choice prompt "JSON basics": the learner chooses their own values, words or approach. Pick your own model name, at least three rows with whole x values, and at least two tags. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| files-and-json-deeper | 22 | Free-choice prompt "your own json stream round trip": the learner chooses their own values, words or approach. Choose your own dictionary with some text and a list of numbers. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| files-and-json-deeper | 24 | Free-choice prompt "records and JSONL": the learner chooses their own values, words or approach. Pick your own three records with ids, where each record has an "x" value and one record has no "x" key. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| files-and-json-deeper | 25 | Free-choice prompt "settings file edit": the learner chooses their own values, words or approach. Make your own settings dict with an epochs value and a rate value. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| files-and-json-deeper | 30 | Free-choice prompt "model and errors": the learner chooses their own values, words or approach. Pick your own small model dict with a name, a weights list of at least two numbers, and a bias. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| files-and-json-deeper | 36 | Free-choice prompt "files and JSON": the learner chooses their own values, words or approach. Pick your own CSV text with header "user,note,mark" and two rows, where one note has a comma inside quotes and one mark is empty. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| projects-seven | 5 | Free-choice prompt "tiny search": the learner chooses their own values, words or approach. Pick your own four short texts with ids "1" to "4" and your own query with two words. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| projects-seven | 10 | Free-choice prompt "picture tool": the learner chooses their own values, words or approach. Pick your own 3 by 3 grey grid with values between 0 and 255, and your own threshold between 1 and 254. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| projects-seven | 12 | Free-choice prompt "higher or lower hint": the learner chooses their own values, words or approach. Pick a secret number between 1 and 100 and a short list of guesses. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| projects-seven | 15 | Free-choice prompt "memory number guess": the learner chooses their own values, words or approach. Play Number Guess with a memory. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| speed-of-code | 6 | Free-choice prompt "speed basics": the learner chooses their own values, words or approach. Pick a big table size (rows and cols) and a small table size (small_rows and small_cols). Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| speed-of-code | 10 | Free-choice prompt "dict lookup vs list": the learner chooses their own values, words or approach. Choose a short list of your own numbers and one target value from that list. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| speed-of-code | 12 | Free-choice prompt "loops and lookups": the learner chooses their own values, words or approach. Pick a small ruler number and count a nested loop over range of ruler twice, adding one to steps and pairs inside the inner loop. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| speed-of-code | 18 | Free-choice prompt "faster loops": the learner chooses their own values, words or approach. Pick a number link from 4 to 12. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| speed-of-code | 24 | Free-choice prompt "vector steps": the learner chooses their own values, words or approach. Pick an array size pulse from 100 to 2000. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| speed-of-code | 30 | Free-choice prompt "fewer cells": the learner chooses their own values, words or approach. Pick eight ids for a table with header "id,a,b,score" where score is id times a number you pick; read it fully and read only "score" with usecols,.... Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| speed-of-code | 34 | Free-choice prompt "group sums with a dict": the learner chooses their own values, words or approach. Choose your own list of pairs, each with a short label and a number. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| speed-of-code | 36 | Free-choice prompt "speed check": the learner chooses their own values, words or approach. Pick two sizes for growth, for example [30, 300], and print linear growth, quadratic growth and extra log steps using the ceiling of np.log2. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
-| speed-of-code | 40 | Free-choice prompt "speed of code exit": the learner chooses their own values, words or approach. Pick a list my_dial of numbers with one duplicate. Fixed hidden cases would replace that choice. | A fixed-input version with named inputs and hidden cases. |
+## Summary
 
-## Final summary
+- Graded items: 2993
+- Items with hidden logic checks: 2900
+- Free-choice output-only items with a logged reason: 93
+- Units with working logic grading: 77/77
 
-- Total items: 2993
-- Items that check logic: 2641
-- Items that stay free-choice (logged in this report): 352
-- Output-only items with no logged reason: 0
-- Exception report rows: 352
-- Logic-case keys: 2654 (includes 13 legacy duplicate keys under alias prefixes; left unchanged)
+## Remaining output-only items
 
-### Exception count per unit
+| Unit | Item | Why it stayed output-only | Check it would need |
+| --- | ---: | --- | --- |
+| backtest | 3 | The task names no top-level list variable or function; rows are a free learner choice, so hidden cases cannot rebind them. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| backtest | 11 | The task names no top-level list variable or function; rows and labels are free learner choices, so hidden cases cannot rebind them. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| cache | 4 | The function name and the repeated input are free choice, and the task names no variable or callable that hidden inputs can rebind. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| cache | 8 | The decorated function and its repeated inputs are free choice; the task names no variable or callable that hidden inputs can rebind. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| cache | 36 | The stats function argument order and the table are free choice; the task names no variable or fixed callable signature that hidden inputs can rebind. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| classes | 20 | Pure free-sentence lesson; no named input variable and no function/class to test. | None; output matching plus print() is the whole skill. |
+| clusters | 13 | Free-choice pairs with no named point list and no function; hidden centre changes cannot produce a stable expected output across learners. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| command-line | 6 | system argv is assigned as an attribute, not a plain named variable, and no callable function exists | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| command-line | 18 | input is set on sys.stdin and kept/skipped are computed results; there is no callable function to test with other input | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| command-line | 21 | parser and parsed arguments are learner-chosen inline values; first and second are parse outputs, not swappable inputs | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| command-line | 24 | program name, label and trials are learner-chosen inline values; no named input variable or callable function exists | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| command-line | 25 | environment setting name is learner-chosen inline text with no named variable or callable function | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| command-line | 30 | rows and folder are named, but the widths variable is not named and aligned whitespace is normalized; the output path also keeps the learner file name | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| dates | 3 | top-level date/datetime objects cannot be rebound through JSON set values and no function is defined for call cases | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| dates | 8 | top-level date and pandas Series objects cannot be rebound through JSON set values and no function is defined | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| dates | 12 | start date and comparison date are free choices with no named variables, so hidden cases cannot predict the gap output | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| dates | 16 | fixed-construct item: required code locks the two datetime assignments, and datetime objects cannot be rebound through JSON set values | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| dates | 18 | chosen leap/ordinary years and local datetime have no named variables to rebind | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| dates | 24 | the two good ISO dates and bad date text live in a literal DataFrame with no named input variables to rebind | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| dates | 30 | the learner builds the whole DataFrame with no named input variables to rebind | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| dates | 36 | the two offset timestamps and target zones have no named input variables to rebind | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| dates | 40 | the learner builds the whole orders table with no named input variables to rebind | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| featuretable | 4 | Free-choice categories and rows with no named input variables or callable function in the task. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| featuretable | 6 | Free-choice raw rows and city names; the named outputs are built inside the code and cannot be rebound as hidden inputs. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| featuretable | 12 | Free-choice dated rows with no named input variable in the task; rolling and lag values are computed internally. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| featuretable | 18 | Free-choice eight rows with no named input variable; kept_rows and kept_labels are outputs, not inputs. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| featuretable | 24 | Free-choice four rows with no named input variable or callable function in the task. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| featuretable | 32 | Free-choice channels and rows with no named input variable or callable function in the task. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| featuretable | 40 | Free-choice seven rows and labels with no named input variable; rolling3, lag1 and kept rows are computed internally. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| files-and-json-deeper | 6 | Free-choice three words with no named input variable or callable function; output is a report about the chosen text. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| files-and-json-deeper | 12 | Free-choice names, comment and marks with no named input variable or callable function; no hidden input can reach the CSV. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| files-and-json-deeper | 22 | Free-choice dictionary and JSON stream with no named input variable or callable function. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| images-as-numbers | 5 | free-choice drawing with no named variables or callable function to feed hidden inputs into | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| images-as-numbers | 6 | free-choice grey grid with no named variable or callable function for hidden inputs | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| iterators | 4 | Fixed identity check: the printed true/false never depends on another input, and no variable or function is named that can be called with new data. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| iterators | 18 | hum must hold an io.StringIO object built from lines the learner writes; no named text variable or callable function/class exists to rebind or call with other lines. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| iterators | 24 | Bugged and Fixed constructors and log storage are not fixed by the task (global log, class field or constructor argument), so a call cannot rely on one interface and still accept correct alternatives. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| iterators | 27 | The context manager function name is chosen by the learner and no named variables exist, so there is no stable function or input to call with new values. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| lm | 6 | learner picks unnamed tokens and scores; no named input or callable function/class | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| lm | 12 | learner picks unnamed rounds and losses and a free table layout; no named input or callable function/class | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| lm | 18 | learner picks unnamed context and prompts; no named input or callable function/class | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| lm | 24 | learner picks unnamed lines and questions; no named input or callable function/class | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| lm | 30 | learner picks unnamed context/tokens/counts; no named input or callable function/class | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| lm | 36 | learner picks unnamed tokens/probabilities; no named input or callable function/class | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| lm | 40 | learner picks unnamed mini text and prompt; no named input or callable function/class | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| many-files | 12 | Free-choice file names and line counts are chosen inline in the task; no named variable controls the created files, so hidden file counts cannot be fixed. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| many-files | 18 | Free-choice file names, counts and backup manifest are built in a loop over the learner own temp files; no named input controls the created files. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| many-files | 23 | Free-choice explanation sentence with no input or calculation to check. | None; output matching plus print() is the whole skill. |
+| many-files | 24 | Free-choice temp file names and start number are chosen in the task; renaming depends on those files and hidden inputs cannot fix them. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| many-files | 26 | Free-choice csv file names and amounts with no named input or require rule. | None; output matching plus print() is the whole skill. |
+| many-files | 30 | Free-choice ledger files and amounts are created in the task; rows, skipped and grand are accumulated from those learner files. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| many-files | 36 | Free-choice source files and counts are created in the task; archive manifest depends on those learner files. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| many-files | 40 | Free-choice inbox files and amounts are created in the task; rows, grand and skipped are accumulated from those learner files. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| ml | 39 | Free-choice sentence about what the learner wants a model to predict; no input or calculation to check. | None; output matching plus print() is the whole skill. |
+| more-ml | 39 | Open free sentence about a favourite prediction; no named input, calculation or callable function/class to test with hidden cases. Output matching plus print() is the whole skill. | None; output matching plus print() is the whole skill. |
+| plots-explain | 6 | free-choice store names and sales are not named variables and no callable function exists; hidden inputs cannot change them | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| plots-explain | 13 | free-choice labels and sales are not named variables and no callable function exists | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| plots-explain | 18 | free-choice date labels and sales are not named variables and no callable function exists | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| plots-explain | 24 | free-choice groups and weekly numbers are not named variables and no callable function exists | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| plots-explain | 36 | free-choice week labels and two series are not named variables and no callable function exists | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| plots-explain | 39 | free-choice dataset and chart sentence have no input variable or callable function to test with other inputs | None; output matching plus print() is the whole skill. |
+| plots-explain | 40 | free-choice data for four panels is not named and no callable function exists | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| projects-eight | 10 | learner picks unnamed CSV rows and keeps output layout free; no named input or callable cleaner function | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| projects-eight | 15 | learner picks unnamed shipment log text; no named input and no callable clean function | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| projects-eleven | 4 | Free-choice table with no named list variable and no callable function; only dict key names are fixed. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| projects-eleven | 10 | Free-choice memory game: picks depend on the learner's own card layout and only the win line wording is fixed; no named deck/data variables. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| projects-eleven | 15 | Free-choice dated rows and labels have no named data variables; only the small check_lengths helper is named. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| projects-nine | 24 | sys.argv is an attribute assignment the hidden-input swap cannot rebind, and the temp folder report is free-form file output. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| projects-seven | 5 | learner picks unnamed texts and query; docs and query are not named inputs | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| projects-six | 5 | Free-choice table and report with no named variables or callable helper; output format is learner-defined. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| projects-six | 9 | Single free sentence reading with no input or calculation to vary. | None; output matching plus print() is the whole skill. |
+| projects-six | 15 | Free-choice orders table and weekday output; the only named token is the errors string value, so hidden inputs cannot change the data or logic. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| projects-six | 20 | Free-choice Wordle secret and guesses; hidden guesses cannot predict the learner-chosen secret and row formatting. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| projects-six | 25 | Free-choice category dictionaries and seeds; write_line depends on learner-defined categories, so no fixed input can call it safely. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| projects-ten | 15 | the chosen start day has no named variable, so the week labels and totals vary between correct answers | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| recursion | 8 | One free sentence naming jobs for a loop and recursion; no input data or callable function to test. | None; output matching plus print() is the whole skill. |
+| scaling | 4 | task names no list variable and defines no function to call; hidden input cannot rebind the learner list | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| scaling | 13 | task names no list variable and defines no function to call; hidden input cannot rebind the learner list | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| simulate | 1 | No named variable or callable function/class in the task; the learner picks a seed literal, so set/call cannot safely change the input. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| simulate | 6 | The task names no seed variable and defines no function/class call; a correct answer can inline the seed literal, so hidden inputs cannot rebind it safely. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| simulate | 14 | No named variable or callable function/class in the task; the seed and count are learner-picked literals, so hidden inputs cannot rebind them safely. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| sorting | 29 | The searched name is a free choice printed in the answer; hidden rows cannot fix its expected output, and the task names no function to call. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| sorting | 40 | The exit program names no top-level variable or function that hidden cases can rebind or call; all data names are free learner choices. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| text-regex | 13 | No named variable or callable function in the task; the learner writes a free message. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| text-regex | 32 | No named variable or callable function in the task; the learner writes a free shopping line. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| type-hints | 31 | free-choice typed function with no fixed name or named inputs; require rule checks the construct only | None; output matching plus print() is the whole skill. |
+| weights | 28 | The three new rows have no named variable and predict is optional (the task allows the plain weighted sum formula), so no fixed input can override the learner rows without changing the task text. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| words | 12 | Free-choice sentences with no named variable in the task or require rule, so hidden inputs cannot be bound safely. | None; output matching plus print() is the whole skill. |
+| words | 24 | Free-choice context and next words with no named variable in the task or require rule. | None; output matching plus print() is the whole skill. |
+| words | 30 | Free-choice article and counts with no named variable in the task or require rule. | None; output matching plus print() is the whole skill. |
+| words | 35 | Fixed printed score table only; no input variable or callable function to test with hidden values. | A choice of fixed inputs named in the task, or a structural check in the Python worker. |
+| words | 36 | Free-choice sentences with no named variable in the task or require rule. | None; output matching plus print() is the whole skill. |
+| words | 40 | Free-choice sentences with no named variable in the task or require rule. | None; output matching plus print() is the whole skill. |
 
-| Unit id | Unit name | Items | Check logic | Free-choice exceptions |
+## Per unit
+
+| Unit | Name | Items | Logic checks | Output-only |
 | --- | --- | ---: | ---: | ---: |
 | basics | Basics | 63 | 63 | 0 |
 | intermediate | Intermediate | 40 | 40 | 0 |
@@ -388,64 +129,63 @@ Items below stay output-only because the current grader cannot check their logic
 | ml | First ML model | 40 | 39 | 1 |
 | more-ml | More ML | 40 | 39 | 1 |
 | projects-three | Projects III | 30 | 30 | 0 |
-| text-regex | Text and Regex | 40 | 31 | 9 |
+| text-regex | Text and Regex | 40 | 38 | 2 |
 | apis-json | APIs and JSON | 40 | 40 | 0 |
 | testing | Testing | 40 | 40 | 0 |
 | recursion | Recursion | 40 | 39 | 1 |
-| classes | Classes | 40 | 31 | 9 |
-| projects-four | Projects IV | 30 | 23 | 7 |
-| generators | Generators and Big Data | 40 | 31 | 9 |
+| classes | Classes | 40 | 39 | 1 |
+| projects-four | Projects IV | 30 | 30 | 0 |
+| generators | Generators and Big Data | 40 | 40 | 0 |
 | features-preparation | Features and Preparation | 40 | 40 | 0 |
 | judging-model | Judging a Model | 40 | 40 | 0 |
 | trees | Trees and Many Trees | 40 | 40 | 0 |
-| shipping | Shipping a Model | 40 | 36 | 4 |
+| shipping | Shipping a Model | 40 | 40 | 0 |
 | projects-five | Projects V | 30 | 30 | 0 |
 | fast-numpy | Fast NumPy | 40 | 40 | 0 |
-| plots-explain | Plots That Explain | 40 | 31 | 9 |
-| dates | Working with Dates | 40 | 30 | 10 |
-| words | Words as Numbers | 40 | 30 | 10 |
-| lm | How a Language Model Works | 40 | 31 | 9 |
-| projects-six | Projects VI | 30 | 23 | 7 |
-| vector-search | Vector Search | 40 | 33 | 7 |
-| images-as-numbers | Images as Numbers | 40 | 33 | 7 |
-| caching-memoizing | Caching and Memoizing | 40 | 32 | 8 |
-| type-hints | Type Hints | 40 | 31 | 9 |
-| files-and-json-deeper | Files and JSON Deeper | 40 | 32 | 8 |
-| projects-seven | Projects VII | 30 | 26 | 4 |
-| speed-of-code | Speed of Code | 40 | 31 | 9 |
-| decorators | Decorators | 40 | 31 | 9 |
+| plots-explain | Plots That Explain | 40 | 33 | 7 |
+| dates | Working with Dates | 40 | 31 | 9 |
+| words | Words as Numbers | 40 | 34 | 6 |
+| lm | How a Language Model Works | 40 | 33 | 7 |
+| projects-six | Projects VI | 30 | 25 | 5 |
+| vector-search | Vector Search | 40 | 40 | 0 |
+| images-as-numbers | Images as Numbers | 40 | 38 | 2 |
+| caching-memoizing | Caching and Memoizing | 40 | 37 | 3 |
+| type-hints | Type Hints | 40 | 39 | 1 |
+| files-and-json-deeper | Files and JSON Deeper | 40 | 37 | 3 |
+| projects-seven | Projects VII | 30 | 29 | 1 |
+| speed-of-code | Speed of Code | 40 | 40 | 0 |
+| decorators | Decorators | 40 | 40 | 0 |
 | dataclasses | Dataclasses | 40 | 40 | 0 |
-| iterators | Iterators | 40 | 30 | 10 |
-| sorting | Sorting and Searching | 40 | 31 | 9 |
-| projects-eight | Projects VIII | 30 | 23 | 7 |
-| real-data | Reading Real Data | 40 | 36 | 4 |
+| iterators | Iterators | 40 | 36 | 4 |
+| sorting | Sorting and Searching | 40 | 38 | 2 |
+| projects-eight | Projects VIII | 30 | 28 | 2 |
+| real-data | Reading Real Data | 40 | 40 | 0 |
 | regex-text | Regex for Real Text | 40 | 40 | 0 |
-| command-line | Command-Line Scripts | 40 | 33 | 7 |
-| numbers | Numbers That Don't Lie | 40 | 31 | 9 |
-| many-files | Many Files, One Job | 40 | 31 | 9 |
-| projects-nine | Projects IX | 30 | 25 | 5 |
-| averages | Averages That Move | 40 | 31 | 9 |
-| bagwords | Text Into Numbers | 40 | 31 | 9 |
-| splits | Splitting Data and Judging a Model | 40 | 31 | 9 |
-| scaling | Scaling Features Fairly | 40 | 31 | 9 |
-| simulate | Simulating to Understand Data | 40 | 32 | 8 |
-| projects-ten | Projects X | 30 | 25 | 5 |
-| joins | Joining Data From Two Tables | 40 | 31 | 9 |
-| neighbours | Counting Neighbours to Predict | 40 | 32 | 8 |
-| anonymise | Hiding What Should Stay Private | 40 | 36 | 4 |
-| tuning | Searching for a Good Setting | 40 | 32 | 8 |
+| command-line | Command-Line Scripts | 40 | 34 | 6 |
+| numbers | Numbers That Don't Lie | 40 | 40 | 0 |
+| many-files | Many Files, One Job | 40 | 32 | 8 |
+| projects-nine | Projects IX | 30 | 29 | 1 |
+| averages | Averages That Move | 40 | 40 | 0 |
+| bagwords | Text Into Numbers | 40 | 40 | 0 |
+| splits | Splitting Data and Judging a Model | 40 | 40 | 0 |
+| scaling | Scaling Features Fairly | 40 | 38 | 2 |
+| simulate | Simulating to Understand Data | 40 | 37 | 3 |
+| projects-ten | Projects X | 30 | 29 | 1 |
+| joins | Joining Data From Two Tables | 40 | 40 | 0 |
+| neighbours | Counting Neighbours to Predict | 40 | 40 | 0 |
+| anonymise | Hiding What Should Stay Private | 40 | 40 | 0 |
+| tuning | Searching for a Good Setting | 40 | 40 | 0 |
 | featuretable | Building a Feature Table | 40 | 33 | 7 |
-| projects-eleven | Projects XI | 30 | 23 | 7 |
-| ensemble | Many Guesses, One Answer | 40 | 37 | 3 |
-| clusters | Groups Nobody Labelled | 40 | 36 | 4 |
-| outliers | Outliers That Break the Average | 40 | 35 | 5 |
-| confusion | Sorting Right From Wrong Answers | 40 | 34 | 6 |
-| backtest | Testing on the Future | 40 | 36 | 4 |
-| savedmodel | Saving a Model for Later | 40 | 34 | 6 |
-| regress | A Line Through the Dots | 40 | 35 | 5 |
-| threshold | Yes or No From a Number | 40 | 35 | 5 |
-| weights | Many Inputs, One Guess | 40 | 35 | 5 |
-| descent | Small Steps Down the Hill | 40 | 35 | 5 |
-| gradient | Which Way Is Down? | 40 | 35 | 5 |
+| projects-eleven | Projects XI | 30 | 27 | 3 |
+| ensemble | Many Guesses, One Answer | 40 | 40 | 0 |
+| clusters | Groups Nobody Labelled | 40 | 39 | 1 |
+| outliers | Outliers That Break the Average | 40 | 40 | 0 |
+| confusion | Sorting Right From Wrong Answers | 40 | 40 | 0 |
+| backtest | Testing on the Future | 40 | 38 | 2 |
+| savedmodel | Saving a Model for Later | 40 | 40 | 0 |
+| regress | A Line Through the Dots | 40 | 40 | 0 |
+| threshold | Yes or No From a Number | 40 | 40 | 0 |
+| weights | Many Inputs, One Guess | 40 | 39 | 1 |
+| descent | Small Steps Down the Hill | 40 | 40 | 0 |
+| gradient | Which Way Is Down? | 40 | 40 | 0 |
 
-Each unit has the same number of free-choice exceptions as output-only items. Zero items are output-only with no logged reason.

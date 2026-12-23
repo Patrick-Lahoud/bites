@@ -1,0 +1,277 @@
+{
+ "unit": "words",
+ "module": "words",
+ "items": {
+  "4": {
+   "cases": [
+    {
+     "set": {
+      "phrasebook": "Kale, Leek. Beet"
+     },
+     "expect": "['kale', 'leek', 'beet']",
+     "label": "sentence with a comma and a full stop"
+    },
+    {
+     "set": {
+      "phrasebook": "Rice, Beans. Peas"
+     },
+     "expect": "['rice', 'beans', 'peas']",
+     "label": "another sentence with punctuation"
+    }
+   ],
+   "good": [
+    {
+     "name": "replace chain",
+     "code": "phrasebook = \"Kale Leek Beet\"\nclean = phrasebook.lower().replace(\",\", \"\").replace(\".\", \"\")\ntokens = clean.split()\nprint(tokens)"
+    },
+    {
+     "name": "character filter",
+     "code": "phrasebook = \"Kale Leek Beet\"\nclean = \"\".join(ch for ch in phrasebook.lower() if ch not in \",.\")\ntokens = clean.split()\nprint(tokens)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "skips punctuation cleanup",
+     "code": "phrasebook = \"Kale Leek Beet\"\nclean = phrasebook.lower()\ntokens = clean.split()\nprint(tokens)"
+    }
+   ]
+  },
+  "6": {
+   "cases": [
+    {
+     "set": {
+      "sentences": [
+       "red fox",
+       "red red fox",
+       "blue fox"
+      ]
+     },
+     "has": [
+      "blue",
+      "fox",
+      "red",
+      "vocabulary"
+     ],
+     "lacks": [
+      "jam",
+      "tart"
+     ],
+     "label": "three new sentences with shared words",
+     "expect": ""
+    },
+    {
+     "set": {
+      "sentences": [
+       "mint tea",
+       "mint mint tea",
+       "green tea"
+      ]
+     },
+     "has": [
+      "green",
+      "mint",
+      "tea"
+     ],
+     "lacks": [
+      "blue",
+      "red"
+     ],
+     "label": "a second set of new sentences",
+     "expect": ""
+    }
+   ],
+   "good": [
+    {
+     "name": "pandas count rows",
+     "code": "import pandas as pd\nsentences = [\"jam tart\", \"jam jam\", \"tart\"]\nvocab = sorted({word for sentence in sentences for word in sentence.split()})\nrows = []\nfor sentence in sentences:\n    words = sentence.split()\n    row = {\"sentence\": sentence}\n    for word in vocab:\n        row[word] = words.count(word)\n    rows.append(row)\ndf = pd.DataFrame(rows)\nprint(df.to_string(index=False))\nprint(\"vocabulary:\", len(vocab))"
+    },
+    {
+     "name": "dictionary counts per sentence",
+     "code": "import pandas as pd\nsentences = [\"jam tart\", \"jam jam\", \"tart\"]\nvocab = sorted(set(\" \".join(sentences).split()))\nrows = []\nfor sentence in sentences:\n    counts = {}\n    for word in sentence.split():\n        counts[word] = counts.get(word, 0) + 1\n    row = {\"sentence\": sentence}\n    for word in vocab:\n        row[word] = counts.get(word, 0)\n    rows.append(row)\nprint(pd.DataFrame(rows).to_string(index=False))\nprint(\"vocabulary:\", len(vocab))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "hardcodes a vocabulary from the example",
+     "code": "import pandas as pd\nsentences = [\"jam tart\", \"jam jam\", \"tart\"]\nvocab = sorted({\"tart\", \"jam\"})\nrows = []\nfor sentence in sentences:\n    words = sentence.split()\n    row = {\"sentence\": sentence}\n    for word in vocab:\n        row[word] = words.count(word)\n    rows.append(row)\nprint(pd.DataFrame(rows).to_string(index=False))\nprint(\"vocabulary:\", len(vocab))"
+    }
+   ]
+  },
+  "12": {
+   "skip": "Free-choice sentences with no named variable in the task or require rule, so hidden inputs cannot be bound safely."
+  },
+  "18": {
+   "cases": [
+    {
+     "set": {
+      "sentences": [
+       "aa bb",
+       "aa cc",
+       "cc dd"
+      ],
+      "word_scores": {
+       "aa": [
+        1,
+        0
+       ],
+       "bb": [
+        1,
+        0
+       ],
+       "cc": [
+        0,
+        1
+       ],
+       "dd": [
+        2,
+        0
+       ]
+      }
+     },
+     "has": [
+      "0.707",
+      "0.894",
+      "0.949",
+      "nearest pair"
+     ],
+     "label": "fixed sentences and word vectors with a 0.707 cosine",
+     "expect": ""
+    },
+    {
+     "set": {
+      "sentences": [
+       "aa aa",
+       "bb cc",
+       "aa cc"
+      ],
+      "word_scores": {
+       "aa": [
+        1,
+        0
+       ],
+       "bb": [
+        0,
+        1
+       ],
+       "cc": [
+        1,
+        1
+       ],
+       "dd": [
+        2,
+        0
+       ]
+      }
+     },
+     "has": [
+      "0.447",
+      "0.8",
+      "0.894",
+      "nearest pair"
+     ],
+     "label": "a second fixed set of word vectors",
+     "expect": ""
+    }
+   ],
+   "good": [
+    {
+     "name": "averaged vectors",
+     "code": "import math\nsentences = [\"warm sun\", \"warm fire\", \"cold snow\"]\nword_scores = {\"warm\": [1, 0], \"sun\": [1, 0], \"fire\": [1, 0], \"cold\": [0, 1], \"snow\": [0, 1]}\nvectors = []\nfor sentence in sentences:\n    words = sentence.split()\n    xs = [word_scores[w][0] for w in words]\n    ys = [word_scores[w][1] for w in words]\n    vectors.append((sum(xs) / len(words), sum(ys) / len(words)))\ndef cosine(a, b):\n    dot = a[0] * b[0] + a[1] * b[1]\n    return dot / (math.sqrt(a[0] ** 2 + a[1] ** 2) * math.sqrt(b[0] ** 2 + b[1] ** 2))\nbest = (-2, \"\", \"\")\nfor i in range(len(vectors)):\n    for j in range(i + 1, len(vectors)):\n        score = cosine(vectors[i], vectors[j])\n        print(\"pair\", i + 1, j + 1, round(score, 3))\n        if score > best[0]:\n            best = (score, i + 1, j + 1)\nprint(\"nearest pair:\", best[1], best[2], round(best[0], 3))\nprint(\"summary: averaged word points and scored every sentence pair.\")"
+    },
+    {
+     "name": "loop averages",
+     "code": "import math\nsentences = [\"warm sun\", \"warm fire\", \"cold snow\"]\nword_scores = {\"warm\": [1, 0], \"sun\": [1, 0], \"fire\": [1, 0], \"cold\": [0, 1], \"snow\": [0, 1]}\nvectors = []\nfor sentence in sentences:\n    sx = 0.0\n    sy = 0.0\n    words = sentence.split()\n    for word in words:\n        sx += word_scores[word][0]\n        sy += word_scores[word][1]\n    vectors.append((sx / len(words), sy / len(words)))\ndef cosine(a, b):\n    dot = a[0] * b[0] + a[1] * b[1]\n    size = math.sqrt(a[0] * a[0] + a[1] * a[1]) * math.sqrt(b[0] * b[0] + b[1] * b[1])\n    return dot / size\nbest = (-2, \"\", \"\")\nfor i in range(len(vectors)):\n    for j in range(i + 1, len(vectors)):\n        score = cosine(vectors[i], vectors[j])\n        print(\"pair\", i + 1, j + 1, round(score, 3))\n        if score > best[0]:\n            best = (score, i + 1, j + 1)\nprint(\"nearest pair:\", best[1], best[2], round(best[0], 3))\nprint(\"summary: word points averaged, all pairs checked.\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "ignores the data and prints the shown scores",
+     "code": "import math\nsentences = [\"warm sun\", \"warm fire\", \"cold snow\"]\nword_scores = {\"warm\": [1, 0], \"sun\": [1, 0], \"fire\": [1, 0], \"cold\": [0, 1], \"snow\": [0, 1]}\nfor sentence in sentences:\n    math.sqrt(1)\nprint(\"pair 1 2 1.0\")\nprint(\"pair 1 3 0.0\")\nprint(\"pair 2 3 0.0\")\nprint(\"nearest pair: 1 2 1.0\")\nprint(\"summary: averaged word points and scored every sentence pair.\")"
+    }
+   ]
+  },
+  "21": {
+   "cases": [
+    {
+     "set": {
+      "rows": [
+       {
+        "context": "we cook",
+        "next": "curry",
+        "count": 5
+       },
+       {
+        "context": "we cook",
+        "next": "rice",
+        "count": 2
+       }
+      ]
+     },
+     "has": [
+      "curry"
+     ],
+     "lacks": [
+      "soup"
+     ],
+     "label": "curry is the top next word",
+     "expect": ""
+    },
+    {
+     "set": {
+      "rows": [
+       {
+        "context": "we cook",
+        "next": "lentil",
+        "count": 9
+       },
+       {
+        "context": "we cook",
+        "next": "pasta",
+        "count": 3
+       }
+      ]
+     },
+     "has": [
+      "lentil"
+     ],
+     "lacks": [
+      "soup"
+     ],
+     "label": "lentil is the top next word",
+     "expect": ""
+    }
+   ],
+   "good": [
+    {
+     "name": "sort descending",
+     "code": "import pandas as pd\ncontext = \"we cook\"\nrows = [\n    {\"context\": context, \"next\": \"soup\", \"count\": 3},\n    {\"context\": context, \"next\": \"pasta\", \"count\": 2},\n    {\"context\": context, \"next\": \"rice\", \"count\": 1},\n]\ndf = pd.DataFrame(rows)\nprint(df.to_string(index=False))\nbest = df.sort_values(\"count\", ascending=False).iloc[0]\nprint(\"My guess after\", best[\"context\"], \"is\", best[\"next\"] + \".\")"
+    },
+    {
+     "name": "sort by explicit key",
+     "code": "import pandas as pd\ncontext = \"we cook\"\nrows = [\n    {\"context\": context, \"next\": \"soup\", \"count\": 3},\n    {\"context\": context, \"next\": \"pasta\", \"count\": 2},\n    {\"context\": context, \"next\": \"rice\", \"count\": 1},\n]\ndf = pd.DataFrame(rows)\nprint(df)\ntop = df.sort_values(by=\"count\", ascending=False).iloc[0]\nprint(\"After \" + str(top[\"context\"]) + \", I guess \" + str(top[\"next\"]) + \".\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "always guesses the default top word",
+     "code": "import pandas as pd\ncontext = \"we cook\"\nrows = [\n    {\"context\": context, \"next\": \"soup\", \"count\": 3},\n    {\"context\": context, \"next\": \"pasta\", \"count\": 2},\n    {\"context\": context, \"next\": \"rice\", \"count\": 1},\n]\ndf = pd.DataFrame(rows)\nprint(df.to_string(index=False))\nbest = df.sort_values(\"count\", ascending=False).iloc[0]\nprint(\"My guess after\", context, \"is soup.\")"
+    }
+   ]
+  },
+  "24": {
+   "skip": "Free-choice context and next words with no named variable in the task or require rule."
+  },
+  "30": {
+   "skip": "Free-choice article and counts with no named variable in the task or require rule."
+  },
+  "35": {
+   "skip": "Fixed printed score table only; no input variable or callable function to test with hidden values."
+  },
+  "36": {
+   "skip": "Free-choice sentences with no named variable in the task or require rule."
+  },
+  "40": {
+   "skip": "Free-choice sentences with no named variable in the task or require rule."
+  }
+ }
+}

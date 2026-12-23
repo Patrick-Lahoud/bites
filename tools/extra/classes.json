@@ -1,0 +1,350 @@
+{
+ "unit": "classes",
+ "module": "classes",
+ "items": {
+  "6": {
+   "cases": [
+    {
+     "call": "a = Locker(\"Zed\", 1); b = Locker(\"Mia\", 4); a.books = 3; print(a.label()); print(b.label()); print(a.books == b.books)",
+     "label": "two lockers with other names and counts",
+     "expect": "Zed books: 3\nMia books: 4\nFalse\n"
+    },
+    {
+     "call": "c = Locker(\"Ada\", 0); print(c.label()); print(c.owner)",
+     "label": "a locker with zero books",
+     "expect": "Ada books: 0\nAda\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "str concatenation reference",
+     "code": "class Locker:\n    def __init__(self, owner, books):\n        self.owner = owner\n        self.books = books\n    def label(self):\n        return self.owner + \" books: \" + str(self.books)\na = Locker(\"Ava\", 2)\nb = Locker(\"Noa\", 5)\na.books = 5\nprint(\"first locker:\", a.label())\nprint(\"second locker:\", b.label())\nprint(\"same:\", a.books == b.books)"
+    },
+    {
+     "name": "f-string alternative",
+     "code": "class Locker:\n    def __init__(self, owner, books):\n        self.owner = owner\n        self.books = books\n    def label(self):\n        return \"{} books: {}\".format(self.owner, str(self.books))\nfirst = Locker(\"Ava\", 2)\nsecond = Locker(\"Noa\", 5)\nfirst.books = 5\nprint(\"first locker:\", first.label())\nprint(\"second locker:\", second.label())\nprint(\"same:\", first.books == second.books)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "always shows five books",
+     "code": "class Locker:\n    def __init__(self, owner, books):\n        self.owner = owner\n        self.books = books\n    def label(self):\n        return self.owner + \" books: \" + str(5)\na = Locker(\"Ava\", 2)\nb = Locker(\"Noa\", 5)\na.books = 5\nprint(\"first locker:\", a.label())\nprint(\"second locker:\", b.label())\nprint(\"same:\", a.books == b.books)"
+    }
+   ]
+  },
+  "12": {
+   "cases": [
+    {
+     "call": "nb = Notebook(\"Zed\", 2); nb.add_pages(3); print(nb); print(Notebook(\"Bo\").pages)",
+     "label": "custom notebook and default pages",
+     "expect": "Notebook('Zed', 5)\n40\n"
+    },
+    {
+     "call": "try:\n    Notebook(\"Ada\", 0)\nexcept ValueError as e:\n    print(e)",
+     "label": "zero pages raises ValueError",
+     "expect": "pages must be 1 or more\n"
+    },
+    {
+     "call": "nb = Notebook(\"Kim\", 1); nb.add_pages(4); print(nb.pages, nb.owner)",
+     "label": "one page is allowed",
+     "expect": "5 Kim\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "if rule reference",
+     "code": "class Notebook:\n    def __init__(self, owner, pages=40):\n        if pages < 1:\n            raise ValueError(\"pages must be 1 or more\")\n        self.owner = owner\n        self.pages = pages\n    def add_pages(self, amount):\n        self.pages += amount\n    def __repr__(self):\n        return \"Notebook(\" + repr(self.owner) + \", \" + str(self.pages) + \")\"\nnb = Notebook(\"Ade\", 10)\nnb.add_pages(5)\nprint(nb)\ntry:\n    bad = Notebook(\"Bea\", 0)\nexcept ValueError as err:\n    print(\"caught:\", err)"
+    },
+    {
+     "name": "f-string alternative",
+     "code": "class Notebook:\n    def __init__(self, owner, pages=40):\n        if pages < 1:\n            raise ValueError(\"pages must be 1 or more\")\n        self.owner = owner\n        self.pages = pages\n    def add_pages(self, amount):\n        self.pages = self.pages + amount\n    def __repr__(self):\n        return f\"Notebook({self.owner!r}, {self.pages})\"\nnb = Notebook(\"Ade\", 10)\nnb.add_pages(5)\nprint(nb)\ntry:\n    bad = Notebook(\"Bea\", 0)\nexcept ValueError as err:\n    print(\"caught:\", err)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "rejects one page",
+     "code": "class Notebook:\n    def __init__(self, owner, pages=40):\n        if pages < 1 or pages == 1:\n            raise ValueError(\"pages must be 1 or more\")\n        self.owner = owner\n        self.pages = pages\n    def add_pages(self, amount):\n        self.pages += amount\n    def __repr__(self):\n        return \"Notebook(\" + repr(self.owner) + \", \" + str(self.pages) + \")\"\nnb = Notebook(\"Ade\", 10)\nnb.add_pages(5)\nprint(nb)\ntry:\n    bad = Notebook(\"Bea\", 0)\nexcept ValueError as err:\n    print(\"caught:\", err)"
+    }
+   ]
+  },
+  "17": {
+   "cases": [
+    {
+     "call": "b = Basket([2, 3, 4]); print(b.total); b.prices.append(5); print(b.total)",
+     "label": "three prices then append",
+     "expect": "9\n14\n"
+    },
+    {
+     "call": "b = Basket([10, 20]); print(b.total)",
+     "label": "two other prices",
+     "expect": "30\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "class reference",
+     "code": "class Basket:\n    def __init__(self, prices):\n        self.prices = prices\n    @property\n    def total(self):\n        return sum(self.prices)\nbasket = Basket([4, 6])\nprint(\"total:\", basket.total)\nbasket.prices.append(5)\nprint(\"new total:\", basket.total)"
+    },
+    {
+     "name": "loop alternative",
+     "code": "class Basket:\n    def __init__(self, prices):\n        self.prices = prices\n    @property\n    def total(self):\n        running = 0\n        for price in self.prices:\n            running += price\n        return running\nbasket = Basket([4, 6])\nprint(\"total:\", basket.total)\nbasket.prices.append(5)\nprint(\"new total:\", basket.total)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "ignores prices after the first three",
+     "code": "class Basket:\n    def __init__(self, prices):\n        self.prices = prices\n    @property\n    def total(self):\n        return sum(self.prices[:3])\nbasket = Basket([4, 6])\nprint(\"total:\", basket.total)\nbasket.prices.append(5)\nprint(\"new total:\", basket.total)"
+    }
+   ]
+  },
+  "18": {
+   "cases": [
+    {
+     "call": "t = Tank(6); t.fill(4); print(t.litres, t.half)\ntry:\n    t.drain(11)\nexcept ValueError as e:\n    print(e)",
+     "label": "other litres, fill and drain error",
+     "expect": "10 5.0\nnot enough water\n"
+    },
+    {
+     "call": "t = Tank(8); t.fill(2); t.drain(10); print(t.litres, t.half)",
+     "label": "drain exactly all litres",
+     "expect": "0 0.0\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "class reference",
+     "code": "class Tank:\n    def __init__(self, litres=0):\n        self.litres = litres\n    def fill(self, amount):\n        self.litres += amount\n    def drain(self, amount):\n        if amount > self.litres:\n            raise ValueError(\"not enough water\")\n        self.litres -= amount\n    @property\n    def half(self):\n        return self.litres / 2\nx = Tank(4)\nx.fill(3)\ntry:\n    x.drain(10)\nexcept ValueError as err:\n    print(\"caught:\", err)\nprint(\"litres:\", x.litres)\nprint(\"half:\", x.half)"
+    },
+    {
+     "name": "comparison alternative",
+     "code": "class Tank:\n    def __init__(self, litres=0):\n        self.litres = litres\n    def fill(self, amount):\n        self.litres = self.litres + amount\n    def drain(self, amount):\n        if not amount <= self.litres:\n            raise ValueError(\"not enough water\")\n        self.litres = self.litres - amount\n    @property\n    def half(self):\n        return self.litres / 2\nx = Tank(4)\nx.fill(3)\ntry:\n    x.drain(10)\nexcept ValueError as err:\n    print(\"caught:\", err)\nprint(\"litres:\", x.litres)\nprint(\"half:\", x.half)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "rejects draining all water",
+     "code": "class Tank:\n    def __init__(self, litres=0):\n        self.litres = litres\n    def fill(self, amount):\n        self.litres += amount\n    def drain(self, amount):\n        if amount >= self.litres:\n            raise ValueError(\"not enough water\")\n        self.litres -= amount\n    @property\n    def half(self):\n        return self.litres / 2\nx = Tank(4)\nx.fill(3)\ntry:\n    x.drain(10)\nexcept ValueError as err:\n    print(\"caught:\", err)\nprint(\"litres:\", x.litres)\nprint(\"half:\", x.half)"
+    }
+   ]
+  },
+  "20": {
+   "skip": "Pure free-sentence lesson; no named input variable and no function/class to test."
+  },
+  "24": {
+   "cases": [
+    {
+     "set": {
+      "raw": [
+       [
+        "A",
+        "scifi",
+        120
+       ],
+       [
+        "B",
+        "scifi",
+        200
+       ],
+       [
+        "C",
+        "drama",
+        300
+       ]
+      ]
+     },
+     "has": [
+      "scifi pages: 320"
+     ],
+     "lacks": [
+      "scifi pages: 120"
+     ],
+     "label": "two scifi books total 320",
+     "expect": "[Book(title='A', genre='scifi', pages=120), Book(title='B', genre='scifi', pages=200), Book(title='C', genre='drama', pages=300)]\nscifi pages: 320\nlong titles: ['C']\n"
+    },
+    {
+     "set": {
+      "raw": [
+       [
+        "Zeta",
+        "scifi",
+        290
+       ],
+       [
+        "B",
+        "scifi",
+        50
+       ],
+       [
+        "C",
+        "mystery",
+        100
+       ]
+      ]
+     },
+     "has": [
+      "long titles: []"
+     ],
+     "label": "a book exactly on the cut is not long",
+     "expect": "[Book(title='Zeta', genre='scifi', pages=290), Book(title='B', genre='scifi', pages=50), Book(title='C', genre='mystery', pages=100)]\nscifi pages: 340\nlong titles: []\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "comprehension reference",
+     "code": "from dataclasses import dataclass\n@dataclass\nclass Book:\n    title: str\n    genre: str\n    pages: int\nraw = [(\"Dune\", \"scifi\", 200), (\"Emma\", \"drama\", 450), (\"Neuromancer\", \"scifi\", 350)]\ncut = 290\nbooks = [Book(t, g, p) for t, g, p in raw]\nprint(books)\nprint(\"scifi pages:\", sum(b.pages for b in books if b.genre == \"scifi\"))\nprint(\"long titles:\", [b.title for b in books if b.pages > cut])"
+    },
+    {
+     "name": "loop alternative",
+     "code": "from dataclasses import dataclass\n@dataclass\nclass Book:\n    title: str\n    genre: str\n    pages: int\nraw = [(\"Dune\", \"scifi\", 200), (\"Emma\", \"drama\", 450), (\"Neuromancer\", \"scifi\", 350)]\ncut = 290\nbooks = []\nfor t, g, p in raw:\n    books.append(Book(t, g, p))\nprint(books)\ntotal = 0\nlong = []\nfor b in books:\n    if b.genre == \"scifi\":\n        total += b.pages\n    if b.pages > cut:\n        long.append(b.title)\nprint(\"scifi pages:\", total)\nprint(\"long titles:\", long)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "uses >= for the long title cut",
+     "code": "from dataclasses import dataclass\n@dataclass\nclass Book:\n    title: str\n    genre: str\n    pages: int\nraw = [(\"Dune\", \"scifi\", 200), (\"Emma\", \"drama\", 450), (\"Neuromancer\", \"scifi\", 350)]\ncut = 290\nbooks = [Book(t, g, p) for t, g, p in raw]\nprint(books)\nprint(\"scifi pages:\", sum(b.pages for b in books if b.genre == \"scifi\"))\nprint(\"long titles:\", [b.title for b in books if b.pages >= cut])"
+    }
+   ]
+  },
+  "30": {
+   "cases": [
+    {
+     "set": {
+      "raw": [
+       [
+        "Ava",
+        5
+       ],
+       [
+        "Ben",
+        10
+       ],
+       [
+        "Cy",
+        12
+       ],
+       [
+        "Dia",
+        8
+       ]
+      ]
+     },
+     "has": [
+      "long count: 2",
+      "total km: 35"
+     ],
+     "label": "one exact ten counts as long",
+     "expect": "  name  km   long\n0  Ava   5  False\n1  Ben  10   True\n2   Cy  12   True\n3  Dia   8  False\nlong count: 2\ntotal km: 35\n"
+    },
+    {
+     "set": {
+      "raw": [
+       [
+        "Ava",
+        20
+       ],
+       [
+        "Ben",
+        15
+       ],
+       [
+        "Cy",
+        3
+       ],
+       [
+        "Dia",
+        10
+       ]
+      ]
+     },
+     "has": [
+      "long count: 3",
+      "total km: 48"
+     ],
+     "label": "several long runners",
+     "expect": "  name  km   long\n0  Ava  20   True\n1  Ben  15   True\n2   Cy   3  False\n3  Dia  10   True\nlong count: 3\ntotal km: 48\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "loop reference",
+     "code": "import pandas as pd\nclass Runner:\n    def __init__(self, name, km):\n        self.name = name\n        self.km = km\n    def long(self):\n        return self.km >= 10\nraw = [(\"Ava\", 5), (\"Ben\", 12), (\"Cy\", 15), (\"Dia\", 8)]\nrunners = [Runner(n, k) for n, k in raw]\ndf = pd.DataFrame({\"name\": [r.name for r in runners], \"km\": [r.km for r in runners], \"long\": [r.long() for r in runners]})\nprint(df)\nprint(\"long count:\", int(df[\"long\"].sum()))\nprint(\"total km:\", int(df[\"km\"].sum()))"
+    },
+    {
+     "name": "explicit loop alternative",
+     "code": "import pandas as pd\nclass Runner:\n    def __init__(self, name, km):\n        self.name = name\n        self.km = km\n    def long(self):\n        return self.km >= 10\nraw = [(\"Ava\", 5), (\"Ben\", 12), (\"Cy\", 15), (\"Dia\", 8)]\nrunners = []\nnames = []\nkms = []\nlongs = []\nfor n, k in raw:\n    r = Runner(n, k)\n    runners.append(r)\n    names.append(r.name)\n    kms.append(r.km)\n    longs.append(r.long())\ndf = pd.DataFrame({\"name\": names, \"km\": kms, \"long\": longs})\nprint(df)\nprint(\"long count:\", int(sum(longs)))\nprint(\"total km:\", int(sum(kms)))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "uses strict greater than ten",
+     "code": "import pandas as pd\nclass Runner:\n    def __init__(self, name, km):\n        self.name = name\n        self.km = km\n    def long(self):\n        return self.km > 10\nraw = [(\"Ava\", 5), (\"Ben\", 12), (\"Cy\", 15), (\"Dia\", 8)]\nrunners = [Runner(n, k) for n, k in raw]\ndf = pd.DataFrame({\"name\": [r.name for r in runners], \"km\": [r.km for r in runners], \"long\": [r.long() for r in runners]})\nprint(df)\nprint(\"long count:\", int(df[\"long\"].sum()))\nprint(\"total km:\", int(df[\"km\"].sum()))"
+    }
+   ]
+  },
+  "36": {
+   "cases": [
+    {
+     "call": "a = Tray(); b = Tray(); a.add(\"zebra\"); a.add(\"ant\"); print(b.slots); print(a.first()); print(a.slots)",
+     "label": "first does not sort the stored list",
+     "expect": "[]\nant\n['zebra', 'ant']\n"
+    },
+    {
+     "call": "a = BadTray(); b = BadTray(); a.add(\"pea\"); print(b.slots)",
+     "label": "bad trays still share the class list",
+     "expect": "['pear', 'pea']\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "min reference",
+     "code": "class BadTray:\n    slots = []\n    def add(self, item):\n        self.slots.append(item)\nclass Tray:\n    def __init__(self):\n        self.slots = []\n    def add(self, item):\n        self.slots.append(item)\n    def first(self):\n        return min(self.slots)\na = BadTray()\nb = BadTray()\na.add(\"pear\")\nprint(\"bad one:\", a.slots)\nprint(\"bad two:\", b.slots)\nx = Tray()\ny = Tray()\nx.add(\"apple\")\nx.add(\"mango\")\nprint(\"good one:\", x.slots)\nprint(\"good two:\", y.slots)\nprint(\"first:\", x.first())\nprint(\"kept order:\", x.slots)"
+    },
+    {
+     "name": "sorted copy alternative",
+     "code": "class BadTray:\n    slots = []\n    def add(self, item):\n        self.slots.append(item)\nclass Tray:\n    def __init__(self):\n        self.slots = []\n    def add(self, item):\n        self.slots.append(item)\n    def first(self):\n        return sorted(self.slots)[0]\na = BadTray()\nb = BadTray()\na.add(\"pear\")\nprint(\"bad one:\", a.slots)\nprint(\"bad two:\", b.slots)\nx = Tray()\ny = Tray()\nx.add(\"apple\")\nx.add(\"mango\")\nprint(\"good one:\", x.slots)\nprint(\"good two:\", y.slots)\nprint(\"first:\", x.first())\nprint(\"kept order:\", x.slots)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "sorts the stored list in place",
+     "code": "class BadTray:\n    slots = []\n    def add(self, item):\n        self.slots.append(item)\nclass Tray:\n    def __init__(self):\n        self.slots = []\n    def add(self, item):\n        self.slots.append(item)\n    def first(self):\n        self.slots = sorted(self.slots)\n        return self.slots[0]\na = BadTray()\nb = BadTray()\na.add(\"pear\")\nprint(\"bad one:\", a.slots)\nprint(\"bad two:\", b.slots)\nx = Tray()\ny = Tray()\nx.add(\"apple\")\nx.add(\"mango\")\nprint(\"good one:\", x.slots)\nprint(\"good two:\", y.slots)\nprint(\"first:\", x.first())\nprint(\"kept order:\", x.slots)"
+    }
+   ]
+  },
+  "40": {
+   "cases": [
+    {
+     "call": "w = Wallet(5); w.add(3); w.spend(8); print(w.cash)",
+     "label": "spend exactly the balance",
+     "expect": "0\n"
+    },
+    {
+     "call": "w = Wallet(4); w.add(6)\ntry:\n    w.spend(11)\nexcept ValueError as e:\n    print(e)",
+     "label": "spend above balance raises",
+     "expect": "not enough cash\n"
+    },
+    {
+     "call": "print(test_item())",
+     "label": "built-in test item passes",
+     "expect": "True\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "if rule reference",
+     "code": "import numpy as np\nimport pandas as pd\nfrom dataclasses import dataclass, asdict\nclass Wallet:\n    def __init__(self, cash=0):\n        self.cash = cash\n    def add(self, amount):\n        self.cash += amount\n    def spend(self, amount):\n        if amount > self.cash:\n            raise ValueError(\"not enough cash\")\n        self.cash -= amount\n@dataclass\nclass Item:\n    name: str\n    cost: float\nclass Pack:\n    def __init__(self, values):\n        arr = np.array(values)\n        self.total = float(arr.sum())\n        self.biggest = float(arr.max())\nw = Wallet(3)\nw.add(2)\ntry:\n    w.spend(9)\nexcept ValueError as err:\n    print(\"caught:\", err)\nprint(\"cash:\", w.cash)\nrows = [Item(\"tea\", 2.0), Item(\"cake\", 4.0), Item(\"jam\", 6.0)]\ndf = pd.DataFrame([asdict(r) for r in rows])\nprint(\"mean cost:\", round(float(df[\"cost\"].mean()), 2))\nprint(\"under cut:\", [r.name for r in rows if r.cost < 5])\np = Pack([1, 4, 2])\nprint(\"np total:\", p.total)\nprint(\"biggest:\", p.biggest)\ndef test_item():\n    item = Item(\"check\", 5.0)\n    return item.name == \"check\" and item.cost == 5.0\nprint(\"item test:\", \"pass\" if test_item() else \"fail\")\ntest_item()\nprint(\"unit 23 complete\")"
+    },
+    {
+     "name": "comparison alternative",
+     "code": "import numpy as np\nimport pandas as pd\nfrom dataclasses import dataclass, asdict\nclass Wallet:\n    def __init__(self, cash=0):\n        self.cash = cash\n    def add(self, amount):\n        self.cash = self.cash + amount\n    def spend(self, amount):\n        if not amount <= self.cash:\n            raise ValueError(\"not enough cash\")\n        self.cash = self.cash - amount\n@dataclass\nclass Item:\n    name: str\n    cost: float\nclass Pack:\n    def __init__(self, values):\n        self.values = np.array(values)\n        self.total = float(np.sum(self.values))\n        self.biggest = float(np.max(self.values))\nw = Wallet(3)\nw.add(2)\ntry:\n    w.spend(9)\nexcept ValueError as err:\n    print(\"caught:\", err)\nprint(\"cash:\", w.cash)\nrows = [Item(\"tea\", 2.0), Item(\"cake\", 4.0), Item(\"jam\", 6.0)]\ndf = pd.DataFrame([asdict(r) for r in rows])\nprint(\"mean cost:\", round(float(df.cost.mean()), 2))\nprint(\"under cut:\", [r.name for r in rows if r.cost < 5])\np = Pack([1, 4, 2])\nprint(\"np total:\", p.total)\nprint(\"biggest:\", p.biggest)\ndef test_item():\n    item = Item(\"check\", 5.0)\n    return item.name == \"check\" and item.cost == 5.0\nprint(\"item test:\", \"pass\" if test_item() else \"fail\")\ntest_item()\nprint(\"unit 23 complete\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "rejects spending the exact balance",
+     "code": "import numpy as np\nimport pandas as pd\nfrom dataclasses import dataclass, asdict\nclass Wallet:\n    def __init__(self, cash=0):\n        self.cash = cash\n    def add(self, amount):\n        self.cash += amount\n    def spend(self, amount):\n        if amount >= self.cash:\n            raise ValueError(\"not enough cash\")\n        self.cash -= amount\n@dataclass\nclass Item:\n    name: str\n    cost: float\nclass Pack:\n    def __init__(self, values):\n        arr = np.array(values)\n        self.total = float(arr.sum())\n        self.biggest = float(arr.max())\nw = Wallet(3)\nw.add(2)\ntry:\n    w.spend(9)\nexcept ValueError as err:\n    print(\"caught:\", err)\nprint(\"cash:\", w.cash)\nrows = [Item(\"tea\", 2.0), Item(\"cake\", 4.0), Item(\"jam\", 6.0)]\ndf = pd.DataFrame([asdict(r) for r in rows])\nprint(\"mean cost:\", round(float(df[\"cost\"].mean()), 2))\nprint(\"under cut:\", [r.name for r in rows if r.cost < 5])\np = Pack([1, 4, 2])\nprint(\"np total:\", p.total)\nprint(\"biggest:\", p.biggest)\ndef test_item():\n    item = Item(\"check\", 5.0)\n    return item.name == \"check\" and item.cost == 5.0\nprint(\"item test:\", \"pass\" if test_item() else \"fail\")\ntest_item()\nprint(\"unit 23 complete\")"
+    }
+   ]
+  }
+ }
+}

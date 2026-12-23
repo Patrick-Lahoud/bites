@@ -1,0 +1,276 @@
+{
+ "unit": "decorators",
+ "module": "decorators",
+ "items": {
+  "6": {
+   "cases": [
+    {
+     "call": "print(apply_twice(lambda s: s + \"!\", \"hi\"))",
+     "expect": "hi!!\n",
+     "label": "apply_twice adds two marks to another value"
+    },
+    {
+     "call": "print(apply_twice(lambda n: n * 2, 3))",
+     "expect": "12\n",
+     "label": "apply_twice doubles a number twice"
+    }
+   ],
+   "good": [
+    {
+     "name": "direct call twice",
+     "code": "def apply_twice(fn, value):\n    return fn(fn(value))\ndef add_label(text):\n    return \"<\" + text + \">\"\ntwice = apply_twice\nprint(twice(add_label, \"kale\"))\nprint(twice is apply_twice)"
+    },
+    {
+     "name": "loop over two steps",
+     "code": "def apply_twice(fn, value):\n    result = value\n    for _ in range(2):\n        result = fn(result)\n    return result\ndef add_label(text):\n    return \"[\" + text + \"]\"\ntwice = apply_twice\nprint(twice(add_label, \"mint\"))\nprint(twice is apply_twice)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "applies the function only once",
+     "code": "def apply_twice(fn, value):\n    return fn(value)\ndef add_label(text):\n    return \"<\" + text + \">\"\ntwice = apply_twice\nprint(add_label(add_label(\"kale\")))\nprint(twice is apply_twice)"
+    }
+   ]
+  },
+  "9": {
+   "cases": [
+    {
+     "call": "w = decorate(lambda: \"kale\")\nprint(callable(w), \"kale\" in w(), w() != \"kale\")",
+     "expect": "True True True\n",
+     "label": "decorate wraps a plain function and adds marks"
+    },
+    {
+     "call": "seen = []\nw = decorate(lambda: seen.append(1) or \"x\")\nw()\nprint(len(seen))",
+     "expect": "1\n",
+     "label": "decorate calls the wrapped function once"
+    }
+   ],
+   "good": [
+    {
+     "name": "angle marks",
+     "code": "def decorate(fn):\n    def inner():\n        return \"<<\" + fn() + \">>\"\n    return inner\ndef say():\n    return \"kale\"\nsay = decorate(say)\nprint(say())"
+    },
+    {
+     "name": "bracket marks with args",
+     "code": "def decorate(fn):\n    def inner(*args, **kwargs):\n        return \"[\" + fn(*args, **kwargs) + \"]\"\n    return inner\ndef say():\n    return \"leek\"\nsay = decorate(say)\nprint(say())"
+    }
+   ],
+   "bad": [
+    {
+     "name": "returns the inner without calling it",
+     "code": "def decorate(fn):\n    def inner():\n        return \"plain words\"\n    return inner\ndef say():\n    return \"plain words\"\nsay = decorate(say)\nprint(say())"
+    }
+   ]
+  },
+  "12": {
+   "cases": [
+    {
+     "call": "print(join_words(\"red\", \"blue\"))",
+     "expect": "calling\nred blue\n",
+     "label": "decorated join_words prints calling and joins two words"
+    },
+    {
+     "call": "print(join_words(\"a\", \"b\", \"c\"))",
+     "expect": "calling\na b c\n",
+     "label": "decorated join_words joins three new words"
+    }
+   ],
+   "good": [
+    {
+     "name": "decorator syntax",
+     "code": "from functools import wraps\ndef counted(fn):\n    @wraps(fn)\n    def inner(*args, **kwargs):\n        print(\"calling\")\n        return fn(*args, **kwargs)\n    return inner\n@counted\ndef join_words(*args):\n    return \" \".join(args)\nprint(join_words(\"kale\", \"leek\", \"mint\"))"
+    },
+    {
+     "name": "manual wrap assignment",
+     "code": "import functools\ndef counted(fn):\n    @functools.wraps(fn)\n    def inner(*args):\n        print(\"calling\")\n        return fn(*args)\n    return inner\ndef join_words(*args):\n    return \" \".join(args)\njoin_words = counted(join_words)\nprint(join_words(\"red\", \"green\", \"blue\"))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "forgets to print calling inside the wrapper",
+     "code": "from functools import wraps\ndef counted(fn):\n    @wraps(fn)\n    def inner(*args, **kwargs):\n        return fn(*args, **kwargs)\n    return inner\n@counted\ndef join_words(*args):\n    return \" \".join(args)\nprint(\"calling\")\nprint(join_words(\"kale\", \"leek\", \"mint\"))"
+    }
+   ]
+  },
+  "18": {
+   "cases": [
+    {
+     "call": "try:\n    print(square(3))\nexcept ValueError:\n    print(\"error\")",
+     "expect": "checking\n9\n",
+     "label": "square works for a different positive number"
+    },
+    {
+     "call": "try:\n    square(-2)\nexcept ValueError:\n    print(\"raised\")",
+     "expect": "checking\nraised\n",
+     "label": "square raises ValueError for a different negative number"
+    }
+   ],
+   "good": [
+    {
+     "name": "if wrapper",
+     "code": "from functools import wraps\ndef guarded(fn):\n    @wraps(fn)\n    def inner(value):\n        print(\"checking\")\n        if value < 0:\n            raise ValueError(\"no negative numbers\")\n        return fn(value)\n    return inner\n@guarded\ndef square(value):\n    return value * value\nprint(square(4))\ntry:\n    square(-3)\nexcept ValueError as err:\n    print(err)"
+    },
+    {
+     "name": "early raise",
+     "code": "from functools import wraps\ndef guarded(fn):\n    @wraps(fn)\n    def inner(value):\n        print(\"checking\")\n        if value >= 0:\n            return fn(value)\n        raise ValueError(\"too small\")\n    return inner\n@guarded\ndef square(value):\n    return value * value\nprint(square(5))\ntry:\n    square(-1)\nexcept ValueError as err:\n    print(err)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "returns a fixed square",
+     "code": "from functools import wraps\ndef guarded(fn):\n    @wraps(fn)\n    def inner(value):\n        print(\"checking\")\n        if value < 0:\n            raise ValueError(\"no negative numbers\")\n        return 16\n    return inner\n@guarded\ndef square(value):\n    return 16\nprint(square(4))\ntry:\n    square(-3)\nexcept ValueError as err:\n    print(err)"
+    }
+   ]
+  },
+  "22": {
+   "cases": [
+    {
+     "call": "f = repeat(2)(lambda: (print(\"tick\"), \"ok\")[1])\nprint(f())",
+     "expect": "tick\ntick\nok\n",
+     "label": "repeat two calls runs twice and returns the last result"
+    },
+    {
+     "call": "f = repeat(1)(lambda: (print(\"one\"), \"done\")[1])\nprint(f())",
+     "expect": "one\ndone\n",
+     "label": "repeat one call runs once"
+    }
+   ],
+   "good": [
+    {
+     "name": "for loop",
+     "code": "from functools import wraps\ndef repeat(sleeve):\n    def decor(fn):\n        @wraps(fn)\n        def inner(*args, **kwargs):\n            result = None\n            for _ in range(sleeve):\n                result = fn(*args, **kwargs)\n            return result\n        return inner\n    return decor\n@repeat(3)\ndef cheer():\n    print(\"yay\")\ncheer()"
+    },
+    {
+     "name": "while loop",
+     "code": "from functools import wraps\ndef repeat(sleeve):\n    def decor(fn):\n        @wraps(fn)\n        def inner(*args, **kwargs):\n            result = None\n            count = 0\n            while count < sleeve:\n                result = fn(*args, **kwargs)\n                count += 1\n            return result\n        return inner\n    return decor\n@repeat(3)\ndef cheer():\n    print(\"hooray\")\ncheer()"
+    }
+   ],
+   "bad": [
+    {
+     "name": "ignores the sleeve count and always runs three times",
+     "code": "from functools import wraps\ndef repeat(sleeve):\n    def decor(fn):\n        @wraps(fn)\n        def inner(*args, **kwargs):\n            result = None\n            for _ in range(3):\n                result = fn(*args, **kwargs)\n            return result\n        return inner\n    return decor\n@repeat(3)\ndef cheer():\n    print(\"yay\")\ncheer()"
+    }
+   ]
+  },
+  "24": {
+   "cases": [
+    {
+     "call": "@tag(\"outer\")\ndef probe():\n    print(\"body\")\nprobe()",
+     "expect": "outer\nbody\n",
+     "label": "tag decorator prints its word before the wrapped call"
+    },
+    {
+     "call": "w = tag(\"first\")(tag(\"second\")(lambda: print(\"inner\")))\nw()",
+     "expect": "first\nsecond\ninner\n",
+     "label": "two tag layers print in stack order"
+    }
+   ],
+   "good": [
+    {
+     "name": "decorator factory",
+     "code": "def tag(word):\n    def decor(fn):\n        def inner(*args, **kwargs):\n            print(word)\n            return fn(*args, **kwargs)\n        return inner\n    return decor\n@tag(\"top\")\n@tag(\"next\")\ndef speak():\n    print(\"kale\")\nspeak()"
+    },
+    {
+     "name": "factory with wrapper args",
+     "code": "from functools import wraps\ndef tag(word):\n    def decor(fn):\n        @wraps(fn)\n        def inner(*args):\n            print(word)\n            return fn(*args)\n        return inner\n    return decor\n@tag(\"one\")\n@tag(\"two\")\ndef run():\n    print(\"leek\")\nrun()"
+    }
+   ],
+   "bad": [
+    {
+     "name": "prints the word after the wrapped call",
+     "code": "def tag(word):\n    def decor(fn):\n        def inner(*args, **kwargs):\n            result = fn(*args, **kwargs)\n            print(word)\n            return result\n        return inner\n    return decor\n@tag(\"top\")\n@tag(\"next\")\ndef speak():\n    print(\"kale\")\nspeak()"
+    }
+   ]
+  },
+  "30": {
+   "cases": [
+    {
+     "call": "f = audit(lambda: 7)\nf()\nf()\nprint(husk.get(\"<lambda>\"))",
+     "expect": "<lambda>\n<lambda>\n2\n",
+     "label": "audit counts two calls under the wrapped function name"
+    },
+    {
+     "call": "def g():\n    return 1\nw = audit(g)\nw()\nprint(husk.get(\"g\"))",
+     "expect": "g\n1\n",
+     "label": "audit counts a call under g"
+    }
+   ],
+   "good": [
+    {
+     "name": "dict get count",
+     "code": "from functools import wraps\nhusk = {}\ndef audit(fn):\n    @wraps(fn)\n    def inner(*args, **kwargs):\n        print(fn.__name__)\n        husk[fn.__name__] = husk.get(fn.__name__, 0) + 1\n        return fn(*args, **kwargs)\n    return inner\n@audit\ndef double(value):\n    return value * 2\nprint(double(3))\nprint(double(4))\nprint(husk)"
+    },
+    {
+     "name": "counter branch",
+     "code": "from functools import wraps\nhusk = {}\ndef audit(fn):\n    @wraps(fn)\n    def inner(*args, **kwargs):\n        print(fn.__name__)\n        if fn.__name__ in husk:\n            husk[fn.__name__] += 1\n        else:\n            husk[fn.__name__] = 1\n        return fn(*args, **kwargs)\n    return inner\n@audit\ndef add_one(value):\n    return value + 1\nprint(add_one(1))\nprint(add_one(2))\nprint(husk)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "sets the count to one on every call",
+     "code": "from functools import wraps\nhusk = {}\ndef audit(fn):\n    @wraps(fn)\n    def inner(*args, **kwargs):\n        print(fn.__name__)\n        husk[fn.__name__] = 1\n        return fn(*args, **kwargs)\n    return inner\n@audit\ndef double(value):\n    return value * 2\nprint(double(3))\nprint(double(4))\nprint(husk)"
+    }
+   ]
+  },
+  "36": {
+   "cases": [
+    {
+     "call": "calls = []\ndef flaky():\n    calls.append(1)\n    return None if len(calls) == 1 else \"ok\"\nwrapped = retry_once(flaky)\nprint(wrapped())",
+     "expect": "retry\nok\n",
+     "label": "retry_once retries a different function once"
+    },
+    {
+     "call": "def fine():\n    return \"done\"\nwrapped = retry_once(fine)\nprint(wrapped())",
+     "expect": "done\n",
+     "label": "retry_once does not print retry when the first result is not None"
+    }
+   ],
+   "good": [
+    {
+     "name": "if result is None",
+     "code": "from functools import wraps\ndef retry_once(fn):\n    @wraps(fn)\n    def inner(*args, **kwargs):\n        result = fn(*args, **kwargs)\n        if result is None:\n            print(\"retry\")\n            result = fn(*args, **kwargs)\n        return result\n    return inner\nitems = [None, \"kale\"]\n@retry_once\ndef first_try():\n    return items.pop(0)\nprint(first_try())"
+    },
+    {
+     "name": "loop with two tries",
+     "code": "from functools import wraps\ndef retry_once(fn):\n    @wraps(fn)\n    def inner(*args, **kwargs):\n        for attempt in range(2):\n            result = fn(*args, **kwargs)\n            if result is None:\n                print(\"retry\")\n            else:\n                return result\n        return result\n    return inner\nitems = [None, \"leek\"]\n@retry_once\ndef first_try():\n    return items.pop(0)\nprint(first_try())"
+    }
+   ],
+   "bad": [
+    {
+     "name": "prints retry but does not call the function again",
+     "code": "from functools import wraps\ndef retry_once(fn):\n    @wraps(fn)\n    def inner(*args, **kwargs):\n        result = fn(*args, **kwargs)\n        if result is None:\n            print(\"retry\")\n            return \"kale\"\n        return result\n    return inner\nitems = [None, \"kale\"]\n@retry_once\ndef first_try():\n    return items.pop(0)\nprint(first_try())"
+    }
+   ]
+  },
+  "40": {
+   "cases": [
+    {
+     "call": "@layer(\"probe\")\ndef f(x):\n    return x + 1\nprint(f(4))\nprint(calls.get(\"f\"))",
+     "expect": "probe\n5\n1\n",
+     "label": "layer prints its name, returns the result and counts one call"
+    },
+    {
+     "call": "w = layer(\"alone\")(lambda: 9)\nprint(w())\nprint(calls.get(\"<lambda>\"))",
+     "expect": "alone\n9\n1\n",
+     "label": "layer works on another function"
+    }
+   ],
+   "good": [
+    {
+     "name": "layer factory",
+     "code": "from functools import wraps\ncalls = {}\ndef layer(name):\n    def decor(fn):\n        @wraps(fn)\n        def inner(*args, **kwargs):\n            print(name)\n            calls[fn.__name__] = calls.get(fn.__name__, 0) + 1\n            return fn(*args, **kwargs)\n        return inner\n    return decor\n@layer(\"clean\")\ndef clean(words):\n    \"\"\"Strip and lower the words.\"\"\"\n    return [w.strip().lower() for w in words]\ndef score(words):\n    return [len(w) for w in clean(words) if w]\ndef total(values):\n    return sum(values)\nprint(\"scores\", score([\" kale \", \" Leek \"]))\nprint(\"total\", total(score([\"kale\", \"leek\"])))\nprint(\"calls\", calls)\nprint(clean.__doc__)"
+    },
+    {
+     "name": "branch counter",
+     "code": "from functools import wraps\ncalls = {}\ndef layer(name):\n    def decor(fn):\n        @wraps(fn)\n        def inner(*args, **kwargs):\n            print(name)\n            if fn.__name__ in calls:\n                calls[fn.__name__] += 1\n            else:\n                calls[fn.__name__] = 1\n            return fn(*args, **kwargs)\n        return inner\n    return decor\n@layer(\"trim\")\ndef clean(words):\n    \"\"\"Clean the word list.\"\"\"\n    return [word.strip().lower() for word in words]\ndef score(words):\n    return [len(word) for word in clean(words) if word]\ndef total(values):\n    return sum(values)\nprint(\"scores\", score([\"mint\", \" leek \"]))\nprint(\"total\", total(score([\"mint\", \"leek\"])))\nprint(\"calls\", calls)\nprint(clean.__doc__)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "counts every layer call as two",
+     "code": "from functools import wraps\ncalls = {}\ndef layer(name):\n    def decor(fn):\n        @wraps(fn)\n        def inner(*args, **kwargs):\n            print(name)\n            calls[fn.__name__] = calls.get(fn.__name__, 0) + 2\n            return fn(*args, **kwargs)\n        return inner\n    return decor\n@layer(\"clean\")\ndef clean(words):\n    \"\"\"Strip and lower the words.\"\"\"\n    return [w.strip().lower() for w in words]\ndef score(words):\n    return [len(w) for w in clean(words) if w]\ndef total(values):\n    return sum(values)\nprint(\"scores\", score([\" kale \", \" Leek \"]))\nprint(\"total\", total(score([\"kale\", \"leek\"])))\nprint(\"calls\", calls)\nprint(clean.__doc__)"
+    }
+   ]
+  }
+ }
+}

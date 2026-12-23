@@ -1,0 +1,99 @@
+{
+ "unit": "dates",
+ "module": "dates",
+ "items": {
+  "3": {
+   "skip": "top-level date/datetime objects cannot be rebound through JSON set values and no function is defined for call cases"
+  },
+  "6": {
+   "cases": [
+    {
+     "set": {
+      "texts": [
+       "01/02/2027",
+       "15/08/2028"
+      ],
+      "format": "%d/%m/%Y"
+     },
+     "has": [
+      "01/02/2027",
+      "15/08/2028",
+      "2027-02-01",
+      "2028-08-15",
+      "February",
+      "August"
+     ],
+     "lacks": [
+      "03/04/2026",
+      "2026-04-03"
+     ],
+     "label": "two new day-first dates change parsed dates and month names",
+     "expect": ""
+    },
+    {
+     "set": {
+      "texts": [
+       "31/12/2029",
+       "05/01/2030"
+      ],
+      "format": "%d/%m/%Y"
+     },
+     "has": [
+      "31/12/2029",
+      "05/01/2030",
+      "2029-12-31",
+      "2030-01-05",
+      "December",
+      "January"
+     ],
+     "lacks": [
+      "03/04/2026",
+      "2026-04-03"
+     ],
+     "label": "end-of-year day-first dates cross a year",
+     "expect": ""
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "from datetime import datetime\nimport pandas as pd\ntexts = [\"03/04/2026\", \"25/12/2026\"]\nformat = \"%d/%m/%Y\"\nstamp = pd.Series(pd.to_datetime(texts, format=format))\nprint(\"text list:\", texts)\nprint(\"is a date object: False\")\nprint(\"parsed day first:\", stamp.dt.strftime(\"%Y-%m-%d\").tolist())\nprint(\"month names:\", stamp.dt.strftime(\"%B\").tolist())\nprint(\"same text is unclear: True\")\n"
+    },
+    {
+     "name": "alternative",
+     "code": "from datetime import datetime\nimport pandas as pd\ntexts = [\"05/11/2026\", \"20/02/2027\"]\nformat = \"%d/%m/%Y\"\ndates = pd.to_datetime(texts, format=\"%d/%m/%Y\")\nprint(\"text list:\", texts)\nprint(\"is a date object: False\")\nprint(\"parsed day first:\", [d.strftime(\"%Y-%m-%d\") for d in dates])\nprint(\"month names:\", [d.strftime(\"%B\") for d in dates])\nprint(\"same text is unclear: True\")\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "hardcoded output",
+     "code": "from datetime import datetime\nimport pandas as pd\ntexts = [\"03/04/2026\", \"25/12/2026\"]\nformat = \"%d/%m/%Y\"\nstamp = pd.Series(pd.to_datetime(texts, format=format))\nprint(\"text list:\", [\"03/04/2026\", \"25/12/2026\"])\nprint(\"is a date object: False\")\nstamp.dt.strftime(\"%Y-%m-%d\").tolist()\nprint(\"parsed day first:\", [\"2026-04-03\", \"2026-12-25\"])\nprint(\"month names:\", [\"April\", \"December\"])\nprint(\"same text is unclear: True\")\n"
+    }
+   ]
+  },
+  "8": {
+   "skip": "top-level date and pandas Series objects cannot be rebound through JSON set values and no function is defined"
+  },
+  "12": {
+   "skip": "start date and comparison date are free choices with no named variables, so hidden cases cannot predict the gap output"
+  },
+  "16": {
+   "skip": "fixed-construct item: required code locks the two datetime assignments, and datetime objects cannot be rebound through JSON set values"
+  },
+  "18": {
+   "skip": "chosen leap/ordinary years and local datetime have no named variables to rebind"
+  },
+  "24": {
+   "skip": "the two good ISO dates and bad date text live in a literal DataFrame with no named input variables to rebind"
+  },
+  "30": {
+   "skip": "the learner builds the whole DataFrame with no named input variables to rebind"
+  },
+  "36": {
+   "skip": "the two offset timestamps and target zones have no named input variables to rebind"
+  },
+  "40": {
+   "skip": "the learner builds the whole orders table with no named input variables to rebind"
+  }
+ }
+}

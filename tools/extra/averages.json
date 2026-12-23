@@ -1,0 +1,359 @@
+{
+ "unit": "averages",
+ "module": "averages",
+ "items": {
+  "2": {
+   "cases": [
+    {
+     "set": {
+      "window": [
+       4,
+       6,
+       8,
+       10
+      ]
+     },
+     "label": "window = [4, 6, 8, 10]",
+     "expect": "total: 28\naverage: 7.0\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "window = [10, 12, 9, 15]\nheights = window[0] + window[1] + window[2] + window[3]\naverage = heights / len(window)\nprint(\"total:\", heights)\nprint(\"average:\", average)"
+    },
+    {
+     "name": "sum alternative",
+     "code": "window = [10, 12, 9, 15]\nheights = sum(window)\naverage = heights / len(window)\nprint(\"total:\", heights)\nprint(\"average:\", average)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "hardcodes the default total and average",
+     "code": "window = [10, 12, 9, 15]\nheights = 46\naverage = 11.5\nprint(\"total:\", heights)\nprint(\"average:\", average)"
+    }
+   ]
+  },
+  "3": {
+   "cases": [
+    {
+     "set": {
+      "values": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     "label": "values = [1, 2, 3, 4, 5]",
+     "expect": "total: 15\naverage: 3.0\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "values = [10, 12, 9, 15, 14]\ntotal = 0\nfor value in values:\n    total += value\naverage = total / len(values)\nprint(\"total:\", total)\nprint(\"average:\", average)"
+    },
+    {
+     "name": "plus-equals alternative",
+     "code": "values = [10, 12, 9, 15, 14]\ntotal = 0\nfor item in values:\n    total = total + item\naverage = total / len(values)\nprint(\"total:\", total)\nprint(\"average:\", average)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "adds zero then hardcodes the sums",
+     "code": "values = [10, 12, 9, 15, 14]\ntotal = 0\nfor value in values:\n    total += 0\ntotal = 60\naverage = 12.0 + 0 / len(values)\nprint(\"total:\", total)\nprint(\"average:\", average)"
+    }
+   ]
+  },
+  "6": {
+   "cases": [
+    {
+     "set": {
+      "middles": [
+       2,
+       4,
+       6,
+       8,
+       10,
+       12,
+       14
+      ]
+     },
+     "label": "middles = [2, 4, 6, 8, 10, 12, 14]",
+     "expect": "ma3: [None, None, 4.0, 6.0, 8.0, 10.0, 12.0]\nma5: [None, None, None, None, 6.0, 8.0, 10.0]\nmissing: 2 4\nlast: 12.0 10.0\nwhat you built: two moving averages\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "def moving_average(values, window):\n    out = []\n    for i in range(len(values)):\n        if i < window - 1:\n            out.append(None)\n        else:\n            out.append(round(sum(values[i - window + 1:i + 1]) / window, 2))\n    return out\n\nmiddles = [5, 7, 8, 6, 9, 10, 12, 11]\nma3 = moving_average(middles, 3)\nma5 = moving_average(middles, 5)\nprint(\"ma3:\", ma3)\nprint(\"ma5:\", ma5)\nprint(\"missing:\", ma3.count(None), ma5.count(None))\nprint(\"last:\", ma3[-1], ma5[-1])\nprint(\"what you built: two moving averages\")"
+    },
+    {
+     "name": "prefix-sum alternative",
+     "code": "def moving_average(values, window):\n    prefix = [0]\n    for v in values:\n        prefix.append(prefix[-1] + v)\n    out = []\n    for i in range(len(values)):\n        if i + 1 < window:\n            out.append(None)\n        else:\n            out.append(round((prefix[i + 1] - prefix[i + 1 - window]) / window, 2))\n    return out\n\nmiddles = [5, 7, 8, 6, 9, 10, 12, 11]\nma3 = moving_average(middles, 3)\nma5 = moving_average(middles, 5)\nprint(\"ma3:\", ma3)\nprint(\"ma5:\", ma5)\nprint(\"missing:\", ma3.count(None), ma5.count(None))\nprint(\"last:\", ma3[-1], ma5[-1])\nprint(\"what you built: two moving averages\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "fills warmup with a value instead of None",
+     "code": "def moving_average(values, window):\n    # None would be the usual warmup value\n    out = []\n    for i in range(len(values)):\n        if i < window - 1:\n            out.append(0.0)\n        else:\n            out.append(round(sum(values[i - window + 1:i + 1]) / window, 2))\n    return out\n\nmiddles = [5, 7, 8, 6, 9, 10, 12, 11]\nma3 = moving_average(middles, 3)\nma5 = moving_average(middles, 5)\nprint(\"ma3:\", ma3)\nprint(\"ma5:\", ma5)\nprint(\"missing:\", 0, 0)\nprint(\"last:\", ma3[-1], ma5[-1])\nprint(\"what you built: two moving averages\")"
+    }
+   ]
+  },
+  "12": {
+   "cases": [
+    {
+     "set": {
+      "levels": [
+       2,
+       4,
+       6,
+       8,
+       10,
+       12,
+       14,
+       16
+      ],
+      "weights": [
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     "label": "new levels and weights",
+     "expect": "weights sum: 10\nrecent weighted: 14.0\naverage points: 4\nsaved in memory: True\nwhat you built: daily line and 5-day average\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import io\nimport matplotlib.pyplot as plt\n\ndef moving_average(values, window):\n    out = []\n    for i in range(len(values)):\n        if i < window - 1:\n            out.append(None)\n        else:\n            out.append(round(sum(values[i - window + 1:i + 1]) / window, 2))\n    return out\n\ndef weighted_mean(values, weights):\n    return sum(v * w for v, w in zip(values, weights)) / sum(weights)\n\nlevels = [10, 12, 11, 14, 13, 15, 16, 18]\nweights = [1, 1, 1, 1]\nma5 = moving_average(levels, 5)\nrecent = weighted_mean(levels[-4:], weights)\nfig, ax = plt.subplots()\nax.plot(levels, label=\"daily\")\nax.plot(ma5, label=\"5-day average\")\nax.set_title(\"Levels and average\")\nax.set_xlabel(\"Day\")\nax.set_ylabel(\"Level\")\nax.legend()\nbuf = io.BytesIO()\nfig.savefig(buf, format=\"png\")\nplt.close(fig)\nprint(\"weights sum:\", sum(weights))\nprint(\"recent weighted:\", round(recent, 2))\nprint(\"average points:\", sum(x is not None for x in ma5))\nprint(\"saved in memory:\", buf.getvalue() != b\"\")\nprint(\"what you built: daily line and 5-day average\")"
+    },
+    {
+     "name": "loop alternative",
+     "code": "import io\nimport matplotlib.pyplot as plt\n\ndef moving_average(values, window):\n    out = [None] * len(values)\n    for i in range(window - 1, len(values)):\n        out[i] = round(sum(values[i - window + 1:i + 1]) / window, 2)\n    return out\n\ndef weighted_mean(values, weights):\n    total = 0\n    for i in range(len(values)):\n        total += values[i] * weights[i]\n    return total / sum(weights)\n\nlevels = [10, 12, 11, 14, 13, 15, 16, 18]\nweights = [1, 1, 1, 1]\nma5 = moving_average(levels, 5)\nrecent = weighted_mean(levels[-4:], weights)\nfig, ax = plt.subplots()\nax.plot(levels, label=\"daily\")\nax.plot(ma5, label=\"5-day average\")\nax.set_title(\"Levels and average\")\nax.set_xlabel(\"Day\")\nax.set_ylabel(\"Level\")\nax.legend()\nbuf = io.BytesIO()\nfig.savefig(buf, format=\"png\")\nplt.close(fig)\nprint(\"weights sum:\", sum(weights))\nprint(\"recent weighted:\", round(recent, 2))\nprint(\"average points:\", sum(x is not None for x in ma5))\nprint(\"saved in memory:\", buf.getvalue() != b\"\")\nprint(\"what you built: daily line and 5-day average\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "weighted_mean ignores the weights",
+     "code": "import io\nimport matplotlib.pyplot as plt\n\ndef moving_average(values, window):\n    out = []\n    for i in range(len(values)):\n        if i < window - 1:\n            out.append(None)\n        else:\n            out.append(round(sum(values[i - window + 1:i + 1]) / window, 2))\n    return out\n\ndef weighted_mean(values, weights):\n    return sum(values) / len(values)\n\nlevels = [10, 12, 11, 14, 13, 15, 16, 18]\nweights = [1, 1, 1, 1]\nma5 = moving_average(levels, 5)\nrecent = weighted_mean(levels[-4:], weights)\nfig, ax = plt.subplots()\nax.plot(levels, label=\"daily\")\nax.plot(ma5, label=\"5-day average\")\nax.set_title(\"Levels and average\")\nax.set_xlabel(\"Day\")\nax.set_ylabel(\"Level\")\nax.legend()\nbuf = io.BytesIO()\nfig.savefig(buf, format=\"png\")\nplt.close(fig)\nprint(\"weights sum:\", sum(weights))\nprint(\"recent weighted:\", round(recent, 2))\nprint(\"average points:\", sum(x is not None for x in ma5))\nprint(\"saved in memory:\", buf.getvalue() != b\"\")\nprint(\"what you built: daily line and 5-day average\")"
+    }
+   ]
+  },
+  "18": {
+   "cases": [
+    {
+     "set": {
+      "values": [
+       0,
+       10,
+       25,
+       40,
+       60,
+       90,
+       100
+      ]
+     },
+     "label": "values starting at zero",
+     "expect": "changes: [10, 15, 15, 20, 30, 10]\npercents: ['no baseline', 150.0, 60.0, 50.0, 50.0, 11.1]\nlast: 250\nbefore: 75\nchange: 175\nwhat you built: changes and percent report\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "values = [0, 5, 12, 18, 20, 31, 35]\nchanges = []\npercents = []\nfor i in range(1, len(values)):\n    prev = values[i - 1]\n    diff = values[i] - prev\n    changes.append(diff)\n    if prev == 0:\n        percents.append(\"no baseline\")\n    else:\n        percents.append(round(diff / prev * 100, 1))\nlast = sum(values[-3:])\nbefore = sum(values[-6:-3])\nprint(\"changes:\", changes)\nprint(\"percents:\", percents)\nprint(\"last:\", last)\nprint(\"before:\", before)\nprint(\"change:\", last - before)\nprint(\"what you built: changes and percent report\")"
+    },
+    {
+     "name": "comprehension alternative",
+     "code": "values = [0, 5, 12, 18, 20, 31, 35]\nchanges = [values[i] - values[i - 1] for i in range(1, len(values))]\npercents = [\n    \"no baseline\" if values[i - 1] == 0 else round(changes[i - 1] / values[i - 1] * 100, 1)\n    for i in range(1, len(values))\n]\nlast = sum(values[len(values) - 3:])\nbefore = sum(values[len(values) - 6:len(values) - 3])\nprint(\"changes:\", changes)\nprint(\"percents:\", percents)\nprint(\"last:\", last)\nprint(\"before:\", before)\nprint(\"change:\", last - before)\nprint(\"what you built: changes and percent report\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "treats zero baseline as zero percent",
+     "code": "values = [0, 5, 12, 18, 20, 31, 35]\nchanges = []\npercents = []\nfor i in range(1, len(values)):\n    prev = values[i - 1]\n    diff = values[i] - prev\n    changes.append(diff)\n    if prev == 0:\n        percents.append(\"no baseline\")\n    else:\n        percents.append(round(diff / values[i] * 100, 1))\nlast = sum(values[-3:])\nbefore = sum(values[-6:-3])\nprint(\"changes:\", changes)\nprint(\"percents:\", percents)\nprint(\"last:\", last)\nprint(\"before:\", before)\nprint(\"change:\", last - before)\nprint(\"what you built: changes and percent report\")"
+    }
+   ]
+  },
+  "24": {
+   "cases": [
+    {
+     "set": {
+      "values": [
+       2,
+       4,
+       6,
+       8,
+       10,
+       12,
+       14,
+       16
+      ]
+     },
+     "label": "values = [2, 4, 6, 8, 10, 12, 14, 16]",
+     "expect": "last baseline pairs: 7 [(12, 14), (14, 16)]\navg baseline pairs: 5 [(10.0, 14), (12.0, 16)]\nleaks: False\nwhat you built: two leak-free baselines\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "def baseline_average(values, window):\n    out = []\n    for i in range(len(values)):\n        if i < window:\n            out.append(None)\n        else:\n            out.append(round(sum(values[i - window:i]) / window, 2))\n    return out\n\nvalues = [5, 7, 6, 8, 9, 11, 10, 12]\nlast = [None] + values[:-1]\navg = baseline_average(values, 3)\npairs_last = [(f, a) for f, a in zip(last, values) if f is not None]\npairs_avg = [(f, a) for f, a in zip(avg, values) if f is not None]\nprint(\"last baseline pairs:\", len(pairs_last), pairs_last[-2:])\nprint(\"avg baseline pairs:\", len(pairs_avg), pairs_avg[-2:])\nprint(\"leaks:\", False)\nprint(\"what you built: two leak-free baselines\")"
+    },
+    {
+     "name": "append alternative",
+     "code": "def baseline_average(values, window):\n    out = [None] * len(values)\n    for i in range(window, len(values)):\n        out[i] = round(sum(values[i - window:i]) / window, 2)\n    return out\n\nvalues = [5, 7, 6, 8, 9, 11, 10, 12]\nlast = [None] + values[:-1]\navg = baseline_average(values, 3)\npairs_last = []\npairs_avg = []\nfor f, a in zip(last, values):\n    if f is not None:\n        pairs_last.append((f, a))\nfor f, a in zip(avg, values):\n    if f is not None:\n        pairs_avg.append((f, a))\nprint(\"last baseline pairs:\", len(pairs_last), pairs_last[-2:])\nprint(\"avg baseline pairs:\", len(pairs_avg), pairs_avg[-2:])\nprint(\"leaks:\", False)\nprint(\"what you built: two leak-free baselines\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "uses the current value as its own forecast",
+     "code": "def baseline_average(values, window):\n    out = []\n    for i in range(len(values)):\n        if i < window:\n            out.append(None)\n        else:\n            out.append(round(sum(values[i - window + 1:i + 1]) / window, 2))\n    return out\n\nvalues = [5, 7, 6, 8, 9, 11, 10, 12]\nlast = [None] + values[:-1]\navg = baseline_average(values, 3)\npairs_last = [(f, a) for f, a in zip(last, values) if f is not None]\npairs_avg = [(f, a) for f, a in zip(avg, values) if f is not None]\nprint(\"last baseline pairs:\", len(pairs_last), pairs_last[-2:])\nprint(\"avg baseline pairs:\", len(pairs_avg), pairs_avg[-2:])\nprint(\"leaks:\", False)\nprint(\"what you built: two leak-free baselines\")"
+    }
+   ]
+  },
+  "30": {
+   "cases": [
+    {
+     "set": {
+      "loads": [
+       [
+        "2027-01-05",
+        10,
+        12
+       ],
+       [
+        "2027-01-07",
+        20,
+        18
+       ],
+       [
+        "2027-01-12",
+        15,
+        10
+       ],
+       [
+        "2027-01-14",
+        25,
+        22
+       ]
+      ]
+     },
+     "label": "four rows across two weeks",
+     "expect": "totals:\n2027-01-week 1 30\n2027-01-week 2 40\nmae: 3.0\nwhat you built: weekly totals and MAE\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "def week_label(date):\n    return date[:8] + \"week \" + str((int(date[8:10]) - 1) // 7 + 1)\n\nloads = [[\"2027-01-04\", 8, 9], [\"2027-01-06\", 12, 10], [\"2027-01-11\", 7, 9], [\"2027-01-13\", 14, 15]]\ntotals = {}\nerrors = []\nfor date, actual, predicted in loads:\n    label = week_label(date)\n    totals[label] = totals.get(label, 0) + actual\n    errors.append(abs(actual - predicted))\nprint(\"totals:\")\nfor label in sorted(totals):\n    print(label, totals[label])\nprint(\"mae:\", round(sum(errors) / len(errors), 2))\nprint(\"what you built: weekly totals and MAE\")"
+    },
+    {
+     "name": "loop alternative",
+     "code": "def week_label(date):\n    week = (int(date[8:10]) - 1) // 7 + 1\n    return f\"{date[:8]}week {week}\"\n\nloads = [[\"2027-01-04\", 8, 9], [\"2027-01-06\", 12, 10], [\"2027-01-11\", 7, 9], [\"2027-01-13\", 14, 15]]\ntotals = {}\nerrors = []\nfor row in loads:\n    label = week_label(row[0])\n    totals[label] = totals.get(label, 0) + row[1]\n    errors.append(abs(row[1] - row[2]))\nprint(\"totals:\")\nfor label in sorted(totals):\n    print(label, totals[label])\nprint(\"mae:\", round(sum(errors) / len(errors), 2))\nprint(\"what you built: weekly totals and MAE\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "groups by full date instead of week",
+     "code": "def week_label(date):\n    return date[:8] + date[8:10]\n\nloads = [[\"2027-01-04\", 8, 9], [\"2027-01-06\", 12, 10], [\"2027-01-11\", 7, 9], [\"2027-01-13\", 14, 15]]\ntotals = {}\nerrors = []\nfor date, actual, predicted in loads:\n    label = week_label(date)\n    totals[label] = totals.get(label, 0) + actual\n    errors.append(abs(actual - predicted))\nprint(\"totals:\")\nfor label in sorted(totals):\n    print(label, totals[label])\nprint(\"mae:\", round(sum(errors) / len(errors), 2))\nprint(\"what you built: weekly totals and MAE\")"
+    }
+   ]
+  },
+  "36": {
+   "cases": [
+    {
+     "set": {
+      "gains": [
+       [
+        "2027-01-05",
+        2
+       ],
+       [
+        "2027-01-07",
+        4
+       ],
+       [
+        "2027-01-12",
+        6
+       ],
+       [
+        "2027-01-14",
+        8
+       ],
+       [
+        "2027-01-19",
+        10
+       ],
+       [
+        "2027-01-21",
+        12
+       ]
+      ]
+     },
+     "label": "six rows across three weeks",
+     "expect": "totals:\n2027-01-week 1 6\n2027-01-week 2 14\n2027-01-week 3 22\nma3: [None, None, 4.0, 6.0, 8.0, 10.0]\nmissing: 2\nwhat you built: weekly totals and 3-day average\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "def week_label(date):\n    return date[:8] + \"week \" + str((int(date[8:10]) - 1) // 7 + 1)\n\ndef moving_average(values, window):\n    out = []\n    for i in range(len(values)):\n        if i < window - 1:\n            out.append(None)\n        else:\n            out.append(round(sum(values[i - window + 1:i + 1]) / window, 2))\n    return out\n\ngains = [[\"2027-01-04\", 3], [\"2027-01-06\", 5], [\"2027-01-11\", 4], [\"2027-01-13\", 7], [\"2027-01-18\", 6], [\"2027-01-20\", 9]]\ntotals = {}\nfor date, value in gains:\n    label = week_label(date)\n    totals[label] = totals.get(label, 0) + value\nvalues = [value for _, value in gains]\nma3 = moving_average(values, 3)\nprint(\"totals:\")\nfor label in sorted(totals):\n    print(label, totals[label])\nprint(\"ma3:\", ma3)\nprint(\"missing:\", ma3.count(None))\nprint(\"what you built: weekly totals and 3-day average\")"
+    },
+    {
+     "name": "append alternative",
+     "code": "def week_label(date):\n    week = (int(date[8:10]) - 1) // 7 + 1\n    return date[:8] + \"week \" + str(week)\n\ndef moving_average(values, window):\n    out = [None] * len(values)\n    for i in range(window - 1, len(values)):\n        out[i] = round(sum(values[i - window + 1:i + 1]) / window, 2)\n    return out\n\ngains = [[\"2027-01-04\", 3], [\"2027-01-06\", 5], [\"2027-01-11\", 4], [\"2027-01-13\", 7], [\"2027-01-18\", 6], [\"2027-01-20\", 9]]\ntotals = {}\nvalues = []\nfor row in gains:\n    label = week_label(row[0])\n    totals[label] = totals.get(label, 0) + row[1]\n    values.append(row[1])\nma3 = moving_average(values, 3)\nprint(\"totals:\")\nfor label in sorted(totals):\n    print(label, totals[label])\nprint(\"ma3:\", ma3)\nprint(\"missing:\", ma3.count(None))\nprint(\"what you built: weekly totals and 3-day average\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "starts the moving average without warmup",
+     "code": "def week_label(date):\n    return date[:8] + \"week \" + str((int(date[8:10]) - 1) // 7 + 1)\n\ndef moving_average(values, window):\n    out = []\n    for i in range(len(values)):\n        if i < window - 1:\n            out.append(None)\n        else:\n            out.append(round(sum(values[i - window + 1:i]) / (window - 1), 2))\n    return out\n\ngains = [[\"2027-01-04\", 3], [\"2027-01-06\", 5], [\"2027-01-11\", 4], [\"2027-01-13\", 7], [\"2027-01-18\", 6], [\"2027-01-20\", 9]]\ntotals = {}\nfor date, value in gains:\n    label = week_label(date)\n    totals[label] = totals.get(label, 0) + value\nvalues = [value for _, value in gains]\nma3 = moving_average(values, 3)\nprint(\"totals:\")\nfor label in sorted(totals):\n    print(label, totals[label])\nprint(\"ma3:\", ma3)\nprint(\"missing:\", ma3.count(None))\nprint(\"what you built: weekly totals and 3-day average\")"
+    }
+   ]
+  },
+  "40": {
+   "cases": [
+    {
+     "set": {
+      "counts": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     "label": "counts = 1 to 12",
+     "expect": "days: 12\nma7 missing: 6 last: 9.0\nlast forecast: 11\navg forecast: 8.0\nactual: 12\nlast mae: 1.0\navg mae: 4.0\nchart lines: 3\nsaved in memory: True\nwhat you built: moving averages with two forecasts\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import io\nimport matplotlib.pyplot as plt\n\ndef moving_average(values, window):\n    out = []\n    for i in range(len(values)):\n        if i < window - 1:\n            out.append(None)\n        else:\n            out.append(round(sum(values[i - window + 1:i + 1]) / window, 2))\n    return out\n\ndef baseline_average(values, window):\n    out = []\n    for i in range(len(values)):\n        if i < window:\n            out.append(None)\n        else:\n            out.append(round(sum(values[i - window:i]) / window, 2))\n    return out\n\ndef mae_last(actual, forecast, n):\n    pairs = [(f, a) for f, a in zip(forecast, actual) if f is not None]\n    tail = pairs[-n:]\n    return round(sum(abs(f - a) for f, a in tail) / len(tail), 2)\n\ncounts = [5, 7, 6, 8, 9, 7, 10, 11, 9, 12, 14, 13]\nma7 = moving_average(counts, 7)\nma3 = moving_average(counts, 3)\nlast_f = [None] + counts[:-1]\navg_f = baseline_average(counts, 7)\nfig, ax = plt.subplots()\nax.plot(counts, label=\"daily\")\nax.plot(ma3, label=\"3-day average\")\nax.plot(ma7, label=\"7-day average\")\nax.set_title(\"Daily counts and averages\")\nax.legend()\nbuf = io.BytesIO()\nfig.savefig(buf, format=\"png\")\nplt.close(fig)\nprint(\"days:\", len(counts))\nprint(\"ma7 missing:\", ma7.count(None), \"last:\", ma7[-1])\nprint(\"last forecast:\", last_f[-1])\nprint(\"avg forecast:\", avg_f[-1])\nprint(\"actual:\", counts[-1])\nprint(\"last mae:\", mae_last(counts, last_f, 4))\nprint(\"avg mae:\", mae_last(counts, avg_f, 4))\nprint(\"chart lines:\", 3)\nprint(\"saved in memory:\", buf.getvalue() != b\"\")\nprint(\"what you built: moving averages with two forecasts\")"
+    },
+    {
+     "name": "prefix-sum alternative",
+     "code": "import io\nimport matplotlib.pyplot as plt\n\ndef moving_average(values, window):\n    out = [None] * len(values)\n    for i in range(window - 1, len(values)):\n        out[i] = round(sum(values[i - window + 1:i + 1]) / window, 2)\n    return out\n\ndef baseline_average(values, window):\n    out = [None] * len(values)\n    for i in range(window, len(values)):\n        out[i] = round(sum(values[i - window:i]) / window, 2)\n    return out\n\ndef mae_last(actual, forecast, n):\n    pairs = []\n    for f, a in zip(forecast, actual):\n        if f is not None:\n            pairs.append((f, a))\n    tail = pairs[-n:]\n    total = 0\n    for f, a in tail:\n        total += abs(f - a)\n    return round(total / len(tail), 2)\n\ncounts = [5, 7, 6, 8, 9, 7, 10, 11, 9, 12, 14, 13]\nma7 = moving_average(counts, 7)\nma3 = moving_average(counts, 3)\nlast_f = [None] + counts[:-1]\navg_f = baseline_average(counts, 7)\nfig, ax = plt.subplots()\nax.plot(counts, label=\"daily\")\nax.plot(ma3, label=\"3-day average\")\nax.plot(ma7, label=\"7-day average\")\nax.set_title(\"Daily counts and averages\")\nax.legend()\nbuf = io.BytesIO()\nfig.savefig(buf, format=\"png\")\nplt.close(fig)\nprint(\"days:\", len(counts))\nprint(\"ma7 missing:\", ma7.count(None), \"last:\", ma7[-1])\nprint(\"last forecast:\", last_f[-1])\nprint(\"avg forecast:\", avg_f[-1])\nprint(\"actual:\", counts[-1])\nprint(\"last mae:\", mae_last(counts, last_f, 4))\nprint(\"avg mae:\", mae_last(counts, avg_f, 4))\nprint(\"chart lines:\", 3)\nprint(\"saved in memory:\", buf.getvalue() != b\"\")\nprint(\"what you built: moving averages with two forecasts\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "forgets the absolute value in MAE",
+     "code": "import io\nimport matplotlib.pyplot as plt\n\ndef moving_average(values, window):\n    out = []\n    for i in range(len(values)):\n        if i < window - 1:\n            out.append(None)\n        else:\n            out.append(round(sum(values[i - window + 1:i + 1]) / window, 2))\n    return out\n\ndef baseline_average(values, window):\n    out = []\n    for i in range(len(values)):\n        if i < window:\n            out.append(None)\n        else:\n            out.append(round(sum(values[i - window:i]) / window, 2))\n    return out\n\ndef mae_last(actual, forecast, n):\n    pairs = [(f, a) for f, a in zip(forecast, actual) if f is not None]\n    tail = pairs[-n:]\n    return round(sum(f - a for f, a in tail) / len(tail), 2)\n\ncounts = [5, 7, 6, 8, 9, 7, 10, 11, 9, 12, 14, 13]\nma7 = moving_average(counts, 7)\nma3 = moving_average(counts, 3)\nlast_f = [None] + counts[:-1]\navg_f = baseline_average(counts, 7)\nfig, ax = plt.subplots()\nax.plot(counts, label=\"daily\")\nax.plot(ma3, label=\"3-day average\")\nax.plot(ma7, label=\"7-day average\")\nax.set_title(\"Daily counts and averages\")\nax.legend()\nbuf = io.BytesIO()\nfig.savefig(buf, format=\"png\")\nplt.close(fig)\nprint(\"days:\", len(counts))\nprint(\"ma7 missing:\", ma7.count(None), \"last:\", ma7[-1])\nprint(\"last forecast:\", last_f[-1])\nprint(\"avg forecast:\", avg_f[-1])\nprint(\"actual:\", counts[-1])\nprint(\"last mae:\", mae_last(counts, last_f, 4))\nprint(\"avg mae:\", mae_last(counts, avg_f, 4))\nprint(\"chart lines:\", 3)\nprint(\"saved in memory:\", buf.getvalue() != b\"\")\nprint(\"what you built: moving averages with two forecasts\")"
+    }
+   ]
+  }
+ }
+}

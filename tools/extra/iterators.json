@@ -1,0 +1,297 @@
+{
+ "unit": "iterators",
+ "module": "iterators",
+ "items": {
+  "4": {
+   "skip": "Fixed identity check: the printed true/false never depends on another input, and no variable or function is named that can be called with new data."
+  },
+  "6": {
+   "cases": [
+    {
+     "set": {
+      "tide": [
+       "red",
+       "green",
+       "blue"
+      ]
+     },
+     "expect": "",
+     "has": [
+      "red",
+      "green",
+      "blue"
+     ],
+     "lacks": [
+      "ash",
+      "elm",
+      "oak"
+     ],
+     "label": "tide = red, green, blue"
+    },
+    {
+     "set": {
+      "tide": [
+       "north",
+       "south",
+       "east"
+      ]
+     },
+     "expect": "",
+     "has": [
+      "north",
+      "south",
+      "east"
+     ],
+     "lacks": [
+      "red",
+      "green",
+      "blue"
+     ],
+     "label": "tide = north, south, east"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "tide = [\"ash\", \"elm\", \"oak\"]\nit = iter(tide)\nprint(\"first:\", next(it))\nwave = []\nwhile True:\n    try:\n        wave.append(next(it))\n    except StopIteration:\n        break\nprint(\"wave:\", wave)\nprint(\"left:\", list(it))\n"
+    },
+    {
+     "name": "alternative while flag and +=",
+     "code": "tide = [\"sun\", \"moon\", \"star\"]\nit = iter(tide)\nprint(\"first value is\", next(it))\nwave = []\nrunning = True\nwhile running:\n    try:\n        wave += [next(it)]\n    except StopIteration:\n        running = False\nprint(\"rest of the words:\", wave)\nprint(\"empty now:\", list(it))\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "hardcoded output ignores tide",
+     "code": "tide = [\"ash\", \"elm\", \"oak\"]\nit = iter(tide)\nprint(\"first:\", \"ash\")\nwave = [\"elm\", \"oak\"]\nprint(\"wave:\", wave)\nprint(\"left:\", [])\npad = 0\nwhile pad < 1:\n    try:\n        next(it)\n        pad += 1\n    except StopIteration:\n        break\n"
+    }
+   ]
+  },
+  "10": {
+   "cases": [
+    {
+     "set": {
+      "items": [
+       "lamp",
+       "desk",
+       "chair"
+      ]
+     },
+     "expect": "",
+     "has": [
+      "lamp",
+      "desk",
+      "chair"
+     ],
+     "lacks": [
+      "pen",
+      "book",
+      "pad"
+     ],
+     "label": "items = lamp, desk, chair"
+    },
+    {
+     "set": {
+      "items": [
+       "river",
+       "stone",
+       "cloud",
+       "field"
+      ]
+     },
+     "expect": "",
+     "has": [
+      "river",
+      "stone",
+      "cloud",
+      "field"
+     ],
+     "lacks": [
+      "lamp",
+      "desk",
+      "chair"
+     ],
+     "label": "items = river, stone, cloud, field"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "items = [\"pen\", \"book\", \"pad\"]\nit = enumerate(items, start=1)\nprint(\"first:\", next(it))\nfor pos, word in it:\n    print(pos, word)\nprint(\"items:\", items)\n"
+    },
+    {
+     "name": "alternative while loop",
+     "code": "items = [\"red\", \"blue\", \"green\"]\nit = enumerate(items, start=4)\nprint(\"pair\", next(it))\nwhile True:\n    try:\n        pos, word = next(it)\n    except StopIteration:\n        break\n    print(\"row\", pos, word)\nprint(\"a short sentence about my own list\")\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "prints fixed words instead of items",
+     "code": "items = [\"pen\", \"book\", \"pad\"]\nit = enumerate(items)\nprint(next(it))\nprint(\"pen book pad\")\n"
+    }
+   ]
+  },
+  "12": {
+   "cases": [
+    {
+     "call": "print(list(CountUp(3)))",
+     "expect": "[1, 2, 3]\n",
+     "label": "CountUp(3)"
+    },
+    {
+     "call": "print(list(CountUp(5)))",
+     "expect": "[1, 2, 3, 4, 5]\n",
+     "label": "CountUp(5)"
+    },
+    {
+     "call": "print(list(StepRange(0, 9, 3)))",
+     "expect": "[0, 3, 6]\n",
+     "label": "StepRange(0, 9, 3)"
+    },
+    {
+     "call": "print(list(StepRange(2, 10, 2)))",
+     "expect": "[2, 4, 6, 8]\n",
+     "label": "StepRange(2, 10, 2)"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "class CountUp:\n    def __init__(self, limit):\n        self.limit = limit\n        self.current = 0\n    def __iter__(self):\n        return self\n    def __next__(self):\n        if self.current >= self.limit:\n            raise StopIteration\n        self.current += 1\n        return self.current\n\nclass StepRange:\n    def __init__(self, start, stop, step):\n        self.current = start\n        self.stop = stop\n        self.step = step\n    def __iter__(self):\n        return self\n    def __next__(self):\n        if self.current >= self.stop:\n            raise StopIteration\n        value = self.current\n        self.current += self.step\n        return value\n\nprint(\"count up:\", list(CountUp(3)))\nprint(\"step range:\", list(StepRange(0, 9, 3)))\npairs = zip([\"red\", \"blue\"], [10, 20])\nprint(\"first pair:\", next(pairs))\nfor pair in pairs:\n    print(\"next pair:\", pair)\n"
+    },
+    {
+     "name": "alternative index classes",
+     "code": "class CountUp:\n    def __init__(self, limit):\n        self.values = list(range(1, limit + 1))\n        self.index = 0\n    def __iter__(self):\n        return self\n    def __next__(self):\n        if self.index >= len(self.values):\n            raise StopIteration\n        value = self.values[self.index]\n        self.index += 1\n        return value\n\nclass StepRange:\n    def __init__(self, start, stop, step):\n        self.values = list(range(start, stop, step))\n        self.index = 0\n    def __iter__(self):\n        return self\n    def __next__(self):\n        if self.index >= len(self.values):\n            raise StopIteration\n        value = self.values[self.index]\n        self.index += 1\n        return value\n\nprint(\"lazy numbers:\", list(CountUp(4)))\nprint(\"lazy steps:\", list(StepRange(1, 7, 2)))\nz = zip([\"north\", \"south\", \"east\"], [1, 2, 3])\nprint(\"first zip:\", next(z))\nwhile True:\n    try:\n        print(\"and:\", next(z))\n    except StopIteration:\n        break\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "CountUp starts at zero",
+     "code": "class CountUp:\n    def __init__(self, limit):\n        self.limit = limit\n        self.current = 0\n    def __iter__(self):\n        return self\n    def __next__(self):\n        if self.current >= self.limit:\n            raise StopIteration\n        value = self.current\n        self.current += 1\n        return value\n\nclass StepRange:\n    def __init__(self, start, stop, step):\n        self.current = start\n        self.stop = stop\n        self.step = step\n    def __iter__(self):\n        return self\n    def __next__(self):\n        if self.current >= self.stop:\n            raise StopIteration\n        value = self.current\n        self.current += self.step\n        return value\n\nprint(\"count up:\", list(CountUp(3)))\nprint(\"step range:\", list(StepRange(0, 9, 3)))\npairs = zip([\"red\", \"blue\"], [10, 20])\nprint(\"first pair:\", next(pairs))\nfor pair in pairs:\n    print(\"next pair:\", pair)\n"
+    }
+   ]
+  },
+  "18": {
+   "skip": "hum must hold an io.StringIO object built from lines the learner writes; no named text variable or callable function/class exists to rebind or call with other lines."
+  },
+  "24": {
+   "skip": "Bugged and Fixed constructors and log storage are not fixed by the task (global log, class field or constructor argument), so a call cannot rely on one interface and still accept correct alternatives."
+  },
+  "27": {
+   "skip": "The context manager function name is chosen by the learner and no named variables exist, so there is no stable function or input to call with new values."
+  },
+  "30": {
+   "cases": [
+    {
+     "call": "print(list(Fixed(3)))",
+     "expect": "[1, 2, 3]\n",
+     "label": "Fixed(3)"
+    },
+    {
+     "call": "print(list(Fixed(1)))",
+     "expect": "[1]\n",
+     "label": "Fixed(1)"
+    },
+    {
+     "call": "b = Broken()\nprint(next(b), next(b), next(b))",
+     "expect": "1 2 3\n",
+     "label": "Broken first three values"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "class Broken:\n    def __init__(self):\n        self.n = 0\n    def __iter__(self):\n        return self\n    def __next__(self):\n        self.n += 1\n        return self.n\n\nclass Fixed:\n    def __init__(self, limit):\n        self.limit = limit\n        self.n = 0\n    def __iter__(self):\n        return self\n    def __next__(self):\n        if self.n >= self.limit:\n            raise StopIteration\n        self.n += 1\n        return self.n\n\nb = Broken()\nprint(\"three:\", next(b), next(b), next(b))\nprint(\"fixed:\", list(Fixed(4)))\nit = iter(Fixed(2))\ntry:\n    next(it)\n    next(it)\n    next(it)\nexcept StopIteration as err:\n    print(\"caught:\", type(err).__name__)\n"
+    },
+    {
+     "name": "alternative stop check before increment",
+     "code": "class Broken:\n    def __init__(self):\n        self.value = 0\n    def __iter__(self):\n        return self\n    def __next__(self):\n        self.value = self.value + 1\n        return self.value\n\nclass Fixed:\n    def __init__(self, limit):\n        self.remaining = limit\n        self.value = 0\n    def __iter__(self):\n        return self\n    def __next__(self):\n        if self.remaining <= 0:\n            raise StopIteration\n        self.remaining -= 1\n        self.value += 1\n        return self.value\n\nb = iter(Broken())\nprint(\"run:\", next(b), next(b), next(b))\nprint(\"stop at five:\", list(Fixed(5)))\nit = iter(Fixed(1))\nnext(it)\ntry:\n    next(it)\nexcept StopIteration as err:\n    print(\"error type:\", type(err).__name__.lower())\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "Fixed starts at zero",
+     "code": "class Broken:\n    def __init__(self):\n        self.n = 0\n    def __iter__(self):\n        return self\n    def __next__(self):\n        self.n += 1\n        return self.n\n\nclass Fixed:\n    def __init__(self, limit):\n        self.limit = limit\n        self.n = 0\n    def __iter__(self):\n        return self\n    def __next__(self):\n        if self.n >= self.limit:\n            raise StopIteration\n        value = self.n\n        self.n += 1\n        return value\n\nb = Broken()\nprint(\"three:\", next(b), next(b), next(b))\nprint(\"fixed:\", list(Fixed(4)))\nit = iter(Fixed(2))\ntry:\n    next(it)\n    next(it)\n    next(it)\nexcept StopIteration as err:\n    print(\"caught:\", type(err).__name__)\n"
+    }
+   ]
+  },
+  "36": {
+   "cases": [
+    {
+     "call": "with phase('beta'):\n    print('inside')",
+     "expect": "",
+     "has": [
+      "begin",
+      "beta",
+      "inside",
+      "end"
+     ],
+     "lacks": [
+      "alpha"
+     ],
+     "label": "phase with tag beta"
+    },
+    {
+     "call": "with phase('omega'):\n    print('work')",
+     "expect": "",
+     "has": [
+      "begin",
+      "omega",
+      "work",
+      "end"
+     ],
+     "lacks": [
+      "beta"
+     ],
+     "label": "phase with tag omega"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import csv\nimport io\nfrom contextlib import contextmanager\n\n@contextmanager\ndef phase(tag):\n    print(\"begin\", tag)\n    yield tag\n    print(\"end\", tag)\n\nrows = []\ntotal = 0\nwith phase(\"alpha\"):\n    raw = \"part,qty\\nbolt,2\\nnut,3\\nwasher,4\\n\"\n    reader = csv.DictReader(io.StringIO(raw))\n    first = next(reader)\n    rows.append(first)\n    print(\"first:\", first[\"part\"], first[\"qty\"])\n    for pos, row in enumerate(reader, start=2):\n        print(pos, row[\"part\"], row[\"qty\"])\n        rows.append(row)\n    total = sum(int(r[\"qty\"]) for r in rows)\nprint(\"rows:\", len(rows), \"total:\", total)\n"
+    },
+    {
+     "name": "alternative accumulate while reading",
+     "code": "import csv\nimport io\nfrom contextlib import contextmanager\n\n@contextmanager\ndef phase(tag):\n    print(\"begin: \" + tag)\n    yield\n    print(\"end: \" + tag)\n\nwith phase(\"load\"):\n    text = \"part,qty\\npen,5\\nbook,1\\nbag,2\\n\"\n    reader = csv.DictReader(io.StringIO(text))\n    row = next(reader)\n    print(row[\"part\"], \"has\", row[\"qty\"])\n    total = int(row[\"qty\"])\n    count = 1\n    for pos, row in enumerate(reader, 2):\n        print(\"at\", pos, row[\"part\"], row[\"qty\"])\n        total += int(row[\"qty\"])\n        count += 1\nprint(\"count:\", count, \"total:\", total)\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "phase ignores its tag argument",
+     "code": "import csv\nimport io\nfrom contextlib import contextmanager\n\n@contextmanager\ndef phase(tag):\n    print(\"begin alpha\")\n    yield tag\n    print(\"end alpha\")\n\nrows = []\nwith phase(\"alpha\"):\n    raw = \"part,qty\\nbolt,2\\nnut,3\\nwasher,4\\n\"\n    reader = csv.DictReader(io.StringIO(raw))\n    first = next(reader)\n    print(\"first:\", first[\"part\"], first[\"qty\"])\n    rows.append(first)\n    for pos, row in enumerate(reader, start=2):\n        print(pos, row[\"part\"], row[\"qty\"])\n        rows.append(row)\nprint(\"rows:\", len(rows), \"total:\", sum(int(r[\"qty\"]) for r in rows))\n"
+    }
+   ]
+  },
+  "40": {
+   "cases": [
+    {
+     "call": "print(list(CountUp(3)))",
+     "expect": "[1, 2, 3]\n",
+     "label": "CountUp(3) in the exit program"
+    },
+    {
+     "call": "print(list(CountUp(5)))",
+     "expect": "[1, 2, 3, 4, 5]\n",
+     "label": "CountUp(5) in the exit program"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import csv\nimport io\nimport time\nfrom contextlib import contextmanager\nimport matplotlib\nmatplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\n\nclass CountUp:\n    def __init__(self, limit):\n        self.limit = limit\n        self.current = 0\n    def __iter__(self):\n        return self\n    def __next__(self):\n        if self.current >= self.limit:\n            raise StopIteration\n        self.current += 1\n        return self.current\n\nclass Timer:\n    def __enter__(self):\n        self.start = time.perf_counter()\n        return self\n    def __exit__(self, exc_type, exc, tb):\n        self.span = time.perf_counter() - self.start\n        return False\n\n@contextmanager\ndef section(name):\n    print(\"begin\", name)\n    yield name\n    print(\"end\", name)\n\n@contextmanager\ndef restore(data, key, old):\n    data[key] = old\n    try:\n        yield data\n    finally:\n        data[key] = old\n\nlog = []\nwith section(\"work\"):\n    with Timer() as timer:\n        log.append(\"timer done\")\ndata = {\"mode\": \"old\"}\nwith restore(data, \"mode\", \"old\") as d:\n    d[\"mode\"] = \"new\"\nprint(\"restored:\", data[\"mode\"])\nitems = [\"tea\", \"jam\", \"soap\"]\nit = iter(items)\nprint(\"first:\", next(it))\nprint(\"pairs:\", list(enumerate(items, start=1)))\nz = zip(items, [3, 5, 2])\nprint(\"zip:\", next(z), list(z))\nreader = csv.DictReader(io.StringIO(\"item,value\\ntea,3\\njam,5\\nsoap,2\\n\"))\nrows = list(reader)\nsummary = {\"rows\": len(rows), \"total\": sum(int(r[\"value\"]) for r in rows), \"top\": max(rows, key=lambda r: int(r[\"value\"]))[\"item\"]}\nprint(\"summary:\", summary)\nfig, ax = plt.subplots()\nax.bar([r[\"item\"] for r in rows], [int(r[\"value\"]) for r in rows])\nbuf = io.BytesIO()\nfig.savefig(buf, format=\"png\")\nplt.close(fig)\nprint(\"saved:\", len(buf.getvalue()) > 0)\nprint(\"context words: begin end timer done\")\nprint(\"counter:\", list(CountUp(3)))\nprint(\"log:\", log)\n"
+    },
+    {
+     "name": "alternative class count up with range list",
+     "code": "import csv\nimport io\nimport time\nfrom contextlib import contextmanager\nimport matplotlib\nmatplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\n\nclass CountUp:\n    def __init__(self, limit):\n        self.values = list(range(1, limit + 1))\n        self.at = 0\n    def __iter__(self):\n        return self\n    def __next__(self):\n        if self.at == len(self.values):\n            raise StopIteration\n        value = self.values[self.at]\n        self.at += 1\n        return value\n\nclass Timer:\n    def __enter__(self):\n        self.start = time.perf_counter()\n        return self\n    def __exit__(self, exc_type, exc, tb):\n        return False\n\n@contextmanager\ndef section(name):\n    print(\"open\", name)\n    yield\n    print(\"close\", name)\n\n@contextmanager\ndef restore(data, key, value):\n    old = data[key]\n    data[key] = value\n    try:\n        yield\n    finally:\n        data[key] = old\n\nlog = []\nwith section(\"main\"):\n    log.append(\"timer word\")\n    data = {\"state\": \"old\"}\n    with restore(data, \"state\", \"new\"):\n        assert data[\"state\"] == \"new\"\n    print(\"state back:\", data[\"state\"])\nitems = [\"pen\", \"book\"]\nit = iter(items)\nprint(next(it))\nprint(list(enumerate(items, 1)))\nz = zip(items, [2, 4])\nprint(next(z))\nprint(list(z))\nrows = list(csv.DictReader(io.StringIO(\"item,value\\npen,2\\nbook,4\\n\")))\nsummary = {\"rows\": len(rows), \"total\": 6, \"top\": \"book\"}\nprint(summary)\nfig, ax = plt.subplots()\nax.bar([\"pen\", \"book\"], [2, 4])\nbuf = io.BytesIO()\nfig.savefig(buf, format=\"png\")\nplt.close(fig)\nprint(\"saved\", bool(buf.getvalue()))\nprint(\"words\", \"begin\", \"end\")\nprint(list(CountUp(4)))\nprint(log)\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "CountUp yields from zero",
+     "code": "import csv\nimport io\nimport time\nfrom contextlib import contextmanager\nimport matplotlib\nmatplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\n\nclass CountUp:\n    def __init__(self, limit):\n        self.limit = limit\n        self.current = 0\n    def __iter__(self):\n        return self\n    def __next__(self):\n        if self.current >= self.limit:\n            raise StopIteration\n        value = self.current\n        self.current += 1\n        return value\n\nclass Timer:\n    def __enter__(self):\n        self.start = time.perf_counter()\n        return self\n    def __exit__(self, exc_type, exc, tb):\n        self.span = time.perf_counter() - self.start\n        return False\n\n@contextmanager\ndef section(name):\n    print(\"begin\", name)\n    yield name\n    print(\"end\", name)\n\n@contextmanager\ndef restore(data, key, old):\n    data[key] = old\n    try:\n        yield data\n    finally:\n        data[key] = old\n\nlog = []\nwith section(\"work\"):\n    with Timer() as timer:\n        log.append(\"timer done\")\ndata = {\"mode\": \"old\"}\nwith restore(data, \"mode\", \"old\") as d:\n    d[\"mode\"] = \"new\"\nprint(\"restored:\", data[\"mode\"])\nitems = [\"tea\", \"jam\", \"soap\"]\nit = iter(items)\nprint(\"first:\", next(it))\nprint(\"pairs:\", list(enumerate(items, start=1)))\nz = zip(items, [3, 5, 2])\nprint(\"zip:\", next(z), list(z))\nreader = csv.DictReader(io.StringIO(\"item,value\\ntea,3\\njam,5\\nsoap,2\\n\"))\nrows = list(reader)\nsummary = {\"rows\": len(rows), \"total\": sum(int(r[\"value\"]) for r in rows), \"top\": max(rows, key=lambda r: int(r[\"value\"]))[\"item\"]}\nprint(\"summary:\", summary)\nfig, ax = plt.subplots()\nax.bar([r[\"item\"] for r in rows], [int(r[\"value\"]) for r in rows])\nbuf = io.BytesIO()\nfig.savefig(buf, format=\"png\")\nplt.close(fig)\nprint(\"saved:\", len(buf.getvalue()) > 0)\nprint(\"context words: begin end timer done\")\nprint(\"counter:\", list(CountUp(3)))\nprint(\"log:\", log)\n"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,225 @@
+{
+ "unit": "simulate",
+ "module": "simulate",
+ "items": {
+  "1": {
+   "skip": "No named variable or callable function/class in the task; the learner picks a seed literal, so set/call cannot safely change the input."
+  },
+  "6": {
+   "skip": "The task names no seed variable and defines no function/class call; a correct answer can inline the seed literal, so hidden inputs cannot rebind it safely."
+  },
+  "12": {
+   "cases": [
+    {
+     "set": {
+      "cards": [
+       "oak",
+       "elm",
+       "ash",
+       "yew"
+      ]
+     },
+     "label": "cards = [oak, elm, ash, yew]",
+     "expect": "counts: {1: 36, 2: 30, 3: 28, 4: 39, 5: 38, 6: 29}\nmost common roll: 4\nways for 7: 6\nsame shuffle: True\nwhat you built: dice counts and shuffled cards\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import random\n\nseed = 7\nrolls = 200\nrng = random.Random(seed)\ncounts = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0}\nfor _ in range(rolls):\n    counts[rng.randint(1, 6)] += 1\nways = {}\nfor a in range(1, 7):\n    for b in range(1, 7):\n        ways[a + b] = ways.get(a + b, 0) + 1\ncards = [\"kale\", \"leek\", \"mint\", \"beet\", \"fennel\"]\nfirst = list(cards)\nsecond = list(cards)\nrandom.Random(seed).shuffle(first)\nrandom.Random(seed).shuffle(second)\nprint(\"counts:\", counts)\nprint(\"most common roll:\", max(counts, key=counts.get))\nprint(\"ways for 7:\", ways[7])\nprint(\"same shuffle:\", first == second)\nprint(\"what you built: dice counts and shuffled cards\")"
+    },
+    {
+     "name": "double-loop alternative",
+     "code": "import random\n\nseed = 7\nrolls = 200\nrng = random.Random(seed)\ncounts = {}\nfor face in range(1, 7):\n    counts[face] = 0\nfor _ in range(rolls):\n    face = rng.randint(1, 6)\n    counts[face] = counts[face] + 1\nways = {}\nfor pair in [(a, b) for a in range(1, 7) for b in range(1, 7)]:\n    ways[sum(pair)] = ways.get(sum(pair), 0) + 1\ncards = [\"kale\", \"leek\", \"mint\", \"beet\", \"fennel\"]\nfirst = list(cards)\nsecond = list(cards)\nrandom.Random(seed).shuffle(first)\nrandom.Random(seed).shuffle(second)\nprint(\"counts:\", counts)\nprint(\"most common roll:\", max(counts, key=counts.get))\nprint(\"ways for 7:\", ways[7])\nprint(\"same shuffle:\", first == second)\nprint(\"what you built: dice counts and shuffled cards\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "does not shuffle the second copy",
+     "code": "import random\n\nseed = 7\nrolls = 200\nrng = random.Random(seed)\ncounts = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0}\nfor _ in range(rolls):\n    counts[rng.randint(1, 6)] += 1\nways = {}\nfor a in range(1, 7):\n    for b in range(1, 7):\n        ways[a + b] = ways.get(a + b, 0) + 1\ncards = [\"kale\", \"leek\", \"mint\", \"beet\", \"fennel\"]\nfirst = list(cards)\nsecond = list(cards)\nrandom.Random(seed).shuffle(first)\nprint(\"counts:\", counts)\nprint(\"most common roll:\", max(counts, key=counts.get))\nprint(\"ways for 7:\", ways[7])\nprint(\"same shuffle:\", first == second)\nprint(\"what you built: dice counts and shuffled cards\")"
+    }
+   ]
+  },
+  "14": {
+   "skip": "No named variable or callable function/class in the task; the seed and count are learner-picked literals, so hidden inputs cannot rebind them safely."
+  },
+  "18": {
+   "cases": [
+    {
+     "set": {
+      "arrivals": [
+       2,
+       0,
+       3,
+       1,
+       0,
+       2,
+       2,
+       1
+      ],
+      "chips": [
+       "red",
+       "blue",
+       "green",
+       "gold",
+       "white",
+       "black",
+       "pink",
+       "grey"
+      ]
+     },
+     "label": "fixed arrivals and chips",
+     "expect": "bins: [27, 29, 29, 30, 33, 23, 36, 32, 22, 39]\nlongest wait: 2\ndraw: ['white', 'black', 'red', 'grey', 'gold', 'red']\nwhat you built: bins, a queue and a seeded draw\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import random\n\nseed = 5\nrng = random.Random(seed)\nbins = [0] * 10\nfor _ in range(300):\n    bins[int(rng.random() * 10)] += 1\narrivals = [1, 2, 0, 3, 1, 0, 2, 1, 0, 2]\nqueue = []\nlongest = 0\nfor time, count in enumerate(arrivals):\n    for _ in range(count):\n        queue.append(time)\n    if queue:\n        waited = time - queue.pop(0)\n        longest = max(longest, waited)\nchips = [\"red\", \"blue\", \"green\", \"gold\", \"white\", \"black\", \"pink\", \"grey\", \"brown\"]\ndraw_rng = random.Random(seed)\ndraw = []\nfor _ in range(6):\n    draw.append(draw_rng.choice(chips))\nprint(\"bins:\", bins)\nprint(\"longest wait:\", longest)\nprint(\"draw:\", draw)\nprint(\"what you built: bins, a queue and a seeded draw\")"
+    },
+    {
+     "name": "prefix alternative",
+     "code": "import random\n\nseed = 5\nrng = random.Random(seed)\nbins = [0 for _ in range(10)]\nfor _ in range(300):\n    value = rng.random()\n    bins[int(value * 10)] += 1\narrivals = [1, 2, 0, 3, 1, 0, 2, 1, 0, 2]\nqueue = []\nlongest = 0\nfor time, count in enumerate(arrivals):\n    queue.extend([time] * count)\n    if queue:\n        waited = time - queue.pop(0)\n        if waited > longest:\n            longest = waited\nchips = [\"red\", \"blue\", \"green\", \"gold\", \"white\", \"black\", \"pink\", \"grey\", \"brown\"]\nseed_rng = random.Random(seed)\ndraw = []\nfor _ in range(6):\n    draw.append(seed_rng.choice(chips))\nprint(\"bins:\", bins)\nprint(\"longest wait:\", longest)\nprint(\"draw:\", draw)\nprint(\"what you built: bins, a queue and a seeded draw\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "never drains the queue in the wait loop",
+     "code": "import random\n\nseed = 5\nrng = random.Random(seed)\nbins = [0] * 10\nfor _ in range(300):\n    bins[int(rng.random() * 10)] += 1\narrivals = [1, 2, 0, 3, 1, 0, 2, 1, 0, 2]\nqueue = []\nlongest = 0\nfor time, count in enumerate(arrivals):\n    for _ in range(count):\n        queue.append(time)\n    if queue:\n        waited = time - queue.pop(0)\n        longest = min(longest, waited)\nchips = [\"red\", \"blue\", \"green\", \"gold\", \"white\", \"black\", \"pink\", \"grey\", \"brown\"]\ndraw_rng = random.Random(seed)\ndraw = []\nfor _ in range(6):\n    draw.append(draw_rng.choice(chips))\nprint(\"bins:\", bins)\nprint(\"longest wait:\", longest)\nprint(\"draw:\", draw)\nprint(\"what you built: bins, a queue and a seeded draw\")"
+    }
+   ]
+  },
+  "24": {
+   "cases": [
+    {
+     "set": {
+      "beads": [
+       2,
+       3,
+       5,
+       7,
+       11,
+       13,
+       17,
+       19,
+       23,
+       29
+      ],
+      "a": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "balls": [
+       6,
+       7,
+       8,
+       9,
+       10
+      ]
+     },
+     "label": "new beads and group lists",
+     "expect": "95% range: 8.2 18.7\nmean width smaller: True\nobserved gap: -5.0\nas big or bigger: 5\nshare: 0.01\nwhat you built: bootstrap range and label shuffle\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import random\n\nbeads = [4, 5, 6, 8, 9, 10, 12, 13, 15, 16]\nrng = random.Random(3)\nmeans = []\nfor _ in range(400):\n    sample = [rng.choice(beads) for _ in range(len(beads))]\n    means.append(sum(sample) / len(sample))\nordered = sorted(means)\nmiddle = ordered[10:390]\nprint(\"95% range:\", round(middle[0], 2), round(middle[-1], 2))\nprint(\"mean width smaller:\", (middle[-1] - middle[0]) < (max(beads) - min(beads)))\na = [2, 4, 6, 8, 10]\nballs = [3, 5, 7, 9, 11]\npool = a + balls\nlabels = [\"a\"] * 5 + [\"b\"] * 5\nobserved = sum(a) / len(a) - sum(balls) / len(balls)\nshuffle_rng = random.Random(4)\ncount = 0\nfor _ in range(500):\n    shuffle_rng.shuffle(labels)\n    group_a = [pool[i] for i in range(len(pool)) if labels[i] == \"a\"]\n    group_b = [pool[i] for i in range(len(pool)) if labels[i] == \"b\"]\n    gap = sum(group_a) / len(group_a) - sum(group_b) / len(group_b)\n    if abs(gap) >= abs(observed):\n        count += 1\nprint(\"observed gap:\", round(observed, 2))\nprint(\"as big or bigger:\", count)\nprint(\"share:\", round(count / 500, 2))\nprint(\"what you built: bootstrap range and label shuffle\")"
+    },
+    {
+     "name": "index-loop alternative",
+     "code": "import random\n\nbeads = [4, 5, 6, 8, 9, 10, 12, 13, 15, 16]\nrng = random.Random(3)\nmeans = []\nfor _ in range(400):\n    total = 0\n    for _ in range(len(beads)):\n        total += rng.choice(beads)\n    means.append(total / len(beads))\nordered = sorted(means)\nmiddle = ordered[10:390]\nprint(\"95% range:\", round(middle[0], 2), round(middle[-1], 2))\nprint(\"mean width smaller:\", (middle[-1] - middle[0]) < (max(beads) - min(beads)))\na = [2, 4, 6, 8, 10]\nballs = [3, 5, 7, 9, 11]\npool = a + balls\nlabels = [\"a\"] * 5 + [\"b\"] * 5\nobserved = sum(a) / len(a) - sum(balls) / len(balls)\nshuffle_rng = random.Random(4)\ncount = 0\nfor _ in range(500):\n    shuffle_rng.shuffle(labels)\n    group_a = []\n    group_b = []\n    for i in range(len(pool)):\n        if labels[i] == \"a\":\n            group_a.append(pool[i])\n        else:\n            group_b.append(pool[i])\n    gap = sum(group_a) / len(group_a) - sum(group_b) / len(group_b)\n    if abs(gap) >= abs(observed):\n        count += 1\nprint(\"observed gap:\", round(observed, 2))\nprint(\"as big or bigger:\", count)\nprint(\"share:\", round(count / 500, 2))\nprint(\"what you built: bootstrap range and label shuffle\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "uses the full 0 to 400 slice instead of 10 to 390",
+     "code": "import random\n\nbeads = [4, 5, 6, 8, 9, 10, 12, 13, 15, 16]\nrng = random.Random(3)\nmeans = []\nfor _ in range(400):\n    sample = [rng.choice(beads) for _ in range(len(beads))]\n    means.append(sum(sample) / len(sample))\nordered = sorted(means)\nmiddle = ordered[10:390]\nprint(\"95% range:\", round(ordered[0], 2), round(ordered[-1], 2))\nprint(\"mean width smaller:\", (middle[-1] - middle[0]) < (max(beads) - min(beads)))\na = [2, 4, 6, 8, 10]\nballs = [3, 5, 7, 9, 11]\npool = a + balls\nlabels = [\"a\"] * 5 + [\"b\"] * 5\nobserved = sum(a) / len(a) - sum(balls) / len(balls)\nshuffle_rng = random.Random(4)\ncount = 0\nfor _ in range(500):\n    shuffle_rng.shuffle(labels)\n    group_a = [pool[i] for i in range(len(pool)) if labels[i] == \"a\"]\n    group_b = [pool[i] for i in range(len(pool)) if labels[i] == \"b\"]\n    gap = sum(group_a) / len(group_a) - sum(group_b) / len(group_b)\n    if abs(gap) >= abs(observed):\n        count += 1\nprint(\"observed gap:\", round(observed, 2))\nprint(\"as big or bigger:\", count)\nprint(\"share:\", round(count / 500, 2))\nprint(\"what you built: bootstrap range and label shuffle\")"
+    }
+   ]
+  },
+  "30": {
+   "cases": [
+    {
+     "set": {
+      "arrivals": [
+       2,
+       0,
+       3,
+       1,
+       0,
+       2,
+       2,
+       1,
+       0,
+       3,
+       1,
+       2
+      ]
+     },
+     "label": "arrivals = [2, 0, 3, 1, 0, 2, 2, 1, 0, 3, 1, 2]",
+     "expect": "arrivals: [2, 0, 3, 1, 0, 2, 2, 1, 0, 3, 1, 2]\nserved: 12\nleft in queue: 5\nlongest wait: 3\nwaits: [0, 1, 0, 1, 2, 2, 1, 2, 2, 3, 3, 2]\nmean wait: 1.58\nwhat you built: a seeded one-server queue\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import random\n\nseed = 8\nrng = random.Random(seed)\narrivals = [rng.randint(0, 3) for _ in range(12)]\nqueue = []\nwaits = []\nlongest = 0\nserved = 0\nfor time, count in enumerate(arrivals):\n    for _ in range(count):\n        queue.append(time)\n    if queue:\n        started = queue.pop(0)\n        wait = time - started\n        waits.append(wait)\n        served += 1\n        if wait > longest:\n            longest = wait\nprint(\"arrivals:\", arrivals)\nprint(\"served:\", served)\nprint(\"left in queue:\", len(queue))\nprint(\"longest wait:\", longest)\nprint(\"waits:\", waits)\nprint(\"mean wait:\", round(sum(waits) / len(waits), 2) if waits else 0)\nprint(\"what you built: a seeded one-server queue\")"
+    },
+    {
+     "name": "while alternative",
+     "code": "import random\n\nseed = 8\nrng = random.Random(seed)\narrivals = list(rng.randint(0, 3) for _ in range(12))\nqueue = []\nwaits = []\nlongest = 0\nserved = 0\nfor time, count in enumerate(arrivals):\n    for _ in range(count):\n        queue.append(time)\n    if queue:\n        started = queue.pop(0)\n        wait = time - started\n        waits.append(wait)\n        served += 1\n        longest = max(longest, wait)\nprint(\"arrivals:\", arrivals)\nprint(\"served:\", served)\nprint(\"left in queue:\", len(queue))\nprint(\"longest wait:\", longest)\nprint(\"waits:\", waits)\nprint(\"mean wait:\", round(sum(waits) / len(waits), 2) if waits else 0)\nprint(\"what you built: a seeded one-server queue\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "records the arrival time instead of the wait",
+     "code": "import random\n\nseed = 8\nrng = random.Random(seed)\narrivals = [rng.randint(0, 3) for _ in range(12)]\nqueue = []\nwaits = []\nlongest = 0\nserved = 0\nfor time, count in enumerate(arrivals):\n    for _ in range(count):\n        queue.append(time)\n    if queue:\n        started = queue.pop(0)\n        wait = started\n        waits.append(wait)\n        served += 1\n        if wait > longest:\n            longest = wait\nprint(\"arrivals:\", arrivals)\nprint(\"served:\", served)\nprint(\"left in queue:\", len(queue))\nprint(\"longest wait:\", longest)\nprint(\"waits:\", waits)\nprint(\"mean wait:\", round(sum(waits) / len(waits), 2) if waits else 0)\nprint(\"what you built: a seeded one-server queue\")"
+    }
+   ]
+  },
+  "36": {
+   "cases": [
+    {
+     "set": {
+      "weeks": [
+       4,
+       6,
+       5,
+       7,
+       9,
+       8,
+       10,
+       12,
+       11,
+       13,
+       15,
+       14
+      ]
+     },
+     "label": "weeks = 4 to 15 with repeats",
+     "expect": "full range: (8.0, 11.08)\nfull width: 3.08\nfull center: 9.54\nshort range: (11.33, 13.67)\nshort width: 2.34\nshort center: 12.5\nshort wider: False\nseed repeats: True\nwhat you built: two bootstrap ranges\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import random\n\ndef bootstrap_range(values, seed, draws=400):\n    rng = random.Random(seed)\n    means = []\n    for _ in range(draws):\n        sample = [rng.choice(values) for _ in range(len(values))]\n        means.append(sum(sample) / len(sample))\n    means.sort()\n    middle = means[int(draws * 0.05):int(draws * 0.95)]\n    return round(middle[0], 2), round(middle[-1], 2)\n\nweeks = [6, 8, 7, 9, 10, 12, 11, 13, 14, 16, 15, 17]\nfull = bootstrap_range(weeks, 11)\nshort = bootstrap_range(weeks[-6:], 13)\nrepeat = bootstrap_range(weeks, 11)\nprint(\"full range:\", full)\nprint(\"full width:\", round(full[1] - full[0], 2))\nprint(\"full center:\", round((full[0] + full[1]) / 2, 2))\nprint(\"short range:\", short)\nprint(\"short width:\", round(short[1] - short[0], 2))\nprint(\"short center:\", round((short[0] + short[1]) / 2, 2))\nprint(\"short wider:\", (short[1] - short[0]) > (full[1] - full[0]))\nprint(\"seed repeats:\", full == repeat)\nprint(\"what you built: two bootstrap ranges\")"
+    },
+    {
+     "name": "sum-loop alternative",
+     "code": "import random\n\ndef bootstrap_range(values, seed, draws=400):\n    rng = random.Random(seed)\n    means = []\n    for _ in range(draws):\n        total = 0\n        for _ in range(len(values)):\n            total += rng.choice(values)\n        means.append(total / len(values))\n    means.sort()\n    middle = means[int(draws * 0.05):int(draws * 0.95)]\n    return round(middle[0], 2), round(middle[-1], 2)\n\nweeks = [6, 8, 7, 9, 10, 12, 11, 13, 14, 16, 15, 17]\nfull = bootstrap_range(weeks, 11)\nshort = bootstrap_range(weeks[-6:], 13)\nrepeat = bootstrap_range(weeks, 11)\nprint(\"full range:\", full)\nprint(\"full width:\", round(full[1] - full[0], 2))\nprint(\"full center:\", round((full[0] + full[1]) / 2, 2))\nprint(\"short range:\", short)\nprint(\"short width:\", round(short[1] - short[0], 2))\nprint(\"short center:\", round((short[0] + short[1]) / 2, 2))\nprint(\"short wider:\", (short[1] - short[0]) > (full[1] - full[0]))\nprint(\"seed repeats:\", full == repeat)\nprint(\"what you built: two bootstrap ranges\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "uses the full range instead of the middle 90 percent",
+     "code": "import random\n\ndef bootstrap_range(values, seed, draws=400):\n    rng = random.Random(seed)\n    means = []\n    for _ in range(draws):\n        sample = [rng.choice(values) for _ in range(len(values))]\n        means.append(sum(sample) / len(sample))\n    means.sort()\n    return round(means[0], 2), round(means[-1], 2)\n\nweeks = [6, 8, 7, 9, 10, 12, 11, 13, 14, 16, 15, 17]\nfull = bootstrap_range(weeks, 11)\nshort = bootstrap_range(weeks[-6:], 13)\nrepeat = bootstrap_range(weeks, 11)\nprint(\"full range:\", full)\nprint(\"full width:\", round(full[1] - full[0], 2))\nprint(\"full center:\", round((full[0] + full[1]) / 2, 2))\nprint(\"short range:\", short)\nprint(\"short width:\", round(short[1] - short[0], 2))\nprint(\"short center:\", round((short[0] + short[1]) / 2, 2))\nprint(\"short wider:\", (short[1] - short[0]) > (full[1] - full[0]))\nprint(\"seed repeats:\", full == repeat)\nprint(\"what you built: two bootstrap ranges\")"
+    }
+   ]
+  }
+ }
+}

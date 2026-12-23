@@ -1,0 +1,189 @@
+{
+ "unit": "real-data",
+ "module": "realdata",
+ "items": {
+  "7": {
+   "cases": [
+    {
+     "set": {
+      "names": [
+       "  KALE ",
+       "Leek ",
+       "  MINT"
+      ]
+     },
+     "has": [
+      "['kale', 'leek', 'mint']"
+     ],
+     "label": "mixed case and spaces cleaned",
+     "expect": ""
+    },
+    {
+     "set": {
+      "names": [
+       "  Ada",
+       "BEN ",
+       " Charlie "
+      ]
+     },
+     "has": [
+      "['ada', 'ben', 'charlie']"
+     ],
+     "label": "second name list cleaned",
+     "expect": ""
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "names = [\"  Ada \", \"BEN\", \" charlie\"]\ncleaned = [name.strip().lower() for name in names]\nprint(\"raw:\", names)\nprint(\"cleaned:\", cleaned)\nprint(\"I cleaned my three names.\")"
+    },
+    {
+     "name": "loop cleaner",
+     "code": "names = [\"  Leek\", \"KALE \", \" mint \"]\ncleaned = []\nfor name in names:\n    cleaned.append(name.strip().lower())\nprint(\"raw:\", names)\nprint(\"cleaned:\", cleaned)\nprint(\"My names are lower and tidy.\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "lowercases but keeps spaces",
+     "code": "names = [\"  Ada \", \"BEN\", \" charlie\"]\ncleaned = [name.lower() for name in names]\nprint(\"raw:\", names)\nprint(\"cleaned:\", cleaned)\nprint(\"ok \".strip())\nprint(\"I cleaned my three names.\")"
+    }
+   ]
+  },
+  "15": {
+   "cases": [
+    {
+     "call": "print(to_percent(\"40%\"))",
+     "expect": "0.4",
+     "label": "forty percent"
+    },
+    {
+     "call": "print(to_percent(\"7.5%\"))",
+     "expect": "0.075",
+     "label": "seven and a half percent"
+    },
+    {
+     "call": "print(to_percent(\"NA\"))",
+     "expect": "None",
+     "label": "missing marker"
+    },
+    {
+     "call": "print(to_percent(\"50\"))",
+     "expect": "None",
+     "label": "no percent sign"
+    },
+    {
+     "call": "print(to_percent(None))",
+     "expect": "None",
+     "label": "None input"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "def to_percent(text):\n    if text is None:\n        return None\n    cleaned = str(text).strip()\n    if not cleaned.endswith(\"%\"):\n        return None\n    try:\n        return float(cleaned[:-1]) / 100\n    except ValueError:\n        return None\nraw = [\"25%\", \"7.5%\", \"NA\", \"100%\"]\nparsed = [to_percent(text) for text in raw]\nprint(\"raw:\", raw)\nprint(\"parsed:\", parsed)\nprint(\"I parsed my percent texts.\")"
+    },
+    {
+     "name": "digit check",
+     "code": "def to_percent(text):\n    if text is None:\n        return None\n    cleaned = str(text).strip()\n    if not cleaned.endswith(\"%\"):\n        return None\n    number = cleaned[:-1]\n    if not number.replace(\".\", \"\", 1).lstrip(\"-\").isdigit():\n        return None\n    return float(number) / 100\nraw = [\"10%\", \"2.5%\", \"none\", \"50%\"]\nparsed = []\nfor text in raw:\n    parsed.append(to_percent(text))\nprint(\"raw:\", raw)\nprint(\"parsed:\", parsed)\nprint(\"My percents became decimals.\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "forgets to divide by 100",
+     "code": "def to_percent(text):\n    if text is None:\n        return None\n    cleaned = str(text).strip()\n    if not cleaned.endswith(\"%\"):\n        return None\n    try:\n        return float(cleaned[:-1])\n    except ValueError:\n        return None\nraw = [\"25%\", \"7.5%\", \"NA\", \"100%\"]\nparsed = [to_percent(text) for text in raw]\nprint(\"raw:\", raw)\nprint(\"parsed:\", parsed)\nprint(\"I parsed my percent texts.\")"
+    }
+   ]
+  },
+  "24": {
+   "cases": [
+    {
+     "call": "print(to_number(\"15%\"), to_number(\"1,200\"), to_number(\"NA\"), to_number(\"bad\"))",
+     "expect": "0.15 1200.0 None None",
+     "label": "percent, comma, missing and bad text"
+    },
+    {
+     "set": {
+      "csv_text": "team,amount\na,10\nb,20\nc,10%\nd,NA\ne,\"1,000\"\nf,5\ng,30\n"
+     },
+     "has": [
+      "broken rows: 7",
+      "broken total: 1065.1",
+      "broken average: 152.16",
+      "fixed rows: 6",
+      "fixed total: 1065.1",
+      "fixed average: 177.52",
+      "skipped: 1"
+     ],
+     "label": "new seven-row team ledger",
+     "expect": ""
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import io\nimport csv\nimport numpy as np\nimport pandas as pd\ndef to_number(text):\n    if text is None:\n        return None\n    cleaned = str(text).strip()\n    if cleaned.lower() in (\"\", \"na\", \"n/a\", \"-\", \"null\", \"bad\"):\n        return None\n    cleaned = cleaned.replace(\",\", \"\")\n    percent = cleaned.endswith(\"%\")\n    if percent:\n        cleaned = cleaned[:-1].strip()\n    try:\n        value = float(cleaned)\n    except ValueError:\n        return None\n    if percent:\n        value = value / 100\n    return value\ncsv_text = \"\"\"team,amount\nred,10\nblue,1200\ngreen,15%\ngold,NA\npink,\"2,500\"\nteal,bad\nwhite,20\n\"\"\"\nrows = list(csv.DictReader(io.StringIO(csv_text.strip())))\nbroken = []\nfixed = []\nskipped = 0\nfor row in rows:\n    value = to_number(row[\"amount\"])\n    broken.append(0 if value is None else value)\n    if value is None:\n        skipped += 1\n    else:\n        fixed.append(value)\nbroken_total = sum(broken)\nbroken_avg = round(broken_total / len(broken), 2)\nfixed_total = sum(fixed)\nfixed_avg = round(fixed_total / len(fixed), 2)\nprint(\"broken rows:\", len(broken))\nprint(\"broken total:\", broken_total)\nprint(\"broken average:\", broken_avg)\nprint(\"fixed rows:\", len(fixed))\nprint(\"fixed total:\", fixed_total)\nprint(\"fixed average:\", fixed_avg)\nprint(\"skipped:\", skipped)\nprint(pd.DataFrame([{\"method\": \"broken\", \"rows\": len(broken), \"total\": broken_total, \"average\": broken_avg}, {\"method\": \"fixed\", \"rows\": len(fixed), \"total\": fixed_total, \"average\": fixed_avg}]).to_string(index=False))\nprint(\"numpy:\", [float(np.mean(broken)), float(np.mean(fixed))])\nprint(\"what you built: a cleaner that skips missing and bad values instead of counting them as zero.\")"
+    },
+    {
+     "name": "comprehensions",
+     "code": "import io\nimport csv\nimport numpy as np\nimport pandas as pd\ndef to_number(text):\n    if text is None:\n        return None\n    cleaned = str(text).strip()\n    if cleaned.lower() in (\"\", \"na\", \"n/a\", \"-\", \"null\", \"bad\"):\n        return None\n    factor = 0.01 if cleaned.endswith(\"%\") else 1\n    cleaned = cleaned.rstrip(\"%\") if cleaned.endswith(\"%\") else cleaned\n    cleaned = cleaned.replace(\",\", \"\")\n    try:\n        return float(cleaned) * factor\n    except ValueError:\n        return None\ncsv_text = \"\"\"team,amount\nred,10\nblue,20\ngreen,5%\n\"\"\"\nrows = list(csv.DictReader(io.StringIO(csv_text.strip())))\nvalues = [to_number(row[\"amount\"]) for row in rows]\nbroken = [0 if value is None else value for value in values]\nfixed = [value for value in values if value is not None]\nbroken_total = sum(broken)\nbroken_avg = round(float(np.mean(broken)), 2)\nfixed_total = sum(fixed)\nfixed_avg = round(float(np.mean(fixed)), 2)\nprint(\"broken rows:\", len(broken))\nprint(\"broken total:\", broken_total)\nprint(\"broken average:\", broken_avg)\nprint(\"fixed rows:\", len(fixed))\nprint(\"fixed total:\", fixed_total)\nprint(\"fixed average:\", fixed_avg)\nprint(\"skipped:\", len(values) - len(fixed))\nprint(pd.DataFrame([{\"method\": \"broken\", \"rows\": len(broken), \"total\": broken_total, \"average\": broken_avg}, {\"method\": \"fixed\", \"rows\": len(fixed), \"total\": fixed_total, \"average\": fixed_avg}]).to_string(index=False))\nprint(\"numpy:\", [float(np.mean(broken)), float(np.mean(fixed))])\nprint(\"what you built: a cleaner that skips missing and bad values instead of counting them as zero.\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "ignores percent sign in parser",
+     "code": "import io\nimport csv\nimport numpy as np\nimport pandas as pd\ndef to_number(text):\n    if text is None:\n        return None\n    cleaned = str(text).strip()\n    if cleaned.lower() in (\"\", \"na\", \"n/a\", \"-\", \"null\", \"bad\"):\n        return None\n    cleaned = cleaned.replace(\",\", \"\")\n    if cleaned.endswith(\"%\"):\n        cleaned = cleaned[:-1].strip()\n    try:\n        value = float(cleaned)\n    except ValueError:\n        return None\n    return value\ncsv_text = \"\"\"team,amount\nred,10\nblue,1200\ngreen,15%\ngold,NA\npink,\"2,500\"\nteal,bad\nwhite,20\n\"\"\"\nrows = list(csv.DictReader(io.StringIO(csv_text.strip())))\nbroken = []\nfixed = []\nskipped = 0\nfor row in rows:\n    value = to_number(row[\"amount\"])\n    broken.append(0 if value is None else value)\n    if value is None:\n        skipped += 1\n    else:\n        fixed.append(value)\nbroken_total = sum(broken)\nbroken_avg = round(broken_total / len(broken), 2)\nfixed_total = sum(fixed)\nfixed_avg = round(fixed_total / len(fixed), 2)\nprint(\"broken rows:\", len(broken))\nprint(\"broken total:\", broken_total)\nprint(\"broken average:\", broken_avg)\nprint(\"fixed rows:\", len(fixed))\nprint(\"fixed total:\", fixed_total)\nprint(\"fixed average:\", fixed_avg)\nprint(\"skipped:\", skipped)\nprint(pd.DataFrame([{\"method\": \"broken\", \"rows\": len(broken), \"total\": broken_total, \"average\": broken_avg}, {\"method\": \"fixed\", \"rows\": len(fixed), \"total\": fixed_total, \"average\": fixed_avg}]).to_string(index=False))\nprint(\"numpy:\", [float(np.mean(broken)), float(np.mean(fixed))])\nprint(\"what you built: a cleaner that skips missing and bad values instead of counting them as zero.\")"
+    }
+   ]
+  },
+  "30": {
+   "cases": [
+    {
+     "set": {
+      "csv_text": "name,region,amount,order_date\n Ann , West ,100,2099-01-10\nbob,east,\"2,000\",2099-02-15\ncid,WEST,50,2099-03-20\ndee,east,25,2099-04-25\nbadrow,West,oops,2099-05-01\nnodate,East,15,not-a-date\n"
+     },
+     "has": [
+      "kept: 4",
+      "skipped: 2",
+      "on or after cutoff: 4",
+      "2025.0"
+     ],
+     "label": "all-future clean rows are kept and grouped",
+     "expect": ""
+    },
+    {
+     "set": {
+      "csv_text": "name,region,amount,order_date\n Ann , West ,100,2000-01-10\nbob,east,\"2,000\",2000-02-15\ncid,WEST,50,2000-03-20\ndee,east,25,2000-04-25\nbadrow,West,oops,2000-05-01\nnodate,East,15,not-a-date\n"
+     },
+     "has": [
+      "kept: 4",
+      "skipped: 2",
+      "on or after cutoff: 0"
+     ],
+     "label": "all-past clean rows fall before the cutoff",
+     "expect": ""
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import io\nimport numpy as np\nimport pandas as pd\ncsv_text = \"\"\"name,region,amount,order_date\n Ada , North ,10,2026-03-01\nben, south ,20,2026-04-15\nbad,NORTH,oops,2026-04-02\ndee,South,30,not-a-date\n\"\"\"\ncutoff = \"2026-04-10\"\ndf = pd.read_csv(io.StringIO(csv_text.strip()))\ndf[\"name\"] = df[\"name\"].astype(str).str.strip().str.lower()\ndf[\"region\"] = df[\"region\"].astype(str).str.strip().str.lower()\ndf[\"amount\"] = pd.to_numeric(df[\"amount\"].astype(str).str.replace(\",\", \"\"), errors=\"coerce\")\ndf[\"order_date\"] = pd.to_datetime(df[\"order_date\"], format=\"%Y-%m-%d\", errors=\"coerce\")\nkept = df.dropna(subset=[\"name\", \"region\", \"amount\", \"order_date\"]).copy()\nskipped = len(df) - len(kept)\nrecent = kept[kept[\"order_date\"] >= pd.Timestamp(cutoff)].copy()\nprint(\"kept:\", len(kept))\nprint(\"skipped:\", skipped)\nprint(\"on or after cutoff:\", len(recent))\nprint(recent.to_string(index=False))\ngroup = recent.groupby(\"region\").agg(count=(\"amount\", \"count\"), sum=(\"amount\", \"sum\"), mean=(\"amount\", \"mean\")).reset_index()\ngroup[\"mean\"] = group[\"mean\"].round(2)\nprint(group.to_string(index=False))\nprint(\"numpy:\", [float(x) for x in group[\"sum\"].to_numpy()])\nprint(\"what you built: a pandas order report from StringIO that cleans fields, parses dates and filters recent rows.\")"
+    },
+    {
+     "name": "apply cleaning",
+     "code": "import io\nimport numpy as np\nimport pandas as pd\ncsv_text = \"\"\"name,region,amount,order_date\n ada , NORTH ,12,2026-04-11\nBen,south,\"1,500\",2026-04-20\ncY, north ,8,2026-03-05\n\"\"\"\ncutoff = \"2026-04-10\"\ndf = pd.read_csv(io.StringIO(csv_text.strip()))\ndf[\"name\"] = df[\"name\"].apply(lambda value: str(value).strip().lower())\ndf[\"region\"] = df[\"region\"].apply(lambda value: str(value).strip().lower())\ndf[\"amount\"] = pd.to_numeric(df[\"amount\"].astype(str).str.replace(\",\", \"\"), errors=\"coerce\")\ndf[\"order_date\"] = pd.to_datetime(df[\"order_date\"], format=\"%Y-%m-%d\", errors=\"coerce\")\nkept = df.dropna(subset=[\"name\", \"region\", \"amount\", \"order_date\"]).copy()\nskipped = len(df) - len(kept)\nrecent = kept[kept[\"order_date\"] >= pd.Timestamp(cutoff)].copy()\nprint(\"kept:\", len(kept))\nprint(\"skipped:\", skipped)\nprint(\"on or after cutoff:\", len(recent))\nprint(recent.to_string(index=False))\ngroup = recent.groupby(\"region\").agg(count=(\"amount\", \"count\"), sum=(\"amount\", \"sum\"), mean=(\"amount\", \"mean\")).reset_index()\ngroup[\"mean\"] = group[\"mean\"].round(2)\nprint(group.to_string(index=False))\nprint(\"numpy:\", [float(x) for x in group[\"sum\"].to_numpy()])\nprint(\"what you built: a pandas order report from StringIO that cleans fields, parses dates and filters recent rows.\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "ignores the cutoff filter",
+     "code": "import io\nimport numpy as np\nimport pandas as pd\ncsv_text = \"\"\"name,region,amount,order_date\n Ada , North ,10,2026-03-01\nben, south ,20,2026-04-15\nbad,NORTH,oops,2026-04-02\ndee,South,30,not-a-date\n\"\"\"\ncutoff = \"2026-04-10\"\ndf = pd.read_csv(io.StringIO(csv_text.strip()))\ndf[\"name\"] = df[\"name\"].astype(str).str.strip().str.lower()\ndf[\"region\"] = df[\"region\"].astype(str).str.strip().str.lower()\ndf[\"amount\"] = pd.to_numeric(df[\"amount\"].astype(str).str.replace(\",\", \"\"), errors=\"coerce\")\ndf[\"order_date\"] = pd.to_datetime(df[\"order_date\"], format=\"%Y-%m-%d\", errors=\"coerce\")\nkept = df.dropna(subset=[\"name\", \"region\", \"amount\", \"order_date\"]).copy()\nskipped = len(df) - len(kept)\ncutoff_time = pd.Timestamp(cutoff)\nrecent = kept.copy()\nprint(\"kept:\", len(kept))\nprint(\"skipped:\", skipped)\nprint(\"on or after cutoff:\", len(recent))\nprint(recent.to_string(index=False))\ngroup = recent.groupby(\"region\").agg(count=(\"amount\", \"count\"), sum=(\"amount\", \"sum\"), mean=(\"amount\", \"mean\")).reset_index()\ngroup[\"mean\"] = group[\"mean\"].round(2)\nprint(group.to_string(index=False))\nprint(\"numpy:\", [float(x) for x in group[\"sum\"].to_numpy()])\nprint(\"what you built: a pandas order report from StringIO that cleans fields, parses dates and filters recent rows.\")"
+    },
+    {
+     "name": "does not replace commas before numeric",
+     "code": "import io\nimport numpy as np\nimport pandas as pd\ncsv_text = \"\"\"name,region,amount,order_date\n Ada , North ,10,2026-03-01\nben, south ,20,2026-04-15\nbad,NORTH,oops,2026-04-02\ndee,South,30,not-a-date\n\"\"\"\ncutoff = \"2026-04-10\"\ndf = pd.read_csv(io.StringIO(csv_text.strip()))\ndf[\"name\"] = df[\"name\"].astype(str).str.strip().str.lower()\ndf[\"region\"] = df[\"region\"].astype(str).str.strip().str.lower()\ndf[\"amount\"] = pd.to_numeric(df[\"amount\"].astype(str), errors=\"coerce\")\ndf[\"order_date\"] = pd.to_datetime(df[\"order_date\"], format=\"%Y-%m-%d\", errors=\"coerce\")\nkept = df.dropna(subset=[\"name\", \"region\", \"amount\", \"order_date\"]).copy()\nskipped = len(df) - len(kept)\nrecent = kept[kept[\"order_date\"] >= pd.Timestamp(cutoff)].copy()\nprint(\"kept:\", len(kept))\nprint(\"skipped:\", skipped)\nprint(\"on or after cutoff:\", len(recent))\nprint(recent.to_string(index=False))\ngroup = recent.groupby(\"region\").agg(count=(\"amount\", \"count\"), sum=(\"amount\", \"sum\"), mean=(\"amount\", \"mean\")).reset_index()\ngroup[\"mean\"] = group[\"mean\"].round(2)\nprint(group.to_string(index=False))\nprint(\"numpy:\", [float(x) for x in group[\"sum\"].to_numpy()])\nprint(\"what you built: a pandas order report from StringIO that cleans fields, parses dates and filters recent rows.\")"
+    }
+   ]
+  }
+ }
+}

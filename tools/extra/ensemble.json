@@ -1,0 +1,248 @@
+{
+ "unit": "ensemble",
+ "module": "ensemble",
+ "items": {
+  "7": {
+   "cases": [
+    {
+     "set": {
+      "g1": 4,
+      "g2": 8,
+      "g3": 9,
+      "actual": 6
+     },
+     "label": "average above target",
+     "expect": "average: 7.0\ntarget: 6\nerror: 1.0\n"
+    },
+    {
+     "set": {
+      "g1": 1,
+      "g2": 2,
+      "g3": 4,
+      "actual": 5
+     },
+     "label": "average below target",
+     "expect": "average: 2.33\ntarget: 5\nerror: 2.67\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "row = {\"g1\": 10, \"g2\": 4, \"g3\": 6, \"actual\": 5}\ng1 = row[\"g1\"]\ng2 = row[\"g2\"]\ng3 = row[\"g3\"]\nactual = row[\"actual\"]\naverage = (g1 + g2 + g3) / 3\nerror = abs(average - actual)\nprint(\"average:\", round(average, 2))\nprint(\"target:\", actual)\nprint(\"error:\", round(error, 2))"
+    },
+    {
+     "name": "list average",
+     "code": "row = {\"g1\": 10, \"g2\": 4, \"g3\": 6, \"actual\": 5}\ng1 = row[\"g1\"]\ng2 = row[\"g2\"]\ng3 = row[\"g3\"]\nactual = row[\"actual\"]\nnumbers = [g1, g2, g3]\naverage = sum(numbers) / len(numbers)\nerror = abs(average - actual)\nprint(\"average:\", round(average, 2))\nprint(\"target:\", actual)\nprint(\"error:\", round(error, 2))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "signed error instead of absolute",
+     "code": "row = {\"g1\": 10, \"g2\": 4, \"g3\": 6, \"actual\": 5}\ng1 = row[\"g1\"]\ng2 = row[\"g2\"]\ng3 = row[\"g3\"]\nactual = row[\"actual\"]\naverage = (g1 + g2 + g3) / 3\nerror = average - actual\nprint(\"average:\", round(average, 2))\nprint(\"target:\", actual)\nprint(\"error:\", round(error, 2))"
+    }
+   ]
+  },
+  "12": {
+   "cases": [
+    {
+     "set": {
+      "rows": [
+       {
+        "g1": 10,
+        "g2": 12,
+        "g3": 9,
+        "actual": 11
+       },
+       {
+        "g1": 5,
+        "g2": 4,
+        "g3": 6,
+        "actual": 6
+       },
+       {
+        "g1": 20,
+        "g2": 18,
+        "g3": 22,
+        "actual": 21
+       },
+       {
+        "g1": 2,
+        "g2": 3,
+        "g3": 1,
+        "actual": 2
+       }
+      ],
+      "scores": [
+       2,
+       1,
+       1
+      ]
+     },
+     "label": "different rows and scores [2, 1, 1]",
+     "expect": "weights: [0.5, 0.25, 0.25]\nsingle errors: [0.75, 1.75, 1.0]\nbest single error: 0.75\naverage error: 0.67\nweighted error: 0.69\nweight check: True\n"
+    },
+    {
+     "set": {
+      "rows": [
+       {
+        "g1": 3,
+        "g2": 3,
+        "g3": 3,
+        "actual": 4
+       },
+       {
+        "g1": 8,
+        "g2": 6,
+        "g3": 7,
+        "actual": 5
+       },
+       {
+        "g1": 1,
+        "g2": 2,
+        "g3": 1,
+        "actual": 1
+       },
+       {
+        "g1": 9,
+        "g2": 10,
+        "g3": 8,
+        "actual": 9
+       }
+      ],
+      "scores": [
+       2,
+       3,
+       5
+      ]
+     },
+     "label": "rows with different errors and scores [2, 3, 5]",
+     "expect": "weights: [0.2, 0.3, 0.5]\nsingle errors: [1.0, 1.0, 1.0]\nbest single error: 1.0\naverage error: 0.83\nweighted error: 0.85\nweight check: True\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "rows = [\n    {\"g1\": 10, \"g2\": 12, \"g3\": 9, \"actual\": 11},\n    {\"g1\": 5, \"g2\": 4, \"g3\": 6, \"actual\": 6},\n    {\"g1\": 20, \"g2\": 18, \"g3\": 22, \"actual\": 21},\n    {\"g1\": 2, \"g2\": 3, \"g3\": 1, \"actual\": 2},\n]\nscores = [1, 2, 1]\ntotal_score = sum(scores)\nweights = [round(s / total_score, 2) for s in scores]\nsingle_errors = []\nfor i in range(3):\n    key = f\"g{i + 1}\"\n    error = sum(abs(row[key] - row[\"actual\"]) for row in rows) / len(rows)\n    single_errors.append(round(error, 2))\nplain_average_error = round(sum(abs((row[\"g1\"] + row[\"g2\"] + row[\"g3\"]) / 3 - row[\"actual\"]) for row in rows) / len(rows), 2)\nweighted_guess_error = round(sum(abs(weights[0] * row[\"g1\"] + weights[1] * row[\"g2\"] + weights[2] * row[\"g3\"] - row[\"actual\"]) for row in rows) / len(rows), 2)\nprint(\"weights:\", weights)\nprint(\"single errors:\", single_errors)\nprint(\"best single error:\", min(single_errors))\nprint(\"average error:\", plain_average_error)\nprint(\"weighted error:\", weighted_guess_error)\nprint(\"weight check:\", round(sum(weights), 2) == 1)"
+    },
+    {
+     "name": "explicit loops",
+     "code": "rows = [\n    {\"g1\": 10, \"g2\": 12, \"g3\": 9, \"actual\": 11},\n    {\"g1\": 5, \"g2\": 4, \"g3\": 6, \"actual\": 6},\n    {\"g1\": 20, \"g2\": 18, \"g3\": 22, \"actual\": 21},\n    {\"g1\": 2, \"g2\": 3, \"g3\": 1, \"actual\": 2},\n]\nscores = [1, 2, 1]\ntotal_score = 0\nfor s in scores:\n    total_score += s\nweights = []\nfor s in scores:\n    weights.append(round(s / total_score, 2))\nsingle_errors = []\nfor i in range(3):\n    key = f\"g{i + 1}\"\n    total = 0\n    for row in rows:\n        total += abs(row[key] - row[\"actual\"])\n    single_errors.append(round(total / len(rows), 2))\nplain_total = 0\nfor row in rows:\n    plain_total += abs((row[\"g1\"] + row[\"g2\"] + row[\"g3\"]) / 3 - row[\"actual\"])\nweighted_total = 0\nfor row in rows:\n    weighted_total += abs(weights[0] * row[\"g1\"] + weights[1] * row[\"g2\"] + weights[2] * row[\"g3\"] - row[\"actual\"])\nprint(\"weights:\", weights)\nprint(\"single errors:\", single_errors)\nprint(\"best single error:\", min(single_errors))\nprint(\"average error:\", round(plain_total / len(rows), 2))\nprint(\"weighted error:\", round(weighted_total / len(rows), 2))\nprint(\"weight check:\", round(sum(weights), 2) == 1)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "weights divide by count not sum",
+     "code": "rows = [\n    {\"g1\": 10, \"g2\": 12, \"g3\": 9, \"actual\": 11},\n    {\"g1\": 5, \"g2\": 4, \"g3\": 6, \"actual\": 6},\n    {\"g1\": 20, \"g2\": 18, \"g3\": 22, \"actual\": 21},\n    {\"g1\": 2, \"g2\": 3, \"g3\": 1, \"actual\": 2},\n]\nscores = [1, 2, 1]\nweights = [round(s / len(scores), 2) for s in scores]\nsingle_errors = []\nfor i in range(3):\n    key = f\"g{i + 1}\"\n    error = sum(abs(row[key] - row[\"actual\"]) for row in rows) / len(rows)\n    single_errors.append(round(error, 2))\nplain_average_error = round(sum(abs((row[\"g1\"] + row[\"g2\"] + row[\"g3\"]) / 3 - row[\"actual\"]) for row in rows) / len(rows), 2)\nweighted_guess_error = round(sum(abs(weights[0] * row[\"g1\"] + weights[1] * row[\"g2\"] + weights[2] * row[\"g3\"] - row[\"actual\"]) for row in rows) / len(rows), 2)\nprint(\"weights:\", weights)\nprint(\"single errors:\", single_errors)\nprint(\"best single error:\", min(single_errors))\nprint(\"average error:\", plain_average_error)\nprint(\"weighted error:\", weighted_guess_error)\nprint(\"weight check:\", round(sum(weights), 2) == 1)"
+    }
+   ]
+  },
+  "18": {
+   "cases": [
+    {
+     "set": {
+      "rows": [
+       [
+        3,
+        4,
+        2,
+        1
+       ],
+       [
+        2,
+        5,
+        1,
+        0
+       ],
+       [
+        6,
+        1,
+        3,
+        0
+       ],
+       [
+        0,
+        4,
+        1,
+        1
+       ],
+       [
+        3,
+        3,
+        2,
+        1
+       ],
+       [
+        1,
+        1,
+        0,
+        0
+       ]
+      ]
+     },
+     "label": "values on and near the thresholds",
+     "expect": "disagree rows: [2, 3, 4, 5]\ndisagreement rate: 0.67\nunanimous wrong rows: []\nsingle correct: 12\nvote correct: 4\n"
+    },
+    {
+     "set": {
+      "rows": [
+       [
+        4,
+        5,
+        3,
+        1
+       ],
+       [
+        1,
+        2,
+        1,
+        1
+       ],
+       [
+        2,
+        4,
+        2,
+        0
+       ],
+       [
+        5,
+        4,
+        0,
+        1
+       ],
+       [
+        3,
+        0,
+        2,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     },
+     "label": "mixed labels and answers",
+     "expect": "disagree rows: [3, 4, 5]\ndisagreement rate: 0.5\nunanimous wrong rows: [2]\nsingle correct: 10\nvote correct: 3\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "rows = [(4, 5, 3, 1), (1, 2, 1, 0), (5, 4, 2, 1), (2, 1, 3, 0), (3, 4, 2, 1), (1, 5, 1, 0)]\ndef m1(row):\n    return row[0] >= 3\ndef m2(row):\n    return row[1] >= 4\ndef m3(row):\n    return row[2] >= 2\ndisagree = []\nwrong_agree = []\ncorrect = 0\nvote_right = 0\nfor index, row in enumerate(rows, start=1):\n    label = row[3]\n    votes = [m1(row), m2(row), m3(row)]\n    if len(set(votes)) > 1:\n        disagree.append(index)\n    if len(set(votes)) == 1 and int(votes[0]) != label:\n        wrong_agree.append(index)\n    for vote in votes:\n        if int(vote) == label:\n            correct += 1\n    majority = int(sum(votes) > 1)\n    if majority == label:\n        vote_right += 1\nprint(\"disagree rows:\", disagree)\nprint(\"disagreement rate:\", round(len(disagree) / len(rows), 2))\nprint(\"unanimous wrong rows:\", wrong_agree)\nprint(\"single correct:\", correct)\nprint(\"vote correct:\", vote_right)"
+    },
+    {
+     "name": "helper features",
+     "code": "rows = [(4, 5, 3, 1), (1, 2, 1, 0), (5, 4, 2, 1), (2, 1, 3, 0), (3, 4, 2, 1), (1, 5, 1, 0)]\ndef m1(row):\n    return row[0] >= 3\ndef m2(row):\n    return row[1] >= 4\ndef m3(row):\n    return row[2] >= 2\ndisagree = []\nwrong_agree = []\ncorrect = 0\nvote_right = 0\nfor index in range(len(rows)):\n    row = rows[index]\n    label = row[3]\n    answers = [m1(row), m2(row), m3(row)]\n    agreed = answers.count(answers[0]) == len(answers)\n    if not agreed:\n        disagree.append(index + 1)\n    if agreed and int(answers[0]) != label:\n        wrong_agree.append(index + 1)\n    correct += sum(1 for a in answers if int(a) == label)\n    if int(sum(answers) >= 2) == label:\n        vote_right += 1\nprint(\"disagree rows:\", disagree)\nprint(\"disagreement rate:\", round(len(disagree) / len(rows), 2))\nprint(\"unanimous wrong rows:\", wrong_agree)\nprint(\"single correct:\", correct)\nprint(\"vote correct:\", vote_right)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "uses strict comparisons",
+     "code": "rows = [(4, 5, 3, 1), (1, 2, 1, 0), (5, 4, 2, 1), (2, 1, 3, 0), (3, 4, 2, 1), (1, 5, 1, 0)]\ndef m1(row):\n    return row[0] > 3\ndef m2(row):\n    return row[1] > 4\ndef m3(row):\n    return row[2] > 2\ndisagree = []\nwrong_agree = []\ncorrect = 0\nvote_right = 0\nfor index, row in enumerate(rows, start=1):\n    label = row[3]\n    votes = [m1(row), m2(row), m3(row)]\n    if len(set(votes)) > 1:\n        disagree.append(index)\n    if len(set(votes)) == 1 and int(votes[0]) != label:\n        wrong_agree.append(index)\n    for vote in votes:\n        if int(vote) == label:\n            correct += 1\n    majority = int(sum(votes) > 1)\n    if majority == label:\n        vote_right += 1\nprint(\"disagree rows:\", disagree)\nprint(\"disagreement rate:\", round(len(disagree) / len(rows), 2))\nprint(\"unanimous wrong rows:\", wrong_agree)\nprint(\"single correct:\", correct)\nprint(\"vote correct:\", vote_right)"
+    }
+   ]
+  }
+ }
+}

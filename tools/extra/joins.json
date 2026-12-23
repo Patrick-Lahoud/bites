@@ -1,0 +1,1023 @@
+{
+ "unit": "joins",
+ "module": "joins",
+ "items": {
+  "6": {
+   "cases": [
+    {
+     "set": {
+      "customers": [
+       {
+        "id": 1,
+        "city": "north"
+       },
+       {
+        "id": 2,
+        "city": "south"
+       },
+       {
+        "id": 3,
+        "city": "east"
+       }
+      ],
+      "orders": [
+       {
+        "order_id": 101,
+        "customer_id": 1,
+        "total": 20
+       },
+       {
+        "order_id": 102,
+        "customer_id": 2,
+        "total": 30
+       },
+       {
+        "order_id": 103,
+        "customer_id": 4,
+        "total": 15
+       },
+       {
+        "order_id": 104,
+        "customer_id": 3,
+        "total": 25
+       }
+      ]
+     },
+     "label": "three customers and one missing order",
+     "expect": "lookup city: north\njoined: 3\nbad order ids: [103]\nwhat you built: a lookup dict join that catches KeyError for missing customers\n"
+    },
+    {
+     "set": {
+      "customers": [
+       {
+        "id": 10,
+        "city": "west"
+       },
+       {
+        "id": 11,
+        "city": "west"
+       },
+       {
+        "id": 12,
+        "city": "north"
+       },
+       {
+        "id": 13,
+        "city": "south"
+       }
+      ],
+      "orders": [
+       {
+        "order_id": 501,
+        "customer_id": 10,
+        "total": 5
+       },
+       {
+        "order_id": 502,
+        "customer_id": 11,
+        "total": 7
+       },
+       {
+        "order_id": 503,
+        "customer_id": 12,
+        "total": 9
+       },
+       {
+        "order_id": 504,
+        "customer_id": 99,
+        "total": 11
+       },
+       {
+        "order_id": 505,
+        "customer_id": 13,
+        "total": 13
+       }
+      ]
+     },
+     "label": "different cities and ids with a miss",
+     "expect": "lookup city: west\njoined: 4\nbad order ids: [504]\nwhat you built: a lookup dict join that catches KeyError for missing customers\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "customers = [{\"id\": 1, \"city\": \"north\"}, {\"id\": 2, \"city\": \"south\"}, {\"id\": 3, \"city\": \"east\"}]\norders = [\n    {\"order_id\": 101, \"customer_id\": 1, \"total\": 20},\n    {\"order_id\": 102, \"customer_id\": 2, \"total\": 30},\n    {\"order_id\": 103, \"customer_id\": 4, \"total\": 15},\n    {\"order_id\": 104, \"customer_id\": 3, \"total\": 25},\n]\nlookup = {row[\"id\"]: row[\"city\"] for row in customers}\njoined = []\nbad = []\nfor order in orders:\n    try:\n        city = lookup[order[\"customer_id\"]]\n    except KeyError:\n        bad.append(order[\"order_id\"])\n        continue\n    joined.append({\"order_id\": order[\"order_id\"], \"city\": city, \"total\": order[\"total\"]})\nprint(\"lookup city:\", customers[0][\"city\"])\nprint(\"joined:\", len(joined))\nprint(\"bad order ids:\", bad)\nprint(\"what you built: a lookup dict join that catches KeyError for missing customers\")"
+    },
+    {
+     "name": "alternative loops",
+     "code": "customers = [{\"id\": 1, \"city\": \"north\"}, {\"id\": 2, \"city\": \"south\"}, {\"id\": 3, \"city\": \"east\"}]\norders = [\n    {\"order_id\": 101, \"customer_id\": 1, \"total\": 20},\n    {\"order_id\": 102, \"customer_id\": 2, \"total\": 30},\n    {\"order_id\": 103, \"customer_id\": 4, \"total\": 15},\n    {\"order_id\": 104, \"customer_id\": 3, \"total\": 25},\n]\nlookup = {}\nfor row in customers:\n    lookup[row[\"id\"]] = row[\"city\"]\njoined = []\nbad = []\nfor order in orders:\n    try:\n        city = lookup[order[\"customer_id\"]]\n    except KeyError:\n        bad.append(order[\"order_id\"])\n        continue\n    row = dict(order)\n    row[\"city\"] = city\n    joined.append(row)\nprint(\"lookup city:\", customers[0][\"city\"])\nprint(\"joined:\", len(joined))\nprint(\"bad order ids:\", bad)\nprint(\"what you built: a lookup dict join that catches KeyError for missing customers\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "logs customer id instead of order id",
+     "code": "customers = [{\"id\": 1, \"city\": \"north\"}, {\"id\": 2, \"city\": \"south\"}, {\"id\": 3, \"city\": \"east\"}]\norders = [\n    {\"order_id\": 101, \"customer_id\": 1, \"total\": 20},\n    {\"order_id\": 102, \"customer_id\": 2, \"total\": 30},\n    {\"order_id\": 103, \"customer_id\": 4, \"total\": 15},\n    {\"order_id\": 104, \"customer_id\": 3, \"total\": 25},\n]\nlookup = {row[\"id\"]: row[\"city\"] for row in customers}\njoined = []\nbad = []\nfor order in orders:\n    try:\n        city = lookup[order[\"customer_id\"]]\n    except KeyError:\n        bad.append(order[\"customer_id\"])\n        continue\n    joined.append({\"order_id\": order[\"order_id\"], \"city\": city, \"total\": order[\"total\"]})\nprint(\"lookup city:\", customers[0][\"city\"])\nprint(\"joined:\", len(joined))\nprint(\"bad order ids:\", bad)\nprint(\"what you built: a lookup dict join that catches KeyError for missing customers\")"
+    }
+   ]
+  },
+  "12": {
+   "cases": [
+    {
+     "set": {
+      "sellers": [
+       {
+        "id": 1,
+        "city": "north"
+       },
+       {
+        "id": 2,
+        "city": "south"
+       },
+       {
+        "id": 3,
+        "city": "east"
+       },
+       {
+        "id": 1,
+        "city": "west"
+       }
+      ],
+      "sales": [
+       {
+        "order_id": 201,
+        "seller_id": 1,
+        "total": 10
+       },
+       {
+        "order_id": 202,
+        "seller_id": 2,
+        "total": 20
+       },
+       {
+        "order_id": 203,
+        "seller_id": 5,
+        "total": 30
+       },
+       {
+        "order_id": 204,
+        "seller_id": 3,
+        "total": 40
+       },
+       {
+        "order_id": 205,
+        "seller_id": 1,
+        "total": 50
+       }
+      ]
+     },
+     "label": "duplicate seller and one missing sale",
+     "expect": "duplicates: [1]\nlookup size: 3\njoined count: 4\nmisses: [203]\njoined equals sales: False\njoined plus misses equals sales: True\nwhat you built: a seller lookup with duplicate ids and miss handling\n"
+    },
+    {
+     "set": {
+      "sellers": [
+       {
+        "id": 7,
+        "city": "north"
+       },
+       {
+        "id": 7,
+        "city": "east"
+       },
+       {
+        "id": 8,
+        "city": "south"
+       },
+       {
+        "id": 9,
+        "city": "west"
+       }
+      ],
+      "sales": [
+       {
+        "order_id": 401,
+        "seller_id": 7,
+        "total": 4
+       },
+       {
+        "order_id": 402,
+        "seller_id": 8,
+        "total": 8
+       },
+       {
+        "order_id": 403,
+        "seller_id": 77,
+        "total": 12
+       },
+       {
+        "order_id": 404,
+        "seller_id": 9,
+        "total": 16
+       },
+       {
+        "order_id": 405,
+        "seller_id": 7,
+        "total": 20
+       }
+      ]
+     },
+     "label": "another duplicate with different ids",
+     "expect": "duplicates: [7]\nlookup size: 3\njoined count: 4\nmisses: [403]\njoined equals sales: False\njoined plus misses equals sales: True\nwhat you built: a seller lookup with duplicate ids and miss handling\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "sellers = [{\"id\":1,\"city\":\"north\"},{\"id\":2,\"city\":\"south\"},{\"id\":3,\"city\":\"east\"},{\"id\":1,\"city\":\"west\"}]\nsales = [{\"order_id\":201,\"seller_id\":1,\"total\":10},{\"order_id\":202,\"seller_id\":2,\"total\":20},{\"order_id\":203,\"seller_id\":5,\"total\":30},{\"order_id\":204,\"seller_id\":3,\"total\":40},{\"order_id\":205,\"seller_id\":1,\"total\":50}]\nlookup = {}\nid_counts = {}\nfor seller in sellers:\n    lookup[seller[\"id\"]] = seller[\"city\"]\n    id_counts[seller[\"id\"]] = id_counts.get(seller[\"id\"], 0) + 1\nduplicates = [key for key, count in id_counts.items() if count > 1]\njoined = []\nmisses = []\nfor sale in sales:\n    seller = lookup.get(sale[\"seller_id\"])\n    if seller is None:\n        misses.append(sale[\"order_id\"])\n        continue\n    joined.append({\"order_id\": sale[\"order_id\"], \"city\": seller, \"total\": sale[\"total\"]})\nprint(\"duplicates:\", duplicates)\nprint(\"lookup size:\", len(lookup))\nprint(\"joined count:\", len(joined))\nprint(\"misses:\", misses)\nprint(\"joined equals sales:\", joined == sales)\nprint(\"joined plus misses equals sales:\", len(joined) + len(misses) == len(sales))\nprint(\"what you built: a seller lookup with duplicate ids and miss handling\")"
+    },
+    {
+     "name": "alternative loops",
+     "code": "sellers = [{\"id\":1,\"city\":\"north\"},{\"id\":2,\"city\":\"south\"},{\"id\":3,\"city\":\"east\"},{\"id\":1,\"city\":\"west\"}]\nsales = [{\"order_id\":201,\"seller_id\":1,\"total\":10},{\"order_id\":202,\"seller_id\":2,\"total\":20},{\"order_id\":203,\"seller_id\":5,\"total\":30},{\"order_id\":204,\"seller_id\":3,\"total\":40},{\"order_id\":205,\"seller_id\":1,\"total\":50}]\nlookup = {}\nid_counts = {}\nfor row in sellers:\n    key = row[\"id\"]\n    lookup[key] = row[\"city\"]\n    if key in id_counts:\n        id_counts[key] += 1\n    else:\n        id_counts[key] = 1\nduplicates = []\nfor key in id_counts:\n    if id_counts[key] > 1:\n        duplicates.append(key)\njoined = []\nmisses = []\nfor sale in sales:\n    seller = lookup.get(sale[\"seller_id\"])\n    if seller is None:\n        misses.append(sale[\"order_id\"])\n        continue\n    joined.append({\"order_id\": sale[\"order_id\"], \"city\": seller, \"total\": sale[\"total\"]})\nprint(\"duplicates:\", duplicates)\nprint(\"lookup size:\", len(lookup))\nprint(\"joined count:\", len(joined))\nprint(\"misses:\", misses)\nprint(\"joined equals sales:\", joined == sales)\nprint(\"joined plus misses equals sales:\", len(joined) + len(misses) == len(sales))\nprint(\"what you built: a seller lookup with duplicate ids and miss handling\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "keeps seller id in misses",
+     "code": "sellers = [{\"id\":1,\"city\":\"north\"},{\"id\":2,\"city\":\"south\"},{\"id\":3,\"city\":\"east\"},{\"id\":1,\"city\":\"west\"}]\nsales = [{\"order_id\":201,\"seller_id\":1,\"total\":10},{\"order_id\":202,\"seller_id\":2,\"total\":20},{\"order_id\":203,\"seller_id\":5,\"total\":30},{\"order_id\":204,\"seller_id\":3,\"total\":40},{\"order_id\":205,\"seller_id\":1,\"total\":50}]\nlookup = {}\nid_counts = {}\nfor seller in sellers:\n    lookup[seller[\"id\"]] = seller[\"city\"]\n    id_counts[seller[\"id\"]] = id_counts.get(seller[\"id\"], 0) + 1\nduplicates = [key for key, count in id_counts.items() if count > 1]\njoined = []\nmisses = []\nfor sale in sales:\n    seller = lookup.get(sale[\"seller_id\"])\n    if seller is None:\n        misses.append(sale[\"seller_id\"])\n        continue\n    joined.append({\"order_id\": sale[\"order_id\"], \"city\": seller, \"total\": sale[\"total\"]})\nprint(\"duplicates:\", duplicates)\nprint(\"lookup size:\", len(lookup))\nprint(\"joined count:\", len(joined))\nprint(\"misses:\", misses)\nprint(\"joined equals sales:\", joined == sales)\nprint(\"joined plus misses equals sales:\", len(joined) + len(misses) == len(sales))\nprint(\"what you built: a seller lookup with duplicate ids and miss handling\")"
+    }
+   ]
+  },
+  "13": {
+   "cases": [
+    {
+     "set": {
+      "customers": [
+       {
+        "id": 1,
+        "city": "north"
+       },
+       {
+        "id": 2,
+        "city": "south"
+       },
+       {
+        "id": 3,
+        "city": "north"
+       },
+       {
+        "id": 4,
+        "city": "west"
+       }
+      ],
+      "orders": [
+       {
+        "customer_id": 1,
+        "total": 10
+       },
+       {
+        "customer_id": 2,
+        "total": 20
+       },
+       {
+        "customer_id": 3,
+        "total": 30
+       },
+       {
+        "customer_id": 4,
+        "total": 40
+       }
+      ]
+     },
+     "label": "two orders land in north",
+     "expect": "north 40\nsouth 20\nwest 40\n"
+    },
+    {
+     "set": {
+      "customers": [
+       {
+        "id": 5,
+        "city": "east"
+       },
+       {
+        "id": 6,
+        "city": "east"
+       },
+       {
+        "id": 7,
+        "city": "west"
+       }
+      ],
+      "orders": [
+       {
+        "customer_id": 5,
+        "total": 3
+       },
+       {
+        "customer_id": 5,
+        "total": 6
+       },
+       {
+        "customer_id": 6,
+        "total": 9
+       },
+       {
+        "customer_id": 7,
+        "total": 12
+       }
+      ]
+     },
+     "label": "two orders land in east",
+     "expect": "east 18\nwest 12\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "customers = [{\"id\":1,\"city\":\"north\"},{\"id\":2,\"city\":\"south\"},{\"id\":3,\"city\":\"north\"},{\"id\":4,\"city\":\"west\"}]\norders = [{\"customer_id\":1,\"total\":10},{\"customer_id\":2,\"total\":20},{\"customer_id\":3,\"total\":30},{\"customer_id\":4,\"total\":40}]\nlookup = {row[\"id\"]: row[\"city\"] for row in customers}\ntotals = {}\nfor order in orders:\n    city = lookup[order[\"customer_id\"]]\n    totals[city] = totals.get(city, 0) + order[\"total\"]\nfor city in sorted(totals):\n    print(city, totals[city])"
+    },
+    {
+     "name": "alternative loops",
+     "code": "customers = [{\"id\":1,\"city\":\"north\"},{\"id\":2,\"city\":\"south\"},{\"id\":3,\"city\":\"north\"},{\"id\":4,\"city\":\"west\"}]\norders = [{\"customer_id\":1,\"total\":10},{\"customer_id\":2,\"total\":20},{\"customer_id\":3,\"total\":30},{\"customer_id\":4,\"total\":40}]\nlookup = {}\nfor row in customers:\n    lookup[row[\"id\"]] = row[\"city\"]\ntotals = {}\nfor order in orders:\n    city = lookup[order[\"customer_id\"]]\n    if city in totals:\n        totals[city] += order[\"total\"]\n    else:\n        totals[city] = order[\"total\"]\nfor city in sorted(totals):\n    print(city, totals[city])"
+    }
+   ],
+   "bad": [
+    {
+     "name": "overwrites the city total",
+     "code": "customers = [{\"id\":1,\"city\":\"north\"},{\"id\":2,\"city\":\"south\"},{\"id\":3,\"city\":\"north\"},{\"id\":4,\"city\":\"west\"}]\norders = [{\"customer_id\":1,\"total\":10},{\"customer_id\":2,\"total\":20},{\"customer_id\":3,\"total\":30},{\"customer_id\":4,\"total\":40}]\nlookup = {row[\"id\"]: row[\"city\"] for row in customers}\ntotals = {}\nfor order in orders:\n    city = lookup[order[\"customer_id\"]]\n    totals[city] = order[\"total\"]\nfor city in sorted(totals):\n    print(city, totals[city])"
+    }
+   ]
+  },
+  "18": {
+   "cases": [
+    {
+     "set": {
+      "customers": [
+       {
+        "id": 1,
+        "city": "north"
+       },
+       {
+        "id": 2,
+        "city": "south"
+       },
+       {
+        "id": 3,
+        "city": "east"
+       }
+      ],
+      "orders": [
+       {
+        "customer_id": 1,
+        "total": 20
+       },
+       {
+        "customer_id": 2,
+        "total": 30
+       },
+       {
+        "customer_id": 1,
+        "total": 10
+       },
+       {
+        "customer_id": 3,
+        "total": 40
+       }
+      ]
+     },
+     "label": "three customers and four orders",
+     "expect": "totals: {'north': 30, 'south': 30, 'east': 40}\nhigh to low: [('east', 40), ('north', 30), ('south', 30)]\naverages: {'north': 15.0, 'south': 30.0, 'east': 40.0}\nbar count: 3\nhas bytes: True\nwhat you built: joined orders, city totals and a saved bar chart\n"
+    },
+    {
+     "set": {
+      "customers": [
+       {
+        "id": 11,
+        "city": "west"
+       },
+       {
+        "id": 12,
+        "city": "west"
+       },
+       {
+        "id": 13,
+        "city": "north"
+       }
+      ],
+      "orders": [
+       {
+        "customer_id": 11,
+        "total": 5
+       },
+       {
+        "customer_id": 12,
+        "total": 8
+       },
+       {
+        "customer_id": 11,
+        "total": 7
+       },
+       {
+        "customer_id": 13,
+        "total": 4
+       }
+      ]
+     },
+     "label": "two west customers with different totals",
+     "expect": "totals: {'west': 20, 'north': 4}\nhigh to low: [('west', 20), ('north', 4)]\naverages: {'west': 6.67, 'north': 4.0}\nbar count: 2\nhas bytes: True\nwhat you built: joined orders, city totals and a saved bar chart\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import io\nimport matplotlib.pyplot as plt\ncustomers = [{\"id\":1,\"city\":\"north\"},{\"id\":2,\"city\":\"south\"},{\"id\":3,\"city\":\"east\"}]\norders = [{\"customer_id\":1,\"total\":20},{\"customer_id\":2,\"total\":30},{\"customer_id\":1,\"total\":10},{\"customer_id\":3,\"total\":40}]\nlookup = {row[\"id\"]: row[\"city\"] for row in customers}\njoined = []\nfor order in orders:\n    city = lookup.get(order[\"customer_id\"])\n    if city is not None:\n        joined.append({\"city\": city, \"total\": order[\"total\"]})\npatrons = {}\nguests = {}\nfor row in joined:\n    city = row[\"city\"]\n    patrons[city] = patrons.get(city, 0) + row[\"total\"]\n    guests[city] = guests.get(city, 0) + 1\nordered = sorted(patrons.items(), key=lambda item: item[1], reverse=True)\naverages = {city: round(patrons[city] / guests[city], 2) for city in patrons}\nfig, ax = plt.subplots(figsize=(6, 4))\ncities = [row[0] for row in ordered]\nvalues = [row[1] for row in ordered]\nax.bar(cities, values)\nax.set_title(\"Your order totals\")\nax.set_xlabel(\"City\")\nax.set_ylabel(\"Total\")\nbuf = io.BytesIO()\nfig.savefig(buf, format=\"png\")\nplt.close(fig)\nprint(\"totals:\", patrons)\nprint(\"high to low:\", ordered)\nprint(\"averages:\", averages)\nprint(\"bar count:\", len(ax.patches))\nprint(\"has bytes:\", len(buf.getvalue()) > 0)\nprint(\"what you built: joined orders, city totals and a saved bar chart\")"
+    },
+    {
+     "name": "alternative loops",
+     "code": "import io\nimport matplotlib.pyplot as plt\ncustomers = [{\"id\":1,\"city\":\"north\"},{\"id\":2,\"city\":\"south\"},{\"id\":3,\"city\":\"east\"}]\norders = [{\"customer_id\":1,\"total\":20},{\"customer_id\":2,\"total\":30},{\"customer_id\":1,\"total\":10},{\"customer_id\":3,\"total\":40}]\nlookup = {}\nfor row in customers:\n    lookup[row[\"id\"]] = row[\"city\"]\njoined = []\nfor order in orders:\n    city = lookup.get(order[\"customer_id\"])\n    if city is not None:\n        joined.append({\"city\": city, \"total\": order[\"total\"]})\npatrons = {}\nguests = {}\nfor row in joined:\n    city = row[\"city\"]\n    patrons[city] = patrons.get(city, 0) + row[\"total\"]\n    guests[city] = guests.get(city, 0) + 1\nordered = sorted(patrons.items(), key=lambda item: -item[1])\naverages = {city: round(patrons[city] / guests[city], 2) for city in patrons}\nfig, ax = plt.subplots()\ncities = [row[0] for row in ordered]\nvalues = [row[1] for row in ordered]\nax.bar(cities, values)\nax.set_title(\"Your order totals\")\nax.set_xlabel(\"City\")\nax.set_ylabel(\"Total\")\nbuf = io.BytesIO()\nfig.savefig(buf, format=\"png\")\nplt.close(fig)\nprint(\"totals:\", patrons)\nprint(\"high to low:\", ordered)\nprint(\"averages:\", averages)\nprint(\"bar count:\", len(ax.patches))\nprint(\"has bytes:\", len(buf.getvalue()) > 0)\nprint(\"what you built: joined orders, city totals and a saved bar chart\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "sorts totals low to high",
+     "code": "import io\nimport matplotlib.pyplot as plt\ncustomers = [{\"id\":1,\"city\":\"north\"},{\"id\":2,\"city\":\"south\"},{\"id\":3,\"city\":\"east\"}]\norders = [{\"customer_id\":1,\"total\":20},{\"customer_id\":2,\"total\":30},{\"customer_id\":1,\"total\":10},{\"customer_id\":3,\"total\":40}]\nlookup = {row[\"id\"]: row[\"city\"] for row in customers}\njoined = []\nfor order in orders:\n    city = lookup.get(order[\"customer_id\"])\n    if city is not None:\n        joined.append({\"city\": city, \"total\": order[\"total\"]})\npatrons = {}\nguests = {}\nfor row in joined:\n    city = row[\"city\"]\n    patrons[city] = patrons.get(city, 0) + row[\"total\"]\n    guests[city] = guests.get(city, 0) + 1\nordered = sorted(patrons.items(), key=lambda item: item[1], reverse=False)\naverages = {city: round(patrons[city] / guests[city], 2) for city in patrons}\nfig, ax = plt.subplots(figsize=(6, 4))\ncities = [row[0] for row in ordered]\nvalues = [row[1] for row in ordered]\nax.bar(cities, values)\nax.set_title(\"Your order totals\")\nax.set_xlabel(\"City\")\nax.set_ylabel(\"Total\")\nbuf = io.BytesIO()\nfig.savefig(buf, format=\"png\")\nplt.close(fig)\nprint(\"totals:\", patrons)\nprint(\"high to low:\", ordered)\nprint(\"averages:\", averages)\nprint(\"bar count:\", len(ax.patches))\nprint(\"has bytes:\", len(buf.getvalue()) > 0)\nprint(\"what you built: joined orders, city totals and a saved bar chart\")"
+    }
+   ]
+  },
+  "19": {
+   "cases": [
+    {
+     "set": {
+      "customers": [
+       {
+        "id": 1,
+        "city": "north"
+       },
+       {
+        "id": 2,
+        "city": "south"
+       },
+       {
+        "id": 3,
+        "city": "north"
+       }
+      ],
+      "orders": [
+       {
+        "customer_id": 1,
+        "month": "Jan",
+        "total": 10
+       },
+       {
+        "customer_id": 2,
+        "month": "Feb",
+        "total": 20
+       },
+       {
+        "customer_id": 3,
+        "month": "Jan",
+        "total": 30
+       },
+       {
+        "customer_id": 1,
+        "month": "Feb",
+        "total": 40
+       }
+      ]
+     },
+     "label": "pairs across two months",
+     "expect": "pair count: 4\nsorted pairs: [('north', 'Feb'), ('north', 'Jan'), ('north', 'Jan'), ('south', 'Feb')]\n"
+    },
+    {
+     "set": {
+      "customers": [
+       {
+        "id": 1,
+        "city": "north"
+       },
+       {
+        "id": 2,
+        "city": "south"
+       },
+       {
+        "id": 3,
+        "city": "north"
+       }
+      ],
+      "orders": [
+       {
+        "customer_id": 1,
+        "month": "Mar",
+        "total": 5
+       },
+       {
+        "customer_id": 2,
+        "month": "Apr",
+        "total": 7
+       },
+       {
+        "customer_id": 3,
+        "month": "Mar",
+        "total": 9
+       },
+       {
+        "customer_id": 2,
+        "month": "Apr",
+        "total": 11
+       }
+      ]
+     },
+     "label": "pairs across March and April",
+     "expect": "pair count: 4\nsorted pairs: [('north', 'Mar'), ('north', 'Mar'), ('south', 'Apr'), ('south', 'Apr')]\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "customers = [{\"id\":1,\"city\":\"north\"},{\"id\":2,\"city\":\"south\"},{\"id\":3,\"city\":\"north\"}]\norders = [{\"customer_id\":1,\"month\":\"Jan\",\"total\":10},{\"customer_id\":2,\"month\":\"Feb\",\"total\":20},{\"customer_id\":3,\"month\":\"Jan\",\"total\":30},{\"customer_id\":1,\"month\":\"Feb\",\"total\":40}]\nlookup = {row[\"id\"]: row[\"city\"] for row in customers}\npairs = []\nfor order in orders:\n    city = lookup[order[\"customer_id\"]]\n    pairs.append((city, order[\"month\"]))\nprint(\"pair count:\", len(pairs))\nprint(\"sorted pairs:\", sorted(pairs))"
+    },
+    {
+     "name": "alternative loops",
+     "code": "customers = [{\"id\":1,\"city\":\"north\"},{\"id\":2,\"city\":\"south\"},{\"id\":3,\"city\":\"north\"}]\norders = [{\"customer_id\":1,\"month\":\"Jan\",\"total\":10},{\"customer_id\":2,\"month\":\"Feb\",\"total\":20},{\"customer_id\":3,\"month\":\"Jan\",\"total\":30},{\"customer_id\":1,\"month\":\"Feb\",\"total\":40}]\nlookup = {}\nfor row in customers:\n    lookup[row[\"id\"]] = row[\"city\"]\npairs = []\nfor order in orders:\n    pair = (lookup[order[\"customer_id\"]], order[\"month\"])\n    pairs.append(pair)\nprint(\"pair count:\", len(pairs))\nprint(\"sorted pairs:\", sorted(pairs))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "keeps pairs unsorted",
+     "code": "customers = [{\"id\":1,\"city\":\"north\"},{\"id\":2,\"city\":\"south\"},{\"id\":3,\"city\":\"north\"}]\norders = [{\"customer_id\":1,\"month\":\"Jan\",\"total\":10},{\"customer_id\":2,\"month\":\"Feb\",\"total\":20},{\"customer_id\":3,\"month\":\"Jan\",\"total\":30},{\"customer_id\":1,\"month\":\"Feb\",\"total\":40}]\nlookup = {row[\"id\"]: row[\"city\"] for row in customers}\npairs = []\nfor order in orders:\n    city = lookup[order[\"customer_id\"]]\n    pairs.append((city, order[\"month\"]))\nprint(\"pair count:\", len(pairs))\nprint(\"sorted pairs:\", pairs)"
+    }
+   ]
+  },
+  "24": {
+   "cases": [
+    {
+     "set": {
+      "customers": [
+       {
+        "id": 1,
+        "city": "north"
+       },
+       {
+        "id": 2,
+        "city": "south"
+       },
+       {
+        "id": 3,
+        "city": "north"
+       }
+      ],
+      "orders": [
+       {
+        "customer_id": 1,
+        "total": 10,
+        "month": "Jan"
+       },
+       {
+        "customer_id": 2,
+        "total": 20,
+        "month": "Feb"
+       },
+       {
+        "customer_id": 3,
+        "total": 30,
+        "month": "Jan"
+       },
+       {
+        "customer_id": 1,
+        "total": 40,
+        "month": "Feb"
+       },
+       {
+        "customer_id": 2,
+        "total": 50,
+        "month": "Jan"
+       }
+      ]
+     },
+     "label": "city-month pairs across Jan and Feb",
+     "expect": "month total entries: 4\nfound total: 40\nmissing default: 0\nmissing key in month totals: False\nsorted items: [(('north', 'Feb'), 40), (('north', 'Jan'), 40), (('south', 'Feb'), 20), (('south', 'Jan'), 50)]\nwhat you built: composite city and month totals\n"
+    },
+    {
+     "set": {
+      "customers": [
+       {
+        "id": 1,
+        "city": "north"
+       },
+       {
+        "id": 2,
+        "city": "south"
+       },
+       {
+        "id": 3,
+        "city": "north"
+       }
+      ],
+      "orders": [
+       {
+        "customer_id": 1,
+        "total": 5,
+        "month": "Mar"
+       },
+       {
+        "customer_id": 2,
+        "total": 7,
+        "month": "Apr"
+       },
+       {
+        "customer_id": 3,
+        "total": 9,
+        "month": "Mar"
+       },
+       {
+        "customer_id": 2,
+        "total": 11,
+        "month": "Apr"
+       },
+       {
+        "customer_id": 1,
+        "total": 13,
+        "month": "Apr"
+       }
+      ]
+     },
+     "label": "different totals across Mar and Apr",
+     "expect": "month total entries: 3\nfound total: 13\nmissing default: 0\nmissing key in month totals: False\nsorted items: [(('north', 'Apr'), 13), (('north', 'Mar'), 14), (('south', 'Apr'), 18)]\nwhat you built: composite city and month totals\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "customers = [{\"id\":1,\"city\":\"north\"},{\"id\":2,\"city\":\"south\"},{\"id\":3,\"city\":\"north\"}]\norders = [{\"customer_id\":1,\"total\":10,\"month\":\"Jan\"},{\"customer_id\":2,\"total\":20,\"month\":\"Feb\"},{\"customer_id\":3,\"total\":30,\"month\":\"Jan\"},{\"customer_id\":1,\"total\":40,\"month\":\"Feb\"},{\"customer_id\":2,\"total\":50,\"month\":\"Jan\"}]\nlookup = {row[\"id\"]: row[\"city\"] for row in customers}\nmonth_totals = {}\nfor order in orders:\n    city = lookup[order[\"customer_id\"]]\n    month = order[\"month\"]\n    key = (city, month)\n    month_totals[key] = month_totals.get(key, 0) + order[\"total\"]\nkeys = sorted(month_totals)\nfound = month_totals[keys[0]]\nmissing_key = (keys[0][0], \"missing-month\")\nmissing_value = month_totals.get(missing_key, 0)\nordered = sorted(month_totals.items())\nprint(\"month total entries:\", len(month_totals))\nprint(\"found total:\", found)\nprint(\"missing default:\", missing_value)\nprint(\"missing key in month totals:\", missing_key in month_totals)\nprint(\"sorted items:\", ordered)\nprint(\"what you built: composite city and month totals\")"
+    },
+    {
+     "name": "alternative loops",
+     "code": "customers = [{\"id\":1,\"city\":\"north\"},{\"id\":2,\"city\":\"south\"},{\"id\":3,\"city\":\"north\"}]\norders = [{\"customer_id\":1,\"total\":10,\"month\":\"Jan\"},{\"customer_id\":2,\"total\":20,\"month\":\"Feb\"},{\"customer_id\":3,\"total\":30,\"month\":\"Jan\"},{\"customer_id\":1,\"total\":40,\"month\":\"Feb\"},{\"customer_id\":2,\"total\":50,\"month\":\"Jan\"}]\nlookup = {}\nfor row in customers:\n    lookup[row[\"id\"]] = row[\"city\"]\nmonth_totals = {}\nfor order in orders:\n    city = lookup[order[\"customer_id\"]]\n    month = order[\"month\"]\n    key = (city, month)\n    if key in month_totals:\n        month_totals[key] += order[\"total\"]\n    else:\n        month_totals[key] = order[\"total\"]\nkeys = sorted(month_totals)\nfound = month_totals[keys[0]]\nmissing_key = (keys[0][0], \"missing-month\")\nmissing_value = month_totals.get(missing_key, 0)\nordered = sorted(month_totals.items())\nprint(\"month total entries:\", len(month_totals))\nprint(\"found total:\", found)\nprint(\"missing default:\", missing_value)\nprint(\"missing key in month totals:\", missing_key in month_totals)\nprint(\"sorted items:\", ordered)\nprint(\"what you built: composite city and month totals\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "overwrites duplicate city-month keys",
+     "code": "customers = [{\"id\":1,\"city\":\"north\"},{\"id\":2,\"city\":\"south\"},{\"id\":3,\"city\":\"north\"}]\norders = [{\"customer_id\":1,\"total\":10,\"month\":\"Jan\"},{\"customer_id\":2,\"total\":20,\"month\":\"Feb\"},{\"customer_id\":3,\"total\":30,\"month\":\"Jan\"},{\"customer_id\":1,\"total\":40,\"month\":\"Feb\"},{\"customer_id\":2,\"total\":50,\"month\":\"Jan\"}]\nlookup = {row[\"id\"]: row[\"city\"] for row in customers}\nmonth_totals = {}\nfor order in orders:\n    city = lookup[order[\"customer_id\"]]\n    month = order[\"month\"]\n    key = (city, month)\n    month_totals[key] = order[\"total\"]\nkeys = sorted(month_totals)\nfound = month_totals[keys[0]]\nmissing_key = (keys[0][0], \"missing-month\")\nmissing_value = month_totals.get(missing_key, 0)\nordered = sorted(month_totals.items())\nprint(\"month total entries:\", len(month_totals))\nprint(\"found total:\", found)\nprint(\"missing default:\", missing_value)\nprint(\"missing key in month totals:\", missing_key in month_totals)\nprint(\"sorted items:\", ordered)\nprint(\"what you built: composite city and month totals\")"
+    }
+   ]
+  },
+  "30": {
+   "cases": [
+    {
+     "set": {
+      "sellers": [
+       {
+        "id": 1,
+        "city": "north"
+       },
+       {
+        "id": 2,
+        "city": "south"
+       },
+       {
+        "id": 3,
+        "city": "east"
+       },
+       {
+        "id": 1,
+        "city": "west"
+       }
+      ],
+      "sales": [
+       {
+        "order_id": 301,
+        "seller_id": 1,
+        "total": 10,
+        "month": "Jan"
+       },
+       {
+        "order_id": 302,
+        "seller_id": 2,
+        "total": 20,
+        "month": "Feb"
+       },
+       {
+        "order_id": 303,
+        "seller_id": 9,
+        "total": 30,
+        "month": "Jan"
+       },
+       {
+        "order_id": 304,
+        "seller_id": 3,
+        "total": 40,
+        "month": "Feb"
+       },
+       {
+        "order_id": 305,
+        "seller_id": 1,
+        "total": 50,
+        "month": "Jan"
+       }
+      ]
+     },
+     "label": "duplicate seller and one missing sale",
+     "expect": "duplicates: [1] unique: True\njoined: 4 misses: [303]\ntotal before after match: 150 120 False\ncity totals: {'west': 60, 'south': 20, 'east': 40}\ntop city: east 40.0\nunknown total: 30\npairs: [('east', 'Feb'), ('south', 'Feb'), ('west', 'Jan')]\nwhat you built: join audit\n"
+    },
+    {
+     "set": {
+      "sellers": [
+       {
+        "id": 4,
+        "city": "east"
+       },
+       {
+        "id": 4,
+        "city": "north"
+       },
+       {
+        "id": 5,
+        "city": "south"
+       },
+       {
+        "id": 6,
+        "city": "west"
+       }
+      ],
+      "sales": [
+       {
+        "order_id": 601,
+        "seller_id": 4,
+        "total": 2,
+        "month": "Mar"
+       },
+       {
+        "order_id": 602,
+        "seller_id": 5,
+        "total": 4,
+        "month": "Apr"
+       },
+       {
+        "order_id": 603,
+        "seller_id": 99,
+        "total": 6,
+        "month": "Mar"
+       },
+       {
+        "order_id": 604,
+        "seller_id": 6,
+        "total": 8,
+        "month": "Apr"
+       },
+       {
+        "order_id": 605,
+        "seller_id": 4,
+        "total": 10,
+        "month": "Apr"
+       }
+      ]
+     },
+     "label": "different months and missing seller",
+     "expect": "duplicates: [4] unique: True\njoined: 4 misses: [603]\ntotal before after match: 30 24 False\ncity totals: {'north': 12, 'south': 4, 'west': 8}\ntop city: west 8.0\nunknown total: 6\npairs: [('north', 'Apr'), ('north', 'Mar'), ('south', 'Apr'), ('west', 'Apr')]\nwhat you built: join audit\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "sellers = [{\"id\":1,\"city\":\"north\"},{\"id\":2,\"city\":\"south\"},{\"id\":3,\"city\":\"east\"},{\"id\":1,\"city\":\"west\"}]\nsales = [{\"order_id\":301,\"seller_id\":1,\"total\":10,\"month\":\"Jan\"},{\"order_id\":302,\"seller_id\":2,\"total\":20,\"month\":\"Feb\"},{\"order_id\":303,\"seller_id\":9,\"total\":30,\"month\":\"Jan\"},{\"order_id\":304,\"seller_id\":3,\"total\":40,\"month\":\"Feb\"},{\"order_id\":305,\"seller_id\":1,\"total\":50,\"month\":\"Jan\"}]\nlookup = {}\nid_counts = {}\nfor seller in sellers:\n    lookup[seller[\"id\"]] = seller[\"city\"]\n    id_counts[seller[\"id\"]] = id_counts.get(seller[\"id\"], 0) + 1\nduplicates = [key for key, count in id_counts.items() if count > 1]\njoined = []\nmisses = []\nfor sale in sales:\n    city = lookup.get(sale[\"seller_id\"])\n    if city is None:\n        misses.append(sale[\"order_id\"])\n        continue\n    joined.append({\"order_id\": sale[\"order_id\"], \"city\": city, \"total\": sale[\"total\"], \"month\": sale[\"month\"]})\ntotals = {}\ncounts = {}\nfor row in joined:\n    city = row[\"city\"]\n    totals[city] = totals.get(city, 0) + row[\"total\"]\n    counts[city] = counts.get(city, 0) + 1\nordered = sorted(totals.items(), key=lambda item: item[1], reverse=True)\naverages = {city: round(totals[city] / counts[city], 2) for city in totals}\nranked = sorted(averages.items(), key=lambda item: item[1], reverse=True)\ntop_city = ranked[0][0] if ranked else None\nall_totals = {}\nfor sale in sales:\n    city = lookup.get(sale[\"seller_id\"], \"unknown\")\n    all_totals[city] = all_totals.get(city, 0) + sale[\"total\"]\njoined_ids = [row[\"order_id\"] for row in joined]\nbefore_total = sum(sale[\"total\"] for sale in sales)\nafter_total = sum(row[\"total\"] for row in joined)\npairs = sorted({(row[\"city\"], row[\"month\"]) for row in joined})\nprint(\"duplicates:\", duplicates, \"unique:\", len(joined_ids) == len(set(joined_ids)))\nprint(\"joined:\", len(joined), \"misses:\", misses)\nprint(\"total before after match:\", before_total, after_total, before_total == after_total)\nprint(\"city totals:\", totals)\nprint(\"top city:\", top_city, averages.get(top_city))\nprint(\"unknown total:\", all_totals.get(\"unknown\", 0))\nprint(\"pairs:\", pairs)\nprint(\"what you built: join audit\")"
+    },
+    {
+     "name": "alternative loops",
+     "code": "sellers = [{\"id\":1,\"city\":\"north\"},{\"id\":2,\"city\":\"south\"},{\"id\":3,\"city\":\"east\"},{\"id\":1,\"city\":\"west\"}]\nsales = [{\"order_id\":301,\"seller_id\":1,\"total\":10,\"month\":\"Jan\"},{\"order_id\":302,\"seller_id\":2,\"total\":20,\"month\":\"Feb\"},{\"order_id\":303,\"seller_id\":9,\"total\":30,\"month\":\"Jan\"},{\"order_id\":304,\"seller_id\":3,\"total\":40,\"month\":\"Feb\"},{\"order_id\":305,\"seller_id\":1,\"total\":50,\"month\":\"Jan\"}]\nlookup = {}\nid_counts = {}\nfor seller in sellers:\n    lookup[seller[\"id\"]] = seller[\"city\"]\n    id_counts[seller[\"id\"]] = id_counts.get(seller[\"id\"], 0) + 1\nduplicates = []\nfor key, count in id_counts.items():\n    if count > 1:\n        duplicates.append(key)\njoined = []\nmisses = []\nfor sale in sales:\n    city = lookup.get(sale[\"seller_id\"])\n    if city is None:\n        misses.append(sale[\"order_id\"])\n        continue\n    joined.append({\"order_id\": sale[\"order_id\"], \"city\": city, \"total\": sale[\"total\"], \"month\": sale[\"month\"]})\ntotals = {}\ncounts = {}\nfor row in joined:\n    city = row[\"city\"]\n    totals[city] = totals.get(city, 0) + row[\"total\"]\n    counts[city] = counts.get(city, 0) + 1\nordered = sorted(totals.items(), key=lambda item: item[1], reverse=True)\naverages = {city: round(totals[city] / counts[city], 2) for city in totals}\nranked = sorted(averages.items(), key=lambda item: item[1], reverse=True)\ntop_city = ranked[0][0] if ranked else None\nall_totals = {}\nfor sale in sales:\n    city = lookup.get(sale[\"seller_id\"], \"unknown\")\n    all_totals[city] = all_totals.get(city, 0) + sale[\"total\"]\njoined_ids = [row[\"order_id\"] for row in joined]\nbefore_total = sum(sale[\"total\"] for sale in sales)\nafter_total = sum(row[\"total\"] for row in joined)\npairs = sorted({(row[\"city\"], row[\"month\"]) for row in joined})\nprint(\"duplicates:\", duplicates, \"unique:\", len(joined_ids) == len(set(joined_ids)))\nprint(\"joined:\", len(joined), \"misses:\", misses)\nprint(\"total before after match:\", before_total, after_total, before_total == after_total)\nprint(\"city totals:\", totals)\nprint(\"top city:\", top_city, averages.get(top_city))\nprint(\"unknown total:\", all_totals.get(\"unknown\", 0))\nprint(\"pairs:\", pairs)\nprint(\"what you built: join audit\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "drops the unknown bucket",
+     "code": "sellers = [{\"id\":1,\"city\":\"north\"},{\"id\":2,\"city\":\"south\"},{\"id\":3,\"city\":\"east\"},{\"id\":1,\"city\":\"west\"}]\nsales = [{\"order_id\":301,\"seller_id\":1,\"total\":10,\"month\":\"Jan\"},{\"order_id\":302,\"seller_id\":2,\"total\":20,\"month\":\"Feb\"},{\"order_id\":303,\"seller_id\":9,\"total\":30,\"month\":\"Jan\"},{\"order_id\":304,\"seller_id\":3,\"total\":40,\"month\":\"Feb\"},{\"order_id\":305,\"seller_id\":1,\"total\":50,\"month\":\"Jan\"}]\nlookup = {}\nid_counts = {}\nfor seller in sellers:\n    lookup[seller[\"id\"]] = seller[\"city\"]\n    id_counts[seller[\"id\"]] = id_counts.get(seller[\"id\"], 0) + 1\nduplicates = [key for key, count in id_counts.items() if count > 1]\njoined = []\nmisses = []\nfor sale in sales:\n    city = lookup.get(sale[\"seller_id\"])\n    if city is None:\n        misses.append(sale[\"order_id\"])\n        continue\n    joined.append({\"order_id\": sale[\"order_id\"], \"city\": city, \"total\": sale[\"total\"], \"month\": sale[\"month\"]})\ntotals = {}\ncounts = {}\nfor row in joined:\n    city = row[\"city\"]\n    totals[city] = totals.get(city, 0) + row[\"total\"]\n    counts[city] = counts.get(city, 0) + 1\nordered = sorted(totals.items(), key=lambda item: item[1], reverse=True)\naverages = {city: round(totals[city] / counts[city], 2) for city in totals}\nranked = sorted(averages.items(), key=lambda item: item[1], reverse=True)\ntop_city = ranked[0][0] if ranked else None\nall_totals = {}\nfor row in joined:\n    all_totals[row[\"city\"]] = all_totals.get(row[\"city\"], 0) + row[\"total\"]\njoined_ids = [row[\"order_id\"] for row in joined]\nbefore_total = sum(sale[\"total\"] for sale in sales)\nafter_total = sum(row[\"total\"] for row in joined)\npairs = sorted({(row[\"city\"], row[\"month\"]) for row in joined})\nprint(\"duplicates:\", duplicates, \"unique:\", len(joined_ids) == len(set(joined_ids)))\nprint(\"joined:\", len(joined), \"misses:\", misses)\nprint(\"total before after match:\", before_total, after_total, before_total == after_total)\nprint(\"city totals:\", totals)\nprint(\"top city:\", top_city, averages.get(top_city))\nprint(\"unknown total:\", all_totals.get(\"unknown\", 0))\nprint(\"pairs:\", pairs)\nprint(\"what you built: join audit\")"
+    }
+   ]
+  },
+  "36": {
+   "cases": [
+    {
+     "set": {
+      "customers": [
+       {
+        "id": 1,
+        "city": "north"
+       },
+       {
+        "id": 2,
+        "city": "south"
+       },
+       {
+        "id": 3,
+        "city": "east"
+       }
+      ],
+      "orders": [
+       {
+        "order_id": 701,
+        "customer_id": 1,
+        "total": 20
+       },
+       {
+        "order_id": 702,
+        "customer_id": 2,
+        "total": 30
+       },
+       {
+        "order_id": 703,
+        "customer_id": 9,
+        "total": 40
+       },
+       {
+        "order_id": 704,
+        "customer_id": 1,
+        "total": 10
+       },
+       {
+        "order_id": 705,
+        "customer_id": 3,
+        "total": 50
+       }
+      ]
+     },
+     "label": "three cities with one missing customer",
+     "expect": "joined count: 4 misses: [703]\ntotals high to low: [('east', 50), ('north', 30), ('south', 30)]\naverages: east 50.00, north 15.00, south 30.00\ntop average city: east 50.0\nwhat you built: lookup.get join, misses, city totals and averages\n"
+    },
+    {
+     "set": {
+      "customers": [
+       {
+        "id": 21,
+        "city": "west"
+       },
+       {
+        "id": 22,
+        "city": "west"
+       },
+       {
+        "id": 23,
+        "city": "north"
+       }
+      ],
+      "orders": [
+       {
+        "order_id": 801,
+        "customer_id": 21,
+        "total": 5
+       },
+       {
+        "order_id": 802,
+        "customer_id": 22,
+        "total": 7
+       },
+       {
+        "order_id": 803,
+        "customer_id": 99,
+        "total": 9
+       },
+       {
+        "order_id": 804,
+        "customer_id": 23,
+        "total": 11
+       },
+       {
+        "order_id": 805,
+        "customer_id": 23,
+        "total": 13
+       }
+      ]
+     },
+     "label": "two west customers and one missing order",
+     "expect": "joined count: 4 misses: [803]\ntotals high to low: [('north', 24), ('west', 12)]\naverages: north 12.00, west 6.00\ntop average city: north 12.0\nwhat you built: lookup.get join, misses, city totals and averages\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "customers = [{\"id\":1,\"city\":\"north\"},{\"id\":2,\"city\":\"south\"},{\"id\":3,\"city\":\"east\"}]\norders = [{\"order_id\":701,\"customer_id\":1,\"total\":20},{\"order_id\":702,\"customer_id\":2,\"total\":30},{\"order_id\":703,\"customer_id\":9,\"total\":40},{\"order_id\":704,\"customer_id\":1,\"total\":10},{\"order_id\":705,\"customer_id\":3,\"total\":50}]\nlookup = {row[\"id\"]: row[\"city\"] for row in customers}\njoined = []\nmisses = []\nfor order in orders:\n    city = lookup.get(order[\"customer_id\"])\n    if city is None:\n        misses.append(order[\"order_id\"])\n        continue\n    joined.append({\"order_id\": order[\"order_id\"], \"city\": city, \"total\": order[\"total\"]})\ntotals = {}\ncounts = {}\nfor row in joined:\n    city = row[\"city\"]\n    totals[city] = totals.get(city, 0) + row[\"total\"]\n    counts[city] = counts.get(city, 0) + 1\nordered = sorted(totals.items(), key=lambda item: item[1], reverse=True)\naverages = {city: round(totals[city] / counts[city], 2) for city in totals}\nranked = sorted(averages.items(), key=lambda item: item[1], reverse=True)\ntop_city = ranked[0][0] if ranked else None\nprint(\"joined count:\", len(joined), \"misses:\", misses)\nprint(\"totals high to low:\", ordered)\nprint(\"averages:\", \", \".join(f\"{city} {avg:.2f}\" for city, avg in sorted(averages.items())))\nprint(\"top average city:\", top_city, averages.get(top_city))\nprint(\"what you built: lookup.get join, misses, city totals and averages\")"
+    },
+    {
+     "name": "alternative loops",
+     "code": "customers = [{\"id\":1,\"city\":\"north\"},{\"id\":2,\"city\":\"south\"},{\"id\":3,\"city\":\"east\"}]\norders = [{\"order_id\":701,\"customer_id\":1,\"total\":20},{\"order_id\":702,\"customer_id\":2,\"total\":30},{\"order_id\":703,\"customer_id\":9,\"total\":40},{\"order_id\":704,\"customer_id\":1,\"total\":10},{\"order_id\":705,\"customer_id\":3,\"total\":50}]\nlookup = {}\nfor row in customers:\n    lookup[row[\"id\"]] = row[\"city\"]\njoined = []\nmisses = []\nfor order in orders:\n    city = lookup.get(order[\"customer_id\"])\n    if city is None:\n        misses.append(order[\"order_id\"])\n        continue\n    joined.append({\"order_id\": order[\"order_id\"], \"city\": city, \"total\": order[\"total\"]})\ntotals = {}\ncounts = {}\nfor row in joined:\n    city = row[\"city\"]\n    totals[city] = totals.get(city, 0) + row[\"total\"]\n    counts[city] = counts.get(city, 0) + 1\nordered = sorted(totals.items(), key=lambda item: item[1], reverse=True)\naverages = {city: round(totals[city] / counts[city], 2) for city in totals}\nranked = sorted(averages.items(), key=lambda item: item[1], reverse=True)\ntop_city = ranked[0][0] if ranked else None\nprint(\"joined count:\", len(joined), \"misses:\", misses)\nprint(\"totals high to low:\", ordered)\nprint(\"averages:\", \", \".join(f\"{city} {avg:.2f}\" for city, avg in sorted(averages.items())))\nprint(\"top average city:\", top_city, averages.get(top_city))\nprint(\"what you built: lookup.get join, misses, city totals and averages\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "sorts totals low to high",
+     "code": "customers = [{\"id\":1,\"city\":\"north\"},{\"id\":2,\"city\":\"south\"},{\"id\":3,\"city\":\"east\"}]\norders = [{\"order_id\":701,\"customer_id\":1,\"total\":20},{\"order_id\":702,\"customer_id\":2,\"total\":30},{\"order_id\":703,\"customer_id\":9,\"total\":40},{\"order_id\":704,\"customer_id\":1,\"total\":10},{\"order_id\":705,\"customer_id\":3,\"total\":50}]\nlookup = {row[\"id\"]: row[\"city\"] for row in customers}\njoined = []\nmisses = []\nfor order in orders:\n    city = lookup.get(order[\"customer_id\"])\n    if city is None:\n        misses.append(order[\"order_id\"])\n        continue\n    joined.append({\"order_id\": order[\"order_id\"], \"city\": city, \"total\": order[\"total\"]})\ntotals = {}\ncounts = {}\nfor row in joined:\n    city = row[\"city\"]\n    totals[city] = totals.get(city, 0) + row[\"total\"]\n    counts[city] = counts.get(city, 0) + 1\nordered = sorted(totals.items(), key=lambda item: item[1], reverse=False)\naverages = {city: round(totals[city] / counts[city], 2) for city in totals}\nranked = sorted(averages.items(), key=lambda item: item[1], reverse=True)\ntop_city = ranked[0][0] if ranked else None\nprint(\"joined count:\", len(joined), \"misses:\", misses)\nprint(\"totals high to low:\", ordered)\nprint(\"averages:\", \", \".join(f\"{city} {avg:.2f}\" for city, avg in sorted(averages.items())))\nprint(\"top average city:\", top_city, averages.get(top_city))\nprint(\"what you built: lookup.get join, misses, city totals and averages\")"
+    }
+   ]
+  },
+  "40": {
+   "cases": [
+    {
+     "set": {
+      "customers": [
+       {
+        "id": 1,
+        "city": "north"
+       },
+       {
+        "id": 2,
+        "city": "south"
+       },
+       {
+        "id": 3,
+        "city": "east"
+       },
+       {
+        "id": 4,
+        "city": "west"
+       }
+      ],
+      "orders": [
+       {
+        "order_id": 901,
+        "customer_id": 1,
+        "total": 20
+       },
+       {
+        "order_id": 902,
+        "customer_id": 2,
+        "total": 30
+       },
+       {
+        "order_id": 903,
+        "customer_id": 9,
+        "total": 40
+       },
+       {
+        "order_id": 904,
+        "customer_id": 3,
+        "total": 10
+       },
+       {
+        "order_id": 905,
+        "customer_id": 4,
+        "total": 50
+       }
+      ]
+     },
+     "label": "four customers and one missing order",
+     "expect": "joined count: 4 misses: [903]\ntotals high to low: [('west', 50), ('south', 30), ('north', 20), ('east', 10)]\naverages: east 10.00, north 20.00, south 30.00, west 50.00\nwhat you built: try join, city totals, averages and a saved chart\n"
+    },
+    {
+     "set": {
+      "customers": [
+       {
+        "id": 11,
+        "city": "west"
+       },
+       {
+        "id": 12,
+        "city": "west"
+       },
+       {
+        "id": 13,
+        "city": "south"
+       },
+       {
+        "id": 14,
+        "city": "east"
+       }
+      ],
+      "orders": [
+       {
+        "order_id": 1001,
+        "customer_id": 11,
+        "total": 2
+       },
+       {
+        "order_id": 1002,
+        "customer_id": 12,
+        "total": 4
+       },
+       {
+        "order_id": 1003,
+        "customer_id": 99,
+        "total": 6
+       },
+       {
+        "order_id": 1004,
+        "customer_id": 13,
+        "total": 8
+       },
+       {
+        "order_id": 1005,
+        "customer_id": 14,
+        "total": 10
+       }
+      ]
+     },
+     "label": "different cities and totals",
+     "expect": "joined count: 4 misses: [1003]\ntotals high to low: [('east', 10), ('south', 8), ('west', 6)]\naverages: east 10.00, south 8.00, west 3.00\nwhat you built: try join, city totals, averages and a saved chart\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import io\nimport matplotlib.pyplot as plt\ncustomers = [{\"id\":1,\"city\":\"north\"},{\"id\":2,\"city\":\"south\"},{\"id\":3,\"city\":\"east\"},{\"id\":4,\"city\":\"west\"}]\norders = [{\"order_id\":901,\"customer_id\":1,\"total\":20},{\"order_id\":902,\"customer_id\":2,\"total\":30},{\"order_id\":903,\"customer_id\":9,\"total\":40},{\"order_id\":904,\"customer_id\":3,\"total\":10},{\"order_id\":905,\"customer_id\":4,\"total\":50}]\nlookup = {row[\"id\"]: row[\"city\"] for row in customers}\njoined = []\nmisses = []\nfor order in orders:\n    try:\n        city = lookup[order[\"customer_id\"]]\n    except KeyError:\n        misses.append(order[\"order_id\"])\n        continue\n    joined.append({\"order_id\": order[\"order_id\"], \"city\": city, \"total\": order[\"total\"]})\ntotals = {}\ncounts = {}\nfor row in joined:\n    city = row[\"city\"]\n    totals[city] = totals.get(city, 0) + row[\"total\"]\n    counts[city] = counts.get(city, 0) + 1\nordered = sorted(totals.items(), key=lambda item: item[1], reverse=True)\naverages = {city: round(totals[city] / counts[city], 2) for city in totals}\nfig, ax = plt.subplots(figsize=(6, 4))\ncities = [row[0] for row in ordered]\nvalues = [row[1] for row in ordered]\nax.bar(cities, values)\nax.set_title(\"Your order totals\")\nax.set_xlabel(\"City\")\nax.set_ylabel(\"Total\")\nbuf = io.BytesIO()\nfig.savefig(buf, format=\"png\")\nplt.close(fig)\nprint(\"joined count:\", len(joined), \"misses:\", misses)\nprint(\"totals high to low:\", ordered)\nprint(\"averages:\", \", \".join(f\"{city} {avg:.2f}\" for city, avg in sorted(averages.items())))\nprint(\"what you built: try join, city totals, averages and a saved chart\")"
+    },
+    {
+     "name": "alternative loops",
+     "code": "import io\nimport matplotlib.pyplot as plt\ncustomers = [{\"id\":1,\"city\":\"north\"},{\"id\":2,\"city\":\"south\"},{\"id\":3,\"city\":\"east\"},{\"id\":4,\"city\":\"west\"}]\norders = [{\"order_id\":901,\"customer_id\":1,\"total\":20},{\"order_id\":902,\"customer_id\":2,\"total\":30},{\"order_id\":903,\"customer_id\":9,\"total\":40},{\"order_id\":904,\"customer_id\":3,\"total\":10},{\"order_id\":905,\"customer_id\":4,\"total\":50}]\nlookup = {}\nfor row in customers:\n    lookup[row[\"id\"]] = row[\"city\"]\njoined = []\nmisses = []\nfor order in orders:\n    try:\n        city = lookup[order[\"customer_id\"]]\n    except KeyError:\n        misses.append(order[\"order_id\"])\n        continue\n    joined.append({\"order_id\": order[\"order_id\"], \"city\": city, \"total\": order[\"total\"]})\ntotals = {}\ncounts = {}\nfor row in joined:\n    city = row[\"city\"]\n    if city in totals:\n        totals[city] += row[\"total\"]\n    else:\n        totals[city] = row[\"total\"]\n    counts[city] = counts.get(city, 0) + 1\nordered = sorted(totals.items(), key=lambda item: item[1], reverse=True)\naverages = {city: round(totals[city] / counts[city], 2) for city in totals}\nfig, ax = plt.subplots(figsize=(6, 4))\ncities = [row[0] for row in ordered]\nvalues = [row[1] for row in ordered]\nax.bar(cities, values)\nax.set_title(\"Your order totals\")\nax.set_xlabel(\"City\")\nax.set_ylabel(\"Total\")\nbuf = io.BytesIO()\nfig.savefig(buf, format=\"png\")\nplt.close(fig)\nprint(\"joined count:\", len(joined), \"misses:\", misses)\nprint(\"totals high to low:\", ordered)\nprint(\"averages:\", \", \".join(f\"{city} {avg:.2f}\" for city, avg in sorted(averages.items())))\nprint(\"what you built: try join, city totals, averages and a saved chart\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "sorts totals low to high",
+     "code": "import io\nimport matplotlib.pyplot as plt\ncustomers = [{\"id\":1,\"city\":\"north\"},{\"id\":2,\"city\":\"south\"},{\"id\":3,\"city\":\"east\"},{\"id\":4,\"city\":\"west\"}]\norders = [{\"order_id\":901,\"customer_id\":1,\"total\":20},{\"order_id\":902,\"customer_id\":2,\"total\":30},{\"order_id\":903,\"customer_id\":9,\"total\":40},{\"order_id\":904,\"customer_id\":3,\"total\":10},{\"order_id\":905,\"customer_id\":4,\"total\":50}]\nlookup = {row[\"id\"]: row[\"city\"] for row in customers}\njoined = []\nmisses = []\nfor order in orders:\n    try:\n        city = lookup[order[\"customer_id\"]]\n    except KeyError:\n        misses.append(order[\"order_id\"])\n        continue\n    joined.append({\"order_id\": order[\"order_id\"], \"city\": city, \"total\": order[\"total\"]})\ntotals = {}\ncounts = {}\nfor row in joined:\n    city = row[\"city\"]\n    totals[city] = totals.get(city, 0) + row[\"total\"]\n    counts[city] = counts.get(city, 0) + 1\nordered = sorted(totals.items(), key=lambda item: item[1], reverse=False)\naverages = {city: round(totals[city] / counts[city], 2) for city in totals}\nfig, ax = plt.subplots(figsize=(6, 4))\ncities = [row[0] for row in ordered]\nvalues = [row[1] for row in ordered]\nax.bar(cities, values)\nax.set_title(\"Your order totals\")\nax.set_xlabel(\"City\")\nax.set_ylabel(\"Total\")\nbuf = io.BytesIO()\nfig.savefig(buf, format=\"png\")\nplt.close(fig)\nprint(\"joined count:\", len(joined), \"misses:\", misses)\nprint(\"totals high to low:\", ordered)\nprint(\"averages:\", \", \".join(f\"{city} {avg:.2f}\" for city, avg in sorted(averages.items())))\nprint(\"what you built: try join, city totals, averages and a saved chart\")"
+    }
+   ]
+  }
+ }
+}

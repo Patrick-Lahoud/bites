@@ -1,0 +1,27 @@
+{
+ "unit": "featuretable",
+ "module": "featuretable",
+ "items": {
+  "4": {
+   "skip": "Free-choice categories and rows with no named input variables or callable function in the task."
+  },
+  "6": {
+   "skip": "Free-choice raw rows and city names; the named outputs are built inside the code and cannot be rebound as hidden inputs."
+  },
+  "12": {
+   "skip": "Free-choice dated rows with no named input variable in the task; rolling and lag values are computed internally."
+  },
+  "18": {
+   "skip": "Free-choice eight rows with no named input variable; kept_rows and kept_labels are outputs, not inputs."
+  },
+  "24": {
+   "skip": "Free-choice four rows with no named input variable or callable function in the task."
+  },
+  "32": {
+   "skip": "Free-choice channels and rows with no named input variable or callable function in the task."
+  },
+  "40": {
+   "skip": "Free-choice seven rows and labels with no named input variable; rolling3, lag1 and kept rows are computed internally."
+  }
+ }
+}

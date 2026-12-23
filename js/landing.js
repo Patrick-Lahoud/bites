@@ -1,10 +1,10 @@
 // The landing page. A real page, with live demos that run on their own.
 // It has one job: make someone press Start now.
 
-import { UNITS } from "./units.js?v=220";
-import { brandMarkSvg } from "./brand.js?v=220";
-import { countUp, reduceMotion, onceInView, cssToken } from "./motion.js?v=220";
-import { preload, runPython } from "./python.js?v=220";
+import { UNITS } from "./units.js?v=221";
+import { brandMarkSvg } from "./brand.js?v=221";
+import { countUp, reduceMotion, onceInView, cssToken } from "./motion.js?v=221";
+import { preload, runPython } from "./python.js?v=221";
 
 const esc = (value) =>
   String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

@@ -1,0 +1,293 @@
+{
+ "unit": "weights",
+ "module": "weights",
+ "items": {
+  "3": {
+   "cases": [
+    {
+     "call": "print(predict({'w1': 2, 'w2': 3, 'b': 4}, (5, 6, 0)))",
+     "expect": "32\n",
+     "label": "predict with weights 2, 3, 4 on row (5, 6, 0)"
+    },
+    {
+     "call": "print(predict({'w1': 1, 'w2': 10, 'b': 7}, (4, 2, 0)))",
+     "expect": "31\n",
+     "label": "predict with weights 1, 10, 7 on row (4, 2, 0)"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "weights = {\"w1\": 5, \"w2\": 2, \"b\": 10}\n\ndef predict(weights, row):\n    hours, sleep, score = row\n    return weights[\"w1\"] * hours + weights[\"w2\"] * sleep + weights[\"b\"]\n\nrow = (4, 7, 44)\nprint(\"row:\", row, \"guess:\", predict(weights, row))\n"
+    },
+    {
+     "name": "alternative unpack weights first",
+     "code": "weights = {\"w1\": 4, \"w2\": 3, \"b\": 5}\n\ndef predict(weights, row):\n    w1 = weights[\"w1\"]\n    w2 = weights[\"w2\"]\n    b = weights[\"b\"]\n    hours = row[0]\n    sleep = row[1]\n    return w1 * hours + w2 * sleep + b\n\nrow = (3, 5, 30)\nguess = predict(weights, row)\nprint(\"the row is\", row, \"and the guess is\", guess)\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "ignores the starting number b",
+     "code": "weights = {\"w1\": 5, \"w2\": 2, \"b\": 10}\n\ndef predict(weights, row):\n    hours, sleep, score = row\n    return weights[\"w1\"] * hours + weights[\"w2\"] * sleep\n\nrow = (4, 7, 44)\nprint(\"row:\", row, \"guess:\", predict(weights, row))\n"
+    }
+   ]
+  },
+  "6": {
+   "cases": [
+    {
+     "set": {
+      "rows": [
+       [
+        1,
+        2,
+        10
+       ],
+       [
+        2,
+        3,
+        20
+       ],
+       [
+        3,
+        4,
+        30
+       ],
+       [
+        4,
+        5,
+        40
+       ],
+       [
+        5,
+        6,
+        50
+       ],
+       [
+        6,
+        7,
+        60
+       ]
+      ],
+      "w1": 2,
+      "w2": 3,
+      "b": 4
+     },
+     "expect": "",
+     "has": [
+      "mean gap: 10.5",
+      "mean squared gap: 183.167"
+     ],
+     "label": "six rows with w1 = 2, w2 = 3, b = 4"
+    },
+    {
+     "set": {
+      "rows": [
+       [
+        0,
+        1,
+        5
+       ],
+       [
+        1,
+        2,
+        8
+       ],
+       [
+        2,
+        3,
+        11
+       ],
+       [
+        3,
+        4,
+        14
+       ],
+       [
+        4,
+        5,
+        17
+       ],
+       [
+        5,
+        6,
+        20
+       ]
+      ],
+      "w1": 1,
+      "w2": 1,
+      "b": 0
+     },
+     "expect": "",
+     "has": [
+      "mean gap: 6.5",
+      "mean squared gap: 45.167"
+     ],
+     "label": "six rows with w1 = 1, w2 = 1, b = 0"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "rows = [(2, 3, 20), (3, 2, 22), (4, 5, 35), (5, 4, 38), (6, 5, 43), (7, 6, 50)]\nw1 = 4\nw2 = 2\nb = 5\nprint(\"hours sleep score guess gap\")\ngap_sum = 0\nsq_sum = 0\nfor hours, sleep, score in rows:\n    guess = w1 * hours + w2 * sleep + b\n    gap = score - guess\n    gap_sum += gap\n    sq_sum += gap * gap\n    print(hours, sleep, score, guess, gap)\nprint(\"mean gap:\", round(gap_sum / len(rows), 3))\nprint(\"mean squared gap:\", round(sq_sum / len(rows), 3))\n"
+    },
+    {
+     "name": "alternative accumulate squares with sum",
+     "code": "rows = [(1, 1, 7), (2, 1, 10), (3, 2, 18), (4, 2, 20), (5, 3, 26), (6, 3, 30)]\nw1 = 2\nw2 = 4\nb = 1\nprint(\"hours sleep score guess gap\")\ngaps = []\nfor hours, sleep, score in rows:\n    guess = w1 * hours + w2 * sleep + b\n    gap = score - guess\n    gaps.append(gap)\n    print(hours, sleep, score, guess, gap)\nmean_gap = sum(gaps) / len(gaps)\nmean_sq = sum(g * g for g in gaps) / len(gaps)\nprint(\"mean gap:\", round(mean_gap, 3))\nprint(\"mean squared gap:\", round(mean_sq, 3))\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "hardcodes mean values instead of using the rows",
+     "code": "rows = [(2, 3, 20), (3, 2, 22), (4, 5, 35), (5, 4, 38), (6, 5, 43), (7, 6, 50)]\nw1 = 4\nw2 = 2\nb = 5\nprint(\"hours sleep score guess gap\")\ngap_sum = 0\nsq_sum = 0\nfor hours, sleep, score in rows:\n    guess = w1 * hours + w2 * sleep + b\n    gap = score - guess\n    gap_sum += gap\n    sq_sum += gap * gap\n    print(hours, sleep, score, guess, gap)\nprint(\"mean gap:\", 2.333)\nprint(\"mean squared gap:\", 9.999)\n"
+    }
+   ]
+  },
+  "12": {
+   "cases": [
+    {
+     "call": "print(mean_sq([(1, 2, 3), (2, 3, 4)], {'w1': 1, 'w2': 1, 'b': 0}))",
+     "expect": "0.5\n",
+     "label": "mean_sq on two rows with gaps 0 and -1"
+    },
+    {
+     "call": "print(mean_sq([(10, 0, 50), (20, 0, 70), (30, 0, 90)], {'w1': 2, 'w2': 5, 'b': 10}))",
+     "expect": "400.0\n",
+     "label": "mean_sq on three rows with squared gap 400"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "rows = [(2, 3, 20), (3, 2, 22), (4, 5, 35), (5, 4, 38), (6, 5, 43), (7, 6, 50)]\nw1 = 4\nw2 = 2\nb = 5\n\ndef mean_sq(rows, weights):\n    total = 0\n    for hours, sleep, score in rows:\n        guess = weights[\"w1\"] * hours + weights[\"w2\"] * sleep + weights[\"b\"]\n        gap = score - guess\n        total += gap * gap\n    return total / len(rows)\n\nweights = {\"w1\": w1, \"w2\": w2, \"b\": b}\nprint(\"before gap:\", round(mean_sq(rows, weights), 3))\nfor round_no in [1, 2]:\n    for key in [\"w1\", \"w2\", \"b\"]:\n        pass\n    print(\"round\", round_no, \"weights:\", weights, \"gap:\", round(mean_sq(rows, weights), 3))\nprint(\"settled weights:\", weights)\nprint(\"changed in round 2:\", [])\n"
+    },
+    {
+     "name": "alternative comprehension",
+     "code": "rows = [(1, 1, 7), (2, 1, 10), (3, 2, 18), (4, 2, 20), (5, 3, 26), (6, 3, 30)]\nw1 = 2\nw2 = 4\nb = 1\n\ndef mean_sq(rows, weights):\n    gaps = [score - (weights[\"w1\"] * hours + weights[\"w2\"] * sleep + weights[\"b\"]) for hours, sleep, score in rows]\n    return sum(gap * gap for gap in gaps) / len(gaps)\n\nweights = {\"w1\": w1, \"w2\": w2, \"b\": b}\nprint(\"before gap:\", round(mean_sq(rows, weights), 3))\nfor round_no in [1, 2]:\n    for key in [\"w1\", \"w2\", \"b\"]:\n        continue\n    print(\"round\", round_no, \"weights:\", weights, \"gap:\", round(mean_sq(rows, weights), 3))\nprint(\"settled weights:\", weights)\nprint(\"changed in round 2:\", [])\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "uses absolute gap instead of squared gap",
+     "code": "rows = [(2, 3, 20), (3, 2, 22), (4, 5, 35), (5, 4, 38), (6, 5, 43), (7, 6, 50)]\nw1 = 4\nw2 = 2\nb = 5\n\ndef mean_sq(rows, weights):\n    total = 0\n    for hours, sleep, score in rows:\n        guess = weights[\"w1\"] * hours + weights[\"w2\"] * sleep + weights[\"b\"]\n        total += abs(score - guess)\n    return total / len(rows)\n\nweights = {\"w1\": w1, \"w2\": w2, \"b\": b}\nprint(\"before gap:\", round(mean_sq(rows, weights), 3))\nfor round_no in [1, 2]:\n    for key in [\"w1\", \"w2\", \"b\"]:\n        pass\n    print(\"round\", round_no, \"weights:\", weights, \"gap:\", round(mean_sq(rows, weights), 3))\nprint(\"settled weights:\", weights)\nprint(\"changed in round 2:\", [])\n"
+    }
+   ]
+  },
+  "18": {
+   "cases": [
+    {
+     "set": {
+      "rows": [
+       [
+        0,
+        0,
+        10
+       ],
+       [
+        0,
+        1,
+        20
+       ],
+       [
+        1,
+        0,
+        30
+       ],
+       [
+        1,
+        1,
+        40
+       ],
+       [
+        0,
+        1,
+        25
+       ],
+       [
+        1,
+        0,
+        35
+       ]
+      ],
+      "w1": 137,
+      "w2": 211,
+      "b": 307
+     },
+     "expect": "",
+     "has": [
+      "scaled w1: 137",
+      "scaled w2: 211",
+      "scaled b: 307",
+      "same guesses: true"
+     ],
+     "label": "one-unit spans with weights 137, 211 and 307"
+    },
+    {
+     "set": {
+      "rows": [
+       [
+        10,
+        20,
+        50
+       ],
+       [
+        12,
+        23,
+        60
+       ],
+       [
+        10,
+        23,
+        55
+       ],
+       [
+        12,
+        20,
+        58
+       ],
+       [
+        10,
+        22,
+        52
+       ],
+       [
+        12,
+        21,
+        56
+       ]
+      ],
+      "w1": 5,
+      "w2": 7,
+      "b": 11
+     },
+     "expect": "",
+     "has": [
+      "scaled w1: 10",
+      "scaled w2: 21",
+      "scaled b: 201",
+      "same guesses: true"
+     ],
+     "label": "spans 2 and 3 with weights 5, 7 and 11"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "rows = [(2, 3, 20), (3, 2, 22), (4, 5, 35), (5, 4, 38), (6, 5, 43), (7, 6, 50)]\nw1 = 4\nw2 = 2\nb = 5\nhours_low = min(row[0] for row in rows)\nhours_high = max(row[0] for row in rows)\nsleep_low = min(row[1] for row in rows)\nsleep_high = max(row[1] for row in rows)\nhours_span = hours_high - hours_low\nsleep_span = sleep_high - sleep_low\nscaled_w1 = w1 * hours_span\nscaled_w2 = w2 * sleep_span\nscaled_b = b + w1 * hours_low + w2 * sleep_low\nprint(\"scaled w1:\", scaled_w1)\nprint(\"scaled w2:\", scaled_w2)\nprint(\"scaled b:\", scaled_b)\nprint(\"hours span:\", hours_span, \"sleep span:\", sleep_span)\nprint(\"hours sleep guess scaled\")\nsame = True\nfor hours, sleep, score in rows:\n    guess = w1 * hours + w2 * sleep + b\n    scaled_hours = (hours - hours_low) / hours_span\n    scaled_sleep = (sleep - sleep_low) / sleep_span\n    scaled_guess = scaled_w1 * scaled_hours + scaled_w2 * scaled_sleep + scaled_b\n    if abs(round(guess, 1) - round(scaled_guess, 1)) > 1e-9:\n        same = False\n    print(hours, sleep, round(guess, 1), round(scaled_guess, 1))\nprint(\"same guesses:\", same)\n"
+    },
+    {
+     "name": "alternative scaled formula with low values",
+     "code": "rows = [(1, 1, 7), (2, 1, 10), (3, 2, 18), (4, 2, 20), (5, 3, 26), (6, 3, 30)]\nw1 = 2\nw2 = 4\nb = 1\nhours_values = [hours for hours, sleep, score in rows]\nsleep_values = [sleep for hours, sleep, score in rows]\nhours_low, hours_high = min(hours_values), max(hours_values)\nsleep_low, sleep_high = min(sleep_values), max(sleep_values)\nhours_span = hours_high - hours_low\nsleep_span = sleep_high - sleep_low\nscaled_w1 = w1 * hours_span\nscaled_w2 = w2 * sleep_span\nscaled_b = b + w1 * hours_low + w2 * sleep_low\nprint(\"scaled w1:\", scaled_w1)\nprint(\"scaled w2:\", scaled_w2)\nprint(\"scaled b:\", scaled_b)\nprint(\"hours span:\", hours_span, \"sleep span:\", sleep_span)\nprint(\"hours sleep guess scaled\")\nsame = True\nfor hours, sleep, score in rows:\n    guess = w1 * hours + w2 * sleep + b\n    scaled_guess = scaled_w1 * ((hours - hours_low) / hours_span) + scaled_w2 * ((sleep - sleep_low) / sleep_span) + scaled_b\n    if round(guess, 1) != round(scaled_guess, 1):\n        same = False\n    print(hours, sleep, round(guess, 1), round(scaled_guess, 1))\nprint(\"same guesses:\", same)\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "prints fixed scaled weights",
+     "code": "rows = [(2, 3, 20), (3, 2, 22), (4, 5, 35), (5, 4, 38), (6, 5, 43), (7, 6, 50)]\nw1 = 4\nw2 = 2\nb = 5\nprint(\"scaled w1: 20\")\nprint(\"scaled w2: 8\")\nprint(\"scaled b: 17\")\nprint(\"hours span: 5 sleep span: 4\")\nprint(\"hours sleep guess scaled\")\nfor hours, sleep, score in rows:\n    guess = w1 * hours + w2 * sleep + b\n    print(hours, sleep, round(guess, 1), round(guess, 1))\nprint(\"same guesses:\", True)\n"
+    }
+   ]
+  },
+  "28": {
+   "skip": "The three new rows have no named variable and predict is optional (the task allows the plain weighted sum formula), so no fixed input can override the learner rows without changing the task text."
+  }
+ }
+}

@@ -1,0 +1,557 @@
+{
+ "unit": "scaling",
+ "module": "scaling",
+ "items": {
+  "4": {
+   "skip": "task names no list variable and defines no function to call; hidden input cannot rebind the learner list"
+  },
+  "6": {
+   "cases": [
+    {
+     "set": {
+      "depths": [
+       4,
+       9,
+       12,
+       20,
+       31
+      ]
+     },
+     "label": "five delivery costs",
+     "expect": "by hand: 4 31\nbuilt in: 4 31\nrange: 27\nscaled: [0.0, 0.19, 0.3, 0.59, 1.0]\n"
+    },
+    {
+     "set": {
+      "depths": [
+       7,
+       7,
+       7,
+       7,
+       7
+      ]
+     },
+     "label": "equal costs hit the guard",
+     "expect": "by hand: 7 7\nbuilt in: 7 7\nrange: 0\nscaled: [0.0, 0.0, 0.0, 0.0, 0.0]\n"
+    },
+    {
+     "set": {
+      "depths": [
+       100,
+       20,
+       5,
+       60,
+       40
+      ]
+     },
+     "label": "unsorted costs",
+     "expect": "by hand: 5 100\nbuilt in: 5 100\nrange: 95\nscaled: [1.0, 0.16, 0.0, 0.58, 0.37]\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "depths = [10, 20, 30, 40, 50]\nlo = depths[0]\nhi = depths[0]\nfor value in depths:\n    if value < lo:\n        lo = value\n    if value > hi:\n        hi = value\nprint(\"by hand:\", lo, hi)\nprint(\"built in:\", min(depths), max(depths))\nprint(\"range:\", max(depths) - min(depths))\nif hi == lo:\n    scaled = [0.0 for value in depths]\nelse:\n    scaled = [round((value - lo) / (hi - lo), 2) for value in depths]\nprint(\"scaled:\", scaled)"
+    },
+    {
+     "name": "alternative loop",
+     "code": "depths = [3, 7, 11, 15, 19]\nlo = min(depths)\nhi = max(depths)\nfor x in depths:\n    pass\nprint(\"by hand:\", lo, hi)\nprint(\"built in:\", min(depths), max(depths))\nprint(\"range:\", hi - lo)\nif hi == lo:\n    scaled = [0.0] * len(depths)\nelse:\n    scaled = []\n    for x in depths:\n        scaled.append(round((x - lo) / (hi - lo), 2))\nprint(\"scaled:\", scaled)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "wrong denominator",
+     "code": "depths = [10, 20, 30, 40, 50]\nlo = min(depths)\nhi = max(depths)\nfor x in depths:\n    pass\nprint(\"by hand:\", lo, hi)\nprint(\"built in:\", min(depths), max(depths))\nprint(\"range:\", hi - lo)\nif hi == lo:\n    scaled = [0.0 for x in depths]\nelse:\n    scaled = [round((x - lo) / hi, 2) for x in depths]\nprint(\"scaled:\", scaled)"
+    }
+   ]
+  },
+  "12": {
+   "cases": [
+    {
+     "set": {
+      "shifts": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     },
+     "label": "six shifts",
+     "expect": "mean: 3.5\ngaps: [-2.5, -1.5, -0.5, 0.5, 1.5, 2.5]\nvariance: 2.92\nsd: 1.71\nwhat you built: mean, gaps, variance and sd\n"
+    },
+    {
+     "set": {
+      "shifts": [
+       10,
+       10,
+       10,
+       20,
+       20
+      ]
+     },
+     "label": "repeated shifts",
+     "expect": "mean: 14.0\ngaps: [-4.0, -4.0, -4.0, 6.0, 6.0]\nvariance: 24.0\nsd: 4.9\nwhat you built: mean, gaps, variance and sd\n"
+    },
+    {
+     "set": {
+      "shifts": [
+       2,
+       5,
+       8,
+       11,
+       14
+      ]
+     },
+     "label": "evenly spaced shifts",
+     "expect": "mean: 8.0\ngaps: [-6.0, -3.0, 0.0, 3.0, 6.0]\nvariance: 18.0\nsd: 4.24\nwhat you built: mean, gaps, variance and sd\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import math\nshifts = [2, 4, 4, 4, 5, 5, 7, 9]\nmean = sum(shifts) / len(shifts)\ngaps = [x - mean for x in shifts]\nvariance = sum(g * g for g in gaps) / len(shifts)\nsd = math.sqrt(variance)\nprint(\"mean:\", mean)\nprint(\"gaps:\", [round(g, 2) for g in gaps])\nprint(\"variance:\", round(variance, 2))\nprint(\"sd:\", round(sd, 2))\nprint(\"what you built: mean, gaps, variance and sd\")"
+    },
+    {
+     "name": "alternative loops",
+     "code": "import math\nshifts = [1, 2, 3, 4, 5]\nmean = 0\nfor x in shifts:\n    mean += x\nmean = mean / len(shifts)\ngaps = []\ntotal = 0\nfor x in shifts:\n    g = x - mean\n    gaps.append(g)\n    total += g * g\nvariance = total / len(shifts)\nsd = math.sqrt(variance)\nprint(\"mean:\", mean)\nprint(\"gaps:\", [round(g, 2) for g in gaps])\nprint(\"variance:\", round(variance, 2))\nprint(\"sd:\", round(sd, 2))\nprint(\"what you built: mean, gaps, variance and sd\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "wrong variance",
+     "code": "import math\nshifts = [2, 4, 4, 4, 5, 5, 7, 9]\nmean = sum(shifts) / len(shifts)\ngaps = [x - mean for x in shifts]\nvariance = sum(gaps) / len(shifts)\nsd = math.sqrt(abs(variance))\nprint(\"mean:\", mean)\nprint(\"gaps:\", [round(g, 2) for g in gaps])\nprint(\"variance:\", round(variance, 2))\nprint(\"sd:\", round(sd, 2))\nprint(\"what you built: mean, gaps, variance and sd\")"
+    }
+   ]
+  },
+  "13": {
+   "skip": "task names no list variable and defines no function to call; hidden input cannot rebind the learner list"
+  },
+  "18": {
+   "cases": [
+    {
+     "set": {
+      "train": [
+       2,
+       4,
+       6,
+       8
+      ],
+      "test": [
+       1,
+       9
+      ],
+      "a": 5,
+      "readings": 2
+     },
+     "label": "new train, test, multiplier and shift",
+     "expect": "train mean, sd: 5.0 2.24\ntest z with train stats: [-1.79, 1.79]\nshifted: [7, 47]\nshifted mean: 27.0\nzero guard: [0.0, 0.0]\nwhat you built: train stats, z-scores and a shifted test list\n"
+    },
+    {
+     "set": {
+      "train": [
+       10,
+       10,
+       20,
+       20
+      ],
+      "test": [
+       15,
+       5
+      ],
+      "a": 3,
+      "readings": -4
+     },
+     "label": "negative shift with repeated train values",
+     "expect": "train mean, sd: 15.0 5.0\ntest z with train stats: [0.0, -2.0]\nshifted: [41, 11]\nshifted mean: 26.0\nzero guard: [0.0, 0.0]\nwhat you built: train stats, z-scores and a shifted test list\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import math\ndef mean_sd(values):\n    mean = sum(values) / len(values)\n    variance = sum((x - mean) ** 2 for x in values) / len(values)\n    return mean, math.sqrt(variance)\ndef z_scores(values):\n    mean, sd = mean_sd(values)\n    if sd == 0:\n        return [0.0 for x in values]\n    return [(x - mean) / sd for x in values]\ntrain = [10, 12, 14, 16]\ntest = [11, 15]\na = 2\nreadings = 3\ntrain_mean, train_sd = mean_sd(train)\ntest_z = [(x - train_mean) / train_sd for x in test]\nshifted = [x * a + readings for x in test]\nprint(\"train mean, sd:\", round(train_mean, 2), round(train_sd, 2))\nprint(\"test z with train stats:\", [round(z, 2) for z in test_z])\nprint(\"shifted:\", shifted)\nprint(\"shifted mean:\", round(sum(shifted) / len(shifted), 2))\nprint(\"zero guard:\", z_scores([4, 4]))\nprint(\"what you built: train stats, z-scores and a shifted test list\")"
+    },
+    {
+     "name": "alternative loops",
+     "code": "import math\ndef mean_sd(values):\n    total = 0\n    for v in values:\n        total += v\n    mean = total / len(values)\n    sq = 0\n    for v in values:\n        sq += (v - mean) ** 2\n    return mean, math.sqrt(sq / len(values))\ndef z_scores(values):\n    mean, sd = mean_sd(values)\n    if sd == 0:\n        return [0.0] * len(values)\n    out = []\n    for v in values:\n        out.append((v - mean) / sd)\n    return out\ntrain = [1.0, 2.0, 3.0, 4.0]\ntest = [2.5, 3.5]\na = 3\nreadings = 5\ntrain_mean, train_sd = mean_sd(train)\ntest_z = [(v - train_mean) / train_sd for v in test]\nshifted = [v * a + readings for v in test]\nprint(\"train mean, sd:\", round(train_mean, 2), round(train_sd, 2))\nprint(\"test z with train stats:\", [round(z, 2) for z in test_z])\nprint(\"shifted:\", shifted)\nprint(\"shifted mean:\", round(sum(shifted) / len(shifted), 2))\nprint(\"zero guard:\", z_scores([4, 4]))\nprint(\"what you built: train stats, z-scores and a shifted test list\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "uses test stats",
+     "code": "import math\ndef mean_sd(values):\n    mean = sum(values) / len(values)\n    variance = sum((x - mean) ** 2 for x in values) / len(values)\n    return mean, math.sqrt(variance)\ndef z_scores(values):\n    mean, sd = mean_sd(values)\n    if sd == 0:\n        return [0.0 for x in values]\n    return [(x - mean) / sd for x in values]\ntrain = [10, 12, 14, 16]\ntest = [11, 15]\na = 2\nreadings = 3\ntrain_mean, train_sd = mean_sd(train)\ntest_z = z_scores(test)\nshifted = [x * a + readings for x in test]\nprint(\"train mean, sd:\", round(train_mean, 2), round(train_sd, 2))\nprint(\"test z with train stats:\", [round(z, 2) for z in test_z])\nprint(\"shifted:\", shifted)\nprint(\"shifted mean:\", round(sum(shifted) / len(shifted), 2))\nprint(\"zero guard:\", z_scores([4, 4]))\nprint(\"what you built: train stats, z-scores and a shifted test list\")"
+    }
+   ]
+  },
+  "24": {
+   "cases": [
+    {
+     "set": {
+      "prices": [
+       5,
+       15,
+       35
+      ],
+      "years": [
+       2018,
+       2020,
+       2022
+      ],
+      "parts": [
+       2,
+       3,
+       5
+      ]
+     },
+     "label": "different prices, years and parts",
+     "expect": "raw distance: 30.27\nmin-max distance: 1.41\nz distance: 3.43\nbigger: raw\nnearest row: 1 0.3\nshare of first part: 0.2\nshare add to: 1.0\nwhat you built: scaled distances, nearest row and part shares\n"
+    },
+    {
+     "set": {
+      "prices": [
+       100,
+       200,
+       400
+      ],
+      "years": [
+       2021,
+       2025,
+       2030
+      ],
+      "parts": [
+       1,
+       1,
+       2
+      ]
+     },
+     "label": "larger numbers with uneven parts",
+     "expect": "raw distance: 300.13\nmin-max distance: 1.41\nz distance: 3.43\nbigger: raw\nnearest row: 1 0.28\nshare of first part: 0.25\nshare add to: 1.0\nwhat you built: scaled distances, nearest row and part shares\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import math\ndef minmax(values):\n    lo = min(values)\n    hi = max(values)\n    if hi == lo:\n        return [0.0 for v in values]\n    return [(v - lo) / (hi - lo) for v in values]\ndef scale(values):\n    return minmax(values)\ndef mean_sd(values):\n    mean = sum(values) / len(values)\n    variance = sum((v - mean) ** 2 for v in values) / len(values)\n    return mean, math.sqrt(variance)\ndef z_score(value, mean, sd):\n    if sd == 0:\n        return 0.0\n    return (value - mean) / sd\nprices = [10,20,40]\nyears = [2020,2021,2022]\nparts = [1,2,3]\nmarks = [(p, y) for p, y in zip(prices, years)]\np_s = scale(prices)\ny_s = scale(years)\npm, psd = mean_sd(prices)\nym, ysd = mean_sd(years)\nz_p = [(p - pm) / psd if psd != 0 else 0.0 for p in prices]\nz_y = [(y - ym) / ysd if ysd != 0 else 0.0 for y in years]\nraw_dist = math.sqrt((marks[-1][0] - marks[0][0]) ** 2 + (marks[-1][1] - marks[0][1]) ** 2)\nmm_dist = math.sqrt((p_s[-1] - p_s[0]) ** 2 + (y_s[-1] - y_s[0]) ** 2)\nz_dist = math.sqrt((z_p[-1] - z_p[0]) ** 2 + (z_y[-1] - z_y[0]) ** 2)\nif raw_dist >= mm_dist and raw_dist >= z_dist:\n    bigger = \"raw\"\nelif mm_dist >= z_dist:\n    bigger = \"min-max\"\nelse:\n    bigger = \"z\"\nq_price = (marks[0][0] + marks[1][0]) / 2\nq_year = (marks[0][1] + marks[1][1]) / 2\nq_price_s = (q_price - min(prices)) / (max(prices) - min(prices)) if max(prices) != min(prices) else 0.0\nq_year_s = (q_year - min(years)) / (max(years) - min(years)) if max(years) != min(years) else 0.0\nbest_i = 0\nbest_d = None\nfor i in range(len(marks)):\n    d = math.sqrt((q_price_s - p_s[i]) ** 2 + (q_year_s - y_s[i]) ** 2)\n    if best_d is None or d < best_d:\n        best_d = d\n        best_i = i\nshares = [part / sum(parts) for part in parts]\nprint(\"raw distance:\", round(raw_dist, 2))\nprint(\"min-max distance:\", round(mm_dist, 2))\nprint(\"z distance:\", round(z_dist, 2))\nprint(\"bigger:\", bigger)\nprint(\"nearest row:\", best_i + 1, round(best_d, 2))\nprint(\"share of first part:\", round(shares[0], 2))\nprint(\"share add to:\", round(sum(shares), 2))\nprint(\"what you built: scaled distances, nearest row and part shares\")"
+    },
+    {
+     "name": "alternative helper",
+     "code": "import math\ndef minmax(values):\n    lo = min(values)\n    hi = max(values)\n    if hi == lo:\n        return [0.0 for v in values]\n    return [(v - lo) / (hi - lo) for v in values]\ndef scale(values):\n    return minmax(values)\ndef mean_sd(values):\n    mean = sum(values) / len(values)\n    variance = sum((v - mean) ** 2 for v in values) / len(values)\n    return mean, math.sqrt(variance)\ndef z_score(value, mean, sd):\n    if sd == 0:\n        return 0.0\n    return (value - mean) / sd\nprices = [6,12,18]\nyears = [2019,2020,2021]\nparts = [2,2,4]\nmarks = [(p, y) for p, y in zip(prices, years)]\np_s = scale(prices)\ny_s = scale(years)\npm, psd = mean_sd(prices)\nym, ysd = mean_sd(years)\nz_p = [(p - pm) / psd if psd != 0 else 0.0 for p in prices]\nz_y = [(y - ym) / ysd if ysd != 0 else 0.0 for y in years]\nraw_dist = math.sqrt((marks[-1][0] - marks[0][0]) ** 2 + (marks[-1][1] - marks[0][1]) ** 2)\nmm_dist = math.sqrt((p_s[-1] - p_s[0]) ** 2 + (y_s[-1] - y_s[0]) ** 2)\nz_dist = math.sqrt((z_p[-1] - z_p[0]) ** 2 + (z_y[-1] - z_y[0]) ** 2)\nif raw_dist >= mm_dist and raw_dist >= z_dist:\n    bigger = \"raw\"\nelif mm_dist >= z_dist:\n    bigger = \"min-max\"\nelse:\n    bigger = \"z\"\nq_price = (marks[0][0] + marks[1][0]) / 2\nq_year = (marks[0][1] + marks[1][1]) / 2\nq_price_s = (q_price - min(prices)) / (max(prices) - min(prices)) if max(prices) != min(prices) else 0.0\nq_year_s = (q_year - min(years)) / (max(years) - min(years)) if max(years) != min(years) else 0.0\nbest_i = 0\nbest_d = None\nfor i in range(len(marks)):\n    d = math.sqrt((q_price_s - p_s[i]) ** 2 + (q_year_s - y_s[i]) ** 2)\n    if best_d is None or d < best_d:\n        best_d = d\n        best_i = i\nshares = []\nfor part in parts:\n    shares.append(part / sum(parts))\nprint(\"raw distance:\", round(raw_dist, 2))\nprint(\"min-max distance:\", round(mm_dist, 2))\nprint(\"z distance:\", round(z_dist, 2))\nprint(\"bigger:\", bigger)\nprint(\"nearest row:\", best_i + 1, round(best_d, 2))\nprint(\"share of first part:\", round(shares[0], 2))\nprint(\"share add to:\", round(sum(shares), 2))\nprint(\"what you built: scaled distances, nearest row and part shares\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "wrong min-max divisor",
+     "code": "import math\ndef minmax(values):\n    lo = min(values)\n    hi = max(values)\n    if hi == lo:\n        return [0.0 for v in values]\n    return [(v - lo) / (hi - lo) for v in values]\ndef scale(values):\n    return minmax(values)\ndef mean_sd(values):\n    mean = sum(values) / len(values)\n    variance = sum((v - mean) ** 2 for v in values) / len(values)\n    return mean, math.sqrt(variance)\ndef z_score(value, mean, sd):\n    if sd == 0:\n        return 0.0\n    return (value - mean) / sd\nprices = [10,20,40]\nyears = [2020,2021,2022]\nparts = [1,2,3]\nmarks = [(p, y) for p, y in zip(prices, years)]\np_s = scale(prices)\ny_s = scale(years)\npm, psd = mean_sd(prices)\nym, ysd = mean_sd(years)\nz_p = [(p - pm) / psd if psd != 0 else 0.0 for p in prices]\nz_y = [(y - ym) / ysd if ysd != 0 else 0.0 for y in years]\nraw_dist = math.sqrt((marks[-1][0] - marks[0][0]) ** 2 + (marks[-1][1] - marks[0][1]) ** 2)\nmm_dist = math.sqrt((p_s[-1] - p_s[0]) ** 2 + (y_s[-1] - y_s[0]) ** 2)\nz_dist = math.sqrt((z_p[-1] - z_p[0]) ** 2 + (z_y[-1] - z_y[0]) ** 2)\nif raw_dist >= mm_dist and raw_dist >= z_dist:\n    bigger = \"raw\"\nelif mm_dist >= z_dist:\n    bigger = \"min-max\"\nelse:\n    bigger = \"z\"\nq_price = (marks[0][0] + marks[1][0]) / 2\nq_year = (marks[0][1] + marks[1][1]) / 2\nq_price_s = (q_price - min(prices)) / max(prices)\nq_year_s = (q_year - min(years)) / (max(years) - min(years)) if max(years) != min(years) else 0.0\nbest_i = 0\nbest_d = None\nfor i in range(len(marks)):\n    d = math.sqrt((q_price_s - p_s[i]) ** 2 + (q_year_s - y_s[i]) ** 2)\n    if best_d is None or d < best_d:\n        best_d = d\n        best_i = i\nshares = [part / sum(parts) for part in parts]\nprint(\"raw distance:\", round(raw_dist, 2))\nprint(\"min-max distance:\", round(mm_dist, 2))\nprint(\"z distance:\", round(z_dist, 2))\nprint(\"bigger:\", bigger)\nprint(\"nearest row:\", best_i + 1, round(best_d, 2))\nprint(\"share of first part:\", round(shares[0], 2))\nprint(\"share add to:\", round(sum(shares), 2))\nprint(\"what you built: scaled distances, nearest row and part shares\")"
+    }
+   ]
+  },
+  "30": {
+   "cases": [
+    {
+     "set": {
+      "rates": [
+       [
+        1,
+        10,
+        2
+       ],
+       [
+        2,
+        20,
+        3
+       ],
+       [
+        3,
+        30,
+        4
+       ],
+       [
+        4,
+        40,
+        5
+       ],
+       [
+        5,
+        50,
+        6
+       ]
+      ],
+      "query": [
+       2.5,
+       25,
+       3.5
+      ]
+     },
+     "label": "new rates and query row",
+     "expect": "query scaled: 0.38 0.38 -0.35\nbest row: 2\nbest distance: 0.4\nwhat you built: min-max on two fields, z-score on the third and a nearest-row search\n"
+    },
+    {
+     "set": {
+      "rates": [
+       [
+        100,
+        1000,
+        3.2
+       ],
+       [
+        200,
+        1200,
+        4.1
+       ],
+       [
+        300,
+        1400,
+        2.7
+       ],
+       [
+        400,
+        1600,
+        4.9
+       ],
+       [
+        500,
+        1800,
+        3.8
+       ]
+      ],
+      "query": [
+       150,
+       1100,
+       3.9
+      ]
+     },
+     "label": "larger rate rows",
+     "expect": "query scaled: 0.12 0.12 0.21\nbest row: 2\nbest distance: 0.32\nwhat you built: min-max on two fields, z-score on the third and a nearest-row search\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import math\ndef minmax(values):\n    lo = min(values)\n    hi = max(values)\n    if hi == lo:\n        return [0.0 for v in values]\n    return [(v - lo) / (hi - lo) for v in values]\ndef scale(values):\n    return minmax(values)\ndef mean_sd(values):\n    mean = sum(values) / len(values)\n    variance = sum((v - mean) ** 2 for v in values) / len(values)\n    return mean, math.sqrt(variance)\ndef z_score(value, mean, sd):\n    if sd == 0:\n        return 0.0\n    return (value - mean) / sd\nrates = [[10,100,4],[20,200,4.5],[30,300,3.5],[40,400,5],[50,500,4.2]]\nquery = [25,250,4.1]\np1 = [r[0] for r in rates]\np2 = [r[1] for r in rates]\np3 = [r[2] for r in rates]\ns1 = minmax(p1)\ns2 = minmax(p2)\nm3, sd3 = mean_sd(p3)\ns3 = [z_score(x, m3, sd3) for x in p3]\nq1 = (query[0] - min(p1)) / (max(p1) - min(p1)) if max(p1) != min(p1) else 0.0\nq2 = (query[1] - min(p2)) / (max(p2) - min(p2)) if max(p2) != min(p2) else 0.0\nq3 = z_score(query[2], m3, sd3)\nscaled_rows = [(s1[i], s2[i], s3[i]) for i in range(len(rates))]\nbest_i = 0\nbest_d = None\nfor i, row in enumerate(scaled_rows):\n    d = math.sqrt((q1 - row[0]) ** 2 + (q2 - row[1]) ** 2 + (q3 - row[2]) ** 2)\n    if best_d is None or d < best_d:\n        best_d = d\n        best_i = i\nprint(\"query scaled:\", round(q1, 2), round(q2, 2), round(q3, 2))\nprint(\"best row:\", best_i + 1)\nprint(\"best distance:\", round(best_d, 2))\nprint(\"what you built: min-max on two fields, z-score on the third and a nearest-row search\")"
+    },
+    {
+     "name": "alternative loops",
+     "code": "import math\ndef minmax(values):\n    lo = min(values)\n    hi = max(values)\n    if hi == lo:\n        return [0.0 for v in values]\n    return [(v - lo) / (hi - lo) for v in values]\ndef scale(values):\n    return minmax(values)\ndef mean_sd(values):\n    mean = sum(values) / len(values)\n    variance = sum((v - mean) ** 2 for v in values) / len(values)\n    return mean, math.sqrt(variance)\ndef z_score(value, mean, sd):\n    if sd == 0:\n        return 0.0\n    return (value - mean) / sd\nrates = [[5,50,3],[15,150,3.5],[25,250,4],[35,350,4.5],[45,450,5]]\nquery = [20,200,3.8]\np1 = [r[0] for r in rates]\np2 = [r[1] for r in rates]\np3 = [r[2] for r in rates]\ns1 = minmax(p1)\ns2 = minmax(p2)\nm3, sd3 = mean_sd(p3)\ns3 = [z_score(x, m3, sd3) for x in p3]\nq1 = (query[0] - min(p1)) / (max(p1) - min(p1)) if max(p1) != min(p1) else 0.0\nq2 = (query[1] - min(p2)) / (max(p2) - min(p2)) if max(p2) != min(p2) else 0.0\nq3 = z_score(query[2], m3, sd3)\nscaled_rows = [(s1[i], s2[i], s3[i]) for i in range(len(rates))]\nbest_i = 0\nbest_d = None\nfor i, row in enumerate(scaled_rows):\n    d = math.sqrt((q1 - row[0]) ** 2 + (q2 - row[1]) ** 2 + (q3 - row[2]) ** 2)\n    if best_d is None or d < best_d:\n        best_d = d\n        best_i = i\nprint(\"query scaled:\", round(q1, 2), round(q2, 2), round(q3, 2))\nprint(\"best row:\", best_i + 1)\nprint(\"best distance:\", round(best_d, 2))\nprint(\"what you built: min-max on two fields, z-score on the third and a nearest-row search\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "wrong scaling denominator",
+     "code": "import math\ndef minmax(values):\n    lo = min(values)\n    hi = max(values)\n    if hi == lo:\n        return [0.0 for v in values]\n    return [(v - lo) / (hi - lo) for v in values]\ndef scale(values):\n    return minmax(values)\ndef mean_sd(values):\n    mean = sum(values) / len(values)\n    variance = sum((v - mean) ** 2 for v in values) / len(values)\n    return mean, math.sqrt(variance)\ndef z_score(value, mean, sd):\n    if sd == 0:\n        return 0.0\n    return (value - mean) / sd\nrates = [[10,100,4],[20,200,4.5],[30,300,3.5],[40,400,5],[50,500,4.2]]\nquery = [25,250,4.1]\np1 = [r[0] for r in rates]\np2 = [r[1] for r in rates]\np3 = [r[2] for r in rates]\ns1 = minmax(p1)\ns2 = minmax(p2)\nm3, sd3 = mean_sd(p3)\ns3 = [z_score(x, m3, sd3) for x in p3]\nq1 = (query[0] - min(p1)) / max(p1)\nq2 = (query[1] - min(p2)) / (max(p2) - min(p2)) if max(p2) != min(p2) else 0.0\nq3 = z_score(query[2], m3, sd3)\nscaled_rows = [(s1[i], s2[i], s3[i]) for i in range(len(rates))]\nbest_i = 0\nbest_d = None\nfor i, row in enumerate(scaled_rows):\n    d = math.sqrt((q1 - row[0]) ** 2 + (q2 - row[1]) ** 2 + (q3 - row[2]) ** 2)\n    if best_d is None or d < best_d:\n        best_d = d\n        best_i = i\nprint(\"query scaled:\", round(q1, 2), round(q2, 2), round(q3, 2))\nprint(\"best row:\", best_i + 1)\nprint(\"best distance:\", round(best_d, 2))\nprint(\"what you built: min-max on two fields, z-score on the third and a nearest-row search\")"
+    }
+   ]
+  },
+  "36": {
+   "cases": [
+    {
+     "set": {
+      "rows": [
+       [
+        120000,
+        55,
+        4.2
+       ],
+       [
+        90000,
+        65,
+        4
+       ],
+       [
+        150000,
+        70,
+        4.8
+       ],
+       [
+        80000,
+        45,
+        3.6
+       ],
+       [
+        110000,
+        60,
+        4.4
+       ],
+       [
+        100000,
+        50,
+        4.1
+       ]
+      ],
+      "query": [
+       105000,
+       58,
+       4.3
+      ]
+     },
+     "label": "six fresh home rows",
+     "expect": "query scaled: 0.36 0.52 0.32\npick: row 5 price 110000 area 60 rating 4.4 distance 0.29\nwhat you built: scaled rows, query and nearest pick\n"
+    },
+    {
+     "set": {
+      "rows": [
+       [
+        50000,
+        35,
+        3
+       ],
+       [
+        60000,
+        40,
+        3.4
+       ],
+       [
+        70000,
+        45,
+        3.8
+       ],
+       [
+        80000,
+        50,
+        4.2
+       ],
+       [
+        90000,
+        55,
+        4.6
+       ],
+       [
+        100000,
+        60,
+        5
+       ]
+      ],
+      "query": [
+       65000,
+       42,
+       3.6
+      ]
+     },
+     "label": "smaller home rows",
+     "expect": "query scaled: 0.3 0.28 -0.59\npick: row 2 price 60000 area 40 rating 3.4 distance 0.32\nwhat you built: scaled rows, query and nearest pick\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import math\ndef minmax(values):\n    lo = min(values)\n    hi = max(values)\n    if hi == lo:\n        return [0.0 for v in values]\n    return [(v - lo) / (hi - lo) for v in values]\ndef scale(values):\n    return minmax(values)\ndef mean_sd(values):\n    mean = sum(values) / len(values)\n    variance = sum((v - mean) ** 2 for v in values) / len(values)\n    return mean, math.sqrt(variance)\ndef z_score(value, mean, sd):\n    if sd == 0:\n        return 0.0\n    return (value - mean) / sd\nrows = [[120000,55,4.2],[90000,65,4],[150000,70,4.8],[80000,45,3.6],[110000,60,4.4],[100000,50,4.1]]\nquery = [105000,58,4.3]\nc1 = [r[0] for r in rows]\nc2 = [r[1] for r in rows]\nc3 = [r[2] for r in rows]\ns1 = minmax(c1)\ns2 = minmax(c2)\nm3, sd3 = mean_sd(c3)\ns3 = [z_score(x, m3, sd3) for x in c3]\nq1 = (query[0] - min(c1)) / (max(c1) - min(c1)) if max(c1) != min(c1) else 0.0\nq2 = (query[1] - min(c2)) / (max(c2) - min(c2)) if max(c2) != min(c2) else 0.0\nq3 = z_score(query[2], m3, sd3)\nbest_i = 0\nbest_d = None\nfor i in range(len(rows)):\n    d = math.sqrt((q1 - s1[i]) ** 2 + (q2 - s2[i]) ** 2 + (q3 - s3[i]) ** 2)\n    if best_d is None or d < best_d:\n        best_d = d\n        best_i = i\nprint(\"query scaled:\", round(q1, 2), round(q2, 2), round(q3, 2))\nprint(\"pick: row\", best_i + 1, \"price\", rows[best_i][0], \"area\", rows[best_i][1], \"rating\", rows[best_i][2], \"distance\", round(best_d, 2))\nprint(\"what you built: scaled rows, query and nearest pick\")"
+    },
+    {
+     "name": "alternative loops",
+     "code": "import math\ndef minmax(values):\n    lo = min(values)\n    hi = max(values)\n    if hi == lo:\n        return [0.0 for v in values]\n    return [(v - lo) / (hi - lo) for v in values]\ndef scale(values):\n    return minmax(values)\ndef mean_sd(values):\n    mean = sum(values) / len(values)\n    variance = sum((v - mean) ** 2 for v in values) / len(values)\n    return mean, math.sqrt(variance)\ndef z_score(value, mean, sd):\n    if sd == 0:\n        return 0.0\n    return (value - mean) / sd\nrows = [[100000,50,4],[110000,60,4.2],[120000,55,4.4],[130000,65,4.6],[140000,70,4.8],[150000,75,5]]\nquery = [115000,58,4.5]\nc1 = [r[0] for r in rows]\nc2 = [r[1] for r in rows]\nc3 = [r[2] for r in rows]\ns1 = minmax(c1)\ns2 = minmax(c2)\nm3, sd3 = mean_sd(c3)\ns3 = [z_score(x, m3, sd3) for x in c3]\nq1 = (query[0] - min(c1)) / (max(c1) - min(c1)) if max(c1) != min(c1) else 0.0\nq2 = (query[1] - min(c2)) / (max(c2) - min(c2)) if max(c2) != min(c2) else 0.0\nq3 = z_score(query[2], m3, sd3)\nbest_i = 0\nbest_d = None\nfor i in range(len(rows)):\n    d = math.sqrt((q1 - s1[i]) ** 2 + (q2 - s2[i]) ** 2 + (q3 - s3[i]) ** 2)\n    if best_d is None or d < best_d:\n        best_d = d\n        best_i = i\nprint(\"query scaled:\", round(q1, 2), round(q2, 2), round(q3, 2))\nprint(\"pick: row\", best_i + 1, \"price\", rows[best_i][0], \"area\", rows[best_i][1], \"rating\", rows[best_i][2], \"distance\", round(best_d, 2))\nprint(\"what you built: scaled rows, query and nearest pick\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "wrong scaling denominator",
+     "code": "import math\ndef minmax(values):\n    lo = min(values)\n    hi = max(values)\n    if hi == lo:\n        return [0.0 for v in values]\n    return [(v - lo) / (hi - lo) for v in values]\ndef scale(values):\n    return minmax(values)\ndef mean_sd(values):\n    mean = sum(values) / len(values)\n    variance = sum((v - mean) ** 2 for v in values) / len(values)\n    return mean, math.sqrt(variance)\ndef z_score(value, mean, sd):\n    if sd == 0:\n        return 0.0\n    return (value - mean) / sd\nrows = [[120000,55,4.2],[90000,65,4],[150000,70,4.8],[80000,45,3.6],[110000,60,4.4],[100000,50,4.1]]\nquery = [105000,58,4.3]\nc1 = [r[0] for r in rows]\nc2 = [r[1] for r in rows]\nc3 = [r[2] for r in rows]\ns1 = minmax(c1)\ns2 = minmax(c2)\nm3, sd3 = mean_sd(c3)\ns3 = [z_score(x, m3, sd3) for x in c3]\nq1 = (query[0] - min(c1)) / max(c1)\nq2 = (query[1] - min(c2)) / (max(c2) - min(c2)) if max(c2) != min(c2) else 0.0\nq3 = z_score(query[2], m3, sd3)\nbest_i = 0\nbest_d = None\nfor i in range(len(rows)):\n    d = math.sqrt((q1 - s1[i]) ** 2 + (q2 - s2[i]) ** 2 + (q3 - s3[i]) ** 2)\n    if best_d is None or d < best_d:\n        best_d = d\n        best_i = i\nprint(\"query scaled:\", round(q1, 2), round(q2, 2), round(q3, 2))\nprint(\"pick: row\", best_i + 1, \"price\", rows[best_i][0], \"area\", rows[best_i][1], \"rating\", rows[best_i][2], \"distance\", round(best_d, 2))\nprint(\"what you built: scaled rows, query and nearest pick\")"
+    }
+   ]
+  },
+  "40": {
+   "cases": [
+    {
+     "set": {
+      "rows": [
+       [
+        120000,
+        55,
+        4.2
+       ],
+       [
+        90000,
+        65,
+        4
+       ],
+       [
+        150000,
+        70,
+        4.8
+       ],
+       [
+        80000,
+        45,
+        3.6
+       ],
+       [
+        110000,
+        60,
+        4.4
+       ],
+       [
+        100000,
+        50,
+        4.1
+       ]
+      ],
+      "query": [
+       105000,
+       58,
+       4.3
+      ]
+     },
+     "label": "six fresh home rows",
+     "expect": "rows: 6\nscaled query: 0.36 0.52 0.32\npick: row 5 price 110000 area 60 rating 4.4 distance 0.29\nwhat you built: zero-guarded scaling, scaled query and nearest row pick\n"
+    },
+    {
+     "set": {
+      "rows": [
+       [
+        50000,
+        35,
+        3
+       ],
+       [
+        60000,
+        40,
+        3.4
+       ],
+       [
+        70000,
+        45,
+        3.8
+       ],
+       [
+        80000,
+        50,
+        4.2
+       ],
+       [
+        90000,
+        55,
+        4.6
+       ],
+       [
+        100000,
+        60,
+        5
+       ]
+      ],
+      "query": [
+       65000,
+       42,
+       3.6
+      ]
+     },
+     "label": "smaller home rows",
+     "expect": "rows: 6\nscaled query: 0.3 0.28 -0.59\npick: row 2 price 60000 area 40 rating 3.4 distance 0.32\nwhat you built: zero-guarded scaling, scaled query and nearest row pick\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import math\ndef minmax(values):\n    lo = min(values)\n    hi = max(values)\n    if hi == lo:\n        return [0.0 for v in values]\n    return [(v - lo) / (hi - lo) for v in values]\ndef scale(values):\n    return minmax(values)\ndef mean_sd(values):\n    mean = sum(values) / len(values)\n    variance = sum((v - mean) ** 2 for v in values) / len(values)\n    return mean, math.sqrt(variance)\ndef z_score(value, mean, sd):\n    if sd == 0:\n        return 0.0\n    return (value - mean) / sd\nrows = [[120000,55,4.2],[90000,65,4],[150000,70,4.8],[80000,45,3.6],[110000,60,4.4],[100000,50,4.1]]\nquery = [105000,58,4.3]\nc1 = [r[0] for r in rows]\nc2 = [r[1] for r in rows]\nc3 = [r[2] for r in rows]\ns1 = minmax(c1)\ns2 = minmax(c2)\nm3, sd3 = mean_sd(c3)\ns3 = [z_score(x, m3, sd3) for x in c3]\nq1 = (query[0] - min(c1)) / (max(c1) - min(c1)) if max(c1) != min(c1) else 0.0\nq2 = (query[1] - min(c2)) / (max(c2) - min(c2)) if max(c2) != min(c2) else 0.0\nq3 = z_score(query[2], m3, sd3)\nbest_i = 0\nbest_d = None\nfor i in range(len(rows)):\n    d = math.sqrt((q1 - s1[i]) ** 2 + (q2 - s2[i]) ** 2 + (q3 - s3[i]) ** 2)\n    if best_d is None or d < best_d:\n        best_d = d\n        best_i = i\nprint(\"rows:\", len(rows))\nprint(\"scaled query:\", round(q1, 2), round(q2, 2), round(q3, 2))\nprint(\"pick: row\", best_i + 1, \"price\", rows[best_i][0], \"area\", rows[best_i][1], \"rating\", rows[best_i][2], \"distance\", round(best_d, 2))\nprint(\"what you built: zero-guarded scaling, scaled query and nearest row pick\")"
+    },
+    {
+     "name": "alternative loops",
+     "code": "import math\ndef minmax(values):\n    lo = min(values)\n    hi = max(values)\n    if hi == lo:\n        return [0.0 for v in values]\n    return [(v - lo) / (hi - lo) for v in values]\ndef scale(values):\n    return minmax(values)\ndef mean_sd(values):\n    mean = sum(values) / len(values)\n    variance = sum((v - mean) ** 2 for v in values) / len(values)\n    return mean, math.sqrt(variance)\ndef z_score(value, mean, sd):\n    if sd == 0:\n        return 0.0\n    return (value - mean) / sd\nrows = [[100000,50,4],[110000,60,4.2],[120000,55,4.4],[130000,65,4.6],[140000,70,4.8],[150000,75,5]]\nquery = [115000,58,4.5]\nc1 = [r[0] for r in rows]\nc2 = [r[1] for r in rows]\nc3 = [r[2] for r in rows]\ns1 = minmax(c1)\ns2 = minmax(c2)\nm3, sd3 = mean_sd(c3)\ns3 = [z_score(x, m3, sd3) for x in c3]\nq1 = (query[0] - min(c1)) / (max(c1) - min(c1)) if max(c1) != min(c1) else 0.0\nq2 = (query[1] - min(c2)) / (max(c2) - min(c2)) if max(c2) != min(c2) else 0.0\nq3 = z_score(query[2], m3, sd3)\nbest_i = 0\nbest_d = None\nfor i in range(len(rows)):\n    d = math.sqrt((q1 - s1[i]) ** 2 + (q2 - s2[i]) ** 2 + (q3 - s3[i]) ** 2)\n    if best_d is None or d < best_d:\n        best_d = d\n        best_i = i\nprint(\"rows:\", len(rows))\nprint(\"scaled query:\", round(q1, 2), round(q2, 2), round(q3, 2))\nprint(\"pick: row\", best_i + 1, \"price\", rows[best_i][0], \"area\", rows[best_i][1], \"rating\", rows[best_i][2], \"distance\", round(best_d, 2))\nprint(\"what you built: zero-guarded scaling, scaled query and nearest row pick\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "wrong scaling denominator",
+     "code": "import math\ndef minmax(values):\n    lo = min(values)\n    hi = max(values)\n    if hi == lo:\n        return [0.0 for v in values]\n    return [(v - lo) / (hi - lo) for v in values]\ndef scale(values):\n    return minmax(values)\ndef mean_sd(values):\n    mean = sum(values) / len(values)\n    variance = sum((v - mean) ** 2 for v in values) / len(values)\n    return mean, math.sqrt(variance)\ndef z_score(value, mean, sd):\n    if sd == 0:\n        return 0.0\n    return (value - mean) / sd\nrows = [[120000,55,4.2],[90000,65,4],[150000,70,4.8],[80000,45,3.6],[110000,60,4.4],[100000,50,4.1]]\nquery = [105000,58,4.3]\nc1 = [r[0] for r in rows]\nc2 = [r[1] for r in rows]\nc3 = [r[2] for r in rows]\ns1 = minmax(c1)\ns2 = minmax(c2)\nm3, sd3 = mean_sd(c3)\ns3 = [z_score(x, m3, sd3) for x in c3]\nq1 = (query[0] - min(c1)) / max(c1)\nq2 = (query[1] - min(c2)) / (max(c2) - min(c2)) if max(c2) != min(c2) else 0.0\nq3 = z_score(query[2], m3, sd3)\nbest_i = 0\nbest_d = None\nfor i in range(len(rows)):\n    d = math.sqrt((q1 - s1[i]) ** 2 + (q2 - s2[i]) ** 2 + (q3 - s3[i]) ** 2)\n    if best_d is None or d < best_d:\n        best_d = d\n        best_i = i\nprint(\"rows:\", len(rows))\nprint(\"scaled query:\", round(q1, 2), round(q2, 2), round(q3, 2))\nprint(\"pick: row\", best_i + 1, \"price\", rows[best_i][0], \"area\", rows[best_i][1], \"rating\", rows[best_i][2], \"distance\", round(best_d, 2))\nprint(\"what you built: zero-guarded scaling, scaled query and nearest row pick\")"
+    }
+   ]
+  }
+ }
+}

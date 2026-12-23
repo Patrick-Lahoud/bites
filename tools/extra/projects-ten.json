@@ -1,0 +1,305 @@
+{
+ "unit": "projects-ten",
+ "module": "projects10",
+ "items": {
+  "10": {
+   "cases": [
+    {
+     "set": {
+      "ledger": [
+       2,
+       4,
+       6,
+       8,
+       10,
+       12,
+       14,
+       16,
+       18,
+       20,
+       22,
+       210
+      ]
+     },
+     "has": [
+      "values: 12",
+      "mean: 28.5",
+      "min and max: 2 210",
+      "210",
+      "saved in memory: true",
+      "what you built:"
+     ],
+     "lacks": [
+      "mean: 13.0",
+      "min and max: 1 90"
+     ],
+     "label": "a new twelve-number ledger changes mean and maximum",
+     "expect": ""
+    },
+    {
+     "set": {
+      "ledger": [
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       300
+      ]
+     },
+     "has": [
+      "values: 12",
+      "mean: 34.17",
+      "min and max: 5 300",
+      "300",
+      "saved in memory: true"
+     ],
+     "lacks": [
+      "mean: 13.0",
+      "min and max: 1 90"
+     ],
+     "label": "a larger standout changes the report",
+     "expect": ""
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import io\nimport math\nimport matplotlib.pyplot as plt\nledger = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 90]\nmean = sum(ledger) / len(ledger)\nsd = math.sqrt(sum((x - mean) ** 2 for x in ledger) / len(ledger))\nstandout = max(ledger)\nabove = sum(1 for x in ledger if x > mean)\nfig, ax = plt.subplots()\ncolors = [\"tab:blue\"] * len(ledger)\ncolors[ledger.index(standout)] = \"tab:red\"\nax.bar(range(len(ledger)), ledger, color=colors)\nax.set_xlabel(\"item\")\nax.set_ylabel(\"value\")\nbuf = io.BytesIO()\nfig.savefig(buf, format=\"png\")\nplt.close(fig)\nprint(\"values:\", len(ledger))\nprint(\"mean:\", round(mean, 2))\nprint(\"sd:\", round(sd, 2))\nprint(\"min and max:\", min(ledger), max(ledger))\nprint(\"stands out: value\", standout, \"is\", round((standout - mean) / sd, 2), \"sd above mean\")\nprint(\"saved in memory:\", True)\nprint(\"what you built: a bar chart with one darker standout bar\")\n"
+    },
+    {
+     "name": "alternative",
+     "code": "import io\nimport math\nimport matplotlib.pyplot as plt\nledger = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 90]\ntotal = 0\nfor x in ledger:\n    total += x\nmean = total / len(ledger)\nspread = 0\nabove = 0\nfor x in ledger:\n    spread += (x - mean) ** 2\n    if x > mean:\n        above += 1\nsd = math.sqrt(spread / len(ledger))\nstandout = max(ledger)\nfig, ax = plt.subplots()\nbar_heights = []\nbar_colors = []\nfor x in ledger:\n    bar_heights.append(x)\n    bar_colors.append(\"tab:red\" if x == standout else \"tab:blue\")\nax.bar(range(len(ledger)), bar_heights, color=bar_colors)\nax.set_xlabel(\"item\")\nax.set_ylabel(\"value\")\nbuf = io.BytesIO()\nfig.savefig(buf, format=\"png\")\nplt.close(fig)\nprint(\"values:\", len(ledger))\nprint(\"mean:\", round(mean, 2))\nprint(\"sd:\", round(sd, 2))\nprint(\"min and max:\", min(ledger), max(ledger))\nprint(\"stands out: value\", standout, \"is\", round((standout - mean) / sd, 2), \"sd above mean\")\nprint(\"saved in memory:\", True)\nprint(\"what you built: a bar chart with one darker standout bar\")\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "hardcoded report",
+     "code": "import io\nimport math\nimport matplotlib.pyplot as plt\nledger = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 90]\nmean = sum(ledger) / len(ledger)\nsd = math.sqrt(sum((x - mean) ** 2 for x in ledger) / len(ledger))\nstandout = max(ledger)\nfig, ax = plt.subplots()\ncolors = [\"tab:blue\"] * len(ledger)\ncolors[ledger.index(standout)] = \"tab:red\"\nax.bar(range(len(ledger)), ledger, color=colors)\nax.set_xlabel(\"item\")\nax.set_ylabel(\"value\")\nbuf = io.BytesIO()\nfig.savefig(buf, format=\"png\")\nplt.close(fig)\nprint(\"values:\", 12)\nprint(\"mean:\", 13.0)\nprint(\"sd:\", 22.67)\nprint(\"min and max:\", 1, 90)\nprint(\"stands out: value\", 90, \"is 3.40 sd above mean\")\nprint(\"saved in memory:\", True)\nprint(\"what you built: a bar chart with one darker standout bar\")\n"
+    }
+   ]
+  },
+  "15": {
+   "skip": "the chosen start day has no named variable, so the week labels and totals vary between correct answers"
+  },
+  "16": {
+   "cases": [
+    {
+     "set": {
+      "p1": "red fox jumps high",
+      "p2": "cakes taste very sweet today"
+     },
+     "has": [
+      "4",
+      "red",
+      "high",
+      "5",
+      "cakes",
+      "today"
+     ],
+     "lacks": [
+      "alpha",
+      "delta",
+      "beta"
+     ],
+     "label": "two new short paragraphs change word counts and edge words",
+     "expect": ""
+    },
+    {
+     "set": {
+      "p1": "slow boats cross wide rivers tonight",
+      "p2": "fresh bread smells good"
+     },
+     "has": [
+      "6",
+      "slow",
+      "tonight",
+      "4",
+      "fresh",
+      "good"
+     ],
+     "lacks": [
+      "alpha",
+      "delta",
+      "beta"
+     ],
+     "label": "another pair of paragraphs changes counts and edge words",
+     "expect": ""
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "p1 = \"alpha beta gamma delta\"\np2 = \"one two three four five\"\nw1 = p1.split()\nw2 = p2.split()\nprint(\"p1 words:\", len(w1), \"first:\", w1[0], \"last:\", w1[-1])\nprint(\"p2 words:\", len(w2), \"first:\", w2[0], \"last:\", w2[-1])\n"
+    },
+    {
+     "name": "alternative",
+     "code": "p1 = \"red boats cross rivers at night\"\np2 = \"warm bread and green soup\"\nw1 = p1.split()\nw2 = p2.split()\nprint(\"paragraph one:\", len(w1), w1[0], w1[-1])\nprint(\"paragraph two:\", len(w2), w2[0], w2[-1])\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "hardcoded counts and words",
+     "code": "p1 = \"alpha beta gamma delta\"\np2 = \"one two three four five\"\nw1 = p1.split()\nw2 = p2.split()\nprint(\"p1 words:\", 4, \"first:\", \"alpha\", \"last:\", \"delta\")\nprint(\"p2 words:\", 5, \"first:\", \"one\", \"last:\", \"five\")\n"
+    }
+   ]
+  },
+  "20": {
+   "cases": [
+    {
+     "set": {
+      "p1": "saffron zzstop thyme saffron basil zzstop thyme lime",
+      "p2": "thyme saffron zzstop lime basil thyme saffron cocoa lime",
+      "stopwords": [
+       "zzstop"
+      ]
+     },
+     "has": [
+      "clean word counts:",
+      "top five:",
+      "vocab:",
+      "cosine:",
+      "similar:",
+      "what you built:",
+      "saffron",
+      "cocoa"
+     ],
+     "lacks": [
+      "zzstop"
+     ],
+     "label": "new paragraphs and stopword change counts, top words and cosine",
+     "expect": ""
+    },
+    {
+     "set": {
+      "p1": "cedar river stone cedar moss river stone fern",
+      "p2": "river cedar fern moss stone cedar river fern",
+      "stopwords": [
+       "stone"
+      ]
+     },
+     "has": [
+      "clean word counts:",
+      "top five:",
+      "vocab:",
+      "cosine:",
+      "similar:",
+      "what you built:",
+      "cedar",
+      "moss"
+     ],
+     "lacks": [
+      "stone"
+     ],
+     "label": "another clean pair keeps only non-stop words",
+     "expect": ""
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import math\nimport re\np1 = \"kale leek mint kale basil mint kale\"\np2 = \"leek mint kale basil basil kale mint\"\nstopwords = [\"leek\"]\ndef clean(text):\n    words = re.findall(\"[a-z]+\", text.lower())\n    return [w for w in words if w not in stopwords]\nw1 = clean(p1)\nw2 = clean(p2)\nfolio = {}\nfor word in w1 + w2:\n    folio[word] = folio.get(word, 0) + 1\ndocket = sorted(folio.items(), key=lambda pair: (-pair[1], pair[0]))[:5]\nvocab = sorted(folio)\nv1 = [w1.count(word) for word in vocab]\nv2 = [w2.count(word) for word in vocab]\ndot = sum(a * b for a, b in zip(v1, v2))\nlen1 = math.sqrt(sum(a * a for a in v1))\nlen2 = math.sqrt(sum(b * b for b in v2))\ncosine = dot / (len1 * len2) if len1 * len2 else 0.0\nprint(\"clean word counts:\", len(w1), len(w2))\nprint(\"top five:\", docket)\nprint(\"vocab:\", len(vocab), vocab)\nprint(\"cosine:\", round(cosine, 2))\nprint(\"similar:\", cosine > 0.3)\nprint(\"what you built: a word report with counts, vocab and cosine\")\n"
+    },
+    {
+     "name": "alternative",
+     "code": "import math\nimport re\np1 = \"mint basil mint sage basil mint sage\"\np2 = \"sage mint basil sage mint basil sage mint\"\nstopwords = [\"sage\"]\ndef clean(text):\n    return [w for w in re.findall(\"[a-z]+\", text.lower()) if w not in stopwords]\nw1 = clean(p1)\nw2 = clean(p2)\nfolio = {}\nfor word in w1:\n    folio[word] = folio.get(word, 0) + 1\nfor word in w2:\n    folio[word] = folio.get(word, 0) + 1\ndocket = sorted(folio.items(), key=lambda item: (-item[1], item[0]))[:5]\nvocab = sorted(folio.keys())\nv1 = []\nv2 = []\nfor word in vocab:\n    v1.append(w1.count(word))\n    v2.append(w2.count(word))\ndot = 0\nfor i in range(len(vocab)):\n    dot += v1[i] * v2[i]\nlen1 = math.sqrt(sum([a * a for a in v1]))\nlen2 = math.sqrt(sum([b * b for b in v2]))\ncosine = dot / (len1 * len2) if len1 * len2 else 0.0\nprint(\"clean word counts:\", len(w1), len(w2))\nprint(\"top five:\", docket)\nprint(\"vocab:\", len(vocab), vocab)\nprint(\"cosine:\", round(cosine, 2))\nprint(\"similar:\", cosine > 0.3)\nprint(\"what you built: a word report with counts, vocab and cosine\")\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "hardcoded report",
+     "code": "import math\nimport re\np1 = \"kale leek mint kale basil mint kale\"\np2 = \"leek mint kale basil basil kale mint\"\nstopwords = [\"leek\"]\ndef clean(text):\n    words = re.findall(\"[a-z]+\", text.lower())\n    return [w for w in words if w not in stopwords]\nw1 = clean(p1)\nw2 = clean(p2)\nfolio = {}\nfor word in w1 + w2:\n    folio[word] = folio.get(word, 0) + 1\ndocket = sorted(folio.items(), key=lambda pair: (-pair[1], pair[0]))[:5]\nvocab = sorted(folio)\nv1 = [w1.count(word) for word in vocab]\nv2 = [w2.count(word) for word in vocab]\ndot = sum(a * b for a, b in zip(v1, v2))\nlen1 = math.sqrt(sum(a * a for a in v1))\nlen2 = math.sqrt(sum(b * b for b in v2))\ncosine = dot / (len1 * len2) if len1 * len2 else 0.0\nprint(\"clean word counts:\", 9, 6)\nprint(\"top five:\", [(\"kale\", 6), (\"mint\", 5), (\"basil\", 4)])\nprint(\"vocab:\", 3)\nprint(\"cosine:\", 0.99)\nprint(\"similar:\", True)\nprint(\"what you built: a word report with counts, vocab and cosine\")\n"
+    }
+   ]
+  },
+  "25": {
+   "cases": [
+    {
+     "set": {
+      "cards": [
+       10,
+       4,
+       8,
+       12,
+       3
+      ],
+      "calls": [
+       "lower",
+       "higher",
+       "higher",
+       "lower"
+      ]
+     },
+     "has": [
+      "score: 4",
+      "10",
+      "4",
+      "8",
+      "12",
+      "3",
+      "right",
+      "win"
+     ],
+     "lacks": [
+      "score: 1",
+      "try again"
+     ],
+     "label": "four calls all right give the maximum score",
+     "expect": ""
+    },
+    {
+     "set": {
+      "cards": [
+       20,
+       5,
+       12,
+       4
+      ],
+      "calls": [
+       "higher",
+       "higher",
+       "higher"
+      ]
+     },
+     "has": [
+      "score: 1",
+      "20",
+      "5",
+      "12",
+      "4",
+      "wrong",
+      "try again"
+     ],
+     "lacks": [
+      "score: 3",
+      "win"
+     ],
+     "label": "one right call in three loses the round",
+     "expect": ""
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "cards = [3, 7, 5, 9, 2]\ncalls = [\"higher\", \"lower\", \"higher\", \"lower\"]\nscore = 0\nfor i in range(len(calls)):\n    previous = cards[i]\n    nxt = cards[i + 1]\n    if calls[i] == \"higher\":\n        right = nxt > previous\n    else:\n        right = nxt < previous\n    print(\"round\", i + 1, previous, nxt, calls[i], \"right\" if right else \"wrong\")\n    if right:\n        score += 1\nprint(\"score:\", score)\nif score >= len(calls) / 2:\n    print(\"win: at least half the calls were right\")\nelse:\n    print(\"try again: fewer than half the calls were right\")\n"
+    },
+    {
+     "name": "alternative",
+     "code": "cards = [10, 7, 9, 3]\ncalls = [\"lower\", \"higher\", \"lower\"]\nscore = 0\nrounds = len(calls)\nfor i in range(len(calls)):\n    pair = (cards[i], cards[i + 1])\n    expected = \"higher\" if pair[1] > pair[0] else \"lower\"\n    right = expected == calls[i]\n    print(\"round:\", i + 1, pair[0], pair[1], calls[i], \"right\" if right else \"wrong\")\n    score += 1 if right else 0\nprint(\"score:\", score)\nwin = score * 2 >= rounds\nprint(\"win line\" if win else \"try again line\")\n"
+    }
+   ],
+   "bad": [
+    {
+     "name": "hardcoded score",
+     "code": "cards = [3, 7, 5, 9, 2]\ncalls = [\"higher\", \"lower\", \"higher\", \"lower\"]\nscore = 0\nfor i in range(len(calls)):\n    previous = cards[i]\n    nxt = cards[i + 1]\n    print(\"round\", i + 1, previous, nxt, calls[i], \"right\")\nprint(\"score:\", 2)\nprint(\"win: at least half the calls were right\")\n"
+    }
+   ]
+  }
+ }
+}

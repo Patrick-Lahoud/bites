@@ -1,0 +1,55 @@
+{
+ "unit": "command-line",
+ "module": "scripts",
+ "items": {
+  "6": {
+   "skip": "system argv is assigned as an attribute, not a plain named variable, and no callable function exists"
+  },
+  "18": {
+   "skip": "input is set on sys.stdin and kept/skipped are computed results; there is no callable function to test with other input"
+  },
+  "21": {
+   "skip": "parser and parsed arguments are learner-chosen inline values; first and second are parse outputs, not swappable inputs"
+  },
+  "24": {
+   "skip": "program name, label and trials are learner-chosen inline values; no named input variable or callable function exists"
+  },
+  "25": {
+   "skip": "environment setting name is learner-chosen inline text with no named variable or callable function"
+  },
+  "30": {
+   "skip": "rows and folder are named, but the widths variable is not named and aligned whitespace is normalized; the output path also keeps the learner file name"
+  },
+  "36": {
+   "cases": [
+    {
+     "call": "import io as _io, contextlib as _ctx\n_b = _io.StringIO()\nwith _ctx.redirect_stdout(_b):\n    _rc = run(\"city,amount,status\\nA,4,ok\\nB,6,ok\\nC,1,no\\nD,3,ok\\n\")\n_out = _b.getvalue()\nprint(_rc, \"13\" in _out, \"1\" in _out)",
+     "expect": "0 True True\n",
+     "label": "valid rows: filters a non-ok row and totals 13"
+    },
+    {
+     "call": "import io as _io, contextlib as _ctx\n_b = _io.StringIO()\nwith _ctx.redirect_stdout(_b):\n    _rc = run(\"city,amount,status\\nA,4,ok\\nB,bad,ok\\nC,1,no\\nD,3,ok\\n\")\n_out = _b.getvalue()\nprint(_rc, \"error: bad amount for\" in _out, \"B\" in _out)",
+     "expect": "1 True True\n",
+     "label": "bad amount: reports the city and returns 1"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import sys\nimport io\nimport csv\n\nrows_text = \"city,amount,status\\nCork,10,ok\\nGalway,5,ok\\nSligo,bad,ok\\nDublin,7,skip\\n\"\n\ndef run(rows_text):\n    kept = []\n    skipped = 0\n    total = 0\n    for row in csv.reader(io.StringIO(rows_text)):\n        if row[0] == \"city\":\n            continue\n        city, amount, status = row\n        if status != \"ok\":\n            skipped += 1\n            continue\n        try:\n            value = int(amount)\n        except ValueError:\n            print(\"error: bad amount for\", city)\n            return 1\n        kept.append((city, value))\n        total += value\n    print(\"kept:\", kept)\n    print(\"skipped:\", skipped)\n    print(\"total:\", total)\n    return 0\n\ntry:\n    sys.exit(run(rows_text))\nexcept SystemExit as exc:\n    print(\"exit code:\", exc.code)\nprint(\"what you built: a command-line report that reads your rows, filters them, totals a column, prints a summary and exits 1 on bad input.\")"
+    },
+    {
+     "name": "alternative",
+     "code": "import sys\nimport io\nimport csv\n\nrows_text = \"city,amount,status\\nCork,10,ok\\nGalway,5,ok\\nSligo,bad,ok\\nDublin,7,skip\\n\"\n\ndef run(text):\n    kept = []\n    skipped = 0\n    total = 0\n    reader = csv.reader(io.StringIO(text))\n    next(reader)\n    for row in reader:\n        city, amount, status = row\n        if status != \"ok\":\n            skipped += 1\n            continue\n        try:\n            number = int(amount)\n        except ValueError:\n            print(\"error: bad amount for\", city)\n            return 1\n        kept.append(city + \":\" + str(number))\n        total += number\n    print(\"kept list:\", kept)\n    print(\"skipped count:\", skipped)\n    print(\"total sum:\", total)\n    return 0\n\ntry:\n    sys.exit(run(rows_text))\nexcept SystemExit as exc:\n    print(\"exit code:\", exc.code)\nprint(\"what you built: a command-line report that reads your rows, filters them, totals a column, prints a summary and exits 1 on bad input.\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "wrong logic with right default output",
+     "code": "import sys\nimport io\nimport csv\n\nrows_text = \"city,amount,status\\nCork,10,ok\\nGalway,5,ok\\nSligo,bad,ok\\nDublin,7,skip\\n\"\n\ndef run(rows_text):\n    kept = []\n    skipped = 0\n    total = 0\n    for row in csv.reader(io.StringIO(rows_text)):\n        if row[0] == \"city\":\n            continue\n        city, amount, status = row\n        if status != \"ok\":\n            skipped += 1\n        try:\n            value = int(amount)\n        except ValueError:\n            print(\"error: bad amount for\", city)\n            return 1\n        kept.append((city, value))\n        total += value\n    print(\"kept:\", kept)\n    print(\"skipped:\", skipped)\n    print(\"total:\", total)\n    return 0\n\ntry:\n    sys.exit(run(rows_text))\nexcept SystemExit as exc:\n    print(\"exit code:\", exc.code)\nprint(\"what you built: a command-line report that reads your rows, filters them, totals a column, prints a summary and exits 1 on bad input.\")"
+    }
+   ],
+   "note": ""
+  }
+ }
+}

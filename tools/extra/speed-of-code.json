@@ -1,0 +1,572 @@
+{
+ "unit": "speed-of-code",
+ "module": "speed",
+ "items": {
+  "6": {
+   "cases": [
+    {
+     "set": {
+      "rows": 30,
+      "cols": 4,
+      "small_rows": 6,
+      "small_cols": 3,
+      "end": 4
+     },
+     "label": "rows=30, cols=4, small=6x3, end=4",
+     "expect": "big cells: 120\nsmall cells: 18\nratio: 6\nloop count: 4 steps: 8 total: 30 matches formula: True\nlinear: 4 quadratic: 16 log: 2\nlinear below quadratic: True\nnumpy quadratic: 30\n"
+    },
+    {
+     "set": {
+      "rows": 90,
+      "cols": 9,
+      "small_rows": 15,
+      "small_cols": 6,
+      "end": 9
+     },
+     "label": "rows=90, cols=9, small=15x6, end=9",
+     "expect": "big cells: 810\nsmall cells: 90\nratio: 9\nloop count: 9 steps: 18 total: 285 matches formula: True\nlinear: 9 quadratic: 81 log: 4\nlinear below quadratic: True\nnumpy quadratic: 30\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import numpy as np\nrows = 40\ncols = 5\nsmall_rows = 8\nsmall_cols = 4\nend = 6\nbig_cells = rows * cols\nsmall_cells = small_rows * small_cols\nratio = big_cells // small_cells\nprint(\"big cells:\", big_cells)\nprint(\"small cells:\", small_cells)\nprint(\"ratio:\", ratio)\nticker = 0\nsteps = 0\nfor pendulum in range(1, end + 1):\n    ticker += pendulum * pendulum\n    steps += 2\nformula = end * (end + 1) * (2 * end + 1) // 6\nprint(\"loop count:\", end, \"steps:\", steps, \"total:\", ticker, \"matches formula:\", ticker == formula)\nlinear = end\nquadratic = end * end\nlog_steps = int(np.ceil(np.log2(end)))\nprint(\"linear:\", linear, \"quadratic:\", quadratic, \"log:\", log_steps)\nprint(\"linear below quadratic:\", linear < quadratic)\ngauge = 4\narr = np.arange(1, gauge + 1)\nprint(\"numpy quadratic:\", int(np.sum(arr * arr)))"
+    },
+    {
+     "name": "alternative formula and comprehension",
+     "code": "import numpy as np\nrows = 40\ncols = 5\nsmall_rows = 8\nsmall_cols = 4\nend = 6\nbig_cells = rows * cols\nsmall_cells = small_rows * small_cols\nratio = big_cells // small_cells\nprint(\"big cells:\", big_cells)\nprint(\"small cells:\", small_cells)\nprint(\"ratio:\", ratio)\nticker = 0\nsteps = 0\nfor pendulum in range(1, end + 1):\n    ticker = ticker + pendulum ** 2\n    steps = steps + 2\nsquares = [i * i for i in range(1, end + 1)]\nformula = sum(squares)\nprint(\"loop count:\", end, \"steps:\", steps, \"total:\", ticker, \"matches formula:\", ticker == formula)\nlinear = end\nquadratic = end ** 2\nlog_steps = int(np.ceil(np.log2(end)))\nprint(\"linear:\", linear, \"quadratic:\", quadratic, \"log:\", log_steps)\nprint(\"linear below quadratic:\", linear < quadratic)\ngauge = 4\nvals = np.arange(1, gauge + 1)\nprint(\"numpy quadratic:\", int(np.sum(vals * vals)))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "uses cube instead of square",
+     "code": "import numpy as np\nrows = 40\ncols = 5\nsmall_rows = 8\nsmall_cols = 4\nend = 6\nbig_cells = rows * cols\nsmall_cells = small_rows * small_cols\nratio = big_cells // small_cells\nprint(\"big cells:\", big_cells)\nprint(\"small cells:\", small_cells)\nprint(\"ratio:\", ratio)\nticker = 0\nsteps = 0\nfor pendulum in range(1, end + 1):\n    ticker += pendulum * pendulum * pendulum\n    steps += 2\nformula = end * (end + 1) * (2 * end + 1) // 6\nprint(\"loop count:\", end, \"steps:\", steps, \"total:\", ticker, \"matches formula:\", ticker == formula)\nlinear = end\nquadratic = end * end\nlog_steps = int(np.ceil(np.log2(end)))\nprint(\"linear:\", linear, \"quadratic:\", quadratic, \"log:\", log_steps)\nprint(\"linear below quadratic:\", linear < quadratic)\ngauge = 4\narr = np.arange(1, gauge + 1)\nprint(\"numpy quadratic:\", int(np.sum(arr * arr)))"
+    }
+   ]
+  },
+  "10": {
+   "cases": [
+    {
+     "set": {
+      "values": [
+       10,
+       20,
+       30,
+       40
+      ],
+      "target": 40
+     },
+     "label": "target at the end",
+     "expect": "list steps: 4\ndict steps: 1\nsame value: True\nfaster: dictionary\n"
+    },
+    {
+     "set": {
+      "values": [
+       10,
+       20,
+       30,
+       40
+      ],
+      "target": 10
+     },
+     "label": "target at the start",
+     "expect": "list steps: 1\ndict steps: 1\nsame value: True\nfaster: list\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "values = [4, 9, 2, 7, 5]\ntarget = 7\nlookup = {v: v for v in values}\nlist_steps = 0\nfor v in values:\n    list_steps += 1\n    if v == target:\n        break\ndict_steps = 1\nfound = lookup[target]\nprint(\"list steps:\", list_steps)\nprint(\"dict steps:\", dict_steps)\nprint(\"same value:\", found == target)\nprint(\"faster: dictionary\" if dict_steps < list_steps else \"faster: list\")"
+    },
+    {
+     "name": "while loop and dict call",
+     "code": "values = [4, 9, 2, 7, 5]\ntarget = 7\nlookup = dict((v, v) for v in values)\nlist_steps = 0\nindex = 0\nwhile index < len(values):\n    list_steps += 1\n    if values[index] == target:\n        break\n    index += 1\ndict_steps = 1\nfound = lookup[target]\nprint(\"list steps:\", list_steps)\nprint(\"dict steps:\", dict_steps)\nprint(\"same value:\", found == target)\nprint(\"faster: dictionary\" if dict_steps < list_steps else \"faster: list\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "always uses the whole list length as list steps",
+     "code": "values = [4, 9, 2, 7, 5]\ntarget = 7\nlookup = {v: v for v in values}\nlist_steps = len(values)\ndict_steps = 1\nfound = lookup[target]\nprint(\"list steps:\", list_steps)\nprint(\"dict steps:\", dict_steps)\nprint(\"same value:\", found == target)\nprint(\"faster: dictionary\" if dict_steps < list_steps else \"faster: list\")"
+    }
+   ]
+  },
+  "12": {
+   "cases": [
+    {
+     "set": {
+      "ruler": 2,
+      "tape": [
+       2,
+       4,
+       6,
+       8
+      ],
+      "target": 6,
+      "n2": 3
+     },
+     "label": "ruler=2, tape 2..8, target=6, n2=3",
+     "expect": "nested steps: 4 pairs: 4\nscan counts: 3 3 found: True\ndict value: 6\nappend steps: 3 same: True\nnumpy pair check: 1\nnumpy scan count: 3\n"
+    },
+    {
+     "set": {
+      "ruler": 4,
+      "tape": [
+       3,
+       6,
+       9,
+       12,
+       15
+      ],
+      "target": 12,
+      "n2": 6
+     },
+     "label": "ruler=4, tape 3..15, target=12, n2=6",
+     "expect": "nested steps: 16 pairs: 16\nscan counts: 4 4 found: True\ndict value: 12\nappend steps: 6 same: True\nnumpy pair check: 14\nnumpy scan count: 4\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import numpy as np\nruler = 3\ntape = [2, 4, 6, 8, 10]\ntarget = 10\nn2 = 5\nsteps = 0\npairs = 0\nfor i in range(ruler):\n    for j in range(ruler):\n        steps += 1\n        pairs += 1\ndef scan(items, wanted):\n    count = 0\n    found = False\n    for x in items:\n        count += 1\n        if x == wanted:\n            found = True\n            break\n    return count, found\nscan1 = scan(tape, target)\nscan2 = scan(tape, target)\nlookup = {x: x for x in tape}\nappend_list = []\nfor i in range(n2):\n    append_list.append(i)\nrange_list = list(range(n2))\nprint(\"nested steps:\", steps, \"pairs:\", pairs)\nprint(\"scan counts:\", scan1[0], scan2[0], \"found:\", scan1[1])\nprint(\"dict value:\", lookup[target])\nprint(\"append steps:\", len(append_list), \"same:\", append_list == range_list)\nprint(\"numpy pair check:\", int(np.sum(np.arange(ruler) * np.arange(ruler))))\nprint(\"numpy scan count:\", int(np.argmax(np.array(tape) == target) + 1))"
+    },
+    {
+     "name": "alternative loops and reverse scan",
+     "code": "import numpy as np\nruler = 3\ntape = [2, 4, 6, 8, 10]\ntarget = 10\nn2 = 5\nsteps = 0\npairs = 0\nfor i in range(ruler):\n    for j in range(ruler):\n        steps = steps + 1\n        pairs = pairs + 1\ndef scan(items, wanted):\n    count = 0\n    found = wanted in items\n    if found:\n        for idx, x in enumerate(items):\n            count = idx + 1\n            if x == wanted:\n                break\n    else:\n        count = len(items)\n    return count, found\nscan1 = scan(tape, target)\nscan2 = scan(tape, target)\nlookup = {}\nfor x in tape:\n    lookup[x] = x\nappend_list = []\nwhile len(append_list) < n2:\n    append_list.append(len(append_list))\nrange_list = list(range(n2))\nprint(\"nested steps:\", steps, \"pairs:\", pairs)\nprint(\"scan counts:\", scan1[0], scan2[0], \"found:\", scan1[1])\nprint(\"dict value:\", lookup[target])\nprint(\"append steps:\", len(append_list), \"same:\", append_list == range_list)\nprint(\"numpy pair check:\", int(np.sum(np.arange(ruler) * np.arange(ruler))))\nprint(\"numpy scan count:\", int(np.argmax(np.array(tape) == target) + 1))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "scan always scans the whole list",
+     "code": "import numpy as np\nruler = 3\ntape = [2, 4, 6, 8, 10]\ntarget = 10\nn2 = 5\nsteps = 0\npairs = 0\nfor i in range(ruler):\n    for j in range(ruler):\n        steps += 1\n        pairs += 1\ndef scan(items, wanted):\n    return len(items), wanted in items\nscan1 = scan(tape, target)\nscan2 = scan(tape, target)\nlookup = {x: x for x in tape}\nappend_list = []\nfor i in range(n2):\n    append_list.append(i)\nrange_list = list(range(n2))\nprint(\"nested steps:\", steps, \"pairs:\", pairs)\nprint(\"scan counts:\", scan1[0], scan2[0], \"found:\", scan1[1])\nprint(\"dict value:\", lookup[target])\nprint(\"append steps:\", len(append_list), \"same:\", append_list == range_list)\nprint(\"numpy pair check:\", int(np.sum(np.arange(ruler) * np.arange(ruler))))\nprint(\"numpy scan count:\", int(np.argmax(np.array(tape) == target) + 1))"
+    }
+   ]
+  },
+  "18": {
+   "cases": [
+    {
+     "set": {
+      "link": 4,
+      "word": "xy",
+      "pieces": [
+       "ab",
+       "cd"
+      ],
+      "lap": 2,
+      "texts": [
+       "1",
+       "2",
+       "3",
+       "2"
+      ]
+     },
+     "label": "link=4, short word, lap=2, early duplicate",
+     "expect": "loop steps: 8 comp steps: 4 match: True\nplus steps: 3 join steps: 3 match: True\nbase: 210 saved steps: 20\nduplicate: 2 list count: 6 set count: 4\nsort once: 8 each time: 32\n"
+    },
+    {
+     "set": {
+      "link": 8,
+      "word": "to",
+      "pieces": [
+       "day",
+       "night"
+      ],
+      "lap": 4,
+      "texts": [
+       "5",
+       "6",
+       "7",
+       "8",
+       "6"
+      ]
+     },
+     "label": "link=8, lap=4, duplicate at 6",
+     "expect": "loop steps: 16 comp steps: 8 match: True\nplus steps: 3 join steps: 3 match: True\nbase: 210 saved steps: 60\nduplicate: 6 list count: 10 set count: 5\nsort once: 24 each time: 192\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import numpy as np\nlink = 6\nword = \"ab\"\npieces = [\"cd\", \"ef\", \"gh\"]\nlap = 3\ntexts = [\"3\", \"5\", \"7\", \"5\", \"9\"]\nsquares = []\nloop_steps = 0\nfor i in range(1, link + 1):\n    loop_steps += 2\n    squares.append(i * i)\ncomp_steps = link\ncomp_squares = [i * i for i in range(1, link + 1)]\nprint(\"loop steps:\", loop_steps, \"comp steps:\", comp_steps, \"match:\", squares == comp_squares)\nplus_steps = 0\ntext = \"\"\nfor p in [word] + pieces:\n    plus_steps += 1\n    text += p\njoin_parts = [word] + pieces\njoin_steps = len(join_parts)\njoin_text = \"\".join(join_parts)\nprint(\"plus steps:\", plus_steps, \"join steps:\", join_steps, \"match:\", text == join_text)\ndef build_base():\n    total = 0\n    for i in range(1, 21):\n        total += i\n    return total\ninside_steps = lap * 20\nbase = build_base()\noutside_steps = 20\nprint(\"base:\", base, \"saved steps:\", inside_steps - outside_steps)\ndef find_dup_list(items):\n    seen = []\n    count = 0\n    for x in items:\n        count += len(seen)\n        if x in seen:\n            return x, count\n        seen.append(x)\n    return None, count\ndef find_dup_set(items):\n    seen = set()\n    count = 0\n    for x in items:\n        count += 1\n        if x in seen:\n            return x, count\n        seen.add(x)\n    return None, count\ndup1, count1 = find_dup_list(texts)\ndup2, count2 = find_dup_set(texts)\nprint(\"duplicate:\", dup1, \"list count:\", count1, \"set count:\", count2)\nper_sort = link * int(np.ceil(np.log2(link)))\nprint(\"sort once:\", per_sort, \"each time:\", per_sort * link)"
+    },
+    {
+     "name": "alternative while loops and exponent",
+     "code": "import numpy as np\nlink = 6\nword = \"ab\"\npieces = [\"cd\", \"ef\", \"gh\"]\nlap = 3\ntexts = [\"3\", \"5\", \"7\", \"5\", \"9\"]\nsquares = []\nloop_steps = 0\ni = 1\nwhile i <= link:\n    loop_steps += 2\n    squares.append(i ** 2)\n    i += 1\ncomp_steps = link\ncomp_squares = [j ** 2 for j in range(1, link + 1)]\nprint(\"loop steps:\", loop_steps, \"comp steps:\", comp_steps, \"match:\", squares == comp_squares)\nparts = [word] + pieces\ntext = \"\"\nplus_steps = 0\nfor p in parts:\n    plus_steps += 1\n    text = text + p\njoin_steps = len(parts)\njoin_text = \" \".join(parts).replace(\" \", \"\")\nprint(\"plus steps:\", plus_steps, \"join steps:\", join_steps, \"match:\", text == join_text)\ndef build_base():\n    return sum(list(range(1, 21)))\ninside_steps = lap * 20\nbase = build_base()\noutside_steps = 20\nprint(\"base:\", base, \"saved steps:\", inside_steps - outside_steps)\ndef find_dup_list(items):\n    seen = []\n    count = 0\n    for x in items:\n        count += len(seen)\n        if x in seen:\n            return x, count\n        seen.append(x)\n    return None, count\ndef find_dup_set(items):\n    seen = set()\n    count = 0\n    for x in items:\n        count += 1\n        if x in seen:\n            return x, count\n        seen.add(x)\n    return None, count\ndup1, count1 = find_dup_list(texts)\ndup2, count2 = find_dup_set(texts)\nprint(\"duplicate:\", dup1, \"list count:\", count1, \"set count:\", count2)\nper_sort = int(np.ceil(np.log2(link))) * link\nprint(\"sort once:\", per_sort, \"each time:\", per_sort * link)"
+    }
+   ],
+   "bad": [
+    {
+     "name": "list duplicate count skips the first item",
+     "code": "import numpy as np\nlink = 6\nword = \"ab\"\npieces = [\"cd\", \"ef\", \"gh\"]\nlap = 3\ntexts = [\"3\", \"5\", \"7\", \"5\", \"9\"]\nsquares = []\nloop_steps = 0\nfor i in range(1, link + 1):\n    loop_steps += 2\n    squares.append(i * i)\ncomp_steps = link\ncomp_squares = [i * i for i in range(1, link + 1)]\nprint(\"loop steps:\", loop_steps, \"comp steps:\", comp_steps, \"match:\", squares == comp_squares)\nplus_steps = 0\ntext = \"\"\nfor p in [word] + pieces:\n    plus_steps += 1\n    text += p\njoin_parts = [word] + pieces\njoin_steps = len(join_parts)\njoin_text = \"\".join(join_parts)\nprint(\"plus steps:\", plus_steps, \"join steps:\", join_steps, \"match:\", text == join_text)\ndef build_base():\n    total = 0\n    for i in range(1, 21):\n        total += i\n    return total\ninside_steps = lap * 20\nbase = build_base()\noutside_steps = 20\nprint(\"base:\", base, \"saved steps:\", inside_steps - outside_steps)\ndef find_dup_list(items):\n    seen = []\n    count = 0\n    for x in items:\n        count += len(seen) - 1 if seen else 0\n        if x in seen:\n            return x, count\n        seen.append(x)\n    return None, count\ndef find_dup_set(items):\n    seen = set()\n    count = 0\n    for x in items:\n        count += 1\n        if x in seen:\n            return x, count\n        seen.add(x)\n    return None, count\ndup1, count1 = find_dup_list(texts)\ndup2, count2 = find_dup_set(texts)\nprint(\"duplicate:\", dup1, \"list count:\", count1, \"set count:\", count2)\nper_sort = link * int(np.ceil(np.log2(link)))\nprint(\"sort once:\", per_sort, \"each time:\", per_sort * link)"
+    }
+   ]
+  },
+  "24": {
+   "cases": [
+    {
+     "set": {
+      "pulse": 120,
+      "tick": 40,
+      "row": 4,
+      "column": 3,
+      "scores": [
+       5,
+       15,
+       25,
+       35
+      ],
+      "threshold": 15
+     },
+     "label": "smaller pulse/tick and threshold 15",
+     "expect": "loop steps: 240 numpy steps: 1 totals match: True\niter steps: 80 vector steps: 1 totals match: True\ncopy cells: 12 one-column read: 4\nthreshold iter steps: 4 select steps: 1 total: 75 match: True\nmean: 19.5 compute: 40 uncached: 80 hits: 1 misses: 1\nnumpy vector sum: 80\n"
+    },
+    {
+     "set": {
+      "pulse": 200,
+      "tick": 50,
+      "row": 6,
+      "column": 5,
+      "scores": [
+       2,
+       8,
+       12,
+       20,
+       30
+      ],
+      "threshold": 20
+     },
+     "label": "bigger pulse/tick and threshold 20",
+     "expect": "loop steps: 400 numpy steps: 1 totals match: True\niter steps: 100 vector steps: 1 totals match: True\ncopy cells: 30 one-column read: 6\nthreshold iter steps: 5 select steps: 1 total: 50 match: True\nmean: 24.5 compute: 50 uncached: 100 hits: 1 misses: 1\nnumpy vector sum: 100\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import numpy as np\nimport pandas as pd\npulse = 150\ntick = 60\nrow = 5\ncolumn = 4\nscores = [10, 20, 30, 40]\nthreshold = 25\nvalues = np.arange(pulse)\nloop_steps = 0\ntotal_loop = 0\nfor v in values:\n    loop_steps += 2\n    total_loop += int(v * v)\nnumpy_steps = 1\ntotal_numpy = int(np.sum(values * values))\nprint(\"loop steps:\", loop_steps, \"numpy steps:\", numpy_steps, \"totals match:\", total_loop == total_numpy)\ndf = pd.DataFrame({\"a\": np.arange(tick), \"b\": (np.arange(tick) * 3) % 5})\niter_steps = 0\niter_total = 0\nfor _, rec in df.iterrows():\n    iter_steps += 2\n    iter_total += int(rec[\"a\"]) + int(rec[\"b\"])\nloc_frame = df.loc[:, [\"a\", \"b\"]]\nvector_steps = 1\nvector_total = int(np.sum(df[\"a\"] + df[\"b\"]))\nprint(\"iter steps:\", iter_steps, \"vector steps:\", vector_steps, \"totals match:\", iter_total == vector_total)\ncopy_cells = row * column\nread_cells = row\nprint(\"copy cells:\", copy_cells, \"one-column read:\", read_cells)\nscore_df = pd.DataFrame({\"score\": scores})\nthr_iter_steps = 0\nthr_iter_total = 0\nfor _, rec in score_df.iterrows():\n    thr_iter_steps += 1\n    if rec[\"score\"] >= threshold:\n        thr_iter_total += int(rec[\"score\"])\nsel = score_df.loc[score_df[\"score\"] >= threshold, \"score\"]\nthr_sel_steps = 1\nprint(\"threshold iter steps:\", thr_iter_steps, \"select steps:\", thr_sel_steps, \"total:\", thr_iter_total, \"match:\", thr_iter_total == int(sel.sum()))\ncache = {}\ncompute_steps = 0\ncache_calls = 0\ndef cached_mean(frame):\n    global compute_steps, cache_calls\n    cache_calls += 1\n    if cache_calls == 1:\n        compute_steps += len(frame)\n        cache[\"mean\"] = float(frame[\"a\"].mean())\n    return cache[\"mean\"]\nfirst = cached_mean(df)\nsecond = cached_mean(df)\nprint(\"mean:\", round(first, 3), \"compute:\", compute_steps, \"uncached:\", len(df) * 2, \"hits:\", 1, \"misses:\", 1)\nprint(\"numpy vector sum:\", int(np.sum(df[\"b\"])))"
+    },
+    {
+     "name": "alternative sums and cache object",
+     "code": "import numpy as np\nimport pandas as pd\npulse = 150\ntick = 60\nrow = 5\ncolumn = 4\nscores = [10, 20, 30, 40]\nthreshold = 25\nvalues = np.arange(pulse)\nloop_steps = 0\ntotal_loop = 0\ni = 0\nwhile i < pulse:\n    loop_steps += 2\n    total_loop += int(values[i] * values[i])\n    i += 1\nnumpy_steps = 1\ntotal_numpy = int(np.sum(values ** 2))\nprint(\"loop steps:\", loop_steps, \"numpy steps:\", numpy_steps, \"totals match:\", total_loop == total_numpy)\ndf = pd.DataFrame({\"a\": np.arange(tick), \"b\": (np.arange(tick) * 3) % 5})\niter_steps = 0\niter_total = 0\nfor _, rec in df.iterrows():\n    iter_steps += 2\n    iter_total += int(rec[\"a\"]) + int(rec[\"b\"])\nloc_frame = df.loc[:, [\"a\", \"b\"]]\nvector_steps = 1\nvector_total = int(np.sum(df[\"a\"] + df[\"b\"]))\nprint(\"iter steps:\", iter_steps, \"vector steps:\", vector_steps, \"totals match:\", iter_total == vector_total)\ncopy_cells = row * column\nread_cells = row\nprint(\"copy cells:\", copy_cells, \"one-column read:\", read_cells)\nscore_df = pd.DataFrame({\"score\": scores})\nthr_iter_steps = 0\nthr_iter_total = 0\nfor idx, rec in score_df.iterrows():\n    thr_iter_steps += 1\n    if rec[\"score\"] >= threshold:\n        thr_iter_total += int(rec[\"score\"])\nsel = score_df.loc[score_df[\"score\"] >= threshold, \"score\"]\nthr_sel_steps = 1\nprint(\"threshold iter steps:\", thr_iter_steps, \"select steps:\", thr_sel_steps, \"total:\", thr_iter_total, \"match:\", thr_iter_total == int(sel.sum()))\ncache = {}\ncompute_steps = 0\ncache_calls = 0\ndef cached_mean(frame):\n    global compute_steps, cache_calls\n    cache_calls += 1\n    if \"mean\" not in cache:\n        compute_steps += len(frame)\n        cache[\"mean\"] = sum(float(x) for x in frame[\"a\"]) / len(frame)\n    return cache[\"mean\"]\nfirst = cached_mean(df)\nsecond = cached_mean(df)\nprint(\"mean:\", round(first, 3), \"compute:\", compute_steps, \"uncached:\", len(df) * 2, \"hits:\", 1, \"misses:\", 1)\nprint(\"numpy vector sum:\", int(np.sum(df[\"b\"])))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "cache recomputes on every call",
+     "code": "import numpy as np\nimport pandas as pd\npulse = 150\ntick = 60\nrow = 5\ncolumn = 4\nscores = [10, 20, 30, 40]\nthreshold = 25\nvalues = np.arange(pulse)\nloop_steps = 0\ntotal_loop = 0\nfor v in values:\n    loop_steps += 2\n    total_loop += int(v * v)\nnumpy_steps = 1\ntotal_numpy = int(np.sum(values * values))\nprint(\"loop steps:\", loop_steps, \"numpy steps:\", numpy_steps, \"totals match:\", total_loop == total_numpy)\ndf = pd.DataFrame({\"a\": np.arange(tick), \"b\": (np.arange(tick) * 3) % 5})\niter_steps = 0\niter_total = 0\nfor _, rec in df.iterrows():\n    iter_steps += 2\n    iter_total += int(rec[\"a\"]) + int(rec[\"b\"])\nloc_frame = df.loc[:, [\"a\", \"b\"]]\nvector_steps = 1\nvector_total = int(np.sum(df[\"a\"] + df[\"b\"]))\nprint(\"iter steps:\", iter_steps, \"vector steps:\", vector_steps, \"totals match:\", iter_total == vector_total)\ncopy_cells = row * column\nread_cells = row\nprint(\"copy cells:\", copy_cells, \"one-column read:\", read_cells)\nscore_df = pd.DataFrame({\"score\": scores})\nthr_iter_steps = 0\nthr_iter_total = 0\nfor _, rec in score_df.iterrows():\n    thr_iter_steps += 1\n    if rec[\"score\"] >= threshold:\n        thr_iter_total += int(rec[\"score\"])\nsel = score_df.loc[score_df[\"score\"] >= threshold, \"score\"]\nthr_sel_steps = 1\nprint(\"threshold iter steps:\", thr_iter_steps, \"select steps:\", thr_sel_steps, \"total:\", thr_iter_total, \"match:\", thr_iter_total == int(sel.sum()))\ncache = {}\ncompute_steps = 0\ncache_calls = 0\ndef cached_mean(frame):\n    global compute_steps, cache_calls\n    cache_calls += 1\n    compute_steps += len(frame)\n    cache[\"mean\"] = float(frame[\"a\"].mean())\n    return cache[\"mean\"]\nfirst = cached_mean(df)\nsecond = cached_mean(df)\nprint(\"mean:\", round(first, 3), \"compute:\", compute_steps, \"uncached:\", len(df) * 2, \"hits:\", 0, \"misses:\", 2)\nprint(\"numpy vector sum:\", int(np.sum(df[\"b\"])))"
+    }
+   ]
+  },
+  "30": {
+   "cases": [
+    {
+     "set": {
+      "ids": [
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18
+      ],
+      "scale": 2,
+      "chunk": 2,
+      "top": 10,
+      "cutoff": 50,
+      "query": [
+       12,
+       16,
+       999
+      ]
+     },
+     "label": "small ids, scale 2, chunk 2, query with a missing value",
+     "expect": "full cells: 32 needed cells: 8\nchunks: 4 rows: 8 val sum: 72\nlookup steps: 9 scan steps: 48 results sum: 168\nheavy steps all: 240 kept rows: 70 kept steps: 140\none-pass: 55 two-pass steps: 20 total: 55\nnumpy sum: 168\n"
+    },
+    {
+     "set": {
+      "ids": [
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28
+      ],
+      "scale": 4,
+      "chunk": 5,
+      "top": 15,
+      "cutoff": 80,
+      "query": [
+       22,
+       27
+      ]
+     },
+     "label": "other ids, scale 4, chunk 5, top 15",
+     "expect": "full cells: 32 needed cells: 8\nchunks: 2 rows: 8 val sum: 144\nlookup steps: 6 scan steps: 27 results sum: 588\nheavy steps all: 240 kept rows: 40 kept steps: 80\none-pass: 120 two-pass steps: 30 total: 120\nnumpy sum: 588\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import io\nimport numpy as np\nimport pandas as pd\nids = [101, 102, 103, 104, 105, 106, 107, 108]\nscale = 3\nchunk = 3\ntop = 12\ncutoff = 60\nquery = [102, 105, 108]\ntext = \"id,a,b,score\\n\" + \"\\n\".join(f\"{i},{i},{i*2},{i*scale}\" for i in ids)\nfull = pd.read_csv(io.StringIO(text))\nneeded = pd.read_csv(io.StringIO(text), usecols=[\"score\"])\nprint(\"full cells:\", full.shape[0] * full.shape[1], \"needed cells:\", needed.shape[0] * needed.shape[1])\nrow_count = len(ids)\ncsv_text = \"id,val\\n\" + \"\\n\".join(f\"{i},{i*scale}\" for i in range(1, row_count + 1))\nchunks = 0\ntotal_rows = 0\ntotal_val = 0\nfor part in pd.read_csv(io.StringIO(csv_text), chunksize=chunk):\n    chunks += 1\n    total_rows += len(part)\n    total_val += int(part[\"val\"].sum())\nprint(\"chunks:\", chunks, \"rows:\", total_rows, \"val sum:\", total_val)\nlookup = {i: i * scale for i in ids}\nlookup_steps = 0\nresults = []\nfor _ in range(3):\n    for q in query:\n        lookup_steps += 1\n        results.append(lookup.get(q, 0))\nscan_steps = 0\nfor _ in range(3):\n    for q in query:\n        for rec in ids:\n            scan_steps += 1\n            if rec == q:\n                break\nprint(\"lookup steps:\", lookup_steps, \"scan steps:\", scan_steps, \"results sum:\", sum(results))\nvalues = np.arange(120)\nkept = values[values >= cutoff]\nprint(\"heavy steps all:\", len(values) * 2, \"kept rows:\", len(kept), \"kept steps:\", len(kept) * 2)\none_pass = 0\nfor i in range(1, top + 1):\n    one_pass += i\ntwo_pass_steps = top * 2\nprint(\"one-pass:\", one_pass, \"two-pass steps:\", two_pass_steps, \"total:\", one_pass)\nprint(\"numpy sum:\", int(np.sum(results)))"
+    },
+    {
+     "name": "alternative loop building and sum",
+     "code": "import io\nimport numpy as np\nimport pandas as pd\nids = [101, 102, 103, 104, 105, 106, 107, 108]\nscale = 3\nchunk = 3\ntop = 12\ncutoff = 60\nquery = [102, 105, 108]\nlines = [\"id,a,b,score\"]\nfor i in ids:\n    lines.append(f\"{i},{i},{i*2},{i*scale}\")\ntext = \"\\n\".join(lines)\nfull = pd.read_csv(io.StringIO(text))\nneeded = pd.read_csv(io.StringIO(text), usecols=[\"score\"])\nprint(\"full cells:\", full.shape[0] * full.shape[1], \"needed cells:\", needed.shape[0] * needed.shape[1])\ncsv_lines = [\"id,val\"]\nfor i in range(1, len(ids) + 1):\n    csv_lines.append(f\"{i},{i*scale}\")\ncsv_text = \"\\n\".join(csv_lines)\nchunks = 0\ntotal_rows = 0\ntotal_val = 0\nfor part in pd.read_csv(io.StringIO(csv_text), chunksize=chunk):\n    chunks += 1\n    total_rows += len(part)\n    total_val += int(part[\"val\"].sum())\nprint(\"chunks:\", chunks, \"rows:\", total_rows, \"val sum:\", total_val)\nlookup = {i: i * scale for i in ids}\nlookup_steps = 3 * len(query)\nresults = [lookup.get(q, 0) for q in query] * 3\nscan_steps = 0\nfor _ in range(3):\n    for q in query:\n        if q in ids:\n            scan_steps += ids.index(q) + 1\n        else:\n            scan_steps += len(ids)\nprint(\"lookup steps:\", lookup_steps, \"scan steps:\", scan_steps, \"results sum:\", sum(results))\nvalues = np.arange(120)\nkept = values[values >= cutoff]\nprint(\"heavy steps all:\", len(values) * 2, \"kept rows:\", len(kept), \"kept steps:\", len(kept) * 2)\none_pass = top * (top + 1) // 2\ntwo_pass_steps = top + top\nprint(\"one-pass:\", one_pass, \"two-pass steps:\", two_pass_steps, \"total:\", one_pass)\nprint(\"numpy sum:\", int(np.sum(results)))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "missing lookup values default to one instead of zero",
+     "code": "import io\nimport numpy as np\nimport pandas as pd\nids = [101, 102, 103, 104, 105, 106, 107, 108]\nscale = 3\nchunk = 3\ntop = 12\ncutoff = 60\nquery = [102, 105, 108]\ntext = \"id,a,b,score\\n\" + \"\\n\".join(f\"{i},{i},{i*2},{i*scale}\" for i in ids)\nfull = pd.read_csv(io.StringIO(text))\nneeded = pd.read_csv(io.StringIO(text), usecols=[\"score\"])\nprint(\"full cells:\", full.shape[0] * full.shape[1], \"needed cells:\", needed.shape[0] * needed.shape[1])\nrow_count = len(ids)\ncsv_text = \"id,val\\n\" + \"\\n\".join(f\"{i},{i*scale}\" for i in range(1, row_count + 1))\nchunks = 0\ntotal_rows = 0\ntotal_val = 0\nfor part in pd.read_csv(io.StringIO(csv_text), chunksize=chunk):\n    chunks += 1\n    total_rows += len(part)\n    total_val += int(part[\"val\"].sum())\nprint(\"chunks:\", chunks, \"rows:\", total_rows, \"val sum:\", total_val)\nlookup = {i: i * scale for i in ids}\nlookup_steps = 0\nresults = []\nfor _ in range(3):\n    for q in query:\n        lookup_steps += 1\n        results.append(lookup.get(q, 1))\nscan_steps = 0\nfor _ in range(3):\n    for q in query:\n        for rec in ids:\n            scan_steps += 1\n            if rec == q:\n                break\nprint(\"lookup steps:\", lookup_steps, \"scan steps:\", scan_steps, \"results sum:\", sum(results))\nvalues = np.arange(120)\nkept = values[values >= cutoff]\nprint(\"heavy steps all:\", len(values) * 2, \"kept rows:\", len(kept), \"kept steps:\", len(kept) * 2)\none_pass = 0\nfor i in range(1, top + 1):\n    one_pass += i\ntwo_pass_steps = top * 2\nprint(\"one-pass:\", one_pass, \"two-pass steps:\", two_pass_steps, \"total:\", one_pass)\nprint(\"numpy sum:\", int(np.sum(results)))"
+    }
+   ]
+  },
+  "34": {
+   "cases": [
+    {
+     "set": {
+      "pairs": [
+       [
+        "x",
+        1
+       ],
+       [
+        "y",
+        2
+       ],
+       [
+        "x",
+        4
+       ]
+      ]
+     },
+     "label": "pairs with two x and one y",
+     "expect": "[('x', 5), ('y', 2)]\npairs: 3\n"
+    },
+    {
+     "set": {
+      "pairs": [
+       [
+        "p",
+        3
+       ],
+       [
+        "q",
+        1
+       ],
+       [
+        "p",
+        2
+       ],
+       [
+        "q",
+        4
+       ],
+       [
+        "r",
+        5
+       ]
+      ]
+     },
+     "label": "five mixed pairs",
+     "expect": "[('p', 5), ('q', 5), ('r', 5)]\npairs: 5\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "pairs = [(\"a\", 2), (\"b\", 3), (\"a\", 5)]\ntotals = {}\nfor key, value in pairs:\n    totals[key] = totals.get(key, 0) + value\nprint(sorted(totals.items()))\nprint(\"pairs:\", len(pairs))"
+    },
+    {
+     "name": "alternative sorted keys loop",
+     "code": "pairs = [(\"a\", 2), (\"b\", 3), (\"a\", 5)]\ntotals = {}\nfor key, value in pairs:\n    totals[key] = totals.get(key, 0) + value\nrows = []\nfor key in sorted(totals):\n    rows.append((key, totals[key]))\nprint(rows)\nprint(\"pairs:\", len(pairs))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "adds two only for label a",
+     "code": "pairs = [(\"a\", 2), (\"b\", 3), (\"a\", 5)]\ntotals = {}\nfor key, value in pairs:\n    first_key = pairs[0][0]\ntotals[key] = totals.get(key, 0) + value + (2 if key == first_key else 0)\nprint(sorted(totals.items()))\nprint(\"pairs:\", len(pairs))"
+    }
+   ]
+  },
+  "36": {
+   "cases": [
+    {
+     "set": {
+      "sizes": [
+       20,
+       100
+      ],
+      "my_pendulum": [
+       2,
+       4,
+       6,
+       8
+      ],
+      "target": 2,
+      "scan": 250,
+      "dict": 4,
+      "pairs": [
+       [
+        "x",
+        1
+       ],
+       [
+        "y",
+        2
+       ],
+       [
+        "x",
+        3
+       ]
+      ],
+      "tricks": [
+       "t1",
+       "t2",
+       "t3"
+      ],
+      "steps": [
+       100,
+       50,
+       25
+      ]
+     },
+     "label": "smaller sizes and target at start",
+     "expect": "linear: 100 quadratic: 10000 log: 7\nslow steps: 1 fast steps: 1 bucket: faster\ntimer numbers: True True\nplan steps: 250 4\ntotals: [('x', 4), ('y', 2)]\ntrick  saved\n   t1    100\n   t2     50\n   t3     25\nbiggest saving trick: t1\nnumpy largest saved: 100\n"
+    },
+    {
+     "set": {
+      "sizes": [
+       40,
+       500
+      ],
+      "my_pendulum": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20
+      ],
+      "target": 20,
+      "scan": 900,
+      "dict": 7,
+      "pairs": [
+       [
+        "u",
+        4
+       ],
+       [
+        "v",
+        5
+       ],
+       [
+        "u",
+        1
+       ]
+      ],
+      "tricks": [
+       "lift",
+       "join",
+       "dict"
+      ],
+      "steps": [
+       600,
+       200,
+       100
+      ]
+     },
+     "label": "sizes up to 500 and target at end",
+     "expect": "linear: 500 quadratic: 250000 log: 9\nslow steps: 20 fast steps: 1 bucket: much faster\ntimer numbers: True True\nplan steps: 900 7\ntotals: [('u', 5), ('v', 5)]\ntrick  saved\n lift    600\n join    200\n dict    100\nbiggest saving trick: lift\nnumpy largest saved: 600\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import time\nimport numpy as np\nimport pandas as pd\nsizes = [30, 300]\nmy_pendulum = list(range(1, 51))\ntarget = 48\nscan = 400\ndict = 5\npairs = [(\"a\", 2), (\"b\", 3), (\"a\", 5)]\ntricks = [\"use a dict\", \"filter early\", \"cache work\"]\nsteps = [800, 300, 150]\nlinear = sizes[1]\nquadratic = sizes[1] * sizes[1]\nextra_log = int(np.ceil(np.log2(sizes[1])))\nprint(\"linear:\", linear, \"quadratic:\", quadratic, \"log:\", extra_log)\nslow_steps = 0\nstart = time.perf_counter()\nfor x in my_pendulum:\n    slow_steps += 1\n    if x == target:\n        break\nslow_time = time.perf_counter() - start\nlookup = {x: x for x in my_pendulum}\nstart = time.perf_counter()\nfast_value = lookup[target]\nfast_time = time.perf_counter() - start\nfast_steps = 1\nbucket = \"much faster\" if fast_steps * 4 < slow_steps else \"faster\"\nprint(\"slow steps:\", slow_steps, \"fast steps:\", fast_steps, \"bucket:\", bucket)\nprint(\"timer numbers:\", isinstance(slow_time, float), isinstance(fast_time, float))\nprint(\"plan steps:\", scan, dict)\ntotals = {}\nfor key, value in pairs:\n    totals[key] = totals.get(key, 0) + value\nprint(\"totals:\", sorted(totals.items()))\ntable = pd.DataFrame({\"trick\": tricks, \"saved\": steps})\nprint(table.to_string(index=False))\nbest = table.loc[table[\"saved\"].idxmax(), \"trick\"]\nprint(\"biggest saving trick:\", best)\nprint(\"numpy largest saved:\", int(np.array(steps).max()))"
+    },
+    {
+     "name": "alternative lookup get and while scan",
+     "code": "import time\nimport numpy as np\nimport pandas as pd\nsizes = [30, 300]\nmy_pendulum = list(range(1, 51))\ntarget = 48\nscan = 400\ndict = 5\npairs = [(\"a\", 2), (\"b\", 3), (\"a\", 5)]\ntricks = [\"use a dict\", \"filter early\", \"cache work\"]\nsteps = [800, 300, 150]\nlinear = sizes[1]\nquadratic = sizes[1] ** 2\nextra_log = int(np.ceil(np.log2(sizes[1])))\nprint(\"linear:\", linear, \"quadratic:\", quadratic, \"log:\", extra_log)\nslow_steps = 0\nstart = time.perf_counter()\nindex = 0\nwhile index < len(my_pendulum):\n    slow_steps += 1\n    if my_pendulum[index] == target:\n        break\n    index += 1\nslow_time = time.perf_counter() - start\nlookup = {x: x for x in my_pendulum}\nstart = time.perf_counter()\nfast_value = lookup.get(target)\nfast_time = time.perf_counter() - start\nfast_steps = 1\nbucket = \"much faster\" if fast_steps * 4 < slow_steps else \"faster\"\nprint(\"slow steps:\", slow_steps, \"fast steps:\", fast_steps, \"bucket:\", bucket)\nprint(\"timer numbers:\", isinstance(slow_time, float), isinstance(fast_time, float))\nprint(\"plan steps:\", scan, dict)\ntotals = {}\nfor key, value in pairs:\n    totals[key] = totals.get(key, 0) + value\nprint(\"totals:\", sorted(totals.items()))\ntable = pd.DataFrame({\"trick\": tricks, \"saved\": steps})\nprint(table.to_string(index=False))\nbest = table.loc[table[\"saved\"].idxmax(), \"trick\"]\nprint(\"biggest saving trick:\", best)\nprint(\"numpy largest saved:\", int(np.array(steps).max()))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "always labels the bucket much faster",
+     "code": "import time\nimport numpy as np\nimport pandas as pd\nsizes = [30, 300]\nmy_pendulum = list(range(1, 51))\ntarget = 48\nscan = 400\ndict = 5\npairs = [(\"a\", 2), (\"b\", 3), (\"a\", 5)]\ntricks = [\"use a dict\", \"filter early\", \"cache work\"]\nsteps = [800, 300, 150]\nlinear = sizes[1]\nquadratic = sizes[1] * sizes[1]\nextra_log = int(np.ceil(np.log2(sizes[1])))\nprint(\"linear:\", linear, \"quadratic:\", quadratic, \"log:\", extra_log)\nslow_steps = 0\nstart = time.perf_counter()\nfor x in my_pendulum:\n    slow_steps += 1\n    if x == target:\n        break\nslow_time = time.perf_counter() - start\nlookup = {x: x for x in my_pendulum}\nstart = time.perf_counter()\nfast_value = lookup[target]\nfast_time = time.perf_counter() - start\nfast_steps = 1\nbucket = \"much faster\"\nprint(\"slow steps:\", slow_steps, \"fast steps:\", fast_steps, \"bucket:\", bucket)\nprint(\"timer numbers:\", isinstance(slow_time, float), isinstance(fast_time, float))\nprint(\"plan steps:\", scan, dict)\ntotals = {}\nfor key, value in pairs:\n    totals[key] = totals.get(key, 0) + value\nprint(\"totals:\", sorted(totals.items()))\ntable = pd.DataFrame({\"trick\": tricks, \"saved\": steps})\nprint(table.to_string(index=False))\nbest = table.loc[table[\"saved\"].idxmax(), \"trick\"]\nprint(\"biggest saving trick:\", best)\nprint(\"numpy largest saved:\", int(np.array(steps).max()))"
+    }
+   ]
+  },
+  "40": {
+   "cases": [
+    {
+     "set": {
+      "my_dial": [
+       1,
+       2,
+       2,
+       3
+      ],
+      "scale": 40,
+      "cutoff": 20,
+      "top": 10,
+      "value": 2
+     },
+     "label": "short dial, scale 40, top 10",
+     "expect": "slow steps: 3 fast steps: 3 duplicates match: True\nlinear: 40 quadratic: 1600 log: 6\nlookup: 2 lookup steps: 1 scan steps: 4\nrow count: 40 kept count: 20 heavy saved: 40\none-pass steps: 10 two-pass steps: 20 total: 55\nsaved: True\nnumpy max steps: 3\n"
+    },
+    {
+     "set": {
+      "my_dial": [
+       5,
+       8,
+       9,
+       8,
+       1,
+       1
+      ],
+      "scale": 80,
+      "cutoff": 50,
+      "top": 20,
+      "value": 8
+     },
+     "label": "longer dial, scale 80, top 20",
+     "expect": "slow steps: 6 fast steps: 4 duplicates match: True\nlinear: 80 quadratic: 6400 log: 7\nlookup: 8 lookup steps: 1 scan steps: 6\nrow count: 80 kept count: 30 heavy saved: 100\none-pass steps: 20 two-pass steps: 40 total: 210\nsaved: True\nnumpy max steps: 6\n"
+    }
+   ],
+   "good": [
+    {
+     "name": "reference",
+     "code": "import io\nimport numpy as np\nimport matplotlib\nmatplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\nmy_dial = [4, 9, 2, 7, 9, 5]\nscale = 60\ncutoff = 30\ntop = 12\nvalue = 7\nseen_list = []\nslow_steps = 0\ndup_slow = None\nfor x in my_dial:\n    slow_steps += len(seen_list)\n    if x in seen_list:\n        dup_slow = x\n        break\n    seen_list.append(x)\nseen_set = set()\nfast_steps = 0\ndup_fast = None\nfor x in my_dial:\n    fast_steps += 1\n    if x in seen_set:\n        dup_fast = x\n        break\n    seen_set.add(x)\nbucket = \"much faster\" if fast_steps * 4 < slow_steps else \"faster\"\nprint(\"slow steps:\", slow_steps, \"fast steps:\", fast_steps, \"duplicates match:\", dup_slow == dup_fast)\nlinear = scale\nquadratic = scale * scale\nlog_steps = int(np.ceil(np.log2(scale)))\nprint(\"linear:\", linear, \"quadratic:\", quadratic, \"log:\", log_steps)\nlookup = {x: x for x in my_dial}\nprint(\"lookup:\", lookup[value], \"lookup steps:\", 1, \"scan steps:\", len(my_dial))\nvalues = np.arange(scale)\nkept = values[values >= cutoff]\nprint(\"row count:\", len(values), \"kept count:\", len(kept), \"heavy saved:\", (len(values) - len(kept)) * 2)\ntotal = 0\nfor i in range(1, top + 1):\n    total += i\nprint(\"one-pass steps:\", top, \"two-pass steps:\", top * 2, \"total:\", total)\nfig, ax = plt.subplots()\nax.bar([\"slow\", \"fast\"], [slow_steps, fast_steps])\nbuf = io.BytesIO()\nfig.savefig(buf, format=\"png\")\nplt.close(fig)\nprint(\"saved:\", buf.getvalue()[:8] == b\"\\x89PNG\\r\\n\\x1a\\n\")\nprint(\"numpy max steps:\", int(np.max([slow_steps, fast_steps])))"
+    },
+    {
+     "name": "alternative while duplicate loops",
+     "code": "import io\nimport numpy as np\nimport matplotlib\nmatplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\nmy_dial = [4, 9, 2, 7, 9, 5]\nscale = 60\ncutoff = 30\ntop = 12\nvalue = 7\nseen_list = []\nslow_steps = 0\ndup_slow = None\nidx = 0\nwhile idx < len(my_dial):\n    x = my_dial[idx]\n    slow_steps += len(seen_list)\n    if x in seen_list:\n        dup_slow = x\n        break\n    seen_list.append(x)\n    idx += 1\nseen_set = set()\nfast_steps = 0\ndup_fast = None\nidx = 0\nwhile idx < len(my_dial):\n    x = my_dial[idx]\n    fast_steps += 1\n    if x in seen_set:\n        dup_fast = x\n        break\n    seen_set.add(x)\n    idx += 1\nbucket = \"much faster\" if fast_steps * 4 < slow_steps else \"faster\"\nprint(\"slow steps:\", slow_steps, \"fast steps:\", fast_steps, \"duplicates match:\", dup_slow == dup_fast)\nlinear = scale\nquadratic = scale ** 2\nlog_steps = int(np.ceil(np.log2(scale)))\nprint(\"linear:\", linear, \"quadratic:\", quadratic, \"log:\", log_steps)\nlookup = {}\nfor item in my_dial:\n    lookup[item] = item\nprint(\"lookup:\", lookup.get(value), \"lookup steps:\", 1, \"scan steps:\", len(my_dial))\nvalues = np.arange(scale)\nkept = values[values >= cutoff]\nprint(\"row count:\", len(values), \"kept count:\", len(kept), \"heavy saved:\", (len(values) - len(kept)) * 2)\ntotal = 0\nfor i in range(1, top + 1):\n    total += i\nprint(\"one-pass steps:\", top, \"two-pass steps:\", top * 2, \"total:\", total)\nfig, ax = plt.subplots()\nax.bar([\"slow\", \"fast\"], [slow_steps, fast_steps])\nbuf = io.BytesIO()\nfig.savefig(buf, format=\"png\")\nplt.close(fig)\nprint(\"saved:\", buf.getvalue()[:8] == b\"\\x89PNG\\r\\n\\x1a\\n\")\nprint(\"numpy max steps:\", int(np.max(np.array([slow_steps, fast_steps]))))"
+    }
+   ],
+   "bad": [
+    {
+     "name": "list duplicate steps count one per item",
+     "code": "import io\nimport numpy as np\nimport matplotlib\nmatplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\nmy_dial = [4, 9, 2, 7, 9, 5]\nscale = 60\ncutoff = 30\ntop = 12\nvalue = 7\nseen_list = []\nslow_steps = 0\ndup_slow = None\nfor x in my_dial:\n    slow_steps += 1\n    if x in seen_list:\n        dup_slow = x\n        break\n    seen_list.append(x)\nseen_set = set()\nfast_steps = 0\ndup_fast = None\nfor x in my_dial:\n    fast_steps += 1\n    if x in seen_set:\n        dup_fast = x\n        break\n    seen_set.add(x)\nbucket = \"much faster\" if fast_steps * 4 < slow_steps else \"faster\"\nprint(\"slow steps:\", slow_steps, \"fast steps:\", fast_steps, \"duplicates match:\", dup_slow == dup_fast)\nlinear = scale\nquadratic = scale * scale\nlog_steps = int(np.ceil(np.log2(scale)))\nprint(\"linear:\", linear, \"quadratic:\", quadratic, \"log:\", log_steps)\nlookup = {x: x for x in my_dial}\nprint(\"lookup:\", lookup[value], \"lookup steps:\", 1, \"scan steps:\", len(my_dial))\nvalues = np.arange(scale)\nkept = values[values >= cutoff]\nprint(\"row count:\", len(values), \"kept count:\", len(kept), \"heavy saved:\", (len(values) - len(kept)) * 2)\ntotal = 0\nfor i in range(1, top + 1):\n    total += i\nprint(\"one-pass steps:\", top, \"two-pass steps:\", top * 2, \"total:\", total)\nfig, ax = plt.subplots()\nax.bar([\"slow\", \"fast\"], [slow_steps, fast_steps])\nbuf = io.BytesIO()\nfig.savefig(buf, format=\"png\")\nplt.close(fig)\nprint(\"saved:\", buf.getvalue()[:8] == b\"\\x89PNG\\r\\n\\x1a\\n\")\nprint(\"numpy max steps:\", int(np.max([slow_steps, fast_steps])))"
+    }
+   ]
+  }
+ }
+}

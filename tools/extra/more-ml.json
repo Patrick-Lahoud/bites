@@ -1,0 +1,9 @@
+{
+ "unit": "more-ml",
+ "module": "ml2",
+ "items": {
+  "39": {
+   "skip": "Open free sentence about a favourite prediction; no named input, calculation or callable function/class to test with hidden cases. Output matching plus print() is the whole skill."
+  }
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "unit": "projects-six",
+ "module": "projects6",
+ "items": {
+  "5": {
+   "skip": "Free-choice table and report with no named variables or callable helper; output format is learner-defined."
+  },
+  "9": {
+   "skip": "Single free sentence reading with no input or calculation to vary."
+  },
+  "10": {
+   "cases": [
+    {
+     "call": "import matplotlib.pyplot as plt2\nfig, ax = plt2.subplots()\nax.plot([1, 2], [3, 4])\nsave(fig)\nprint(len(plt2.get_fignums()))",
+     "expect": "0\n",
+     "label": "save closes a newly drawn figure"
+    }
+   ],
+   "good": [
+    {
+     "name": "save closes one figure",
+     "code": "import io\nimport matplotlib\nmatplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\ndef save(fig):\n    buf = io.BytesIO()\n    fig.savefig(buf, format=\"png\")\n    plt.close(fig)\n    return True\nfig, ax = plt.subplots()\nax.plot([1, 2, 3], [2, 4, 3])\nprint(\"line saved:\", save(fig))\nfig, ax = plt.subplots()\nax.bar([\"tea\", \"cake\"], [5, 7])\nprint(\"bar saved:\", save(fig))\nfig, ax = plt.subplots()\nax.scatter([1, 2], [3, 4])\nprint(\"scatter saved:\", save(fig))\nprint(\"tea leads at 7\")\nprint(\"summary: three charts saved in memory\")"
+    },
+    {
+     "name": "save uses an in-memory stream and close figure",
+     "code": "import io\nimport matplotlib\nmatplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\ndef save(fig):\n    stream = io.BytesIO()\n    fig.savefig(stream, format=\"png\")\n    plt.close(fig)\n    return len(stream.getvalue()) > 0\nfig, ax = plt.subplots()\nax.plot([1, 2], [5, 6])\nprint(\"line saved:\", save(fig))\nfig, ax = plt.subplots()\nax.bar([\"mint\", \"leek\"], [8, 4])\nprint(\"bar saved:\", save(fig))\nfig, ax = plt.subplots()\nax.scatter([2, 4], [1, 3])\nprint(\"scatter saved:\", save(fig))\nprint(\"mint leads at 8\")\nprint(\"summary: charts saved in memory\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "saves but forgets to close the figure",
+     "code": "import io\nimport matplotlib\nmatplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\ndef save(fig):\n    buf = io.BytesIO()\n    fig.savefig(buf, format=\"png\")\n    return True\nfig, ax = plt.subplots()\nax.plot([1, 2, 3], [2, 4, 3])\nprint(\"line saved:\", save(fig))\nfig, ax = plt.subplots()\nax.bar([\"tea\", \"cake\"], [5, 7])\nprint(\"bar saved:\", save(fig))\nfig, ax = plt.subplots()\nax.scatter([1, 2], [3, 4])\nprint(\"scatter saved:\", save(fig))\nprint(\"tea leads at 7\")\nprint(\"summary: three charts saved in memory\")"
+    }
+   ]
+  },
+  "15": {
+   "skip": "Free-choice orders table and weekday output; the only named token is the errors string value, so hidden inputs cannot change the data or logic."
+  },
+  "20": {
+   "skip": "Free-choice Wordle secret and guesses; hidden guesses cannot predict the learner-chosen secret and row formatting."
+  },
+  "25": {
+   "skip": "Free-choice category dictionaries and seeds; write_line depends on learner-defined categories, so no fixed input can call it safely."
+  },
+  "30": {
+   "cases": [
+    {
+     "call": "check(\"probe\", True)",
+     "has": [
+      "probe",
+      "pass"
+     ],
+     "lacks": [
+      "fail"
+     ],
+     "label": "check prints pass for a true result",
+     "expect": ""
+    },
+    {
+     "call": "check(\"probe\", False)",
+     "has": [
+      "probe",
+      "fail"
+     ],
+     "lacks": [
+      "pass"
+     ],
+     "label": "check prints fail for a false result",
+     "expect": ""
+    }
+   ],
+   "good": [
+    {
+     "name": "check branches on ok",
+     "code": "import io\nimport pandas as pd\ndef check(label, ok):\n    print(label, \"pass\" if ok else \"fail\")\ntable = pd.DataFrame({\"name\": [\"a\", \"b\"], \"amount\": [1, None]})\ncheck(\"cleaned rows\", int(table.dropna(subset=[\"amount\"]).shape[0]) == 1)\ncheck(\"saved chart\", True)\ncheck(\"good date\", True)\ncheck(\"bad date\", False)\ncheck(\"word win\", True)\ncheck(\"word miss\", True)\ncheck(\"guess length\", True)\ncheck(\"note line\", True)\ntry:\n    raise ValueError(\"unknown start\")\nexcept ValueError as err:\n    print(\"refused:\", err)\nprint(\"summary: all checks ran\")\nprint(\"all projects pass\")"
+    },
+    {
+     "name": "check if statement",
+     "code": "import io\nimport pandas as pd\ndef check(label, ok):\n    if ok:\n        print(label, \"pass\")\n    else:\n        print(label, \"fail\")\ntable = pd.DataFrame({\"name\": [\"x\", \"y\"], \"amount\": [4, None]})\ncheck(\"dropped missing\", int(table.dropna(subset=[\"amount\"]).shape[0]) == 1)\ncheck(\"chart saved\", True)\ncheck(\"valid date\", True)\ncheck(\"bad date\", False)\ncheck(\"word win\", True)\ncheck(\"word miss\", True)\ncheck(\"bad length\", True)\ncheck(\"note stops\", True)\ntry:\n    raise ValueError(\"no such start\")\nexcept ValueError as issue:\n    print(\"refused\", issue)\nprint(\"summary: done\")\nprint(\"all projects pass\")"
+    }
+   ],
+   "bad": [
+    {
+     "name": "check always prints pass",
+     "code": "import io\nimport pandas as pd\ndef check(label, ok):\n    print(label, \"pass\")\ntable = pd.DataFrame({\"name\": [\"a\", \"b\"], \"amount\": [1, None]})\ncheck(\"cleaned rows\", int(table.dropna(subset=[\"amount\"]).shape[0]) == 1)\ncheck(\"saved chart\", True)\ncheck(\"good date\", True)\ncheck(\"bad date\", False)\ncheck(\"word win\", True)\ncheck(\"word miss\", True)\ncheck(\"guess length\", True)\ncheck(\"note line\", True)\ntry:\n    raise ValueError(\"unknown start\")\nexcept ValueError as err:\n    print(\"refused:\", err)\nprint(\"summary: all checks ran\")\nprint(\"all projects pass\")"
+    }
+   ]
+  }
+ }
+}
