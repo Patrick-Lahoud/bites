@@ -1,9 +1,9 @@
 // Placement ladder: a short adaptive test that finds a learner's starting unit.
 // Each rung has two tasks from the same unit. One pass climbs; two misses step down.
 
-import { PLACEMENT_LOGIC } from "./logic-cases.js?v=225";
-import { logicCasesFor } from "./course-meta.js?v=225";
-import { tr } from "./i18n.js?v=225";
+import { PLACEMENT_LOGIC } from "./logic-cases.js?v=226";
+import { logicCasesFor } from "./course-meta.js?v=226";
+import { tr } from "./i18n.js?v=226";
 
 export const EXPERIENCE_OPTIONS = [
   { id: "new", label: "I'm new to Python", note: "Start with the first steps.", rungs: [1, 2, 4, 6] },
