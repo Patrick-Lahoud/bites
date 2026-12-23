@@ -1,15 +1,15 @@
 // Lesson slides and the challenge editor. Loaded only when a lesson opens.
 
-import { preload, isPythonReady, runPython } from "../python.js?v=224";
-import { renderQuestion } from "../question.js?v=224";
-import { sameOutput, gradeOutput, isOpenTask, firstLogicFailure, logicFailText, logicFailCompare } from "../grader.js?v=224";
-import { LOGIC_CASES } from "../logic-cases.js?v=224";
-import { playSound, primeSound } from "../sound.js?v=224";
-import { tourAction } from "../tour.js?v=224";
-import { syncMyWeeklyXp } from "../weekly-sync.js?v=224";
-import { cleanActivity } from "../weekly.js?v=224";
-import { burst, reduceMotion, CHALLENGE_PAPER } from "../motion.js?v=224";
-import { CATEGORIES, loadCategory, logicCasesFor } from "../course-meta.js?v=224";
+import { preload, isPythonReady, runPython } from "../python.js?v=225";
+import { renderQuestion } from "../question.js?v=225";
+import { sameOutput, gradeOutput, isOpenTask, firstLogicFailure, logicFailText, logicFailCompare } from "../grader.js?v=225";
+import { LOGIC_CASES } from "../logic-cases.js?v=225";
+import { playSound, primeSound } from "../sound.js?v=225";
+import { tourAction } from "../tour.js?v=225";
+import { syncMyWeeklyXp } from "../weekly-sync.js?v=225";
+import { cleanActivity } from "../weekly.js?v=225";
+import { burst, reduceMotion, CHALLENGE_PAPER } from "../motion.js?v=225";
+import { CATEGORIES, loadCategory, logicCasesFor } from "../course-meta.js?v=225";
 import {
   view,
   state,
@@ -36,7 +36,7 @@ import {
   openDrawer,
   closeDrawer,
   trapModal
-} from "../app.js?v=224";
+} from "../app.js?v=225";
 
 let alive = false;
 let activeCat = null;
@@ -207,7 +207,8 @@ function markItemDone(catId, id) {
   const key = keyOf(catId, id);
   const fresh = !state.completed.includes(key);
   if (fresh) {
-    state.completed.push(key);
+    // Newest finish first (B-062), so the stored order matches the sheet.
+    state.completed.unshift(key);
     const cat = findCat(catId);
     const item = cat && cat.items ? cat.items.find((it) => it.id === id) : null;
     const kind = item && (item.kind === "challenge" || item.kind === "exit") ? item.kind : "lesson";

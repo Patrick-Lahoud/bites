@@ -55,7 +55,7 @@ function applyDocumentLang() {
 function loadDictionary() {
   if (dict) return Promise.resolve(dict);
   if (!dictPromise) {
-    dictPromise = import("./locale-fr.js?v=224")
+    dictPromise = import("./locale-fr.js?v=225")
       .then((mod) => {
         dict = mod && mod.FR && typeof mod.FR === "object" ? mod.FR : {};
         return dict;
