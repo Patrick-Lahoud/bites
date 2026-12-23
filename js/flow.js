@@ -20,14 +20,14 @@ import {
   takeResetNotice,
   resetNoticeText,
   takeNextPage
-} from "./auth.js?v=222";
-import { EMAIL_CODE_LIVE } from "./config.js?v=222";
-import { bootSync, hasLocalProgress, savePlacement } from "./sync.js?v=222";
-import { EXPERIENCE_OPTIONS } from "./placement.js?v=222";
-import { brandMarkSvg } from "./brand.js?v=222";
-import { trackEvent } from "./analytics.js?v=222";
-import { burst } from "./motion.js?v=222";
-import { playSound, primeSound } from "./sound.js?v=222";
+} from "./auth.js?v=223";
+import { EMAIL_CODE_LIVE, EMAIL_CODE_MIN_LENGTH, EMAIL_CODE_MAX_LENGTH } from "./config.js?v=223";
+import { bootSync, hasLocalProgress, savePlacement } from "./sync.js?v=223";
+import { EXPERIENCE_OPTIONS } from "./placement.js?v=223";
+import { brandMarkSvg } from "./brand.js?v=223";
+import { trackEvent } from "./analytics.js?v=223";
+import { burst } from "./motion.js?v=223";
+import { playSound, primeSound } from "./sound.js?v=223";
 
 const esc = (value) =>
   String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -278,7 +278,7 @@ export function renderLoginChoice(host) {
             </a>
             <button class="choice-card choice-card--button" id="send-code" type="button">
               <span class="choice-mark" aria-hidden="true">${SVG_MAIL}</span>
-              <span class="choice-text"><b>${EMAIL_CODE_LIVE ? "Email me a sign-in code" : "Email me a sign-in email"}</b><span>${EMAIL_CODE_LIVE ? "We'll send a 6-digit code to your email." : "We'll email you a one-time sign-in message."}</span></span>
+              <span class="choice-text"><b>${EMAIL_CODE_LIVE ? "Email me a sign-in code" : "Email me a sign-in email"}</b><span>${EMAIL_CODE_LIVE ? "We'll send a code to your email." : "We'll email you a one-time sign-in message."}</span></span>
               <span class="choice-go" id="send-code-go" aria-hidden="true">→</span>
             </button>
           </div>
@@ -325,7 +325,7 @@ export function renderLoginChoice(host) {
   return () => {};
 }
 
-/* ---------- sign in, step 3: 6-digit code ---------- */
+/* ---------- sign in, step 3: code from the email ---------- */
 
 export function renderCodeLogin(host) {
   const draft = readSignIn();
@@ -346,12 +346,12 @@ export function renderCodeLogin(host) {
 
   // Until the Supabase email template prints {{ .Token }}, the email holds a
   // sign-in link only. Then the copy must not say that a code was sent.
-  const title = EMAIL_CODE_LIVE ? "Enter your 6-digit code." : "Check your email to sign in.";
+  const title = EMAIL_CODE_LIVE ? "Enter the code from the email." : "Check your email to sign in.";
   const sub = EMAIL_CODE_LIVE
-    ? `We sent a 6-digit code to <b>${esc(email)}</b>. Type it below to sign in.`
-    : `We emailed <b>${esc(email)}</b>. If the email shows a 6-digit code, type it below.`;
+    ? `We sent a code to <b>${esc(email)}</b>. Type it below to sign in.`
+    : `We emailed <b>${esc(email)}</b>. If the email shows a code, type it below.`;
   const noticeText = EMAIL_CODE_LIVE
-    ? `A 6-digit code was sent to ${esc(email)}.`
+    ? `A code was sent to ${esc(email)}.`
     : `If the email has a sign-in link, opening it on this device also signs you in.`;
   const resendText = EMAIL_CODE_LIVE ? "Resend code" : "Resend email";
 
@@ -370,8 +370,8 @@ export function renderCodeLogin(host) {
 
           <form id="code-form" novalidate>
             <label class="field code-field" data-field="code">
-              <span class="field-label">6-digit code</span>
-              <input id="signin-code" class="code-input" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" placeholder="······" spellcheck="false" enterkeyhint="go" aria-label="6-digit sign-in code" />
+              <span class="field-label">Code from the email</span>
+              <input id="signin-code" class="code-input" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="${EMAIL_CODE_MAX_LENGTH}" placeholder="········" spellcheck="false" enterkeyhint="go" aria-label="Code from the sign-in email" />
               <span class="field-note" id="code-note">Numbers only. You can paste the whole code.</span>
             </label>
             <p class="form-error" id="code-error" role="alert" hidden></p>
@@ -397,7 +397,8 @@ export function renderCodeLogin(host) {
   const resendLabel = host.querySelector("#resend-label");
 
   function refreshSubmit() {
-    submit.disabled = busy || input.value.length !== 6;
+    submit.disabled =
+      busy || input.value.length < EMAIL_CODE_MIN_LENGTH || input.value.length > EMAIL_CODE_MAX_LENGTH;
   }
 
   function tick() {
@@ -419,19 +420,24 @@ export function renderCodeLogin(host) {
   }
 
   input.addEventListener("input", () => {
-    const clean = input.value.replace(/\D/g, "").slice(0, 6);
+    const clean = input.value.replace(/\D/g, "").slice(0, EMAIL_CODE_MAX_LENGTH);
     if (clean !== input.value) input.value = clean;
     fieldOf(input).classList.remove("is-bad");
     showError(error, "");
     refreshSubmit();
   });
 
-  // The Verify button waits for 6 digits. Enter with fewer digits (or none)
-  // shows the normal "Enter all 6 digits." note instead of doing nothing.
+  // The Verify button waits for the minimum code length. Enter with fewer
+  // digits (or none) shows the normal note instead of doing nothing.
   input.addEventListener("keydown", (event) => {
-    if (event.key !== "Enter" || busy || input.value.length === 6) return;
+    if (
+      event.key !== "Enter" ||
+      busy ||
+      (input.value.length >= EMAIL_CODE_MIN_LENGTH && input.value.length <= EMAIL_CODE_MAX_LENGTH)
+    )
+      return;
     event.preventDefault();
-    note(input, "Enter all 6 digits.", "bad");
+    note(input, "Enter the code from the email.", "bad");
   });
 
   input.addEventListener("focus", () => keepVisible(input));
@@ -440,9 +446,9 @@ export function renderCodeLogin(host) {
     event.preventDefault();
     if (busy) return;
     primeSound();
-    if (input.value.length !== 6) {
+    if (input.value.length < EMAIL_CODE_MIN_LENGTH || input.value.length > EMAIL_CODE_MAX_LENGTH) {
       playSound("wrong");
-      note(input, "Enter all 6 digits.", "bad");
+      note(input, "Enter the code from the email.", "bad");
       input.focus();
       return;
     }
@@ -496,7 +502,7 @@ export function renderCodeLogin(host) {
       refreshSubmit();
       notice.innerHTML = noticeText;
       status.textContent = EMAIL_CODE_LIVE
-        ? `A new 6-digit code was sent to ${email}. The old code no longer works.`
+        ? `A new code was sent to ${email}. The old code no longer works.`
         : "A new sign-in email is on its way. The old code no longer works.";
       startCooldown(COOLDOWN_MS);
       input.focus();
@@ -669,7 +675,7 @@ export function renderResetPassword(host) {
         <p class="form-error" id="reset-email-error" role="alert" hidden></p>
         <button class="btn btn--primary btn--lg form-submit" id="reset-send" type="submit">Send reset email</button>
         <div class="forgot-row">
-          <button class="btn btn--soft btn--block" id="reset-have-code" type="button">I have a 6-digit code</button>
+          <button class="btn btn--soft btn--block" id="reset-have-code" type="button">I have a code</button>
         </div>
         <p class="flow-switch">Remembered it? <a href="#/login">Back to sign in</a></p>
       </form>`);
@@ -751,11 +757,11 @@ export function renderResetPassword(host) {
           <h1 class="flow-title">Check your email.</h1>
           <p class="flow-sub">If an account exists for <b>${esc(email)}</b>, a reset email is on its way. Open the link in the email to choose a new password.</p>
         </div>
-        <p class="flow-notice"><b>Have a code in the email?</b><span>If your email shows a 6-digit code, type it below. If it only has a link, open the link instead.</span></p>
+        <p class="flow-notice"><b>Have a code in the email?</b><span>If your email shows a code, type it below. If it only has a link, open the link instead.</span></p>
         <form id="reset-code-form" novalidate>
           <label class="field code-field" data-field="code">
-            <span class="field-label">6-digit code</span>
-            <input id="reset-code" class="code-input" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" placeholder="000000" spellcheck="false" enterkeyhint="go" />
+            <span class="field-label">Code from the email</span>
+            <input id="reset-code" class="code-input" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="${EMAIL_CODE_MAX_LENGTH}" placeholder="········" spellcheck="false" enterkeyhint="go" aria-label="Code from the reset email" />
             <span class="field-note">Only if your email includes a code.</span>
           </label>
           <p class="form-error" id="reset-code-error" role="alert" hidden></p>
@@ -785,10 +791,11 @@ export function renderResetPassword(host) {
     }
 
     function refresh() {
-      submit.disabled = input.value.length !== 6 || busy;
+      submit.disabled =
+        input.value.length < EMAIL_CODE_MIN_LENGTH || input.value.length > EMAIL_CODE_MAX_LENGTH || busy;
     }
     input.addEventListener("input", () => {
-      const clean = input.value.replace(/\D/g, "").slice(0, 6);
+      const clean = input.value.replace(/\D/g, "").slice(0, EMAIL_CODE_MAX_LENGTH);
       if (clean !== input.value) input.value = clean;
       note(input, "", "");
       showError(error, "");
@@ -797,14 +804,24 @@ export function renderResetPassword(host) {
     input.addEventListener("focus", () => keepVisible(input));
 
     input.addEventListener("keydown", (event) => {
-      if (event.key !== "Enter" || busy || input.value.length === 6) return;
+      if (
+        event.key !== "Enter" ||
+        busy ||
+        (input.value.length >= EMAIL_CODE_MIN_LENGTH && input.value.length <= EMAIL_CODE_MAX_LENGTH)
+      )
+        return;
       event.preventDefault();
-      note(input, "Enter all 6 digits.", "bad");
+      note(input, "Enter the code from the email.", "bad");
     });
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      if (busy || input.value.length !== 6) return;
+      if (
+        busy ||
+        input.value.length < EMAIL_CODE_MIN_LENGTH ||
+        input.value.length > EMAIL_CODE_MAX_LENGTH
+      )
+        return;
       primeSound();
       busy = true;
       refresh();

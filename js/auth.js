@@ -2,7 +2,7 @@
 // straight to the auth and REST endpoints, so the app still opens with no
 // network. The session stays on the device. The password never does.
 
-import { SUPABASE } from "./config.js?v=222";
+import { SUPABASE, EMAIL_CODE_MIN_LENGTH, EMAIL_CODE_MAX_LENGTH } from "./config.js?v=223";
 import {
   SESSION_STORAGE_KEY,
   readSession,
@@ -10,7 +10,7 @@ import {
   currentAccount,
   isSignedIn,
   announceSession
-} from "./session.js?v=222";
+} from "./session.js?v=223";
 
 const RECOVERY_KEY = "bytelette.recovery.v1";
 const VERIFIER_KEY = "bytelette.recovery.pkce.v1";
@@ -24,6 +24,10 @@ export { SESSION_STORAGE_KEY, sessionUser, currentAccount, isSignedIn };
 // Supabase's default email OTP lasts one hour. The server still decides:
 // this only helps us pick a clearer message when a code is clearly old.
 const CODE_EXPIRY_MS = 60 * 60 * 1000;
+
+function codeOk(token) {
+  return /^\d+$/.test(token) && token.length >= EMAIL_CODE_MIN_LENGTH && token.length <= EMAIL_CODE_MAX_LENGTH;
+}
 
 /* ---------- the saved session ---------- */
 
@@ -67,7 +71,7 @@ export function takeResetNotice() {
 
 export function resetNoticeText(kind) {
   if (kind === "expired") return "That reset link has expired or was already used. Send a new reset email below.";
-  if (kind === "link") return "That reset link did not work. Send a new reset email below, or type the 6-digit code if your email has one.";
+  if (kind === "link") return "That reset link did not work. Send a new reset email below, or type the code from the email if your email has one.";
   return kind || "";
 }
 
@@ -282,7 +286,7 @@ export async function signIn({ email, password }) {
 /* ---------- email sign-in code, sent by Supabase ---------- */
 
 // Supabase's Magic Link email template must show {{ .Token }} to print the
-// 6-digit code. The request itself uses the built-in OTP endpoint.
+// code. The request itself uses the built-in OTP endpoint.
 export async function requestEmailCode(email) {
   const cleanEmail = String(email).trim().toLowerCase();
   if (!emailOk(cleanEmail)) return { ok: false, field: "email", message: "That email does not look right." };
@@ -308,9 +312,9 @@ export async function requestEmailCode(email) {
 
 export async function verifyEmailCode({ email, code, sentAt }) {
   const cleanEmail = String(email).trim().toLowerCase();
-  const token = String(code || "").replace(/\D/g, "");
+  const token = String(code || "").trim().replace(/\s+/g, "");
   if (!emailOk(cleanEmail)) return { ok: false, field: "email", message: "That email does not look right." };
-  if (!/^\d{6}$/.test(token)) return { ok: false, field: "code", message: "Enter the 6-digit code from your email." };
+  if (!codeOk(token)) return { ok: false, field: "code", message: "Enter the code from your email." };
 
   const res = await api("/auth/v1/verify", {
     method: "POST",
@@ -334,7 +338,7 @@ export async function verifyEmailCode({ email, code, sentAt }) {
       code: old ? "expired" : "wrong",
       message: old
         ? "That code has expired. Send a new code."
-        : "That code is wrong or has expired. Check the 6 digits. Then try again or send a new code."
+        : "That code is wrong or has expired. Check the code. Then try again or send a new code."
     };
   }
 
@@ -399,13 +403,13 @@ export async function updatePassword({ accessToken, password }) {
   return { ok: false, message: "Could not change the password. Try again." };
 }
 
-// Typed 6-digit code from the reset email. Supabase calls this verifyOtp with
+// Typed code from the reset email. Supabase calls this verifyOtp with
 // type "recovery", handled through the same /auth/v1/verify endpoint.
 export async function verifyRecoveryCode({ email, code, sentAt }) {
   const cleanEmail = String(email).trim().toLowerCase();
-  const token = String(code || "").replace(/\D/g, "");
+  const token = String(code || "").trim().replace(/\s+/g, "");
   if (!emailOk(cleanEmail)) return { ok: false, field: "email", message: "That email does not look right." };
-  if (!/^\d{6}$/.test(token)) return { ok: false, field: "code", message: "Enter the 6-digit code from your email." };
+  if (!codeOk(token)) return { ok: false, field: "code", message: "Enter the code from your email." };
 
   const res = await api("/auth/v1/verify", {
     method: "POST",

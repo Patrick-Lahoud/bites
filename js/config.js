@@ -6,7 +6,9 @@ export const SUPABASE = {
 };
 
 // Sign-in code by email. The Supabase Magic Link email template now prints a
-// 6-digit code ({{ .Token }}) next to the sign-in link, with custom SMTP live.
-// The screens can say that a 6-digit code was sent, and the sign-in link still
-// works too.
+// code ({{ .Token }}) next to the sign-in link, with custom SMTP live. The
+// project sends 8 digits today, so accept any code from 6 to 10 digits and
+// keep the sign-in link working too.
 export const EMAIL_CODE_LIVE = true;
+export const EMAIL_CODE_MIN_LENGTH = 6;
+export const EMAIL_CODE_MAX_LENGTH = 10;
