@@ -1593,12 +1593,24 @@ body.has-takeover .tour-card { display: none; }
 
 /* ---------- Lesson idle hint (B-075) ---------- */
 
+.challenge .idle-hint-btn {
+  align-self: flex-start;
+  margin: var(--s3) var(--s3) 0;
+}
+
 .challenge .idle-hint {
-  margin: var(--s3) 0 0;
+  margin: var(--s3) var(--s3) 0;
   color: var(--ink);
 }
 
 @media (max-width: 640px) {
+  .challenge .idle-hint-btn {
+    align-self: stretch;
+    margin: 8px 8px 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
   .challenge .idle-hint {
     margin: 6px 8px 8px;
     padding: 10px 12px;
