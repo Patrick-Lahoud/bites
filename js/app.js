@@ -1,9 +1,10 @@
-import { CATEGORIES, loadUnitMeta, prefetchCategory } from "./course-meta.js?v=223";
-import { startAutoRefresh } from "./auth.js?v=223";
-import { bootSync, installSync, queueProgress, migrateLegacyProjects } from "./sync.js?v=223";
-import { cleanActivity } from "./weekly.js?v=223";
-import { installTapSounds, playSound } from "./sound.js?v=223";
-import { startTourSession, stopTourSession } from "./tour.js?v=223";
+import { CATEGORIES, loadUnitMeta, prefetchCategory } from "./course-meta.js?v=224";
+import { startAutoRefresh } from "./auth.js?v=224";
+import { bootSync, installSync, queueProgress, migrateLegacyProjects } from "./sync.js?v=224";
+import { cleanActivity } from "./weekly.js?v=224";
+import { installTapSounds, playSound } from "./sound.js?v=224";
+import { startTourSession, stopTourSession } from "./tour.js?v=224";
+import { getLang, switchLang, retranslate } from "./i18n.js?v=224";
 
 const STORE_KEY = "bytelette.v2";
 export const view = document.getElementById("view");
@@ -85,6 +86,7 @@ export function cleanPrefs(value) {
   return {
     sound: raw.sound !== false,
     volume: cleanVolume(raw.volume),
+    lang: raw.lang === "fr-CA" ? "fr-CA" : "en",
     updatedAt: Number.isFinite(Number(raw.updatedAt)) ? Number(raw.updatedAt) : 0
   };
 }
@@ -429,7 +431,7 @@ const tabPromises = new Map();
 
 export function prefetchTab(name) {
   if (!tabPromises.has(name)) {
-    const job = import(`./tabs/${name}.js?v=223`).catch((err) => {
+    const job = import(`./tabs/${name}.js?v=224`).catch((err) => {
       tabPromises.delete(name);
       throw err;
     });
@@ -457,7 +459,7 @@ let sheetWanted = 0;
 function ensureSheet() {
   if (sheetMod) return Promise.resolve(sheetMod);
   if (!sheetJob) {
-    sheetJob = import("./tabs/sheet.js?v=223")
+    sheetJob = import("./tabs/sheet.js?v=224")
       .then((mod) => {
         sheetMod = mod;
         return mod;
@@ -548,14 +550,19 @@ async function routeApp(hash) {
     }
     pageCleanup = typeof cleanup === "function" ? cleanup : null;
   } else if (hash === "#/daily") {
-    const mod = await import("./daily.js?v=223");
+    const mod = await import("./daily.js?v=224");
     if (token !== routeSeq) return;
     mod.installDailySync();
     pageCleanup = mod.renderDaily(view, { getDaily: dailyRecords, saveDailyRecord, mergeDailyRecords });
   } else if (hash === "#/friends") {
-    const mod = await import("./friends.js?v=223");
+    const mod = await import("./friends.js?v=224");
     if (token !== routeSeq) return;
     pageCleanup = mod.renderFriends(view, { getActivity: () => state.activity, getStreak: currentStreak, waitForSync: () => syncReady });
+  }
+  if (isCurrent(token)) {
+    retranslate();
+    window.setTimeout(() => { if (isCurrent(token)) retranslate(); }, 150);
+    window.setTimeout(() => { if (isCurrent(token)) retranslate(); }, 600);
   }
 }
 
@@ -601,7 +608,7 @@ function installDailyPendingRetry() {
   };
   const retry = () => {
     if (!hasPending()) return;
-    import("./daily.js?v=223")
+    import("./daily.js?v=224")
       .then((mod) => mod.flushDailyPending())
       .catch(() => {});
   };
@@ -732,6 +739,7 @@ function initApp() {
   updateHeader();
   startAutoRefresh();
   startBoot();
+  retranslate();
   window.setTimeout(() => {
     if (!mounted) return;
     if (activeCat) prefetchCategory(activeCat.id);
@@ -739,6 +747,11 @@ function initApp() {
 }
 
 export async function enterApp(hash) {
+  const prefLang = state.prefs && state.prefs.lang === "fr-CA" ? "fr-CA" : "en";
+  if (prefLang !== getLang()) {
+    switchLang(prefLang, { storePref: false });
+    return;
+  }
   initApp();
   mounted = true;
   startTourSession();
@@ -757,6 +770,11 @@ export function leaveApp() {
 
 window.addEventListener("bytelette:progress", () => {
   state = loadState();
+  const prefLang = state.prefs && state.prefs.lang === "fr-CA" ? "fr-CA" : "en";
+  if (prefLang !== getLang()) {
+    switchLang(prefLang, { storePref: false });
+    return;
+  }
   updateHeader();
   const hash = location.hash || "#/";
   if (mounted && (hash === "#/path" || hash === "#/categories")) routeApp(hash);

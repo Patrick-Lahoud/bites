@@ -1556,6 +1556,17 @@ body.has-takeover .tour-card { display: none; }
 
 .privacy-page { max-width: 880px; margin: 0 auto; padding: 28px 22px calc(56px + env(safe-area-inset-bottom)); }
 .privacy-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.top-meta { display: flex; align-items: center; gap: 8px; }
+.top-meta .lang-switch button { min-height: 34px; padding: 0 11px; font-size: 13px; }
+.land-top-actions .lang-switch button { min-height: 38px; }
+.account-lang-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0 2px; }
+.account-lang-row .switch-text { display: grid; gap: 2px; text-align: left; }
+.account-lang-row .switch-text span { color: var(--mute); font-size: 13.5px; line-height: 1.35; }
+.privacy-head-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+.lang-switch { display: inline-flex; gap: 3px; padding: 3px; border-radius: 999px; background: var(--bg-deep); box-shadow: inset 0 0 0 1px var(--cream-a060); }
+.lang-switch button { min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--mute); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+.lang-switch button[aria-pressed="true"] { background: var(--leaf-a150); color: var(--leaf-2); box-shadow: inset 0 0 0 1px var(--leaf-a300); }
+.lang-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .privacy-head .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-size: 22px; font-weight: 800; letter-spacing: -0.03em; text-decoration: none; }
 .privacy-head .brand-mark { width: 38px; height: 38px; }
 .privacy-head .brand-mark img { display: block; width: 38px; height: 38px; }
@@ -1580,7 +1591,8 @@ body.has-takeover .tour-card { display: none; }
 .privacy-foot a { color: var(--leaf-2); font-weight: 700; }
 @media (max-width: 640px) {
   .privacy-page { padding: 18px 14px calc(36px + env(safe-area-inset-bottom)); }
-  .privacy-head { margin-bottom: 16px; }
+  .privacy-head { flex-wrap: wrap; margin-bottom: 16px; }
+  .privacy-head-actions { justify-content: flex-start; }
   .privacy-head .btn { min-height: 42px; padding: 0 14px; font-size: 14px; }
   .privacy-card { border-radius: 26px; padding: 22px 18px; }
   .privacy-section p, .privacy-section li { font-size: 15px; }
