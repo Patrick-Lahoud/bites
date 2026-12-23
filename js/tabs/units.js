@@ -1,8 +1,8 @@
 // The Units tab: every unit, with its progress and the next lesson.
 // Loaded only when the Units tab opens.
 
-import { CATEGORIES, loadUnitMeta } from "../course-meta.js?v=225";
-import { UNIT_DETAILS } from "../units-details.js?v=225";
+import { CATEGORIES, loadUnitMeta } from "../course-meta.js?v=226";
+import { UNIT_DETAILS } from "../units-details.js?v=226";
 import {
   view,
   isDone,
@@ -17,7 +17,7 @@ import {
   ICON,
   esc,
   sentenceCase
-} from "../app.js?v=225";
+} from "../app.js?v=226";
 
 function nextLine(cat, meta) {
   const total = catTotal(cat);

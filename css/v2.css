@@ -1379,6 +1379,25 @@
   .daily-card { border-radius: 26px; }
   .account-card { border-radius: 26px; }
   .flow .flow-card, .flow .join-panel { border-radius: 28px; }
+
+  /* The phone keyboard shrinks the visible box: fit the flow to it, so the
+     code boxes and the Verify button stay in view. flow.js adds .flow-kbd. */
+  body[data-screen="flow"].flow-kbd {
+    overflow: hidden !important;
+    overscroll-behavior: none;
+  }
+  body[data-screen="flow"].flow-kbd .flow {
+    position: fixed;
+    top: var(--flow-vv-top, 0px);
+    left: 0;
+    right: 0;
+    height: var(--flow-vvh, 100dvh);
+    min-height: 0;
+    margin: 0;
+  }
+  /* the amber notice repeats the line above; hide it while typing so the
+     code boxes and the Verify button stay in view above the keyboard */
+  body[data-screen="flow"].flow-kbd .flow-notice { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
