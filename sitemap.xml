@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://bytelette.surge.sh/</loc>
+    <loc>https://patrick-lahoud.github.io/bytelette/</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
-    <loc>https://bytelette.surge.sh/privacy.html</loc>
+    <loc>https://patrick-lahoud.github.io/bytelette/privacy.html</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
-    <loc>https://bytelette.surge.sh/terms.html</loc>
+    <loc>https://patrick-lahoud.github.io/bytelette/terms.html</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
 </urlset>

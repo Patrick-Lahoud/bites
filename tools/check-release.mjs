@@ -205,8 +205,8 @@ if (files.includes("robots.txt")) {
   const robots = text("robots.txt");
   if (/^\s*Disallow\s*:/im.test(robots)) fail("search", "robots.txt has a Disallow line");
   if (!/^\s*User-agent\s*:\s*\*\s*$/im.test(robots)) fail("search", "robots.txt does not allow all crawlers");
-  if (!/^\s*Sitemap\s*:\s*https:\/\/bytelette\.surge\.sh\/sitemap\.xml\s*$/im.test(robots)) {
-    fail("search", "robots.txt does not point to https://bytelette.surge.sh/sitemap.xml");
+  if (!/^\s*Sitemap\s*:\s*https:\/\/patrick-lahoud\.github\.io\/bytelette\/sitemap\.xml\s*$/im.test(robots)) {
+    fail("search", "robots.txt does not point to https://patrick-lahoud.github.io/bytelette/sitemap.xml");
   }
 }
 if (files.includes("sitemap.xml")) {
@@ -214,7 +214,7 @@ if (files.includes("sitemap.xml")) {
   if (!/<urlset\b[^>]*xmlns=["']http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9["']/.test(sitemap)) {
     fail("search", "sitemap.xml misses the sitemap urlset");
   }
-  if (!sitemap.includes("<loc>https://bytelette.surge.sh/</loc>")) fail("search", "sitemap.xml misses the home page URL");
+  if (!sitemap.includes("<loc>https://patrick-lahoud.github.io/bytelette/</loc>")) fail("search", "sitemap.xml misses the home page URL");
 }
 
 /* ---------- 3b. legal pages, fonts, consent and cookies (build 207) ---------- */
