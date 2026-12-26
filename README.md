@@ -204,3 +204,7 @@ Never write secret values in the site files, this manual, plans, reports, commit
 - **Supabase server secrets:** the `service_role` key, JWT secret, database password and SMTP or email provider credentials live in the Supabase dashboard under Project Settings (API and Auth SMTP). They are never put in site files or commits.
 - **Deploy and tooling secrets:** deploy keys and provider tokens live in the dashboard that uses them (for example Freebuff under Settings → Project settings → Secrets) or in a local `.env` file that is ignored by git and never committed.
 - **Database migrations:** SQL lives in `supabase/migrations/` and is applied once in the Supabase SQL editor (or with `supabase db push`). Migration files contain no secret values.
+
+## Repo notes
+
+- 2026-12-25 — Upkeep: checked `main` against the last build. The app source did not change since build 227 and the SEO commit (`8fad922`). No build change; `APP_BUILD` stays 227. The live GitHub Pages files match `main`.
